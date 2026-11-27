@@ -1495,20 +1495,25 @@ export const GearPreview = ({ id }: { id: number }) => {
     const careerSequence = careerChangeSequence.current;
     const isCurrent = () => applySequence === equipmentSetApplySequence.current && careerSequence === careerChangeSequence.current;
     try {
-      const ids = [...new Set(set.items.flatMap(({ item }) => item.itemSet?.items.map((member) => member.id) ?? [item.id]))];
+      const expected = [...new Map(set.items.map((member) => [member.item.id, member])).values()];
+      if (!expected.length || expected.length > 50) throw new Error('The selected set has an invalid number of item details');
+      const ids = expected.map(({ item }) => item.id);
       const result = await apollo.query<GearItemSearchData>({ query: GET_GEAR_ITEMS, variables: { ids, first: 50 }, fetchPolicy: 'network-only' });
       if (!isCurrent()) return;
       if (!result.data) throw new Error('The item detail request returned no data');
       const details = new Map(result.data.items.nodes.map((item) => [item.id, item]));
+      if (details.size !== expected.length || expected.some(({ item }) => !details.has(item.id))) {
+        throw new Error('One or more item details are missing');
+      }
       const hydrated: CompatibleGearSet = { ...set, items: [] };
-      for (const member of set.items) {
+      for (const member of expected) {
         const full = details.get(member.item.id);
-        if (full && isGearItemCompatible(full, member.slot, previewCareer, lookRace, lookBody, figures, heldModels, true)) hydrated.items.push({ item: full, slot: member.slot });
+        if (!full || !isGearItemCompatible(full, member.slot, previewCareer, lookRace, lookBody, figures, heldModels, true)) {
+          throw new Error(`Item ${member.item.id} failed career/slot compatibility after hydration`);
+        }
+        hydrated.items.push({ item: full, slot: member.slot });
       }
-      if (!hydrated.items.length) {
-        setEquipmentMessage(`Could not load ${set.name}; no compatible item details were returned. Current equipment was kept.`);
-        return;
-      }
+      if (hydrated.items.length !== expected.length) throw new Error('The hydrated set is incomplete');
       applyGearSet(hydrated, replaceSlots);
       if (kind === 'armor') setSelectedArmorSet(set.id); else setSelectedWeaponSet(set.id);
       const missingArmorModels = kind === 'armor'
@@ -1811,7 +1816,7 @@ export const GearPreview = ({ id }: { id: number }) => {
           {armorCatalogState === 'error' && <button type="button" className="button is-small" onClick={() => void loadCareerArmorSetCatalog(previewCareer)}>Retry armour catalogue</button>}
           {selectedArmorSetName && <small>Selected armour set: {selectedArmorSetName}</small>}
           <label htmlFor="gear-weapon-set-choice">Weapon set</label>
-          <select id="gear-weapon-set-choice" aria-label="Weapon set for selected career" value={weaponSetOptions.find((set) => set.id === selectedWeaponSet || set.aliases?.includes(selectedWeaponSet))?.id ?? selectedWeaponSet} disabled={weaponCatalogState !== 'ready' || !weaponSetOptions.length} onChange={(event) => { const selected = weaponSetOptions.find((set) => set.id === event.target.value); if (selected) void applyCatalogSet(selected, heldSlots, 'weapon'); }}><option value="">{weaponCatalogState === 'loading' || weaponCatalogState === 'idle' ? 'Loading weapon sets…' : weaponCatalogState === 'error' ? 'Weapon sets failed to load' : weaponCatalogState === 'empty' || !weaponSetOptions.length ? 'No weapon sets for this career' : 'Choose weapon set'}</option>{weaponSetGroups.map((group) => <optgroup label={group.label} key={group.key}>{group.sets.map((set) => <option value={set.id} key={set.id}>{set.displayName ?? set.name}</option>)}</optgroup>)}</select>
+          <select id="gear-weapon-set-choice" aria-label="Weapon set for selected career" value={weaponSetOptions.find((set) => set.id === selectedWeaponSet || set.aliases?.includes(selectedWeaponSet))?.id ?? selectedWeaponSet} disabled={weaponCatalogState !== 'ready' || !weaponSetOptions.length} onChange={(event) => { const selected = weaponSetOptions.find((set) => set.id === event.target.value); if (selected) { const rangedOnly = selected.items.length > 0 && selected.items.every(({ slot }) => slot === EquipSlot.RangedWeapon); void applyCatalogSet(selected, rangedOnly ? [EquipSlot.RangedWeapon] : heldSlots, 'weapon'); } }}><option value="">{weaponCatalogState === 'loading' || weaponCatalogState === 'idle' ? 'Loading weapon sets…' : weaponCatalogState === 'error' ? 'Weapon sets failed to load' : weaponCatalogState === 'empty' || !weaponSetOptions.length ? 'No weapon sets for this career' : 'Choose weapon set'}</option>{weaponSetGroups.map((group) => <optgroup label={group.label} key={group.key}>{group.sets.map((set) => <option value={set.id} key={set.id}>{set.displayName ?? set.name}</option>)}</optgroup>)}</select>
           {weaponCatalogState === 'error' && <button type="button" className="button is-small" onClick={() => void loadCareerArmorSetCatalog(previewCareer)}>Retry weapon catalogue</button>}
           {selectedWeaponSetName && <small>Selected weapon set: {selectedWeaponSetName}</small>}
           <label htmlFor="gear-cloak-choice">Cloak</label>{currentCloakName && <small>Current: {currentCloakName}</small>}{withItemTooltip(EquipSlot.Back, <select id="gear-cloak-choice" value={overrides[EquipSlot.Back]?.id ?? '__base__'} disabled={cloakLookup.loading} onChange={(event) => { const id = event.target.value; const item = cloakLookup.data?.items.nodes.find((choice) => choice.id === id); if (id === '__base__') setOverrides((current) => { const next = { ...current }; delete next[EquipSlot.Back]; return next; }); else if (id === '0') setOverrides((current) => ({ ...current, [EquipSlot.Back]: { id: '0', name: 'Empty', iconUrl: emptySlotIcon(EquipSlot.Back), rarity: '', description: '', modelId: null, slot: EquipSlot.Back, careerRestriction: [], raceRestriction: [] } })); else if (item) setOverrides((current) => ({ ...current, [EquipSlot.Back]: item })); }}><option value="__base__">Use current / set item</option><option value="0">None</option>{(cloakLookup.data?.items.nodes ?? []).filter((item) => isGearItemCompatible(item, EquipSlot.Back, previewCareer, lookRace, lookBody, figures, heldModels)).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>)}
