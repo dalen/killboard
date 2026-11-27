@@ -1253,22 +1253,43 @@ export const GearPreview = ({ id }: { id: number }) => {
         if (page.hasNextPage) throw new Error('Catalogue pagination did not finish');
         return rows;
       };
-      const [armorRows, weaponRows] = await Promise.all([
+      const [armorResult, weaponResult] = await Promise.allSettled([
         loadSlotCatalog(armorSlots),
         loadSlotCatalog([...heldSlots, EquipSlot.EitherHand]),
       ]);
-      if (!isCurrent() || !armorRows || !weaponRows) return;
       if (!isCurrent()) return;
-      setArmorCatalogItems(armorRows);
-      setWeaponCatalogItems(weaponRows);
-      setArmorCatalogCareer(career);
-      setWeaponCatalogCareer(career);
-      const armorHasSets = armorRows.some((item) => item.itemSet?.id);
-      const weaponHasItems = weaponRows.length > 0;
-      setArmorCatalogState(armorHasSets ? 'ready' : 'empty');
-      setWeaponCatalogState(weaponHasItems ? 'ready' : 'empty');
-      try { sessionStorage.setItem(cacheKey, JSON.stringify({ armor: armorRows, weapons: weaponRows })); } catch { /* Session caching is optional. */ }
-      setEquipmentMessage(`Loaded ${armorHasSets ? 'armour sets' : 'no armour sets'} and ${weaponHasItems ? 'weapon choices' : 'no usable weapons'} for ${careerLabels[career as Career] ?? career}.`);
+      const armorRows = armorResult.status === 'fulfilled' ? armorResult.value : null;
+      const weaponRows = weaponResult.status === 'fulfilled' ? weaponResult.value : null;
+      if (armorRows) {
+        setArmorCatalogItems(armorRows);
+        setArmorCatalogCareer(career);
+        const hasSets = armorRows.some((item) => item.itemSet?.id);
+        setArmorCatalogState(hasSets ? 'ready' : 'empty');
+      } else {
+        setArmorCatalogItems([]);
+        setArmorCatalogCareer('');
+        setArmorCatalogState('error');
+      }
+      if (weaponRows) {
+        setWeaponCatalogItems(weaponRows);
+        setWeaponCatalogCareer(career);
+        setWeaponCatalogState(weaponRows.length ? 'ready' : 'empty');
+      } else {
+        setWeaponCatalogItems([]);
+        setWeaponCatalogCareer('');
+        setWeaponCatalogState('error');
+      }
+      if (armorRows && weaponRows) {
+        try { sessionStorage.setItem(cacheKey, JSON.stringify({ armor: armorRows, weapons: weaponRows })); } catch { /* Session caching is optional. */ }
+      }
+      const careerLabel = careerLabels[career as Career] ?? career;
+      const armorMessage = armorRows
+        ? armorRows.some((item) => item.itemSet?.id) ? 'armour catalogue loaded' : 'no armour sets'
+        : 'armour catalogue failed to load';
+      const weaponMessage = weaponRows
+        ? weaponRows.length ? 'weapon catalogue loaded' : 'no usable weapons'
+        : 'weapon catalogue failed to load';
+      setEquipmentMessage(`${careerLabel}: ${armorMessage}; ${weaponMessage}.`);
     } catch {
       if (isCurrent()) {
         setArmorCatalogState('error');
