@@ -8,33 +8,39 @@ import { ScenarioList } from '@/components/scenario/ScenarioList';
 import { CharacterArmory } from '@/components/character/CharacterArmory';
 import { ScenarioCount } from '@/components/scenario/ScenarioCount';
 import { CharacterLatestSkirmishes } from '@/components/character/CharacterLatestSkirmishes';
+import { lazy, Suspense } from 'react';
 import type { ReactElement } from 'react';
+
+const GearPreview = lazy(() => import('@/components/character/GearPreview').then((module) => ({ default: module.GearPreview })));
 
 export const Character = ({
   tab,
 }: {
-  tab: 'kills' | 'scenarios' | 'skirmishes' | 'armory';
+  tab: 'kills' | 'scenarios' | 'skirmishes' | 'armory' | 'gear';
 }): ReactElement => {
   const { t } = useTranslation(['common', 'pages']);
 
   const { id } = useParams();
+  const isGearPreview = tab === 'gear';
   return (
-    <div className="container is-max-widescreen mt-2">
-      <nav className="breadcrumb" aria-label="breadcrumbs">
-        <ul>
-          <li>
-            <Link to="/">{t('common:home')}</Link>
-          </li>
-          <li className="is-active">
-            <Link to={`/character/${id}`}>
-              {t('pages:characterPage.characterId', { characterId: id })}
-            </Link>
-          </li>
-        </ul>
-      </nav>
-      <CharacterInfo id={Number(id)} />
+    <div className={`container is-max-widescreen ${isGearPreview ? 'character-page--gear-preview' : 'mt-2'}`}>
+      {!isGearPreview && <>
+        <nav className="breadcrumb" aria-label="breadcrumbs">
+          <ul>
+            <li>
+              <Link to="/">{t('common:home')}</Link>
+            </li>
+            <li className="is-active">
+              <Link to={`/character/${id}`}>
+                {t('pages:characterPage.characterId', { characterId: id })}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <CharacterInfo id={Number(id)} />
+      </>}
 
-      <div className="tabs">
+      {!isGearPreview && <div className="tabs">
         <li className={tab === 'kills' ? 'is-active' : ''}>
           <Link to={`/character/${id}`}>{t('pages:characterPage.kills')}</Link>
         </li>
@@ -53,7 +59,9 @@ export const Character = ({
             {t('pages:characterPage.armory')}
           </Link>
         </li>
-      </div>
+      </div>}
+
+      {isGearPreview && <Link className="gear-preview-return" to={`/character/${id}`}>← Character</Link>}
 
       {tab === 'kills' && (
         <>
@@ -83,6 +91,7 @@ export const Character = ({
       )}
       {tab === 'skirmishes' && <CharacterLatestSkirmishes characterId={id} />}
       {tab === 'armory' && <CharacterArmory id={Number(id)} />}
+      {tab === 'gear' && <Suspense fallback={<progress className="progress" />}><GearPreview id={Number(id)} /></Suspense>}
     </div>
   );
 };

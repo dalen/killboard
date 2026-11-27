@@ -37,6 +37,12 @@
     "BACK": "Back",
     "POCKET1": "Pocket Item",
     "POCKET2": "Pocket Item",
+    "STANDARD": "Standard",
+    "TROPHY1": "Trophy",
+    "TROPHY2": "Trophy",
+    "TROPHY3": "Trophy",
+    "TROPHY4": "Trophy",
+    "TROPHY5": "Trophy",
     "JEWELLERY1": "Jewellery",
     "JEWELLERY2": "Jewellery",
     "JEWELLERY3": "Jewellery",
@@ -46,6 +52,15 @@
     "MAIN_HAND": "Main Hand",
     "OFF_HAND": "Off Hand",
     "RANGED_WEAPON": "Ranged Weapon"
+  },
+  "race": {
+    "DWARF": "Dwarf",
+    "EMPIRE": "Empire",
+    "CHAOS": "Chaos",
+    "HIGH_ELF": "High Elf",
+    "DARK_ELF": "Dark Elf",
+    "ORC": "Orc",
+    "GOBLIN": "Goblin"
   },
   "itemType": {
     "NONE": "",

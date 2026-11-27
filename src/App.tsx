@@ -82,6 +82,10 @@ const App = () => {
           path="/character/:id/armory"
           element={<Character tab="armory" />}
         />
+      <Route
+        path="/character/:id/gear-preview"
+        element={<Character tab="gear" />}
+      />
         <Route
           path="/character/:playerId1/feud/:playerId2"
           element={<PlayerFeudPage />}

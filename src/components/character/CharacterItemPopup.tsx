@@ -38,10 +38,12 @@ export const CharacterItemPopup = ({
   item,
   talismans,
   itemsEquipped,
+  className = 'popup',
 }: {
   item: ItemListEntryFragment;
   talismans: TalismanFragment[];
   itemsEquipped: EquippedCharacterItemFragment[];
+  className?: string;
 }): ReactElement => {
   const { t } = useTranslation(['enums']);
 
@@ -50,7 +52,7 @@ export const CharacterItemPopup = ({
     : 0;
 
   return (
-    <div className="popup">
+    <div className={className}>
       <div className="is-flex mb-4">
         <figure className="image is-32x32 m-0">
           <img
@@ -97,6 +99,11 @@ export const CharacterItemPopup = ({
           </div>
         ))}
       </div>
+      {item.description && (
+        <div className="is-size-7 has-text-grey-light my-2">
+          {item.description}
+        </div>
+      )}
       {talismans.map((talisman) => (
         <div key={talisman.id} className="is-flex is-flex-direction-row my-2">
           <figure className="image is-32x32 m-0 mr-1">
@@ -129,6 +136,7 @@ export const CharacterItemPopup = ({
           {item.itemSet.name}
           {item.itemSet.bonuses.map((bonus) => (
             <div
+              key={`${bonus.itemsRequired}-${bonus.bonus.__typename}`}
               className={clsx('ml-2', {
                 'item-text-set-bonus-disabled':
                   numEquipped < bonus.itemsRequired,
@@ -154,9 +162,15 @@ export const CharacterItemPopup = ({
             + {buff.description}
           </div>
         ))}
+      {item.abilities.length > 0 &&
+        item.abilities.map((ability) => (
+          <div key={ability.id} className="is-size-7 item-text-buff">
+            {ability.description}
+          </div>
+        ))}
       {item.levelRequirement > 0 && (
         <div className="is-size-7 has-text-white">
-          Minumum Rank: {item.levelRequirement}
+          Minimum Rank: {item.levelRequirement}
         </div>
       )}
       {item.renownRankRequirement > 0 && (
@@ -173,6 +187,20 @@ export const CharacterItemPopup = ({
               <span key={career}>
                 {seperator}
                 {t(`enums:career.${career}`)}
+              </span>
+            );
+          })}
+        </div>
+      )}
+      {item.raceRestriction.length > 0 && (
+        <div className="is-size-7 has-text-white">
+          Race:{' '}
+          {item.raceRestriction.map((race, i) => {
+            const separator = i === 0 ? '' : ', ';
+            return (
+              <span key={race}>
+                {separator}
+                {t(`enums:race.${race}`)}
               </span>
             );
           })}
