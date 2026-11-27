@@ -301,8 +301,8 @@ const emptySlotIcon = (slot: EquipSlot) => `/gear-preview/ui/empty/${emptySlotIc
 const slotLabels: Partial<Record<EquipSlot, string>> = {
   [EquipSlot.Event]: 'Event', [EquipSlot.Helm]: 'Helm', [EquipSlot.Shoulder]: 'Shoulder',
   [EquipSlot.Back]: 'Back', [EquipSlot.Body]: 'Body', [EquipSlot.Gloves]: 'Gloves',
-  [EquipSlot.Belt]: 'Belt', [EquipSlot.Boots]: 'Boots', [EquipSlot.Jewellery1]: 'Jewelry 1',
-  [EquipSlot.Jewellery2]: 'Jewelry 2', [EquipSlot.Jewellery3]: 'Jewelry 3', [EquipSlot.Jewellery4]: 'Jewelry 4',
+  [EquipSlot.Belt]: 'Belt', [EquipSlot.Boots]: 'Boots', [EquipSlot.Jewellery1]: 'Jewellery 1',
+  [EquipSlot.Jewellery2]: 'Jewellery 2', [EquipSlot.Jewellery3]: 'Jewellery 3', [EquipSlot.Jewellery4]: 'Jewellery 4',
   [EquipSlot.Trophy1]: 'Trophy 1', [EquipSlot.Trophy2]: 'Trophy 2', [EquipSlot.Trophy3]: 'Trophy 3',
   [EquipSlot.Trophy4]: 'Trophy 4', [EquipSlot.Trophy5]: 'Trophy 5', [EquipSlot.Pocket1]: 'Pocket',
   [EquipSlot.Pocket2]: 'Pocket', [EquipSlot.MainHand]: 'Main Hand', [EquipSlot.Standard]: 'Standard',
@@ -1374,6 +1374,8 @@ export const GearPreview = ({ id }: { id: number }) => {
       && compatible(item, EquipSlot.MainHand) && item.modelId != null && heldModels.models[item.modelId]?.nifName);
     const offHands = rows.filter((item) => (item.slot === EquipSlot.OffHand || item.slot === EquipSlot.EitherHand)
       && compatible(item, EquipSlot.OffHand) && item.modelId != null && heldModels.models[item.modelId]?.nifName);
+    const rangedWeapons = rows.filter((item) => item.slot === EquipSlot.RangedWeapon
+      && compatible(item, EquipSlot.RangedWeapon) && item.modelId != null && heldModels.models[item.modelId]?.nifName);
     const family = (name: string) => name.toLowerCase().match(/\bof\s+(?:the\s+)?(.+)$/)?.[1]?.replace(/\s+(?:of|for)\s+.+$/, '').trim() ?? '';
     const options: CompatibleGearSet[] = [];
     const push = (main: GearSetCatalogItem, off?: GearSetCatalogItem) => {
@@ -1401,6 +1403,20 @@ export const GearPreview = ({ id }: { id: number }) => {
       })[0];
       const key = `${main.name}|${main.modelId}|${preferredOff?.name ?? ''}|${preferredOff?.modelId ?? ''}`;
       if (!seenVisualConfigs.has(key)) { seenVisualConfigs.add(key); push(main, preferredOff); }
+    }
+    // The career catalogue request includes ranged-slot items. Keep them
+    // selectable as real ranged configurations instead of silently dropping
+    // them while building main-hand/off-hand combinations.
+    const seenRangedIds = new Set<string>();
+    for (const ranged of rangedWeapons) {
+      if (seenRangedIds.has(ranged.id)) continue;
+      seenRangedIds.add(ranged.id);
+      options.push({
+        id: `weapon-config:ranged:${ranged.id}`,
+        name: `Ranged · ${ranged.name}`,
+        level: ranged.levelRequirement ?? ranged.itemLevel ?? 0,
+        items: [{ item: ranged as GearItem, slot: EquipSlot.RangedWeapon }],
+      });
     }
     const visualConfigs = new Map<string, CompatibleGearSet>();
     for (const option of options.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name))) {
