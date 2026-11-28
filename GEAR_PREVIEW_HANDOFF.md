@@ -187,3 +187,9 @@ Checkpoint note (2026-11-27): documentation checkpoint `6852417` is pushed to `o
 - Generated `public/gear-preview/catalogues/v1/SHAMAN.json` with 4,105 armour, 763 weapons and 64 armour sets; 1,089,102 bytes; SHA-256 `0ce73b947bcb9b7ec73d8cd589714555a0c4910b87b7fc84c7126760b2daae83`. API export used the validated rate-limited one-career flow with source-index candidate/member supplements.
 - Focused desktop comparison passed: 29 armour and 44 weapon choices, selected defaults and equipped item identities matched; 0 snapshot pages versus 22 live, no page errors.
 - Fourteen of 24 career snapshots are now present. Exact next action: confirm the destination is absent, export `SQUIG_HERDER` with the validated command, then run `node scripts/gear-preview-verify-snapshot-equivalence.cjs SQUIG_HERDER`. Reuse existing catalogues, manifest and prior evidence; do not repeat source discovery.
+
+## Squig Herder catalogue parity — 2026-11-28
+
+- Generated `public/gear-preview/catalogues/v1/SQUIG_HERDER.json`: 3,767 armour, 873 weapons, 60 armour set IDs; 1,068,336 bytes; SHA-256 `3448e1c831d2005e658b9ce5efd445ca245cabb438c31e49d3bc1efb17be757f`. The authorized one-career exporter compiled its complete source-index supplements.
+- Focused desktop parity passed: 29 armour and 78 weapon choices, selector defaults and equipped item identities matched; 0 snapshot requests versus 24 live pages, no page errors.
+- Fifteen of 24 career snapshots are now present. Exact next action: verify the destination does not exist, generate `WITCH_HUNTER`, then run `node scripts/gear-preview-verify-snapshot-equivalence.cjs WITCH_HUNTER`. Continue source-index completeness and focused UI checks; keep all previously verified records and the separate Slayer missing-hair evidence intact.
