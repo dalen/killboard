@@ -10,7 +10,7 @@ import { AnimationMixer, CanvasTexture, Color, MeshPhysicalMaterial, MeshStandar
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { useNavigate } from 'react-router';
 import { Career, EquipSlot, ItemType, Race } from '@/__generated__/graphql';
-import type { EquippedCharacterItemFragment, ItemListEntryFragment, TalismanFragment } from '@/__generated__/graphql';
+import type { EquippedCharacterItemFragment, ItemListEntryFragment } from '@/__generated__/graphql';
 import type { ItemFilterInput } from '@/__generated__/graphql';
 import Tippy from '@tippyjs/react';
 import { CharacterItemPopup } from '@/components/character/CharacterItemPopup';
@@ -75,12 +75,11 @@ const SEARCH_GEAR_SETS = gql`
   query SearchGearPreviewSets($query: String!, $career: Career!, $first: Int!) {
     items(where: { name: { contains: $query } }, usableByCareer: $career, first: $first) {
       nodes {
-        ...ItemListEntry modelId
-        itemSet { id name level items { ...ItemListEntry modelId } }
+        id name
+        itemSet { id name level items { id } }
       }
     }
   }
-  ${ITEM_FRAGMENT}
 `;
 const SEARCH_BESIEGER_WEAPONS = gql`
   query SearchGearPreviewBesiegerWeapons($slots: [EquipSlot!]!, $career: Career!, $first: Int!) {
@@ -151,7 +150,7 @@ type CharacterGearData = {
 };
 type GearItemSearchData = { items: { nodes: GearItem[] } };
 type GearCharacterSearchData = { characters: { nodes?: Array<{ id: string; name: string; career: string; level: number; renownRank: number }> | null } };
-type GearSetSearchData = { items: { nodes: GearItem[] } };
+type GearSetMembershipSearchData = { items: { nodes: Array<{ id: string; name: string; itemSet?: { id: string; name: string; level: number; items: Array<{ id: string }> } | null }> } };
 type GearBesiegerSearchData = { items: { nodes: GearItem[] } };
 type GearSetCatalogItem = Pick<GearItem, 'id' | 'name' | 'type' | 'slot' | 'modelId' | 'levelRequirement' | 'itemLevel' | 'careerRestriction' | 'raceRestriction'> & { itemSet?: { id: string; name: string; level: number; items: { id: string }[] } | null };
 type CareerCatalogueSnapshot = {
@@ -365,7 +364,7 @@ const careerRace: Record<string, number> = {
 };
 const dyeRaceKey: Record<number, string> = { 1: 'dwarf', 2: 'empire', 3: 'chaos', 4: 'highElf', 5: 'darkElf', 6: 'orc', 7: 'goblin' };
 const isSkinAppearancePart = (part: string) => part === 'base_body_01'
-  || (/(?:^|_)base_head_/.test(part) && !/_metal$/.test(part));
+  || (/(?:^|_)base_head_/.test(part) && !part.endsWith('_metal'));
 const careerAssetId: Record<string, string> = {
   IRON_BREAKER: '1', SLAYER: '2', RUNE_PRIEST: '3', ENGINEER: '4',
   BLACK_ORC: '5', CHOPPA: '6', SHAMAN: '7', SQUIG_HERDER: '8',
@@ -1215,7 +1214,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   }, []);
   const apollo = useApolloClient();
   const [findCharacters, characterLookup] = useLazyQuery<GearCharacterSearchData>(FIND_GEAR_CHARACTERS);
-  const [findArmorSets, armorSetLookup] = useLazyQuery<GearSetSearchData>(SEARCH_GEAR_SETS);
+  const [findArmorSets] = useLazyQuery<GearSetMembershipSearchData>(SEARCH_GEAR_SETS);
   const [findBesiegerWeapons] = useLazyQuery<GearBesiegerSearchData>(SEARCH_BESIEGER_WEAPONS, { fetchPolicy: 'network-only' });
   const [findCloaks, cloakLookup] = useLazyQuery<GearItemSearchData>(GEAR_SLOT_CHOICES);
   const [findHelms, helmLookup] = useLazyQuery<GearItemSearchData>(GEAR_SLOT_CHOICES);
@@ -1314,9 +1313,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     return [part, palette?.options[0]?.color];
   })), [appearancePalettes, appearanceArt, skinAppearanceParts, skinPalette, sourcedPalettes]);
   const selectedHairHex = hairPalette?.options.find((option) => option.value === selectedHairColor)?.color ?? hairPalette?.options[0]?.color;
-  const selectedSkinHex = skinPalette?.options.find((option) => option.value === selectedSkinColor)?.color ?? skinPalette?.options[0]?.color;
   const beardColor = selectedBeardColor ?? selectedHairColor;
-  const selectedBeardHex = beardPalette?.options.find((option) => option.value === beardColor)?.color ?? beardPalette?.options[0]?.color;
   const selectedHairDyes = useMemo(() => dyesForPalette(hairPalette, selectedHairColor)
     ?? (selectedHairHex ? solidAppearanceDyes(selectedHairHex) : undefined), [hairPalette, selectedHairColor, selectedHairHex]);
   const selectedSkinDyes = useMemo(() => Object.fromEntries(skinAppearanceParts.flatMap((part) => {
@@ -1344,9 +1341,9 @@ export const GearPreview = ({ id }: { id: number }) => {
     };
   }, [itemAppearanceData, itemSwitchesData, localAppearanceData]);
   const completeFigleafStrings = useMemo(() => ({
-    ...(figleafStrings ?? {}),
-    ...(localAppearanceData?.strings ?? {}),
-    ...(itemFigleafStrings?.strings ?? {}),
+    ...figleafStrings,
+    ...localAppearanceData?.strings,
+    ...itemFigleafStrings?.strings,
   }), [figleafStrings, itemFigleafStrings, localAppearanceData]);
   const completeDyeData = useMemo(() => {
     if (!dyeData || !itemTintSetData) return dyeData;
@@ -1785,21 +1782,6 @@ export const GearPreview = ({ id }: { id: number }) => {
 
   const body = lookBody;
   const modelId = body == null ? undefined : availableNpcId;
-  const compatibleSetOptions = (data: GearSetSearchData | undefined, allowed: EquipSlot[], career = previewCareer, race = lookRace, targetBody = lookBody): CompatibleGearSet[] => {
-    const sets = new Map<string, CompatibleGearSet>();
-    for (const hit of data?.items.nodes ?? []) {
-      const entry = hit.itemSet;
-      if (!entry) continue;
-      const set = sets.get(entry.id) ?? { id: entry.id, name: entry.name, level: entry.level, items: [] };
-      for (const item of entry.items) {
-        const candidates = item.slot === EquipSlot.EitherHand ? [EquipSlot.MainHand, EquipSlot.OffHand] : [item.slot];
-        const target = candidates.find((slot) => allowed.includes(slot) && isGearItemCompatible(item, slot, career, race, targetBody, figures, heldModels));
-        if (target && !set.items.some((existing) => existing.item.id === item.id && existing.slot === target)) set.items.push({ item, slot: target });
-      }
-      sets.set(entry.id, set);
-    }
-    return [...sets.values()].filter((set) => set.items.length > 0);
-  };
   const catalogOptions = (rows: GearSetCatalogItem[], allowed: EquipSlot[]) => {
     const byId = new Map(rows.map((item) => [item.id, item]));
     const sourceNamesByApiSet = new Map<string, Set<string>>();
@@ -1833,7 +1815,8 @@ export const GearPreview = ({ id }: { id: number }) => {
       .sort((a, b) => gearProgressionLevel(a) - gearProgressionLevel(b) || a.level - b.level || a.name.localeCompare(b.name));
     const visualSets = new Map<string, CompatibleGearSet>();
     for (const set of ordered) {
-      const signature = set.items.map(({ item, slot }) => item.modelId == null ? null : `${slot}:${item.modelId}`).sort();
+      const signature = set.items.map(({ item, slot }) => item.modelId == null ? null : `${slot}:${item.modelId}`)
+        .sort((left, right) => (left ?? '').localeCompare(right ?? ''));
       if (signature.some((part) => part == null)) {
         const labels = set.labels?.length ? set.labels : [set.name];
         visualSets.set(`set:${set.id}`, { ...set, aliases: [set.id], labels, displayName: canonicalArmourSetLabel(labels) });
@@ -1895,7 +1878,8 @@ export const GearPreview = ({ id }: { id: number }) => {
     }
     const visualConfigs = new Map<string, CompatibleGearSet>();
     for (const option of options.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name))) {
-      const signature = option.items.map(({ item, slot }) => item.modelId == null ? null : `${slot}:${item.modelId}`).sort();
+      const signature = option.items.map(({ item, slot }) => item.modelId == null ? null : `${slot}:${item.modelId}`)
+        .sort((left, right) => (left ?? '').localeCompare(right ?? ''));
       if (signature.some((part) => part == null)) {
         visualConfigs.set(`set:${option.id}`, { ...option, aliases: [option.id], labels: [option.name], displayName: option.name });
         continue;
@@ -1991,6 +1975,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     const result = await findArmorSets({ variables: { query: 'Sovereign', career: targetCareer as Career, first: 50 } }).catch(() => undefined);
     if (!result) return false;
     if (sequence !== careerChangeSequence.current) return false;
+    if (!result.data) return false;
     const targetRace = careerRace[targetCareer] ?? 2;
     const targetBodies = Object.entries(figures.bodies).filter(([, candidate]) => candidate.race === targetRace);
     const targetArtBody = appearanceCatalog?.arts.find((art) => art.career === targetCareer && (art.gender === targetGender || art.gender === 0))?.body;
@@ -1999,12 +1984,37 @@ export const GearPreview = ({ id }: { id: number }) => {
       ?? targetBodies.find(([, candidate]) => candidate.gender === targetGender)?.[0]
       ?? targetBodies.find(([, candidate]) => candidate.gender === 1)?.[0]
       ?? targetBodies[0]?.[0];
-    const sets = compatibleSetOptions(result.data, armorSlots, targetCareer, targetRace, targetBody);
-    const set = sets.find((candidate) => candidate.items.length >= 5 && candidate.items.some(({ item }) => /sovereign/i.test(item.name))) ?? sets[0];
-    if (!set) {
+    const setCandidates = new Map<string, NonNullable<GearSetMembershipSearchData['items']['nodes'][number]['itemSet']>>();
+    for (const hit of result.data.items.nodes) {
+      const set = hit.itemSet;
+      if (set && set.items.length >= 5 && !setCandidates.has(set.id)) setCandidates.set(set.id, set);
+    }
+    const candidate = [...setCandidates.values()].find((set) => /sovereign/i.test(set.name)) ?? [...setCandidates.values()][0];
+    if (!candidate) {
       setEquipmentMessage(`No compatible Sovereign armor set was returned for ${careerLabels[targetCareer as Career] ?? targetCareer}.`);
       return false;
     }
+    const memberIds = [...new Set(candidate.items.map((item) => item.id))];
+    if (!memberIds.length || memberIds.length > 50) return false;
+    const detailResult = await apollo.query<GearItemSearchData>({
+      query: GET_GEAR_ITEMS,
+      variables: { ids: memberIds, first: memberIds.length },
+      fetchPolicy: 'network-only',
+    }).catch(() => undefined);
+    if (!detailResult?.data || sequence !== careerChangeSequence.current) return false;
+    const details = new Map(detailResult.data.items.nodes.map((item) => [item.id, item]));
+    if (memberIds.some((id) => !details.has(id))) return false;
+    const items: CompatibleGearSet['items'] = [];
+    for (const id of memberIds) {
+      const item = details.get(id);
+      if (!item) continue;
+      const slots = item.slot === EquipSlot.EitherHand ? [EquipSlot.MainHand, EquipSlot.OffHand] : [item.slot];
+      const slot = slots.find((candidateSlot) => armorSlots.includes(candidateSlot)
+        && isGearItemCompatible(item, candidateSlot, targetCareer as Career, targetRace, targetBody, figures, heldModels, true));
+      if (slot) items.push({ item, slot });
+    }
+    const set: CompatibleGearSet = { id: candidate.id, name: candidate.name, level: candidate.level, items };
+    if (set.items.length < 5) return false;
     applyGearSet(set, armorSlots);
     setSelectedArmorSet(set.id);
     setEquipmentMessage(`Loaded ${set.name} (${set.items.length} compatible pieces).`);
@@ -2161,7 +2171,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     setArmorCatalogCareer(''); setArmorCatalogItems([]); setWeaponCatalogCareer(''); setWeaponCatalogItems([]); setArmorCatalogState('idle'); setWeaponCatalogState('idle'); setSelectedArmorSet(''); setSelectedWeaponSet('');
     setActiveTab('looks'); setRightPanelOpen(true);
     const sharedBackdrop = backdrop === 'dark' ? '' : `&backdrop=${encodeURIComponent(backdrop)}`;
-    navigate(`/character/${characterId}/gear-preview#gearpreview=gender=1${sharedBackdrop}`);
+    void navigate(`/character/${characterId}/gear-preview#gearpreview=gender=1${sharedBackdrop}`);
   };
   const importCharacterByExactName = async () => {
     const name = importName.trim();
