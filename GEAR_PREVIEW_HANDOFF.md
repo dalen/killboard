@@ -1,6 +1,6 @@
 # Gear Preview Technical Handoff
 
-Updated: 2026-11-28 21:10Z
+Updated: 2026-11-28 21:18Z
 
 This repository copy is the committed technical continuity source; `C:\EmissaryDev\GEAR_PREVIEW_HANDOFF.md` is its synchronized working mirror.
 
@@ -8,7 +8,7 @@ This repository copy is the committed technical continuity source; `C:\EmissaryD
 
 ## Current steering — 2026-11-28
 
-**Exact next action:** continue #17 on the built candidate preview `http://127.0.0.1:4177` with Witch Elf's dagger dual-wield path: apply a legal pair, confirm both item identities and authoritative `twoHanded:false`, then inspect the rendered hands. Continue with another active equipment/appearance workload item afterward. The DOK chalice GLB returned HTTP 200 and its unarmoured capture visibly renders in the crossed offhand; Wartool maps `skeletonHeld=2` to `Attach_Offhand`. Black Guard 1H/shield and 2H loadouts and Rune Priest's source-mapped 2H staff also passed. Candidate `npm test`, separate production build, GitHub Actions, hardware-WebGL regressions, and ordinary-route isolation passed at PR #1082 head `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. Do not merge/deploy, repeat career metadata/catalogue scans, or tune the camera. Workload #16 remains open for broader original-client grip/animation parity.
+**Exact next action:** resume appearance requirement #64 using the existing swatch/compositor evidence and documented Wartool `figurePartDyes` behavior. Reproduce the known frozen-frame hair/beard palette issue on an unarmoured career, trace how manual swatches resolve into the selected FigurePart's dye/decal state, then fix the shared cause while preserving equipment dyes and the verified helmet correction. #17 remains open for further career compatibility and visual parity; its Witch Elf, Black Guard and Rune Priest follow-ups passed. Candidate `npm test`, separate production build, GitHub Actions, hardware-WebGL regressions, and ordinary-route isolation passed at PR #1082 head `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. Do not merge/deploy, repeat career metadata/catalogue scans, or tune the camera. Workload #16 remains open for broader original-client grip/animation parity.
 
 ### Sovereign set query-cost regression — 2026-11-28
 
@@ -23,6 +23,8 @@ The isolated candidate worktree received the same source correction and rebuilt 
 Black Guard's candidate run populated 198 choices. Acolyte Blade (17947) + Dwarf Beer Shield (129838764) rendered with both items `twoHanded:false`; Glaive of Iceheart (12983301) was `true` and cleared Off Hand. Rune Priest exposed 42 choices; Me Ancestor's Ol' Staff (323/model 1233) was `twoHanded:true`, cleared Off Hand and rendered in the right hand. Both runs had no page/GraphQL errors; inspected captures are `%TEMP%\gear-preview-black-guard-onehand-shield.png`, `gear-preview-black-guard-twohand.png`, and `gear-preview-rune-priest-staff.png`.
 
 DOK item 2015494/model 4188 is Notched Chalice of Triumph. The built candidate requested its 104,848-byte GLB with HTTP 200; the GLB contains one mesh. Its authorized Wartool held-model entry gives `skeletonHeld=2` and `skeletonStowed=5`, mapped by shared renderer to `Attach_Offhand`/`Stow_Offhand`. The armoured frame obscures its small gold shape, while an unarmoured capture shows it on the crossed offhand. No placement defect was observed; exact appearance parity remains open under #16. Captures `%TEMP%\gear-preview-dok-charm-armoured.png` and `%TEMP%\gear-preview-dok-charm-unarmoured.png` were inspected. Camera unchanged.
+
+Witch Elf's source-defined dagger dual-wield path was also verified on the candidate: 153 options; Notched Stiletto of Triumph (2015493/model 3262) + Obsidian Kard of Nagash (2000051/model 7516); both authoritative metadata rows say `twoHanded:false`; there are no invalid 2H/off-hand options or page/GraphQL errors. The screenshot shows both daggers on the female model. Repeatable test: `scripts/gear-preview-verify-witch-elf-dual-wield.cjs`; capture `%TEMP%\gear-preview-witch-elf-dual-wield.png`.
 
 ### Focused weapon attachment verification — 2026-11-28
 
