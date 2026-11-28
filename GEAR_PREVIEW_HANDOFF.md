@@ -181,3 +181,9 @@ Checkpoint note (2026-11-27): documentation checkpoint `6852417` is pushed to `o
 - Generated `public/gear-preview/catalogues/v1/BLACK_ORC.json` from the authorized API: 3,873 armour, 1,507 weapons, 65 set IDs; 1,205,342 bytes; SHA-256 `8326ee27529d36b5f7de8f91366f506fdea92285ab06f9633043ceb286178044`. The client-index supplementation resolved all 12 referenced set members and explicitly records missing candidates.
 - Focused desktop parity passed: 29 armour and 378 weapon choices, selected defaults and equipped item identities matched; 0 snapshot pagination versus 37 live, no page errors. Total published/generated coverage is 13 of 24.
 - Exact next action: generate Shaman with the same one-career, one-second-throttled exporter, confirm the destination is absent, then run `node scripts/gear-preview-verify-snapshot-equivalence.cjs SHAMAN`. Keep the Slayer missing hair asset 404 documented separately; it does not change the matched equipment data, but that comparison must retain its error status.
+
+## Shaman catalogue parity — 2026-11-28
+
+- Generated `public/gear-preview/catalogues/v1/SHAMAN.json` with 4,105 armour, 763 weapons and 64 armour sets; 1,089,102 bytes; SHA-256 `0ce73b947bcb9b7ec73d8cd589714555a0c4910b87b7fc84c7126760b2daae83`. API export used the validated rate-limited one-career flow with source-index candidate/member supplements.
+- Focused desktop comparison passed: 29 armour and 44 weapon choices, selected defaults and equipped item identities matched; 0 snapshot pages versus 22 live, no page errors.
+- Fourteen of 24 career snapshots are now present. Exact next action: confirm the destination is absent, export `SQUIG_HERDER` with the validated command, then run `node scripts/gear-preview-verify-snapshot-equivalence.cjs SQUIG_HERDER`. Reuse existing catalogues, manifest and prior evidence; do not repeat source discovery.
