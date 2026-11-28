@@ -1855,7 +1855,11 @@ export const GearPreview = ({ id }: { id: number }) => {
     }
   };
   const loadSovereignSet = async (targetCareer: string, sequence = ++careerChangeSequence.current, targetGender = gender) => {
-    const result = await findArmorSets({ variables: { query: 'Sovereign', career: targetCareer as Career, first: 50 } });
+    // A fast career change can make Apollo abort this lazy query when the next
+    // career starts its own catalogue request. Treat that cancellation as a
+    // stale result instead of leaking an unhandled rejection into the page.
+    const result = await findArmorSets({ variables: { query: 'Sovereign', career: targetCareer as Career, first: 50 } }).catch(() => undefined);
+    if (!result) return false;
     if (sequence !== careerChangeSequence.current) return false;
     const targetRace = careerRace[targetCareer] ?? 2;
     const targetBodies = Object.entries(figures.bodies).filter(([, candidate]) => candidate.race === targetRace);
