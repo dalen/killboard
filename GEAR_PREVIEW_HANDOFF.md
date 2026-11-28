@@ -1,6 +1,6 @@
 # Gear Preview Technical Handoff
 
-Updated: 2026-11-28 22:26Z
+Updated: 2026-11-28 22:39Z
 
 This repository copy is the committed technical continuity source; `C:\EmissaryDev\GEAR_PREVIEW_HANDOFF.md` is its synchronized working mirror.
 
@@ -8,7 +8,7 @@ This repository copy is the committed technical continuity source; `C:\EmissaryD
 
 ## Current steering — 2026-11-28
 
-**Exact next action:** publish the current #64/#17 evidence checkpoint to `origin/codex/gear-preview`, then continue #17 with a previously unverified career's source-compatible weapon selection and rendered handedness. Marauder is verified; its 117 catalogue two-handed records are correctly filtered because Wartool's career skill mask grants no GreatWeapons. Witch Elf female eye palette endpoints now show an inspected iris colour change alongside the existing female hair and Dwarf beard/skin checks. Preserve the helmet, beard and equipment corrections; do not alter camera framing or claim full ScryTome parity. Candidate `npm test`, separate build, GitHub Actions, hardware-WebGL regressions and ordinary-route isolation remain passed at draft PR #1082 head `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. Do not merge/deploy or repeat career metadata/catalogue scans. Workload #16 remains open for broader original-client grip/animation parity.
+**Exact next action:** publish the latest #64/#17 evidence checkpoint to `origin/codex/gear-preview`, then continue #17 with another previously unverified source-compatible career or advance to the next open equipment criterion. Marauder, White Lion and Zealot now have focused rendered handedness/loadout checks; Zealot dagger+charm was visually checked from front and rear-quarter. Witch Elf female eye palette endpoints show an inspected iris change alongside the female hair and Dwarf beard/skin checks. Preserve the helmet, beard and equipment corrections; do not alter camera framing or claim full ScryTome parity. Candidate `npm test`, separate build, GitHub Actions, hardware-WebGL regressions and ordinary-route isolation remain passed at draft PR #1082 head `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. Do not merge/deploy or repeat career metadata/catalogue scans. Workload #16 remains open for broader original-client grip/animation parity.
 
 ### Sovereign set query-cost regression — 2026-11-28
 
@@ -323,3 +323,8 @@ Marauder's 1,094-row authorized weapon catalogue includes 117 metadata-backed tw
 ### 2026-11-28 White Lion weapon compatibility
 
 The authorized White Lion snapshot has 849 weapons: 724 metadata-backed two-handed and 125 one-handed. Hardware-WebGL verification through `scripts/gear-preview-verify-white-lion-loadouts.cjs` found 41 UI configurations, 32 two-handed choices, no weapon offhand pair, and two named Besieger preset great axes. The selected Greataxe of the Dead (item 129838649/model 9937) matched `twoHanded:true`; solo Obsidian Khopesh of Nagash (item 2000038/model 7284) matched `false`. Both left Off Hand Empty. Front great-axe and front/rotated one-hand captures were inspected; the axe was visibly held in hand at the rotated view. No page or GraphQL errors. Captures: `%TEMP%\gear-preview-white-lion-twohand-axe.png`, `gear-preview-white-lion-onehand-solo.png`, `gear-preview-white-lion-onehand-rotated.png`. #17 remains In Development.
+
+
+### 2026-11-28 Zealot dagger and charm compatibility
+
+Hardware-WebGL run `scripts/gear-preview-verify-zealot-loadouts.cjs` found 153 Zealot options, including 110 dagger+charm pair configurations and solo daggers; there were no invalid two-handed pairs or browser/API errors. Notched Skinflayer of Triumph (item 2015490/model 3249) matched held metadata type 12, Main Hand slot ID 10 and `twoHanded:false`. 1h fetish for zealot 2 (item 690007/model 9974) matched type 25, Off Hand slot ID 11 and `false`. Solo Obsidian Kris of Nagash (item 2000050/model 7516) matched dagger type 12, Either Hand slot ID 13 and `false`; applying it cleared Off Hand. Front/rotated captures were inspected; the rotated view shows both the dagger and charm held. Captures: `%TEMP%\gear-preview-zealot-dagger-charm-front.png`, `gear-preview-zealot-dagger-charm-rotated.png`, `gear-preview-zealot-dagger-solo.png`. #17 remains In Development.
