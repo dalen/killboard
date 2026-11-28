@@ -6,14 +6,29 @@ withGearPreviewBrowser(async (browser) => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const errors = [];
   const metadataResponses = [];
+  const besiegerResults = {};
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('response', (response) => {
     if (response.url().includes('/gear-preview/held-item-metadata.v1.json')) metadataResponses.push(response.status());
+  });
+  page.on('requestfinished', async (request) => {
+    let operations = [];
+    try {
+      const body = request.postDataJSON();
+      operations = Array.isArray(body) ? body : [body];
+    } catch { return; }
+    const operation = operations.find((entry) => entry?.operationName === 'SearchGearPreviewBesiegerWeapons');
+    if (!operation) return;
+    try {
+      const payload = await request.response()?.json();
+      besiegerResults[operation.variables?.career] = (payload?.data?.items?.nodes ?? []).map((item) => ({ id: item.id, name: item.name, slot: item.slot }));
+    } catch { besiegerResults[operation.variables?.career] = []; }
   });
   await page.goto('http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0', { waitUntil: 'domcontentloaded', timeout: 45_000 });
   await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60_000 });
   const weaponSelect = page.locator('#gear-weapon-set-choice');
   const careerSelect = page.locator('#gear-career');
+  const authoritativeMetadata = await page.evaluate(async () => (await (await fetch('/gear-preview/held-item-metadata.v1.json')).json()).items);
   await page.waitForFunction(() => document.querySelectorAll('.gear-preview__slot-select').length > 0);
   const originalCareer = await careerSelect.inputValue();
   const originalSlotLabels = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
@@ -35,8 +50,25 @@ withGearPreviewBrowser(async (browser) => {
       const select = document.querySelector('#gear-weapon-set-choice');
       return select && !select.disabled && select.options.length > 1;
     }, null, { timeout: 60_000 });
+    await page.waitForFunction(() => {
+      const status = document.querySelector('.gear-preview__dresser [role="status"]')?.textContent ?? '';
+      return status !== '' && !status.startsWith('Loading this career');
+    }, null, { timeout: 45_000 });
     const options = await weaponSelect.locator('option').evaluateAll((nodes) => nodes.map((option) => ({ label: option.textContent.trim(), value: option.value })));
     const optionLabels = options.map(({ label }) => label);
+    const selectedDefaultValue = await weaponSelect.inputValue();
+    const selectedDefaultLabel = (await weaponSelect.locator('option:checked').textContent() ?? '').trim();
+    const defaultIds = /^besieger-[A-Z_]+-(\d+)(?:-(\d+))?$/.exec(selectedDefaultValue)?.slice(1).filter(Boolean) ?? [];
+    const slotLabels = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
+    const offHandLabel = slotLabels.find((label) => label?.startsWith('Off Hand:')) ?? '';
+    const mainHandMetadata = defaultIds[0] ? authoritativeMetadata[defaultIds[0]] : undefined;
+    const offHandMetadata = defaultIds[1] ? authoritativeMetadata[defaultIds[1]] : undefined;
+    const defaultHandednessValid = defaultIds.length === 0
+      || Boolean(mainHandMetadata)
+        && (offHandMetadata
+          ? !mainHandMetadata[4] && !offHandMetadata[4] && !offHandLabel.includes('Empty')
+          : !mainHandMetadata[4] || offHandLabel.includes('Empty'));
+    if (!defaultHandednessValid) throw new Error(`${career}: automatic Besieger configuration conflicts with authoritative handedness data`);
     const validOneHandPair = options.some(({ label, value }) => /^1h ·/.test(label) && !value.endsWith(':none'));
     const invalidTwoHandPair = options.some(({ label, value }) => /^2h ·/.test(label) && !value.endsWith(':none'));
     const twoHandedSolo = options.some(({ label, value }) => /^2h ·/.test(label) && value.endsWith(':none'));
@@ -99,7 +131,7 @@ withGearPreviewBrowser(async (browser) => {
       };
       if (rangedPoseHashes.archery === rangedPoseHashes.melee) throw new Error('Shadow Warrior archery and melee rendered poses were identical');
     }
-    careerResults.push({ career, optionCount: optionLabels.length - 1, validOneHandPair, twoHandedSolo, dualWieldPair, rangedOption, invalidTwoHandPair, oneHandPairApplied: career === 'KNIGHT_OF_THE_BLAZING_SUN' && oneHandPairApplied, twoHanderClearedOffHand: career === 'KNIGHT_OF_THE_BLAZING_SUN' && twoHanderClearedOffHand, sample: optionLabels.filter((label) => /\b1h\b|\b2h\b|^Ranged ·/i.test(label)).slice(0, 6) });
+    careerResults.push({ career, optionCount: optionLabels.length - 1, selectedDefaultLabel, defaultHandednessValidated: defaultIds.length > 0 && defaultHandednessValid, besiegerSearchRows: besiegerResults[career]?.length ?? null, besiegerSample: (besiegerResults[career] ?? []).slice(0, 5), validOneHandPair, twoHandedSolo, dualWieldPair, rangedOption, invalidTwoHandPair, oneHandPairApplied: career === 'KNIGHT_OF_THE_BLAZING_SUN' && oneHandPairApplied, twoHanderClearedOffHand: career === 'KNIGHT_OF_THE_BLAZING_SUN' && twoHanderClearedOffHand, sample: optionLabels.filter((label) => /\b1h\b|\b2h\b|^Ranged ·/i.test(label)).slice(0, 6) });
   }
   await page.getByRole('button', { name: 'Restore original character' }).click();
   await page.waitForFunction((expectedCareer) => document.querySelector('#gear-career')?.value === expectedCareer, originalCareer);

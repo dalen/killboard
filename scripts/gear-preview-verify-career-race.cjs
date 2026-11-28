@@ -4,7 +4,15 @@ withGearPreviewBrowser(async (browser) => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const errors = [];
   const heldRequests = [];
+  let releaseMetadata = () => {};
+  let metadataRouteIntercepted = false;
+  const metadataPending = new Promise((resolve) => { releaseMetadata = resolve; });
   page.on('pageerror', (error) => errors.push(error.message));
+  await page.route('**/gear-preview/held-item-metadata.v1.json', async (route) => {
+    metadataRouteIntercepted = true;
+    await metadataPending;
+    return route.continue();
+  });
   await page.goto('http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0', { waitUntil: 'domcontentloaded', timeout: 45_000 });
   await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60_000 });
   await page.waitForFunction(() => document.querySelectorAll('.gear-preview__slot-select').length > 0);
@@ -30,6 +38,11 @@ withGearPreviewBrowser(async (browser) => {
     const holdDeadline = Date.now() + 20_000;
     while (!heldRequests.length && Date.now() < holdDeadline) await page.waitForTimeout(100);
     if (!heldRequests.length) throw new Error('No Ironbreaker set request was intercepted for the delayed-response check');
+    if (!metadataRouteIntercepted) throw new Error('Held-item metadata was not delayed before the first career switch');
+    releaseMetadata();
+    const weaponHoldDeadline = Date.now() + 20_000;
+    while (!heldRequests.some(({ operationName }) => operationName === 'SearchGearPreviewBesiegerWeapons') && Date.now() < weaponHoldDeadline) await page.waitForTimeout(100);
+    if (!heldRequests.some(({ operationName }) => operationName === 'SearchGearPreviewBesiegerWeapons')) throw new Error('Besieger weapon search did not resume after authoritative metadata became available');
 
     await career.selectOption('SHADOW_WARRIOR');
     await page.waitForFunction(() => document.querySelector('#gear-career')?.value === 'SHADOW_WARRIOR');
@@ -49,6 +62,7 @@ withGearPreviewBrowser(async (browser) => {
     const finalStatus = await page.locator('.gear-preview__dresser [role="status"]').textContent();
     const result = {
       delayedOperations: heldRequests.map(({ operationName }) => operationName),
+      metadataWasDelayed: metadataRouteIntercepted,
       selectedCareer: await career.inputValue(),
       rangedConfigurationAvailable: finalLabels.some((label) => label.startsWith('Ranged ·')),
       staleWeaponOptionsApplied: JSON.stringify(finalLabels) !== JSON.stringify(shadowWarriorLabels),
@@ -99,6 +113,7 @@ withGearPreviewBrowser(async (browser) => {
     await page.locator('.gear-preview__scene-viewport canvas').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-career-race-witch-elf.png' });
     console.log(JSON.stringify({ shadowWarriorRace: result, witchElfRace: witchElfResult }, null, 2));
   } finally {
+    releaseMetadata();
     heldRequests.forEach(({ release }) => release());
   }
 }).catch((error) => { console.error(error); process.exitCode = 1; });

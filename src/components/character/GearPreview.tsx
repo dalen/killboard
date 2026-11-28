@@ -1086,6 +1086,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [weaponCatalogItems, setWeaponCatalogItems] = useState<GearSetCatalogItem[]>([]);
   const [heldItemMetadata, setHeldItemMetadata] = useState<Record<string, HeldItemMetadata>>();
   const [heldItemMetadataError, setHeldItemMetadataError] = useState(false);
+  const heldItemMetadataRequest = useRef<Promise<Record<string, HeldItemMetadata>> | null>(null);
   const weaponConfigurationCache = useRef<{ career: string; rows: GearSetCatalogItem[]; race: number; body: string | undefined; figures: FiguresIndex | undefined; heldModels: HeldModelIndex | undefined; animationMatrix: string | undefined; heldItemMetadata: Record<string, HeldItemMetadata> | undefined; options: CompatibleGearSet[] } | null>(null);
   const [weaponPresetCareer, setWeaponPresetCareer] = useState('');
   const [weaponPresetOptions, setWeaponPresetOptions] = useState<CompatibleGearSet[]>([]);
@@ -1093,7 +1094,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [weaponCatalogState, setWeaponCatalogState] = useState<'idle' | 'loading' | 'ready' | 'empty' | 'error'>('idle');
   useEffect(() => {
     let active = true;
-    fetch('/gear-preview/held-item-metadata.v1.json')
+    const request = fetch('/gear-preview/held-item-metadata.v1.json')
       .then((response) => {
         if (!response.ok) throw new Error(`Held-item metadata request failed (${response.status})`);
         return response.json() as Promise<{ schemaVersion?: number; items?: unknown }>;
@@ -1103,8 +1104,10 @@ export const GearPreview = ({ id }: { id: number }) => {
         const entries = Object.entries(payload.items);
         if (!entries.every(([, tuple]) => Array.isArray(tuple) && tuple.length === 5
           && tuple.slice(0, 4).every(Number.isSafeInteger) && typeof tuple[4] === 'boolean')) throw new Error('Held-item metadata contains an invalid record');
-        if (active) setHeldItemMetadata(payload.items as Record<string, HeldItemMetadata>);
-      })
+        return payload.items as Record<string, HeldItemMetadata>;
+      });
+    heldItemMetadataRequest.current = request;
+    request.then((items) => { if (active) setHeldItemMetadata(items); })
       .catch(() => { if (active) setHeldItemMetadataError(true); });
     return () => { active = false; };
   }, []);
@@ -1882,6 +1885,14 @@ export const GearPreview = ({ id }: { id: number }) => {
   };
   const loadBesiegerWeapons = async (targetCareer: string, targetGender: number, sequence: number, applyToPreview = true) => {
     setWeaponCatalogState('loading');
+    const authoritativeMetadata = heldItemMetadata ?? await heldItemMetadataRequest.current?.catch(() => undefined);
+    if (sequence !== careerChangeSequence.current) return false;
+    if (!authoritativeMetadata) {
+      setWeaponCatalogState('error');
+      setWeaponPresetCareer(targetCareer);
+      setWeaponPresetOptions([]);
+      return false;
+    }
     let items: GearItem[];
     const cacheKey = `gear-preview:besieger-weapons:v1:${targetCareer}`;
     try {
@@ -1911,22 +1922,21 @@ export const GearPreview = ({ id }: { id: number }) => {
       ?? targetBodies.find(([, candidate]) => candidate.gender === 1)?.[0]
       ?? targetBodies[0]?.[0];
     items = items.filter((item) => heldSlots.some((slot) => isGearItemCompatible(item, slot, targetCareer, targetRace, targetBody, figures, heldModels)));
-    const mainCandidates = items.filter((item) => item.slot === EquipSlot.MainHand || item.slot === EquipSlot.EitherHand);
-    const offCandidates = items.filter((item) => item.slot === EquipSlot.OffHand || item.slot === EquipSlot.EitherHand);
+    const careerLineId = Number(careerAssetId[targetCareer]) || 0;
+    const matchesHeldMetadata = (item: GearItem, slots: readonly EquipSlot[], twoHanded?: boolean) =>
+      heldItemMatchesWeaponKind(authoritativeMetadata[item.id], careerLineId, item.slot, slots, twoHanded);
+    const mainCandidates = items.filter((item) => matchesHeldMetadata(item, [EquipSlot.MainHand, EquipSlot.EitherHand], false));
+    const twoHandedCandidates = items.filter((item) => matchesHeldMetadata(item, [EquipSlot.MainHand, EquipSlot.EitherHand], true));
+    const offCandidates = items.filter((item) => matchesHeldMetadata(item, [EquipSlot.OffHand, EquipSlot.EitherHand], false));
     const kindOf = (item: GearItem | undefined) => item?.modelId == null ? 0 : heldModels.models[item.modelId]?.animMatrixId ?? 0;
-    const twoHandStances = new Set(['ga', 'gs', 'st', 'po', 'ar', 'ri', 'th']);
-    const soloStance = (item: GearItem) => getWeaponStance(animMatrixCsv, kindOf(item), 0) ?? 'un';
-    const isTwoHanded = (item: GearItem) => twoHandStances.has(soloStance(item))
-      || (item.modelId != null && /(?:^|_)2H(?:_|$)/i.test(heldModels.models[item.modelId]?.nifName ?? ''));
-    const pairs = mainCandidates.filter((main) => !isTwoHanded(main)).flatMap((main) => offCandidates
-      .filter((off) => off.id !== main.id && !isTwoHanded(off) && getWeaponStance(animMatrixCsv, kindOf(main), kindOf(off)) != null && getWeaponStance(animMatrixCsv, kindOf(main), kindOf(off)) !== 'un')
+    const pairs = mainCandidates.flatMap((main) => offCandidates
+      .filter((off) => off.id !== main.id && getWeaponStance(animMatrixCsv, kindOf(main), kindOf(off)) != null && getWeaponStance(animMatrixCsv, kindOf(main), kindOf(off)) !== 'un')
       .map((off) => ({ main, off })));
     pairs.sort((a, b) => {
       const shield = (item: GearItem) => item.modelId != null && heldModels.models[item.modelId]?.shield ? 1 : 0;
-      const oneHanded = (item: GearItem) => isTwoHanded(item) ? 0 : 1;
-      return (shield(b.off) - shield(a.off)) || (oneHanded(b.main) - oneHanded(a.main));
+      return shield(b.off) - shield(a.off);
     });
-    const ranged = items.find((item) => item.slot === EquipSlot.RangedWeapon);
+    const ranged = items.find((item) => matchesHeldMetadata(item, [EquipSlot.RangedWeapon]));
     const configs: CompatibleGearSet[] = [];
     const seen = new Set<string>();
     for (const pair of pairs) {
@@ -1935,11 +1945,11 @@ export const GearPreview = ({ id }: { id: number }) => {
       seen.add(id);
       const mainLabel = pair.main.name.replace(/^Besieger(?:'s)?\s*/i, '').trim();
       const offLabel = pair.off.name.replace(/^Besieger(?:'s)?\s*/i, '').trim();
-      configs.push({ id, name: `Besieger · ${isTwoHanded(pair.main) ? '2h' : '1h'} ${mainLabel} + ${offLabel}`, level: 0, items: [
+      configs.push({ id, name: `Besieger · 1h ${mainLabel} + ${offLabel}`, level: 0, items: [
         { item: pair.main, slot: EquipSlot.MainHand }, { item: pair.off, slot: EquipSlot.OffHand }, ...(ranged ? [{ item: ranged, slot: EquipSlot.RangedWeapon }] : []),
       ] });
     }
-    for (const main of mainCandidates.filter(isTwoHanded)) {
+    for (const main of twoHandedCandidates) {
       const id = `besieger-${targetCareer}-${main.id}`;
       if (seen.has(id)) continue;
       seen.add(id);
@@ -1948,7 +1958,7 @@ export const GearPreview = ({ id }: { id: number }) => {
         { item: main, slot: EquipSlot.MainHand }, ...(ranged ? [{ item: ranged, slot: EquipSlot.RangedWeapon }] : []),
       ] });
     }
-    const fallbackMain = pairs[0]?.main ?? mainCandidates.find((item) => !isTwoHanded(item)) ?? mainCandidates[0];
+    const fallbackMain = pairs[0]?.main ?? mainCandidates[0];
     if (!configs.length && fallbackMain) configs.push({ id: `besieger-${targetCareer}-${fallbackMain.id}`, name: `Besieger · ${fallbackMain.name}`, level: 0, items: [
       { item: fallbackMain, slot: EquipSlot.MainHand }, ...(ranged ? [{ item: ranged, slot: EquipSlot.RangedWeapon }] : []),
     ] });
