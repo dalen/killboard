@@ -33,6 +33,13 @@ Verified locally against a production Vite build:
 - Headless hardware-WebGL browser: opened the direct route and refreshed it; the
   populated character render, shared Killboard navigation, in-progress label and
   route-level robots metadata were present with no page errors or failed requests.
+- Focused hardware-WebGL career/loadout regression: Warrior Priest loads its default
+  Sovereign set, the default-set button reapplies it, and authoritative held-item
+  metadata validates a 1H hammer+shield and a standalone 2H hammer that clears Off
+  Hand. Swordmaster career switching populates the Sovereign armour selection and
+  career equipment choices. No page or GraphQL errors. The set search now retrieves
+  membership IDs and hydrates only the chosen set, avoiding the API's maximum-field-
+  cost rejection caused by nested rich item fragments.
 - Ordinary character page made no preview chunk, preview data, model-asset or
   Gear Preview GraphQL requests. It loaded only three Warhammer skin images already
   referenced by Dalen's shared Killboard UI.
