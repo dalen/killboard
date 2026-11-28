@@ -193,3 +193,9 @@ Checkpoint note (2026-11-27): documentation checkpoint `6852417` is pushed to `o
 - Generated `public/gear-preview/catalogues/v1/SQUIG_HERDER.json`: 3,767 armour, 873 weapons, 60 armour set IDs; 1,068,336 bytes; SHA-256 `3448e1c831d2005e658b9ce5efd445ca245cabb438c31e49d3bc1efb17be757f`. The authorized one-career exporter compiled its complete source-index supplements.
 - Focused desktop parity passed: 29 armour and 78 weapon choices, selector defaults and equipped item identities matched; 0 snapshot requests versus 24 live pages, no page errors.
 - Fifteen of 24 career snapshots are now present. Exact next action: verify the destination does not exist, generate `WITCH_HUNTER`, then run `node scripts/gear-preview-verify-snapshot-equivalence.cjs WITCH_HUNTER`. Continue source-index completeness and focused UI checks; keep all previously verified records and the separate Slayer missing-hair evidence intact.
+
+## Witch Hunter catalogue parity — 2026-11-28
+
+- Generated `public/gear-preview/catalogues/v1/WITCH_HUNTER.json`: 3,877 armour, 1,191 weapons, 60 armour sets; 1,157,603 bytes; SHA-256 `388f93b34bd23ce8086a0efa579df04ac00e6e8215ceff70a63837c188322738`. Export used authorized API records plus complete client-index candidate and set-member supplements.
+- Focused desktop comparison passed: 29 armour and 324 weapon choices, selected defaults and equipped item identities matched; 0 snapshot requests versus 30 live pages, no page errors.
+- Sixteen of 24 career snapshots are present. Exact next action: confirm there is no existing destination, generate `KNIGHT_OF_THE_BLAZING_SUN`, and run its focused snapshot/live comparison. Continue one career at a time; preserve all published files and prior parity evidence.
