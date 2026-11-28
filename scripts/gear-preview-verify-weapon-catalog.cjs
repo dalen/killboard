@@ -1,4 +1,6 @@
 const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
+const fs = require('node:fs');
+const crypto = require('node:crypto');
 
 withGearPreviewBrowser(async (browser) => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
@@ -15,6 +17,8 @@ withGearPreviewBrowser(async (browser) => {
   const careerResults = [];
   let oneHandPairApplied = false;
   let twoHanderClearedOffHand = false;
+  let rangedSetApplied = false;
+  let rangedPoseHashes = {};
   for (const [career, expected] of [
     ['KNIGHT_OF_THE_BLAZING_SUN', { pair: true, twoHanded: true }],
     ['IRON_BREAKER', { pair: true, twoHanded: true }],
@@ -54,9 +58,38 @@ withGearPreviewBrowser(async (browser) => {
       await waitForHandSlots(true);
       twoHanderClearedOffHand = true;
     }
+    if (career === 'SHADOW_WARRIOR') {
+      const ranged = options.find(({ label }) => /^Ranged ·/.test(label));
+      await weaponSelect.selectOption(ranged.value);
+      await page.waitForFunction(() => [...document.querySelectorAll('.gear-preview__slot-select')]
+        .some((button) => button.getAttribute('aria-label')?.startsWith('Ranged:') && !button.getAttribute('aria-label')?.includes('Empty')), null, { timeout: 30_000 });
+      rangedSetApplied = true;
+      const stanceSelect = page.locator('#gear-stance');
+      if (!(await stanceSelect.isVisible())) {
+        await page.locator('details.gear-preview__dresser-section').filter({ hasText: 'Backdrop and view' }).locator('summary').click();
+      }
+      await page.waitForFunction(() => {
+        const select = document.querySelector('#gear-stance');
+        return select && !select.disabled;
+      }, null, { timeout: 30_000 });
+      const stanceValues = await stanceSelect.locator('option').evaluateAll((nodes) => nodes.map((option) => option.value));
+      if (!stanceValues.includes('ar') || !stanceValues.includes('hw')) throw new Error(`Shadow Warrior lacks expected ar/hw stance options: ${stanceValues.join(',')}`);
+      const canvas = page.locator('.gear-preview__scene-viewport canvas');
+      await stanceSelect.selectOption('ar');
+      await page.waitForTimeout(1200);
+      const archery = await canvas.screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-weapon-shadow-warrior-archery.png' });
+      await stanceSelect.selectOption('hw');
+      await page.waitForTimeout(1200);
+      const melee = await canvas.screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-weapon-shadow-warrior-melee.png' });
+      rangedPoseHashes = {
+        archery: crypto.createHash('sha256').update(archery).digest('hex'),
+        melee: crypto.createHash('sha256').update(melee).digest('hex'),
+      };
+      if (rangedPoseHashes.archery === rangedPoseHashes.melee) throw new Error('Shadow Warrior archery and melee rendered poses were identical');
+    }
     careerResults.push({ career, optionCount: optionLabels.length - 1, validOneHandPair, twoHandedSolo, dualWieldPair, rangedOption, invalidTwoHandPair, oneHandPairApplied: career === 'KNIGHT_OF_THE_BLAZING_SUN' && oneHandPairApplied, twoHanderClearedOffHand: career === 'KNIGHT_OF_THE_BLAZING_SUN' && twoHanderClearedOffHand, sample: optionLabels.filter((label) => /\b1h\b|\b2h\b|^Ranged ·/i.test(label)).slice(0, 6) });
   }
   if (metadataResponses.at(-1) !== 200) throw new Error(`Held item metadata response was ${metadataResponses.at(-1) ?? 'not observed'}`);
   if (errors.length) throw new Error(`Page errors: ${errors.join('; ')}`);
-  console.log(JSON.stringify({ metadataStatus: metadataResponses.at(-1), careerResults, pageErrors: errors }, null, 2));
+  console.log(JSON.stringify({ metadataStatus: metadataResponses.at(-1), careerResults, rangedSetApplied, rangedPoseHashes, pageErrors: errors }, null, 2));
 }).catch((error) => { console.error(error); process.exitCode = 1; });
