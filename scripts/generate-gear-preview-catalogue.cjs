@@ -17,6 +17,7 @@ function compileCatalogue(input) {
     const unique = new Map(), setDefinitions = new Map();
     for (const raw of rows) {
       require(raw && isId(raw.id) && typeof raw.name === 'string' && slots.has(raw.slot), 'Invalid item identity or slot');
+      if (slots === weaponSlots) require(typeof raw.type === 'string' && raw.type.length > 0, 'Missing weapon type: ' + raw.id);
       require(raw.modelId === null || (Number.isInteger(raw.modelId) && raw.modelId >= 0), 'Invalid modelId: ' + raw.id);
       require(Array.isArray(raw.careerRestriction) && raw.careerRestriction.every(c => careers.has(c)), 'Invalid career restrictions: ' + raw.id);
       require(!raw.careerRestriction.length || raw.careerRestriction.includes(input.career), 'Incompatible career: ' + raw.id);
@@ -34,7 +35,7 @@ function compileCatalogue(input) {
         require(!setDefinitions.has(s.id) || setDefinitions.get(s.id) === signature, 'Conflicting set membership: ' + s.id);
         setDefinitions.set(s.id, signature);
       }
-      const row = {id:raw.id,name:raw.name,slot:raw.slot,modelId:raw.modelId,levelRequirement:raw.levelRequirement??null,itemLevel:raw.itemLevel??null,careerRestriction:[...new Set(raw.careerRestriction)].sort(),raceRestriction:[...new Set(raw.raceRestriction)].sort(),itemSet};
+      const row = {id:raw.id,name:raw.name,type:raw.type??null,slot:raw.slot,modelId:raw.modelId,levelRequirement:raw.levelRequirement??null,itemLevel:raw.itemLevel??null,careerRestriction:[...new Set(raw.careerRestriction)].sort(),raceRestriction:[...new Set(raw.raceRestriction)].sort(),itemSet};
       require(!unique.has(row.id) || JSON.stringify(unique.get(row.id)) === JSON.stringify(row), 'Conflicting duplicate item: ' + row.id);
       if (!unique.has(row.id)) unique.set(row.id,row);
     }
@@ -48,7 +49,7 @@ function compileCatalogue(input) {
 }
 function selfTest() {
   const base={id:'1',name:'Fixture body',slot:'BODY',modelId:123,levelRequirement:10,itemLevel:10,careerRestriction:['IRON_BREAKER'],raceRestriction:[],itemSet:{id:'S',name:'Fixture sparse set',level:10,items:[{id:'1'},{id:'2'},{id:'3'}]}};
-  const input={career:'IRON_BREAKER',source:'authorised-export',sourceRevision:'fixture',generatedAt:'2026-01-01T00:00:00Z',complete:true,armor:[base,{...base,id:'2',slot:'BOOTS'},{...base,id:'3',slot:'BELT',modelId:null},base],weapons:[{...base,id:'4',name:'Fixture ranged',slot:'RANGED_WEAPON',itemSet:null}]};
+  const input={career:'IRON_BREAKER',source:'authorised-export',sourceRevision:'fixture',generatedAt:'2026-01-01T00:00:00Z',complete:true,armor:[base,{...base,id:'2',slot:'BOOTS'},{...base,id:'3',slot:'BELT',modelId:null},base],weapons:[{...base,id:'4',name:'Fixture ranged',type:'BOW',slot:'RANGED_WEAPON',itemSet:null}]};
   const out=compileCatalogue(input);
   let checks=0;
   function assert(ok){if(!ok)throw new Error('Self-test assertion '+(checks+1)+' failed');checks++;}
@@ -56,6 +57,7 @@ function selfTest() {
   assert(out.armor.length===3 && out.counts.armorSets===1);
   assert(out.armor[2].modelId===null);
   assert(out.weapons[0].slot==='RANGED_WEAPON');
+  assert(out.weapons[0].type==='BOW');
   assert(out.armor[0].itemSet.items.length===3);
   assert(JSON.stringify(out)===JSON.stringify(compileCatalogue(input)));
   rejects({...input,complete:false});
@@ -75,9 +77,14 @@ const { setTimeout: sleep } = require('node:timers/promises');
 const ENDPOINT = 'https://production-api.waremu.com/graphql';
 const ARMOR = ['BACK','BELT','BODY','BOOTS','GLOVES','HELM','SHOULDER'];
 const WEAPONS = ['MAIN_HAND','OFF_HAND','EITHER_HAND','RANGED_WEAPON'];
+// The authorized public-catalogue census observed at least 3,850 armor and 764
+// held-item rows for a playable career. Treat much smaller "complete" streams
+// as an upstream/filter anomaly rather than publishing a silently truncated file.
+const MIN_ARMOR_ROWS = 3000;
+const MIN_WEAPON_ROWS = 500;
 const QUERY = `query GearPreviewCatalogueExport($slots:[EquipSlot!]!,$career:Career!,$first:Int!,$after:String) {
   items(where:{slot:{in:$slots}},usableByCareer:$career,first:$first,after:$after) {
-    nodes { id name slot modelId levelRequirement itemLevel careerRestriction raceRestriction itemSet { id name level items { id } } }
+    nodes { id name type slot modelId levelRequirement itemLevel careerRestriction raceRestriction itemSet { id name level items { id } } }
     pageInfo { hasNextPage endCursor }
   }
 }`;
@@ -108,6 +115,7 @@ async function capture(career, revision) {
   }
   const armor=await stream(ARMOR);
   const weapons=await stream(WEAPONS);
+  if(armor.length<MIN_ARMOR_ROWS||weapons.length<MIN_WEAPON_ROWS) throw new Error('Suspiciously small '+career+' catalogue ('+armor.length+' armor, '+weapons.length+' weapons); no snapshot was written');
   return {career,sourceRevision:revision,source:'killboard-api',generatedAt:new Date().toISOString(),complete:true,armor,weapons};
 }
 async function main() {

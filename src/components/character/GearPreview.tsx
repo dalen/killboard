@@ -154,6 +154,17 @@ type GearCharacterSearchData = { characters: { nodes?: Array<{ id: string; name:
 type GearSetSearchData = { items: { nodes: GearItem[] } };
 type GearBesiegerSearchData = { items: { nodes: GearItem[] } };
 type GearSetCatalogItem = Pick<GearItem, 'id' | 'name' | 'type' | 'slot' | 'modelId' | 'levelRequirement' | 'itemLevel' | 'careerRestriction' | 'raceRestriction'> & { itemSet?: { id: string; name: string; level: number; items: { id: string }[] } | null };
+type CareerCatalogueSnapshot = {
+  schemaVersion: 1;
+  source: string;
+  sourceRevision: string;
+  generatedAt: string;
+  career: string;
+  complete: true;
+  counts: { armor: number; weapons: number; armorSets: number };
+  armor: GearSetCatalogItem[];
+  weapons: GearSetCatalogItem[];
+};
 type ClientArmourIndex = {
   schemaVersion: number;
   sourceRevision: string;
@@ -166,6 +177,22 @@ type IndexedArmourCatalog = {
   unresolvedCandidateIds: string[];
   unresolvedMemberIds: Array<{ id: string; name: string; itemIds: string[] }>;
   incompatibleSets: Array<{ id: string; name: string; itemIds: string[] }>;
+};
+const isCareerCatalogueSnapshot = (value: unknown, career: string): value is CareerCatalogueSnapshot => {
+  if (!value || typeof value !== 'object') return false;
+  const snapshot = value as Partial<CareerCatalogueSnapshot>;
+  const validRows = (rows: unknown, weaponRows: boolean): rows is GearSetCatalogItem[] => Array.isArray(rows) && rows.every((row) =>
+    !!row && typeof row === 'object' && typeof row.id === 'string' && typeof row.name === 'string'
+      && typeof row.slot === 'string' && (row.modelId === null || Number.isSafeInteger(row.modelId))
+      && (!weaponRows || typeof row.type === 'string')
+      && Array.isArray(row.careerRestriction) && Array.isArray(row.raceRestriction)
+      && (row.itemSet == null || typeof row.itemSet.id === 'string' && Array.isArray(row.itemSet.items)));
+  return snapshot.schemaVersion === 1 && typeof snapshot.source === 'string' && snapshot.source.length > 0
+    && typeof snapshot.sourceRevision === 'string' && snapshot.sourceRevision.length > 0
+    && typeof snapshot.generatedAt === 'string' && Number.isFinite(Date.parse(snapshot.generatedAt))
+    && snapshot.career === career && snapshot.complete === true && validRows(snapshot.armor, false) && validRows(snapshot.weapons, true)
+    && snapshot.counts?.armor === snapshot.armor.length && snapshot.counts?.weapons === snapshot.weapons.length
+    && Number.isSafeInteger(snapshot.counts?.armorSets);
 };
 const armourCatalogueNote = (
   unresolvedIds: string[],
@@ -1448,10 +1475,19 @@ export const GearPreview = ({ id }: { id: number }) => {
       if (clientArmourIndex?.schemaVersion !== 1 || !clientArmourIndex.sourceRevision) throw new Error('The authorized Old World Armory index is missing or unsupported');
       const indexedCareer = clientArmourIndex.careers[career];
       if (!indexedCareer || !Array.isArray(indexedCareer.sets)) throw new Error(`No authorized armour index exists for ${career}`);
-      const cacheKey = `gear-preview:career-set-catalog:v6:${clientArmourIndex.sourceRevision}:${career}`;
+      const cacheKey = `gear-preview:career-set-catalog:v7:${clientArmourIndex.sourceRevision}:${career}`;
       let unresolvedArmourCandidateIds: string[] = [];
       let unresolvedArmourSets: IndexedArmourCatalog['unresolvedMemberIds'] = [];
       let incompatibleArmourSets: IndexedArmourCatalog['incompatibleSets'] = [];
+      let sourceSnapshot: CareerCatalogueSnapshot | undefined;
+      let snapshotResponse: Response | undefined;
+      try { snapshotResponse = await fetch(`/gear-preview/catalogues/v1/${career}.json`, { cache: 'force-cache' }); }
+      catch { /* A temporarily unavailable snapshot falls back to the existing live catalogue path. */ }
+      if (snapshotResponse?.ok && snapshotResponse.headers.get('content-type')?.includes('application/json')) {
+        const snapshotPayload: unknown = await snapshotResponse.json();
+        if (!isCareerCatalogueSnapshot(snapshotPayload, career)) throw new Error(`The ${career} equipment snapshot is incomplete or invalid`);
+        sourceSnapshot = snapshotPayload;
+      }
       try {
         const cached = sessionStorage.getItem(cacheKey);
         if (cached) {
@@ -1460,7 +1496,7 @@ export const GearPreview = ({ id }: { id: number }) => {
             unresolvedArmourCandidateIds?: string[]; unresolvedMemberIds?: IndexedArmourCatalog['unresolvedMemberIds'];
             incompatibleArmourSets?: IndexedArmourCatalog['incompatibleSets'];
           };
-          if (Array.isArray(parsed.armor) && Array.isArray(parsed.weapons)
+          if (!sourceSnapshot && Array.isArray(parsed.armor) && Array.isArray(parsed.weapons)
             && [...parsed.armor, ...parsed.weapons].every((item) => typeof item.id === 'string' && (item.itemSet == null || typeof item.itemSet.id === 'string'))) {
             unresolvedArmourCandidateIds = parsed.unresolvedArmourCandidateIds ?? [];
             unresolvedArmourSets = parsed.unresolvedMemberIds ?? [];
@@ -1486,41 +1522,55 @@ export const GearPreview = ({ id }: { id: number }) => {
       setWeaponCatalogState('loading');
       setArmourCatalogueNotice('');
       setEquipmentMessage(`Loading armour and weapon sets usable by ${careerLabels[career as Career] ?? career}…`);
-      const loadArmourCatalogFromIndex = async () => {
+      const loadArmourCatalogFromIndex = async (snapshot?: CareerCatalogueSnapshot) => {
         if (!figures || !heldModels) throw new Error('Character compatibility data is unavailable');
         if (indexedCareer.sets.some((set) => !Array.isArray(set.itemIds))) throw new Error('Authorized armour index contains an invalid set');
         const ids = [...new Set(indexedCareer.sets.flatMap((set) => set.itemIds))];
         if (!ids.length) throw new Error('Authorized armour index contains no item IDs');
         const rows: GearSetCatalogItem[] = [];
         const unresolvedIds = new Set<string>();
-        for (let offset = 0; offset < ids.length; offset += 50) {
-          const batch = ids.slice(offset, offset + 50);
-          const result = await apollo.query<GearClientArmourItemsData>({
-            query: CLIENT_ARMOR_CATALOG_ITEMS,
-            variables: { ids: batch, first: 50 },
-            fetchPolicy: 'network-only',
-          });
-          if (!isCurrent()) return null;
-          if (!result.data) throw new Error('Authorized armour item query returned no data');
-          const returned = new Map(result.data.items.nodes.map((item) => [item.id, item]));
-          for (const itemId of batch) if (!returned.has(itemId)) unresolvedIds.add(itemId);
-          rows.push(...returned.values());
+        if (snapshot) {
+          const snapshotById = new Map(snapshot.armor.map((item) => [item.id, item]));
+          for (const itemId of ids) {
+            const item = snapshotById.get(itemId);
+            if (item) rows.push(item);
+            else unresolvedIds.add(itemId);
+          }
+        } else {
+          for (let offset = 0; offset < ids.length; offset += 50) {
+            const batch = ids.slice(offset, offset + 50);
+            const result = await apollo.query<GearClientArmourItemsData>({
+              query: CLIENT_ARMOR_CATALOG_ITEMS,
+              variables: { ids: batch, first: 50 },
+              fetchPolicy: 'network-only',
+            });
+            if (!isCurrent()) return null;
+            if (!result.data) throw new Error('Authorized armour item query returned no data');
+            const returned = new Map(result.data.items.nodes.map((item) => [item.id, item]));
+            for (const itemId of batch) if (!returned.has(itemId)) unresolvedIds.add(itemId);
+            rows.push(...returned.values());
+          }
         }
         const returnedIds = new Set(rows.map((item) => item.id));
         const queriedIds = new Set(ids);
         const relatedMemberIds = [...new Set(rows.flatMap((item) => item.itemSet?.items.map((member) => member.id) ?? []))]
           .filter((id) => !returnedIds.has(id) && !queriedIds.has(id));
-        for (let offset = 0; offset < relatedMemberIds.length; offset += 50) {
-          const batch = relatedMemberIds.slice(offset, offset + 50);
-          const result = await apollo.query<GearClientArmourItemsData>({
-            query: CLIENT_ARMOR_CATALOG_ITEMS,
-            variables: { ids: batch, first: 50 },
-            fetchPolicy: 'network-only',
-          });
-          if (!isCurrent()) return null;
-          if (!result.data) throw new Error('Related equipment member query returned no data');
-          const returned = new Map(result.data.items.nodes.map((item) => [item.id, item]));
-          rows.push(...returned.values());
+        if (snapshot) {
+          const relatedIds = new Set(relatedMemberIds);
+          rows.push(...snapshot.armor.filter((item) => relatedIds.has(item.id)));
+        } else {
+          for (let offset = 0; offset < relatedMemberIds.length; offset += 50) {
+            const batch = relatedMemberIds.slice(offset, offset + 50);
+            const result = await apollo.query<GearClientArmourItemsData>({
+              query: CLIENT_ARMOR_CATALOG_ITEMS,
+              variables: { ids: batch, first: 50 },
+              fetchPolicy: 'network-only',
+            });
+            if (!isCurrent()) return null;
+            if (!result.data) throw new Error('Related equipment member query returned no data');
+            const returned = new Map(result.data.items.nodes.map((item) => [item.id, item]));
+            rows.push(...returned.values());
+          }
         }
         const byId = new Map(rows.map((item) => [item.id, item]));
         const apiSets = new Map<string, { name: string; missingIds: Set<string>; incompatibleIds: Set<string> }>();
@@ -1549,7 +1599,8 @@ export const GearPreview = ({ id }: { id: number }) => {
           incompatibleSets,
         } satisfies IndexedArmourCatalog;
       };
-      const loadWeaponSlotCatalog = async () => {
+      const loadWeaponSlotCatalog = async (snapshot?: CareerCatalogueSnapshot) => {
+        if (snapshot) return snapshot.weapons;
         const targetSlots = [...heldSlots, EquipSlot.EitherHand];
         const rows: GearSetCatalogItem[] = [];
         let cursor: string | null = null;
@@ -1573,8 +1624,8 @@ export const GearPreview = ({ id }: { id: number }) => {
         return rows;
       };
       const [armorResult, weaponResult] = await Promise.allSettled([
-        loadArmourCatalogFromIndex(),
-        loadWeaponSlotCatalog(),
+        loadArmourCatalogFromIndex(sourceSnapshot),
+        loadWeaponSlotCatalog(sourceSnapshot),
       ]);
       if (!isCurrent()) return;
       const armorCatalog = armorResult.status === 'fulfilled' ? armorResult.value : null;
@@ -1969,7 +2020,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     }
     setWeaponPresetCareer(targetCareer); setWeaponPresetOptions(configs);
     const selected = configs[0];
-    if (applyToPreview && targetCareer === previewCareer && sequence === careerChangeSequence.current) {
+    if (applyToPreview && sequence === careerChangeSequence.current) {
       applyGearSet(selected, heldSlots);
       setSelectedWeaponSet(selected.id);
       setEquipmentMessage(`Loaded the compatible Besieger weapon configuration (${selected.items.length} weapons).`);
