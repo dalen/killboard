@@ -13,6 +13,8 @@ withGearPreviewBrowser(async (browser) => {
   const weaponSelect = page.locator('#gear-weapon-set-choice');
   const careerSelect = page.locator('#gear-career');
   const careerResults = [];
+  let oneHandPairApplied = false;
+  let twoHanderClearedOffHand = false;
   for (const [career, expected] of [
     ['KNIGHT_OF_THE_BLAZING_SUN', { pair: true, twoHanded: true }],
     ['IRON_BREAKER', { pair: true, twoHanded: true }],
@@ -36,7 +38,23 @@ withGearPreviewBrowser(async (browser) => {
     if (expected.dualWield && !dualWieldPair) throw new Error(`${career}: no valid dual-wield configuration was exposed`);
     if (expected.ranged && !rangedOption) throw new Error(`${career}: no ranged configuration was exposed`);
     if (invalidTwoHandPair) throw new Error(`${career}: a two-handed weapon was paired with an off-hand item`);
-    careerResults.push({ career, optionCount: optionLabels.length - 1, validOneHandPair, twoHandedSolo, dualWieldPair, rangedOption, invalidTwoHandPair, sample: optionLabels.filter((label) => /\b1h\b|\b2h\b|^Ranged ·/i.test(label)).slice(0, 6) });
+    if (career === 'KNIGHT_OF_THE_BLAZING_SUN') {
+      const oneHandPair = options.find(({ label, value }) => /^1h ·/.test(label) && !value.endsWith(':none'));
+      const twoHandSoloOption = options.find(({ label, value }) => /^2h ·/.test(label) && value.endsWith(':none'));
+      const waitForHandSlots = (offHandEmpty) => page.waitForFunction((expectEmpty) => {
+        const buttons = [...document.querySelectorAll('.gear-preview__slot-select')];
+        const main = buttons.find((button) => button.getAttribute('aria-label')?.startsWith('Main Hand:'))?.getAttribute('aria-label') ?? '';
+        const off = buttons.find((button) => button.getAttribute('aria-label')?.startsWith('Off Hand:'))?.getAttribute('aria-label') ?? '';
+        return Boolean(main && off && !main.includes('Empty') && (expectEmpty ? off.includes('Empty') : !off.includes('Empty')));
+      }, offHandEmpty, { timeout: 30_000 });
+      await weaponSelect.selectOption(oneHandPair.value);
+      await waitForHandSlots(false);
+      oneHandPairApplied = true;
+      await weaponSelect.selectOption(twoHandSoloOption.value);
+      await waitForHandSlots(true);
+      twoHanderClearedOffHand = true;
+    }
+    careerResults.push({ career, optionCount: optionLabels.length - 1, validOneHandPair, twoHandedSolo, dualWieldPair, rangedOption, invalidTwoHandPair, oneHandPairApplied: career === 'KNIGHT_OF_THE_BLAZING_SUN' && oneHandPairApplied, twoHanderClearedOffHand: career === 'KNIGHT_OF_THE_BLAZING_SUN' && twoHanderClearedOffHand, sample: optionLabels.filter((label) => /\b1h\b|\b2h\b|^Ranged ·/i.test(label)).slice(0, 6) });
   }
   if (metadataResponses.at(-1) !== 200) throw new Error(`Held item metadata response was ${metadataResponses.at(-1) ?? 'not observed'}`);
   if (errors.length) throw new Error(`Page errors: ${errors.join('; ')}`);
