@@ -199,3 +199,9 @@ Checkpoint note (2026-11-27): documentation checkpoint `6852417` is pushed to `o
 - Generated `public/gear-preview/catalogues/v1/WITCH_HUNTER.json`: 3,877 armour, 1,191 weapons, 60 armour sets; 1,157,603 bytes; SHA-256 `388f93b34bd23ce8086a0efa579df04ac00e6e8215ceff70a63837c188322738`. Export used authorized API records plus complete client-index candidate and set-member supplements.
 - Focused desktop comparison passed: 29 armour and 324 weapon choices, selected defaults and equipped item identities matched; 0 snapshot requests versus 30 live pages, no page errors.
 - Sixteen of 24 career snapshots are present. Exact next action: confirm there is no existing destination, generate `KNIGHT_OF_THE_BLAZING_SUN`, and run its focused snapshot/live comparison. Continue one career at a time; preserve all published files and prior parity evidence.
+
+## Knight of the Blazing Sun catalogue parity — 2026-11-28
+
+- Generated `public/gear-preview/catalogues/v1/KNIGHT_OF_THE_BLAZING_SUN.json`: 3,847 armour, 1,100 weapons, 66 armour sets; 1,176,766 bytes; SHA-256 `3c45d9d2d7f3196a0c5f5b27d8bb1b65121488806c4e4b2211bacbac62569210`. Source-index candidates and complete related set membership were included by the validated exporter.
+- Focused desktop parity passed: 29 armour and 224 weapon choices, selected defaults and equipped item identities matched; 0 snapshot requests versus 28 live pages, no page errors.
+- Seventeen of 24 career snapshots are present. Exact next action: generate and verify `WARRIOR_PRIEST` via the one-career exporter after confirming no existing destination. Preserve the catalogue fallback and do not overwrite prior snapshots.
