@@ -25,10 +25,8 @@ withGearPreviewBrowser(async (browser) => {
 
   await page.goto('http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0', { waitUntil: 'domcontentloaded', timeout: 45000 });
   await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60000 });
-  await page.locator('#gear-career').selectOption({ label: 'Knight of the Blazing Sun' });
   const testedCareer = await page.locator('#gear-career').inputValue();
-  await page.waitForFunction(() => !document.body.innerText.includes('Loading armour sets…')
-    && !document.body.innerText.includes('Loading weapon sets…'), null, { timeout: 60000 });
+  await page.getByRole('button', { name: 'Clear equipment', exact: true }).waitFor({ state: 'visible', timeout: 30_000 });
   await page.getByRole('button', { name: 'Clear equipment', exact: true }).click();
   await page.waitForTimeout(2200);
   await page.getByRole('button', { name: 'Hair 3', exact: true }).waitFor({ state: 'visible', timeout: 30000 });

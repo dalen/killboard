@@ -1,6 +1,6 @@
 # Gear Preview Technical Handoff
 
-Updated: 2026-11-28 21:18Z
+Updated: 2026-11-28 21:29Z
 
 This repository copy is the committed technical continuity source; `C:\EmissaryDev\GEAR_PREVIEW_HANDOFF.md` is its synchronized working mirror.
 
@@ -8,7 +8,7 @@ This repository copy is the committed technical continuity source; `C:\EmissaryD
 
 ## Current steering — 2026-11-28
 
-**Exact next action:** resume appearance requirement #64 using the existing swatch/compositor evidence and documented Wartool `figurePartDyes` behavior. Reproduce the known frozen-frame hair/beard palette issue on an unarmoured career, trace how manual swatches resolve into the selected FigurePart's dye/decal state, then fix the shared cause while preserving equipment dyes and the verified helmet correction. #17 remains open for further career compatibility and visual parity; its Witch Elf, Black Guard and Rune Priest follow-ups passed. Candidate `npm test`, separate production build, GitHub Actions, hardware-WebGL regressions, and ordinary-route isolation passed at PR #1082 head `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. Do not merge/deploy, repeat career metadata/catalogue scans, or tune the camera. Workload #16 remains open for broader original-client grip/animation parity.
+**Exact next action:** continue appearance requirement #64 by repeating the controlled palette/render check on another race/gender, starting with Witch Elf hair and Dwarf skin/beard. Use the existing source-backed `appearance-palettes.json`, `scripts/gear-preview-verify-manual-appearance-dyes.cjs`, paused animation and target head/body ROI captures. Preserve the verified helmet/equipment-dye behavior; do not alter camera framing or claim full ScryTome parity. The earlier frozen-frame non-recolour finding is superseded by the checks below. #17 remains open; Witch Elf dual-wield, Black Guard sword/shield + 2H, and Rune Priest 2H staff follow-ups passed. Candidate `npm test`, separate build, GitHub Actions, hardware-WebGL regressions, and ordinary-route isolation passed at PR #1082 head `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. Do not merge/deploy or repeat career metadata/catalogue scans. Workload #16 remains open for broader original-client grip/animation parity.
 
 ### Sovereign set query-cost regression — 2026-11-28
 
@@ -25,6 +25,12 @@ Black Guard's candidate run populated 198 choices. Acolyte Blade (17947) + Dwarf
 DOK item 2015494/model 4188 is Notched Chalice of Triumph. The built candidate requested its 104,848-byte GLB with HTTP 200; the GLB contains one mesh. Its authorized Wartool held-model entry gives `skeletonHeld=2` and `skeletonStowed=5`, mapped by shared renderer to `Attach_Offhand`/`Stow_Offhand`. The armoured frame obscures its small gold shape, while an unarmoured capture shows it on the crossed offhand. No placement defect was observed; exact appearance parity remains open under #16. Captures `%TEMP%\gear-preview-dok-charm-armoured.png` and `%TEMP%\gear-preview-dok-charm-unarmoured.png` were inspected. Camera unchanged.
 
 Witch Elf's source-defined dagger dual-wield path was also verified on the candidate: 153 options; Notched Stiletto of Triumph (2015493/model 3262) + Obsidian Kard of Nagash (2000051/model 7516); both authoritative metadata rows say `twoHanded:false`; there are no invalid 2H/off-hand options or page/GraphQL errors. The screenshot shows both daggers on the female model. Repeatable test: `scripts/gear-preview-verify-witch-elf-dual-wield.cjs`; capture `%TEMP%\gear-preview-witch-elf-dual-wield.png`.
+
+### Manual creator palette verification — 2026-11-28
+
+The latest frozen-frame non-recolour finding was not reproducible. Older appearance verifiers used retired selector `#gear-dresser-section` and literal loading text that no longer appears. They now wait for current Look groups and skip selecting the already-selected career. New `scripts/gear-preview-verify-manual-appearance-dyes.cjs` reads original client-derived palette indices, holds `animate=0`, compares pixels in the character head/body regions and accepts `GEAR_PREVIEW_BASE_URL`.
+
+The test passed on the source preview and the production-style candidate. Male Knight of the Blazing Sun, Hair 3/Beard 1, equipment cleared: hair palette 4 entry 0 (`#2b241b`) to 12 (`#8f8f8f`) changed the head ROI and visibly made the hair gray; resetting hair then changing the independent beard override 0→12 changed the beard ROI; skin palette index 5 entry 0→2 (`#ab7d5b`) changed the body/head ROI. No page errors or relevant failed assets. Screenshots: `%TEMP%\gear-preview-appearance-hair-before.png`, `gear-preview-appearance-hair-after.png`, `gear-preview-appearance-beard-before.png`, `gear-preview-appearance-beard-after.png`, `gear-preview-appearance-skin-before.png`, `gear-preview-appearance-skin-after.png` (inspected). #64 remains In Development pending race/gender and full visual parity coverage; overall verified count remains 26/65.
 
 ### Focused weapon attachment verification — 2026-11-28
 

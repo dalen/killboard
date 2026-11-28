@@ -11,10 +11,12 @@ withGearPreviewBrowser(async (browser) => {
   });
   page.on('request', (request) => { if (/beard/i.test(request.url())) beardRequests.push(request.url()); });
   await page.goto('http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=career=IRON_BREAKER&gender=1&animate=0', { waitUntil: 'domcontentloaded', timeout: 45000 });
-  await page.locator('#gear-dresser-section').selectOption('view');
-  await page.getByLabel('Animate').waitFor({ state: 'attached', timeout: 60000 });
-  await page.getByLabel('Animate').uncheck();
-  await page.locator('#gear-dresser-section').selectOption('appearance');
+  const careerSelect = page.locator('#gear-career');
+  await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60000 });
+  await page.getByRole('button', { name: 'Clear equipment', exact: true }).waitFor({ state: 'visible', timeout: 30000 });
+  await page.waitForFunction(() => [...document.querySelectorAll('.gear-preview__look-group strong')]
+    .some((heading) => heading.textContent?.trim() === 'Beard colour'), null, { timeout: 30_000 });
+  const testedCareer = await careerSelect.inputValue();
   const beardStyle = page.getByRole('button', { name: 'Beard 1', exact: true });
   await beardStyle.waitFor({ state: 'visible', timeout: 30000 });
   await beardStyle.click();
@@ -29,10 +31,14 @@ withGearPreviewBrowser(async (browser) => {
     for (const pixel of pixels) hash = Math.imul(hash ^ pixel, 16777619);
     return `${canvas.width}x${canvas.height}:${hash >>> 0}`;
   });
-  await page.getByRole('button', { name: 'Hair colour 2' }).click();
+  const hairColorGroup = page.locator('.gear-preview__look-group').filter({ has: page.locator('strong', { hasText: /^Hair colour$/ }) });
+  const hairColorSwatches = hairColorGroup.locator('button');
+  await hairColorSwatches.nth(Math.min(1, await hairColorSwatches.count() - 1)).click();
   await page.waitForTimeout(1500);
   const before = await pixelHash();
-  const beardSwatch = page.getByRole('button', { name: 'Beard colour 13' });
+  const beardColorGroup = page.locator('.gear-preview__look-group').filter({ has: page.locator('strong', { hasText: /^Beard colour$/ }) });
+  const beardSwatches = beardColorGroup.locator('button');
+  const beardSwatch = beardSwatches.nth(Math.min(12, await beardSwatches.count() - 1));
   await beardSwatch.click();
   await page.waitForTimeout(2500);
   const after = await pixelHash();
