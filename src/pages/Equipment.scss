@@ -1,0 +1,129 @@
+.equipment-page-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0.3rem 0 0.65rem;
+
+  .title {
+    margin: 0;
+  }
+}
+
+.equipment-career-panel {
+  margin-bottom: 0.75rem;
+  padding: 0.55rem 0.7rem;
+}
+
+.equipment-career-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+
+  h2 {
+    color: #e7c45a;
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 0;
+  }
+}
+
+.equipment-career-realms {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.equipment-career-group {
+  min-width: 0;
+
+  h3 {
+    border-bottom: 1px solid rgba(191, 160, 96, 0.35);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+    padding-bottom: 0.25rem;
+  }
+
+  &.is-order h3 {
+    color: #65baff;
+  }
+  &.is-destruction h3 {
+    color: #ff6875;
+  }
+}
+
+.equipment-career-grid {
+  display: grid;
+  gap: 0.32rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.equipment-career-option.button {
+  align-items: center;
+  display: flex;
+  font-size: 0.68rem;
+  gap: 0.35rem;
+  height: 39px;
+  min-height: 39px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 0.15rem;
+  text-overflow: ellipsis;
+  width: 100%;
+
+  img {
+    flex: 0 0 21px;
+    height: 21px;
+    object-fit: contain;
+    width: 21px;
+  }
+
+  span {
+    display: -webkit-box;
+    line-height: 1.05;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+
+  &[aria-pressed='true'] {
+    --warhammer-button-image: url('/images/warhammer/controls/action-pressed.png');
+    color: #fff2ad !important;
+  }
+}
+
+.equipment-item-filters {
+  margin-bottom: 0.75rem;
+
+  .equipment-filter-content {
+    padding: 0.65rem 0.75rem;
+  }
+}
+
+.equipment-page .columns {
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 800px) {
+  .equipment-career-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .equipment-page-heading {
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .equipment-career-realms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .equipment-career-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}

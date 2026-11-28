@@ -1,3 +1,19 @@
+# Current local work — Equipment discovery Phase 1
+
+Status: implemented and locally verified; not committed or deployed. The Database menu now links to `/equipment` as Equipment, grouped career choices expose all 24 existing icons, and career selection is URL-backed. Career-compatible browsing reuses the existing item query and shared Warhammer form controls; individual comparison stays at `/item-compare`, and `/items` remains intact. Bright Wizard plus Helm filtering returned 25 populated records and persisted across refresh/back navigation. Headless checks at 1440×1000, 768×1024 and 390×844 had no client errors or horizontal overflow.
+
+Review of the existing item detail query, `ItemSet` membership/bonus relations, character gear-stat aggregation, and the compact MYP armor-set catalogue found a bounded path for set discovery and comparison. A production check matched all 24 career-specific item IDs in one catalogue row to their recorded career restrictions and item sets. Phase 2 can query only selected career/set item IDs and then fetch the two selected sets' pieces and bonus relations; it does not require downloading the item database. The source catalogue is dated, so completeness must be validated and missing pieces disclosed before release. Phase 3 remains mixed/custom loadout comparison and supported acquisition refinements. API requests and existing limitations are consolidated in [DALEN_API_REQUESTS.md](DALEN_API_REQUESTS.md); no upstream schema re-investigation or dependency changes were made.
+
+**Included in this candidate:** `src/App.tsx`, `src/components/global/MainNav.tsx`, `src/i18n/en/pages.json`, `src/pages/Items.tsx`, `src/pages/Equipment.scss`, `CONTINUOUS_IMPROVEMENT.md`, `RELEASE_SUMMARY.md`, and `DALEN_API_REQUESTS.md`.
+
+Candidate diff: 8 files, 450 insertions and 115 deletions, excluding the unrelated Instance Run edit and 29 Dressing Room textures.
+
+**Excluded and preserved:** the partial `src/pages/InstanceRun.tsx` work, all 29 untracked `public/gear-preview/ui/` textures, and the separate Dressing Room checkout/feature. No files were staged, committed, pushed, or deployed. No dependency files changed.
+
+**Release checks:** the isolated candidate `npm test` passed after temporarily using the checked-in `InstanceRun.tsx`; the exact unfinished local file was restored afterward. The unisolated command fails only on four existing unused-variable/import lint errors in that excluded partial file. Focused Oxlint on the changed application files passed. Production Vite build and TypeScript passed. `npm audit --omit=dev` found zero vulnerabilities; full `npm audit` reports the already documented moderate development-only `minimatch` #175 issue and proposes a breaking forced Codegen downgrade, which was not applied. `git diff --check` passed. Existing Sass deprecation and large-chunk build warnings remain.
+
+---
+
 # Latest deployed batch — shared debounced search
 
 Status: deployed to Dalen's `main` in `2c76841e4e4a1544293a7e34dde93f9b139d9006` (`feat: debounce shared search`). GitHub Actions Build and Deploy run [46097367467](https://github.com/dalen/killboard/actions/runs/46097367467) succeeded.
@@ -222,9 +238,9 @@ Status: released to `main` on 2026-11-27 after explicit user approval. Release c
 
 Both tracks were included in the approved release. The local development server remains available on port 3002. Dependabot reconciliation is complete: only alert #175 remains, intentionally retained pending a compatible upstream dependency update or separately validated Codegen migration. No further release action is authorized by this summary.
 
-# Current local batch — Creature filters and vendor inventory
+# Released batch — Creature filters and vendor inventory
 
-Status: implemented and verified locally; approved for the current release. Deployment verification will be recorded after the workflow completes.
+Status: deployed to Dalen's `main` at `0ad71f48c128226e69c7f05fc81c265211becb84`.
 
 ## Scope
 
@@ -243,8 +259,10 @@ Status: implemented and verified locally; approved for the current release. Depl
 - Local headless Playwright verified 50 populated Creature records; realm, role and location controls update URL filters; direct `?name=Imperator` returned two matching creatures; 300 ms debounce and Enter submission worked; focus remained in the search field during loading; browser Back restored the prior filter state. On Imperator Yran (#4), the Bright Wizard filter reduced the current vendor page from 25 entries to two eligible items; unrestricted War Crest prices remained visible. Desktop, tablet and phone layouts had no horizontal overflow.
 - A populated vendor-inventory check used Imperator Yran (#4), with 96 total vendor items and 25 rows on the current page. Filtering “Ironmantle” reduced the displayed page to one row without changing the “Items 1–25 of 96” page range. The chain scrollbar rendered visibly when content overflowed (scrollHeight 1040px / clientHeight 540px), and its down arrow advanced the scroll position 40px.
 - Creature list screenshots at desktop/tablet/phone: `%TEMP%\creatures-desktop.png`, `%TEMP%\creatures-tablet.png`, `%TEMP%\creatures-phone.png`. Vendor inventory screenshots: `%TEMP%\vendor-items-chain-overflow.png`, `%TEMP%\vendor-items-desktop.png`, `%TEMP%\vendor-items-tablet.png`, `%TEMP%\vendor-items-phone.png`.
-- Document width matched 1440, 768 and 390px viewports on the populated vendor route; chain visibility and overflow detection remained enabled at each width. No page or console errors were observed. Each Playwright browser closed in `finally`; the personal desktop browser was not used. In-chat browser access was unavailable in this chat, so the interactive preview was verified through local headless Chromium screenshots and behavior checks.
+- Document width matched 1440, 768 and 390px viewports on the populated vendor route; chain visibility and overflow detection remained enabled at each width. No page or console errors were observed. Each Playwright browser closed in `finally`; the personal desktop browser was not used. The local Creature list, vendor inventory and Mrak Equipment pages were also opened for interactive review in the in-chat browser.
 
 ## Release state
 
-Tracked application, localization and queue/release documentation changes are present in this batch. The 29 untracked texture extracts and unfinished Instance Run work are excluded. The user approved committing, pushing to Dalen's main branch and deploying this batch.
+Build and Deploy run [46101783455](https://github.com/dalen/killboard/actions/runs/46101783455) completed successfully. Production verification confirmed the populated Creature filter controls at `/creatures`, career selection on Imperator Yran (#4) narrowed the current vendor page to the two Bright Wizard-compatible items while War Crest costs remained visible, and Mrak (#3207915) shows “Equipment” with the original `/armory` route intact. The pushed tree contains only the eight reviewed files listed in this batch. The incomplete Instance Run edit and all 29 untracked Gear Preview texture files were preserved and excluded. Local `HEAD` and `origin/main` are synchronized at the deployed commit.
+
+The Equipment discovery and comparison hub is queued as a separate future feature; it is not part of this deployment.

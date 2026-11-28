@@ -202,6 +202,14 @@
     "careerRestrictionDiffers": "Recorded career eligibility differs between these items; review each item's career restriction.",
     "careerRestrictionsIncompatible": "These items have no career in common that can equip both."
   },
+  "equipment": {
+    "title": "Equipment",
+    "chooseCareer": "Choose a career",
+    "allCareers": "All careers",
+    "order": "Order",
+    "destruction": "Destruction",
+    "compareItems": "Compare items"
+  },
   "playerFeud": {
     "playerFeudId": "#{{playerId1}} vs #{{playerId2}}"
   },

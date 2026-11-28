@@ -7,8 +7,8 @@ import { Link, useSearchParams } from 'react-router';
 import {
   Career,
   EquipSlot,
-  type ItemFilterInput,
   type GetItemListSourcesQuery,
+  type ItemFilterInput,
   ItemRarity,
   type ItemSortInput,
   ItemType,
@@ -18,10 +18,18 @@ import {
 } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
+import {
+  WarhammerFilterPanel,
+  WarhammerSelect,
+  WarhammerTextInput,
+} from '@/components/global/WarhammerFormControls';
+import { getCareerRealm } from '@/components/kill/careerRealm';
 import { ItemListEntry } from '@/components/item/ItemListEntry';
 import { ITEM_FRAGMENT } from '@/components/item/ItemListEntryFragment';
 import { itemNameClass } from '@/itemUtils';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import { careerIcon } from '@/utils';
+import './Equipment.scss';
 
 const SEARCH_ITEMS = gql`
   query SearchItems(
@@ -127,7 +135,9 @@ const getItemsFilters = (search: URLSearchParams): ItemFilterInput => {
 
 const getCareer = (search: URLSearchParams): Career | undefined => {
   const career = search.get('career');
-  return career && career !== 'all' ? (career as Career) : undefined;
+  return career && Object.values(Career).includes(career as Career)
+    ? (career as Career)
+    : undefined;
 };
 
 const getStat = (search: URLSearchParams): Stat[] | undefined => {
@@ -182,12 +192,14 @@ const NumericFilter = ({
   maxKey,
   search,
   setSearch,
+  warhammer = false,
 }: {
   label: string;
   minKey: string;
   maxKey: string;
   search: URLSearchParams;
   setSearch: (next: URLSearchParams) => void;
+  warhammer?: boolean;
 }): ReactElement => {
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(search);
@@ -201,7 +213,9 @@ const NumericFilter = ({
 
   return (
     <div className="field">
-      <label className="label">{label}</label>
+      <label className={warhammer ? 'warhammer-form-label' : 'label'}>
+        {label}
+      </label>
       <div className="field is-grouped">
         {[
           { key: minKey, name: 'Min' },
@@ -209,7 +223,7 @@ const NumericFilter = ({
         ].map(({ key, name }) => (
           <div className="control is-expanded" key={key}>
             <input
-              className="input"
+              className={warhammer ? 'input warhammer-text-entry' : 'input'}
               type="number"
               min="0"
               inputMode="numeric"
@@ -225,7 +239,11 @@ const NumericFilter = ({
   );
 };
 
-export const Items = (): ReactElement => {
+export const Items = ({
+  equipmentMode = false,
+}: {
+  equipmentMode?: boolean;
+}): ReactElement => {
   const [perPage, setPerPage] = useState(25);
   const [search, setSearch] = useSearchParams();
   const [draftSearch, setDraftSearch] = useState(
@@ -260,6 +278,21 @@ export const Items = (): ReactElement => {
   );
   const { width } = useWindowDimensions();
   const isMobile = width <= 768;
+  const careers = Object.values(Career).toSorted((left, right) =>
+    t(`enums:career.${left}`).localeCompare(t(`enums:career.${right}`)),
+  );
+  const selectedCareer = getCareer(search);
+  const updateCareer = (career?: Career) => {
+    const next = new URLSearchParams(search);
+    if (career) {
+      next.set('career', career);
+    } else {
+      next.delete('career');
+    }
+    next.delete('after');
+    next.delete('before');
+    setSearch(next, { replace: true });
+  };
 
   if (loading) {
     return <progress className="progress" />;
@@ -339,84 +372,201 @@ export const Items = (): ReactElement => {
     allLabel?: string;
   }) => (
     <div className="field">
-      <label className="label" htmlFor={id}>
-        {label}
-      </label>
-      <div className="select is-fullwidth">
-        <select
+      {!equipmentMode && (
+        <label className="label" htmlFor={id}>
+          {label}
+        </label>
+      )}
+      {equipmentMode ? (
+        <WarhammerSelect
           id={id}
-          className={
-            key === 'rarity' && draftSearch.get(key)
-              ? itemNameClass({ rarity: draftSearch.get(key) as ItemRarity })
-              : undefined
-          }
+          label={label}
           value={draftSearch.get(key) ?? 'all'}
-          onChange={(event) =>
+          options={[
+            { value: 'all', label: allLabel },
+            ...options.map((option) => {
+              const optionProps = option.props as {
+                value: string;
+                children: string;
+              };
+              return {
+                value: optionProps.value,
+                label: optionProps.children,
+              };
+            }),
+          ]}
+          onChange={(value) =>
             setFilter({
               search: draftSearch,
               setSearch: setDraftSearch,
               key,
-              value: event.target.value,
+              value,
             })
           }
-        >
-          <option value="all">{allLabel}</option>
-          {options}
-        </select>
-      </div>
+        />
+      ) : (
+        <div className="select is-fullwidth">
+          <select
+            id={id}
+            className={
+              key === 'rarity' && draftSearch.get(key)
+                ? itemNameClass({ rarity: draftSearch.get(key) as ItemRarity })
+                : undefined
+            }
+            value={draftSearch.get(key) ?? 'all'}
+            onChange={(event) =>
+              setFilter({
+                search: draftSearch,
+                setSearch: setDraftSearch,
+                key,
+                value: event.target.value,
+              })
+            }
+          >
+            <option value="all">{allLabel}</option>
+            {options}
+          </select>
+        </div>
+      )}
     </div>
   );
 
   return (
-    <div className="container is-max-desktop mt-2">
+    <div
+      className={`container ${equipmentMode ? 'is-max-widescreen equipment-page' : 'is-max-desktop'} mt-2`}
+    >
       <nav className="breadcrumb" aria-label="breadcrumbs">
         <ul>
           <li>
             <Link to="/">{t('common:home')}</Link>
           </li>
           <li className="is-active">
-            <Link to="/items">{t('pages:items.title')}</Link>
+            <Link to={equipmentMode ? '/equipment' : '/items'}>
+              {equipmentMode
+                ? t('pages:equipment.title')
+                : t('pages:items.title')}
+            </Link>
           </li>
         </ul>
       </nav>
-      <div className="has-text-right mb-4">
-        <Link className="button is-outlined" to="/item-compare">
-          {t('pages:itemCompare.title')}
-        </Link>
-      </div>
+      {equipmentMode ? (
+        <>
+          <header className="equipment-page-heading">
+            <h1 className="title is-3">{t('pages:equipment.title')}</h1>
+            <Link className="button" to="/item-compare">
+              {t('pages:equipment.compareItems')}
+            </Link>
+          </header>
+          <WarhammerFilterPanel className="equipment-career-panel">
+            <div className="equipment-career-heading">
+              <h2>{t('pages:equipment.chooseCareer')}</h2>
+              <button
+                type="button"
+                className="button is-small"
+                aria-pressed={!selectedCareer}
+                onClick={() => updateCareer()}
+              >
+                {t('pages:equipment.allCareers')}
+              </button>
+            </div>
+            <div className="equipment-career-realms">
+              {(['order', 'destruction'] as const).map((realm) => (
+                <section
+                  className={`equipment-career-group is-${realm}`}
+                  key={realm}
+                >
+                  <h3>{t(`pages:equipment.${realm}`)}</h3>
+                  <div className="equipment-career-grid">
+                    {careers
+                      .filter((career) => getCareerRealm(career) === realm)
+                      .map((career) => (
+                        <button
+                          className="equipment-career-option button is-small"
+                          type="button"
+                          key={career}
+                          title={t(`enums:career.${career}`)}
+                          aria-pressed={selectedCareer === career}
+                          onClick={() => updateCareer(career)}
+                        >
+                          <img src={careerIcon(career)} alt="" loading="lazy" />
+                          <span>{t(`enums:career.${career}`)}</span>
+                        </button>
+                      ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          </WarhammerFilterPanel>
+        </>
+      ) : null}
+      {!equipmentMode && (
+        <div className="has-text-right mb-4">
+          <Link className="button is-outlined" to="/item-compare">
+            {t('pages:itemCompare.title')}
+          </Link>
+        </div>
+      )}
       <form
-        className="card mb-5"
+        className={
+          equipmentMode
+            ? 'warhammer-filter-panel equipment-item-filters'
+            : 'card mb-5'
+        }
         onSubmit={(event: FormEvent<HTMLFormElement>) => {
           event.preventDefault();
           setSearch(new URLSearchParams(draftSearch));
         }}
       >
-        <div className="card-content">
-          <div className="field">
-            <label className="label" htmlFor="item-search">
-              {t('pages:items.search')}
-            </label>
-            <p className="control has-icons-left">
-              <input
-                id="item-search"
-                className="input"
-                type="search"
-                placeholder={t('components:searchBox.placeholder')}
-                value={draftSearch.get('query') ?? ''}
-                onChange={(event) =>
-                  setFilter({
-                    search: draftSearch,
-                    setSearch: setDraftSearch,
-                    key: 'query',
-                    value: event.currentTarget.value,
-                  })
-                }
-              />
-              <span className="icon is-small is-left">
-                <i className="fas fa-search" />
-              </span>
-            </p>
-          </div>
+        <div
+          className={
+            equipmentMode
+              ? 'card-content equipment-filter-content'
+              : 'card-content'
+          }
+        >
+          {equipmentMode ? (
+            <WarhammerTextInput
+              id="item-search"
+              label={t('pages:items.search')}
+              type="search"
+              placeholder={t('components:searchBox.placeholder')}
+              value={draftSearch.get('query') ?? ''}
+              onChange={(value) =>
+                setFilter({
+                  search: draftSearch,
+                  setSearch: setDraftSearch,
+                  key: 'query',
+                  value,
+                })
+              }
+            />
+          ) : (
+            <div className="field">
+              <label className="label" htmlFor="item-search">
+                {t('pages:items.search')}
+              </label>
+              <p className="control has-icons-left">
+                <input
+                  id="item-search"
+                  className="input"
+                  type="search"
+                  placeholder={t('components:searchBox.placeholder')}
+                  value={draftSearch.get('query') ?? ''}
+                  onChange={(event) =>
+                    setFilter({
+                      search: draftSearch,
+                      setSearch: setDraftSearch,
+                      key: 'query',
+                      value: event.currentTarget.value,
+                    })
+                  }
+                />
+                <span className="icon is-small is-left">
+                  <i className="fas fa-search" />
+                </span>
+              </p>
+            </div>
+          )}
           <div className="columns is-multiline">
             <div className="column is-one-third-tablet">
               {selectFilter({
@@ -452,14 +602,16 @@ export const Items = (): ReactElement => {
                 options: rarityOptions,
               })}
             </div>
-            <div className="column is-one-third-tablet">
-              {selectFilter({
-                id: 'career',
-                label: t('pages:items.usableByCareer'),
-                key: 'career',
-                options: enumOptions(Object.values(Career), 'enums:career'),
-              })}
-            </div>
+            {!equipmentMode && (
+              <div className="column is-one-third-tablet">
+                {selectFilter({
+                  id: 'career',
+                  label: t('pages:items.usableByCareer'),
+                  key: 'career',
+                  options: enumOptions(Object.values(Career), 'enums:career'),
+                })}
+              </div>
+            )}
             <div className="column is-one-third-tablet">
               {selectFilter({
                 id: 'stat',
@@ -488,6 +640,7 @@ export const Items = (): ReactElement => {
                 maxKey="levelMax"
                 search={draftSearch}
                 setSearch={setDraftSearch}
+                warhammer={equipmentMode}
               />
             </div>
             <div className="column is-one-third-tablet">
@@ -497,6 +650,7 @@ export const Items = (): ReactElement => {
                 maxKey="renownMax"
                 search={draftSearch}
                 setSearch={setDraftSearch}
+                warhammer={equipmentMode}
               />
             </div>
             <div className="column is-one-third-tablet">
@@ -506,6 +660,7 @@ export const Items = (): ReactElement => {
                 maxKey="itemLevelMax"
                 search={draftSearch}
                 setSearch={setDraftSearch}
+                warhammer={equipmentMode}
               />
             </div>
           </div>

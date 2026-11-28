@@ -15,6 +15,7 @@ export const MainNav = (): ReactElement => {
     pathname.startsWith('/gameobject') ||
     pathname.startsWith('/instance') ||
     pathname.startsWith('/events') ||
+    pathname.startsWith('/equipment') ||
     pathname.startsWith('/item') ||
     pathname.startsWith('/item-compare') ||
     pathname.startsWith('/quest') ||
@@ -97,7 +98,8 @@ export const MainNav = (): ReactElement => {
         </li>
         <li
           className={clsx({
-            'is-active': pathname === '/kills' || pathname === '/zone-comparison',
+            'is-active':
+              pathname === '/kills' || pathname === '/zone-comparison',
           })}
         >
           <Link to="/kills">{t('pages:killsPage.title')}</Link>
@@ -110,7 +112,7 @@ export const MainNav = (): ReactElement => {
               style={{ top: databaseMenuPos.top, left: databaseMenuPos.left }}
             >
               <Link to="/creatures">{t('pages:home.showCreatures')}</Link>
-              <Link to="/item-compare">{t('pages:itemCompare.title')}</Link>
+              <Link to="/equipment">{t('pages:equipment.title')}</Link>
               <Link to="/events">{t('pages:home.showEventCalendar')}</Link>
               <Link to="/gameobjects">{t('pages:gameObjects.title')}</Link>
               <Link to="/instance-runs">{t('pages:instanceRuns.title')}</Link>
