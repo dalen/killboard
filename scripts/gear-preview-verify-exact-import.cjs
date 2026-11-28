@@ -28,6 +28,7 @@ withGearPreviewBrowser(async (browser) => {
   const originalSlotLabels = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
   await page.waitForTimeout(900);
   const originalRender = await pixelHash();
+  await page.locator('.gear-preview__scene-viewport canvas').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-imported-appearance-original.png' });
   await page.getByRole('button', { name: 'Clear equipment', exact: true }).click();
   await page.waitForTimeout(1200);
   const editableSlotLabels = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
@@ -61,6 +62,39 @@ withGearPreviewBrowser(async (browser) => {
   const restoredSlotLabels = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
   if (restoredRender !== originalRender) throw new Error('Restoring the original character did not restore the starting preview appearance');
   if (JSON.stringify(restoredSlotLabels) !== JSON.stringify(originalSlotLabels)) throw new Error('Restoring appearance edits changed imported equipment state');
+  await page.getByRole('button', { name: /^Body:/ }).click();
+  await page.getByRole('button', { name: 'Hide', exact: true }).click();
+  await page.waitForFunction(() => new URLSearchParams(location.hash.slice(location.hash.indexOf('=') + 1)).get('hidden')?.includes('BODY'));
+  const hiddenRender = await pixelHash();
+  await page.locator('.gear-preview__scene-viewport canvas').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-hidden-body.png' });
+  if (hiddenRender === originalRender) throw new Error('Hiding the equipped Body item did not change the rendered preview');
+  await page.getByRole('button', { name: 'Restore original character' }).click();
+  await page.waitForFunction(() => !new URLSearchParams(location.hash.slice(location.hash.indexOf('=') + 1)).has('hidden'));
+  await page.waitForTimeout(1800);
+  const hideRestoredRender = await pixelHash();
+  await page.mouse.move(1430, 880);
+  await page.locator('.gear-preview__scene-viewport canvas').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-hidden-body-restored.png' });
+  const hiddenHashCleared = !new URLSearchParams(page.url().split('#gearpreview=')[1] ?? '').has('hidden');
+  if (!hiddenHashCleared) throw new Error('Restore left the hidden Body override in share state');
+  await page.getByRole('tab', { name: 'Dyes' }).click();
+  await page.getByText('Loading game dye masks and material data…').waitFor({ state: 'hidden', timeout: 60_000 });
+  await page.getByLabel('Armour slot to dye').selectOption('BODY');
+  const primaryDye = page.getByRole('button', { name: /Empire Red.*left-click/i });
+  await primaryDye.waitFor({ state: 'visible', timeout: 15_000 });
+  await primaryDye.click();
+  await page.waitForFunction(() => new URLSearchParams(location.hash.slice(location.hash.indexOf('=') + 1)).has('dye_primary_BODY'));
+  await page.waitForTimeout(900);
+  const dyedRender = await pixelHash();
+  if (dyedRender === originalRender) throw new Error('Primary dye did not change the rendered Body item');
+  await page.getByRole('button', { name: 'Restore original character' }).click();
+  await page.waitForFunction(() => !new URLSearchParams(location.hash.slice(location.hash.indexOf('=') + 1)).has('dye_primary_BODY'));
+  await page.waitForTimeout(1200);
+  const dyeHashCleared = !new URLSearchParams(page.url().split('#gearpreview=')[1] ?? '').has('dye_primary_BODY');
+  if (!dyeHashCleared) throw new Error('Restore left the manual Body dye override in share state');
+  await page.mouse.move(1430, 880);
+  await page.locator('.gear-preview__scene-viewport canvas').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-dye-restored.png' });
+  const finalSlotLabels = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
+  if (JSON.stringify(finalSlotLabels) !== JSON.stringify(originalSlotLabels)) throw new Error('Restore after hide/dye changed imported equipment state');
   const result = {
     importedName: 'Emissary',
     characterId: page.url().match(/\/character\/(\d+)\/gear-preview/)?.[1],
@@ -69,6 +103,8 @@ withGearPreviewBrowser(async (browser) => {
     importStatus: await page.locator('.gear-preview__import [role="status"]').textContent().catch(() => ''),
     previewAppearanceIndependent: editedRender !== unarmouredRender && JSON.stringify(editedSlotLabels) === JSON.stringify(editableSlotLabels),
     restoreReturnedToImportedLook: restoredRender === originalRender,
+    hideStateRestored: hiddenHashCleared && JSON.stringify(finalSlotLabels) === JSON.stringify(originalSlotLabels),
+    dyeStateRestored: dyeHashCleared && JSON.stringify(finalSlotLabels) === JSON.stringify(originalSlotLabels),
     pageErrors: errors,
   };
   if (result.characterId !== '645193') throw new Error(`Exact-name import resolved to ${result.characterId ?? 'no route ID'}`);
