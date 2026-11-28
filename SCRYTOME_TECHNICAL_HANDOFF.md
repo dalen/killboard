@@ -115,6 +115,49 @@ ScryTome share state uses a compact `#s=` payload. Inspection established separa
 
 **Unresolved/verification boundaries.** No public source or licence was established for ScryTome's source code or curated catalogue; no ScryTome files are copied here. Exact 24-career race/sex/skeleton mappings, all appearance IDs and palette ordering, all shader constants, every attachment/grip/animation rule, import matching contract, export pipeline, cache eviction policy and real performance numbers remain unconfirmed. Use the authoritative local references above; do not repeat public bundle research unless a source hash changes, a new explicit mismatch appears, or new evidence refutes these findings.
 
+## 11. GearPreview addon 0.2.1 and original creator-feature data (confirmed 2026-11-27)
+
+**Reference source and reuse status.** Trevor supplied `gearpreview-0.2.1.zip` from [jmaartenson/GearPreview](https://github.com/jmaartenson/GearPreview), an MIT-licensed link producer associated with ScryTome. The archive contains `GearPreview.lua`, `docs/link.md`, the MIT `LICENSE`, UI files and changelog; it does **not** contain `pregame_features.csv` or `creationfeatures.txt`. This project uses its documented data interpretation, not addon runtime, import format or copied code. If a substantial source excerpt is ever reused, retain the MIT notice and licence. The user explicitly does not want an in-game addon, addon import workflow or another share format.
+
+**Creator feature source contract.** Local original-client files are `E:\Warhammer Things\gitlab\Data\DATA.MYP\data\gamedata\pregame_features.csv` and `E:\Warhammer Things\gitlab\Data\DATA.MYP\data\strings\english\pregame\creationfeatures.txt` (UTF-16LE). The CSV's ordered records define creator feature order. Filter rows by exact `FEATURE_CAREER` and `FEATURE_GENDER`; the resulting order is the order of values in `INTERACT_BARBERSHOP_FEATURE_UPDATE`. Each `curValue` is a zero-based option index. Its localized label key is `featureStringIdBase + "_" + (curValue + 1)` in `creationfeatures.txt`. The feature CSV/string table establishes category and display names, but it does not by itself declare the legal per-career option count; the selected character-art `partChoices.optionCount` and available source-backed figure parts bound actual renderable choices. Preserve non-monotonic labels such as Hair 1–9, None, Hair 10–12 instead of synthesizing `value + 1` labels.
+
+**All 24 client career-line mappings.** `GearPreview.lua` `GP.CAREERS` maps client `GameData.CareerLine` numeric values to ScryTome page keys; `docs/link.md` documents the table. This is a protocol mapping, not a body/skeleton map:
+
+| Line | Client career | Page key |
+|---:|---|---|
+| 1 | Iron Breaker | `IRON_BREAKER` |
+| 2 | Slayer | `SLAYER` |
+| 3 | Rune Priest | `RUNE_PRIEST` |
+| 4 | Engineer | `ENGINEER` |
+| 5 | Black Orc | `BLACK_ORC` |
+| 6 | Choppa | `CHOPPA` |
+| 7 | Shaman | `SHAMAN` |
+| 8 | Squig Herder | `SQUIG_HERDER` |
+| 9 | Witch Hunter | `WITCH_HUNTER` |
+| 10 | Knight | `KNIGHT_OF_THE_BLAZING_SUN` |
+| 11 | Bright Wizard | `BRIGHT_WIZARD` |
+| 12 | Warrior Priest | `WARRIOR_PRIEST` |
+| 13 | Chosen | `CHOSEN` |
+| 14 | Marauder | `MARAUDER` |
+| 15 | Zealot | `ZEALOT` |
+| 16 | Magus | `MAGUS` |
+| 17 | Swordmaster | `SWORD_MASTER` |
+| 18 | Shadow Warrior | `SHADOW_WARRIOR` |
+| 19 | White Lion | `WHITE_LION` |
+| 20 | Archmage | `ARCHMAGE` |
+| 21 | Blackguard | `BLACK_GUARD` |
+| 22 | Witch Elf | `WITCH_ELF` |
+| 23 | Disciple of Khaine | `DISCIPLE_OF_KHAINE` |
+| 24 | Sorcerer | `SORCERER` |
+
+**Race, sex, body and skeleton authority.** The addon maps career line, sex, and page key only; it contains no race, body-model or skeleton assignments. The original `interface/interfacecore/source/characterselectwindow.lua` provides career/race pairing and male/female creation models (`nil` means that sex is unavailable). Existing Gear Preview `careerRace`, `careerGenderOptions`, `careerBodyByGender` and `basePlayerModelBySkeleton` plus the authorized player-body/figure indexes are the renderer's current model mappings. Keep those concepts separate from addon career IDs. Source-confirmed restrictions currently represented locally are Slayer male-only; Black Orc, Choppa, Shaman, Squig Herder, Chosen and Marauder male-only; Witch Elf female-only; all other listed careers permit both. Race groupings follow the character-select source: Dwarf, Empire, High Elf, Greenskin Orc/Goblin, Chaos, and Dark Elf careers. Chosen requires `cwm`/`cwm_skeleton`, not the generic Chaos Marauder `cmm` rig. No addon field should be treated as authoritative for skeleton selection.
+
+**KotBS control verification target.** Original creator rows are `KNIGHT` / `MALE` rows 70–76 and `KNIGHT` / `FEMALE` rows 98–103 (CSV physical line numbers, including two header records). Male ordered categories: Face, Scar, Hair, Beard, Hair Colour, Skin Colour, Eye Colour. Female: Face, Scar, Hair, Hair Colour, Skin Colour, Eye Colour (no beard feature). English option strings include the source order, e.g. male scar: Eye Patch 1–6, Scar 1–5, None, Skull (CE); male hair includes Hair 1–9, None, Hair 10–12; male beard includes Beard 1–8 then None for the choices present in the art. Male palette names/order: Hair `Graveyard Earth, Bestial Brown, Blonde, Calthan Brown, Ochre Blonde, Khemri Brown, Bleached White, Brazen Brass, Bubonic Brown, Chaos Black, Terracotta, Fortress Grey, Skull White`; Skin `Dark Pale, Bleached Tan, Pale, Sickly, Tan, Natural, Tanned Flesh, Dark Tan`; Eye `Walnut, Green, Yellow Green, Blue, Sky Blue, Yellow, Brown, Dark Brown, Grey, Black`. `looks.json` male Knight art id 174 currently has groups Face 15, Scar 13, Hair 13, Beard 9 and color palettes with 13/8/10 swatches; the names are aligned by creator feature index, but the UI currently synthesizes several labels from `value + 1` and omits eye colour controls. Replace synthetic labels with source string-table names, bind them by filtered creator-feature order, and expose eye colour through the head's secondary palette channel. The art/figure part mapping remains responsible for translating an option index to a rendered part.
+
+**Equipment/visibility fields and events.** `GP.SLOTS` in `GearPreview.lua` maps ten visual slots; `docs/link.md` lists the full `GameData.EquipSlots` table and warns that the character equipment table is keyed by slot number, not necessarily the item's own `equipSlot`. Item state includes public `uniqueID`, `dyeTintA`, `dyeTintB`, and optional `customizedIconName`/`customizedIconNum`; these latter identify appearance overrides because the public profile API omits that field. This project's direct API import remains the planned source; do not adopt the addon's link payload. The observed `VISIBLE_EQUIPMENT_UPDATED` event carries `showHelm`, `showCloak`, `showCloakHeraldry`; it is more reliable than lagging visibility getters. Helm-related hair variant resolution is in Wartool `figurePartDyes.ts` `variantMask`: a worn helm can request the hair figure's `helm` variant, with the highest requested nonzero variant nibble winning. This is source-backed art-part variant resolution, not a blanket hide-hair boolean.
+
+**Current Gear Preview difference / next correction.** Manual appearance already works from local Figleaf/character-art data without private profile appearance fields, and dye compositing is independent. The current Looks UI labels face/hair/beard/detail options numerically, uses colour swatches without game names, and does not expose eye colour. Add a generated, versioned career/gender feature-label index sourced from the authorized original client files; use it to name and order art groups/options/palettes while retaining `characterArt.ts`/Figleaf as the actual render mapping. Derive allowed gender from the source mapping and existing race/body asset availability, then migrate the hand-maintained fallback only after the generated coverage check passes for all 24 careers. Verify Knight of the Blazing Sun male and female controls against source option order and rendered face/hair/beard/skin/eye changes. Imported character appearance accuracy remains an API dependency; manual choices do not.
+
 ## Repeat-use rule
 
-Before researching ScryTome again, read this handoff and the active task/tracker. Reuse confirmed hashed resource names, catalogue schema, tier rules and camera equations. Record new observations here with date, exact resource, method, evidence and confidence. Never copy publicly delivered proprietary source/data into the independent renderer without clear authorization.
+Before researching ScryTome or its associated GearPreview implementation again, read this handoff and the active task/tracker. Reuse confirmed hashed resource names, catalogue schema, tier rules, camera equations and the addon/client creator-feature contract above. Record new observations here with date, exact resource, method, evidence and confidence. Do not introduce a runtime dependency on ScryTome, Wartool or the addon.
