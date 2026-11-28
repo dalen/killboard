@@ -38,7 +38,7 @@ Armour selector visibly labels the selected set `Ruin`; selected-set full source
 
 ## Latest GitHub checkpoint
 
-Latest published implementation checkpoint: `1786b36` on `origin/codex/gear-preview`, with strict metadata-gated Besieger filtering, delayed-metadata regression coverage, and reconciled preset evidence. No review-branch edits were made. Local preview remains `http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0`; diagnostic modes use `?gpRenderer=studio` or `?gpRenderer=studio-pbr` before the hash. No review-branch edits were made.
+Latest published implementation checkpoint: `47a3c85` on `origin/codex/gear-preview`, with strict metadata-gated Besieger filtering, delayed-metadata regression coverage, and applied Knight, Ironbreaker, Witch Hunter and Shadow Warrior weapon configurations. No review-branch edits were made. Local preview remains `http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0`; diagnostic modes use `?gpRenderer=studio` or `?gpRenderer=studio-pbr` before the hash. No review-branch edits were made.
 
 ## Confirmed source facts
 
