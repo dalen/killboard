@@ -20,7 +20,7 @@ Armour selector visibly labels the selected set `Ruin`; selected-set full source
 
 ## Latest GitHub checkpoint
 
-Published before current implementation: `8b02fa3` (`Document verified shared appearance traits`) on `origin/codex/gear-preview`. Current source changes are not yet committed. Local preview remains `http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0`.
+Implementation checkpoint published: `2e676f46` (`Checkpoint Gear Preview appearance composition`) on `origin/codex/gear-preview`; continuity-document sync follows this code checkpoint. Local preview remains `http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0`.
 
 ## Confirmed source facts
 
