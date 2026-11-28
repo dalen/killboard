@@ -1,6 +1,6 @@
 # Gear Preview Technical Handoff
 
-Updated: 2026-11-28 19:55Z
+Updated: 2026-11-28 20:10Z
 
 This repository copy is the committed technical continuity source; `C:\EmissaryDev\GEAR_PREVIEW_HANDOFF.md` is its synchronized working mirror.
 
@@ -8,9 +8,11 @@ This repository copy is the committed technical continuity source; `C:\EmissaryD
 
 ## Current steering — 2026-11-28
 
-**Exact next action:** continue workload #62, equipment icon synchronization, using `scripts/gear-preview-verify-equipment-icons.cjs` and extend only the unverified per-slot replace/remove/tooltip cases. A focused rendered check already passed for Helm, Shoulder, Back, Body and Boots across imported Emissary, Shadow Warrior career switch, Braggart sparse-set load, Body replacement, Body removal and restore. The Braggart Body/Boots/Belt icon URLs matched source API details; Body tooltip updated to Dominator Tunic; all five icon names/URLs returned to their imported baseline after restore. Screenshot: `%TEMP%\gear-preview-equipment-icons-restored.png`. No page errors.
+**Exact next action:** continue workload #52, Native Armory item icons and rich tooltips. Reuse `CharacterItemPopup`, Armory item/talisman fragments, rarity classes and focused tests. Previously covered: set bonuses, ward text, talisman, weapon, jewellery, standard/race labels, cloak selector and sword search-result hover. Verify the remaining rarity palette and helm selector, distinguishing equipped statistics from appearance overrides. Public schema has no structured ward field; retain the existing buff-text fallback. After #52, resume open career/weapon implementation #16 and related equipment requirements, using Wartool held/stowed policy and the authorized weapon scale map.
 
-Workload #61 is Verified and Complete: the hardware-WebGL Shadow Warrior run applied Protector's baseline then sparse Braggart set 6017, hydrating exact membership IDs 13000017 (Body), 13000041 (Boots), 13000268 (Belt), confirming slot identities and clearing other armour slots with no page/GraphQL errors. Screenshot: `%TEMP%\gear-preview-shadow-warrior-sparse-set.png`. The earlier hydration-failure injection preserved all equipped armour slots. The Knight Belt model 2630 remains without an authorized public FigurePart/GLB mapping; its icon/details are retained and the limitation is documented. Overall workload is 24/65 (36.9%).
+Workload #62 is Verified and Complete. The rendered browser check passed import, career switch, sparse-set load, and individual replace/remove/tooltip checks for Helm, Shoulder, Back, Body and Boots. Every equipped icon matched the selected API search-result image; every tooltip reflected the current item; each removal showed the correct empty-slot art; restore returned all five icon URLs and names to imported Emissary. No page errors. Screenshot: `%TEMP%\gear-preview-equipment-icons-restored.png`. The verifier is `scripts/gear-preview-verify-equipment-icons.cjs`.
+
+Workload #61 is Verified and Complete: the hardware-WebGL Shadow Warrior run applied Protector's baseline then sparse Braggart set 6017, hydrating exact membership IDs 13000017 (Body), 13000041 (Boots), 13000268 (Belt), confirming slot identities and clearing other armour slots with no page/GraphQL errors. Screenshot: `%TEMP%\gear-preview-shadow-warrior-sparse-set.png`. The earlier hydration-failure injection preserved all equipped armour slots. The Knight Belt model 2630 remains without an authorized public FigurePart/GLB mapping; its icon/details are retained and the limitation is documented. Workload is 25/65 (38.5%).
 
 Candidate branch `codex/gear-preview-preview-release` is based on Dalen main `429aebab3e96af75ec9bb3d3f9d8826d8822bc16`, at commit `33ca5eee5277619ad06832f64915a0450d32046`. Draft [PR #1082](https://github.com/dalen/killboard/pull/1082) is open; do not merge or deploy. Release checks passed and its GitHub Actions build passed at 19:40:57Z. Preserve the 24 verified snapshots and fallback matrix. Delayed Ironbreaker requests, reliable career switching/import/restore and source-derived weapon handedness/held-model results remain verified. Camera and zoom stay deferred to Phase 2. Keep the golden background, stone platform, native interface and diagnostic renderer modes intact.
 

@@ -78,6 +78,31 @@ withGearPreviewBrowser(async (browser) => {
   await page.waitForFunction((label) => document.querySelector('[aria-label^="Body:"]')?.getAttribute('aria-label') === label, imported.Body.label, { timeout: 30_000 });
   const restored = await capture();
   const restoredMatch = watchedSlots.every((slot) => restored[slot].label === imported[slot].label && restored[slot].src === imported[slot].src && restored[slot].loaded);
+  const perSlotChecks = [];
+  for (const [slot, query] of [['Helm', 'Sovereign'], ['Shoulder', 'Sovereign'], ['Back', 'Sovereign'], ['Body', 'Sovereign'], ['Boots', 'Sovereign']]) {
+    await page.getByRole('button', { name: new RegExp('^' + slot + ':') }).click();
+    await page.getByRole('button', { name: 'Change equipped item' }).click();
+    await page.locator('#gear-item-search').fill(query);
+    const choice = page.locator('.gear-preview__result').first();
+    await choice.waitFor({ state: 'visible', timeout: 45_000 });
+    const itemName = (await choice.locator('strong').textContent()).trim();
+    const expectedIcon = await choice.locator('img').evaluate((image) => image.src);
+    await choice.click();
+    await page.waitForFunction(({ slotName, expectedName }) => document.querySelector(`[aria-label^="${slotName}:"]`)?.getAttribute('aria-label')?.startsWith(`${slotName}: ${expectedName}.`), { slotName: slot, expectedName: itemName }, { timeout: 15_000 });
+    const equippedIcon = await page.getByRole('button', { name: new RegExp('^' + slot + ':') }).locator('img').evaluate((image) => ({ src: image.src, loaded: image.complete && image.naturalWidth > 0 }));
+    await page.getByRole('button', { name: new RegExp('^' + slot + ':') }).hover();
+    const currentTooltip = page.locator('.gear-preview__item-tooltip').filter({ hasText: itemName });
+    await currentTooltip.waitFor({ state: 'visible', timeout: 10_000 });
+    const tooltipMatches = (await currentTooltip.innerText()).includes(itemName);
+    await page.getByRole('button', { name: new RegExp('^' + slot + ':') }).click();
+    await page.getByRole('button', { name: 'Remove', exact: true }).click();
+    const removed = await page.getByRole('button', { name: new RegExp('^' + slot + ':') }).evaluate((button) => ({ label: button.getAttribute('aria-label'), src: button.querySelector('img')?.src, loaded: Boolean(button.querySelector('img')?.complete && button.querySelector('img')?.naturalWidth > 0) }));
+    perSlotChecks.push({ slot, query, itemName, expectedIcon, equippedIcon, tooltipMatches, removed });
+  }
+  await page.getByRole('button', { name: 'Restore original character', exact: true }).click();
+  await page.waitForFunction((label) => document.querySelector('[aria-label^="Body:"]')?.getAttribute('aria-label') === label, imported.Body.label, { timeout: 30_000 });
+  const restoredAfterPerSlot = await capture();
+  const restoredAfterPerSlotMatch = watchedSlots.every((slot) => restoredAfterPerSlot[slot].label === imported[slot].label && restoredAfterPerSlot[slot].src === imported[slot].src && restoredAfterPerSlot[slot].loaded);
   const result = {
     imported,
     afterCareerSwitch,
@@ -91,12 +116,17 @@ withGearPreviewBrowser(async (browser) => {
     bodyCleared,
     restored,
     restoredMatch,
+    perSlotChecks,
+    restoredAfterPerSlot,
+    restoredAfterPerSlotMatch,
     pageErrors,
   };
   console.log(JSON.stringify(result, null, 2));
   await page.screenshot({ path: path.join(os.tmpdir(), 'gear-preview-equipment-icons-restored.png') });
   if (!watchedSlots.every((slot) => imported[slot].loaded && afterCareerSwitch[slot].loaded && afterSet[slot].loaded && afterReplace[slot].loaded && afterRemove[slot].loaded)
-    || !apiIconsMatchSet || replacementIcon === afterSet.Body.src || !tooltipCurrent || !bodyCleared || !restoredMatch || pageErrors.length) {
+    || !apiIconsMatchSet || replacementIcon === afterSet.Body.src || !tooltipCurrent || !bodyCleared || !restoredMatch
+    || perSlotChecks.length !== watchedSlots.length || perSlotChecks.some((entry) => entry.expectedIcon !== entry.equippedIcon.src || !entry.equippedIcon.loaded || !entry.tooltipMatches || !entry.removed.label.startsWith(entry.slot + ': Empty.') || !entry.removed.loaded)
+    || !restoredAfterPerSlotMatch || pageErrors.length) {
     throw new Error('Equipment icon synchronization failed a rendered import/switch/set/replace/remove/restore check');
   }
 }).catch((error) => { console.error(error); process.exitCode = 1; });
