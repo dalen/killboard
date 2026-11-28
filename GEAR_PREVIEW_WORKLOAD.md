@@ -1,6 +1,6 @@
 # Gear Preview Workload — Current Source of Truth
 
-Updated: 2026-11-28 20:10Z. This repository copy is the single authoritative workload tracker; `C:\EmissaryDev\GEAR_PREVIEW_WORKLOAD.md` is its synchronized working mirror. Sections below “Historical checkpoints” are evidence only; they are not active instructions.
+Updated: 2026-11-28 20:23Z. This repository copy is the single authoritative workload tracker; `C:\EmissaryDev\GEAR_PREVIEW_WORKLOAD.md` is its synchronized working mirror. Sections below “Historical checkpoints” are evidence only; they are not active instructions.
 
 ## Current instructions and scope
 
@@ -82,7 +82,7 @@ This release checkpoint is tracked separately from the 65 implementation accepta
 | 49. Animations and poses: Dressing-room view controls | P1 | Verified and Complete | Added ScryTome-style Rotate, Animate (enabled by default), and Fit character controls. After zooming and rotating at 1600x1000, Reset Look restored the front-facing default camera position and zoom, with boots aligned to the stone platform and no page errors. | Broader animation switching remains under #26–27.
 | 50. Dyes and appearance customization: Sourced career appearance choices | P1 | Implemented — Awaiting Verification | `scripts/generate-gear-preview-character-features.cjs` and `character-features.v1.json` expose original-client career/gender feature labels/order for all 24 careers. `figure-part-locations.v1.json` provides 361 targeted FigurePart ID/name/location records consumed by `gearPreviewTraits.ts`/`WornItems` for Wartool-style per-location ownership and base/decal suppression. Focused rendered checks confirm KotBS hair/face/scar controls and High Elf circlet/jewellery model changes. Ruin requested-variant nibble 8 hides all hair locations; City Watch variant 4 preserves hair. | Verify further race/career appearance combinations and parity of geometry/decal variants. The focused helm result does not establish the full career/race appearance matrix. |
 | 51. Animations and poses: Prop2 stance stability and readable stance names | P1 | Verified and Complete | Prop2 is labeled “Prop-based 2” and defaults to `job_bucket_ready` (HEAD and GET return 200). A HEAD check rejects unavailable `job_bucket_draw` (404) before the animation loader runs; the preview stays mounted, shows the default pose notice, and produces no page exception. | Other unavailable motion files may still produce a single expected network 404 in the browser console; clip coverage is tracked under #27. |
-| 52. User interface and design: Native Armory item icons and rich tooltips | P0 | In Development | Reused `itemFigureClass`, `itemNameClass`, `CharacterItemPopup`, Armory item fragments and talisman fragments. Headless desktop verification covered armor set bonuses, ward text, a talisman, a weapon, jewellery, standard/race labels, cloak selector and sword search-result hover; popups stayed in the viewport with no page exceptions or failed requests. | Validate the full rarity palette and helm selector; distinguish equipped statistics from any future appearance override. Public schema has no structured ward field; current ward requirement is shown from item buff text when available. |
+| 52. User interface and design: Native Armory item icons and rich tooltips | P0 | Verified and Complete | Reused `itemFigureClass`, `itemNameClass`, `CharacterItemPopup`, Armory item fragments and talisman fragments. Focused desktop coverage includes armor set bonuses, ward text, talisman, weapon, jewellery, standard/race labels, cloak selector, sword-search hover, and all seven rendered rarity border classes (utility/common/uncommon/rare/very-rare/mythic/item-set). The helm dropdown changed the equipped item/icon; a separate visual-only helm override left equipped identity/icon and statistics intact, and the tooltip named the equipped item rather than the appearance. Popups stayed in the viewport with no page errors. Screenshot: `%TEMP%\gear-preview-helm-tooltip-restored.png`. Public schema has no structured ward field; current ward requirement is shown from item buff text when available. | Retest if item rarity mapping, tooltip composition, or helm appearance/equipment state changes. |
 | 53. Character identification and accuracy: Career-valid body sex, race model and appearance parts | P0 | In Development | Adapted original client career sex availability and Wartool's name-based figure-part grouping. Headless Witch Elf now resolves the Dark Elf female `def` art/body, forces Female and disables Male, and retains the Witch Elf hair part `de_base_hair_we_a_01`; no page errors or failed asset requests. | Verify the other one-sex careers from `characterselectwindow.lua` and compare Witch Elf face/hair/skin appearance against the supplied in-game reference; resolve public profile sex/appearance fields separately under #6–8, #20. |
 | 54. Animations and poses: Weaponless appearance stance | P0 | In Development | Wartool's `anim_matrix.csv` maps empty main/off-hand to wield 1 (unarmed). Empty-hand previews now force the `un` stance even when a shared URL or prior choice requested a weapon stance; the stance selector is disabled until a mapped held weapon is equipped. Headless Witch Elf check with `stance=hws` normalized to unarmed; the rendered pose has relaxed, weaponless arms. | Verify that equipping a mapped weapon restores its correct stance and that clearing both hand slots returns to unarmed across a representative character. |
 | 55. User interface and design: Platform alignment and camera reset | P1 | In Development | Camera retains the current broad zoom distance range; no camera work was performed in this stopping checkpoint. | Camera acceptance is deferred to Phase 2: verify zoom extremes, reset/Fit, silhouette, and ground contact together. |
@@ -99,7 +99,7 @@ This release checkpoint is tracked separately from the 65 implementation accepta
 
 ## Verified completion calculation
 
-- Overall: **25/65 = 38.5% verified complete**. The current checklist contains 25 `Verified and Complete` rows; only complete rows count; no partial credit.
+- Overall: **26/65 = 40.0% verified complete**. The current checklist contains 26 `Verified and Complete` rows; only complete rows count; no partial credit.
 
 ### 2026-11-28 focused renderer-mode update
 
@@ -125,7 +125,7 @@ This is a separate release checkpoint and does not alter the 65-row implementati
 | Dyes and appearance customization | 0/8 | 0.0% |
 | Animations and poses | 3/6 | 50.0% |
 | ScryTome feature parity | 1/3 | 33.3% |
-| User interface and design | 8/16 | 50.0% |
+| User interface and design | 9/16 | 56.3% |
 | Mobile and tablet compatibility | 0/1 | 0.0% |
 | Performance and reliability | 0/2 | 0.0% |
 | Testing and verification | 1/3 | 33.3% |

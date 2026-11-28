@@ -1,6 +1,6 @@
 # Gear Preview Current Task
 
-Updated: 2026-11-28 20:10Z
+Updated: 2026-11-28 20:23Z
 
 ## Active milestone
 
@@ -16,7 +16,9 @@ Workload #61 is now Verified and Complete. `node scripts/gear-preview-verify-spa
 
 Workload #62 is now Verified and Complete. `node scripts/gear-preview-verify-equipment-icons.cjs` passed on hardware-WebGL Chrome: Helm, Shoulder, Back, Body and Boots icons loaded on imported Emissary, after Shadow Warrior career switch and after Braggart set load. Each slot was independently equipped with its Sovereign item and removed; selected icon URLs matched result icons, each tooltip matched the current item, the correct empty-slot icon returned, and restoring Emissary returned all five labels/icon URLs to their imported state. No page errors. Screenshot: `%TEMP%\gear-preview-equipment-icons-restored.png`; rendered result inspected.
 
-The next active workload item is #52, Native Armory item icons and rich tooltips. Reuse `CharacterItemPopup`, Armory fragments, rarity styles and existing tests; verify remaining rarity/helm paths without repeating the already-covered armor-set, ward, talisman, weapon, jewellery, cloak and sword-search popup cases. After #52, resume the open career/weapon implementation (#16 and related equipment criteria), using Wartool held/stowed rules and the authorized weapon scale map. The 24-career snapshots and malformed/invalid/incomplete/unavailable fallback matrix remain verified; do not regenerate them.
+Workload #52 is Verified and Complete. `node scripts/gear-preview-verify-helm-tooltip-and-rarity.cjs` passed: the actual helm dropdown replaced the equipped Sovereign Casque with Redeemer's Casque and changed its icon; selecting a distinct visual-only helm left equipped identity/icon and tooltip statistics tied to Redeemer. Restore returned the original helm. All seven native Armory rarity border classes rendered with distinct colors; no page errors. Screenshot: `%TEMP%\gear-preview-helm-tooltip-restored.png`.
+
+Resume the open equipment/weapon implementation at workload #16. Existing verified behavior already includes authoritative one-/two-handed rules, no inferred handedness, the Wartool held/stowed policy for Shadow Warrior bow melee/archery poses, and the generated source-backed weaponScale map. Consult documented weapon and attachment findings before testing; do not repeat metadata/catalogue/handedness investigations. Exact next action: use `scripts/gear-preview-verify-weapon-pose.cjs` and current `weaponScale` data for one focused rendered check with a different race/skeleton and held item class, recording equipped model scale/grip and stowed placement against the Wartool rule. Preserve camera framing and the golden/stone stage. The 24-career snapshots and fallback matrix remain verified; do not regenerate.
 
 ### Native Killboard and Warhammer panel polish — 2026-11-28
 
