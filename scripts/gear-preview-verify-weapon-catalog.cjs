@@ -14,6 +14,9 @@ withGearPreviewBrowser(async (browser) => {
   await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60_000 });
   const weaponSelect = page.locator('#gear-weapon-set-choice');
   const careerSelect = page.locator('#gear-career');
+  await page.waitForFunction(() => document.querySelectorAll('.gear-preview__slot-select').length > 0);
+  const originalCareer = await careerSelect.inputValue();
+  const originalSlotLabels = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
   const careerResults = [];
   let oneHandPairApplied = false;
   let twoHanderClearedOffHand = false;
@@ -98,8 +101,18 @@ withGearPreviewBrowser(async (browser) => {
     }
     careerResults.push({ career, optionCount: optionLabels.length - 1, validOneHandPair, twoHandedSolo, dualWieldPair, rangedOption, invalidTwoHandPair, oneHandPairApplied: career === 'KNIGHT_OF_THE_BLAZING_SUN' && oneHandPairApplied, twoHanderClearedOffHand: career === 'KNIGHT_OF_THE_BLAZING_SUN' && twoHanderClearedOffHand, sample: optionLabels.filter((label) => /\b1h\b|\b2h\b|^Ranged ·/i.test(label)).slice(0, 6) });
   }
+  await page.getByRole('button', { name: 'Restore original character' }).click();
+  await page.waitForFunction((expectedCareer) => document.querySelector('#gear-career')?.value === expectedCareer, originalCareer);
+  await page.waitForFunction((expectedLabels) => {
+    const labels = [...document.querySelectorAll('.gear-preview__slot-select')].map((button) => button.getAttribute('aria-label'));
+    return JSON.stringify(labels) === JSON.stringify(expectedLabels);
+  }, originalSlotLabels);
+  const restoredHash = new URLSearchParams(page.url().split('#gearpreview=')[1] ?? '');
+  if (restoredHash.has('career') || [...restoredHash.keys()].some((key) => key.startsWith('item_') || key.startsWith('appearance_'))) {
+    throw new Error('Restore original character left career or equipment overrides in the share state');
+  }
   if (metadataResponses.at(-1) !== 200) throw new Error(`Held item metadata response was ${metadataResponses.at(-1) ?? 'not observed'}`);
   if (errors.length) throw new Error(`Page errors: ${errors.join('; ')}`);
   meleeScreenshots = { oneHandOffHand: 'C:/Users/Trevor/AppData/Local/Temp/gear-weapon-knight-onehand-offhand.png', twoHanded: 'C:/Users/Trevor/AppData/Local/Temp/gear-weapon-knight-twohand.png' };
-  console.log(JSON.stringify({ metadataStatus: metadataResponses.at(-1), careerResults, appliedOneHandPairLabel, meleeScreenshots, rangedSetApplied, rangedPoseHashes, pageErrors: errors }, null, 2));
+  console.log(JSON.stringify({ metadataStatus: metadataResponses.at(-1), careerResults, appliedOneHandPairLabel, meleeScreenshots, rangedSetApplied, rangedPoseHashes, originalCareer, restoredCareer: await careerSelect.inputValue(), originalSlotsRestored: true, restoredHash: page.url().split('#')[1], pageErrors: errors }, null, 2));
 }).catch((error) => { console.error(error); process.exitCode = 1; });
