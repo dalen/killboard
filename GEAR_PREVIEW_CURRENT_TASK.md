@@ -4,11 +4,23 @@ Updated: 2026-11-27
 
 ## Active milestone
 
-Milestone 3 — shared appearance customization and equipment dyes; targeted trait compositor is verified. `public/gear-preview/figure-part-locations.v1.json` contains 361 FigurePart ID/name/location rows and `gearPreviewTraits.ts` applies Wartool `traitLook` ownership across all art groups. `WornItems`/`WornPart` hide losing geometry and compose selected atlas-1 traits with per-part dye channels. The latest browser run confirmed KotBS Hair None ↔ Hair 3, Eye Patch 3 ↔ None, hair and beard palette changes, and High Elf Circlet/Jewellery changes; no page errors or relevant failed requests. The high elf models requested were `he_base_jewelry_02/hem.glb` and `he_base_earring_01/hem.glb`. Preserve manual controls without depending on private profile appearance fields. The user's new screenshot still flags the front hair tuft; distinguish a strand belonging to the selected hairstyle from a competing mesh before changing source-backed trait ownership.
+Stable stopping checkpoint — finish the current shared appearance correction before returning to the equipment milestone. The current focused build adds NPC skin-atlas underlays to composed FigurePart decals, canonical short armour set labels, and a clear-selection latch so auto-detection does not restore imported set indicators after Clear Equipment. Camera work is deferred to Phase 2 at the user's latest direction; do not change zoom settings in this appearance checkpoint.
 
 ## Exact next action
 
-Return to the documented camera limit regression in `GearPreview.tsx`. Use the existing ScryTome findings and prior Git history; do not repeat camera reverse engineering. Replace the restrictive fit/zoom behavior with explicit framing and preserved player zoom/orientation during ordinary gear/appearance updates. Targeted browser verification must use Knight of the Blazing Sun in Sovereign armour with its tall crest at fit and close zoom; feet must stay near the platform, close zoom must enlarge the character, and reset/Fit/career/import must establish framing. Keep the gold backdrop/platform and layout unchanged. Retain the shared trait verification command `node scripts/gear-preview-verify-trait-compositor.cjs` as regression coverage; its scar check now compares None against Eye Patch 3 (the two eye-patch choices tested earlier share most parts).
+Fix the remaining helm/hair geometry leak: targeted KOTBS render with Hair 3 + Ruin/Casque of Ruin still changes when Hair 3 is toggled while the helm is equipped. Hiding the helm restores Hair 3. Current location evidence shows Hair `base_hair_e_01` owns mesh location 23 and Ruin helm `em_helm_kn_06` covers locations 19–24, so the mismatch is in runtime visibility/composition rather than missing location data. Trace the actual rendered hair mesh/visibility path against Wartool `NpcViewer.tsx` `Coverage`/`WornModel`; fix the shared rule and verify from front and rear. Do not call the helm behavior complete from decal hashes alone.
+
+After that, compare identical KotBS face/beard/palette against Wartool. The rendered Beard 1 and None states now show intact face geometry in the targeted screenshot; NPC `skin_1` was added as the face atlas underlay following Wartool `skinTextures`/`overSkin`, but exact visual parity still needs confirmation. Keep camera framing/zoom as a Phase 2 defect.
+
+## Latest focused verification (2026-11-27)
+
+`node scripts/gear-preview-verify-appearance-helm-beard.cjs` used one hardware-WebGL Chrome through the shared `finally`-closing runner. KOTBS Beard 1 ↔ None changed the render; the visible face had no obvious missing surface. Hair 3 remained selected after helm removal. Ruin helm on/off changed the render. Hair 3 ↔ None also changed the render *with the helm equipped*, exposing the unresolved geometry leak. Clear Equipment left both armour and weapon set values blank after 900ms. No page errors or relevant failed asset requests. Screenshots: `%TEMP%\gear-preview-kotbs-beard1-face.png`, `...no-beard-face.png`, `...hair3-ruin-helm.png`, `...no-hair-ruin-helm.png`, `...hair3-helm-removed.png`.
+
+Armour selector visibly labels the selected set `Ruin`; selected-set full source identity remains internal. `npx tsc --noEmit` and `git diff --check` passed before the last camera restoration, rerun before checkpoint. Camera zoom behavior is intentionally not part of this verification; current code retains the preexisting broad 0.58×–8× fitted-distance range and explicit framing version. No camera acceptance claim is made.
+
+## Latest GitHub checkpoint
+
+Published before current implementation: `8b02fa3` (`Document verified shared appearance traits`) on `origin/codex/gear-preview`. Current source changes are not yet committed. Local preview remains `http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0`.
 
 ## Confirmed source facts
 
@@ -34,7 +46,7 @@ Return to the documented camera limit regression in `GearPreview.tsx`. Use the e
 - The DevAPI `Items` schema was read-only verified on 2026-11-27. A career-filtered KotBS query returned 626 records. The implementation export contains only held-slot records (20,414 rows), not unrelated item slots.
 - Read `SCRYTOME_TECHNICAL_HANDOFF.md` before any future ScryTome investigation. Current source-backed camera evidence is documented there: viewer chunk, 0.58-radian paper-doll FOV, projected visible-mesh fit, 42px lower band, 12% upper protrusion, damping 0.1 and 0.05–8× fitted distance. The first page wait was incomplete; a subsequent 25-second load rendered the character. Its -1500 wheel screenshot confirms strong zoom but clips both head and boots, so our acceptance cap must be tighter.
 - Latest appearance validation: `node scripts/gear-preview-verify-trait-compositor.cjs` passed the hair, scar, palette, high elf circlet/jewellery, asset request, and no-console/no-failure checks. It uses one hardware-WebGL browser and closes it in `finally`. The script compares scar None vs Eye Patch 3; do not re-run it unless appearance code changes. TypeScript and diff checks are needed before the next implementation checkpoint.
-- Workload tracker remains authoritative: 18/64 verified (28.1%).
+- Workload tracker remains authoritative: 18/64 verified (28.1%); this focused correction does not complete a checklist row.
 
 ## Continuity, restrictions and review
 

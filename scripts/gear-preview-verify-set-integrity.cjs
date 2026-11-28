@@ -8,14 +8,19 @@ withGearPreviewBrowser(async (browser) => {
   const armourIndexResponses = [];
   let omitNextDetails = false;
   let clientArmourIndexLoaded = false;
+  let weaponScaleIndexLoaded = false;
   let clientArmourIndexBatches = 0;
   let legacyArmourPages = 0;
+  const renderedNpcModels = new Set();
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   page.on('response', (response) => {
     if (response.url().endsWith('/gear-preview/old-world-armour-index.v1.json') && response.ok()) clientArmourIndexLoaded = true;
+    if (response.url().endsWith('/gear-preview/weapon-scales.v1.json') && response.ok()) weaponScaleIndexLoaded = true;
   });
   page.on('request', (request) => {
+    const npcModel = /\/npcs\/(\d+)\.glb(?:\?|$)/.exec(request.url());
+    if (npcModel) renderedNpcModels.add(npcModel[1]);
     const body = request.postData() ?? '';
     if (body.includes('GearPreviewClientArmourItems')) clientArmourIndexBatches++;
     if (body.includes('GearPreviewCareerArmorSets')) legacyArmourPages++;
@@ -109,6 +114,8 @@ withGearPreviewBrowser(async (browser) => {
   const result = {
     career: 'SHADOW_WARRIOR',
     clientArmourIndexLoaded,
+    weaponScaleIndexLoaded,
+    renderedNpcModels: [...renderedNpcModels],
     clientArmourIndexBatches,
     legacyArmourPages,
     armourOptions: await armourSelect.locator('option').count(),
@@ -127,5 +134,5 @@ withGearPreviewBrowser(async (browser) => {
     pageErrors: errors,
   };
   console.log(JSON.stringify(result, null, 2));
-  if (!clientArmourIndexLoaded || clientArmourIndexBatches < 1 || legacyArmourPages !== 0 || result.armourOptions < 2 || Object.values(modernSetCoverage).some((covered) => !covered) || result.unresolvedAndExcludedCandidates !== await page.locator('.gear-preview__catalogue-note small').textContent().catch(() => '') || !result.rangedSelectionPreservedMelee || !result.rangedSelectionUpdatedRangedSlot || result.archeryStance !== 'ar' || !result.weaponPoseChangedCanvas || !result.equipmentUnchangedAcrossPoses || !result.incompleteHydrationPreservedEquipment || errors.length) process.exitCode = 2;
+  if (!clientArmourIndexLoaded || !weaponScaleIndexLoaded || !renderedNpcModels.has('1010') || clientArmourIndexBatches < 1 || legacyArmourPages !== 0 || result.armourOptions < 2 || Object.values(modernSetCoverage).some((covered) => !covered) || result.unresolvedAndExcludedCandidates !== await page.locator('.gear-preview__catalogue-note small').textContent().catch(() => '') || !result.rangedSelectionPreservedMelee || !result.rangedSelectionUpdatedRangedSlot || result.archeryStance !== 'ar' || !result.weaponPoseChangedCanvas || !result.equipmentUnchangedAcrossPoses || !result.incompleteHydrationPreservedEquipment || errors.length) process.exitCode = 2;
 }).catch((error) => { console.error(error); process.exitCode = 1; });

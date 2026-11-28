@@ -16,12 +16,13 @@ import Tippy from '@tippyjs/react';
 import { CharacterItemPopup } from '@/components/character/CharacterItemPopup';
 import { withWarCharacterMaterials } from '@/components/character/gearPreviewGameMaterial';
 import { appearanceColorDyes, composeFigleafPartDyes, partDyes, resolveFigleafPartDecals, solidAppearanceDyes } from '@/components/character/gearPreviewDyes';
-import type { FigleafDyeSnapshot, FigleafPartDecal, FigleafArtSwitch, FigleafResolvedDyes } from '@/components/character/gearPreviewDyes';
+import type { FigleafDyeSnapshot, FigleafPartDecal, FigleafArtSwitch, FigleafPartDyeSource, FigleafResolvedDyes } from '@/components/character/gearPreviewDyes';
 import { EQUIPPED_ITEM_FRAGMENT } from '@/components/character/CharacterItem';
 import { ITEM_FRAGMENT } from '@/components/item/ItemIconWithPopup';
 import { itemFigureClass, itemNameClass } from '@/itemUtils';
 import { resolveWeaponPose, weaponIsStowed } from './gearPreviewWeaponPose';
 import { loadoutSpecs, matrixWield } from './gearPreviewWeaponLoadouts';
+import { resolveTraitComposition } from './gearPreviewTraits';
 import './GearPreview.scss';
 
 const ASSETS = 'https://assets.warol.net/live';
@@ -181,6 +182,16 @@ const GEAR_PROGRESSION_TIERS: Array<{ key: GearProgressionTier; label: string; m
   { key: 'mid', label: 'Mid Tier', maxLevel: 53 },
   { key: 'top', label: 'Top Tier', maxLevel: Number.POSITIVE_INFINITY },
 ];
+
+const canonicalArmourSetLabel = (names: string[]) => {
+  const shortNames = [...new Set(names.flatMap((name) => name.split('/').map((part) => part.trim())))]
+    .map((name) => name
+      .replace(/^.*?Guardian's Kit of (?:the )?/i, '')
+      .replace(/^Set of (?:the )?/i, '')
+      .trim())
+    .filter((name) => name && !/Guardian's Kit|\bSet of\b/i.test(name));
+  return [...new Set(shortNames)].join(' / ') || names[0] || '';
+};
 const gearProgressionLevel = (set: CompatibleGearSet) => {
   const levels = set.items.map(({ item }) => item.itemLevel).filter((level): level is number => typeof level === 'number');
   if (!levels.length) return set.level;
@@ -191,6 +202,7 @@ const gearProgressionLevel = (set: CompatibleGearSet) => {
 const gearProgressionTier = (set: CompatibleGearSet): GearProgressionTier =>
   GEAR_PROGRESSION_TIERS.find((tier) => gearProgressionLevel(set) <= tier.maxLevel)?.key ?? 'top';
 type NpcEntry = { skeleton: string; set: number };
+type WeaponScaleIndex = { default: number; weaponScaleByCreatureModel: Record<string, number> };
 type FigureBody = { race: number; gender: number; skeleton: string };
 type AnimSet = { set: number; lists: Record<string, Record<string, string | null>> };
 type FiguresIndex = {
@@ -205,6 +217,8 @@ type AppearancePalette = { index: number; colorChoiceIndex?: number; options: Ap
 const noAppearancePalettes: AppearancePalette[] = [];
 type AppearanceArt = { name: string; career: string; body: string; artId: number; race: number; gender: number; groups: AppearanceGroup[]; colors: AppearancePalette[] };
 type AppearanceCatalog = { source: string; generated: string; note: string; arts: AppearanceArt[] };
+type CreatorFeature = { index: number; featureLabel: string; label: string; featureStringIdBase: string; optionNames: string[] };
+type CreatorFeatureCatalog = { schema: string; generated: string; careers: Record<string, { sourceCareer: string; genders: Record<string, CreatorFeature[]> }> };
 type AppearancePaletteMapping = {
   hairPaletteIndex: number | null;
   beardPaletteIndex: number | null;
@@ -214,9 +228,11 @@ type AppearancePaletteMapping = {
 };
 type AppearancePaletteCatalog = { source: string; generated: string; arts: Record<string, AppearancePaletteMapping> };
 type FigleafAppearanceData = { parts: Record<string, { requestedVariants: number; decals: FigleafPartDecal[] }>; switches: Record<string, FigleafArtSwitch>; strings?: Record<string, string> };
+type FigurePartVariantCatalog = { schema: string; source: string[]; parts: Record<string, number> };
 type CompactFigleafTintSets = { fields: string[]; rows: number[][] };
 type FigleafItemStrings = { strings: Record<string, string> };
 type FigleafItemSwitches = { switches: Record<string, FigleafArtSwitch> };
+type FigurePartLocationsCatalog = { schema: string; source: string; parts: Record<string, { name: string; locations: number[] }> };
 type HeldModelEntry = {
   nifId: number;
   nifName: string;
@@ -257,6 +273,14 @@ const careerAssetId: Record<string, string> = {
 // race/gender body catalog points to cmm (Marauder), which cannot wear cwm armor.
 const careerBodyByGender: Partial<Record<string, Partial<Record<number, string>>>> = {
   [Career.Chosen]: { 1: 'cwm' },
+};
+// Original player base models from monsters.csv. Their skeleton identifies the
+// race/body rig; choosing these avoids borrowing a random creature on that rig.
+const basePlayerModelBySkeleton: Record<string, number> = {
+  dwm_skeleton: 1001, dwf_skeleton: 1002, orm_skeleton: 1003, gom_skeleton: 1004,
+  emm_skeleton: 1005, emf_skeleton: 1006, cmm_skeleton: 1007, cmf_skeleton: 1008,
+  cwm_skeleton: 1009, hem_skeleton: 1010, hef_skeleton: 1011, dem_skeleton: 1012,
+  def_skeleton: 1013,
 };
 // Player career selection data from the original client (characterselectwindow.lua)
 // supplies no model entry for these career/gender combinations.
@@ -474,7 +498,8 @@ const getWeaponStance = (csv: string | undefined, mainKind: number, offKind: num
 
 const textureImageIsDrawable = (image: unknown): image is CanvasImageSource & { width: number; height: number } =>
   image instanceof ImageBitmap || image instanceof HTMLImageElement || image instanceof HTMLCanvasElement;
-const noDecalParts: string[] = [];
+const noDecalParts: Array<{ part: string; dyes?: FigleafResolvedDyes }> = [];
+const noAppearanceDyes: FigleafResolvedDyes = { diffuse: [0,0,0,0,0,0,0,0], specular: [0,0,0,0,0,0,0,0] };
 
 // Wartool's overSkin path paints the body's skin atlas under each figure-part decal
 // texture. The game assets leave exposed-skin areas transparent; without this, armor
@@ -494,7 +519,7 @@ const overSkin = (armor: Texture, skin: Texture): Texture => {
   return copy;
 };
 
-const WornPart = ({ npc, part, body, layer, skins, onLocations, appearanceData, dyeData, figleafStrings, bodyIdentity, manualDyes, skinColor, defaultSkinColor, decalParts = noDecalParts }: {
+const WornPart = ({ npc, part, body, layer, skins, onLocations, appearanceData, dyeData, figleafStrings, bodyIdentity, manualDyes, skinColor, defaultSkinColor, decalParts = noDecalParts, visibleLocations, variantRequests = [] }: {
   npc: Object3D;
   part: string;
   body: string;
@@ -508,8 +533,12 @@ const WornPart = ({ npc, part, body, layer, skins, onLocations, appearanceData, 
   manualDyes?: FigleafResolvedDyes;
   skinColor?: string;
   defaultSkinColor?: string;
-  /** Figleaf parts that contribute atlas decals but have no standalone geometry. */
-  decalParts?: string[];
+  /** Selected Figleaf parts whose decals share this host atlas, with per-part palette ownership. */
+  decalParts?: Array<{ part: string; dyes?: FigleafResolvedDyes }>;
+  /** Selected appearance part locations owned by Wartool-style trait resolution. */
+  visibleLocations?: number[];
+  /** All active Figleaf variant requests, including requests made by worn helms. */
+  variantRequests?: number[];
 }) => {
   const { scene } = useGLTF(`${ASSETS}/art/figures/${part}/${body}.glb`);
   const manualDyesKey = manualDyes ? `${manualDyes.diffuse.join(',')}|${manualDyes.specular.join(',')}` : '';
@@ -521,18 +550,20 @@ const WornPart = ({ npc, part, body, layer, skins, onLocations, appearanceData, 
   useEffect(() => {
     let active = true;
     setDyedAtlases(undefined);
-    const records = [part, ...decalParts]
-      .map((partName) => appearanceData?.parts[`${partName}.figpart`])
-      .filter((record): record is NonNullable<typeof record> => record != null);
-    if (!records.length || !dyeData || !figleafStrings || !bodyIdentity || !stableManualDyes) return () => { active = false; };
-    // Figleaf appearance options can contain decal-only parts. Resolve their source layers
-    // alongside the host mesh so they composite onto the host's atlas without a fake GLB.
-    const resolved = records.flatMap((record) => resolveFigleafPartDecals(record, appearanceData!.switches, bodyIdentity));
-    void composeFigleafPartDyes(resolved, dyeData, figleafStrings, stableManualDyes, ASSETS)
+    const sources: FigleafPartDyeSource[] = [
+      { part, dyes: stableManualDyes },
+      ...decalParts,
+    ].flatMap(({ part: partName, dyes }) => {
+      const record = appearanceData?.parts[`${partName}.figpart`];
+      if (!record || !dyes || !bodyIdentity) return [];
+      return [{ decals: resolveFigleafPartDecals(record, appearanceData!.switches, bodyIdentity, variantRequests), dyes }];
+    });
+    if (!sources.length || !dyeData || !figleafStrings || !bodyIdentity) return () => { active = false; };
+    void composeFigleafPartDyes(sources, dyeData, figleafStrings, ASSETS)
       .then((result) => { if (active) setDyedAtlases(result); })
       .catch(() => { if (active) setDyedAtlases(undefined); });
     return () => { active = false; };
-  }, [appearanceData, bodyIdentity, decalParts, dyeData, figleafStrings, part, stableManualDyes]);
+  }, [appearanceData, bodyIdentity, decalParts, dyeData, figleafStrings, part, stableManualDyes, variantRequests]);
   const meshes = useMemo(() => {
     const bones = new Map<string, Bone>();
     npc.traverse((object) => {
@@ -544,6 +575,10 @@ const WornPart = ({ npc, part, body, layer, skins, onLocations, appearanceData, 
       if (!(object as SkinnedMesh).isSkinnedMesh) return;
       const mesh = object as SkinnedMesh;
       mesh.userData.warLayer = layer;
+      if (visibleLocations) {
+        mesh.userData.warAllowedLocations = visibleLocations;
+        mesh.visible = typeof mesh.userData.war_mesh_id === 'number' && visibleLocations.includes(mesh.userData.war_mesh_id);
+      }
       const tintMaterial = (material: Material) => {
         if (!(material instanceof MeshStandardMaterial)) return material;
         const copy = material.clone();
@@ -566,8 +601,13 @@ const WornPart = ({ npc, part, body, layer, skins, onLocations, appearanceData, 
         };
         const diffuseAtlas = dyedAtlases?.diffuse.get(atlasId);
         const specularAtlas = dyedAtlases?.specular.get(atlasId);
-        if (copy.map && diffuseAtlas) copy.map = makeAtlasTexture(copy.map, diffuseAtlas, SRGBColorSpace);
-        else if (layer > 0 && copy.map && skin) copy.map = overSkin(copy.map, skin);
+        if (copy.map && diffuseAtlas) {
+          const composed = makeAtlasTexture(copy.map, diffuseAtlas, SRGBColorSpace);
+          // Wartool builds the player skin atlas first, then paints all FigurePart
+          // decals over it. Keep that order even when a manual palette produced a
+          // composed atlas; otherwise transparent beard pixels become untextured.
+          copy.map = layer > 0 && skin ? overSkin(composed, skin) : composed;
+        } else if (layer > 0 && copy.map && skin) copy.map = overSkin(copy.map, skin);
         if (specularAtlas) {
           const sourceSpecular = copy instanceof MeshPhysicalMaterial ? copy.specularColorMap : null;
           const specularMap = makeAtlasTexture(sourceSpecular ?? copy.map, specularAtlas, NoColorSpace);
@@ -593,7 +633,7 @@ const WornPart = ({ npc, part, body, layer, skins, onLocations, appearanceData, 
       found.push(mesh);
     });
     return found;
-  }, [defaultSkinColor, dyedAtlases, layer, npc, part, scene, skinColor, skins]);
+  }, [defaultSkinColor, dyedAtlases, layer, npc, part, scene, skinColor, skins, visibleLocations]);
   const locations = useMemo(() => [...new Set(meshes.flatMap((mesh) => typeof mesh.userData.war_mesh_id === 'number' ? [mesh.userData.war_mesh_id] : []))], [meshes]);
   useEffect(() => {
     npc.add(...meshes);
@@ -640,11 +680,23 @@ class MotionErrorBoundary extends Component<{ children: ReactNode; fallback: Rea
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
+// A single unpublished figure/equipment GLB must not crash the whole dressing room.
+class PreviewAssetErrorBoundary extends Component<{ children: ReactNode; onError?: (error: Error) => void }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error: Error, _info: ErrorInfo) {
+    // Keep one unavailable figure/equipment asset from taking down the character, and let
+    // appearance selection move to another source-backed option when the failed part is cosmetic.
+    this.props.onError?.(error);
+  }
+  render() { return this.state.failed ? null : this.props.children; }
+}
+
 // Figure parts and held items attach to the character bones from passive effects. Refit after
 // those attachments are in the scene so tall helms and shields count in the initial camera bounds.
-const FitAttachedCharacter = ({ fitRef }: { fitRef: React.MutableRefObject<(() => void) | null> }) => {
+const FitAttachedCharacter = ({ fitRef, fitKey }: { fitRef: React.MutableRefObject<(() => void) | null>; fitKey: string }) => {
   const bounds = useBounds();
-  const controls = useThree((state) => state.controls) as unknown as { minDistance: number; maxDistance: number; update: () => void; reset?: () => void; saveState?: () => void } | undefined;
+  const controls = useThree((state) => state.controls) as unknown as { minDistance: number; maxDistance: number; update: () => void; reset?: () => void; saveState?: () => void; enableDamping: boolean; dampingFactor: number } | undefined;
   useEffect(() => {
     const fit = () => {
       // Bounds.fit preserves the current orbit. Restore the saved default orbit first
@@ -653,9 +705,11 @@ const FitAttachedCharacter = ({ fitRef }: { fitRef: React.MutableRefObject<(() =
       bounds.refresh().fit().clip();
       const { center, size, distance } = bounds.getSize();
       if (controls) {
-        // Keep the entire fitted character, including tall crests, inside the framed viewport.
-        controls.minDistance = distance * 1.02;
-        controls.maxDistance = distance * 1.4;
+        // Keep broad paper-doll zoom while preserving a predictable close limit.
+        controls.minDistance = distance * 0.58;
+        controls.maxDistance = distance * 8;
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.1;
         controls.update();
       }
       const target = center.clone();
@@ -668,17 +722,20 @@ const FitAttachedCharacter = ({ fitRef }: { fitRef: React.MutableRefObject<(() =
     fitRef.current = fit;
     const frame = requestAnimationFrame(fit);
     return () => { cancelAnimationFrame(frame); if (fitRef.current === fit) fitRef.current = null; };
-  }, [bounds, controls, fitRef]);
+  }, [bounds, controls, fitKey, fitRef]);
   return null;
 };
 
-const WornItems = ({ npc, items, figures, body, career, facialParts, appearanceData, dyeData, figleafStrings, bodyIdentity, hairDyes, beardDyes, skinDyes, equipmentDyes, skinColors, defaultSkinColors }: {
+const WornItems = ({ npc, items, figures, body, career, facialParts, traitLocations, traitPartLocations, variantCatalog, appearanceData, dyeData, figleafStrings, bodyIdentity, hairDyes, beardDyes, skinDyes, equipmentDyes, skinColors, defaultSkinColors, onAppearancePartError }: {
   npc: Object3D;
   items: WornModel[];
   figures: FiguresIndex;
   body: string;
   career: string;
   facialParts: string[];
+  traitLocations: number[];
+  traitPartLocations: Record<string, number[]>;
+  variantCatalog?: FigurePartVariantCatalog;
   appearanceData?: FigleafAppearanceData;
   dyeData?: FigleafDyeSnapshot;
   figleafStrings?: Record<string, string>;
@@ -689,20 +746,28 @@ const WornItems = ({ npc, items, figures, body, career, facialParts, appearanceD
   equipmentDyes: Record<string, FigleafResolvedDyes | undefined>;
   skinColors?: Record<string, string | undefined>;
   defaultSkinColors?: Record<string, string | undefined>;
+  onAppearancePartError: (part: string, body: string) => void;
 }) => {
   const { scene: bodyScene } = useGLTF(`${ASSETS}/art/figures/base_body_01/${body}.glb`);
   const skinTextures = useMemo(() => {
     const textures = new Map<string, Texture>();
-    bodyScene.traverse((object) => {
+    // Wartool reads skin_0/skin_1 from the actual player NPC before painting
+    // trait atlases. The body FigurePart is only a fallback: it can omit the
+    // head atlas, leaving transparent beard decal areas without face geometry.
+    const addSkins = (root: Object3D, overwrite: boolean) => root.traverse((object) => {
       const mesh = object as SkinnedMesh;
       if (!mesh.isSkinnedMesh) return;
       const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       for (const material of materials) {
-        if (material instanceof MeshStandardMaterial && material.map) textures.set(material.name, material.map);
+        const map = (material as Material & { map?: Texture | null }).map;
+        if (!map || !/^skin_\d+$/.test(material.name)) continue;
+        if (overwrite || !textures.has(material.name)) textures.set(material.name, map);
       }
     });
+    addSkins(bodyScene, false);
+    addSkins(npc, true);
     return textures;
-  }, [bodyScene]);
+  }, [bodyScene, npc]);
   const visibleParts = useMemo(() => {
     const parts = new Map<string, { body: string; equipSlot: EquipSlot }>();
     for (const item of items) {
@@ -724,9 +789,22 @@ const WornItems = ({ npc, items, figures, body, career, facialParts, appearanceD
   }, [body, career, figures, items]);
   const bodyPart = useMemo(() => figures.parts.base_body_01?.includes(body) ? 'base_body_01' : undefined, [body, figures]);
   const traitParts = useMemo(() => facialParts.filter((part) => figures.parts[part]?.includes(body)), [body, facialParts, figures]);
-  const decalOnlyFaceParts = useMemo(() => facialParts.filter((part) =>
-    !figures.parts[part]?.includes(body) && appearanceData?.parts[`${part}.figpart`]?.decals.some((decal) => decal.textureAtlasId === 1)),
-  [appearanceData, body, facialParts, figures]);
+  const variantRequests = useMemo(() => [...new Set([
+    ...facialParts.map((part) => appearanceData?.parts[`${part}.figpart`]?.requestedVariants
+      ?? variantCatalog?.parts[`${part}.figpart`] ?? 0),
+    ...visibleParts.map(([part]) => appearanceData?.parts[`${part}.figpart`]?.requestedVariants
+      ?? variantCatalog?.parts[`${part}.figpart`] ?? 0),
+  ].filter((mask) => mask !== 0))], [appearanceData, facialParts, variantCatalog, visibleParts]);
+  const dyesForPart = (part: string) => isSkinAppearancePart(part)
+    ? skinDyes?.[part]
+    : /(?:^|_)beard_/.test(part) ? beardDyes?.[part]
+      : /(?:^|_)hair_/.test(part) ? hairDyes : undefined;
+  const selectedHeadPart = facialParts.find((candidate) => /(?:^|_)head_/.test(candidate));
+  const headAtlasDecalParts = useMemo(() => facialParts
+    .filter((candidate) => candidate !== selectedHeadPart
+      && appearanceData?.parts[`${candidate}.figpart`]?.decals.some((decal) => decal.textureAtlasId === 1))
+    .map((candidate) => ({ part: candidate, dyes: dyesForPart(candidate) ?? noAppearanceDyes })),
+  [appearanceData, beardDyes, facialParts, hairDyes, selectedHeadPart, skinDyes]);
   const [coverage, setCoverage] = useState<Map<string, { locations: number[]; layer: number }>>(new Map());
   const onLocations = useMemo(() => (part: string, layer: number, locations: number[]) => setCoverage((current) => {
     const key = `${layer}:${part}`;
@@ -745,23 +823,25 @@ const WornItems = ({ npc, items, figures, body, career, facialParts, appearanceD
     next.set(key, { locations: [...locations], layer });
     return next;
   }), []);
-  const dyesForPart = (part: string) => isSkinAppearancePart(part)
-    ? skinDyes?.[part]
-    : /(?:^|_)beard_/.test(part) ? beardDyes?.[part]
-      : /(?:^|_)hair_/.test(part) ? hairDyes : undefined;
+  useEffect(() => {
+    onLocations('__selected_trait_locations__', 1, traitLocations);
+    return () => onLocations('__selected_trait_locations__', 1, []);
+  }, [onLocations, traitLocations]);
   const skinColorForPart = (part: string) => ({ skinColor: skinColors?.[part], defaultSkinColor: defaultSkinColors?.[part] });
   useEffect(() => {
     npc.traverse((object) => {
       const location: unknown = object.userData.war_mesh_id;
       if (typeof location !== 'number') return;
       const layer = Number(object.userData.warLayer ?? 0);
-      object.visible = ![...coverage.values()].some((cover) => cover.layer > layer && cover.locations.includes(location));
+      const allowed = object.userData.warAllowedLocations as number[] | undefined;
+      object.visible = (allowed == null || allowed.includes(location))
+        && ![...coverage.values()].some((cover) => cover.layer > layer && cover.locations.includes(location));
     });
   }, [coverage, npc]);
   return <>
-    {bodyPart && <Suspense key={`0:${bodyPart}`} fallback={null}><WornPart npc={npc} part={bodyPart} body={body} layer={0} skins={skinTextures} onLocations={onLocations} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} manualDyes={dyesForPart(bodyPart)} {...skinColorForPart(bodyPart)} /></Suspense>}
-    {traitParts.map((part) => <Suspense key={`1:${part}`} fallback={null}><WornPart npc={npc} part={part} body={body} layer={1} skins={skinTextures} onLocations={onLocations} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} manualDyes={dyesForPart(part)} decalParts={part === facialParts.find((candidate) => /_head_/.test(candidate)) ? decalOnlyFaceParts : noDecalParts} {...skinColorForPart(part)} /></Suspense>)}
-    {visibleParts.map(([part, figure]) => <Suspense key={`2:${part}`} fallback={null}><WornPart npc={npc} part={part} body={figure.body} layer={2} skins={skinTextures} onLocations={onLocations} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} manualDyes={equipmentDyes[figure.equipSlot]} /></Suspense>)}
+    {bodyPart && <PreviewAssetErrorBoundary key={`0:${bodyPart}`}><Suspense fallback={null}><WornPart npc={npc} part={bodyPart} body={body} layer={0} skins={skinTextures} onLocations={onLocations} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} manualDyes={dyesForPart(bodyPart)} variantRequests={variantRequests} {...skinColorForPart(bodyPart)} /></Suspense></PreviewAssetErrorBoundary>}
+    {traitParts.map((part) => <PreviewAssetErrorBoundary key={`1:${part}`} onError={() => onAppearancePartError(part, body)}><Suspense fallback={null}><WornPart npc={npc} part={part} body={body} layer={1} skins={skinTextures} onLocations={onLocations} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} manualDyes={dyesForPart(part)} decalParts={part === selectedHeadPart ? headAtlasDecalParts : noDecalParts} visibleLocations={traitPartLocations[part] ?? []} variantRequests={variantRequests} {...skinColorForPart(part)} /></Suspense></PreviewAssetErrorBoundary>)}
+    {visibleParts.map(([part, figure]) => <PreviewAssetErrorBoundary key={`2:${part}`}><Suspense fallback={null}><WornPart npc={npc} part={part} body={figure.body} layer={2} skins={skinTextures} onLocations={onLocations} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} manualDyes={equipmentDyes[figure.equipSlot]} variantRequests={variantRequests} /></Suspense></PreviewAssetErrorBoundary>)}
   </>;
 };
 
@@ -795,7 +875,7 @@ const heldBoneFor = (model: HeldModelEntry, equipSlot: EquipSlot, rangedDrawn: b
     ?? (stowed ? 'Stow_BackR' : 'Attach_Mainhand');
 };
 
-const HeldItemModel = ({ npc, model, equipSlot, rangedDrawn }: { npc: Object3D; model: HeldModelEntry; equipSlot: EquipSlot; rangedDrawn: boolean }) => {
+const HeldItemModel = ({ npc, model, equipSlot, rangedDrawn, weaponScale }: { npc: Object3D; model: HeldModelEntry; equipSlot: EquipSlot; rangedDrawn: boolean; weaponScale: number }) => {
   const { scene } = useGLTF(`${ASSETS}/art/equipment/${model.nifName.toLowerCase()}.glb`);
   const piece = useMemo(() => {
     const copy = clone(scene);
@@ -805,11 +885,12 @@ const HeldItemModel = ({ npc, model, equipSlot, rangedDrawn }: { npc: Object3D; 
     // shields sideways and misaligns weapon grips.
     const zUpRoot = copy.getObjectByName('Root') ?? copy;
     zUpRoot.quaternion.identity();
+    zUpRoot.scale.multiplyScalar(weaponScale);
     withWarCharacterMaterials(zUpRoot);
     // Wartool parents this Root node itself, not the GLB scene wrapper, so wrapper transforms
     // cannot be applied a second time relative to the character's attach bone.
     return zUpRoot;
-  }, [scene]);
+  }, [scene, weaponScale]);
   useEffect(() => {
     const boneName = heldBoneFor(model, equipSlot, rangedDrawn);
     if (!boneName) return;
@@ -821,16 +902,17 @@ const HeldItemModel = ({ npc, model, equipSlot, rangedDrawn }: { npc: Object3D; 
   return null;
 };
 
-const HeldWeapons = ({ npc, items, heldModels, rangedDrawn }: { npc: Object3D; items: WornModel[]; heldModels: HeldModelIndex; rangedDrawn: boolean }) => <>
+const HeldWeapons = ({ npc, items, heldModels, rangedDrawn, weaponScale }: { npc: Object3D; items: WornModel[]; heldModels: HeldModelIndex; rangedDrawn: boolean; weaponScale: number }) => <>
   {items.filter(({ equipSlot }) => heldSlots.includes(equipSlot)).map((item) => {
     const model = heldModels.models[item.modelId];
     if (!model) return null;
-    return <Suspense key={`${item.equipSlot}:${item.modelId}`} fallback={null}><HeldItemModel npc={npc} model={model} equipSlot={item.equipSlot} rangedDrawn={rangedDrawn} /></Suspense>;
+    return <PreviewAssetErrorBoundary key={`${item.equipSlot}:${item.modelId}`}><Suspense fallback={null}><HeldItemModel npc={npc} model={model} equipSlot={item.equipSlot} rangedDrawn={rangedDrawn} weaponScale={weaponScale} /></Suspense></PreviewAssetErrorBoundary>;
   })}
 </>;
 
-const CharacterModel = ({ modelId, items, figures, heldModels, rangedDrawn, body, career, facialParts, motion, speed, animate, onMotionError, appearanceData, dyeData, figleafStrings, bodyIdentity, hairDyes, beardDyes, skinDyes, equipmentDyes, skinColors, defaultSkinColors }: {
+const CharacterModel = ({ modelId, weaponScale, items, figures, heldModels, rangedDrawn, body, career, facialParts, traitLocations, traitPartLocations, variantCatalog, motion, speed, animate, onMotionError, onAppearancePartError, appearanceData, dyeData, figleafStrings, bodyIdentity, hairDyes, beardDyes, skinDyes, equipmentDyes, skinColors, defaultSkinColors }: {
   modelId: number;
+  weaponScale: number;
   items: WornModel[];
   figures: FiguresIndex;
   heldModels: HeldModelIndex;
@@ -838,10 +920,14 @@ const CharacterModel = ({ modelId, items, figures, heldModels, rangedDrawn, body
   body: string;
   career: string;
   facialParts: string[];
+  traitLocations: number[];
+  traitPartLocations: Record<string, number[]>;
+  variantCatalog?: FigurePartVariantCatalog;
   motion: string | null;
   speed: number;
   animate: boolean;
   onMotionError: (error: Error) => void;
+  onAppearancePartError: (part: string, body: string) => void;
   appearanceData?: FigleafAppearanceData;
   dyeData?: FigleafDyeSnapshot;
   figleafStrings?: Record<string, string>;
@@ -864,8 +950,8 @@ const CharacterModel = ({ modelId, items, figures, heldModels, rangedDrawn, body
   const fallbackMotion = <DefaultMotion mixer={mixer} clips={animations} animate={animate} />;
   return <>
     <primitive object={npc} />
-    <WornItems npc={npc} items={items} figures={figures} body={body} career={career} facialParts={facialParts} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} hairDyes={hairDyes} beardDyes={beardDyes} skinDyes={skinDyes} equipmentDyes={equipmentDyes} skinColors={skinColors} defaultSkinColors={defaultSkinColors} />
-    <HeldWeapons npc={npc} items={items} heldModels={heldModels} rangedDrawn={rangedDrawn} />
+    <WornItems npc={npc} items={items} figures={figures} body={body} career={career} facialParts={facialParts} traitLocations={traitLocations} traitPartLocations={traitPartLocations} variantCatalog={variantCatalog} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} hairDyes={hairDyes} beardDyes={beardDyes} skinDyes={skinDyes} equipmentDyes={equipmentDyes} skinColors={skinColors} defaultSkinColors={defaultSkinColors} onAppearancePartError={onAppearancePartError} />
+    <HeldWeapons npc={npc} items={items} heldModels={heldModels} rangedDrawn={rangedDrawn} weaponScale={weaponScale} />
     {motion == null ? fallbackMotion : <MotionErrorBoundary key={motion} fallback={fallbackMotion} onError={onMotionError}><Suspense fallback={fallbackMotion}><CharacterMotion mixer={mixer} motion={motion} animate={animate} /></Suspense></MotionErrorBoundary>}
   </>;
 };
@@ -888,11 +974,16 @@ export const GearPreview = ({ id }: { id: number }) => {
   }, []);
   const { loading, error, data } = useQuery<CharacterGearData>(CHARACTER_GEAR, { variables: { id } });
   const [dyeAssetsRequested, setDyeAssetsRequested] = useState(false);
+  const [appearanceTintSetsRequested, setAppearanceTintSetsRequested] = useState(false);
   const { value: npcIndex, error: npcError } = useAssetJson<Record<string, NpcEntry>>('npcs/index.json');
   const { value: figures, error: figuresError } = useAssetJson<FiguresIndex>('art/figures/index.json');
   const { value: heldModels, error: heldModelsError } = usePublicJson<HeldModelIndex>('/gear-preview/held-models.json');
+  const { value: weaponScaleIndex } = usePublicJson<WeaponScaleIndex>('/gear-preview/weapon-scales.v1.json');
   const { value: clientArmourIndex, error: clientArmourIndexError } = usePublicJson<ClientArmourIndex>('/gear-preview/old-world-armour-index.v1.json');
   const { value: appearanceCatalog } = usePublicJson<AppearanceCatalog>('/gear-preview/looks.json');
+  const { value: creatorFeatureCatalog } = usePublicJson<CreatorFeatureCatalog>('/gear-preview/character-features.v1.json');
+  const { value: figurePartLocationsCatalog } = usePublicJson<FigurePartLocationsCatalog>('/gear-preview/figure-part-locations.v1.json');
+  const { value: figurePartVariantCatalog } = usePublicJson<FigurePartVariantCatalog>('/gear-preview/figure-part-variants.v1.json');
   const { value: appearancePaletteCatalog } = usePublicJson<AppearancePaletteCatalog>('/gear-preview/appearance-palettes.json');
   const { value: localAppearanceData } = usePublicJson<FigleafAppearanceData>('/gear-preview/figleaf-appearance.json');
   const { value: dyeData } = usePublicJson<FigleafDyeSnapshot>('/gear-preview/figleaf-dye-data.json');
@@ -900,7 +991,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   const { value: figleafStrings } = usePublicJson<Record<string, string>>('/gear-preview/figleaf-switch-strings.json');
   const { value: itemAppearanceData } = usePublicJson<{ parts: FigleafAppearanceData['parts'] }>(dyeAssetsRequested ? '/gear-preview/figleaf-item-appearance.json' : '');
   const { value: itemSwitchesData } = usePublicJson<FigleafItemSwitches>(dyeAssetsRequested ? '/gear-preview/figleaf-item-switches.json' : '');
-  const { value: itemTintSetData } = usePublicJson<CompactFigleafTintSets>(dyeAssetsRequested ? '/gear-preview/figleaf-item-tint-sets.json' : '');
+  const { value: itemTintSetData } = usePublicJson<CompactFigleafTintSets>(dyeAssetsRequested || appearanceTintSetsRequested ? '/gear-preview/figleaf-item-tint-sets.json' : '');
   const { value: itemFigleafStrings } = usePublicJson<FigleafItemStrings>(dyeAssetsRequested ? '/gear-preview/figleaf-item-source-strings.json' : '');
   const animMatrixCsv = useAssetText('data/gamedata/anim_matrix.csv');
   const initialHash = useMemo(() => {
@@ -908,6 +999,11 @@ export const GearPreview = ({ id }: { id: number }) => {
     if (!hash.startsWith('#gearpreview=')) return new URLSearchParams();
     try { return new URLSearchParams(hash.slice('#gearpreview='.length)); } catch { return new URLSearchParams(); }
   }, [id]);
+  useEffect(() => {
+    if (['hairColor', 'beardColor', 'skinColor', 'eyeColor'].some((key) => initialHash.has(key))) {
+      setAppearanceTintSetsRequested(true);
+    }
+  }, [initialHash]);
   const initialGender = Number(initialHash.get('gender')) === 2 ? 2 : 1;
   const routeId = useRef(id);
   const careerChangeSequence = useRef(0);
@@ -922,10 +1018,12 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [canvas, setCanvas] = useState<HTMLCanvasElement>();
   const [selectedHead, setSelectedHead] = useState(() => initialHash.get('head') ?? '');
   const [selectedHair, setSelectedHair] = useState(() => initialHash.get('hair') ?? '');
+  const [unavailableAppearancePartKeys, setUnavailableAppearancePartKeys] = useState<Set<string>>(() => new Set());
   const [selectedFacialDetail, setSelectedFacialDetail] = useState(() => initialHash.get('detail') ?? '');
   const [selectedBeard, setSelectedBeard] = useState(() => initialHash.get('beard') ?? '');
   const [selectedHairColor, setSelectedHairColor] = useState(() => Number(initialHash.get('hairColor')) || 0);
   const [selectedSkinColor, setSelectedSkinColor] = useState(() => Number(initialHash.get('skinColor')) || 0);
+  const [selectedEyeColor, setSelectedEyeColor] = useState(() => Number(initialHash.get('eyeColor')) || 0);
   const [selectedBeardColor, setSelectedBeardColor] = useState(() => Number(initialHash.get('beardColor')) || 0);
   const [manualDyeSelections, setManualDyeSelections] = useState<Record<string, { primary?: number; secondary?: number }>>(() => Object.fromEntries([...initialHash.entries()].flatMap(([key, value]) => {
     const match = /^dye_(primary|secondary)_(.+)$/.exec(key);
@@ -947,8 +1045,10 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [animate, setAnimate] = useState(() => initialHash.get('animate') !== '0');
   const [motionWarning, setMotionWarning] = useState('');
   const fitRef = useRef<(() => void) | null>(null);
+  const [cameraFitVersion, setCameraFitVersion] = useState(0);
   const [selectedArmorSet, setSelectedArmorSet] = useState('');
   const [selectedWeaponSet, setSelectedWeaponSet] = useState('');
+  const [equipmentSelectionCleared, setEquipmentSelectionCleared] = useState(false);
   const [equipmentControlsOpen, setEquipmentControlsOpen] = useState(true);
   const [armorCatalogCareer, setArmorCatalogCareer] = useState('');
   const [armorCatalogItems, setArmorCatalogItems] = useState<GearSetCatalogItem[]>([]);
@@ -980,6 +1080,9 @@ export const GearPreview = ({ id }: { id: number }) => {
   const lookBody = careerLookBody && figures?.parts.base_body_01?.includes(careerLookBody) ? careerLookBody : careerArt?.body ?? generalLookBody;
   const appearanceArt = appearanceCatalog?.arts.find((art) => art.career === previewCareer && art.body === lookBody?.toLowerCase() && (art.gender === 0 || art.gender === lookGender)
     && (previewCareer !== Career.Slayer || art.name.includes('_slayer_')));
+  const creatorFeatures = creatorFeatureCatalog?.careers[previewCareer]?.genders[String(lookGender)] ?? [];
+  const creatorFeature = (label: string) => creatorFeatures.find((feature) => feature.label.toLowerCase() === label.toLowerCase());
+  const optionName = (label: string, value: number, fallback: string) => creatorFeature(label)?.optionNames[value] ?? fallback;
   const supportsCareerGender = (candidateGender: number) => {
     return careerGenders.includes(candidateGender)
       && Boolean(careerBodyByGender[previewCareer]?.[candidateGender] || appearanceCatalog?.arts.some((art) => art.career === previewCareer && (art.gender === candidateGender || art.gender === 0)) || lookBodies.some(([, value]) => value.gender === candidateGender || value.gender === 0));
@@ -994,25 +1097,47 @@ export const GearPreview = ({ id }: { id: number }) => {
   const beardGroup = groupForPart('beard');
   const coreAppearanceGroups = new Set([faceGroup?.index, hairGroup?.index, beardGroup?.index].filter((index): index is number => index != null));
   const detailGroups = useMemo(() => appearanceArt?.groups.filter((group) => !coreAppearanceGroups.has(group.index)) ?? [], [appearanceArt, faceGroup, hairGroup, beardGroup]);
-  const selectedOption = (group: AppearanceGroup | undefined) => group?.options.find((option) => option.value === appearanceSelections[group.index]) ?? group?.options[0];
+  const isAppearanceOptionAvailable = (option: AppearanceOption) => option.parts.every((part) => !unavailableAppearancePartKeys.has(`${part}@${lookBody}`));
+  const selectedOption = (group: AppearanceGroup | undefined) => group?.options.find((option) => option.value === appearanceSelections[group.index] && isAppearanceOptionAvailable(option))
+    ?? group?.options.find(isAppearanceOptionAvailable);
   const headOptions = figures && lookBody ? Object.keys(figures.parts).filter((part) => part.startsWith('base_head_') && figures.parts[part]?.includes(lookBody)) : [];
   const hairOptions = figures && lookBody ? Object.keys(figures.parts).filter((part) => part.startsWith('base_hair_') && figures.parts[part]?.includes(lookBody)) : [];
-  const faceChoice = faceGroup?.options.find((option) => option.parts.includes(selectedHead)) ?? faceGroup?.options[0];
-  const hairChoice = selectedHair === 'none' ? hairGroup?.options.find((option) => option.parts.length === 0) : hairGroup?.options.find((option) => option.parts.includes(selectedHair)) ?? hairGroup?.options[0];
+  const faceChoice = faceGroup?.options.find((option) => option.parts.includes(selectedHead) && isAppearanceOptionAvailable(option))
+    ?? faceGroup?.options.find(isAppearanceOptionAvailable);
+  const hairChoice = selectedHair === 'none' ? hairGroup?.options.find((option) => option.parts.length === 0)
+    : hairGroup?.options.find((option) => option.parts.includes(selectedHair) && isAppearanceOptionAvailable(option))
+      ?? hairGroup?.options.find(isAppearanceOptionAvailable);
   const headPart = faceChoice?.parts.find((part) => hasFigurePartKind(part, 'head')) ?? (headOptions.includes(selectedHead) ? selectedHead : headOptions[0] ?? '');
   const hairPart = selectedHair === 'none' || (hairChoice != null && hairChoice.parts.length === 0) ? '' : hairChoice?.parts.find((part) => hasFigurePartKind(part, 'hair')) ?? (hairOptions.includes(selectedHair) ? selectedHair : hairOptions[0] ?? '');
-  const beardChoice = beardGroup?.options.find((option) => String(option.value) === selectedBeard) ?? beardGroup?.options[0];
+  const beardChoice = beardGroup?.options.find((option) => String(option.value) === selectedBeard && isAppearanceOptionAvailable(option))
+    ?? beardGroup?.options.find(isAppearanceOptionAvailable);
+  const traitLocationsByPart = useMemo(() => Object.fromEntries(Object.values(figurePartLocationsCatalog?.parts ?? {}).map((entry) => [
+    entry.name.replace(/\.figpart$/i, ''), entry.locations,
+  ])), [figurePartLocationsCatalog]);
+  const selectedTraitValues = useMemo(() => Object.fromEntries((appearanceArt?.groups ?? []).map((group) => {
+    const choice = group.index === faceGroup?.index ? faceChoice
+      : group.index === hairGroup?.index ? hairChoice
+        : group.index === beardGroup?.index ? beardChoice
+          : selectedOption(group);
+    return [group.index, choice?.value];
+  })), [appearanceArt, appearanceSelections, unavailableAppearancePartKeys, faceGroup, faceChoice, hairGroup, hairChoice, beardGroup, beardChoice]);
+  const traitComposition = useMemo(() => appearanceArt && figurePartLocationsCatalog
+    ? resolveTraitComposition(appearanceArt.groups, selectedTraitValues, traitLocationsByPart)
+    : { decided: [] as number[], parts: [] as Array<{ part: string; locations: number[] }> },
+  [appearanceArt, figurePartLocationsCatalog, selectedTraitValues, traitLocationsByPart]);
+  const traitPartLocations = useMemo(() => Object.fromEntries(traitComposition.parts.map(({ part, locations }) => [part, locations])), [traitComposition]);
   const sourcedPalettes = appearanceArt && appearancePaletteCatalog?.arts[String(appearanceArt.artId)];
   const appearancePalettes = sourcedPalettes?.palettes ?? appearanceArt?.colors ?? noAppearancePalettes;
-  const paletteForPart = (part: string | undefined, fallbackIndex: number | null | undefined) => {
+  const paletteForPart = (part: string | undefined, fallbackIndex: number | null | undefined, channel: 'primary' | 'secondary' = 'primary') => {
     const partMapping = part ? sourcedPalettes?.partPalettes?.[part] : undefined;
-    const index = partMapping?.primary ?? partMapping?.secondary ?? fallbackIndex;
+    const index = partMapping?.[channel] ?? fallbackIndex;
     return index == null ? undefined : appearancePalettes.find((palette) => palette.index === index);
   };
   const hairPalette = paletteForPart(hairPart, sourcedPalettes?.hairPaletteIndex) ?? appearanceArt?.colors[0];
   const beardPalettePart = beardChoice?.parts.find((part) => hasFigurePartKind(part, 'beard'));
   const beardPalette = paletteForPart(beardPalettePart, sourcedPalettes?.beardPaletteIndex);
   const skinPalette = paletteForPart('base_body_01', sourcedPalettes?.skinPaletteIndex) ?? appearanceArt?.colors[1];
+  const eyePalette = paletteForPart(headPart, null, 'secondary');
   const colorOptionFor = (palette: AppearancePalette | undefined, value: number) =>
     palette?.options.find((option) => option.value === value) ?? palette?.options[0];
   const dyesForPalette = (palette: AppearancePalette | undefined, value: number) => {
@@ -1038,9 +1163,14 @@ export const GearPreview = ({ id }: { id: number }) => {
     ?? (selectedHairHex ? solidAppearanceDyes(selectedHairHex) : undefined), [hairPalette, selectedHairColor, selectedHairHex]);
   const selectedSkinDyes = useMemo(() => Object.fromEntries(skinAppearanceParts.flatMap((part) => {
     const palette = paletteForPart(part, sourcedPalettes?.skinPaletteIndex) ?? skinPalette;
-    const dyes = dyesForPalette(palette, selectedSkinColor);
+    const skinDyes = dyesForPalette(palette, selectedSkinColor);
+    const eyeDyes = part === headPart ? dyesForPalette(eyePalette, selectedEyeColor) : undefined;
+    const dyes = skinDyes && eyeDyes ? {
+      diffuse: [...skinDyes.diffuse.slice(0, 4), ...eyeDyes.diffuse.slice(0, 4)],
+      specular: [...skinDyes.specular.slice(0, 4), ...eyeDyes.specular.slice(0, 4)],
+    } : skinDyes;
     return dyes ? [[part, dyes]] : [];
-  })), [appearancePalettes, appearanceArt, selectedSkinColor, skinAppearanceParts, skinPalette, sourcedPalettes]);
+  })), [appearancePalettes, appearanceArt, selectedSkinColor, selectedEyeColor, skinAppearanceParts, skinPalette, eyePalette, headPart, sourcedPalettes]);
   const selectedBeardDyes = useMemo(() => Object.fromEntries((beardChoice?.parts ?? []).filter((part) => hasFigurePartKind(part, 'beard')).flatMap((part) => {
     const palette = paletteForPart(part, sourcedPalettes?.beardPaletteIndex) ?? beardPalette;
     const dyes = dyesForPalette(palette, selectedBeardColor);
@@ -1085,11 +1215,17 @@ export const GearPreview = ({ id }: { id: number }) => {
     ...(hairPart ? [hairPart] : []),
     ...detailGroups.flatMap((group) => selectedOption(group)?.parts ?? []),
     ...(beardChoice?.parts ?? []),
-  ])], [beardChoice, detailGroups, faceChoice, hairPart, headPart]);
+  ])], [appearanceSelections, unavailableAppearancePartKeys, beardChoice, detailGroups, faceChoice, hairPart, headPart]);
   const lookSkeleton = lookBody ? figures?.bodies[lookBody]?.skeleton ?? `${lookBody}_skeleton` : undefined;
-  const wantedAnimationSet = Number(careerAssetId[previewCareer]);
   const matchingNpcEntries = Object.entries(npcIndex ?? {}).filter(([, npc]) => npc.skeleton === lookSkeleton);
-  const availableNpcId = matchingNpcEntries.find(([, npc]) => npc.set === wantedAnimationSet)?.[0] ?? matchingNpcEntries[0]?.[0];
+  const basePlayerModelId = lookSkeleton ? basePlayerModelBySkeleton[lookSkeleton] : undefined;
+  const basePlayerNpc = basePlayerModelId == null ? undefined : npcIndex?.[String(basePlayerModelId)];
+  const availableNpcId = basePlayerNpc?.skeleton === lookSkeleton
+    ? String(basePlayerModelId)
+    : matchingNpcEntries[0]?.[0];
+  const heldWeaponScale = availableNpcId == null
+    ? weaponScaleIndex?.default ?? 1
+    : weaponScaleIndex?.weaponScaleByCreatureModel[availableNpcId] ?? weaponScaleIndex?.default ?? 1;
   const animationSetId = availableNpcId ? npcIndex?.[availableNpcId]?.set : undefined;
   const { value: animSet } = useAssetJson<AnimSet>(animationSetId ? `animsets/${animationSetId}.json` : '');
   const equippedForStance = (slot: EquipSlot) => overrides[slot]
@@ -1153,6 +1289,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     setSelectedBeard(initialHash.get('beard') ?? '');
     setSelectedHairColor(Number(initialHash.get('hairColor')) || 0);
     setSelectedSkinColor(Number(initialHash.get('skinColor')) || 0);
+    setSelectedEyeColor(Number(initialHash.get('eyeColor')) || 0);
     setSelectedBeardColor(Number(initialHash.get('beardColor')) || 0);
     setManualDyeSelections(Object.fromEntries([...initialHash.entries()].flatMap(([key, value]) => {
       const match = /^dye_(primary|secondary)_(.+)$/.exec(key);
@@ -1184,7 +1321,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     if (gender === lookGender) return;
     setGender(lookGender);
     setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setSelectedFacialDetail(''); setAppearanceSelections({});
-    setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedBeardColor(0);
+    setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(0);
   }, [gender, lookGender]);
   useEffect(() => {
     const hash = new URLSearchParams({ gender: String(lookGender) });
@@ -1196,6 +1333,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     if (selectedBeard) hash.set('beard', selectedBeard);
     if (selectedHairColor) hash.set('hairColor', String(selectedHairColor));
     if (selectedSkinColor) hash.set('skinColor', String(selectedSkinColor));
+    if (selectedEyeColor) hash.set('eyeColor', String(selectedEyeColor));
     if (selectedBeardColor) hash.set('beardColor', String(selectedBeardColor));
     for (const [group, option] of Object.entries(appearanceSelections)) hash.set(`trait_${group}`, String(option));
     if (stance !== 'un') hash.set('stance', stance);
@@ -1211,7 +1349,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     for (const [slot, item] of Object.entries(overrides)) hash.set(`item_${slot}`, item.id);
     for (const [slot, item] of Object.entries(appearanceOverrides)) hash.set(`appearance_${slot}`, item.id);
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#gearpreview=${hash}`);
-  }, [animate, animation, appearanceOverrides, appearanceSelections, backdrop, careerOverride, characterForLook?.career, lookGender, hidden, manualDyeSelections, overrides, rotate, selectedBeard, selectedFacialDetail, selectedHair, selectedHead, selectedHairColor, selectedSkinColor, selectedBeardColor, speed, stance]);
+  }, [animate, animation, appearanceOverrides, appearanceSelections, backdrop, careerOverride, characterForLook?.career, lookGender, hidden, manualDyeSelections, overrides, rotate, selectedBeard, selectedFacialDetail, selectedHair, selectedHead, selectedHairColor, selectedSkinColor, selectedEyeColor, selectedBeardColor, speed, stance]);
   useEffect(() => {
     const character = data?.character;
     if (careerWasChanged.current || !restoredItems.data || !character || !figures || !lookBody) return;
@@ -1234,7 +1372,12 @@ export const GearPreview = ({ id }: { id: number }) => {
     if (headPart && selectedHead !== headPart) setSelectedHead(headPart);
     if (hairChoice && hairChoice.parts.length === 0 && selectedHair !== 'none') setSelectedHair('none');
     else if (hairPart && selectedHair !== hairPart) setSelectedHair(hairPart);
-  }, [hairChoice, hairPart, headPart, selectedHair, selectedHead]);
+    if (beardChoice && String(beardChoice.value) !== selectedBeard) setSelectedBeard(String(beardChoice.value));
+  }, [beardChoice, hairChoice, hairPart, headPart, selectedBeard, selectedHair, selectedHead]);
+  const markAppearancePartUnavailable = (part: string, body: string) => {
+    const key = `${part}@${body}`;
+    setUnavailableAppearancePartKeys((current) => current.has(key) ? current : new Set(current).add(key));
+  };
   useEffect(() => {
     if (animation && selectedAnimation !== animation) setSelectedAnimation(animation);
   }, [animation, selectedAnimation]);
@@ -1433,19 +1576,19 @@ export const GearPreview = ({ id }: { id: number }) => {
     if (!helmLookup.called || helmLookup.variables?.career !== previewCareer) void findHelms({ variables: { slot: EquipSlot.Helm, career: previewCareer as Career, first: 50 } });
   }, [equipmentControlsOpen, previewCareer, npcIndex, figures, heldModels, clientArmourIndex, clientArmourIndexError]);
   useEffect(() => {
-    if (careerOverride || armorCatalogCareer !== previewCareer || selectedArmorSet) return;
+    if (careerOverride || equipmentSelectionCleared || armorCatalogCareer !== previewCareer || selectedArmorSet) return;
     const counts = new Map<string, number>();
     for (const entry of characterForLook?.items ?? []) if (armorSlots.includes(entry.equipSlot) && entry.item.itemSet?.id) counts.set(entry.item.itemSet.id, (counts.get(entry.item.itemSet.id) ?? 0) + 1);
     const best = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
     if (best) setSelectedArmorSet(best[0]);
-  }, [armorCatalogCareer, careerOverride, characterForLook?.items, previewCareer, selectedArmorSet]);
+  }, [armorCatalogCareer, careerOverride, characterForLook?.items, equipmentSelectionCleared, previewCareer, selectedArmorSet]);
   useEffect(() => {
-    if (careerOverride || weaponCatalogCareer !== previewCareer || selectedWeaponSet) return;
+    if (careerOverride || equipmentSelectionCleared || weaponCatalogCareer !== previewCareer || selectedWeaponSet) return;
     const counts = new Map<string, number>();
     for (const entry of characterForLook?.items ?? []) if (heldSlots.includes(entry.equipSlot) && entry.item.itemSet?.id) counts.set(entry.item.itemSet.id, (counts.get(entry.item.itemSet.id) ?? 0) + 1);
     const best = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
     if (best) setSelectedWeaponSet(best[0]);
-  }, [careerOverride, characterForLook?.items, previewCareer, selectedWeaponSet, weaponCatalogCareer]);
+  }, [careerOverride, characterForLook?.items, equipmentSelectionCleared, previewCareer, selectedWeaponSet, weaponCatalogCareer]);
 
   if (loading) return <progress className="progress" />;
   if (error) return <ErrorMessage name={error.name} message={error.message} />;
@@ -1492,7 +1635,8 @@ export const GearPreview = ({ id }: { id: number }) => {
       if (!entry) continue;
       const sourceNames = [...(sourceNamesByApiSet.get(entry.id) ?? [])];
       const labels = [entry.name, ...sourceNames].filter((name, index, all) => all.indexOf(name) === index);
-      const set = sets.get(entry.id) ?? { id: entry.id, name: entry.name, level: entry.level, items: [], aliases: [entry.id], labels, displayName: labels.join(' / ') };
+      const displayName = canonicalArmourSetLabel(labels);
+      const set = sets.get(entry.id) ?? { id: entry.id, name: entry.name, level: entry.level, items: [], aliases: [entry.id], labels, displayName };
       for (const member of entry.items) {
         const item = byId.get(member.id);
         if (!item) continue;
@@ -1509,19 +1653,19 @@ export const GearPreview = ({ id }: { id: number }) => {
       const signature = set.items.map(({ item, slot }) => item.modelId == null ? null : `${slot}:${item.modelId}`).sort();
       if (signature.some((part) => part == null)) {
         const labels = set.labels?.length ? set.labels : [set.name];
-        visualSets.set(`set:${set.id}`, { ...set, aliases: [set.id], labels, displayName: labels.join(' / ') });
+        visualSets.set(`set:${set.id}`, { ...set, aliases: [set.id], labels, displayName: canonicalArmourSetLabel(labels) });
         continue;
       }
       const key = signature.join('|');
       const existing = visualSets.get(key);
       if (!existing) {
         const labels = set.labels?.length ? set.labels : [set.name];
-        visualSets.set(key, { ...set, aliases: [set.id], labels, displayName: labels.join(' / ') });
+        visualSets.set(key, { ...set, aliases: [set.id], labels, displayName: canonicalArmourSetLabel(labels) });
         continue;
       }
       existing.aliases?.push(set.id);
       for (const label of set.labels?.length ? set.labels : [set.name]) if (!existing.labels?.includes(label)) existing.labels?.push(label);
-      existing.displayName = existing.labels?.join(' / ') ?? existing.name;
+      existing.displayName = canonicalArmourSetLabel(existing.labels?.length ? existing.labels : [existing.name]);
     }
     return [...visualSets.values()];
   };
@@ -1641,6 +1785,7 @@ export const GearPreview = ({ id }: { id: number }) => {
       }
       if (hydrated.items.length !== expected.length) throw new Error('The hydrated set is incomplete');
       applyGearSet(hydrated, replaceSlots);
+      setEquipmentSelectionCleared(false);
       if (kind === 'armor') setSelectedArmorSet(set.id); else setSelectedWeaponSet(set.id);
       const missingArmorModels = kind === 'armor'
         ? hydrated.items.filter(({ item, slot }) => !hasArmorPreviewModel(item, slot, previewCareer, lookBody, figures)).length
@@ -1766,6 +1911,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     const sequence = ++careerChangeSequence.current;
     careerWasChanged.current = true;
     setCareerOverride(nextCareer);
+    setEquipmentSelectionCleared(false);
     const targetGender = defaultGenderForCareer(nextCareer);
     setGender(targetGender);
     setOverrides({});
@@ -1773,7 +1919,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     setHidden([]);
     setManualDyeSelections({});
     setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setSelectedFacialDetail(''); setAppearanceSelections({});
-    setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedBeardColor(0);
+    setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(0);
     setSelectedStance(''); setSelectedAnimation('');
     setSelectedArmorSet(''); setSelectedWeaponSet(''); setArmorCatalogCareer(''); setArmorCatalogItems([]); setWeaponCatalogCareer(''); setWeaponCatalogItems([]); setWeaponPresetCareer(''); setWeaponPresetOptions([]); setArmorCatalogState('idle'); setWeaponCatalogState('loading'); setEquipmentMessage('Loading this career’s Sovereign set…');
     // These independent career defaults used to be fetched in sequence, leaving
@@ -1790,6 +1936,7 @@ export const GearPreview = ({ id }: { id: number }) => {
         : weaponsLoaded
           ? 'Loaded Besieger weapons; no compatible Sovereign armour set was returned.'
           : `No compatible Sovereign armour or Besieger weapons were returned for ${careerLabels[nextCareer] ?? nextCareer}.`);
+    setCameraFitVersion((version) => version + 1);
     void findCloaks({ variables: { slot: EquipSlot.Back, career: nextCareer, first: 50 } });
     void findHelms({ variables: { slot: EquipSlot.Helm, career: nextCareer, first: 50 } });
   };
@@ -1797,9 +1944,10 @@ export const GearPreview = ({ id }: { id: number }) => {
     careerChangeSequence.current += 1;
     careerWasChanged.current = true;
     setCareerOverride(''); setGender(initialGender); setOverrides({}); setAppearanceOverrides({}); setHidden([]);
+    setEquipmentSelectionCleared(false);
     setManualDyeSelections({});
     setSelectedHead(''); setSelectedHair(''); setSelectedFacialDetail(''); setSelectedBeard(''); setAppearanceSelections({});
-    setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedBeardColor(0);
+    setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(0);
     setSelectedStance(''); setSelectedAnimation(''); setSelectedArmorSet(''); setSelectedWeaponSet('');
     setSearchText(''); setItemPickerOpen(false); setSlotActionsOpen(false);
     setEquipmentMessage('Restored the imported character’s available profile appearance and equipment.');
@@ -1808,9 +1956,10 @@ export const GearPreview = ({ id }: { id: number }) => {
     careerWasChanged.current = false;
     careerChangeSequence.current += 1;
     setCareerOverride(''); setGender(1); setOverrides({}); setAppearanceOverrides({}); setHidden([]);
+    setEquipmentSelectionCleared(false);
     setManualDyeSelections({});
     setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setSelectedFacialDetail('');
-    setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedBeardColor(0);
+    setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(0);
     setSelectedStance(''); setSelectedAnimation(''); setSpeed(1);
     setImportName(''); setImportMessage(''); setEquipmentMessage('');
     setArmorCatalogCareer(''); setArmorCatalogItems([]); setWeaponCatalogCareer(''); setWeaponCatalogItems([]); setArmorCatalogState('idle'); setWeaponCatalogState('idle'); setSelectedArmorSet(''); setSelectedWeaponSet('');
@@ -1893,6 +2042,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     return <Tippy duration={0} placement="auto" appendTo={() => document.body} maxWidth="none" theme="gear-preview-item" arrow={false} content={<CharacterItemPopup item={item as unknown as ItemListEntryFragment} talismans={talismans} itemsEquipped={itemsEquipped} className="popup gear-preview__item-tooltip" />}><div className="gear-preview__choice-tooltip">{control}</div></Tippy>;
   };
   const randomizeAppearance = () => {
+    setAppearanceTintSetsRequested(true);
     const choose = (group: AppearanceGroup | undefined) => {
       const options = group?.options ?? [];
       return options.length ? options[Math.floor(Math.random() * options.length)] : undefined;
@@ -1912,6 +2062,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     setSelectedHairColor(randomColor(hairPalette));
     setSelectedBeardColor(randomColor(beardPalette));
     setSelectedSkinColor(randomColor(skinPalette));
+    setSelectedEyeColor(randomColor(eyePalette));
   };
 
   return (
@@ -1953,7 +2104,7 @@ export const GearPreview = ({ id }: { id: number }) => {
           <label className="gear-preview__show-plain"><input type="checkbox" checked={hidden.includes(EquipSlot.Helm)} onChange={(event) => setHidden((current) => event.target.checked ? [...current, EquipSlot.Helm] : current.filter((slot) => slot !== EquipSlot.Helm))} /> Show plain helm</label>
           <button className="button is-small" type="button" onClick={() => void loadSovereignSet(previewCareer)}>Equip default Sovereign set</button>
           <button className="button is-small" type="button" onClick={restoreOriginalCharacter}>Restore original character</button>
-          <button className="button is-small" type="button" onClick={() => { const empty: Record<string, GearItem> = {}; for (const slot of previewSlots) empty[slot] = { id: '0', name: 'Empty', iconUrl: emptySlotIcon(slot), rarity: '', description: '', modelId: null, slot, careerRestriction: [], raceRestriction: [] }; setOverrides((current) => ({ ...current, ...empty })); setHidden([]); setSelectedArmorSet(''); setSelectedWeaponSet(''); setEquipmentMessage('Cleared all equipment slots.'); }}>Clear equipment</button>
+          <button className="button is-small" type="button" onClick={() => { const empty: Record<string, GearItem> = {}; for (const slot of previewSlots) empty[slot] = { id: '0', name: 'Empty', iconUrl: emptySlotIcon(slot), rarity: '', description: '', modelId: null, slot, careerRestriction: [], raceRestriction: [] }; setOverrides((current) => ({ ...current, ...empty })); setHidden([]); setSelectedArmorSet(''); setSelectedWeaponSet(''); setEquipmentSelectionCleared(true); setEquipmentMessage('Cleared all equipment slots.'); }}>Clear equipment</button>
           {equipmentMessage && <small role="status">{equipmentMessage}</small>}
           </div>
         </details>
@@ -2006,7 +2157,7 @@ export const GearPreview = ({ id }: { id: number }) => {
               {slots.filter(({ equipSlot }) => paperDollLeftSlots.includes(equipSlot)).map(({ equipSlot, item }) => renderGearSlot(equipSlot, item))}
             </div>
             <div className="gear-preview__center">
-              {modelId && body ? <div className="gear-preview__stage" style={{ background: backdrops[backdrop] ?? backdrops.dark }}><div className="gear-preview__scene-viewport"><Canvas camera={{ fov: 30 }} gl={{ preserveDrawingBuffer: true }} onCreated={({ gl }) => setCanvas(gl.domElement)}><hemisphereLight args={['#ffffff', '#666666', 2.2]} /><directionalLight position={[5, 10, 7]} intensity={2.4} /><directionalLight position={[-5, 4, -6]} intensity={1.1} /><Suspense fallback={null}><Bounds fit clip observe margin={1.08}><CharacterModel modelId={Number(modelId)} items={worn} figures={figures} heldModels={heldModels} rangedDrawn={rangedDrawn} body={body} career={previewCareer} facialParts={facialParts} motion={motionAsset.motion} speed={speed} animate={animate} appearanceData={completeAppearanceData} dyeData={completeDyeData} figleafStrings={completeFigleafStrings} bodyIdentity={bodyIdentity} hairDyes={selectedHairDyes} beardDyes={selectedBeardDyes} skinDyes={selectedSkinDyes} equipmentDyes={equipmentDyes} skinColors={skinColorsByPart} defaultSkinColors={defaultSkinColorsByPart} onMotionError={() => setMotionWarning('That animation asset could not be rendered; the character is showing its default pose instead.')} /><FitAttachedCharacter fitRef={fitRef} /></Bounds></Suspense><OrbitControls makeDefault autoRotate={rotate} autoRotateSpeed={1.2} /></Canvas></div><div className="gear-preview__hint">{rotate ? 'Auto-rotate on · ' : ''}Drag to rotate · scroll to zoom · zoom is limited</div></div> : <div className="notification is-warning is-light">No character body model is available for this race and body.</div>}
+              {modelId && body ? <div className="gear-preview__stage" style={{ background: backdrops[backdrop] ?? backdrops.dark }}><div className="gear-preview__scene-viewport"><Canvas camera={{ fov: 30 }} gl={{ preserveDrawingBuffer: true }} onCreated={({ gl }) => setCanvas(gl.domElement)}><hemisphereLight args={['#ffffff', '#666666', 2.2]} /><directionalLight position={[5, 10, 7]} intensity={2.4} /><directionalLight position={[-5, 4, -6]} intensity={1.1} /><Suspense fallback={null}><Bounds fit clip margin={1.08}><CharacterModel modelId={Number(modelId)} weaponScale={heldWeaponScale} items={worn} figures={figures} heldModels={heldModels} rangedDrawn={rangedDrawn} body={body} career={previewCareer} facialParts={facialParts} traitLocations={traitComposition.decided} traitPartLocations={traitPartLocations} variantCatalog={figurePartVariantCatalog} motion={motionAsset.motion} speed={speed} animate={animate} appearanceData={completeAppearanceData} dyeData={completeDyeData} figleafStrings={completeFigleafStrings} bodyIdentity={bodyIdentity} hairDyes={selectedHairDyes} beardDyes={selectedBeardDyes} skinDyes={selectedSkinDyes} equipmentDyes={equipmentDyes} skinColors={skinColorsByPart} defaultSkinColors={defaultSkinColorsByPart} onMotionError={() => setMotionWarning('That animation asset could not be rendered; the character is showing its default pose instead.')} onAppearancePartError={markAppearancePartUnavailable} /><FitAttachedCharacter fitRef={fitRef} fitKey={`${id}:${previewCareer}:${lookGender}:${cameraFitVersion}`} /></Bounds></Suspense><OrbitControls makeDefault autoRotate={rotate} autoRotateSpeed={1.2} enableDamping dampingFactor={0.1} /></Canvas></div><div className="gear-preview__hint">{rotate ? 'Auto-rotate on · ' : ''}Drag to rotate · scroll to zoom · zoom is limited</div></div> : <div className="notification is-warning is-light">No character body model is available for this race and body.</div>}
               <div className="gear-preview__slots gear-preview__slots--bottom" aria-label="Pocket and weapon slots">
                 {slots.filter(({ equipSlot }) => paperDollBottomSlots.includes(equipSlot)).map(({ equipSlot, item }) => renderGearSlot(equipSlot, item))}
               </div>
@@ -2037,20 +2188,22 @@ export const GearPreview = ({ id }: { id: number }) => {
       {rightPanelOpen && activeTab === 'looks' && <aside className="gear-preview__looks-panel" role="tabpanel" aria-label="Looks settings">
         <header><strong>Looks</strong><div><button type="button" onClick={randomizeAppearance} disabled={!appearanceArt}>Randomize</button><button type="button" onClick={() => setRightPanelOpen(false)}>Close</button></div></header>
         {appearanceArt ? <>
-          {faceGroup && <section className="gear-preview__look-group"><strong>Face style</strong><div className="gear-preview__look-options">{faceGroup.options.map((option) => <button type="button" key={option.value} aria-pressed={faceChoice?.value === option.value} onClick={() => { setSelectedHead(option.parts.find((part) => hasFigurePartKind(part, 'head')) ?? ''); setSelectedFacialDetail(''); }} title={option.parts.join(', ') || 'Default face'}>{`Face ${option.value + 1}`}</button>)}</div></section>}
-          {hairGroup && <section className="gear-preview__look-group"><strong>Hair style</strong><div className="gear-preview__look-options">{hairGroup.options.map((option) => <button type="button" key={option.value} aria-pressed={hairChoice?.value === option.value} onClick={() => setSelectedHair(option.parts.find((part) => hasFigurePartKind(part, 'hair')) ?? 'none')} title={option.parts.join(', ') || 'No hair'}>{option.parts.some((part) => hasFigurePartKind(part, 'hair')) ? `Hair ${option.value + 1}` : 'None'}</button>)}{!hairGroup.options.some((option) => option.parts.length === 0) && <button type="button" aria-pressed={selectedHair === 'none'} onClick={() => setSelectedHair('none')}>None</button>}</div></section>}
-          {beardGroup && <section className="gear-preview__look-group"><strong>Beard style</strong><div className="gear-preview__look-options">{beardGroup.options.map((option) => <button type="button" key={option.value} aria-pressed={beardChoice?.value === option.value} onClick={() => setSelectedBeard(String(option.value))} title={option.parts[0] ?? 'No beard'}>{option.parts.length ? `Beard ${option.value + 1}` : 'None'}</button>)}</div></section>}
+          {unavailableAppearancePartKeys.size > 0 && <small className="gear-preview__looks-note" role="status">An unavailable appearance model was skipped; a compatible available option is selected.</small>}
+          {faceGroup && <section className="gear-preview__look-group"><strong>{creatorFeature('Face')?.label ?? 'Face style'}</strong><div className="gear-preview__look-options">{faceGroup.options.map((option) => <button type="button" key={option.value} aria-pressed={faceChoice?.value === option.value} onClick={() => { setSelectedHead(option.parts.find((part) => hasFigurePartKind(part, 'head')) ?? ''); setSelectedFacialDetail(''); }} title={option.parts.join(', ') || 'Default face'}>{optionName('Face', option.value, `Face ${option.value + 1}`)}</button>)}</div></section>}
+          {hairGroup && <section className="gear-preview__look-group"><strong>{creatorFeature('Hair')?.label ?? 'Hair style'}</strong><div className="gear-preview__look-options">{hairGroup.options.map((option) => <button type="button" key={option.value} aria-pressed={hairChoice?.value === option.value} onClick={() => setSelectedHair(option.parts.find((part) => hasFigurePartKind(part, 'hair')) ?? 'none')} title={option.parts.join(', ') || 'No hair'}>{optionName('Hair', option.value, option.parts.some((part) => hasFigurePartKind(part, 'hair')) ? `Hair ${option.value + 1}` : 'None')}</button>)}{!hairGroup.options.some((option) => option.parts.length === 0) && !creatorFeature('Hair')?.optionNames.includes('None') && <button type="button" aria-pressed={selectedHair === 'none'} onClick={() => setSelectedHair('none')}>None</button>}</div></section>}
+          {beardGroup && <section className="gear-preview__look-group"><strong>{creatorFeature('Beard')?.label ?? 'Beard style'}</strong><div className="gear-preview__look-options">{beardGroup.options.map((option) => <button type="button" key={option.value} aria-pressed={beardChoice?.value === option.value} onClick={() => setSelectedBeard(String(option.value))} title={option.parts[0] ?? 'No beard'}>{optionName('Beard', option.value, option.parts.length ? `Beard ${option.value + 1}` : 'None')}</button>)}</div></section>}
           {detailGroups.map((group) => {
             const detailChoice = selectedOption(group);
             const partNames = group.options.flatMap((option) => option.parts);
-            const groupLabel = partNames.some((part) => part.includes('ear')) ? 'Ear adornment'
+            const groupLabel = creatorFeatures.find((feature) => feature.index === group.index)?.label ?? (partNames.some((part) => part.includes('ear')) ? 'Ear adornment'
               : partNames.some((part) => part.includes('hacc')) ? 'Head adornment'
-                : partNames.some((part) => part.includes('jewelry')) ? 'Facial adornment' : `Appearance detail ${group.index + 1}`;
-            return <section className="gear-preview__look-group" key={group.index}><strong>{groupLabel}</strong><div className="gear-preview__look-options">{group.options.map((option) => <button type="button" key={option.value} aria-pressed={detailChoice?.value === option.value} onClick={() => setAppearanceSelections((current) => ({ ...current, [group.index]: option.value }))} title={option.parts.join(', ') || 'None'}>{option.parts.length ? `${groupLabel} ${option.value + 1}` : 'None'}</button>)}</div></section>;
+                : partNames.some((part) => part.includes('jewelry')) ? 'Facial adornment' : `Appearance detail ${group.index + 1}`);
+            return <section className="gear-preview__look-group" key={group.index}><strong>{groupLabel}</strong><div className="gear-preview__look-options">{group.options.map((option) => <button type="button" key={option.value} aria-pressed={detailChoice?.value === option.value} onClick={() => setAppearanceSelections((current) => ({ ...current, [group.index]: option.value }))} title={option.parts.join(', ') || 'None'}>{optionName(groupLabel, option.value, option.parts.length ? `${groupLabel} ${option.value + 1}` : 'None')}</button>)}</div></section>;
           })}
-          {hairPalette && <section className="gear-preview__look-group"><strong>Hair colour</strong><div className="gear-preview__look-colors">{hairPalette.options.map((option) => <button type="button" key={option.value} disabled={!manualPalettePreviewVerified || !option.availableAtCreation} aria-pressed={selectedHairColor === option.value} aria-label={`Hair colour ${option.value + 1}`} title={option.color} onClick={() => setSelectedHairColor(option.value)} style={{ backgroundColor: option.color }} />)}</div></section>}
-          {beardPalette && <section className="gear-preview__look-group"><strong>Beard colour</strong><div className="gear-preview__look-colors">{beardPalette.options.map((option) => <button type="button" key={option.value} disabled={!manualPalettePreviewVerified || !option.availableAtCreation} aria-pressed={selectedBeardColor === option.value} aria-label={`Beard colour ${option.value + 1}`} title={option.color} onClick={() => setSelectedBeardColor(option.value)} style={{ backgroundColor: option.color }} />)}</div></section>}
-          {skinPalette && <section className="gear-preview__look-group"><strong>Skin colour</strong><div className="gear-preview__look-colors">{skinPalette.options.map((option) => <button type="button" key={option.value} disabled={!manualPalettePreviewVerified || !option.availableAtCreation} aria-pressed={selectedSkinColor === option.value} aria-label={`Skin colour ${option.value + 1}`} title={option.color} onClick={() => setSelectedSkinColor(option.value)} style={{ backgroundColor: option.color }} />)}</div></section>}
+          {hairPalette && <section className="gear-preview__look-group"><strong>Hair colour</strong><div className="gear-preview__look-colors">{hairPalette.options.map((option) => <button type="button" key={option.value} disabled={!manualPalettePreviewVerified || !option.availableAtCreation} aria-pressed={selectedHairColor === option.value} aria-label={optionName('Hair colour', option.value, `Hair colour ${option.value + 1}`)} title={optionName('Hair colour', option.value, option.color)} onClick={() => { setAppearanceTintSetsRequested(true); setSelectedHairColor(option.value); }} style={{ backgroundColor: option.color }} />)}</div></section>}
+          {beardPalette && <section className="gear-preview__look-group"><strong>Beard colour</strong><div className="gear-preview__look-colors">{beardPalette.options.map((option) => <button type="button" key={option.value} disabled={!manualPalettePreviewVerified || !option.availableAtCreation} aria-pressed={selectedBeardColor === option.value} aria-label={optionName('Beard colour', option.value, `Beard colour ${option.value + 1}`)} title={optionName('Beard colour', option.value, option.color)} onClick={() => { setAppearanceTintSetsRequested(true); setSelectedBeardColor(option.value); }} style={{ backgroundColor: option.color }} />)}</div></section>}
+          {skinPalette && <section className="gear-preview__look-group"><strong>Skin colour</strong><div className="gear-preview__look-colors">{skinPalette.options.map((option) => <button type="button" key={option.value} disabled={!manualPalettePreviewVerified || !option.availableAtCreation} aria-pressed={selectedSkinColor === option.value} aria-label={optionName('Skin colour', option.value, `Skin colour ${option.value + 1}`)} title={optionName('Skin colour', option.value, option.color)} onClick={() => { setAppearanceTintSetsRequested(true); setSelectedSkinColor(option.value); }} style={{ backgroundColor: option.color }} />)}</div></section>}
+          {eyePalette && <section className="gear-preview__look-group"><strong>Eye colour</strong><div className="gear-preview__look-colors">{eyePalette.options.map((option) => <button type="button" key={option.value} disabled={!manualPalettePreviewVerified || !option.availableAtCreation} aria-pressed={selectedEyeColor === option.value} aria-label={optionName('Eye colour', option.value, `Eye colour ${option.value + 1}`)} title={optionName('Eye colour', option.value, option.color)} onClick={() => { setAppearanceTintSetsRequested(true); setSelectedEyeColor(option.value); }} style={{ backgroundColor: option.color }} />)}</div></section>}
           <small className="gear-preview__looks-note">Preview-only hair colour uses the Figleaf decal compositor; skin colour preserves the source body and head texture detail. Changes affect this preview only. The character profile does not expose saved appearance traits.</small>
         </> : <p className="gear-preview__looks-note">Sourced face, hair, beard and palette choices are currently catalogued for Knight of the Blazing Sun. This character’s current career/body does not have a local appearance-choice record yet.</p>}
       </aside>}

@@ -377,6 +377,10 @@ export type FigleafResolvedDyes = {
   diffuse: DyeBytes;
   specular: DyeBytes;
 };
+export type FigleafPartDyeSource = {
+  decals: ReturnType<typeof resolveFigleafPartDecals>;
+  dyes: FigleafResolvedDyes;
+};
 
 // Decal and tint assets are immutable and frequently reused across dye selections.
 // Keep decoded browser bitmaps for the lifetime of this page so UI changes recompose
@@ -445,9 +449,10 @@ export const resolveFigleafPartDecals = (
   part: FigleafDyePart,
   switches: Record<string, FigleafArtSwitch>,
   body: FigleafBody,
+  variantRequests: number[] = [part.requestedVariants],
 ) => {
   let variants = 0x11111111;
-  for (const mask of [part.requestedVariants]) {
+  for (const mask of variantRequests) {
     for (let group = 0; group < 8; group++) {
       const nibble = (mask >>> (group * 4)) & 0xf;
       if (nibble) variants = (variants & ~(0xf << (group * 4))) | ((1 << (31 - Math.clz32(nibble))) << (group * 4));
@@ -460,10 +465,9 @@ export const resolveFigleafPartDecals = (
 
 /** Create masked diffuse/specular atlases for one part, using Wartool's source and tint records. */
 export const composeFigleafPartDyes = async (
-  resolved: ReturnType<typeof resolveFigleafPartDecals>,
+  sources: FigleafPartDyeSource[],
   snapshot: FigleafDyeSnapshot,
   figleafStrings: Record<string, string>,
-  dyes: FigleafResolvedDyes,
   assetRoot = 'https://assets.warol.net/live',
 ) => {
   const imageById = (id: number | null) => id == null ? undefined : figleafStrings[String(id)];
@@ -483,7 +487,7 @@ export const composeFigleafPartDyes = async (
     dyeImageBitmapCache.set(url, bitmap);
     return bitmap;
   };
-  await Promise.all(resolved.map(async (decal) => {
+  await Promise.all(sources.flatMap(({ decals, dyes }) => decals.map(async (decal) => {
     const mask = stripPng(imageById(decal.mask));
     if (!mask) return;
     for (const kind of ['diffuse', 'specular'] as const) {
@@ -501,9 +505,10 @@ export const composeFigleafPartDyes = async (
         tintName ? load(`${assetRoot}/art/figures/decals/${mask}/tint/${tintName}.png`) : Promise.resolve(undefined),
       ]);
       if (!image) return;
-      // Figleaf TintSet rows key masks by the decal's mask string ID (not its
-      // diffuse ID); this is the client's MaskIndex/DiffuseNormalGlowIndex match.
-      const tintSet = tintSetByKey.get(`${decal.mask},${sourceId},${tintId}`);
+      // Match Wartool figurePartDyes.ts: TintSet MaskSourceIndex uses the
+      // resolved diffuse source for both channels; ColorSourceIndex is the
+      // current diffuse/specular image source.
+      const tintSet = tintSetByKey.get(`${decal.diffuse},${sourceId},${tintId}`);
       if (tint && tintSet) {
         const average = [tintSet.dye1Red, tintSet.dye1Green, tintSet.dye1Blue, tintSet.dye2Red, tintSet.dye2Green, tintSet.dye2Blue];
         const maximum = [tintSet.maxDye1Red, tintSet.maxDye1Green, tintSet.maxDye1Blue, tintSet.maxDye2Red, tintSet.maxDye2Green, tintSet.maxDye2Blue];
@@ -512,7 +517,7 @@ export const composeFigleafPartDyes = async (
         layers[kind].push({ atlas: decal.atlas, image, tint: image, average: [0,0,0,0,0,0], maximum: [255,255,255,255,255,255], dyes: [0,0,0,0,0,0,0,0] });
       }
     }
-  }));
+  })));
   return {
     diffuse: composeDyeAtlases(layers.diffuse),
     specular: composeDyeAtlases(layers.specular, true),
