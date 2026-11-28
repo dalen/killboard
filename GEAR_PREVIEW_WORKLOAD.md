@@ -16,12 +16,14 @@ Updated: 2026-11-28. This repository copy is the single authoritative workload t
 
 ## Intermediate release milestone — Stable Developer Preview
 
-**Status: In preparation; not ready for production-readiness review.** This checkpoint precedes the full public release and can be considered when representative desktop workflows are stable for exact-name imports, career switching, armour/weapon selection, manual appearance and dyes, and reliable model rendering. It is an interim preview checkpoint only: it does not complete the permanent ScryTome visual acceptance row or permit any rendering row to be marked complete without matched side-by-side parity. Exhaustive matrices and mobile optimisation remain Phase 2.
+**Status: In preparation; active immediate priority is a reviewable limited Developer Preview candidate.** This checkpoint precedes the full public release and can be considered when representative desktop workflows are stable for exact-name imports, career switching, armour/weapon selection, manual appearance and dyes, and reliable model rendering. It is an interim preview checkpoint only: it does not complete the permanent ScryTome visual acceptance row or permit any rendering row to be marked complete without matched side-by-side parity. Exhaustive matrices and mobile optimisation remain Phase 2.
+
+Release candidate focus (2026-11-28): Max found the left Dressing Room and right Looks/Dyes panels visually unlike authentic Warhammer interfaces. The focused panel polish is now visually verified. The route already uses Killboard's shared global header/navigation, matching the ordinary character page, so those shared components remain intact. Side panels use original client skin/font crops as documented in `public/gear-preview/ui/README.md`; they preserve interactions, frame and controls, match the in-game equipment/customisation texture language, and have no horizontal scroll at 1600, 900 or 390 CSS pixels. The central character viewport, equipment slots, golden background and stone platform remain unchanged. Desktop screenshots and request evidence are recorded in `GEAR_PREVIEW_CURRENT_TASK.md`. This is a candidate gate, not a complete redesign or a prerequisite for the full 65-item workload.
 
 1. Keep `/character/:id/gear-preview` accessible by direct URL. Do not add a Gear Preview link to character tabs, menus or public navigation. The renderer chunk remains lazy-loaded; game assets load on demand. Add route-scoped `noindex,nofollow,noarchive` while it is mounted.
 2. Keep changes isolated in the Emissaryx feature worktree. Include only authorised assets; expose no credentials, private data, privileged APIs or runtime dependency on ScryTome/Wartool. Existing Killboard pages must not load the renderer or its assets.
 3. Once stable, perform a focused production-readiness review and read-only compatibility comparison against Dalen’s current `main`; report readiness and outstanding risks. This is a review gate only.
-4. **Developer Preview release remains blocked pending explicit approval.** This does not block the authorised checkpoint commits/pushes to `codex/gear-preview` or the authorised upstream-to-Emissaryx-main synchronization. Do not merge the Gear Preview feature into either main branch or deploy.
+4. Preparing and submitting the reviewable Developer Preview candidate is authorized. Approval remains required before merging into Dalen's `main` or deploying; neither is part of this task.
 
 This release checkpoint is tracked separately from the 65 implementation acceptance rows and does not change the verified completion denominator.
 
@@ -105,14 +107,14 @@ The selective `GearPreviewLighting.tsx` experiment from review checkpoint `fec28
 
 ## Intermediate release milestone — Stable Developer Preview
 
-**Status: In preparation; not yet ready for production-readiness review.** This precedes the full public release and is intended for Dalen and Max to review a stable, usable build. It requires representative working character import, career switching, armour and weapon selection, manual appearance/dyes and reliable rendering; perfect fidelity, exhaustive career coverage and mobile optimisation are not release gates.
+**Status: In preparation (historical duplicate; current release scope and status are above).** The preview checkpoint is intended for Dalen and Max to review a stable, usable build. It requires representative working character import, career switching, armour and weapon selection, manual appearance/dyes and reliable rendering; perfect fidelity, exhaustive career coverage and mobile optimisation are not release gates.
 
 1. Direct route remains `/character/:id/gear-preview`; there is no Gear Preview character-tab, menu or public navigation link. Verified on desktop: the ordinary character page requested zero Gear Preview assets; the direct route loaded its lazy renderer/assets and canvas. The mounted preview sets `noindex,nofollow,noarchive`. Evidence screenshot: `%TEMP%\gear-preview-developer-preview-route.png`.
 2. Keep the renderer and game assets lazy/on-demand so ordinary Killboard pages are unaffected. Continue including only authorised assets/dependencies, with no private data, credentials, privileged endpoints or external renderer dependency.
 3. After representative workflows stabilise, do a focused production-readiness and read-only compatibility review against Dalen’s current `main`, then report readiness and open issues.
-4. The preview release is approval-gated. No commit, push, merge or deployment until the user explicitly approves.
+4. Candidate preparation/PR submission is user-authorized. Merge and deployment still require explicit approval.
 
-This is a separate release checkpoint and does not alter the 64-row implementation completion calculation.
+This is a separate release checkpoint and does not alter the 65-row implementation completion calculation.
 
 | Workstream | Verified / tracked | Completion |
 |---|---:|---:|

@@ -640,6 +640,300 @@
   text-align: right;
 }
 
+/* Native RoR window skin: derived from EA_Shared01_32b.dds and the matching
+   default-window-skin XML definitions in the original client data. */
+@font-face {
+  font-family: 'Age of Reckoning UI';
+  src: url('/gear-preview/ui/ageofreckoning.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Caslon Antique UI';
+  src: url('/gear-preview/ui/casloantvl.ttf') format('truetype');
+  font-display: swap;
+}
+
+.gear-preview__dresser,
+.gear-preview__looks-panel,
+.gear-preview__dye-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0.55rem;
+  border: 8px solid transparent;
+  border-width: 8px 11px 19px;
+  border-image-source: url('/gear-preview/ui/warhammer-window-frame.png');
+  border-image-slice: 8 11 19 11;
+  border-image-width: 8px 11px 19px;
+  border-image-repeat: stretch;
+  color: #e2dfd5;
+  background-color: #171716;
+  background-image: linear-gradient(rgba(13, 13, 12, 0.62), rgba(13, 13, 12, 0.62)), url('/gear-preview/ui/warhammer-window-fill.png');
+  background-repeat: repeat;
+  box-shadow: none;
+  scrollbar-color: #726750 #171716;
+  scrollbar-width: thin;
+  font-family: 'Age of Reckoning UI', Arial, sans-serif;
+}
+
+.gear-preview__dresser *,
+.gear-preview__looks-panel *,
+.gear-preview__dye-panel * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.gear-preview__dresser::-webkit-scrollbar,
+.gear-preview__looks-panel::-webkit-scrollbar,
+.gear-preview__dye-panel::-webkit-scrollbar,
+.gear-preview__dye-palette::-webkit-scrollbar { width: 14px; height: 14px; }
+
+.gear-preview__dresser::-webkit-scrollbar-track,
+.gear-preview__looks-panel::-webkit-scrollbar-track,
+.gear-preview__dye-panel::-webkit-scrollbar-track,
+.gear-preview__dye-palette::-webkit-scrollbar-track { background: #171716; }
+
+.gear-preview__dresser::-webkit-scrollbar-thumb,
+.gear-preview__looks-panel::-webkit-scrollbar-thumb,
+.gear-preview__dye-panel::-webkit-scrollbar-thumb,
+.gear-preview__dye-palette::-webkit-scrollbar-thumb {
+  min-height: 34px;
+  border: 1px solid #22201c;
+  background: #403c33 url('/gear-preview/ui/warhammer-scroll-thumb.png') center top / 100% 34px repeat-y;
+}
+
+.gear-preview__dresser > header,
+.gear-preview__looks-panel > header,
+.gear-preview__dye-panel > header {
+  top: -0.55rem;
+  margin: -0.55rem -0.55rem 0.55rem;
+  padding: 0.42rem 0.55rem 0.58rem;
+  border-bottom: 0;
+  background-color: rgba(13, 13, 12, 0.92);
+  background-image: url('/gear-preview/ui/warhammer-section-right.png'), url('/gear-preview/ui/warhammer-section-rule.png'), url('/gear-preview/ui/warhammer-section-left.png');
+  background-repeat: no-repeat, repeat-x, no-repeat;
+  background-position: right bottom, center bottom, left bottom;
+  background-size: 24px 20px, auto 8px, 24px 20px;
+  color: #d7cbaa;
+  font-family: 'Caslon Antique UI', Georgia, serif;
+  font-variant: normal;
+  letter-spacing: 0.025em;
+  text-transform: none;
+}
+
+.gear-preview__dresser > header strong,
+.gear-preview__looks-panel > header strong,
+.gear-preview__dye-panel > header strong {
+  color: #e5d8b7;
+  font: inherit;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+}
+
+.gear-preview__dresser > header span { color: #8c897f; }
+
+.gear-preview__dresser > header,
+.gear-preview__looks-panel > header,
+.gear-preview__dye-panel > header,
+.gear-preview__dresser > header button,
+.gear-preview__looks-panel > header button,
+.gear-preview__dye-panel > header button,
+.gear-preview__dresser-fields > .button,
+.gear-preview__view-controls .button,
+.gear-preview__import button,
+.gear-preview__set-search button,
+.gear-preview__look-options button,
+.gear-preview__dye-reset,
+.gear-preview__dye-apply-all {
+  font-family: 'Age of Reckoning UI', Arial, sans-serif;
+}
+
+.gear-preview__dresser > header button,
+.gear-preview__looks-panel > header button,
+.gear-preview__dye-panel > header button,
+.gear-preview__dresser-fields > .button,
+.gear-preview__view-controls .button,
+.gear-preview__import button,
+.gear-preview__set-search button,
+.gear-preview__look-options button,
+.gear-preview__dye-reset,
+.gear-preview__dye-apply-all {
+  min-height: 25px;
+  border: 0;
+  border-radius: 0;
+  padding: 0.18rem 0.22rem;
+  color: #e2d9b8;
+  background-color: transparent;
+  background-image: url('/gear-preview/ui/warhammer-button-right-normal.png'), url('/gear-preview/ui/warhammer-button-center-normal.png'), url('/gear-preview/ui/warhammer-button-left-normal.png');
+  background-position: right center, center center, left center;
+  background-repeat: no-repeat, repeat-x, no-repeat;
+  background-size: 13px 25px, auto 25px, 13px 25px;
+  box-shadow: none;
+  cursor: pointer;
+  font-size: 0.66rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.gear-preview__dresser > header button:hover,
+.gear-preview__looks-panel > header button:hover,
+.gear-preview__dye-panel > header button:hover,
+.gear-preview__dresser-fields > .button:hover,
+.gear-preview__view-controls .button:hover,
+.gear-preview__import button:hover,
+.gear-preview__set-search button:hover,
+.gear-preview__look-options button:hover,
+.gear-preview__dye-reset:hover,
+.gear-preview__dye-apply-all:hover {
+  background-image: url('/gear-preview/ui/warhammer-button-right-hover.png'), url('/gear-preview/ui/warhammer-button-center-hover.png'), url('/gear-preview/ui/warhammer-button-left-hover.png');
+  color: #f3db70;
+}
+
+.gear-preview__dresser button:active,
+.gear-preview__looks-panel button:active,
+.gear-preview__dye-panel button:active {
+  background-image: url('/gear-preview/ui/warhammer-button-right-pressed.png'), url('/gear-preview/ui/warhammer-button-center-pressed.png'), url('/gear-preview/ui/warhammer-button-left-pressed.png');
+}
+
+.gear-preview__dresser button:disabled,
+.gear-preview__looks-panel button:disabled,
+.gear-preview__dye-panel button:disabled {
+  background-image: url('/gear-preview/ui/warhammer-button-right-disabled.png'), url('/gear-preview/ui/warhammer-button-center-disabled.png'), url('/gear-preview/ui/warhammer-button-left-disabled.png');
+  color: #858178;
+}
+
+.gear-preview__dresser select,
+.gear-preview__looks-panel select,
+.gear-preview__dye-panel select {
+  width: 100%;
+  max-width: 100%;
+  height: 1.9rem;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0.2rem 0.15rem 0.2rem 0.3rem;
+  color: #e6e2d8;
+  color-scheme: dark;
+  background-color: transparent;
+  background-image: url('/gear-preview/ui/warhammer-dropdown-arrow.png'), url('/gear-preview/ui/warhammer-dropdown-right.png'), url('/gear-preview/ui/warhammer-dropdown-center.png'), url('/gear-preview/ui/warhammer-dropdown-left.png');
+  background-position: right center, right center, center center, left center;
+  background-repeat: no-repeat, no-repeat, repeat-x, no-repeat;
+  background-size: 24px 25px, 7px 28px, auto 28px, 7px 28px;
+  font: 0.72rem 'Age of Reckoning UI', Arial, sans-serif;
+  text-overflow: ellipsis;
+}
+
+.gear-preview__dresser select:hover,
+.gear-preview__looks-panel select:hover,
+.gear-preview__dye-panel select:hover {
+  background-image: url('/gear-preview/ui/warhammer-dropdown-arrow-hover.png'), url('/gear-preview/ui/warhammer-dropdown-right.png'), url('/gear-preview/ui/warhammer-dropdown-center.png'), url('/gear-preview/ui/warhammer-dropdown-left.png');
+}
+
+.gear-preview__dresser select:focus-visible,
+.gear-preview__looks-panel select:focus-visible,
+.gear-preview__dye-panel select:focus-visible { outline: 1px solid #c7a64b; outline-offset: 1px; }
+
+.gear-preview__dresser input:not([type='checkbox']):not([type='radio']):not([type='color']),
+.gear-preview__looks-panel input:not([type='checkbox']):not([type='radio']):not([type='color']),
+.gear-preview__dye-panel input:not([type='checkbox']):not([type='radio']):not([type='color']) {
+  max-width: 100%;
+  border: 1px solid #57554d;
+  border-radius: 0;
+  color: #e6e2d8;
+  background: #111211;
+  font-family: 'Age of Reckoning UI', Arial, sans-serif;
+}
+
+.gear-preview__dresser input[type='checkbox'],
+.gear-preview__looks-panel input[type='checkbox'],
+.gear-preview__dye-panel input[type='checkbox'] {
+  appearance: none;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent url('/gear-preview/ui/warhammer-checkbox.png') center / 16px 16px no-repeat;
+  cursor: pointer;
+}
+
+.gear-preview__dresser input[type='checkbox']:checked,
+.gear-preview__looks-panel input[type='checkbox']:checked,
+.gear-preview__dye-panel input[type='checkbox']:checked { background-image: url('/gear-preview/ui/warhammer-checkbox-checked.png'); }
+
+.gear-preview__dresser input[type='checkbox']:focus-visible,
+.gear-preview__looks-panel input[type='checkbox']:focus-visible,
+.gear-preview__dye-panel input[type='checkbox']:focus-visible { outline: 1px solid #d7b95a; outline-offset: 2px; }
+
+.gear-preview__sex-control input[type='radio'] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent url('/gear-preview/ui/warhammer-radio.png') center / 16px 16px no-repeat;
+}
+
+.gear-preview__sex-control input[type='radio']:checked { box-shadow: inset 0 0 0 4px #171716, inset 0 0 0 7px #d4ac59; }
+.gear-preview__sex-control input[type='radio']:disabled { opacity: 0.45; }
+
+.gear-preview__dresser-section,
+.gear-preview__look-group { min-width: 0; }
+
+.gear-preview__dresser-section > summary {
+  border-top: 1px solid rgba(184, 169, 130, 0.2);
+  color: #d3c59f;
+  font-family: 'Caslon Antique UI', Georgia, serif;
+}
+
+.gear-preview__dresser-section > summary::marker { color: #a99c75; }
+
+.gear-preview__dresser-fields { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.gear-preview__dresser-fields > *,
+.gear-preview__dresser-fields label,
+.gear-preview__choice-tooltip { min-width: 0; max-width: 100%; }
+.gear-preview__dresser-fields select,
+.gear-preview__choice-tooltip select { min-width: 0; max-width: 100%; }
+.gear-preview__look-options { min-width: 0; }
+.gear-preview__look-options button { max-width: 100%; }
+.gear-preview__look-group > strong,
+.gear-preview__dye-panel fieldset legend,
+.gear-preview__dye-slot,
+.gear-preview__dye-search,
+.gear-preview__dye-channel strong { font-family: 'Caslon Antique UI', Georgia, serif; }
+
+.gear-preview__look-options button {
+  min-height: 1.42rem;
+  border: 1px solid #4c4b44;
+  padding: 0.15rem 0.3rem;
+  color: #d6cfbd;
+  background: linear-gradient(rgba(28, 29, 28, 0.82), rgba(15, 16, 16, 0.9)), url('/gear-preview/ui/warhammer-window-fill.png') center / 78px 25px;
+  font-size: 0.63rem;
+}
+
+.gear-preview__look-options button:hover,
+.gear-preview__look-options button:active { border-color: #968459; background: linear-gradient(rgba(28, 29, 28, 0.82), rgba(15, 16, 16, 0.9)), url('/gear-preview/ui/warhammer-window-fill.png') center / 78px 25px; }
+.gear-preview__look-options button[aria-pressed='true'] { border-color: #c0a253; color: #f1d98a; box-shadow: inset 0 0 0 1px rgba(185, 152, 73, 0.38); }
+
+.gear-preview__dye-apply-all { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 0.35rem; background-size: 13px 42px, auto 42px, 13px 42px; font-size: 0.58rem; line-height: 1.1; white-space: normal; }
+.gear-preview__dye-reset { white-space:normal; }
+
+.gear-preview__look-group,
+.gear-preview__dye-panel fieldset,
+.gear-preview__dye-channel { border-color: rgba(184, 169, 130, 0.22); }
+
+.gear-preview__dye-slot select,
+.gear-preview__dye-search input,
+.gear-preview__dye-channel span,
+.gear-preview__dye-palette { border-color: #55534b; border-radius: 0; }
+
+.gear-preview__dye-palette { overflow-x: hidden; }
+
 @media screen and (max-width: 1300px) and (min-width: 901px) {
   .gear-preview { grid-template-columns: minmax(180px, 195px) minmax(0, 1fr) minmax(180px, 195px); max-width: 100%; }
   .gear-preview--dyes { grid-template-columns: minmax(180px, 195px) minmax(0, 1fr) minmax(180px, 195px); }
