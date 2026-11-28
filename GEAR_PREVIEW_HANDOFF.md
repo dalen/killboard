@@ -1,6 +1,6 @@
 # Gear Preview Technical Handoff
 
-Updated: 2026-11-28 20:23Z
+Updated: 2026-11-28 20:40Z
 
 This repository copy is the committed technical continuity source; `C:\EmissaryDev\GEAR_PREVIEW_HANDOFF.md` is its synchronized working mirror.
 
@@ -8,11 +8,15 @@ This repository copy is the committed technical continuity source; `C:\EmissaryD
 
 ## Current steering — 2026-11-28
 
-**Exact next action:** resume workload #16 with one focused rendered weapon check for a different race/skeleton and held item class, using `scripts/gear-preview-verify-weapon-pose.cjs`, existing Wartool held/stowed findings and authorized `weaponScale` data. Record scale/grip and stowed placement against the Wartool rule. Do not repeat metadata/catalogue/handedness investigations; preserve camera framing and the golden/stone stage.
+**Exact next action:** continue workload #17, career-specific weapon compatibility and handedness, with `gearPreviewWeaponLoadouts.ts`, the authorized 20,414-row metadata and matrix data. Do not repeat completed career metadata/catalogue scans. Target a documented remaining gap in a career's option set, selected slot identity or invalid-pair rejection. Workload #16 remains open for broader original-client grip/animation parity.
+
+### Focused weapon attachment verification — 2026-11-28
+
+On Dwarf `dwm_skeleton`, Ironbreaker 1H axe + shield resolved to Wartool `Attach_Mainhand` and `Attach_Shield`; both models loaded with HTTP 200. The 2H Lucky Pickaxe replaced the pair, cleared Off Hand and rendered in a two-handed grip; model 1300 (`NPC_DW_Pick_2H_01`) loaded HTTP 200. Dwarf base player model 1001 resolves to `weaponScale=1.1` from the authorized snapshot. Screenshots: `%TEMP%\gear-preview-ironbreaker-axe-shield-front.png` and `gear-preview-ironbreaker-twohand.png` (visually inspected).
+
+Dwarf Engineer selected `Me Ancestor's Ol' Rifle` (item 321, model 1273, `DW_Handgun_2H_T1_01`); Wartool ObjectCsv values select `Attach_Mainhand` while drawn (`skeletonHeld=1`, slot fallback) and `Stow_BackR` while melee (`skeletonStowed=8`). The preserved Spanner of the Besieger (item 22009, model 4882) maps to `Stow_BackL` while the ranged weapon is drawn. Switching `ar` to `hw` changed the rendered scene; the rear capture shows the rifle stowed and the melee item preserved. All relevant GLBs returned 200; no page errors. Screenshots: `%TEMP%\gear-preview-engineer-ranged-drawn-full.png` and `gear-preview-engineer-ranged-stowed-rear.png` (visually inspected). This is representative source-matched attachment evidence, not full career or ScryTome parity. Verifiers: `scripts/gear-preview-verify-dwarf-weapon-attachments.cjs`, `scripts/gear-preview-verify-dwarf-ranged-stow.cjs`.
 
 Workload #52 is Verified and Complete. `scripts/gear-preview-verify-helm-tooltip-and-rarity.cjs` confirmed the helm dropdown changes the equipped Sovereign item/icon, while the separate visual-only appearance override leaves equipped identity/icon/tooltip statistics tied to Redeemer's Casque. Restore returned the original item. Seven native Armory rarity border classes rendered as distinct colors; no page errors. Screenshot: `%TEMP%\gear-preview-helm-tooltip-restored.png`.
-
-Workload #62 is Verified and Complete. The rendered browser check passed import, career switch, sparse-set load, and individual replace/remove/tooltip checks for Helm, Shoulder, Back, Body and Boots. Every equipped icon matched the selected API search-result image; every tooltip reflected the current item; each removal showed the correct empty-slot art; restore returned all five icon URLs and names to imported Emissary. No page errors. Screenshot: `%TEMP%\gear-preview-equipment-icons-restored.png`. The verifier is `scripts/gear-preview-verify-equipment-icons.cjs`.
 
 Workload #62 is Verified and Complete. The rendered browser check passed import, career switch, sparse-set load, and individual replace/remove/tooltip checks for Helm, Shoulder, Back, Body and Boots. Every equipped icon matched the selected API search-result image; every tooltip reflected the current item; each removal showed the correct empty-slot art; restore returned all five icon URLs and names to imported Emissary. No page errors. Screenshot: `%TEMP%\gear-preview-equipment-icons-restored.png`. The verifier is `scripts/gear-preview-verify-equipment-icons.cjs`.
 

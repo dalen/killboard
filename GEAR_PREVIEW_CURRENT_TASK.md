@@ -1,6 +1,6 @@
 # Gear Preview Current Task
 
-Updated: 2026-11-28 20:23Z
+Updated: 2026-11-28 20:40Z
 
 ## Active milestone
 
@@ -18,7 +18,9 @@ Workload #62 is now Verified and Complete. `node scripts/gear-preview-verify-equ
 
 Workload #52 is Verified and Complete. `node scripts/gear-preview-verify-helm-tooltip-and-rarity.cjs` passed: the actual helm dropdown replaced the equipped Sovereign Casque with Redeemer's Casque and changed its icon; selecting a distinct visual-only helm left equipped identity/icon and tooltip statistics tied to Redeemer. Restore returned the original helm. All seven native Armory rarity border classes rendered with distinct colors; no page errors. Screenshot: `%TEMP%\gear-preview-helm-tooltip-restored.png`.
 
-Resume the open equipment/weapon implementation at workload #16. Existing verified behavior already includes authoritative one-/two-handed rules, no inferred handedness, the Wartool held/stowed policy for Shadow Warrior bow melee/archery poses, and the generated source-backed weaponScale map. Consult documented weapon and attachment findings before testing; do not repeat metadata/catalogue/handedness investigations. Exact next action: use `scripts/gear-preview-verify-weapon-pose.cjs` and current `weaponScale` data for one focused rendered check with a different race/skeleton and held item class, recording equipped model scale/grip and stowed placement against the Wartool rule. Preserve camera framing and the golden/stone stage. The 24-career snapshots and fallback matrix remain verified; do not regenerate.
+Workload #16 remains In Development; the new rendered evidence is recorded in the tracker and handoff. On the Dwarf `dwm_skeleton`, Ironbreaker 1H axe + shield resolved the source-driven `Attach_Mainhand`/`Attach_Shield` nodes; a 2H Lucky Pickaxe cleared Off Hand and rendered in a two-handed grip. The dwarf base model 1001 uses weaponScale 1.1 and all three GLBs returned HTTP 200. Engineer Dwarf ranged test used `Me Ancestor's Ol' Rifle` (model 1273): Wartool ObjectCsv resolves `skeletonHeld=1` to `Attach_Mainhand` and `skeletonStowed=8` to `Stow_BackR`; preserved Spanner of the Besieger model 4882 stows to `Stow_BackL`. The `ar` drawn and `hw` melee captures differ, and the rear screenshot shows the rifle on the back while the melee item remains equipped. No page errors. Screenshots: `%TEMP%\\gear-preview-ironbreaker-axe-shield-front.png`, `gear-preview-ironbreaker-twohand.png`, `gear-preview-engineer-ranged-drawn-full.png`, `gear-preview-engineer-ranged-stowed-rear.png`; inspected rendered images.
+
+The next action is workload #17, career-specific weapon compatibility and handedness. Reuse `gearPreviewWeaponLoadouts.ts`, the 20,414-row authorized metadata, matrix data and existing weapon catalog verifier. Do not repeat the completed career metadata/catalogue scans; target only a documented coverage gap in a career's options, selected slot identity or invalid-pair rejection. Workload #16 remains open for broader original-client grip/animation comparison and full rendering parity remains under #65. Keep camera framing and the golden/stone stage. The 24-career snapshots and fallback matrix remain verified; do not regenerate.
 
 ### Native Killboard and Warhammer panel polish — 2026-11-28
 
