@@ -39,6 +39,11 @@ import { InstanceStatistics } from '@/pages/InstanceStatistics';
 import { Instance } from '@/pages/Instance';
 import { Events } from '@/pages/Events';
 import { MainNav } from '@/components/global/MainNav';
+const GearPreviewPage = React.lazy(() =>
+  import('@/pages/GearPreviewPage').then((module) => ({
+    default: module.GearPreviewPage,
+  })),
+);
 
 // Extend the Window interface to include gtag
 declare global {
@@ -85,6 +90,14 @@ const App = () => {
         <Route
           path="/character/:id/armory"
           element={<Character tab="armory" />}
+        />
+        <Route
+          path="/character/:id/gear-preview"
+          element={
+            <React.Suspense fallback={<progress className="progress" />}>
+              <GearPreviewPage />
+            </React.Suspense>
+          }
         />
         <Route
           path="/character/:playerId1/feud/:playerId2"

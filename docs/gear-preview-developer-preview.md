@@ -1,0 +1,69 @@
+# Gear Preview Developer Preview
+
+## Purpose and access
+
+The Dressing Room is available only at the direct route
+/character/:id/gear-preview. This pull request adds no navigation, character-tab,
+menu or search link. The page is labelled **Developer Preview · ongoing** and sets
+noindex,nofollow,noarchive while it is active.
+
+The renderer page is lazy-loaded. Ordinary Killboard routes do not request its
+JavaScript/CSS chunk, career catalogues, appearance data or WarEmu character-model
+assets, and do not issue Gear Preview GraphQL operations. Three existing shared
+Warhammer UI images under public/gear-preview/ui/ can still load on ordinary pages;
+Dalen's current Armory and shared profile controls already use those same files.
+
+## Candidate basis
+
+This branch is based on Dalen main commit
+429aebab3e96af75ec9bb3d3f9d8826d8822bc16. It carries the route-scoped Gear Preview
+implementation, renderer dependencies, authorized game-data mappings and catalogue
+snapshots, plus the original client UI crops/fonts used by the two side panels. It
+reuses the current Killboard shell, shared navbar, CharacterItemPopup, paper-doll
+slot art and existing UI textures. It contains no private ScryTome archive, credentials,
+development hooks or unrelated fork features.
+
+## Verification
+
+Verified locally against a production Vite build:
+
+- npm ci --ignore-scripts --no-audit --no-fund
+- npm test (TypeScript, production Vite build and type-aware Oxlint)
+- npm run build
+- Headless hardware-WebGL browser: opened the direct route and refreshed it; the
+  populated character render, shared Killboard navigation, in-progress label and
+  route-level robots metadata were present with no page errors or failed requests.
+- Ordinary character page made no preview chunk, preview data, model-asset or
+  Gear Preview GraphQL requests. It loaded only three Warhammer skin images already
+  referenced by Dalen's shared Killboard UI.
+- Document width matched the viewport and side panels had no horizontal overflow at
+  1600×1000, 900×900 and 390×844.
+
+Build output includes the repository's existing Sass deprecation notices and a
+large-chunk warning. Gear Preview is emitted as its own lazy route chunk; it is not
+downloaded by ordinary routes.
+
+## Known limitations
+
+- This is a limited experimentation preview, not a completed release of all 65
+  workload requirements and not a claim of full ScryTome visual parity.
+- A few client equipment models are unavailable from the public asset library;
+  Belt model 2630 is documented in the master handoff. Some appearances can show a
+  compatible substitute when their source model is unavailable.
+- Slayer has a known hair GLB 404 (dw_base_hair_sl_c_01/dwm.glb); its catalogue
+  selector still matches the authorized snapshot. This was not exercised in this
+  focused release browser run.
+- Full career-by-career rendering, import/restore, dye, weapon animation and
+  responsive matrices remain part of the continuing master workload.
+- The preview still relies on the existing public Killboard API and public WarEmu
+  client asset library. No ScryTome runtime dependency was introduced.
+
+## Rollback
+
+Before merge, close or abandon this pull request; Dalen's main is unchanged.
+After a future merge, revert the pull request through GitHub's revert action or revert
+its merge/squash commit. The direct route and renderer/data additions will be removed.
+Keep public/gear-preview/ui/ assets that were already present on Dalen's base branch:
+the live Armory, profile tabs and scroll panes use those shared Warhammer textures.
+
+No merge or deployment is part of this candidate.

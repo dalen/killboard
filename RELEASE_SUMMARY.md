@@ -1,3 +1,29 @@
+# Gear Preview Developer Preview — release candidate
+
+Status: prepared on codex/gear-preview-preview-release, based on Dalen main
+429aebab3e96af75ec9bb3d3f9d8826d8822bc16. Not merged or deployed.
+
+The isolated candidate adds the unlisted direct route
+/character/:id/gear-preview, uses the existing Killboard shell/navbar and the
+original Warhammer side-panel textures/fonts, and shows a discreet ongoing Developer
+Preview label. The renderer remains lazy-loaded; no public navigation or character
+tab links were added. Route-scoped noindex,nofollow,noarchive is retained.
+
+Verification: npm ci, npm test, npm run build and focused production-style hardware
+WebGL checks passed. Direct access and refresh populated the character and preserved
+robots metadata. At 1600x1000, 900x900 and 390x844, the Killboard navbar matched the
+ordinary character page and neither the page nor side panels overflowed horizontally.
+Ordinary pages made no preview-only chunk, catalogue, appearance, model-asset or
+Gear Preview GraphQL requests. Three original shared Warhammer UI images still load
+because the existing Armory/profile UI already uses them. Existing Sass deprecation
+and large-chunk build warnings remain.
+
+Known gaps and rollback are recorded in docs/gear-preview-developer-preview.md.
+Local screenshots: %TEMP%\gear-preview-release-desktop.png and
+%TEMP%\gear-preview-release-mobile.png. No merge/deploy has been performed.
+
+---
+
 # Current local work — Equipment discovery Phase 1
 
 Status: implemented and locally verified; not committed or deployed. The Database menu now links to `/equipment` as Equipment, grouped career choices expose all 24 existing icons, and career selection is URL-backed. Career-compatible browsing reuses the existing item query and shared Warhammer form controls; individual comparison stays at `/item-compare`, and `/items` remains intact. Bright Wizard plus Helm filtering returned 25 populated records and persisted across refresh/back navigation. Headless checks at 1440×1000, 768×1024 and 390×844 had no client errors or horizontal overflow.
