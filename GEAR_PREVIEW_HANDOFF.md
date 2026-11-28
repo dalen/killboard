@@ -235,3 +235,9 @@ Checkpoint note (2026-11-27): documentation checkpoint `6852417` is pushed to `o
 - Generated `public/gear-preview/catalogues/v1/WHITE_LION.json`: 3,839 armour, 849 weapons, 61 armour sets; 1,075,966 bytes; SHA-256 `710875842908dde7fb8286d5408c4751d0d18833a528a4cd7a817bfcc33a04c5`. The rate-limited career exporter included indexed candidate rows and related set membership.
 - Focused desktop parity passed: 28 armour and 39 weapon choices, defaults and equipped item identities matched; 0 snapshot pagination versus 23 live pages; no page errors.
 - Twenty-two of 24 career snapshots are present. The two remaining indexed careers are Witch Elf and Sorcerer. Next: export `WITCH_ELF` only if its destination is absent, then run the equivalence verifier; follow with Sorcerer.
+
+## Witch Elf catalogue parity — 2026-11-28
+
+- Generated `public/gear-preview/catalogues/v1/WITCH_ELF.json`: 3,854 armour, 796 weapons, 60 armour sets; 1,071,280 bytes; SHA-256 `995419c7b18cfc5aa093330fb7405c9398a466138e0d4fff0ebe0ce7c4ca44d1`. The validated export supplemented all indexed candidates and related set members.
+- Focused desktop parity passed: 27 armour and 151 weapon choices, selector defaults and equipped item identities matched; 0 snapshot pages versus 22 live, no page errors.
+- Twenty-three of 24 snapshots are present; Sorcerer is the sole remaining career. Generate it after checking the destination is absent, then run the focused equivalence verifier and publish with the final career checklist reconciliation.
