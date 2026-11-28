@@ -164,6 +164,13 @@ type CareerCatalogueSnapshot = {
   counts: { armor: number; weapons: number; armorSets: number };
   armor: GearSetCatalogItem[];
   weapons: GearSetCatalogItem[];
+  clientArmourIndexRevision: string;
+  indexedArmourCandidateIds: string[];
+  indexedArmourCandidateRows: GearSetCatalogItem[];
+  indexedArmourMissingCandidateIds: string[];
+  indexedArmourRelatedMemberIds: string[];
+  indexedArmourRelatedMemberRows: GearSetCatalogItem[];
+  indexedArmourMissingMemberIds: string[];
 };
 type ClientArmourIndex = {
   schemaVersion: number;
@@ -178,21 +185,89 @@ type IndexedArmourCatalog = {
   unresolvedMemberIds: Array<{ id: string; name: string; itemIds: string[] }>;
   incompatibleSets: Array<{ id: string; name: string; itemIds: string[] }>;
 };
-const isCareerCatalogueSnapshot = (value: unknown, career: string): value is CareerCatalogueSnapshot => {
+const isCareerCatalogueSnapshot = (
+  value: unknown,
+  career: string,
+  indexRevision: string,
+  candidateIds: string[],
+): value is CareerCatalogueSnapshot => {
   if (!value || typeof value !== 'object') return false;
   const snapshot = value as Partial<CareerCatalogueSnapshot>;
-  const validRows = (rows: unknown, weaponRows: boolean): rows is GearSetCatalogItem[] => Array.isArray(rows) && rows.every((row) =>
-    !!row && typeof row === 'object' && typeof row.id === 'string' && typeof row.name === 'string'
-      && typeof row.slot === 'string' && (row.modelId === null || Number.isSafeInteger(row.modelId))
-      && (!weaponRows || typeof row.type === 'string')
-      && Array.isArray(row.careerRestriction) && Array.isArray(row.raceRestriction)
-      && (row.itemSet == null || typeof row.itemSet.id === 'string' && Array.isArray(row.itemSet.items)));
-  return snapshot.schemaVersion === 1 && typeof snapshot.source === 'string' && snapshot.source.length > 0
+  const careers = new Set(Object.values(Career));
+  const armourSlots = new Set(['BACK', 'BELT', 'BODY', 'BOOTS', 'GLOVES', 'HELM', 'SHOULDER']);
+  const weaponSlots = new Set(['MAIN_HAND', 'OFF_HAND', 'EITHER_HAND', 'RANGED_WEAPON']);
+  const allEquipSlots = new Set(Object.values(EquipSlot));
+  const validRows = (rows: unknown, allowedSlots: Set<string>, weaponRows: boolean, requireCareer: boolean): rows is GearSetCatalogItem[] => {
+    if (!Array.isArray(rows)) return false;
+    const seen = new Map<string, string>();
+    for (const candidate of rows) {
+      if (!candidate || typeof candidate !== 'object') return false;
+      const row = candidate as GearSetCatalogItem;
+      if (typeof row.id !== 'string' || !row.id || typeof row.name !== 'string'
+        || !allowedSlots.has(row.slot)
+        || !(row.modelId === null || Number.isSafeInteger(row.modelId) && row.modelId >= 0)
+        || (weaponRows && (typeof row.type !== 'string' || !row.type))
+        || !(row.type == null || typeof row.type === 'string')
+        || !(row.levelRequirement == null || Number.isSafeInteger(row.levelRequirement) && row.levelRequirement >= 0)
+        || !(row.itemLevel == null || Number.isSafeInteger(row.itemLevel) && row.itemLevel >= 0)
+        || !Array.isArray(row.careerRestriction) || !row.careerRestriction.every((entry) => careers.has(entry))
+        || (requireCareer && row.careerRestriction.length > 0 && !row.careerRestriction.includes(career as Career))
+        || !Array.isArray(row.raceRestriction) || !row.raceRestriction.every((entry) => typeof entry === 'string')
+        || !(row.itemSet == null || typeof row.itemSet.id === 'string' && !!row.itemSet.id
+          && typeof row.itemSet.name === 'string' && Number.isSafeInteger(row.itemSet.level) && row.itemSet.level >= 0
+          && Array.isArray(row.itemSet.items) && row.itemSet.items.length > 0
+          && row.itemSet.items.every((member) => !!member && typeof member.id === 'string' && !!member.id)
+          && row.itemSet.items.some((member) => member.id === row.id))) return false;
+      const serialized = JSON.stringify(row);
+      if (seen.has(row.id) && seen.get(row.id) !== serialized) return false;
+      if (seen.has(row.id)) return false;
+      seen.set(row.id, serialized);
+    }
+    return true;
+  };
+  const sourceArrays = [snapshot.armor, snapshot.weapons, snapshot.indexedArmourCandidateRows, snapshot.indexedArmourRelatedMemberRows];
+  if (sourceArrays.some((rows) => !Array.isArray(rows))) return false;
+  const combined = sourceArrays.flatMap((rows) => rows ?? []);
+  const setDefinitions = new Map<string, string>();
+  const rowsById = new Map<string, string>();
+  for (const row of combined) {
+    const serializedRow = JSON.stringify(row);
+    if (rowsById.has(row.id) && rowsById.get(row.id) !== serializedRow) return false;
+    rowsById.set(row.id, serializedRow);
+    if (!row.itemSet) continue;
+    const signature = JSON.stringify([row.itemSet.name, row.itemSet.level, row.itemSet.items.map((member) => member.id).sort()]);
+    if (setDefinitions.has(row.itemSet.id) && setDefinitions.get(row.itemSet.id) !== signature) return false;
+    setDefinitions.set(row.itemSet.id, signature);
+  }
+  const snapshotCandidates = snapshot.indexedArmourCandidateRows as GearSetCatalogItem[];
+  const snapshotRelatedRows = snapshot.indexedArmourRelatedMemberRows as GearSetCatalogItem[];
+  const expectedCandidateIds = candidateIds;
+  const candidateIdSet = new Set(expectedCandidateIds);
+  const fetchedCandidateIds = new Set(snapshotCandidates.map((item) => item.id));
+  const expectedMissingCandidateIds = expectedCandidateIds.filter((id) => !fetchedCandidateIds.has(id));
+  const expectedRelatedIds = [...new Set(snapshotCandidates.flatMap((item) => item.itemSet?.items.map((member) => member.id) ?? []))]
+    .filter((id) => !fetchedCandidateIds.has(id) && !candidateIdSet.has(id));
+  const relatedRowsById = new Set(snapshotRelatedRows.map((item) => item.id));
+  const expectedMissingRelatedIds = expectedRelatedIds.filter((id) => !relatedRowsById.has(id));
+  return snapshot.schemaVersion === 1 && ['authorised-export', 'killboard-api'].includes(snapshot.source ?? '')
     && typeof snapshot.sourceRevision === 'string' && snapshot.sourceRevision.length > 0
     && typeof snapshot.generatedAt === 'string' && Number.isFinite(Date.parse(snapshot.generatedAt))
-    && snapshot.career === career && snapshot.complete === true && validRows(snapshot.armor, false) && validRows(snapshot.weapons, true)
+    && snapshot.career === career && snapshot.complete === true
+    && typeof snapshot.clientArmourIndexRevision === 'string' && snapshot.clientArmourIndexRevision === indexRevision
+    && Array.isArray(snapshot.indexedArmourCandidateIds) && JSON.stringify(snapshot.indexedArmourCandidateIds) === JSON.stringify(expectedCandidateIds)
+    && validRows(snapshot.armor, armourSlots, false, true) && validRows(snapshot.weapons, weaponSlots, true, true)
+    && validRows(snapshotCandidates, allEquipSlots, false, false) && validRows(snapshotRelatedRows, allEquipSlots, false, false)
+    && snapshotCandidates.every((item) => candidateIdSet.has(item.id))
+    && JSON.stringify(snapshot.indexedArmourMissingCandidateIds) === JSON.stringify(expectedMissingCandidateIds)
+    && JSON.stringify(snapshot.indexedArmourRelatedMemberIds) === JSON.stringify(expectedRelatedIds)
+    && JSON.stringify(snapshot.indexedArmourMissingMemberIds) === JSON.stringify(expectedMissingRelatedIds)
+    && snapshotRelatedRows.every((item) => expectedRelatedIds.includes(item.id))
     && snapshot.counts?.armor === snapshot.armor.length && snapshot.counts?.weapons === snapshot.weapons.length
-    && Number.isSafeInteger(snapshot.counts?.armorSets);
+    && Number.isSafeInteger(snapshot.counts?.armorSets)
+    && snapshot.counts?.armorSets === new Set(snapshot.armor.flatMap((item) => item.itemSet ? [item.itemSet.id] : [])).size
+    // Keep the runtime acceptance floor in sync with the exporter so a truncated
+    // file cannot masquerade as complete just by updating its row counts.
+    && snapshot.armor.length >= 3000 && snapshot.weapons.length >= 500;
 };
 const armourCatalogueNote = (
   unresolvedIds: string[],
@@ -1483,10 +1558,12 @@ export const GearPreview = ({ id }: { id: number }) => {
       let snapshotResponse: Response | undefined;
       try { snapshotResponse = await fetch(`/gear-preview/catalogues/v1/${career}.json`, { cache: 'force-cache' }); }
       catch { /* A temporarily unavailable snapshot falls back to the existing live catalogue path. */ }
-      if (snapshotResponse?.ok && snapshotResponse.headers.get('content-type')?.includes('application/json')) {
-        const snapshotPayload: unknown = await snapshotResponse.json();
-        if (!isCareerCatalogueSnapshot(snapshotPayload, career)) throw new Error(`The ${career} equipment snapshot is incomplete or invalid`);
-        sourceSnapshot = snapshotPayload;
+      const ids = [...new Set(indexedCareer.sets.flatMap((set) => set.itemIds))];
+      if (snapshotResponse?.ok && snapshotResponse.headers.get('content-type')?.toLowerCase().includes('application/json')) {
+        try {
+          const snapshotPayload: unknown = await snapshotResponse.json();
+          if (isCareerCatalogueSnapshot(snapshotPayload, career, clientArmourIndex.sourceRevision, ids)) sourceSnapshot = snapshotPayload;
+        } catch { /* Malformed, invalid, or incomplete snapshots fall back to the live catalogue path. */ }
       }
       try {
         const cached = sessionStorage.getItem(cacheKey);
@@ -1525,12 +1602,11 @@ export const GearPreview = ({ id }: { id: number }) => {
       const loadArmourCatalogFromIndex = async (snapshot?: CareerCatalogueSnapshot) => {
         if (!figures || !heldModels) throw new Error('Character compatibility data is unavailable');
         if (indexedCareer.sets.some((set) => !Array.isArray(set.itemIds))) throw new Error('Authorized armour index contains an invalid set');
-        const ids = [...new Set(indexedCareer.sets.flatMap((set) => set.itemIds))];
         if (!ids.length) throw new Error('Authorized armour index contains no item IDs');
         const rows: GearSetCatalogItem[] = [];
         const unresolvedIds = new Set<string>();
         if (snapshot) {
-          const snapshotById = new Map(snapshot.armor.map((item) => [item.id, item]));
+          const snapshotById = new Map(snapshot.indexedArmourCandidateRows.map((item) => [item.id, item]));
           for (const itemId of ids) {
             const item = snapshotById.get(itemId);
             if (item) rows.push(item);
@@ -1557,7 +1633,7 @@ export const GearPreview = ({ id }: { id: number }) => {
           .filter((id) => !returnedIds.has(id) && !queriedIds.has(id));
         if (snapshot) {
           const relatedIds = new Set(relatedMemberIds);
-          rows.push(...snapshot.armor.filter((item) => relatedIds.has(item.id)));
+          rows.push(...snapshot.indexedArmourRelatedMemberRows.filter((item) => relatedIds.has(item.id)));
         } else {
           for (let offset = 0; offset < relatedMemberIds.length; offset += 50) {
             const batch = relatedMemberIds.slice(offset, offset + 50);
