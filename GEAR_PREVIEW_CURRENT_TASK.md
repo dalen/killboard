@@ -1,6 +1,6 @@
 # Gear Preview Current Task
 
-Updated: 2026-11-28 22:14Z
+Updated: 2026-11-28 22:26Z
 
 ## Active milestone
 
@@ -26,7 +26,7 @@ The default Sovereign query used to request full rich item fragments recursively
 
 The candidate branch build check has passed at `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. #17 hardware-WebGL coverage now includes Warrior Priest 1H+shield/2H, Chosen 1H+shield/2H, and Disciple of Khaine 1H+charm; model IDs and authoritative handedness agree and no invalid two-handed/off-hand pair is exposed. Swordmaster career switching and both default Sovereign application paths work without GraphQL/page errors. The DOK chalice is selected as Off Hand but is not clearly distinguishable in the front capture; this is a held-node/model presentation follow-up under #16, not evidence for camera changes.
 
-Exact next action: publish the current #64/#17 evidence checkpoint to `origin/codex/gear-preview`, then continue #17 with a previously unverified career's source-compatible weapon selection and rendered handedness. Marauder is verified: dual wield and single 1H render correctly; its 117 catalogue two-handed entries are deliberately excluded because Wartool grants no GreatWeapons. Keep camera framing unchanged. Developer Preview PR #1082 remains open/draft at its stable release-candidate SHA; no merge/deploy.
+Exact next action: publish the #64/#17 appearance, Marauder and White Lion verification checkpoint. White Lion now has 41 rendered configurations; all 32 tested 2H options and 1H solo choices have no offhand pairing, and held metadata agrees with visible great axe/axe results. Then continue #17 with another previously unverified career or advance to the next open equipment criterion, following existing snapshots and Wartool rules. Keep camera framing unchanged. Developer Preview PR #1082 remains open/draft at its stable release-candidate SHA; no merge/deploy.
 
 ### Additional #17 career checks — 2026-11-28
 

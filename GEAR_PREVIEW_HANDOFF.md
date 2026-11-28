@@ -1,6 +1,6 @@
 # Gear Preview Technical Handoff
 
-Updated: 2026-11-28 22:14Z
+Updated: 2026-11-28 22:26Z
 
 This repository copy is the committed technical continuity source; `C:\EmissaryDev\GEAR_PREVIEW_HANDOFF.md` is its synchronized working mirror.
 
@@ -318,3 +318,8 @@ The user's latest steering makes a reviewable limited preview candidate the imme
 Witch Elf female eye-colour endpoint selection changed the frozen-frame eye ROI; magnified before/after captures were inspected and show a purple iris shifting to dark blue/black. Captures: `%TEMP%\gear-preview-witch-elf-eye-before.png`, `%TEMP%\gear-preview-witch-elf-eye-after.png` and corresponding `-zoom.png` crops. This supplements the female hair 0→9 and Dwarf male beard/skin tests; it does not establish all race/gender appearance parity.
 
 Marauder's 1,094-row authorized weapon catalogue includes 117 metadata-backed two-handed items. Wartool `wartool2/src/admin/preview/cast/castLoadouts.ts` grants Marauder Axe, Hammer and DualWield but not GreatWeapons, so the UI correctly exposes 266 valid configurations without those two-handed catalogue records. Hardware-WebGL checks selected an authoritative 1H dual-wield pair and solo 1H; both report `twoHanded:false`, Off Hand clears for the solo selection, and the inspected screenshots show the expected loadouts. There were no page or GraphQL errors. This source-backed distinction prevents treating valid career filtering as missing catalogue data. #17 remains In Development.
+
+
+### 2026-11-28 White Lion weapon compatibility
+
+The authorized White Lion snapshot has 849 weapons: 724 metadata-backed two-handed and 125 one-handed. Hardware-WebGL verification through `scripts/gear-preview-verify-white-lion-loadouts.cjs` found 41 UI configurations, 32 two-handed choices, no weapon offhand pair, and two named Besieger preset great axes. The selected Greataxe of the Dead (item 129838649/model 9937) matched `twoHanded:true`; solo Obsidian Khopesh of Nagash (item 2000038/model 7284) matched `false`. Both left Off Hand Empty. Front great-axe and front/rotated one-hand captures were inspected; the axe was visibly held in hand at the rotated view. No page or GraphQL errors. Captures: `%TEMP%\gear-preview-white-lion-twohand-axe.png`, `gear-preview-white-lion-onehand-solo.png`, `gear-preview-white-lion-onehand-rotated.png`. #17 remains In Development.
