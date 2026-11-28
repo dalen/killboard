@@ -16,6 +16,8 @@ withGearPreviewBrowser(async (browser) => {
   for (const [career, expected] of [
     ['KNIGHT_OF_THE_BLAZING_SUN', { pair: true, twoHanded: true }],
     ['IRON_BREAKER', { pair: true, twoHanded: true }],
+    ['WITCH_HUNTER', { pair: true, dualWield: true }],
+    ['SHADOW_WARRIOR', { ranged: true }],
   ]) {
     if (await careerSelect.inputValue() !== career) await careerSelect.selectOption(career);
     await page.waitForFunction(() => {
@@ -27,10 +29,14 @@ withGearPreviewBrowser(async (browser) => {
     const validOneHandPair = options.some(({ label, value }) => /^1h ·/.test(label) && !value.endsWith(':none'));
     const invalidTwoHandPair = options.some(({ label, value }) => /^2h ·/.test(label) && !value.endsWith(':none'));
     const twoHandedSolo = options.some(({ label, value }) => /^2h ·/.test(label) && value.endsWith(':none'));
+    const dualWieldPair = options.some(({ value }) => /off-(?:sword|dagger|axe|hammer)/i.test(value) && !value.endsWith(':none'));
+    const rangedOption = options.some(({ label }) => /^Ranged ·/.test(label));
     if (expected.pair && !validOneHandPair) throw new Error(`${career}: no valid one-hand/off-hand configuration was exposed`);
     if (expected.twoHanded && !twoHandedSolo) throw new Error(`${career}: no standalone two-handed configuration was exposed`);
+    if (expected.dualWield && !dualWieldPair) throw new Error(`${career}: no valid dual-wield configuration was exposed`);
+    if (expected.ranged && !rangedOption) throw new Error(`${career}: no ranged configuration was exposed`);
     if (invalidTwoHandPair) throw new Error(`${career}: a two-handed weapon was paired with an off-hand item`);
-    careerResults.push({ career, optionCount: optionLabels.length - 1, validOneHandPair, twoHandedSolo, invalidTwoHandPair, sample: optionLabels.filter((label) => /\b1h\b|\b2h\b/i.test(label)).slice(0, 6) });
+    careerResults.push({ career, optionCount: optionLabels.length - 1, validOneHandPair, twoHandedSolo, dualWieldPair, rangedOption, invalidTwoHandPair, sample: optionLabels.filter((label) => /\b1h\b|\b2h\b|^Ranged ·/i.test(label)).slice(0, 6) });
   }
   if (metadataResponses.at(-1) !== 200) throw new Error(`Held item metadata response was ${metadataResponses.at(-1) ?? 'not observed'}`);
   if (errors.length) throw new Error(`Page errors: ${errors.join('; ')}`);
