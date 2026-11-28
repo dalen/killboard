@@ -1,6 +1,6 @@
 # Gear Preview Technical Handoff
 
-Updated: 2026-11-28 21:52Z
+Updated: 2026-11-28 22:14Z
 
 This repository copy is the committed technical continuity source; `C:\EmissaryDev\GEAR_PREVIEW_HANDOFF.md` is its synchronized working mirror.
 
@@ -8,7 +8,7 @@ This repository copy is the committed technical continuity source; `C:\EmissaryD
 
 ## Current steering — 2026-11-28
 
-**Exact next action:** #64 race/gender checks found and fixed a shared Figleaf resolver mismatch with Wartool. Source and production-build verification pass. Publish the documented checkpoint to `origin/codex/gear-preview`, then continue #64 with one more targeted source-backed creator palette/skin/eye case. After that resume the next open equipment/rendering workload. Keep #17 In Development. Preserve the helmet, beard and equipment corrections; do not alter camera framing or claim full ScryTome parity. Candidate `npm test`, separate build, GitHub Actions, hardware-WebGL regressions and ordinary-route isolation remain passed at draft PR #1082 head `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. Do not merge/deploy or repeat career metadata/catalogue scans. Workload #16 remains open for broader original-client grip/animation parity.
+**Exact next action:** publish the current #64/#17 evidence checkpoint to `origin/codex/gear-preview`, then continue #17 with a previously unverified career's source-compatible weapon selection and rendered handedness. Marauder is verified; its 117 catalogue two-handed records are correctly filtered because Wartool's career skill mask grants no GreatWeapons. Witch Elf female eye palette endpoints now show an inspected iris colour change alongside the existing female hair and Dwarf beard/skin checks. Preserve the helmet, beard and equipment corrections; do not alter camera framing or claim full ScryTome parity. Candidate `npm test`, separate build, GitHub Actions, hardware-WebGL regressions and ordinary-route isolation remain passed at draft PR #1082 head `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. Do not merge/deploy or repeat career metadata/catalogue scans. Workload #16 remains open for broader original-client grip/animation parity.
 
 ### Sovereign set query-cost regression — 2026-11-28
 
@@ -311,3 +311,10 @@ The user's latest steering makes a reviewable limited preview candidate the imme
 - New side-panel styling uses optimized crops of original `EA_Shared01_32b.dds` and the original `AgeOfReckoning.ttf` and `CasloAntVL.ttf` files. The review covered the client character-selection form, standard window frame, button, combo box, scrollbar, character equipment visibility and dye definitions. Provenance and asset purposes are in `public/gear-preview/ui/README.md`.
 - No centre viewport, paper-doll equipment-slot art, golden backdrop or stone platform styling changed. Looks and Dyes tabs preserve their controls; Face 2 changed to pressed and the Show Plain Cloak checkbox toggled as expected.
 - Hardware-WebGL browser at 1600×1000, 900×900 and 390×844: document width matched viewport; Dressing Room, Looks and Dyes panel `scrollWidth` matched `clientWidth` at each tested width. The Dyes apply button fits its 42px control height. Requested custom UI textures and both fonts returned HTTP 200; no page errors. Desktop/mobile captures: `%TEMP%\\gear-preview-ui-looks-final.png`, `%TEMP%\\gear-preview-ui-dyes-height-check.png`, `%TEMP%\\gear-preview-ui-mobile-final.png`; dye capture from the interaction run: `%TEMP%\\gear-preview-ui-dyes-final.png`.
+
+
+### 2026-11-28 targeted appearance and Marauder follow-up
+
+Witch Elf female eye-colour endpoint selection changed the frozen-frame eye ROI; magnified before/after captures were inspected and show a purple iris shifting to dark blue/black. Captures: `%TEMP%\gear-preview-witch-elf-eye-before.png`, `%TEMP%\gear-preview-witch-elf-eye-after.png` and corresponding `-zoom.png` crops. This supplements the female hair 0→9 and Dwarf male beard/skin tests; it does not establish all race/gender appearance parity.
+
+Marauder's 1,094-row authorized weapon catalogue includes 117 metadata-backed two-handed items. Wartool `wartool2/src/admin/preview/cast/castLoadouts.ts` grants Marauder Axe, Hammer and DualWield but not GreatWeapons, so the UI correctly exposes 266 valid configurations without those two-handed catalogue records. Hardware-WebGL checks selected an authoritative 1H dual-wield pair and solo 1H; both report `twoHanded:false`, Off Hand clears for the solo selection, and the inspected screenshots show the expected loadouts. There were no page or GraphQL errors. This source-backed distinction prevents treating valid career filtering as missing catalogue data. #17 remains In Development.

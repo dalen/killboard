@@ -1,6 +1,6 @@
 # Gear Preview Current Task
 
-Updated: 2026-11-28 21:52Z
+Updated: 2026-11-28 22:14Z
 
 ## Active milestone
 
@@ -26,7 +26,7 @@ The default Sovereign query used to request full rich item fragments recursively
 
 The candidate branch build check has passed at `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. #17 hardware-WebGL coverage now includes Warrior Priest 1H+shield/2H, Chosen 1H+shield/2H, and Disciple of Khaine 1H+charm; model IDs and authoritative handedness agree and no invalid two-handed/off-hand pair is exposed. Swordmaster career switching and both default Sovereign application paths work without GraphQL/page errors. The DOK chalice is selected as Off Hand but is not clearly distinguishable in the front capture; this is a held-node/model presentation follow-up under #16, not evidence for camera changes.
 
-Exact next action: appearance #64 cross-race/gender tests revealed and fixed a shared gendered Figleaf source-resolution defect. Run the controlled appearance regression scripts after the source fix, publish the documented checkpoint to `origin/codex/gear-preview`, then continue #64 with a targeted creator palette/skin/eye composition case on another source-backed race/gender. After that, resume the next open equipment/rendering workload item; #17 remains In Development. Do not repeat catalogue/held-metadata research, alter camera framing, or claim full ScryTome parity from pixel hashes alone. The 24 career snapshots and fallback matrix remain verified. Developer Preview PR #1082 remains open/draft at its stable release-candidate SHA; no merge/deploy.
+Exact next action: publish the current #64/#17 evidence checkpoint to `origin/codex/gear-preview`, then continue #17 with a previously unverified career's source-compatible weapon selection and rendered handedness. Marauder is verified: dual wield and single 1H render correctly; its 117 catalogue two-handed entries are deliberately excluded because Wartool grants no GreatWeapons. Keep camera framing unchanged. Developer Preview PR #1082 remains open/draft at its stable release-candidate SHA; no merge/deploy.
 
 ### Additional #17 career checks — 2026-11-28
 
@@ -47,6 +47,12 @@ The reported frozen-frame non-recolour result was not reproducible. Two pre-exis
 The focused verifier passed on both source `http://127.0.0.1:4176` and the production-style candidate `http://127.0.0.1:4177`, with no page errors or failed relevant requests. On equipment-cleared male Knight of the Blazing Sun, Hair 3 and Beard 1, palette 4 entry 0 (`#2b241b`) to entry 12 (`#8f8f8f`) visibly changed the head/hair; after resetting hair, the independent beard override 0→12 visibly changed the beard. Skin palette index 5 changed from entry 0 to entry 2 (`#ab7d5b`) and visibly changed the body/head region. Before/after captures were inspected: `%TEMP%\gear-preview-appearance-hair-before.png`, `gear-preview-appearance-hair-after.png`, `gear-preview-appearance-beard-before.png`, `gear-preview-appearance-beard-after.png`, `gear-preview-appearance-skin-before.png`, `gear-preview-appearance-skin-after.png`. Existing eye-colour and restore-appearance evidence remains valid. This establishes functional palette response for this male Empire appearance, not full racial/career parity.
 
 Reconcile workload #64: keep it In Development. The stale negative result is superseded; remaining work includes other race/gender palettes, channel composition, original-client visual comparison and full ScryTome parity under #65. The overall verified workload count remains 26/65 (40.0%).
+
+The same Witch Elf female run checks the head's secondary eye-colour palette. The eye ROI changed between the first and last source-available swatches; magnified before/after captures were inspected and show the iris shifting from purple to dark blue/black. Captures: `%TEMP%\gear-preview-witch-elf-eye-before.png`, `gear-preview-witch-elf-eye-after.png`; inspection crops: `%TEMP%\gear-preview-witch-elf-eye-before-zoom.png`, `%TEMP%\gear-preview-witch-elf-eye-after-zoom.png`. This is targeted eye-colour evidence, not complete appearance or visual-parity coverage.
+
+### Marauder career weapon rules — 2026-11-28
+
+Wartool `wartool2/src/admin/preview/cast/castLoadouts.ts` grants Marauder `Axe | Hammer | DualWield`, with no `GreatWeapons`. The complete authorized Marauder career snapshot contains 1,094 weapon candidates, including 117 rows marked `twoHanded:true`, but those are correctly excluded from Marauder preview configurations by the source skill rules. Hardware-WebGL `scripts/gear-preview-verify-marauder-loadouts.cjs` found 266 valid UI configurations, including an authoritative 1H axe+axe pair and a single 1H axe. Both items are `twoHanded:false`; switching to the single 1H clears Off Hand. No two-handed option or invalid 2H/off-hand pair is exposed, with no page or GraphQL errors. Rendered screenshots `%TEMP%\gear-preview-marauder-dual-wield.png` and `%TEMP%\gear-preview-marauder-onehand-solo.png` were inspected. This distinguishes intentional career-rule filtering from absent catalogue data and adds Marauder to #17; the row remains In Development.
 
 ### Gendered Figleaf source resolution — 2026-11-28
 

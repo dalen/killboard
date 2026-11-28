@@ -74,6 +74,20 @@ withGearPreviewBrowser(async (browser) => {
   const witchHairStateAfter = await page.evaluate(() => location.hash);
   await canvas.screenshot({ path: path.join(os.tmpdir(), 'gear-preview-witch-elf-hair-after.png') });
 
+  const witchEyeSwatches = group('Eye colour').locator('button');
+  const witchEyeEnabled = await enabledIndexes(witchEyeSwatches);
+  await witchEyeSwatches.nth(witchEyeEnabled[0]).click();
+  await page.waitForTimeout(1_000);
+  const witchEyeBefore = await readRegionHash(0.105, 0.07, 0.44, 0.12);
+  await canvas.screenshot({ path: path.join(os.tmpdir(), 'gear-preview-witch-elf-eye-before.png') });
+  await witchEyeSwatches.nth(witchEyeEnabled.at(-1)).click();
+  let witchEyeAfter = witchEyeBefore;
+  for (let attempt = 0; attempt < 20 && witchEyeAfter === witchEyeBefore; attempt++) {
+    await page.waitForTimeout(500);
+    witchEyeAfter = await readRegionHash(0.105, 0.07, 0.44, 0.12);
+  }
+  await canvas.screenshot({ path: path.join(os.tmpdir(), 'gear-preview-witch-elf-eye-after.png') });
+
   await switchCareer('IRON_BREAKER');
   await page.getByRole('button', { name: 'Beard 1', exact: true }).waitFor({ state: 'visible', timeout: 30_000 });
   await page.getByRole('button', { name: 'Beard 1', exact: true }).click();
@@ -100,7 +114,10 @@ withGearPreviewBrowser(async (browser) => {
   await canvas.screenshot({ path: path.join(os.tmpdir(), 'gear-preview-dwarf-skin-after.png') });
 
   const result = {
-    witchElf: { hairSwatches: witchHairEnabled.length, selectedEndpoints: [witchHairEnabled[0], witchHairEnabled.at(-1)], headRegionChanged: witchHairBefore !== witchHairAfter, before: witchHairBefore, after: witchHairAfter, stateBefore: witchHairStateBefore, stateAfter: witchHairStateAfter },
+    witchElf: {
+      hairSwatches: witchHairEnabled.length, selectedEndpoints: [witchHairEnabled[0], witchHairEnabled.at(-1)], headRegionChanged: witchHairBefore !== witchHairAfter, before: witchHairBefore, after: witchHairAfter, stateBefore: witchHairStateBefore, stateAfter: witchHairStateAfter,
+      eyeSwatches: witchEyeEnabled.length, eyeSelectedEndpoints: [witchEyeEnabled[0], witchEyeEnabled.at(-1)], eyeRegionChanged: witchEyeBefore !== witchEyeAfter, eyeBefore: witchEyeBefore, eyeAfter: witchEyeAfter,
+    },
     ironbreaker: {
       beardSwatches: dwarfBeardEnabled.length, beardSelectedEndpoints: [dwarfBeardEnabled[0], dwarfBeardEnabled.at(-1)], beardRegionChanged: dwarfBeardBefore !== dwarfBeardAfter, beardBefore: dwarfBeardBefore, beardAfter: dwarfBeardAfter,
       skinSwatches: dwarfSkinEnabled.length, skinSelectedEndpoints: [dwarfSkinEnabled[0], dwarfSkinEnabled.at(-1)], skinRegionChanged: dwarfSkinBefore !== dwarfSkinAfter, skinBefore: dwarfSkinBefore, skinAfter: dwarfSkinAfter,
@@ -109,7 +126,7 @@ withGearPreviewBrowser(async (browser) => {
     failedRelevantRequests: failedRequests,
   };
   console.log(JSON.stringify(result, null, 2));
-  if (witchHairEnabled.length < 2 || !result.witchElf.headRegionChanged || dwarfBeardEnabled.length < 2 || !result.ironbreaker.beardRegionChanged
+  if (witchHairEnabled.length < 2 || !result.witchElf.headRegionChanged || witchEyeEnabled.length < 2 || !result.witchElf.eyeRegionChanged || dwarfBeardEnabled.length < 2 || !result.ironbreaker.beardRegionChanged
     || dwarfSkinEnabled.length < 2 || !result.ironbreaker.skinRegionChanged || pageErrors.length || failedRequests.length) {
     throw new Error('A source-defined race-specific hair/beard/skin palette failed to change the frozen character region');
   }
