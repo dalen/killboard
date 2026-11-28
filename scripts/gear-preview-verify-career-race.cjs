@@ -60,7 +60,44 @@ withGearPreviewBrowser(async (browser) => {
       || result.staleWeaponOptionsApplied || result.staleEquipmentApplied || result.staleStatusApplied || errors.length) {
       throw new Error(`Stale career response changed the active preview: ${JSON.stringify(result)}`);
     }
-    console.log(JSON.stringify(result, null, 2));
+    heldRequests.length = 0;
+    await career.selectOption('IRON_BREAKER');
+    const secondHoldDeadline = Date.now() + 20_000;
+    while (!heldRequests.length && Date.now() < secondHoldDeadline) await page.waitForTimeout(100);
+    if (!heldRequests.length) throw new Error('No second Ironbreaker set request was intercepted for the female career race');
+    await career.selectOption('WITCH_ELF');
+    await page.waitForFunction(() => document.querySelector('#gear-career')?.value === 'WITCH_ELF');
+    await page.waitForFunction(() => {
+      const radios = [...document.querySelectorAll('input[name="gear-body"]')];
+      return radios.length === 2 && radios.some((radio) => radio.checked && radio.parentElement?.textContent?.includes('Female'));
+    }, null, { timeout: 30_000 });
+    await page.waitForFunction(() => {
+      const status = document.querySelector('.gear-preview__dresser [role="status"]')?.textContent ?? '';
+      const weapons = document.querySelector('#gear-weapon-set-choice');
+      return !status.startsWith('Loading this career') && weapons instanceof HTMLSelectElement && !weapons.disabled;
+    }, null, { timeout: 45_000 });
+    const witchElfSlots = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
+    const witchElfStatus = await page.locator('.gear-preview__dresser [role="status"]').textContent();
+    const witchElfGender = await page.locator('input[name="gear-body"]').evaluateAll((radios) => radios.map((radio) => ({ checked: radio.checked, disabled: radio.disabled })));
+    heldRequests.forEach(({ release }) => release());
+    await page.waitForTimeout(1600);
+    const finalWitchElfSlots = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
+    const finalWitchElfStatus = await page.locator('.gear-preview__dresser [role="status"]').textContent();
+    const witchElfResult = {
+      delayedOperations: heldRequests.map(({ operationName }) => operationName),
+      selectedCareer: await career.inputValue(),
+      femaleGenderSelected: witchElfGender.some((radio) => radio.checked && !radio.disabled)
+        && witchElfGender.some((radio) => !radio.checked && radio.disabled),
+      staleEquipmentApplied: JSON.stringify(finalWitchElfSlots) !== JSON.stringify(witchElfSlots),
+      staleStatusApplied: finalWitchElfStatus !== witchElfStatus,
+      pageErrors: errors,
+    };
+    if (witchElfResult.selectedCareer !== 'WITCH_ELF' || !witchElfResult.femaleGenderSelected
+      || witchElfResult.staleEquipmentApplied || witchElfResult.staleStatusApplied || errors.length) {
+      throw new Error(`Stale career response changed the female career preview: ${JSON.stringify(witchElfResult)}`);
+    }
+    await page.locator('.gear-preview__scene-viewport canvas').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-career-race-witch-elf.png' });
+    console.log(JSON.stringify({ shadowWarriorRace: result, witchElfRace: witchElfResult }, null, 2));
   } finally {
     heldRequests.forEach(({ release }) => release());
   }
