@@ -1,18 +1,36 @@
 # Gear Preview Current Task
 
-Updated: 2026-11-27
+Updated: 2026-11-28
 
 ## Active milestone
 
-Stable stopping checkpoint — finish the current shared appearance correction before returning to the equipment milestone. The current focused build adds NPC skin-atlas underlays to composed FigurePart decals, canonical short armour set labels, and a clear-selection latch so auto-detection does not restore imported set indicators after Clear Equipment. Camera work is deferred to Phase 2 at the user's latest direction; do not change zoom settings in this appearance checkpoint.
+Resume career-specific equipment selection and authoritative weapon handedness after closing the targeted helmet and beard corrections. Camera framing and zoom remain deferred to Phase 2. Keep the verified helmet fix, skin-atlas underlay, creator colour composition, short armour set labels, clear-selection latch and native interface intact.
+
+Permanent acceptance steering (2026-11-28): for identical character, appearance, equipment, dye and pose inputs, the 3D render must be visually identical to ScryTome across geometry/skeleton, facial/hair/beard composition, armour coverage, material/shader/texture behavior, lighting/colour, weapons/attachments, animation/rest pose, resolution and antialiasing. Compare matched side-by-side views. Preserve the Killboard interface and golden background/stone platform. This is integrated into existing rendering/equipment milestones; it does not restart the project. Wholdar authorised reverse-engineering, reuse and private storage: [Emissaryx/scrytome-reference](https://github.com/Emissaryx/scrytome-reference). Consult its source maps and status manifest before more investigation; keep it separate from runtime.
 
 ## Exact next action
 
-Fix the remaining helm/hair geometry leak: targeted KOTBS render with Hair 3 + Ruin/Casque of Ruin still changes when Hair 3 is toggled while the helm is equipped. Hiding the helm restores Hair 3. Current location evidence shows Hair `base_hair_e_01` owns mesh location 23 and Ruin helm `em_helm_kn_06` covers locations 19–24, so the mismatch is in runtime visibility/composition rather than missing location data. Trace the actual rendered hair mesh/visibility path against Wartool `NpcViewer.tsx` `Coverage`/`WornModel`; fix the shared rule and verify from front and rear. Do not call the helm behavior complete from decal hashes alone.
+Continue the outstanding equipment and weapon handedness implementation using the saved Wartool-derived `gearPreviewWeaponLoadouts.ts` rules and authorized 20,414-row held-item metadata. The snapshot is generated and wired; strict career/slot/handedness checks and rejection of missing/unarmed matrix entries are implemented. Next finish the actual rendered option-pair checks, including the reported two-hand-plus-shield invalid case and a valid one-hand/off-hand pair, then continue career switching/equipment replacement. Do not infer handedness from names, model IDs or stance labels.
 
-After that, compare identical KotBS face/beard/palette against Wartool. The rendered Beard 1 and None states now show intact face geometry in the targeted screenshot; NPC `skin_1` was added as the face atlas underlay following Wartool `skinTextures`/`overSkin`, but exact visual parity still needs confirmation. Keep camera framing/zoom as a Phase 2 defect.
+### Resolved helmet and hair correction
 
-## Latest focused verification (2026-11-27)
+The Ruin helm's Figleaf requested-variant nibble 8 hides hair. The shared composition now removes selected hair FigureParts and their atlas decals, covers all hair-owned WAR locations derived from every career hairstyle, and prevents the selected head part from reclaiming those locations when Hair is None. This follows Wartool `Coverage` layer ownership and `WornModel`'s attach-only-allowed-locations rule; it is data-driven, not career-specific. City Watch's variant 4 remains a non-hiding helm and hair stays selectable/visible.
+
+### Beard and renderer comparison
+
+Wartool `NpcViewer.tsx` confirms `skinTextures(scene)` and `overSkin` order; the local beard FigurePart retains the NPC `skin_1` atlas beneath transparent decal areas. ScryTome's shared KOTBS state decodes to Face 13, Hair None, Beard 6, Hair colour option 5, Skin Tan, Eye Blue, Scar None and City-Watch. Local beard colour now follows the creator hair colour by default, with an explicit beard-colour swatch retained as an override. The matching appearance was inspected in rendered front/rear captures; the facial surface remains intact. This does not complete full skin/beard visual parity.
+
+The reversible `?gpRenderer=studio` and `?gpRenderer=studio-pbr` modes from review checkpoint `fec28bf` are integrated through `GearPreviewLighting.tsx`; no query parameter keeps `legacy` as the default. Same-look hardware-WebGL captures and the supplied ScryTome share were inspected side by side. Studio gives more readable highlights and is the closest diagnostic mode so far; studio-pbr currently over-brightens skin and metal. Neither has passed visual-parity acceptance, so legacy remains the default. The stage, golden background, stone platform and camera implementation were not changed.
+
+### Focused verification (latest)
+
+`node scripts/gear-preview-verify-appearance-helm-beard.cjs` passed for both City-Watch and Ruin, using one hardware-WebGL browser per run and the shared `finally` cleanup. Ruin Hair 3 ↔ None head pixels match at front and rear; hiding its helm changes the head in both views and restores the selected hair. City Watch keeps hair visible. Beard 1 ↔ None changes the render with face skin visible. Clear Equipment leaves armour and weapon set values blank. No page errors or relevant failed requests.
+
+`node scripts/gear-preview-verify-render-modes.cjs` captured front/rear City-Watch selections for legacy, studio and studio-pbr, then the supplied ScryTome share. The run reported one ScryTome canvas, no page errors and no failed requests. Screenshots: `%TEMP%\gear-render-legacy-front.png`, `gear-render-studio-front.png`, `gear-render-studio-pbr-front.png`, their `*-rear.png` counterparts, and `gear-render-scrytome-shared-look.png` / `-rear.png`. The career, appearance controls and set label were selected consistently, but visual inspection shows the local equipment model composition does not yet match the ScryTome City-Watch outfit; this is an existing equipment-parity gap, not evidence of matched-equipment acceptance. Rear-view orbit sensitivity also differs. Lighting conclusions are therefore diagnostic only: studio improves highlights while studio-pbr is over-bright; no mode is promoted.
+
+`npx tsc --noEmit` and `git diff --check` passed after the renderer and colour changes. Focused appearance work does not complete a workload row; the tracker remains 18/65 (27.7%).
+
+## Earlier focused verification (2026-11-27; superseded for helm status)
 
 `node scripts/gear-preview-verify-appearance-helm-beard.cjs` used one hardware-WebGL Chrome through the shared `finally`-closing runner. KOTBS Beard 1 ↔ None changed the render; the visible face had no obvious missing surface. Hair 3 remained selected after helm removal. Ruin helm on/off changed the render. Hair 3 ↔ None also changed the render *with the helm equipped*, exposing the unresolved geometry leak. Clear Equipment left both armour and weapon set values blank after 900ms. No page errors or relevant failed asset requests. Screenshots: `%TEMP%\gear-preview-kotbs-beard1-face.png`, `...no-beard-face.png`, `...hair3-ruin-helm.png`, `...no-hair-ruin-helm.png`, `...hair3-helm-removed.png`.
 
@@ -20,7 +38,7 @@ Armour selector visibly labels the selected set `Ruin`; selected-set full source
 
 ## Latest GitHub checkpoint
 
-Implementation checkpoint published: `2e676f46` (`Checkpoint Gear Preview appearance composition`) on `origin/codex/gear-preview`; continuity-document sync follows this code checkpoint. Local preview remains `http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0`.
+Latest published checkpoint before this in-progress work: `71ce78a4cfc8c4f66a6936352eea055dd1fdb781` on `origin/codex/gear-preview`. Local preview remains `http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0`; diagnostic modes use `?gpRenderer=studio` or `?gpRenderer=studio-pbr` before the hash.
 
 ## Confirmed source facts
 
@@ -31,22 +49,22 @@ Implementation checkpoint published: `2e676f46` (`Checkpoint Gear Preview appear
 - Targeted rendered check (`node scripts/gear-preview-verify-trait-compositor.cjs`, 2026-11-27) with equipment cleared and catalogue loading settled: KotBS Hair None ↔ Hair 3; Eye Patch 3 ↔ None; hair and beard palette swatches each changed the WebGL pixel hash and selected state. High Elf Circlet and Jewellery selections visibly changed the render and requested `he_base_jewelry_02/hem.glb` and `he_base_earring_01/hem.glb`; no page errors or relevant failed assets. The first scar comparison (Eye Patch 1 ↔ Eye Patch 3) was unchanged because those choices share the base accessory and patch; the corrected None ↔ Eye Patch 3 comparison changed pixels. High Elf creator mapping: Archmage/Sword Master/White Lion/Shadow Warrior order Face, Circlet, Jewellery, Hair; male art 231 uses groups 0–3 respectively. Jewelry IDs 5245–5250 map to location 27; earrings 5527–5535 map to 21/22 for `hef`/`hem`.
 - Wartool `figurePartDyes.ts` `variantMask` resolves the highest requested nonzero hair variant; its comment documents that a helm can request hair's `helm` variant. Helm hair handling is variant selection, not an unconditional hair-hide flag. Addon `VISIBLE_EQUIPMENT_UPDATED` reports helm/cloak/heraldry visibility; the addon reports appearance overrides via `customizedIconName` and `customizedIconNum` because profile API fields omit them.
 
-- ChatGPT review of published checkpoint `0cb13a949a5b0beeb13798c786f7e3283217a5de` identified the exact defect: `weaponOptionsFromCatalog`'s `itemMatchesKind` ignores `spec.main.twoHanded`; matrix compatibility currently compares a fallback stance, so missing (`undefined`) matrix entries are accepted.
+- ChatGPT review of published checkpoint `0cb13a949a5b0beeb13798c786f7e3283217a5de` identified the handedness and missing-matrix defects. Both are now corrected: `itemMatchesKind` requires authoritative career/slot/handedness metadata, and pair compatibility requires a defined non-unarmed matrix stance.
 - Authorized Wartool source: `C:\Users\Trevor\Documents\Codex\wartool2-tome-subtype-filter\wartool2\src\admin\preview\cast\castLoadouts.ts`. `kindFilter` filters `career_hasflags`, optional `twoHanded`, and raw slot/type alternatives. Never infer handedness from names, model names, or animation stance.
 - Authorized Wartool DevAPI `Items` schema explicitly exposes `id`, `twoHanded`, `career`, `skills`, `type`, and `slotId`; this supplements the public Killboard GraphQL schema, which lacks `twoHanded`. Read-only KotBS query confirmed Greatsword data is marked `twoHanded: true`, while Longsword and Heater shields are `false`. Item career/skill masks are authoritative.
-- Authorized DevAPI snapshot was captured into `scripts/data/wartool-held-items.v1.jsonl` (20,414 live-ready held-slot entries, tuple fields `[id,careerMask,skillFlags,typeId,slotId,twoHanded]`). `scripts/generate-gear-preview-weapon-metadata.cjs` compiles the minimal source map, but output has not yet been generated or wired into the renderer. This snapshot and generator are incomplete implementation work, not verification.
+- Authorized DevAPI snapshot was captured into `scripts/data/wartool-held-items.v1.jsonl` (20,414 live-ready held-slot entries, tuple fields `[id,careerMask,skillFlags,typeId,slotId,twoHanded]`). `scripts/generate-gear-preview-weapon-metadata.cjs` generates `public/gear-preview/held-item-metadata.v1.json`, which is consumed by the lazy player route; the generator validates IDs, slots, booleans and conflicting records.
 - Current local `gearPreviewWeaponLoadouts.ts` already contains Wartool-derived career skill masks, item types, slots and one/two-hand loadout specs. Keep its rules and require each actual item to match these rules plus Wartool item metadata.
-- `GearPreview.tsx`: `weaponOptionsFromCatalog` near line 1572; `itemMatchesKind` near 1576; matrix test near 1597; armour `catalogOptions` near 1521. `getWeaponStance` currently falls back to `'un'`; compatibility must instead require a defined, non-`un` stance.
+- `GearPreview.tsx`: weapon configuration consumes Wartool metadata and requires a real non-`un` matrix stance. Missing metadata disables the weapon selector with a clear status; no names, model IDs or stance labels are used to infer handedness.
 - Source-backed labels are in `public/gear-preview/old-world-armour-index.v1.json`; selector labels must be canonical short names (e.g. Vale-Walker, Bloodlord, Sovereign, Warlord). Preserve complete identities in state and source data.
 
 ## Completed work / latest evidence
 
 - Generic Slayer missing appearance model is isolated per part; one unpublished hair asset still falls back and remains a known defect. Do not restart that audit unless a new reproducible failure requires it.
-- Current weapon builder still matches the user's reported 2H/shield defect. No correction has yet been verified.
+- `node scripts/gear-preview-verify-weapon-metadata.cjs` passed 11 career-mask/slot/two-handed/matrix cases; existing pose tests passed 18 cases. `node scripts/gear-preview-verify-weapon-catalog.cjs` loaded metadata over HTTP (200), exposed 224 Knight configurations, found a valid one-hand/off-hand pair, found no two-handed/off-hand configuration, and reported no page errors. Additional careers and weapon pairing families remain open.
 - The DevAPI `Items` schema was read-only verified on 2026-11-27. A career-filtered KotBS query returned 626 records. The implementation export contains only held-slot records (20,414 rows), not unrelated item slots.
 - Read `SCRYTOME_TECHNICAL_HANDOFF.md` before any future ScryTome investigation. Current source-backed camera evidence is documented there: viewer chunk, 0.58-radian paper-doll FOV, projected visible-mesh fit, 42px lower band, 12% upper protrusion, damping 0.1 and 0.05–8× fitted distance. The first page wait was incomplete; a subsequent 25-second load rendered the character. Its -1500 wheel screenshot confirms strong zoom but clips both head and boots, so our acceptance cap must be tighter.
 - Latest appearance validation: `node scripts/gear-preview-verify-trait-compositor.cjs` passed the hair, scar, palette, high elf circlet/jewellery, asset request, and no-console/no-failure checks. It uses one hardware-WebGL browser and closes it in `finally`. The script compares scar None vs Eye Patch 3; do not re-run it unless appearance code changes. TypeScript and diff checks are needed before the next implementation checkpoint.
-- Workload tracker remains authoritative: 18/64 verified (28.1%); this focused correction does not complete a checklist row.
+- Workload tracker remains authoritative: 18/65 verified (27.7%) after adding the permanent visual-parity acceptance row; this focused correction does not complete a checklist row.
 
 ## Continuity, restrictions and review
 
