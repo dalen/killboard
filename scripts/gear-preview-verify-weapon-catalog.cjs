@@ -17,8 +17,10 @@ withGearPreviewBrowser(async (browser) => {
   const careerResults = [];
   let oneHandPairApplied = false;
   let twoHanderClearedOffHand = false;
+  let appliedOneHandPairLabel = '';
   let rangedSetApplied = false;
   let rangedPoseHashes = {};
+  let meleeScreenshots = {};
   for (const [career, expected] of [
     ['KNIGHT_OF_THE_BLAZING_SUN', { pair: true, twoHanded: true }],
     ['IRON_BREAKER', { pair: true, twoHanded: true }],
@@ -43,8 +45,11 @@ withGearPreviewBrowser(async (browser) => {
     if (expected.ranged && !rangedOption) throw new Error(`${career}: no ranged configuration was exposed`);
     if (invalidTwoHandPair) throw new Error(`${career}: a two-handed weapon was paired with an off-hand item`);
     if (career === 'KNIGHT_OF_THE_BLAZING_SUN') {
-      const oneHandPair = options.find(({ label, value }) => /^1h ·/.test(label) && !value.endsWith(':none'));
+      const oneHandPair = options.find(({ label, value }) => /^1h · .*Longsword.*Shield/i.test(label) && !value.endsWith(':none'))
+        ?? options.find(({ label, value }) => /^1h ·/.test(label) && !value.endsWith(':none'));
       const twoHandSoloOption = options.find(({ label, value }) => /^2h ·/.test(label) && value.endsWith(':none'));
+      appliedOneHandPairLabel = oneHandPair.label;
+      const canvas = page.locator('.gear-preview__scene-viewport canvas');
       const waitForHandSlots = (offHandEmpty) => page.waitForFunction((expectEmpty) => {
         const buttons = [...document.querySelectorAll('.gear-preview__slot-select')];
         const main = buttons.find((button) => button.getAttribute('aria-label')?.startsWith('Main Hand:'))?.getAttribute('aria-label') ?? '';
@@ -54,9 +59,13 @@ withGearPreviewBrowser(async (browser) => {
       await weaponSelect.selectOption(oneHandPair.value);
       await waitForHandSlots(false);
       oneHandPairApplied = true;
+      await page.waitForTimeout(900);
+      await canvas.screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-weapon-knight-onehand-offhand.png' });
       await weaponSelect.selectOption(twoHandSoloOption.value);
       await waitForHandSlots(true);
       twoHanderClearedOffHand = true;
+      await page.waitForTimeout(900);
+      await canvas.screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-weapon-knight-twohand.png' });
     }
     if (career === 'SHADOW_WARRIOR') {
       const ranged = options.find(({ label }) => /^Ranged ·/.test(label));
@@ -91,5 +100,6 @@ withGearPreviewBrowser(async (browser) => {
   }
   if (metadataResponses.at(-1) !== 200) throw new Error(`Held item metadata response was ${metadataResponses.at(-1) ?? 'not observed'}`);
   if (errors.length) throw new Error(`Page errors: ${errors.join('; ')}`);
-  console.log(JSON.stringify({ metadataStatus: metadataResponses.at(-1), careerResults, rangedSetApplied, rangedPoseHashes, pageErrors: errors }, null, 2));
+  meleeScreenshots = { oneHandOffHand: 'C:/Users/Trevor/AppData/Local/Temp/gear-weapon-knight-onehand-offhand.png', twoHanded: 'C:/Users/Trevor/AppData/Local/Temp/gear-weapon-knight-twohand.png' };
+  console.log(JSON.stringify({ metadataStatus: metadataResponses.at(-1), careerResults, appliedOneHandPairLabel, meleeScreenshots, rangedSetApplied, rangedPoseHashes, pageErrors: errors }, null, 2));
 }).catch((error) => { console.error(error); process.exitCode = 1; });
