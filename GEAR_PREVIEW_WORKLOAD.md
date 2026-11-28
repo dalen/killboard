@@ -101,7 +101,7 @@ This release checkpoint is tracked separately from the 65 implementation accepta
 
 ### 2026-11-28 focused renderer-mode update
 
-The selective `GearPreviewLighting.tsx` experiment from review checkpoint `fec28bf` and `?gpRenderer=legacy|studio|studio-pbr` wiring are present. Focused KOTBS City-Watch selection captures were compared visually with the supplied ScryTome share. Studio improved highlight readability; studio-pbr visibly over-brightened skin and metal. Visual inspection also found the local worn equipment composition differs from the ScryTome outfit despite selecting the same named set, so matched-equipment parity is not established. Neither mode is promoted; legacy remains default. Camera, gold background and stone platform were not changed. No tracker row completes and verified count stays 18/65. Refer to `GEAR_PREVIEW_CURRENT_TASK.md` for details.
+The selective `GearPreviewLighting.tsx` experiment from review checkpoint `fec28bf` and `?gpRenderer=legacy|studio|studio-pbr` wiring are present. Equipment-cleared KOTBS base-character captures were compared visually with the supplied ScryTome share after clearing equipment there too. Legacy is darker, studio improves highlights and is closer, while studio-pbr makes skin over-bright/glossy. No mode establishes identical rendering, so legacy remains default. A separate City-Watch selection comparison showed the local worn equipment composition differs despite the same set label. Camera, gold background and stone platform were not changed. No tracker row completes and verified count stays 18/65. Refer to `GEAR_PREVIEW_CURRENT_TASK.md` for details.
 
 ## Intermediate release milestone — Stable Developer Preview
 

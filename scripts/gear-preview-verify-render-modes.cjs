@@ -35,11 +35,6 @@ withGearPreviewBrowser(async (browser) => {
     await lookGroup('Skin colour').getByRole('button', { name: 'Tan', exact: true }).click();
     await lookGroup('Eye colour').getByRole('button', { name: 'Blue', exact: true }).click();
     matchedSelections.push({ mode, hairColour: 'Ochre Blonde', skinColour: 'Tan', eyeColour: 'Blue', beardColour: await lookGroup('Beard colour').locator('button[aria-pressed="true"]').getAttribute('aria-label') });
-    const armor = page.locator('#gear-armor-set-choice');
-    const cityWatch = await armor.locator('option').evaluateAll((options) => options.find((option) => option.textContent.trim() === 'City-Watch')?.value ?? '');
-    if (!cityWatch) throw new Error('City-Watch set was not available for the KOTBS comparison.');
-    await armor.selectOption(cityWatch);
-    await page.waitForTimeout(2500);
     // Fit only after all selected models have loaded, so every A/B capture uses
     // the same fitted camera without changing the project's camera implementation.
     await page.locator('details.gear-preview__dresser-section').filter({ hasText: 'Backdrop and view' }).locator('summary').click();
@@ -63,7 +58,9 @@ withGearPreviewBrowser(async (browser) => {
   await page.goto(scrytomeLook, { waitUntil: 'domcontentloaded', timeout: 45_000 });
   await page.waitForFunction(() => document.querySelectorAll('canvas').length > 0, null, { timeout: 60_000 });
   await page.waitForTimeout(18_000);
-  await page.screenshot({ path: `${screenshotRoot}/gear-render-scrytome-shared-look.png`, fullPage: true });
+  await page.getByRole('button', { name: /clear equipment/i }).click();
+  await page.waitForTimeout(2500);
+  await page.screenshot({ path: `${screenshotRoot}/gear-render-scrytome-unarmoured-front.png`, fullPage: true });
   const referenceCanvas = page.locator('canvas').first();
   const referenceBounds = await referenceCanvas.boundingBox();
   const referenceX = referenceBounds.x + referenceBounds.width / 2;
@@ -73,7 +70,7 @@ withGearPreviewBrowser(async (browser) => {
   await page.mouse.move(referenceX + referenceBounds.width / 2, referenceY, { steps: 20 });
   await page.mouse.up();
   await page.waitForTimeout(2400);
-  await page.screenshot({ path: `${screenshotRoot}/gear-render-scrytome-shared-look-rear.png`, fullPage: true });
+  await page.screenshot({ path: `${screenshotRoot}/gear-render-scrytome-unarmoured-rear.png`, fullPage: true });
   const result = { localModes: ['legacy', 'studio', 'studio-pbr'], matchedSelections, scrytomeCanvasCount: await page.locator('canvas').count(), pageErrors: errors, failedRequests: [...new Set(failedRequests)] };
   console.log(JSON.stringify(result, null, 2));
   if (errors.length || failedRequests.some((request) => /assets\.warol|scrytome/i.test(request))) process.exitCode = 2;
