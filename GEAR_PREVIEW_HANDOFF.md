@@ -217,3 +217,9 @@ Checkpoint note (2026-11-27): documentation checkpoint `6852417` is pushed to `o
 - Generated `public/gear-preview/catalogues/v1/ZEALOT.json`: 4,064 armour, 905 weapons, 64 armour sets; 1,103,102 bytes; SHA-256 `845d96931b01c14394b81822117279eb944f10812723afb39bf32176c36cecbd`. The export includes source-index candidate recovery and all 15 related set-member rows.
 - Focused desktop parity passed: 29 armour and 152 weapon choices, selected defaults and equipped item identities matched; 0 snapshot pages versus 25 live, no page errors.
 - Nineteen of 24 snapshots are now present. Next: check for an existing destination, generate `SWORD_MASTER`, and run the focused snapshot equivalence verifier. Continue in client-index order, with controlled request rates.
+
+## Sword Master catalogue parity — 2026-11-28
+
+- Generated `public/gear-preview/catalogues/v1/SWORD_MASTER.json`: 3,870 armour, 1,107 weapons, 65 armour sets; 1,143,136 bytes; SHA-256 `eb08f0040ce48cf3e3c55d6903fed660e5373fbefce4c17da32f0777087dfd35`. Exporter validation included source candidates, explicit missing references and related set membership.
+- Focused desktop parity passed: 29 armour and 173 weapon choices, selector values/defaults and equipped item identities matched; 0 snapshot pagination versus 29 live pages, no page errors.
+- Twenty of 24 career snapshots are present. Next: generate `SHADOW_WARRIOR` from the authorized API only after confirming no destination exists; verify the snapshot/live selectors and item identities with the focused runner. Continue through remaining indexed careers.
