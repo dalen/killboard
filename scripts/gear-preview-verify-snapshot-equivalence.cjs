@@ -1,6 +1,7 @@
 const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
-const url = 'http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=career=IRON_BREAKER&animate=0';
+const selectedCareer = process.argv[2] ?? 'IRON_BREAKER';
+const url = `http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=career=${selectedCareer}&animate=0`;
 
 withGearPreviewBrowser(async (browser) => {
   const collect = async (page, useSnapshot) => {
@@ -18,12 +19,12 @@ withGearPreviewBrowser(async (browser) => {
       } catch { /* Ignore non-GraphQL requests. */ }
     });
     page.on('response', (response) => {
-      if (response.url().endsWith('/gear-preview/catalogues/v1/IRON_BREAKER.json')) {
+      if (response.url().endsWith(`/gear-preview/catalogues/v1/${selectedCareer}.json`)) {
         snapshotResponse = { status: response.status(), contentType: response.headers()['content-type'] ?? '' };
       }
     });
     if (!useSnapshot) {
-      await page.route('**/gear-preview/catalogues/v1/IRON_BREAKER.json', (route) => route.fulfill({ status: 404, contentType: 'text/plain', body: 'No test snapshot' }));
+      await page.route(`**/gear-preview/catalogues/v1/${selectedCareer}.json`, (route) => route.fulfill({ status: 404, contentType: 'text/plain', body: 'No test snapshot' }));
     }
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 });
     await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60_000 });
@@ -64,7 +65,7 @@ withGearPreviewBrowser(async (browser) => {
   const liveArmorByValue = new Map(armorSelectorLive.options.map((option) => [option.value, option.label]));
   const sameSlotIdentities = JSON.stringify(snapshot.slotIdentities) === JSON.stringify(live.slotIdentities);
   const result = {
-    selectedCareer: 'IRON_BREAKER',
+    selectedCareer,
     snapshotResponse: snapshot.snapshotResponse,
     liveSnapshotResponse: live.snapshotResponse,
     armourOptionCount: snapshot.selectors['#gear-armor-set-choice'].options.length - 1,
@@ -84,7 +85,7 @@ withGearPreviewBrowser(async (browser) => {
   if (snapshot.snapshotResponse?.status !== 200 || !snapshot.snapshotResponse.contentType.includes('application/json')
     || live.snapshotResponse?.status !== 404 || snapshot.operations.length !== 0 || live.operations.length === 0
     || !sameArmor || !sameWeapons || !sameSlotIdentities || result.pageErrors.length) {
-    throw new Error('Ironbreaker snapshot and live catalogue selections, defaults, compatibility results, or item identities differ');
+    throw new Error(`${selectedCareer} snapshot and live catalogue selections, defaults, compatibility results, or item identities differ`);
   }
   await livePage.close();
 }).catch((error) => { console.error(error); process.exitCode = 1; });
