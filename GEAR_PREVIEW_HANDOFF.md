@@ -1,6 +1,6 @@
 # Gear Preview Technical Handoff
 
-Updated: 2026-11-28 21:29Z
+Updated: 2026-11-28 21:52Z
 
 This repository copy is the committed technical continuity source; `C:\EmissaryDev\GEAR_PREVIEW_HANDOFF.md` is its synchronized working mirror.
 
@@ -8,7 +8,7 @@ This repository copy is the committed technical continuity source; `C:\EmissaryD
 
 ## Current steering — 2026-11-28
 
-**Exact next action:** continue appearance requirement #64 by repeating the controlled palette/render check on another race/gender, starting with Witch Elf hair and Dwarf skin/beard. Use the existing source-backed `appearance-palettes.json`, `scripts/gear-preview-verify-manual-appearance-dyes.cjs`, paused animation and target head/body ROI captures. Preserve the verified helmet/equipment-dye behavior; do not alter camera framing or claim full ScryTome parity. The earlier frozen-frame non-recolour finding is superseded by the checks below. #17 remains open; Witch Elf dual-wield, Black Guard sword/shield + 2H, and Rune Priest 2H staff follow-ups passed. Candidate `npm test`, separate build, GitHub Actions, hardware-WebGL regressions, and ordinary-route isolation passed at PR #1082 head `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. Do not merge/deploy or repeat career metadata/catalogue scans. Workload #16 remains open for broader original-client grip/animation parity.
+**Exact next action:** #64 race/gender checks found and fixed a shared Figleaf resolver mismatch with Wartool. Source and production-build verification pass. Publish the documented checkpoint to `origin/codex/gear-preview`, then continue #64 with one more targeted source-backed creator palette/skin/eye case. After that resume the next open equipment/rendering workload. Keep #17 In Development. Preserve the helmet, beard and equipment corrections; do not alter camera framing or claim full ScryTome parity. Candidate `npm test`, separate build, GitHub Actions, hardware-WebGL regressions and ordinary-route isolation remain passed at draft PR #1082 head `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`. Do not merge/deploy or repeat career metadata/catalogue scans. Workload #16 remains open for broader original-client grip/animation parity.
 
 ### Sovereign set query-cost regression — 2026-11-28
 
@@ -31,6 +31,12 @@ Witch Elf's source-defined dagger dual-wield path was also verified on the candi
 The latest frozen-frame non-recolour finding was not reproducible. Older appearance verifiers used retired selector `#gear-dresser-section` and literal loading text that no longer appears. They now wait for current Look groups and skip selecting the already-selected career. New `scripts/gear-preview-verify-manual-appearance-dyes.cjs` reads original client-derived palette indices, holds `animate=0`, compares pixels in the character head/body regions and accepts `GEAR_PREVIEW_BASE_URL`.
 
 The test passed on the source preview and the production-style candidate. Male Knight of the Blazing Sun, Hair 3/Beard 1, equipment cleared: hair palette 4 entry 0 (`#2b241b`) to 12 (`#8f8f8f`) changed the head ROI and visibly made the hair gray; resetting hair then changing the independent beard override 0→12 changed the beard ROI; skin palette index 5 entry 0→2 (`#ab7d5b`) changed the body/head ROI. No page errors or relevant failed assets. Screenshots: `%TEMP%\gear-preview-appearance-hair-before.png`, `gear-preview-appearance-hair-after.png`, `gear-preview-appearance-beard-before.png`, `gear-preview-appearance-beard-after.png`, `gear-preview-appearance-skin-before.png`, `gear-preview-appearance-skin-after.png` (inspected). #64 remains In Development pending race/gender and full visual parity coverage; overall verified count remains 26/65.
+
+### Gender-specific Figleaf source resolution — 2026-11-28
+
+`scripts/gear-preview-verify-appearance-race-palettes.cjs` waits for the career's default set to finish applying before Clear Equipment, verifies every slot is empty, and waits for `figleaf-item-tint-sets.json` before sampling the first swatch. The corrected run confirms Dwarf male Beard 1 colour 0→12 and exposed skin 0→6 recolour visibly.
+
+Witch Elf female Hair 1 exposed a shared resolver mismatch. Local `resolveFigleafDecal` previously chose direct `*Male` sources when no art switch existed. Wartool `wartool2/src/admin/preview/models/figurePartDyes.ts` `resolveSource` uses the female field when `body.gender === 2`; it uses the race/gender ArtSwitch table only when an art switch is present. For `de_base_hair_we_a_01.figpart`, the female source pair `4709`/`4712` has the relevant tint-set entries, while the previous male source `468011` does not. The shared local resolver now follows Wartool. Hardware-WebGL verification passes: Witch Elf female hair palette 0→9 visibly changed black hair to purple; Dwarf male beard/skin changed; the existing KotBS male hair/beard/skin verifier passed again. No page errors or relevant failed requests. Inspected captures: `%TEMP%\gear-preview-witch-elf-hair-before.png`, `gear-preview-witch-elf-hair-after.png`, `gear-preview-dwarf-beard-before.png`, `gear-preview-dwarf-beard-after.png`, `gear-preview-dwarf-skin-before.png`, `gear-preview-dwarf-skin-after.png`. `npm test` exited 0; existing Sass deprecation, bundle-size and advisory lint warnings remain. #64/#65 remain In Development; total verified remains 26/65 (40.0%).
 
 ### Focused weapon attachment verification — 2026-11-28
 
