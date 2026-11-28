@@ -223,3 +223,9 @@ Checkpoint note (2026-11-27): documentation checkpoint `6852417` is pushed to `o
 - Generated `public/gear-preview/catalogues/v1/SWORD_MASTER.json`: 3,870 armour, 1,107 weapons, 65 armour sets; 1,143,136 bytes; SHA-256 `eb08f0040ce48cf3e3c55d6903fed660e5373fbefce4c17da32f0777087dfd35`. Exporter validation included source candidates, explicit missing references and related set membership.
 - Focused desktop parity passed: 29 armour and 173 weapon choices, selector values/defaults and equipped item identities matched; 0 snapshot pagination versus 29 live pages, no page errors.
 - Twenty of 24 career snapshots are present. Next: generate `SHADOW_WARRIOR` from the authorized API only after confirming no destination exists; verify the snapshot/live selectors and item identities with the focused runner. Continue through remaining indexed careers.
+
+## Shadow Warrior catalogue parity — 2026-11-28
+
+- Generated `public/gear-preview/catalogues/v1/SHADOW_WARRIOR.json`: 3,783 armour, 1,189 weapons, 60 armour sets; 1,144,816 bytes; SHA-256 `0f90b8fd310f7c4bdb36a8719ba9c5b3222c2fc7239f308cc4f947e62b6e4762`. The authorized export completed all indexed set candidate/member validation.
+- Focused desktop parity passed: 29 armour and 69 weapon choices, defaults and equipped item identities matched; 0 snapshot pages versus 30 live; no page errors.
+- Twenty-one of 24 career snapshots are present. Next action: generate `WHITE_LION` with the validated exporter after verifying the target is absent, then run the career equivalence script. Three careers remain.
