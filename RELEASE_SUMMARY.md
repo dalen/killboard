@@ -1,6 +1,16 @@
-# Latest deployed release — Scenarios default to 25
+# Latest deployed release — concise Equipment set labels
 
-Unreleased Equipment correction in the local checkout: set comparison dropdowns now use concise armor-set names (for example, Carnage, Protector, Braggart, Decimator, and Hunter) while retaining level and renown requirements. The prior formatter only shortened Firecaller-pattern names, leaving High Mage variants long. Populated local Bright Wizard set comparison verified the labels and selected sets; responsive checks at 1440, 768 and 390px found no overflow or page errors. This correction has not been committed or deployed.
+Status: deployed to Dalen `main` in `ab30f8fce13769521487b05422db2e2c0c2436d0` (`fix: shorten armor set comparison labels`). GitHub Actions Build and Deploy run [46223104187](https://github.com/dalen/killboard/actions/runs/46223104187) succeeded.
+
+- Equipment set selectors now show concise set names such as Carnage, Hunter, Protector, Braggart and Decimator, retaining level and renown requirements. The previous formatter only handled Firecaller-pattern names, leaving High Mage variants long.
+- `npm test` and `git diff --check` passed on the exact release candidate. Existing Sass deprecations, Oxlint warnings, and bundle-size notices remain.
+- Local headless Playwright verified populated Bright Wizard set comparison and short option labels at desktop, tablet and phone widths, with selected sets and URL state preserved, no page errors and no overflow.
+- Production headless Playwright verified the selected Carnage/Hunter sets and all 35 available Archmage options. The dropdown contained no remaining `High Mage` or `Firecaller` labels. The page had no client errors or overflow at desktop, tablet or phone widths. The first check received a cached older index; a cache-busted rerun loaded the deployed hashed bundle and confirmed the correction.
+- No Dressing Room functionality, partial `InstanceRun.tsx` work or untracked texture files were staged or changed.
+
+---
+
+# Previous deployed release — Scenarios default to 25
 
 Status: deployed to Dalen `main` in `c7d1934d1a5e64979a72459244681d315db9f82b` (`fix: default scenario listings to 25`). GitHub Actions Build and Deploy run [46221778323](https://github.com/dalen/killboard/actions/runs/46221778323) succeeded.
 
