@@ -1,8 +1,42 @@
 # Killboard API requests and data limits
 
-Updated: 2026-11-28
+Updated: 2026-11-29
 
-This file consolidates API limitations already recorded in `CONTINUOUS_IMPROVEMENT.md` and the checked-in schema review. It does not reopen the upstream schema investigation. The checked-in generated schema was previously compared with production; the named upstream commits added no relevant API capability. Revisit a limitation only when new server/schema evidence appears.
+This file consolidates the API contract and remaining requests. On 2026-11-29, new upstream commit reports prompted a focused live production introspection. The named Server commit source could not be fetched from the configured project access, and no authorized development GraphQL endpoint is configured in the Killboard or Emissary checkouts. Production introspection is current evidence of what is deployed and accessible; it does not prove which commit introduced a field. The baseline checked-in types lacked three newly visible scenario scoreboard fields (`premadeGroup`, `premadeSize`, `premadeWarband`); the generated types and scenario scoreboard integration have since been deployed in `6fac4c1a5458fe9fcd56b0817d6e484b642a0e07`.
+
+## Newly accessible production capabilities (2026-11-29)
+
+| Capability | Production contract observed | Checked-in types | Practical use / limit |
+| --- | --- | --- | --- |
+| Scenario group membership | `ScenarioScoreboardEntry.premadeGroup: UnsignedByte`, `.premadeSize: UnsignedByte`, `.premadeWarband: UnsignedByte`; API descriptions state group IDs are unique across both teams within one scenario, size counts the group's players recorded in that scenario, size 1 means solo, and null size identifies records from before premade data was collected. | Included in generated types and requested by the deployed scoreboard. `isGuildPremade` remains only a coarse guild signal. | Deployed scoreboard identifies recorded group IDs and participant counts, marks solo players, and labels old records with missing group data. Historical availability is limited to scenarios where fields are populated; this is not live queue telemetry or queue wait-time data. |
+| Historical group-size filtering | `ScenarioRecordFilterInput.scoreboardEntries.some.premadeSize` accepts numeric filters. A bounded live query using `gte: 2` returned scenarios with group sizes 5 and 6 alongside solo entries. | Filter field is included in generated types. | Can filter scenario history by the sizes of groups recorded in its scoreboard. It does not provide queue-start counts or missing older match data; no group-size filter UI is included in this batch. |
+| Guild head-to-head kills | `kills(guildFeudFilter: { guild1Id, guild2Id })` is present in production. | Present. | Bounded head-to-head kill views can use the server-side pair filter. Preserve date/pagination behavior and validate exact counts before broadening UI. |
+| Heatmap filters | `killsHeatmap` accepts zone/time, killer/victim character and guild IDs, `soloOnly`, and instance ID. | Present. | Advanced heatmap filters are supported; do not imply campaign results. |
+| Item stat filtering | `items(hasStats: [Stat!])` and the existing item statistic fields are present. | Present. | Stat-presence filters are supported. This does not add vendor/source filtering. |
+| Active character series | `activeCharactersSeries(from, to, career, realm, minLevel, maxLevel)` is present. | Present. | Supports bounded recorded-kill activity trends; not online population, retention, or hours played. |
+| Scenario/skirmish filters | Scenario history has bounded record filters; skirmish filters include time, scenario/zone/area/instance and population/kill counts. | Present. | Existing contracts support further UI filters; not evidence of new queue membership beyond the scoreboard fields above. |
+
+Production `Creature` still has no loot-table relation; `GameObject` has no loot relation; `ItemFilterInput` has no purchase-source/vendor relation filter; `GameObjectProtoFilterInput` only filters by name; and the observed event types expose name/start/end (with `LiveEvent.id`) but do not expose a weekend-warfront classifier. The live `ScenarioScoreboardEntry` does not prove queue-entry time or membership for pre-instrumentation records. No live development GraphQL schema was available for comparison, so these points are production-only findings.
+
+### Reported Server commits: focused production cross-check
+
+The hashes and titles below came from the request. Because the Server source project was inaccessible, this table records only the matching production contract and checked-in-schema result; it does not attribute a production field to a specific commit.
+
+| Commit | Reported change | Production schema/data check | Checked-in baseline / next step |
+| --- | --- | --- | --- |
+| `587d589a` | Guild versus guild kills | `kills(guildFeudFilter: { guild1Id, guild2Id })` is available. | Already typed and used by Guild Feud. No new UI batch unless a specific metric gap is found. |
+| `f5c4a519` | Zone game objects | `Zone` has no `gameObjects` field. `gameObjects` can filter by name; each `GameObject.spawns` exposes zone positions. | Existing type has those relationships; complete per-zone discovery still needs a bounded server-side zone filter/connection. |
+| `f76650b5` | Live event ID correction | `LiveEvent.id` is present in the live event type. | Typed in the checked-in baseline. This proves IDs are exposed now, not that a specific event record was corrected by this commit. |
+| `4506d9a1` | Creature and game-object loot tables | `Creature` exposes vendor items but no loot-table relation; `GameObject` exposes spawns/quest links but no loot relation. | Not available for loot groups, conditions, or drop semantics. Existing `Item.dropsFromCreatures`/`dropsFromGameObjects` links are item-side relationships, not a loot-table API. |
+| `665dc294` | Heatmap kill filtering | `killsHeatmap` supports date bounds, zone, character/guild attacker/victim, instance and solo filters. | Already typed. Existing heatmap uses only a subset; advanced filters are actionable UI work. |
+| `a8dc9b6e` | Skirmish scoreboard filtering | `Skirmish.scoreboardEntries` has pagination and ordering, but no `where` argument; no scoreboard-entry filter type is present. The `skirmishes` connection filters skirmish-level fields only. | Not accessible in production; do not assume the commit is deployed. |
+| `6ff9cf52` | Item stat filtering | `items(hasStats: [Stat!])` is available. | Already typed and used in Equipment browse. |
+| `a079b00c` | Item purchase filtering | `ItemFilterInput` has no vendor/purchase-source filter. Item and vendor relations exist on detail/vendor queries. | No bounded purchase-source filtering before pagination/counts; still requires a server filter. |
+| `922fb440` | Active character series filtering | `activeCharactersSeries` supports from/to, career, realm, minLevel and maxLevel. | Already typed; frontend currently applies career. Any added filters should remain labeled as recorded kill activity. |
+| `8e14ee24` | Live event/weekend warfront distinction | Production events include `LiveEvent`, `CitySiegeEvent` and `ZandriExpeditionEvent`; `LiveEvent` has an ID. No weekend-warfront event type or classifier appeared. | Event record IDs/types are available, but weekend-warfront classification remains unconfirmed and must not be inferred from names or schedule.
+| Additional schema drift | `QuestFilterInput.realm` is present and describes the realm of NPCs that give a quest (neutral if none or mixed). | Absent from the checked-in schema baseline; added to the local generated input type for accuracy. | A future Quests batch can expose realm filtering. No change to the current Quests UI is included here. |
+
+Server commit hashes and titles in the 2026-11-29 request remain user-supplied provenance: the configured Server project/commit URL returned 404/no permission, so source diffs and exact commit-to-schema attribution were not verified. The production schema does prove the group-membership fields are deployed and accessible. The separate Client Data commit `002ca94d95797fb09aa14e59a7a4bb2b4f2e60a0` was previously reviewed and only changed ability exports/text; it does not update equipment/set metadata.
 
 ## Equipment discovery and comparison
 

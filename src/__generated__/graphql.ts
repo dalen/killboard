@@ -374,6 +374,7 @@ export type QuestFilterInput = {
   name?: StringOperationFilterInput | null | undefined;
   or?: Array<QuestFilterInput> | null | undefined;
   raceRestriction?: RaceMaskOperationFilterInput | null | undefined;
+  realm?: RealmsOperationFilterInput | null | undefined;
   /** Repeat time for the quest if repeatableType is not None */
   repeatableTime?: DurationOperationFilterInput | null | undefined;
   repeatableType?: QuestRepeatableTypeOperationFilterInput | null | undefined;
@@ -490,6 +491,7 @@ export type ScenarioScoreboardEntryFilterInput = {
   /** If the entry is on the winning team */
   isWinner?: BooleanOperationFilterInput | null | undefined;
   or?: Array<ScenarioScoreboardEntryFilterInput> | null | undefined;
+  premadeSize?: UnsignedByteOperationFilterInput | null | undefined;
 };
 
 export type SkirmishFilterInput = {
@@ -1264,14 +1266,14 @@ export type GetRankedLeaderboardSeasonsQueryVariables = Exact<{ [key: string]: n
 
 export type GetRankedLeaderboardSeasonsQuery = { rankedSeasons: Array<{ id: string, name: string, start: any, end: any, mainSeason: boolean }> };
 
-export type ScenarioScoreboardEntryFragment = { team: any, level: any, renownRank: any, quitter: boolean, protection: any, kills: any, deathBlows: any, deaths: any, damage: any, healing: any, objectiveScore: any, killsSolo: any, killDamage: any, healingSelf: any, healingOthers: any, protectionSelf: any, protectionOthers: any, damageReceived: any, resurrectionsDone: any, healingReceived: any, protectionReceived: any, character: { id: string, name: string, career: Career }, guild: { id: string, name: string, realm: Realm, heraldry: { emblem: number, pattern: number, color1: number, color2: number, shape: number } } | null };
+export type ScenarioScoreboardEntryFragment = { team: any, premadeGroup: any, premadeSize: any, premadeWarband: any, level: any, renownRank: any, quitter: boolean, protection: any, kills: any, deathBlows: any, deaths: any, damage: any, healing: any, objectiveScore: any, killsSolo: any, killDamage: any, healingSelf: any, healingOthers: any, protectionSelf: any, protectionOthers: any, damageReceived: any, resurrectionsDone: any, healingReceived: any, protectionReceived: any, character: { id: string, name: string, career: Career }, guild: { id: string, name: string, realm: Realm, heraldry: { emblem: number, pattern: number, color1: number, color2: number, shape: number } } | null };
 
 export type GetScenarioInfoQueryVariables = Exact<{
   id: string | number;
 }>;
 
 
-export type GetScenarioInfoQuery = { scenario: { id: string, tier: any, startTime: any, endTime: any, winner: any, points: Array<any>, queueType: any, wasSurrender: boolean, scenario: { id: string, name: string, zone: { id: string } }, scoreboardEntries: Array<{ team: any, level: any, renownRank: any, quitter: boolean, protection: any, kills: any, deathBlows: any, deaths: any, damage: any, healing: any, objectiveScore: any, killsSolo: any, killDamage: any, healingSelf: any, healingOthers: any, protectionSelf: any, protectionOthers: any, damageReceived: any, resurrectionsDone: any, healingReceived: any, protectionReceived: any, character: { id: string, name: string, career: Career }, guild: { id: string, name: string, realm: Realm, heraldry: { emblem: number, pattern: number, color1: number, color2: number, shape: number } } | null }> } | null };
+export type GetScenarioInfoQuery = { scenario: { id: string, tier: any, startTime: any, endTime: any, winner: any, points: Array<any>, queueType: any, wasSurrender: boolean, scenario: { id: string, name: string, zone: { id: string } }, scoreboardEntries: Array<{ team: any, premadeGroup: any, premadeSize: any, premadeWarband: any, level: any, renownRank: any, quitter: boolean, protection: any, kills: any, deathBlows: any, deaths: any, damage: any, healing: any, objectiveScore: any, killsSolo: any, killDamage: any, healingSelf: any, healingOthers: any, protectionSelf: any, protectionOthers: any, damageReceived: any, resurrectionsDone: any, healingReceived: any, protectionReceived: any, character: { id: string, name: string, career: Career }, guild: { id: string, name: string, realm: Realm, heraldry: { emblem: number, pattern: number, color1: number, color2: number, shape: number } } | null }> } | null };
 
 export type SearchQueryVariables = Exact<{
   query: string;

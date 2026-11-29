@@ -1,0 +1,241 @@
+.equipment-mode-tabs {
+  margin-bottom: 0.55rem !important;
+}
+
+.equipment-set-filter-panel,
+.equipment-sets-empty,
+.equipment-set-comparison-panel {
+  margin-bottom: 0.7rem;
+  padding: 0.65rem 0.8rem;
+}
+
+.equipment-set-picker-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.equipment-set-reset-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.35rem;
+}
+
+.equipment-set-pieces-grid,
+.equipment-set-bonuses-grid {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 0.7rem;
+}
+
+.equipment-set-column,
+.equipment-set-bonuses-grid > section {
+  background: rgba(0, 0, 0, 0.52);
+  border: 8px solid transparent;
+  border-image: url('/gear-preview/ui/window-frame.png') 8 11 19 11 / 6px 8px
+    10px 8px / 0 stretch;
+  min-width: 0;
+  padding: 0.5rem 0.65rem;
+}
+
+.equipment-set-column h2,
+.equipment-set-comparison-panel > h2 {
+  border-bottom: 1px solid rgba(191, 160, 96, 0.4);
+  color: #e7c45a;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  padding-bottom: 0.3rem;
+}
+
+.equipment-set-piece-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    gap: 0.55rem;
+    min-height: 54px;
+    padding: 0.3rem 0;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
+.equipment-set-piece-copy .warhammer-select {
+  margin-top: 0.18rem;
+  max-width: 100%;
+}
+
+.equipment-set-piece-copy .warhammer-select-trigger {
+  font-size: 0.76rem;
+  height: 29px;
+}
+
+.equipment-loadout-bonus-set + .equipment-loadout-bonus-set {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 0.35rem;
+  padding-top: 0.3rem;
+}
+
+.equipment-loadout-bonus-set h4 {
+  color: #c8b47d;
+  font-size: 0.76rem;
+  margin: 0.2rem 0;
+}
+
+.equipment-set-piece-icon {
+  border: 1px solid rgba(191, 160, 96, 0.65);
+  flex: 0 0 42px;
+  height: 42px;
+  padding: 2px;
+
+  img {
+    display: block;
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+  }
+}
+
+.equipment-set-piece-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.equipment-set-piece-slot,
+.equipment-set-requirements {
+  color: #b6b4ad;
+  font-size: 0.7rem;
+}
+
+.equipment-set-unindexed {
+  color: #e7c45a;
+  font-size: 0.66rem;
+}
+
+.equipment-set-stats-table {
+  background: rgba(0, 0, 0, 0.42);
+
+  th,
+  td {
+    font-size: 0.84rem;
+    padding: 0.38rem 0.5rem;
+    vertical-align: middle;
+  }
+}
+
+.equipment-set-bonuses-grid {
+  margin: 0.5rem 0;
+
+  h3 {
+    color: #e7c45a;
+    font-size: 0.88rem;
+    margin: 0 0 0.35rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    padding: 0.35rem 0.1rem;
+
+    strong {
+      color: #82c7ff;
+    }
+
+  }
+}
+
+.equipment-set-active {
+  color: #65dc87;
+  display: inline-block;
+  font-size: 0.68rem;
+  margin-left: 0.35rem;
+}
+
+.equipment-set-bonus-type {
+  color: #c8b47d;
+  font-size: 0.68rem;
+  margin-right: 0.15rem;
+  text-transform: uppercase;
+}
+
+.equipment-set-delta-summary {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0.6rem;
+
+  section {
+    background: rgba(0, 0, 0, 0.4);
+    border-left: 2px solid #6bbbd6;
+    padding: 0.4rem 0.55rem;
+  }
+
+  section + section {
+    border-left-color: #d6a850;
+  }
+
+  h3 {
+    color: #e7c45a;
+    font-size: 0.78rem;
+    margin: 0 0 0.25rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.65rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    font-size: 0.74rem;
+  }
+}
+
+.equipment-set-warning {
+  border-left: 3px solid #d8a832;
+  color: #f1d98e;
+  font-size: 0.82rem;
+  margin: 0.4rem 0;
+  padding: 0.4rem 0.55rem;
+}
+
+.equipment-set-data-note,
+.equipment-set-comparison-footnote,
+.equipment-set-muted {
+  color: #aab8cd;
+  font-size: 0.76rem;
+  margin: 0.45rem 0 0;
+}
+
+@media (max-width: 650px) {
+  .equipment-set-picker-grid,
+  .equipment-set-pieces-grid,
+  .equipment-set-bonuses-grid,
+  .equipment-set-delta-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .equipment-set-stats-table {
+    min-width: 540px;
+  }
+}

@@ -10,10 +10,10 @@ import { EQUIPPED_ITEM_FRAGMENT } from '@/components/character/CharacterItem';
 import { CharacterItemPopup } from '@/components/character/CharacterItemPopup';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import { itemNameClass } from '@/itemUtils';
+import { aggregateEquipmentStats } from '@/components/item/equipmentStats';
 import './CharacterArmory.scss';
 
 type EquippedRecord = NonNullable<GetCharacterArmoryQuery['character']>['items'][number];
-type ItemSetBonuses = NonNullable<EquippedRecord['item']['itemSet']>['bonuses'];
 
 const CORE_STAT_ROWS: [Stat, Stat][] = [
   [Stat.Strength, Stat.WeaponSkill],
@@ -271,36 +271,10 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
 
   const character = data && data.character;
   const items = character ? character.items : [];
-  const gearStats = new Map<Stat, { flat: number; percent: number }>();
-  const addStat = (stat: Stat, value: number, percentage: boolean): void => {
-    const total = gearStats.get(stat) ?? { flat: 0, percent: 0 };
-    if (percentage) total.percent += value;
-    else total.flat += value;
-    gearStats.set(stat, total);
-  };
-  for (const { item, talismans } of items) {
-    for (const stat of item.stats) addStat(stat.stat, stat.value, stat.percentage);
-    for (const talisman of talismans) {
-      for (const stat of talisman.stats) addStat(stat.stat, stat.value, stat.percentage);
-    }
-  }
-  const itemSets = new Map<string, { count: number; bonuses: ItemSetBonuses }>();
-  for (const { item } of items) {
-    if (item.itemSet) {
-      const current = itemSets.get(item.itemSet.id);
-      itemSets.set(item.itemSet.id, {
-        count: (current?.count ?? 0) + 1,
-        bonuses: item.itemSet.bonuses,
-      });
-    }
-  }
-  for (const set of itemSets.values()) {
-    for (const bonus of set.bonuses) {
-      if (bonus.bonus.__typename === 'ItemStat' && set.count >= bonus.itemsRequired) {
-        addStat(bonus.bonus.stat, bonus.bonus.value, bonus.bonus.percentage);
-      }
-    }
-  }
+  const gearStats = aggregateEquipmentStats(items.map(({ item, talismans }) => ({
+    ...item,
+    talismans,
+  })));
   const sortedGearStats = [...gearStats.entries()].sort(([a], [b]) => a.localeCompare(b));
   const otherGearStats = sortedGearStats.filter(([stat]) => !CORE_STATS.has(stat));
   const equippedBySlot = new Map(items.map((item) => [item.equipSlot, item]));

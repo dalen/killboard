@@ -1,65 +1,121 @@
-# Gear Preview Developer Preview — release candidate
+# Local candidate — Skirmish filters (not deployed)
 
-Status: prepared on codex/gear-preview-preview-release, based on Dalen main
-429aebab3e96af75ec9bb3d3f9d8826d8822bc16. Not merged or deployed.
+The map-link correction was deployed separately by the delegated release task in `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611`; GitHub Actions run [46224342760](https://github.com/dalen/killboard/actions/runs/46224342760) succeeded and production Creature/Quest maps were verified.
 
-## Latest candidate correction — female Figleaf source resolution
+The current local Skirmish candidate adds URL-backed time periods and minimum-kill filters, with immediate Reset Filters that preserves other route context. Existing location-type, minimum-player, summary tables and paginated results remain in place. `npm test` and `git diff --check` passed. Populated local filter results, URL refresh persistence and reset behavior passed; desktop 1440px, tablet 768px and phone 390px renders had no document overflow. The in-chat browser shows populated Skirmish results. Three obsolete GraphQL requests were aborted during quick filter changes; there were no page errors. No Skirmish code or documentation has been committed or deployed. The three source files are the only application changes; the two modified documents record this checkpoint.
 
-The candidate now includes the narrowly selected resolver fix from Emissaryx
-checkpoint `36d350a`: direct Figleaf decal source fields resolve to the female
-mask, diffuse/specular, tint sources when the rendered body is female; ArtSwitch
-lookups remain unchanged. Later development checkpoints through `6dc8df6` were
-reviewed. They contain additional career/appearance verification scripts and
-documentation, but no other confirmed release-critical renderer corrections;
-those unfinished workload changes remain excluded.
+## Next step
 
-Candidate `npm test` passed (TypeScript, Vite production build and type-aware Oxlint).
-Production-style hardware-WebGL regressions passed for Witch Elf female hair and eye
-palettes, Dwarf male beard and skin, and Knight of the Blazing Sun male hair, beard
-and skin. The direct route and refresh populated; robots remained
-`noindex,nofollow,noarchive`. Both side panels rendered at 1600×1000, and the
-ordinary character route made zero preview-only chunk/catalogue/appearance/model
-requests. Page errors and failed requests: zero. Screenshots:
-`%TEMP%\gear-preview-release-updated-desktop-looks.png`,
-`%TEMP%\gear-preview-release-updated-left-dressing-room.png`,
-`%TEMP%\gear-preview-release-updated-right-looks.png`, and
-`%TEMP%\gear-preview-release-updated-right-dyes.png`. Updated candidate `ec5456cb599c97e7b1fec1b5e4d938f6ebe56930` is on draft PR [1082](https://github.com/dalen/killboard/pull/1082); GitHub Actions Build run [46209423527](https://github.com/dalen/killboard/actions/runs/46209423527) passed. Existing Sass and large-chunk warnings remain. Not merged/deployed.
-
-The isolated candidate adds the unlisted direct route
-/character/:id/gear-preview, uses the existing Killboard shell/navbar and the
-original Warhammer side-panel textures/fonts, and shows a discreet ongoing Developer
-Preview label. The renderer remains lazy-loaded; no public navigation or character
-tab links were added. Route-scoped noindex,nofollow,noarchive is retained.
-
-Verification: npm ci, npm test, npm run build and focused production-style hardware
-WebGL checks passed. Direct access and refresh populated the character and preserved
-robots metadata. At 1600x1000, 900x900 and 390x844, the Killboard navbar matched the
-ordinary character page and neither the page nor side panels overflowed horizontally.
-Ordinary pages made no preview-only chunk, catalogue, appearance, model-asset or
-Gear Preview GraphQL requests. Three original shared Warhammer UI images still load
-because the existing Armory/profile UI already uses them. Existing Sass deprecation
-and large-chunk build warnings remain.
-
-Known gaps and rollback are recorded in docs/gear-preview-developer-preview.md.
-Local screenshots: %TEMP%\gear-preview-release-desktop.png and
-%TEMP%\gear-preview-release-mobile.png. No merge/deploy has been performed.
+Request release approval for the local Skirmish filter batch. Preserve the authorized Gear Preview, partial `src/pages/InstanceRun.tsx` work and all 29 untracked texture files.
 
 ---
 
-# Current local work — Equipment discovery Phase 1
+# Latest deployed release — advanced Zone Heatmap filters
 
-Status: implemented and locally verified; not committed or deployed. The Database menu now links to `/equipment` as Equipment, grouped career choices expose all 24 existing icons, and career selection is URL-backed. Career-compatible browsing reuses the existing item query and shared Warhammer form controls; individual comparison stays at `/item-compare`, and `/items` remains intact. Bright Wizard plus Helm filtering returned 25 populated records and persisted across refresh/back navigation. Headless checks at 1440×1000, 768×1024 and 390×844 had no client errors or horizontal overflow.
+Status: deployed to Dalen `main` in `d8893552ecb971f75724fb68df73aa4c44b6aa8e` (`Add advanced Zone Heatmap filters`). GitHub Actions Build and Deploy run [46224954515](https://github.com/dalen/killboard/actions/runs/46224954515) succeeded.
 
-Review of the existing item detail query, `ItemSet` membership/bonus relations, character gear-stat aggregation, and the compact MYP armor-set catalogue found a bounded path for set discovery and comparison. A production check matched all 24 career-specific item IDs in one catalogue row to their recorded career restrictions and item sets. Phase 2 can query only selected career/set item IDs and then fetch the two selected sets' pieces and bonus relations; it does not require downloading the item database. The source catalogue is dated, so completeness must be validated and missing pieces disclosed before release. Phase 3 remains mixed/custom loadout comparison and supported acquisition refinements. API requests and existing limitations are consolidated in [DALEN_API_REQUESTS.md](DALEN_API_REQUESTS.md); no upstream schema re-investigation or dependency changes were made.
+- Added shared Warhammer filters for time period, killer/victim character and guild IDs, instance and solo-only. Filter selections persist in the URL; Reset restores the 30-day default and clears filter parameters while preserving the zone route.
+- `npm test` and `git diff --check` passed on the exact release candidate. Existing Sass deprecations, Oxlint warnings and bundle-size notices remain.
+- Production headless Playwright verified populated zone #106 map and heat overlay, five numeric filter fields, solo-only URL persistence and reset behavior. No page errors or failed requests occurred.
+- Only six reviewed application and documentation files were committed. The 29 untracked textures, Gear Preview and partial `InstanceRun.tsx` work were excluded and untouched.
 
-**Included in this candidate:** `src/App.tsx`, `src/components/global/MainNav.tsx`, `src/i18n/en/pages.json`, `src/pages/Items.tsx`, `src/pages/Equipment.scss`, `CONTINUOUS_IMPROVEMENT.md`, `RELEASE_SUMMARY.md`, and `DALEN_API_REQUESTS.md`.
+---
 
-Candidate diff: 8 files, 450 insertions and 115 deletions, excluding the unrelated Instance Run edit and 29 Dressing Room textures.
+# Previous deployed release — PvP heatmap links removed from location maps
 
-**Excluded and preserved:** the partial `src/pages/InstanceRun.tsx` work, all 29 untracked `public/gear-preview/ui/` textures, and the separate Dressing Room checkout/feature. No files were staged, committed, pushed, or deployed. No dependency files changed.
+Status: deployed to Dalen `main` in `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove PvP heatmap links from location maps`). GitHub Actions Build and Deploy run [46224342760](https://github.com/dalen/killboard/actions/runs/46224342760) succeeded.
 
-**Release checks:** the isolated candidate `npm test` passed after temporarily using the checked-in `InstanceRun.tsx`; the exact unfinished local file was restored afterward. The unisolated command fails only on four existing unused-variable/import lint errors in that excluded partial file. Focused Oxlint on the changed application files passed. Production Vite build and TypeScript passed. `npm audit --omit=dev` found zero vulnerabilities; full `npm audit` reports the already documented moderate development-only `minimatch` #175 issue and proposes a breaking forced Codegen downgrade, which was not applied. `git diff --check` passed. Existing Sass deprecation and large-chunk build warnings remain.
+- Removed the PvP kill-heatmap link from Creature and quest-giver location panels. The creature spawn map, quest-giver map, zone labels and location markers remain.
+- `npm test` and `git diff --check` passed. Fresh production checks confirmed both pages retain their maps and markers, have zero links to `/zone_heatmap/`, and no JavaScript errors. The expanded Quest Givers panel showed Cuthbert's Nordland map.
+- The 29 untracked textures, Gear Preview, and partial `InstanceRun.tsx` work were excluded and untouched.
 
+---
+
+# Previous deployed release — concise Equipment set labels
+
+Status: deployed to Dalen `main` in `ab30f8fce13769521487b05422db2e2c0c2436d0` (`fix: shorten armor set comparison labels`). GitHub Actions Build and Deploy run [46223104187](https://github.com/dalen/killboard/actions/runs/46223104187) succeeded.
+
+- Equipment set selectors now show concise set names such as Carnage, Hunter, Protector, Braggart and Decimator, retaining level and renown requirements. The previous formatter only handled Firecaller-pattern names, leaving High Mage variants long.
+- `npm test` and `git diff --check` passed on the exact release candidate. Existing Sass deprecations, Oxlint warnings, and bundle-size notices remain.
+- Local headless Playwright verified populated Bright Wizard set comparison and short option labels at desktop, tablet and phone widths, with selected sets and URL state preserved, no page errors and no overflow.
+- Production headless Playwright verified the selected Carnage/Hunter sets and all 35 available Archmage options. The dropdown contained no remaining `High Mage` or `Firecaller` labels. The page had no client errors or overflow at desktop, tablet or phone widths. The first check received a cached older index; a cache-busted rerun loaded the deployed hashed bundle and confirmed the correction.
+- No Dressing Room functionality, partial `InstanceRun.tsx` work or untracked texture files were staged or changed.
+
+---
+
+# Previous deployed release — Scenarios default to 25
+
+Status: deployed to Dalen `main` in `c7d1934d1a5e64979a72459244681d315db9f82b` (`fix: default scenario listings to 25`). GitHub Actions Build and Deploy run [46221778323](https://github.com/dalen/killboard/actions/runs/46221778323) succeeded.
+
+- The main Scenarios listing now requests 25 records by default instead of 10; character and guild scenario-list defaults are unchanged.
+- Local headless Playwright confirmed 25 populated rows, a 25-item selector, preserved `tier=1`, no errors, and no horizontal overflow at desktop, tablet, and phone widths.
+- Production headless Playwright confirmed 25 populated rows, a 25-item selector, preserved `tier=1`, no page errors, and no desktop overflow. As with other static-host deep routes, the initial document response is 404 before the SPA fallback hydrates and renders the live data.
+
+Previous feature batch: scenario queue-group identification shipped in `6fac4c1a5458fe9fcd56b0817d6e484b642a0e07`; its workflow and production verification are recorded below.
+
+## Included
+
+- Scenario scoreboards now show verified queue-group IDs and recorded group sizes, mark solo players, identify quitters, and explain when older records lack group details.
+- Generated GraphQL types include the production-verified group fields and bounded historical group-size filter. The small `ItemCompare.tsx` query refactor was needed for type generation.
+- Updated `DALEN_API_REQUESTS.md` and `CONTINUOUS_IMPROVEMENT.md` with the verified capability, limitations, and remaining queue.
+
+## Verification
+
+- The exact candidate passed `npm test` and `git diff --check`. The full test command exits successfully with existing repository-wide Oxlint warnings, Sass deprecations, and bundle-size notices. Production dependency audit remains clean; the documented development-only `minimatch` alert #175 is unchanged.
+- Local headless Playwright checked a populated recent scenario at desktop, tablet, and phone widths, plus a legacy scenario with unavailable group data. Group and solo counts and the unavailable state matched the rendered records; no horizontal overflow or page errors occurred.
+- Production headless Playwright checked the populated Reikland Factory scenario at desktop and phone widths. It displayed 4 grouped scoreboard labels, 8 Solo labels, and 1 Quitter marker, with no application errors or phone-width overflow. The static host returned HTTP 404 for the initial deep-route document request, then its existing SPA fallback hydrated the page and rendered live scenario data normally.
+- No Dressing Room, partial `InstanceRun.tsx` work, or untracked texture files were staged or changed. The existing authorized Gear Preview baseline remains intact.
+- Local branch `codex/equipment-phase2-main-release` and `origin/main` are synchronized at `6fac4c1a5458fe9fcd56b0817d6e484b642a0e07`.
+
+## Next queue
+
+Continue with the next actionable API-enabled feature from `CONTINUOUS_IMPROVEMENT.md`: advanced heatmap filters. Keep it as its own small batch and preserve the separate Gear Preview checkout and all excluded local work.
+
+---
+
+# Latest release — Equipment set comparison and mixed loadouts
+
+Status: deployed to Dalen `main` in `31cec37b8834231313d5fbc12dd6c0e1c029ad23` (`feat: compare mixed equipment loadouts`). GitHub Actions Build and Deploy run [46216257627](https://github.com/dalen/killboard/actions/runs/46216257627) succeeded. Focused production verification passed. The Phase 2 feature commit is `5c4850d4c2419bb796fcd254579f7585e7e293f0`.
+
+## Included
+
+- Equipment Phase 2: career-specific armor-set discovery from bounded catalogue item IDs and current set membership; compact familiar set names sorted by minimum level; compare set pieces, rank/renown requirements, combined equipment statistics, numerical gains/losses, active numerical set thresholds, conditional effects, and catalogue/API coverage differences. Existing `/items` and `/item-compare` routes remain unchanged. Character profile identity tab displays `Armory` and retains `/character/:id/armory`.
+- Equipment Phase 3a: URL-backed per-slot compatible piece selection across the two compared sets, including unequipped slots; recalculate combined statistics and active numerical set thresholds from each loadout; list conditional effects and disclose unequal slot coverage.
+- Recent character Kills and Deaths: remove the redundant Order/Destruction word tags beside character names; keep career icons, character links, guild links and level/renown details.
+- Gear Preview rollback record and permanent release rules; current deployed Gear Preview code, route, assets and dependencies are unchanged.
+
+Phase 2 files: `AGENTS.md`, `CONTINUOUS_IMPROVEMENT.md`, `GEAR_PREVIEW_ROLLBACK.md`, `RELEASE_SUMMARY.md`, `src/components/character/CharacterArmory.tsx`, `src/components/global/WarhammerFormControls.tsx`, `src/components/kill/KillsListTable.tsx`, `src/components/item/EquipmentSets.tsx`, `src/components/item/EquipmentSets.scss`, `src/components/item/equipmentStats.ts`, `src/data/armorSetCatalogue.json`, `src/i18n/en/common.json`, `src/i18n/en/pages.json`, `src/pages/Items.tsx`, and `src/style.scss`. Phase 3a files: `CONTINUOUS_IMPROVEMENT.md`, `RELEASE_SUMMARY.md`, `src/components/item/EquipmentSets.scss`, `src/components/item/EquipmentSets.tsx`, and `src/i18n/en/pages.json`.
+
+## Excluded and preserved
+
+- Partial, unrelated `src/pages/InstanceRun.tsx` edits.
+- The 29 separate untracked texture extracts. Do not stage, alter or delete them.
+- Uncommitted Gear Preview work in the Emissaryx checkout. The already deployed preview is retained as the authorized baseline.
+- No dependency changes or Gear Preview runtime changes.
+
+## Verification
+
+- Exact candidate `npm test` passed: TypeScript, production Vite build and type-aware Oxlint. Existing Sass deprecation, bundle-size and repository-wide Oxlint warnings remain; the command exits successfully.
+- One headless Playwright instance selected populated Bright Wizard Carnage (level 5) and Hunter (level 8) sets, then verified URL-backed `setA`/`setB`, confirmed pieces, combined statistics, numerical differences and active set thresholds. Levels are sorted ascending. Desktop, tablet and phone screenshots are in `%TEMP%\equipment-sets-{desktop,tablet,phone}.png`; all three widths had no document overflow.
+- The same rendered check confirmed the character Kills page on `/character/2986096` has populated rows, no redundant realm tags and no horizontal overflow at desktop, tablet or phone widths. Screenshots are in `%TEMP%\character-realm-labels-{desktop,tablet,phone}.png`.
+- Browser console and page-error checks were clean. The browser closed in `finally`; only headless Playwright and the in-chat browser were used.
+- `git diff --check` passed. `npm audit --omit=dev` passed with zero production vulnerabilities. Full `npm audit` still reports the documented moderate development-only minimatch alert #175; the suggested Codegen downgrade is a major change and was not applied.
+- Production Equipment loaded 36 level-ordered choices. Headless Chromium selected Carnage and Hunter and confirmed URL state, six set pieces, eight combined-stat rows, and active set bonuses.
+- Production `/character/2986096` showed 25 populated character Kills rows with no redundant realm tags. Both routes had no horizontal overflow at 1440×1000, 768×1024, and 390×844.
+- Phase 3a production loaded Carnage (level 5) and Hunter (level 8), three confirmed items each, eight combined-stat rows and four active thresholds. Swapping the first loadout's body item to Hunter's Flamerobe persisted `loadoutA_BODY=2646`, changed displayed differences and correctly reduced active thresholds to three. Production had no page errors or desktop overflow; local desktop/tablet/phone checks passed. Screenshot: `%TEMP%\\equipment-phase3-production-swapped.png`.
+- Direct deep routes rendered through the existing static-host SPA fallback. No missing asset, API, or application errors occurred; the browser closed after verification.
+- The MYP source index differs from current membership for some sets; partial counts and mismatches are labelled in the comparison. This remains a known catalogue coverage limitation.
+
+## Change totals
+
+- Phase 2 feature commit `5c4850d`: 15 files, 1,242 insertions, 163 deletions.
+- Phase 3a commit `31cec37`: 5 files, 157 insertions, 60 deletions.
+- Included Equipment set discovery/comparison, shared gear-stat aggregation, concise character Kills/Deaths realm labels, rollback documentation, release rules, and the release/queue checkpoint.
+- No dependencies or Gear Preview runtime files changed. The authorized Gear Preview remains in the deployed baseline. The unfinished `InstanceRun.tsx` edit and 29 untracked texture extracts remain excluded.
+
+## Next queue
+
+The next local batch uses production-verified scenario queue group fields in the scoreboard. It displays true scenario group IDs, observed group sizes and solo queue status; legacy data is marked unavailable. Desktop, tablet and phone rendered checks passed against a populated recent scenario, and a bounded 2025 data read confirmed the legacy null state. This batch is local and not deployed. The production/development schema comparison and queue decisions are documented in `DALEN_API_REQUESTS.md` and `CONTINUOUS_IMPROVEMENT.md`. Preserve partial `src/pages/InstanceRun.tsx`, all untracked texture files and separate Gear Preview development.
 ---
 
 # Latest deployed batch — shared debounced search

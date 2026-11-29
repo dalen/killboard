@@ -106,3 +106,36 @@
   background: rgba(241, 70, 104, 0.1);
   border-color: rgba(241, 70, 104, 0.75);
 }
+
+.scenario-scoreboard__queue-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-top: 0.25rem;
+}
+
+.scenario-scoreboard__queue-label {
+  border: 1px solid rgba(196, 151, 67, 0.55);
+  border-radius: 0.15rem;
+  color: #e6c782;
+  display: inline-block;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  padding: 0.08rem 0.3rem;
+}
+
+.scenario-scoreboard__queue-label--solo {
+  border-color: rgba(150, 150, 150, 0.45);
+  color: #bec4cc;
+}
+
+.scenario-scoreboard__queue-label--unknown {
+  border-color: rgba(150, 150, 150, 0.3);
+  color: #969ba2;
+  font-style: italic;
+}
+
+.scenario-scoreboard__queue-label--warband {
+  border-color: rgba(96, 150, 193, 0.6);
+  color: #9ed4ff;
+}
