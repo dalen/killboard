@@ -7,6 +7,8 @@ Latest application release: the main Scenarios listing default of 25 shipped in 
 
 Equipment Phase 1–3a and scenario queue-group identification are deployed. Continue with advanced heatmap filters, then proceed through the actionable items in the focused API capability review. Loot-table, item acquisition-source, zone game-object discovery, and event-classification items remain blocked on currently unavailable production schema fields. Preserve partial `src/pages/InstanceRun.tsx` work, all untracked texture files, and separate Gear Preview development. Do not alter or stage those items.
 
+Unreleased Equipment correction: armor-set selectors now shorten variants such as “High Mage's Robes of Carnage” to “Carnage” and “Hunter's High Mage's Robes” to “Hunter”, while retaining level and renown requirements. The prior formatter handled Firecaller names only. Populated local comparison confirmed concise selector options, selected Carnage/Hunter sets and no responsive overflow at desktop/tablet/phone widths. Not committed or deployed; keep this focused correction as its own small release before beginning advanced heatmap filters.
+
 # Killboard Continuous Improvement — Phase II
 
 Updated: 2026-11-29. Deployed main includes the authorized Gear Preview developer preview in `ea49b36993b04bad1df97655a1ebbefe3f28e2ad`. The latest Killboard feature release is Equipment Phase 3a at `31cec37b8834231313d5fbc12dd6c0e1c029ad23` (Build and Deploy run `46216257627`); see the production evidence above.

@@ -148,14 +148,16 @@ type Candidate = {
 };
 
 const compactSetName = (name: string): string => {
-  const firecaller = /Firecaller(?:['’]s)?\s+Robes/i.exec(name);
-  if (firecaller) {
-    const firecallerIndex = firecaller.index;
-    const prefix = name.slice(0, firecallerIndex).trim().replace(/['’]s$/i, '');
+  const suffix = name.match(/\bof\s+(?:the\s+)?(.+)$/i)?.[1]?.trim();
+  if (suffix) return suffix;
+
+  const armorPattern = /\b(?:High Mage(?:['’]s)? (?:Robes|Kit)|Firecaller(?:['’]s)? Robes)$/i;
+  const armorName = armorPattern.exec(name);
+  if (armorName) {
+    const prefix = name.slice(0, armorName.index).trim().replace(/['’]s$/i, '');
     if (prefix) return prefix;
-    const suffix = name.match(/\bof\s+(.+)$/i)?.[1]?.trim();
-    if (suffix) return suffix;
   }
+
   return name;
 };
 const compatibleWithCareer = (restrictions: Career[], career: Career): boolean =>

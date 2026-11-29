@@ -1,5 +1,7 @@
 # Latest deployed release — Scenarios default to 25
 
+Unreleased Equipment correction in the local checkout: set comparison dropdowns now use concise armor-set names (for example, Carnage, Protector, Braggart, Decimator, and Hunter) while retaining level and renown requirements. The prior formatter only shortened Firecaller-pattern names, leaving High Mage variants long. Populated local Bright Wizard set comparison verified the labels and selected sets; responsive checks at 1440, 768 and 390px found no overflow or page errors. This correction has not been committed or deployed.
+
 Status: deployed to Dalen `main` in `c7d1934d1a5e64979a72459244681d315db9f82b` (`fix: default scenario listings to 25`). GitHub Actions Build and Deploy run [46221778323](https://github.com/dalen/killboard/actions/runs/46221778323) succeeded.
 
 - The main Scenarios listing now requests 25 records by default instead of 10; character and guild scenario-list defaults are unchanged.
