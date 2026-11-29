@@ -249,22 +249,22 @@ $tooltip-item-bonus: rgb(255, 255, 0);
 
 .skirmish-top-damage-player {
   height: 148px;
-  border-left: solid 3px rgb(220, 43, 25);
+  box-shadow: inset 3px 0 rgb(220, 43, 25);
 }
 
 .skirmish-top-deathblows-player {
   height: 148px;
-  border-left: solid 3px rgb(186, 42, 26);
+  box-shadow: inset 3px 0 rgb(186, 42, 26);
 }
 
 .skirmish-top-healing-player {
   height: 148px;
-  border-left: solid 3px rgb(0, 146, 81);
+  box-shadow: inset 3px 0 rgb(0, 146, 81);
 }
 
 .skirmish-top-protection-player {
   height: 148px;
-  border-left: solid 3px rgb(1, 78, 154);
+  box-shadow: inset 3px 0 rgb(1, 78, 154);
 }
 
 .text-color-order {

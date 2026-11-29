@@ -12,6 +12,7 @@ import type { SortConfig } from '@/hooks/useSortableData';
 import { SortConfigDirection } from '@/hooks/useSortableData';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 
 const SKIRMISH_SCOREBOARD = gql`
   query GetSkirmishScoreboard(
@@ -133,6 +134,7 @@ export const SkirmishScoreboard = ({ id }: { id: string }): ReactElement => {
   const { pageInfo } = data.skirmish.scoreboardEntries;
 
   return (
+    <WarhammerPanel className="skirmish-scoreboard-panel">
     <div className="table-container">
       <table className="table is-fullwidth">
         <thead className="is-relative">
@@ -323,5 +325,6 @@ export const SkirmishScoreboard = ({ id }: { id: string }): ReactElement => {
         refetch={refetch}
       />
     </div>
+    </WarhammerPanel>
   );
 };

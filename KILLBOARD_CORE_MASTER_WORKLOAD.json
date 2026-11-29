@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-29",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "de3516f2cf0f6bbb843d2ddd1499e9dec30714ea",
-    "primaryWorktreeHead": "de3516f2cf0f6bbb843d2ddd1499e9dec30714ea",
-    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is synchronized with deployed main at de3516f2cf0f6bbb843d2ddd1499e9dec30714ea. First KC-032 Scenarios page-family batch is deployed and production-verified; continue with the next page family as a separate small release. Routine verified Killboard batches are authorized for deployment without another prompt. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
+    "deployedMain": "abb47e622865c124097d762ff597443c8d817142",
+    "primaryWorktreeHead": "abb47e622865c124097d762ff597443c8d817142",
+    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main at abb47e622865c124097d762ff597443c8d817142. The first KC-032 Scenarios page-family batch is deployed and production-verified; the Skirmish detail family has a local candidate under verification. Routine verified Killboard batches are authorized for deployment without another prompt. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -527,7 +527,7 @@
       "id": "KC-032",
       "category": "Warhammer design system",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "In Development",
       "title": "Roll approved panel styling across related Killboard routes",
       "dependencies": [
         "KC-031"
@@ -536,8 +536,8 @@
         "Adopt the shared panel in small page-family releases.",
         "Existing data tables, links, filters, navigation and item art remain unchanged."
       ],
-      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch replaced generic Bulma cards on the shared ScenarioList with the existing Warhammer frame for outcome summary and results/pagination. Local populated Playwright verified /scenarios (10,469 matches), /character/3207915/scenarios (153) and /guild/16/scenarios (4,961), with 25/25/15 rows respectively; all three routes passed desktop/tablet/phone at 1440/768/390px without body overflow, page errors or failed requests. Tier selection updated URL state and Reset Filters immediately restored defaults. npm test and git diff --check passed. Deployed in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; GitHub Actions Build and Deploy run 46310127995 succeeded. Production verified all three contexts and viewports with 2 shared framed panels per list, populated records, no overflow, page errors or failed requests. This batch did not modify filters, results, navigation or table data.",
-      "nextAction": "Continue the KC-032 panel rollout with the next related page family as a separately verified small batch."
+      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch replaced generic Bulma cards on the shared ScenarioList with the existing Warhammer frame for outcome summary and results/pagination. Local populated Playwright verified /scenarios, /character/3207915/scenarios and /guild/16/scenarios with 25/25/15 rows; all routes passed desktop/tablet/phone at 1440/768/390px without body overflow, page errors or failed requests. Tier selection updated URL state and Reset Filters immediately restored defaults. npm test passed. Deployed in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; GitHub Actions run 46310127995 succeeded and production verified all three contexts and viewports with 2 shared framed panels per list. The next KC-032 family candidate converts existing Skirmish detail summary, guild/player leaders, heatmap and scoreboard containers to WarhammerPanel without changing recorded data or tab routes. Local populated Playwright on /skirmish/42ad911a-ef39-4817-9075-3eea1fb3ad52 found 25 scoreboard rows and 9 framed panels; desktop/tablet/phone at 1440/768/390px had no overflow, page errors or failed requests. Kills-tab navigation and return to Scoreboard passed. npm test passed. The Skirmish family remains local; unrelated filters, results and tab styling are untouched.",
+      "nextAction": "Release and production-verify the Skirmish detail family as its own small batch, then continue the panel rollout one related page family at a time."
     },
     {
       "id": "KC-033",
