@@ -1,6 +1,6 @@
 # Gear Preview Technical Handoff
 
-Updated: 2026-11-29 02:02Z
+Updated: 2026-11-29 04:03Z
 
 This repository copy is the committed technical continuity source; `C:\EmissaryDev\GEAR_PREVIEW_HANDOFF.md` is its synchronized working mirror.
 
@@ -10,7 +10,7 @@ This repository copy is the committed technical continuity source; `C:\EmissaryD
 
 Dalen approved PR #1082. It is merged into Dalen `main` as `ea49b36993b04bad1df97655a1ebbefe3f28e2ad`; Build and Deploy run [46209927345](https://github.com/dalen/killboard/actions/runs/46209927345) succeeded. Production browser verification confirmed the direct Emissary route renders and refreshes with the Developer Preview label and `noindex,nofollow,noarchive`; ordinary character pages show no preview renderer/catalogue/model requests or Gear Preview GraphQL operation. Three shared Killboard UI images remain expected. Keep this release stable and do not publish further changes to Dalen `main` without approval.
 
-**Exact next action:** continue #17 with the next unverified career using its existing career snapshot and held-item metadata. The Magus-specific staff check is complete; see `GEAR_PREVIEW_CURRENT_TASK.md` and `scripts/gear-preview-verify-magus-staff.cjs`. Avoid re-scanning metadata sources, keep camera framing fixed, and continue through the remaining career compatibility and held-node/pose gaps.
+**Exact next action:** the shared A/B FigurePart palette regression is verified, and #17 career/handedness compatibility is Verified and Complete across all 24 careers (27/65 overall). Continue #16 with a distinct race/skeleton attachment check; leave #18 open until a mapped motion event is rendered through hide/stow/restore.
 
 **Permanent source references:** before further appearance/rendering work read `WARTOOL_TECHNICAL_HANDOFF.md` and `SCRYTOME_TECHNICAL_HANDOFF.md`. The new Wartool handoff documents its bounded file-level preview inventory and the exact reuse of `traitChoices`, `traitLook`, `lookDyes`, `drawnTraits`, `packedRgb`, `commonKind` and their tests. The live Looks controls matched the authorized local creator/CharacterArt/palette records for all 40 supported career/gender combinations across all 24 careers; the unsupported male Witch Elf creator row remains disabled. Ironbreaker Hair colour changed the beard through its shared source palette. `GEAR_PREVIEW_CURRENT_TASK.md` records the full test evidence, one Slayer missing hair asset, and the remaining #64/#65 parity limits. This verifies the control catalogue, not all appearance option pixels or complete ScryTome parity; #64 stays In Development.
 
@@ -344,3 +344,27 @@ Hardware-WebGL run `scripts/gear-preview-verify-zealot-loadouts.cjs` found 153 Z
 ### 2026-11-28 Black Orc shield and great-weapon compatibility
 
 On hardware WebGL, `scripts/gear-preview-verify-black-orc-loadouts.cjs` populated 380 Black Orc weapon options from the complete career snapshot. Ka Acaena, Tormentor of Souls (item 2000106/model 7286) is an axe with Either Hand slot ID 13 and `twoHanded:false`; paired with Dwarf Beer Shield (129838764/model 4868, Off Hand slot ID 11, false), the pair rendered on the Black Orc body. Great Sledge of the Dead (129838911/model 10884) uses Main Hand slot ID 10 and `twoHanded:true`; choosing it cleared Off Hand. All 364 two-handed catalogue records are source-backed, no invalid 2H/off-hand configs were exposed, and there were no page or GraphQL errors. Inspected screenshots: `%TEMP%\gear-preview-black-orc-axe-shield.png` and `gear-preview-black-orc-twohand.png`. #17 remains In Development.
+
+
+### 2026-11-29 Engineer career weapon compatibility
+
+Hardware-WebGL run `scripts/gear-preview-verify-engineer-loadouts.cjs` exposed 103 Engineer configurations and no unsupported off-hand or great-weapon configurations, matching Wartool `castLoadouts.ts` career flags (Gun | Hammer). Me Ancestor's Ol' Spanner (item 322/model 4957) matches held metadata `[8,4,3,10,false]` and equipped Main Hand; Me Ancestor's Ol' Rifle (item 321/model 1273) matches `[8,256,9,12,false]` and equipped Ranged. Both source identities and GLBs were checked, no page or GraphQL errors occurred, and front captures were visually inspected: `%TEMP%\gear-preview-engineer-main-hand.png`, `%TEMP%\gear-preview-engineer-ranged.png`. This verifies Engineer's career filtering and slot identity. Ranged draw/stow attachment behavior was already verified separately under #16; no camera/attachment investigation was repeated.
+
+
+### 2026-11-29 CharacterArt A/B palette correction
+
+Review found 18 generated FigurePart records whose `colorChoiceA` and `colorChoiceB` reference the same creator palette. The old `creatorAppearanceDyes` ternary applied that palette to only one channel. The pure `resolveFigurePartAppearanceDyes` adapter now resolves A and B independently and preserves each original diffuse/specular channel when its palette is absent, following Wartool `characterArt.ts` `lookDyes()`. Source defaults for 41 supported CharacterArt records are retained locally in `scripts/data/figleaf-character-art-defaults.v1.json` and emitted into `appearance-palettes.json`; no DevAPI runtime dependency was added. `node scripts/gear-preview-verify-figure-part-palette-bindings.cjs` covers same-index A/B, one-channel mapping, default fallback, all 18 shared bindings and all 1,800 FigurePart mappings. Hardware-WebGL `scripts/gear-preview-verify-shared-ab-palette-render.cjs` used Magus female art 15 `base_body_01` (both channels map palette 4), cleared equipment, and verified the skin swatch visibly changes the rendered body. Inspected captures: `%TEMP%\gear-preview-shared-ab-skin-before.png`, `...-after.png`; no page errors or failed relevant requests.
+
+### 2026-11-29 Choppa career weapon compatibility
+
+Hardware-WebGL `scripts/gear-preview-verify-choppa-loadouts.cjs` populated 454 choices, including valid source-defined Axe/Hammer/Sword great-weapon and dual-wield loadouts. Dis Ol' Choppa (item 303/model 1004; one-handed) + Ka Acaena, Tormentor of Souls (item 2000106/model 7286; one-handed) occupied Main and Off Hand. Great Sledge of the Dead (item 129838911/model 10884; `twoHanded:true`) replaced the pair and cleared Off Hand. No invalid two-handed pair, page error or GraphQL error occurred; inspected captures: `%TEMP%\gear-preview-choppa-dual-wield.png`, `...-twohand.png`. #17 remains in development.
+
+
+### 2026-11-29 Shaman career weapon compatibility
+
+Hardware-WebGL `scripts/gear-preview-verify-shaman-staff.cjs` populated 46 Shaman choices. Source-restricted Me Ol' Stick (item 307/model 1094, `GS_Staff_2H_T1_01`) matches held metadata `[64,1024,11,10,true]`, equips Main Hand and leaves Off Hand empty; no two-handed pair was exposed. Its GLB returned HTTP 200, and the capture was visually inspected: `%TEMP%\gear-preview-shaman-staff.png`. There were no page or GraphQL errors. Workload #17 remains in development.
+
+
+### 2026-11-29 Sorcerer and Archmage weapon compatibility
+
+Hardware-WebGL `scripts/gear-preview-verify-sorcerer-staff.cjs` passed with 39 Sorcerer choices. Warstaff of the Subjugator (item 1879/model 8760, `DE_Staff_T5_04`) matches career metadata `[8388608,1024,11,10,true]`, equips Main Hand and clears Off Hand; its GLB returned 200. `scripts/gear-preview-verify-archmage-staff.cjs` passed with 40 Archmage choices. Longstaff of the Subjugator (item 1860/model 9063, `HE_staff_2H_T5_03`) matches `[524288,1024,11,10,true]`, equips Main Hand and clears Off Hand; its GLB returned 200. Neither run exposed a two-handed/off-hand pair or browser/API error. Inspected captures: `%TEMP%\gear-preview-sorcerer-staff.png` and `%TEMP%\gear-preview-archmage-staff.png`. Career representative coverage now includes all 24 player careers; #17 remains open for further compatibility and full visual/pose verification.

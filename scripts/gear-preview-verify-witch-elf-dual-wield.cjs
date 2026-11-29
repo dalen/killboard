@@ -6,14 +6,17 @@ const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 const root = path.join(__dirname, '..');
 const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4176';
 const heldMetadata = JSON.parse(fs.readFileSync(path.join(root, 'public/gear-preview/held-item-metadata.v1.json'), 'utf8')).items;
+const heldModels = JSON.parse(fs.readFileSync(path.join(root, 'public/gear-preview/held-models.json'), 'utf8')).models;
 
 withGearPreviewBrowser(async (browser) => {
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
   const pageErrors = [];
   const graphQLErrors = [];
   const apiItems = [];
+  const weaponAssets = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   page.on('response', async (response) => {
+    if (response.url().includes('/art/equipment/') && response.url().toLowerCase().endsWith('.glb')) weaponAssets.push({ url: response.url(), status: response.status() });
     if (!response.url().includes('/graphql')) return;
     try {
       const payload = await response.json();
@@ -59,11 +62,36 @@ withGearPreviewBrowser(async (browser) => {
     const metadata = item ? heldMetadata[item.id] : undefined;
     return [slot, { label, itemId: item?.id, modelId: item?.modelId, twoHanded: metadata?.[4], slotId: metadata?.[3] }];
   }));
-  await page.locator('.gear-preview__scene-viewport canvas').screenshot({ path: path.join(os.tmpdir(), 'gear-preview-witch-elf-dual-wield.png') });
+  const canvas = page.locator('.gear-preview__scene-viewport canvas');
+  const frontCapture = path.join(os.tmpdir(), 'gear-preview-witch-elf-dual-wield.png');
+  const rotatedCapture = path.join(os.tmpdir(), 'gear-preview-witch-elf-dual-wield-rotated.png');
+  const oppositeCapture = path.join(os.tmpdir(), 'gear-preview-witch-elf-dual-wield-opposite.png');
+  await canvas.screenshot({ path: frontCapture });
+  const bounds = await canvas.boundingBox();
+  if (!bounds) throw new Error('Witch Elf canvas bounds are unavailable for the held-item angle check');
+  const dragX = bounds.x + bounds.width / 2;
+  const dragY = bounds.y + bounds.height / 2;
+  await page.mouse.move(dragX, dragY);
+  await page.mouse.down();
+  await page.mouse.move(dragX + 185, dragY + 4, { steps: 12 });
+  await page.mouse.up();
+  await page.waitForTimeout(350);
+  await canvas.screenshot({ path: rotatedCapture });
+  await page.mouse.move(dragX + 185, dragY + 4);
+  await page.mouse.down();
+  await page.mouse.move(dragX + 370, dragY + 8, { steps: 12 });
+  await page.mouse.up();
+  await page.waitForTimeout(350);
+  await canvas.screenshot({ path: oppositeCapture });
 
-  const result = { optionCount: options.length, dualWield, invalidTwoHandPairs, equipped, pageErrors, graphQLErrors };
+  const heldModelRecords = Object.fromEntries(Object.values(equipped).map(item => [String(item.modelId), heldModels[item.modelId]]));
+  const expectedNifs = Object.values(heldModelRecords).map(model => model?.nifName?.toLowerCase()).filter(Boolean);
+  const loadedWeaponAssets = weaponAssets.filter(asset => expectedNifs.some(nif => asset.url.toLowerCase().endsWith(`/${nif}.glb`)));
+  const result = { optionCount: options.length, dualWield, invalidTwoHandPairs, equipped, heldModelRecords, loadedWeaponAssets, captures: [frontCapture, rotatedCapture, oppositeCapture], pageErrors, graphQLErrors };
   console.log(JSON.stringify(result, null, 2));
   if (Object.values(equipped).some((item) => item.twoHanded !== false || !item.itemId)
+    || Object.values(heldModelRecords).some(model => !model?.nifName || model.skeletonHeld == null)
+    || loadedWeaponAssets.length < 2 || loadedWeaponAssets.some(asset => asset.status !== 200)
     || pageErrors.length || graphQLErrors.length) {
     throw new Error('Witch Elf dual-wield selection does not match authoritative item metadata');
   }

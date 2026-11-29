@@ -377,6 +377,36 @@ export type FigleafResolvedDyes = {
   diffuse: DyeBytes;
   specular: DyeBytes;
 };
+export type FigurePartPaletteBinding = {
+  primary: number | null;
+  secondary: number | null;
+  defaultDiffuse?: readonly number[];
+  defaultSpecular?: readonly number[];
+};
+export type IndexedAppearanceDyes = { index: number; dyes: FigleafResolvedDyes };
+
+/**
+ * Apply CharacterArt colour choices to both FigurePart dye channels independently.
+ * Unmapped or unavailable choices retain the FigurePart's own diffuse/specular defaults,
+ * matching Wartool characterArt.ts lookDyes().
+ */
+export const resolveFigurePartAppearanceDyes = (
+  binding: FigurePartPaletteBinding,
+  palettes: readonly IndexedAppearanceDyes[],
+): FigleafResolvedDyes => {
+  const diffuse = Array.from({ length: 8 }, (_, index) => binding.defaultDiffuse?.[index] ?? 0);
+  const specular = Array.from({ length: 8 }, (_, index) => binding.defaultSpecular?.[index] ?? 0);
+  for (const [channel, paletteIndex] of [binding.primary, binding.secondary].entries()) {
+    if (paletteIndex == null) continue;
+    const selected = palettes.find((palette) => palette.index === paletteIndex)?.dyes;
+    if (!selected) continue;
+    for (let component = 0; component < 4; component += 1) {
+      diffuse[channel * 4 + component] = selected.diffuse[component] ?? diffuse[channel * 4 + component] ?? 0;
+      specular[channel * 4 + component] = selected.specular[component] ?? specular[channel * 4 + component] ?? 0;
+    }
+  }
+  return { diffuse, specular };
+};
 export type FigleafPartDyeSource = {
   decals: ReturnType<typeof resolveFigleafPartDecals>;
   dyes: FigleafResolvedDyes;

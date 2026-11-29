@@ -1,6 +1,6 @@
 # Wartool character preview technical handoff
 
-Updated: 2026-11-28
+Updated: 2026-11-29
 
 ## Scope and audit status
 
@@ -39,7 +39,13 @@ The source preview uses React Admin's data provider/React Query and generated `@
 
 ## Other preview dependencies (incremental inventory)
 
-`NpcViewer.tsx` also contains the relevant held-item and worn-item assembly and stance/animation picker. It consumes NPC/skeleton/animation index records and held ObjectCsv transforms, updates weapon attachments with stance changes, and exposes animation speed. `npcAssets.ts` supplies those index records and scale. `gameMaterial.ts` and `dyes.ts` supply material and dye behavior. The exact transitive animation, asset-server, attachment, lighting and camera implementations are not yet enumerated file-by-file; record them here when #16, #19–24 and #65 next exercise those paths. Do not repeat the completed held-node, handedness, coverage, helmet-variant or gendered-decal investigations unless new evidence contradicts their recorded results.
+`NpcViewer.tsx` also contains the relevant held-item and worn-item assembly and stance/animation picker. In `HeldModel`, Wartool clones the GLB, parents its `Root` (or scene fallback) to the named character bone, resets the Root quaternion to remove the duplicate Z-up conversion, and multiplies the Root scale by the character's `weaponScale`. Killboard `GearPreview.tsx` mirrors those steps in `HeldItemModel`; its slot-aware `heldBoneFor` adapts `castLoadouts.ts` defaults and the source `skeletonHeld`/`skeletonStowed` fields. High Elf Swordmaster verification confirmed the expected source mapping: 1H sword node 0 falls back to `Attach_Mainhand`, shield node 3 maps to `Attach_Shield`, and 2H sword node 1 is intentionally omitted by Wartool's special-node map and falls back to `Attach_Mainhand`. The front hardware-WebGL captures confirmed both selected items appeared in the expected hand slots. This verifies node selection and Root setup for one sample, not exact grip transforms or visual parity. `npcAssets.ts` supplies model and weapon-scale records. Continue documenting transitive animation, lighting and camera implementation when those requirements are exercised; do not repeat completed held-node, handedness, coverage, helmet-variant or gendered-decal investigations unless new evidence contradicts them.
+
+## Held-item motion events — incremental adaptation
+
+Wartool `src/admin/preview/cast/castHeldOrders.ts` turns GLB animation `war_events` (`misc_on`, `misc_off`, `misc`) plus `anim_motion_events.csv` misc rows into hide/show/stow/retrieve orders. `castHeldOrders.test.ts` covers grenade hide/show and action-end undo. `CastScene.tsx` `poseHeld` applies those orders to `Object3D.userData.heldSlot`, `heldBone` and `stowBone`; `CastPreview.tsx` `motionInfo` reads `war_duration` and `war_events` from the GLB's JSON chunk. These are now adapted in player-only `src/components/character/gearPreviewHeldMotion.ts` and `GearPreview.tsx`, without importing Wartool or requiring admin APIs. `scripts/generate-gear-preview-held-motion-events.cjs` builds a compact 12-row index of original-client misc types 1–4 in `public/gear-preview/held-motion-events.v1.json`. `scripts/gear-preview-verify-held-motion-events.cjs` checks source undo rules, clip extras and actual Root visibility/reparenting with Three.js objects. The selected `AnimationAction.time` drives the pose; cleanup uses `removeFromParent()` so a stowed Root cannot remain orphaned under its prior hand node.
+
+Browser checks confirm the new player catalog loads (HTTP 200) and Chosen/Witch Elf held gear still renders with no page or GraphQL errors. A bounded sample of their stance, attack, holster, swap, torch and horn clips did not yet identify a clip containing a mapped hide/stow misc event; this is not rendered event-behavior verification. Keep workload #18 In Development until a source-mapped event clip is selected and its hide/stow/retrieve/restoration states are visibly verified. Do not infer event times from animation names or extend this sample to hundreds of options.
 
 ## Killboard reuse status and validation
 
@@ -52,3 +58,8 @@ One previously recorded limitation remains: Slayer's `dw_base_hair_sl_c_01` geom
 Next direct reuse: reconcile the rendered matrix, then compare each remaining discrepancy with Wartool's relevant pure function and its test fixture before changing code. Reuse creator byte indexes, location ownership and channel bindings; keep the 24 career/race mappings data-driven and do not add 24 hand-written panels.
 
 The full project technical handoff still governs the broader workload. Keep this document in Emissaryx only; never copy private Wartool/admin research or player development notes into Dalen's production repository.
+
+
+### A/B palette adapter regression — 2026-11-29
+
+Wartool `characterArt.ts` `lookDyes()` resolves the FigurePart's A and B channels independently: each uses the source-selected palette entry when its trait byte maps to a valid colour choice, otherwise it uses that channel's original `diffuseA/B` and `specularA/B`. Killboard's first creator adapter used a primary/secondary ternary and therefore applied a palette to only A when a part shared the same palette index across both channels. This was corrected in `gearPreviewDyes.ts` `resolveFigurePartAppearanceDyes`. The exact source defaults are kept in `scripts/data/figleaf-character-art-defaults.v1.json`, collected from the authorised `FigleafCharacterArts.figureParts` records for the 41 source arts used by the playable appearance catalogue; the runtime still reads only the compact static `appearance-palettes.json`. The generator writes eight-byte diffuse and specular channel arrays per FigurePart. `scripts/gear-preview-verify-figure-part-palette-bindings.cjs` verifies same-palette A/B, single-channel fallback, no-palette default preservation, all 18 shared bindings and all 1,800 mappings. The rendered Magus female skin swatch check is recorded in `GEAR_PREVIEW_HANDOFF.md`; it is representative visual evidence, not full palette parity.

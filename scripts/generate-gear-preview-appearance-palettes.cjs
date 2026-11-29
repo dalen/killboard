@@ -3,6 +3,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const source = JSON.parse(fs.readFileSync(path.join(root, 'public/gear-preview/figleaf-character-art-colors-source.json'), 'utf8'));
+const defaults = JSON.parse(fs.readFileSync(path.join(root, 'scripts/data/figleaf-character-art-defaults.v1.json'), 'utf8'));
 const looks = JSON.parse(fs.readFileSync(path.join(root, 'public/gear-preview/looks.json'), 'utf8'));
 const parts = JSON.parse(fs.readFileSync(path.join(root, 'public/gear-preview/figleaf-appearance.json'), 'utf8')).parts;
 
@@ -34,12 +35,17 @@ for (const look of looks.arts) {
     };
   });
   const partPalettes = {};
+  const sourcePartDefaults = new Map((defaults.arts[String(look.artId)] ?? []).map((part) => [part.figurePartIndex, part]));
   for (const figurePart of art.figureParts) {
     const part = partNameById.get(figurePart.figurePartIndex);
     if (!part) continue;
+    const partDefaults = sourcePartDefaults.get(figurePart.figurePartIndex);
+    if (!partDefaults) throw new Error(`Missing source dye defaults for art ${look.artId}, FigurePart ${figurePart.figurePartIndex} (${part}).`);
     partPalettes[part] = {
       primary: figurePart.colorChoiceA < 0 ? null : choiceCount + figurePart.colorChoiceA,
       secondary: figurePart.colorChoiceB < 0 ? null : choiceCount + figurePart.colorChoiceB,
+      defaultDiffuse: [...packedRgba(partDefaults.diffuseA), ...packedRgba(partDefaults.diffuseB)],
+      defaultSpecular: [...packedRgba(partDefaults.specularA), ...packedRgba(partDefaults.specularB)],
     };
   }
   const colorForGroup = (kind) => {

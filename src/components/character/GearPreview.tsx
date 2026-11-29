@@ -5,7 +5,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import type { AnimationClip, Bone, Material, Object3D, SkinnedMesh, Texture } from 'three';
+import type { AnimationAction, AnimationClip, Bone, Material, Object3D, SkinnedMesh, Texture } from 'three';
 import { AnimationMixer, CanvasTexture, Color, MeshPhysicalMaterial, MeshStandardMaterial, NoColorSpace, Skeleton, SRGBColorSpace, TextureSource } from 'three';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { useNavigate } from 'react-router';
@@ -15,12 +15,14 @@ import type { ItemFilterInput } from '@/__generated__/graphql';
 import Tippy from '@tippyjs/react';
 import { CharacterItemPopup } from '@/components/character/CharacterItemPopup';
 import { withWarCharacterMaterials } from '@/components/character/gearPreviewGameMaterial';
-import { appearanceColorDyes, composeFigleafPartDyes, partDyes, resolveFigleafPartDecals, solidAppearanceDyes } from '@/components/character/gearPreviewDyes';
+import { appearanceColorDyes, composeFigleafPartDyes, partDyes, resolveFigurePartAppearanceDyes, resolveFigleafPartDecals, solidAppearanceDyes } from '@/components/character/gearPreviewDyes';
 import type { FigleafDyeSnapshot, FigleafPartDecal, FigleafArtSwitch, FigleafPartDyeSource, FigleafResolvedDyes } from '@/components/character/gearPreviewDyes';
 import { EQUIPPED_ITEM_FRAGMENT } from '@/components/character/CharacterItem';
 import { ITEM_FRAGMENT } from '@/components/item/ItemIconWithPopup';
 import { itemFigureClass, itemNameClass } from '@/itemUtils';
 import { resolveWeaponPose, weaponIsStowed } from './gearPreviewWeaponPose';
+import { clipHeldMotionOrders, poseHeldMotionItems } from './gearPreviewHeldMotion';
+import type { HeldMotionOrder, MiscHeldMotionRow } from './gearPreviewHeldMotion';
 import { loadoutSpecs } from './gearPreviewWeaponLoadouts';
 import { getDefinedWeaponStance, heldItemMatchesWeaponKind } from './gearPreviewWeaponMetadata';
 import type { HeldItemMetadata } from './gearPreviewWeaponMetadata';
@@ -309,6 +311,9 @@ type NpcEntry = { skeleton: string; set: number };
 type WeaponScaleIndex = { default: number; weaponScaleByCreatureModel: Record<string, number> };
 type FigureBody = { race: number; gender: number; skeleton: string };
 type AnimSet = { set: number; lists: Record<string, Record<string, string | null>> };
+type HeldMotionIndex = { schema: string; rows: MiscHeldMotionRow[] };
+type ActiveHeldMotion = { action: AnimationAction; orders: HeldMotionOrder[] };
+const noHeldMotionRows: MiscHeldMotionRow[] = [];
 type FiguresIndex = {
   bodies: Record<string, FigureBody>;
   parts: Record<string, string[]>;
@@ -328,7 +333,7 @@ type AppearancePaletteMapping = {
   beardPaletteIndex: number | null;
   skinPaletteIndex: number | null;
   palettes: AppearancePalette[];
-  partPalettes?: Record<string, { primary: number | null; secondary: number | null }>;
+  partPalettes?: Record<string, { primary: number | null; secondary: number | null; defaultDiffuse?: number[]; defaultSpecular?: number[] }>;
 };
 type AppearancePaletteCatalog = { source: string; generated: string; arts: Record<string, AppearancePaletteMapping> };
 type FigleafAppearanceData = { parts: Record<string, { requestedVariants: number; decals: FigleafPartDecal[] }>; switches: Record<string, FigleafArtSwitch>; strings?: Record<string, string> };
@@ -781,10 +786,18 @@ const WornPart = ({ npc, coverage, part, body, layer, skins, appearanceData, dye
   return null;
 };
 
-const DefaultMotion = ({ mixer, clips, animate }: { mixer: AnimationMixer; clips: AnimationClip[]; animate: boolean }) => {
+const DefaultMotion = ({ mixer, clips, animate, heldMotionRows, activeHeldMotionRef }: { mixer: AnimationMixer; clips: AnimationClip[]; animate: boolean; heldMotionRows: MiscHeldMotionRow[]; activeHeldMotionRef: React.MutableRefObject<ActiveHeldMotion | null> }) => {
   const clip = clips[0];
   const action = useMemo(() => clip == null ? undefined : mixer.clipAction(clip), [clip, mixer]);
-  useEffect(() => { action?.reset().play(); return () => { action?.stop(); }; }, [action]);
+  useEffect(() => {
+    if (!action || !clip) return;
+    action.reset().play();
+    activeHeldMotionRef.current = { action, orders: clipHeldMotionOrders(clip, heldMotionRows) };
+    return () => {
+      if (activeHeldMotionRef.current?.action === action) activeHeldMotionRef.current = null;
+      action.stop();
+    };
+  }, [action, activeHeldMotionRef, clip, heldMotionRows]);
   useEffect(() => {
     if (!action) return;
     if (animate) { action.paused = false; return; }
@@ -796,11 +809,19 @@ const DefaultMotion = ({ mixer, clips, animate }: { mixer: AnimationMixer; clips
   return null;
 };
 
-const CharacterMotion = ({ mixer, motion, animate }: { mixer: AnimationMixer; motion: string; animate: boolean }) => {
+const CharacterMotion = ({ mixer, motion, animate, heldMotionRows, activeHeldMotionRef }: { mixer: AnimationMixer; motion: string; animate: boolean; heldMotionRows: MiscHeldMotionRow[]; activeHeldMotionRef: React.MutableRefObject<ActiveHeldMotion | null> }) => {
   const { animations } = useGLTF(`${ASSETS}/art/anims/${motion}.glb`);
   const clip = animations[0];
   const action = useMemo(() => clip == null ? undefined : mixer.clipAction(clip), [clip, mixer]);
-  useEffect(() => { action?.reset().play(); return () => { action?.stop(); }; }, [action]);
+  useEffect(() => {
+    if (!action || !clip) return;
+    action.reset().play();
+    activeHeldMotionRef.current = { action, orders: clipHeldMotionOrders(clip, heldMotionRows) };
+    return () => {
+      if (activeHeldMotionRef.current?.action === action) activeHeldMotionRef.current = null;
+      action.stop();
+    };
+  }, [action, activeHeldMotionRef, clip, heldMotionRows]);
   useEffect(() => {
     if (!action) return;
     if (animate) { action.paused = false; return; }
@@ -992,12 +1013,12 @@ const stowedSlotNodes = [
   'Stow_Shield', 'Stow_Shield', 'Stow_Shield', 'Stow_Shield', 'Stow_BackR',
 ];
 
-const heldBoneFor = (model: HeldModelEntry, equipSlot: EquipSlot, rangedDrawn: boolean) => {
+const heldBoneFor = (model: HeldModelEntry, equipSlot: EquipSlot, rangedDrawn: boolean, forcedStowed?: boolean) => {
   const slotIndex = equipSlot === EquipSlot.MainHand ? 0
     : equipSlot === EquipSlot.OffHand ? 1
       : equipSlot === EquipSlot.RangedWeapon ? 2 : -1;
   if (slotIndex < 0) return undefined;
-  const stowed = weaponIsStowed(equipSlot, rangedDrawn);
+  const stowed = forcedStowed ?? weaponIsStowed(equipSlot, rangedDrawn);
   const mappedNode = heldBones[stowed ? model.skeletonStowed : model.skeletonHeld];
   if (mappedNode) return mappedNode;
   return (stowed ? stowedSlotNodes : heldSlotNodes)[(model.shield ? 5 : 0) + slotIndex]
@@ -1022,12 +1043,17 @@ const HeldItemModel = ({ npc, model, equipSlot, rangedDrawn, weaponScale }: { np
     return zUpRoot;
   }, [renderMode, scene, weaponScale]);
   useEffect(() => {
-    const boneName = heldBoneFor(model, equipSlot, rangedDrawn);
-    if (!boneName) return;
-    const bone = npc.getObjectByName(boneName);
+    const heldBone = heldBoneFor(model, equipSlot, rangedDrawn);
+    const stowBone = heldBoneFor(model, equipSlot, rangedDrawn, true);
+    const heldSlot = equipSlot === EquipSlot.MainHand ? 0 : equipSlot === EquipSlot.OffHand ? 1 : equipSlot === EquipSlot.RangedWeapon ? 2 : -1;
+    if (!heldBone || !stowBone || heldSlot < 0) return;
+    piece.userData.heldSlot = heldSlot;
+    piece.userData.heldBone = heldBone;
+    piece.userData.stowBone = stowBone;
+    const bone = npc.getObjectByName(heldBone);
     if (!bone) return;
     bone.add(piece);
-    return () => { bone.remove(piece); };
+    return () => { piece.removeFromParent(); };
   }, [equipSlot, model, npc, piece, rangedDrawn]);
   return null;
 };
@@ -1040,12 +1066,13 @@ const HeldWeapons = ({ npc, items, heldModels, rangedDrawn, weaponScale }: { npc
   })}
 </>;
 
-const CharacterModel = ({ modelId, weaponScale, items, figures, heldModels, rangedDrawn, body, career, facialParts, traitLocations, traitPartLocations, hairGeometryLocations, variantCatalog, motion, speed, animate, onMotionError, onAppearancePartError, appearanceData, dyeData, figleafStrings, bodyIdentity, hairDyes, beardDyes, skinDyes, creatorAppearanceDyes, equipmentDyes, skinColors, defaultSkinColors }: {
+const CharacterModel = ({ modelId, weaponScale, items, figures, heldModels, heldMotionRows, rangedDrawn, body, career, facialParts, traitLocations, traitPartLocations, hairGeometryLocations, variantCatalog, motion, speed, animate, onMotionError, onAppearancePartError, appearanceData, dyeData, figleafStrings, bodyIdentity, hairDyes, beardDyes, skinDyes, creatorAppearanceDyes, equipmentDyes, skinColors, defaultSkinColors }: {
   modelId: number;
   weaponScale: number;
   items: WornModel[];
   figures: FiguresIndex;
   heldModels: HeldModelIndex;
+  heldMotionRows: MiscHeldMotionRow[];
   rangedDrawn: boolean;
   body: string;
   career: string;
@@ -1078,13 +1105,18 @@ const CharacterModel = ({ modelId, weaponScale, items, figures, heldModels, rang
     return model;
   }, [scene]);
   const mixer = useMemo(() => new AnimationMixer(npc), [npc]);
-  useFrame((_, delta) => { if (animate) mixer.update(delta * speed); });
-  const fallbackMotion = <DefaultMotion mixer={mixer} clips={animations} animate={animate} />;
+  const activeHeldMotionRef = useRef<ActiveHeldMotion | null>(null);
+  useFrame((_, delta) => {
+    if (animate) mixer.update(delta * speed);
+    const active = activeHeldMotionRef.current;
+    if (active) poseHeldMotionItems(npc, active.orders, active.action.time);
+  });
+  const fallbackMotion = <DefaultMotion mixer={mixer} clips={animations} animate={animate} heldMotionRows={heldMotionRows} activeHeldMotionRef={activeHeldMotionRef} />;
   return <>
     <primitive object={npc} />
     <WornItems npc={npc} items={items} figures={figures} body={body} career={career} facialParts={facialParts} traitLocations={traitLocations} traitPartLocations={traitPartLocations} hairGeometryLocations={hairGeometryLocations} variantCatalog={variantCatalog} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} hairDyes={hairDyes} beardDyes={beardDyes} skinDyes={skinDyes} creatorAppearanceDyes={creatorAppearanceDyes} equipmentDyes={equipmentDyes} skinColors={skinColors} defaultSkinColors={defaultSkinColors} onAppearancePartError={onAppearancePartError} />
     <HeldWeapons npc={npc} items={items} heldModels={heldModels} rangedDrawn={rangedDrawn} weaponScale={weaponScale} />
-    {motion == null ? fallbackMotion : <MotionErrorBoundary key={motion} fallback={fallbackMotion} onError={onMotionError}><Suspense fallback={fallbackMotion}><CharacterMotion mixer={mixer} motion={motion} animate={animate} /></Suspense></MotionErrorBoundary>}
+    {motion == null ? fallbackMotion : <MotionErrorBoundary key={motion} fallback={fallbackMotion} onError={onMotionError}><Suspense fallback={fallbackMotion}><CharacterMotion mixer={mixer} motion={motion} animate={animate} heldMotionRows={heldMotionRows} activeHeldMotionRef={activeHeldMotionRef} /></Suspense></MotionErrorBoundary>}
   </>;
 };
 
@@ -1111,6 +1143,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   const { value: npcIndex, error: npcError } = useAssetJson<Record<string, NpcEntry>>('npcs/index.json');
   const { value: figures, error: figuresError } = useAssetJson<FiguresIndex>('art/figures/index.json');
   const { value: heldModels, error: heldModelsError } = usePublicJson<HeldModelIndex>('/gear-preview/held-models.json');
+  const { value: heldMotionIndex } = usePublicJson<HeldMotionIndex>('/gear-preview/held-motion-events.v1.json');
   const { value: weaponScaleIndex } = usePublicJson<WeaponScaleIndex>('/gear-preview/weapon-scales.v1.json');
   const { value: clientArmourIndex, error: clientArmourIndexError } = usePublicJson<ClientArmourIndex>('/gear-preview/old-world-armour-index.v1.json');
   const { value: appearanceCatalog } = usePublicJson<AppearanceCatalog>('/gear-preview/looks.json');
@@ -1380,22 +1413,12 @@ export const GearPreview = ({ id }: { id: number }) => {
   })), [appearancePalettes, appearanceArt, beardChoice, beardColor, beardPalette, sourcedPalettes]);
   const creatorAppearanceDyes = useMemo(() => {
     const result: Record<string, FigleafResolvedDyes> = {};
+    const selectedPalettes = creatorColorPanels.flatMap(({ feature, palette }) => {
+      const dyes = dyesForPalette(palette, creatorColorValue(feature));
+      return dyes ? [{ index: palette.index, dyes }] : [];
+    });
     for (const [part, mapping] of Object.entries(sourcedPalettes?.partPalettes ?? {})) {
-      const diffuse = [...noAppearanceDyes.diffuse];
-      const specular = [...noAppearanceDyes.specular];
-      let applied = false;
-      for (const { feature, palette } of creatorColorPanels) {
-        const channel = mapping.primary === palette.index ? 0 : mapping.secondary === palette.index ? 1 : -1;
-        if (channel < 0) continue;
-        const dyes = dyesForPalette(palette, creatorColorValue(feature));
-        if (!dyes) continue;
-        for (let offset = 0; offset < 4; offset += 1) {
-          diffuse[channel * 4 + offset] = dyes.diffuse[offset] ?? 0;
-          specular[channel * 4 + offset] = dyes.specular[offset] ?? 0;
-        }
-        applied = true;
-      }
-      if (applied) result[part] = { diffuse, specular };
+      result[part] = resolveFigurePartAppearanceDyes(mapping, selectedPalettes);
     }
     return result;
   }, [sourcedPalettes, creatorColorPanels, creatorColorSelections, selectedHairColor, selectedSkinColor, selectedEyeColor, selectedBeardColor, hairPalette, skinPalette, eyePalette, beardPalette]);
@@ -2440,7 +2463,7 @@ export const GearPreview = ({ id }: { id: number }) => {
               {slots.filter(({ equipSlot }) => paperDollLeftSlots.includes(equipSlot)).map(({ equipSlot, item }) => renderGearSlot(equipSlot, item))}
             </div>
             <div className="gear-preview__center">
-              {modelId && body ? <div className="gear-preview__stage" style={{ background: backdrops[backdrop] ?? backdrops.dark }}><div className="gear-preview__scene-viewport"><GearPreviewRenderContext.Provider value={renderMode}><Canvas camera={{ fov: 30 }} gl={{ preserveDrawingBuffer: true }} onCreated={({ gl }) => setCanvas(gl.domElement)}><GearPreviewLighting mode={renderMode} /><Suspense fallback={null}><Bounds fit clip margin={1.08}><CharacterModel modelId={Number(modelId)} weaponScale={heldWeaponScale} items={worn} figures={figures} heldModels={heldModels} rangedDrawn={rangedDrawn} body={body} career={previewCareer} facialParts={facialParts} traitLocations={traitComposition.decided} traitPartLocations={traitPartLocations} hairGeometryLocations={hairGeometryLocations} variantCatalog={figurePartVariantCatalog} motion={motionAsset.motion} speed={speed} animate={animate} appearanceData={completeAppearanceData} dyeData={completeDyeData} figleafStrings={completeFigleafStrings} bodyIdentity={bodyIdentity} hairDyes={selectedHairDyes} beardDyes={selectedBeardDyes} skinDyes={selectedSkinDyes} creatorAppearanceDyes={creatorAppearanceDyes} equipmentDyes={equipmentDyes} skinColors={skinColorsByPart} defaultSkinColors={defaultSkinColorsByPart} onMotionError={() => setMotionWarning('That animation asset could not be rendered; the character is showing its default pose instead.')} onAppearancePartError={markAppearancePartUnavailable} /><FitAttachedCharacter fitRef={fitRef} fitKey={`${id}:${previewCareer}:${lookGender}:${cameraFitVersion}`} /></Bounds></Suspense><OrbitControls makeDefault autoRotate={rotate} autoRotateSpeed={1.2} enableDamping dampingFactor={0.1} /></Canvas></GearPreviewRenderContext.Provider></div><div className="gear-preview__hint">{rotate ? 'Auto-rotate on · ' : ''}Drag to rotate · scroll to zoom · zoom is limited</div></div> : <div className="notification is-warning is-light">No character body model is available for this race and body.</div>}
+              {modelId && body ? <div className="gear-preview__stage" style={{ background: backdrops[backdrop] ?? backdrops.dark }}><div className="gear-preview__scene-viewport"><GearPreviewRenderContext.Provider value={renderMode}><Canvas camera={{ fov: 30 }} gl={{ preserveDrawingBuffer: true }} onCreated={({ gl }) => setCanvas(gl.domElement)}><GearPreviewLighting mode={renderMode} /><Suspense fallback={null}><Bounds fit clip margin={1.08}><CharacterModel modelId={Number(modelId)} weaponScale={heldWeaponScale} items={worn} figures={figures} heldModels={heldModels} heldMotionRows={heldMotionIndex?.schema === 'emissaryx/gear-preview/held-motion-events/1' ? heldMotionIndex.rows : noHeldMotionRows} rangedDrawn={rangedDrawn} body={body} career={previewCareer} facialParts={facialParts} traitLocations={traitComposition.decided} traitPartLocations={traitPartLocations} hairGeometryLocations={hairGeometryLocations} variantCatalog={figurePartVariantCatalog} motion={motionAsset.motion} speed={speed} animate={animate} appearanceData={completeAppearanceData} dyeData={completeDyeData} figleafStrings={completeFigleafStrings} bodyIdentity={bodyIdentity} hairDyes={selectedHairDyes} beardDyes={selectedBeardDyes} skinDyes={selectedSkinDyes} creatorAppearanceDyes={creatorAppearanceDyes} equipmentDyes={equipmentDyes} skinColors={skinColorsByPart} defaultSkinColors={defaultSkinColorsByPart} onMotionError={() => setMotionWarning('That animation asset could not be rendered; the character is showing its default pose instead.')} onAppearancePartError={markAppearancePartUnavailable} /><FitAttachedCharacter fitRef={fitRef} fitKey={`${id}:${previewCareer}:${lookGender}:${cameraFitVersion}`} /></Bounds></Suspense><OrbitControls makeDefault autoRotate={rotate} autoRotateSpeed={1.2} enableDamping dampingFactor={0.1} /></Canvas></GearPreviewRenderContext.Provider></div><div className="gear-preview__hint">{rotate ? 'Auto-rotate on · ' : ''}Drag to rotate · scroll to zoom · zoom is limited</div></div> : <div className="notification is-warning is-light">No character body model is available for this race and body.</div>}
               <div className="gear-preview__slots gear-preview__slots--bottom" aria-label="Pocket and weapon slots">
                 {slots.filter(({ equipSlot }) => paperDollBottomSlots.includes(equipSlot)).map(({ equipSlot, item }) => renderGearSlot(equipSlot, item))}
               </div>
