@@ -1,3 +1,8 @@
+# Current release — Instance Run attempt history
+
+Approved standalone feature candidate based on deployed Dalen `main` at `a5ea54cd3e34aa0e1c9c2963c20abef4801e5ed7`. It adds grouped boss encounter attempts to Instance Run details, showing wipe and completion order with attempt timestamps and expanding per-attempt details. Only `src/pages/InstanceRun.tsx` and its six English labels are part of the feature commit. The candidate was already visually verified on populated Bastion Stair data at desktop/tablet/phone; `npm test` and `git diff --check` passed against the exact source candidate. Production and deployment details will be recorded after the push.
+
+Gear Preview, its rollback procedure, all 29 unrelated textures and all other local work remain excluded.
 # Latest deployed release — Guild Feud comparison improvements
 
 Deployed to Dalen `main` in commit `ca7b28082f9de7f6a82016063558e48715291dd3` (`feat: improve Guild Feud comparisons`) after explicit approval. GitHub Actions Build and Deploy run [46283164349](https://github.com/dalen/killboard/actions/runs/46283164349) completed successfully.

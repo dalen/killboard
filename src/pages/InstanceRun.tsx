@@ -1,6 +1,7 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
+import { Fragment, useState, type ReactElement } from 'react';
 import {
   format,
   formatDuration,
@@ -16,7 +17,6 @@ import {
 } from '@/components/instance_run/InstanceRunScoreboard';
 import clsx from 'clsx';
 import type { InstanceRunQuery, Query } from '@/__generated__/graphql';
-import type { ReactElement } from 'react';
 import {
   getInstanceRunFamily,
   isLostValeComplete,
@@ -156,6 +156,9 @@ type InstanceRunDetailsQuery = InstanceRunQuery & Pick<Query, 'instanceRuns'>;
 export const InstanceRun = (): ReactElement => {
   const { id } = useParams();
   const [search] = useSearchParams();
+  const [expandedEncounterAttempts, setExpandedEncounterAttempts] = useState<
+    Set<string>
+  >(() => new Set());
   const runIds = search
     .get('runs')
     ?.split(',')
@@ -271,11 +274,57 @@ export const InstanceRun = (): ReactElement => {
         sectionName: run.instance.name,
       })),
     )
-    .filter((encounter) => !groupedRunDetails || encounter.completed)
     .sort(
       (left, right) =>
-        new Date(left.end).getTime() - new Date(right.end).getTime(),
+        new Date(left.start).getTime() - new Date(right.start).getTime(),
     );
+  const encounterDisplayGroups = groupedRunDetails
+    ? [
+        ...allEncounters.reduce((groups, attempt) => {
+          const group = groups.get(attempt.encounterId) ?? [];
+          group.push(attempt);
+          groups.set(attempt.encounterId, group);
+          return groups;
+        }, new Map<string, typeof allEncounters>()),
+      ]
+        .map(([encounterId, attempts]) => {
+          const orderedAttempts = attempts.sort(
+            (left, right) =>
+              new Date(left.start).getTime() - new Date(right.start).getTime(),
+          );
+          const completedAttempt = orderedAttempts.findLast(
+            (attempt) => attempt.completed,
+          );
+          const primary = completedAttempt ?? orderedAttempts.at(-1)!;
+          const key = `${instanceFamily?.key ?? instanceRun.instance.id}:${encounterId}`;
+
+          return {
+            key,
+            primary,
+            attempts: orderedAttempts,
+            primaryAttemptNumber:
+              orderedAttempts.findIndex(
+                (attempt) => attempt.id === primary.id,
+              ) + 1,
+          };
+        })
+        .sort(
+          (left, right) =>
+            new Date(left.primary.end).getTime() -
+            new Date(right.primary.end).getTime(),
+        )
+    : allEncounters.map((primary) => ({
+        key: primary.id,
+        primary,
+        attempts: [primary],
+        primaryAttemptNumber: 1,
+      }));
+  const completedEncounterAttempts = encounterDisplayGroups
+    .filter((group) => group.primary.completed)
+    .map((group) => group.primary);
+  const completedAttemptIndex = new Map(
+    completedEncounterAttempts.map((attempt, index) => [attempt.id, index]),
+  );
   const expectedEncounterIds = new Set(
     allRuns.flatMap((run) =>
       (run.instance.encounters?.map((encounter) => encounter?.id) ?? []).filter(
@@ -299,9 +348,11 @@ export const InstanceRun = (): ReactElement => {
 
   const instanceStartDate = new Date(instanceRun.start);
   const instanceEndDate = new Date(instanceRun.end);
-  const firstBossKill = groupedRunDetails ? allEncounters[0] : undefined;
+  const firstBossKill = groupedRunDetails
+    ? completedEncounterAttempts[0]
+    : undefined;
   const lastBossKill = groupedRunDetails
-    ? allEncounters[allEncounters.length - 1]
+    ? completedEncounterAttempts[completedEncounterAttempts.length - 1]
     : undefined;
   const displayStartDate = firstBossKill
     ? new Date(firstBossKill.end)
@@ -502,7 +553,8 @@ export const InstanceRun = (): ReactElement => {
             </tr>
           </thead>
           <tbody>
-            {allEncounters.map((instanceEncounterRun, encounterIndex) => {
+            {encounterDisplayGroups.flatMap((displayGroup) => {
+              const instanceEncounterRun = displayGroup.primary;
               const startDate = new Date(instanceEncounterRun.start);
               const endDate = new Date(instanceEncounterRun.end);
               const durationObject = intervalToDuration({
@@ -511,9 +563,13 @@ export const InstanceRun = (): ReactElement => {
               });
 
               const duration = formatDuration(durationObject);
-              const previousEncounter = groupedRunDetails
-                ? allEncounters[encounterIndex - 1]
-                : undefined;
+              const completedIndex = completedAttemptIndex.get(
+                instanceEncounterRun.id,
+              );
+              const previousEncounter =
+                completedIndex != null && completedIndex > 0
+                  ? completedEncounterAttempts[completedIndex - 1]
+                  : undefined;
               const timeSincePrevious = previousEncounter
                 ? formatDuration(
                     intervalToDuration({
@@ -541,79 +597,199 @@ export const InstanceRun = (): ReactElement => {
                     e.archetype,
                   ),
               ).length;
+              const attemptsId = `attempts-${encodeURIComponent(displayGroup.key)}`;
+              const attemptsExpanded = expandedEncounterAttempts.has(
+                displayGroup.key,
+              );
 
               return (
-                <tr key={instanceEncounterRun.id}>
-                  <td>
-                    <small>
-                      <time
-                        dateTime={endDate.toISOString()}
-                        style={{ whiteSpace: 'nowrap' }}
-                      >
-                        {format(endDate, 'yyyy-MM-dd HH:mm')}
-                      </time>
-                    </small>
-                  </td>
-                  <td>
-                    {' '}
-                    {instanceEncounterRun.completed ? (
-                      <span className="icon-text">
-                        <span className="icon">
-                          <i className="fas fa-star mr-2 has-text-warning" />
+                <Fragment key={displayGroup.key}>
+                  <tr>
+                    <td>
+                      <small>
+                        <time
+                          dateTime={endDate.toISOString()}
+                          style={{ whiteSpace: 'nowrap' }}
+                        >
+                          {format(endDate, 'yyyy-MM-dd HH:mm')}
+                        </time>
+                      </small>
+                    </td>
+                    <td>
+                      {' '}
+                      {instanceEncounterRun.completed ? (
+                        <span className="icon-text">
+                          <span className="icon">
+                            <i className="fas fa-star mr-2 has-text-warning" />
+                          </span>
+                          {instanceEncounterRun.encounter?.name}
                         </span>
-                        {instanceEncounterRun.encounter?.name}
-                      </span>
-                    ) : (
-                      <span className="icon-text">
-                        <span className="icon">
-                          <i className="fa-solid fa-circle-exclamation  mr-2 has-text-danger" />
+                      ) : (
+                        <span className="icon-text">
+                          <span className="icon">
+                            <i className="fa-solid fa-circle-exclamation  mr-2 has-text-danger" />
+                          </span>
+                          {instanceEncounterRun.encounter?.name}
                         </span>
-                        {instanceEncounterRun.encounter?.name}
-                      </span>
-                    )}
-                    <small className="has-text-grey-light instance-run-mobile-section">
+                      )}
+                      {groupedRunDetails && (
+                        <small
+                          className={clsx(
+                            'is-block',
+                            instanceEncounterRun.completed
+                              ? 'has-text-success'
+                              : 'has-text-danger',
+                          )}
+                        >
+                          {t('pages:instanceRun.attemptStatus', {
+                            attempt: displayGroup.primaryAttemptNumber,
+                            status: t(
+                              instanceEncounterRun.completed
+                                ? 'pages:instanceRun.completed'
+                                : 'pages:instanceRun.wipe',
+                            ),
+                          })}
+                        </small>
+                      )}
+                      {groupedRunDetails &&
+                        displayGroup.attempts.length > 1 && (
+                          <button
+                            type="button"
+                            className="button is-small is-text mt-1"
+                            aria-expanded={attemptsExpanded}
+                            aria-controls={attemptsId}
+                            onClick={() => {
+                              setExpandedEncounterAttempts((current) => {
+                                const next = new Set(current);
+                                if (next.has(displayGroup.key)) {
+                                  next.delete(displayGroup.key);
+                                } else {
+                                  next.add(displayGroup.key);
+                                }
+                                return next;
+                              });
+                            }}
+                          >
+                            {t(
+                              attemptsExpanded
+                                ? 'pages:instanceRun.hideAttempts'
+                                : 'pages:instanceRun.showAttempts',
+                              { count: displayGroup.attempts.length },
+                            )}
+                          </button>
+                        )}
+                      <small className="has-text-grey-light instance-run-mobile-section">
+                        {instanceEncounterRun.sectionName}
+                      </small>
+                    </td>
+                    <td className="is-hidden-mobile">
                       {instanceEncounterRun.sectionName}
-                    </small>
-                  </td>
-                  <td className="is-hidden-mobile">
-                    {instanceEncounterRun.sectionName}
-                  </td>
-                  <td>{timeSincePrevious}</td>
-                  <td>
-                    <small>{duration}</small>
-                  </td>
-                  <td align="center" className="is-hidden-mobile">
-                    {instanceEncounterRun.scoreboardEntries
-                      .map((e) => e.deaths)
-                      .reduce((a, b) => a + b, 0)}
-                  </td>
-                  <td align="center" className="is-hidden-mobile">
-                    {itemRatingMin}
-                  </td>
-                  <td align="center" className="is-hidden-mobile">
-                    {itemRatingAverage.toFixed(0)}
-                  </td>
-                  <td align="center" className="is-hidden-mobile">
-                    {itemRatingMax}
-                  </td>
-                  <td align="center" className="is-hidden-mobile">
-                    {numTanks}
-                  </td>
-                  <td align="center" className="is-hidden-mobile">
-                    {numHealers}
-                  </td>
-                  <td align="center" className="is-hidden-mobile">
-                    {numDPS}
-                  </td>
-                  <td>
-                    <Link
-                      to={`/instance-run/${instanceEncounterRun.instanceRunId}/${instanceEncounterRun.id}`}
-                      className="instance-run-action-link is-pulled-right"
-                    >
-                      {t('common:details')}
-                    </Link>
-                  </td>
-                </tr>
+                    </td>
+                    <td>{timeSincePrevious}</td>
+                    <td>
+                      <small>{duration}</small>
+                    </td>
+                    <td align="center" className="is-hidden-mobile">
+                      {instanceEncounterRun.scoreboardEntries
+                        .map((e) => e.deaths)
+                        .reduce((a, b) => a + b, 0)}
+                    </td>
+                    <td align="center" className="is-hidden-mobile">
+                      {itemRatingMin}
+                    </td>
+                    <td align="center" className="is-hidden-mobile">
+                      {itemRatingAverage.toFixed(0)}
+                    </td>
+                    <td align="center" className="is-hidden-mobile">
+                      {itemRatingMax}
+                    </td>
+                    <td align="center" className="is-hidden-mobile">
+                      {numTanks}
+                    </td>
+                    <td align="center" className="is-hidden-mobile">
+                      {numHealers}
+                    </td>
+                    <td align="center" className="is-hidden-mobile">
+                      {numDPS}
+                    </td>
+                    <td>
+                      <Link
+                        to={`/instance-run/${instanceEncounterRun.instanceRunId}/${instanceEncounterRun.id}`}
+                        className="instance-run-action-link is-pulled-right"
+                      >
+                        {t('common:details')}
+                      </Link>
+                    </td>
+                  </tr>
+                  {groupedRunDetails &&
+                    displayGroup.attempts.length > 1 &&
+                    attemptsExpanded && (
+                      <tr>
+                        <td colSpan={13}>
+                          <ol
+                            className="instance-run-attempt-list my-2"
+                            id={attemptsId}
+                            style={{
+                              boxSizing: 'border-box',
+                              maxWidth: 'calc(100vw - 2rem)',
+                              overflowWrap: 'anywhere',
+                              paddingInlineStart: '1.5rem',
+                              width: '100%',
+                            }}
+                          >
+                            {displayGroup.attempts.map((attempt, index) => {
+                              const attemptStart = new Date(attempt.start);
+                              const attemptEnd = new Date(attempt.end);
+                              const attemptDuration = formatDuration(
+                                intervalToDuration({
+                                  start: attemptStart,
+                                  end: attemptEnd,
+                                }),
+                              );
+
+                              return (
+                                <li key={attempt.id} className="py-1">
+                                  <strong>
+                                    {t('pages:instanceRun.attemptNumber', {
+                                      attempt: index + 1,
+                                    })}
+                                  </strong>{' '}
+                                  <span
+                                    className={
+                                      attempt.completed
+                                        ? 'has-text-success'
+                                        : 'has-text-danger'
+                                    }
+                                  >
+                                    {t(
+                                      attempt.completed
+                                        ? 'pages:instanceRun.completed'
+                                        : 'pages:instanceRun.wipe',
+                                    )}
+                                  </span>{' '}
+                                  <time dateTime={attemptStart.toISOString()}>
+                                    {format(attemptStart, 'yyyy-MM-dd HH:mm')}
+                                  </time>
+                                  {' – '}
+                                  <time dateTime={attemptEnd.toISOString()}>
+                                    {format(attemptEnd, 'HH:mm')}
+                                  </time>
+                                  {' · '}
+                                  {attemptDuration}
+                                  {' · '}
+                                  <Link
+                                    to={`/instance-run/${attempt.instanceRunId}/${attempt.id}`}
+                                  >
+                                    {t('common:details')}
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ol>
+                        </td>
+                      </tr>
+                    )}
+                </Fragment>
               );
             })}
           </tbody>

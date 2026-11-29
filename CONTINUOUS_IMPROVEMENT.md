@@ -1,7 +1,7 @@
 
 ## Phase III active checkpoint — 2026-11-29
 
-The current Dalen `main` baseline is `ca7b28082f9de7f6a82016063558e48715291dd3`, including authorized Gear Preview, Kills-section filters, Quests realm filters, Scenario group-size filters and Guild Feud comparison improvements. Guild Feud Build and Deploy run `46283164349` succeeded. The separate Gear Preview rollback ledger is in `1d400ba`; its inventory and selective procedure are maintained in `GEAR_PREVIEW_ROLLBACK.md`.
+The current Dalen `main` baseline is `a5ea54cd3e34aa0e1c9c2963c20abef4801e5ed7`, including authorized Gear Preview, Kills-section filters, Quests realm filters, Scenario group-size filters and Guild Feud comparison improvements. Guild Feud Build and Deploy run `46283164349` succeeded. The separate Gear Preview rollback ledger is in `1d400ba`; its inventory and selective procedure are maintained in `GEAR_PREVIEW_ROLLBACK.md`.
 
 Current agent workflow: each implementation specialist verifies its own isolated change with headless Chrome and closes its context/browser and temporary server. Up to three isolated browser sessions may run concurrently, with concurrency reduced if resources contend. The lead reuses specialist evidence and runs integrated regression checks on the assembled candidate. The older one-browser-at-a-time notes below are historical checkpoints, not current concurrency policy.
 
@@ -9,12 +9,12 @@ Latest Killboard release: `ca7b28082f9de7f6a82016063558e48715291dd3` (`feat: imp
 
 Previous application release: `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove PvP heatmap links from location maps`); Build and Deploy run `46224342760` succeeded. Production Creature and Quest pages retained useful maps and markers without linking to the PvP kill heatmap. The expanded Nordland quest-giver map had no page errors.
 
-The Kills section, Quests realm filtering/Apply/Reset, Scenario group-size filtering and Guild Feud comparison improvements are deployed and verified. Grouped Instance Run attempts remain a separate verified candidate pending release approval. The 29 untracked texture files remain untouched.
+The Kills section, Quests realm filtering/Apply/Reset, Scenario group-size filtering and Guild Feud comparison improvements are deployed and verified. Grouped Instance Run attempts are an approved standalone release currently being deployed. The 29 untracked texture files remain untouched.
 
 | Feature | Current state | Next step |
 | --- | --- | --- |
 | Scenario group-size filters | Deployed at `a1c45f3`; populated Solo and Reset verified in production | Completed; retain as deployed behavior |
-| Instance Run encounter-attempt history | Fresh candidate based on `ca7b280`; populated wipe/completion attempts verified at desktop/tablet/phone; `npm test` and `git diff --check` pass | Present as its own small dungeon-reporting release for approval |
+| Instance Run encounter-attempt history | Approved standalone candidate based on `a5ea54c`; populated wipe/completion attempts verified at desktop/tablet/phone; `npm test` and `git diff --check` pass | Deployment and production verification in progress |
 | Quests realm filter + Apply/Reset | Deployed at `3721edc`; production Order view and Reset verified, local three-realm/pagination/history/responsive checks pass | Completed; retain as deployed behavior |
 | Character activity career/realm filters | Lead verified populated query and 16 chart points, URL-backed selection/reset, preserved time-zone and unrelated URL state at desktop/tablet/phone | Level filters remain deferred: production rejects numeric nullable `Byte` arguments at runtime |
 | Guild Feud exact direction totals and difference | Deployed at `ca7b280`; production populated totals, difference, period reset and responsive views verified | Completed; retain as deployed behavior |
@@ -33,7 +33,7 @@ Establish the populated Scenario detail route as the first visual reference for 
 
 The larger visual pass should reuse the MYP catalogue, extracted artwork and approved components, targeting a deliberate Warhammer identity with modern usability. Extend shared components rather than creating parallel systems; assign one owner for shared visual components and require page specialists to reuse them. After the reference is approved, assess other Killboard route families and improve only pages that still have generic or wasteful styling. Preserve responsive, accessible, accurate controls, natural game-aware wording, Reset Filters, pagination, loading/empty/error states and accepted features. Keep this work behind the small-release cadence and do not delay pending Quests, Scenario group, Guild Feud or Instance Run releases.
 
-Equipment Phases 1–3a, scenario group identification and group-size filters, advanced Zone Heatmap filters, Quests realm filtering, and Guild Feud comparison improvements are deployed. Grouped Instance Run attempts are implemented and verified in an isolated candidate based on `ca7b280`, pending approval. Character activity career/realm controls remain local and verified. `npm test` passes with existing repository Sass deprecations, bundle-size notices and Oxlint findings; these are not new release blockers. The specific loot-table, item acquisition-source, zone game-object discovery, weekend-warfront classification and other documented API requests remain blocked on unavailable production fields. Preserve authorized Gear Preview and all 29 untracked textures.
+Equipment Phases 1–3a, scenario group identification and group-size filters, advanced Zone Heatmap filters, Quests realm filtering, and Guild Feud comparison improvements are deployed. Grouped Instance Run attempts are implemented and verified in an isolated candidate based on `a5ea54c`; approved release deployment is in progress. Character activity career/realm controls remain local and verified. `npm test` passes with existing repository Sass deprecations, bundle-size notices and Oxlint findings; these are not new release blockers. The specific loot-table, item acquisition-source, zone game-object discovery, weekend-warfront classification and other documented API requests remain blocked on unavailable production fields. Preserve authorized Gear Preview and all 29 untracked textures.
 
 
 # Killboard Continuous Improvement — Phase III

@@ -598,6 +598,12 @@
   },
   "instanceRun": {
     "title": "#{{id}}",
+    "attemptNumber": "Attempt {{attempt}}",
+    "attemptStatus": "Attempt {{attempt}} · {{status}}",
+    "completed": "Completed",
+    "wipe": "Wipe",
+    "showAttempts": "Show {{count}} attempts",
+    "hideAttempts": "Hide attempts",
     "startTime": "Time",
     "duration": "Duration",
     "instance": "Instance",
