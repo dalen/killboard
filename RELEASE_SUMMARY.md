@@ -14,6 +14,11 @@ Production Instance Runs reset cleared instance, period, encounter/rating and cu
 
 Only the two Instance filter components and associated release records were included. Previous Creature and Guild Members Reset deployment remains recorded below.
 
+## Current local candidate — Item Purchase and Vendor Reset Filters
+
+The candidate adds Reset Filters to item purchase sources and persists seller realm/zone filters in the URL. Reset restores the default career, realm and zone selections, clears only those filters and cursors, returns vendor results to the first page, preserves unrelated query parameters, and disables itself at the defaults.
+
+`npm test` passed after the final code change on `543eab1`; the candidate was then rebased onto documentation-only `98c93a3`, and `git diff --check` passes. Headless Chrome verified populated seller data on item `435290`: selecting Order and Altdorf reduced the view from three rows to two, survived refresh and Back/Forward navigation, and Reset restored three rows while preserving `foo=keep`. Item `450704` has one purchase-source relationship but no displayable vendor spawn rows; its career URL state and Reset behavior passed, and this candidate does not claim populated purchase rows. Desktop, tablet and phone layouts had no horizontal overflow or page errors. Screenshots: `%TEMP%\item-vendor-reset-final-desktop.png`, `%TEMP%\item-vendor-reset-final-tablet.png`, `%TEMP%\item-vendor-reset-final-phone.png`, plus the matching `item-purchase-reset-final-*` captures. This candidate remains local pending deployment.
 ## Previous deployed release — Character Scenario record summary
 
 Deployed to Dalen `main` in commit `0d32fad03bcc90eca1d678a92fd8b5332f50cc73`. GitHub Actions Build and Deploy run [46287489070](https://github.com/dalen/killboard/actions/runs/46287489070) succeeded.

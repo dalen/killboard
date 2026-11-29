@@ -103,7 +103,18 @@ export const ItemVendorsPurchase = ({
 
   return (
     <>
-      <ItemVendorsFilters />
+      <ItemVendorsFilters
+        onReset={() => {
+          void refetch({
+            itemId,
+            first: perPage,
+            last: undefined,
+            after: undefined,
+            before: undefined,
+            usableByCareer: undefined,
+          });
+        }}
+      />
       <WarhammerScrollPane
         className="item-relation-scroll"
         ariaLabel={t('pages:itemSources.scrollPaneLabel')}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { GoldPrice } from '@/components/GoldPrice';
@@ -8,6 +8,7 @@ import { type Query, Realm } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import { QueryPagination } from '@/components/global/QueryPagination';
+import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
 import { ItemPopupTrigger } from '@/components/item/ItemPopupTrigger';
 
 const ITEM_INFO = gql`
@@ -63,8 +64,9 @@ const BLANK_ZONE_VALUE = '__blank_zone__';
 
 export const ItemVendorsSell = ({ itemId }: { itemId: string | undefined }) => {
   const [perPage, setPerPage] = useState(25);
-  const [realmFilter, setRealmFilter] = useState('all');
-  const [zoneFilter, setZoneFilter] = useState('all');
+  const [search, setSearch] = useSearchParams();
+  const realmFilter = search.get('vendorRealm') ?? 'all';
+  const zoneFilter = search.get('vendorZone') ?? 'all';
   const { t } = useTranslation(['common', 'components']);
   const { loading, error, data, refetch } = useQuery<Query>(ITEM_INFO, {
     variables: {
@@ -87,6 +89,25 @@ export const ItemVendorsSell = ({ itemId }: { itemId: string | undefined }) => {
   }
 
   const { pageInfo } = vendorItems;
+  const filtersChanged =
+    realmFilter !== 'all' ||
+    zoneFilter !== 'all' ||
+    search.has('after') ||
+    search.has('before');
+  const resetFilters = (): void => {
+    const next = new URLSearchParams(search);
+    ['vendorRealm', 'vendorZone', 'after', 'before'].forEach((key) =>
+      next.delete(key),
+    );
+    setSearch(next);
+    void refetch({
+      itemId,
+      first: perPage,
+      last: undefined,
+      after: undefined,
+      before: undefined,
+    });
+  };
 
   const allCreatures = vendorItems.nodes.flatMap((vendorItem) =>
     vendorItem.creatures
@@ -159,8 +180,23 @@ export const ItemVendorsSell = ({ itemId }: { itemId: string | undefined }) => {
               id="vendor-realm-filter"
               value={realmFilter}
               onChange={(event) => {
-                setRealmFilter(event.target.value);
-                setZoneFilter('all');
+                const next = new URLSearchParams(search);
+                if (event.target.value === 'all') {
+                  next.delete('vendorRealm');
+                } else {
+                  next.set('vendorRealm', event.target.value);
+                }
+                next.delete('vendorZone');
+                next.delete('after');
+                next.delete('before');
+                setSearch(next);
+                void refetch({
+                  itemId,
+                  first: perPage,
+                  last: undefined,
+                  after: undefined,
+                  before: undefined,
+                });
               }}
             >
               <option value="all">
@@ -182,7 +218,24 @@ export const ItemVendorsSell = ({ itemId }: { itemId: string | undefined }) => {
             <select
               id="vendor-zone-filter"
               value={zoneFilter}
-              onChange={(event) => setZoneFilter(event.target.value)}
+              onChange={(event) => {
+                const next = new URLSearchParams(search);
+                if (event.target.value === 'all') {
+                  next.delete('vendorZone');
+                } else {
+                  next.set('vendorZone', event.target.value);
+                }
+                next.delete('after');
+                next.delete('before');
+                setSearch(next);
+                void refetch({
+                  itemId,
+                  first: perPage,
+                  last: undefined,
+                  after: undefined,
+                  before: undefined,
+                });
+              }}
             >
               <option value="all">
                 {t('components:itemVendorsFilters.all')}
@@ -197,6 +250,12 @@ export const ItemVendorsSell = ({ itemId }: { itemId: string | undefined }) => {
             </select>
           </div>
         </div>
+      </div>
+      <div className="is-flex is-justify-content-flex-end mt-2">
+        <WarhammerResetFilters
+          disabled={!filtersChanged}
+          onClick={resetFilters}
+        />
       </div>
       <WarhammerScrollPane
         className="item-relation-scroll"

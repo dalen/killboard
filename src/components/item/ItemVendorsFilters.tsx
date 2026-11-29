@@ -2,11 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 import { Career } from '@/__generated__/graphql';
 import type { ReactElement } from 'react';
+import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
 
 const getCareerFilters = (search: URLSearchParams) => {
   const career = search.get('career');
 
-  if (career === 'all') {
+  if (career == null || career === 'all') {
     return {};
   }
 
@@ -19,7 +20,11 @@ export const getCurrentFilters = (search: URLSearchParams) => ({
   ...getCareerFilters(search),
 });
 
-export const ItemVendorsFilters = (): ReactElement => {
+export const ItemVendorsFilters = ({
+  onReset,
+}: {
+  onReset: () => void;
+}): ReactElement => {
   const { t } = useTranslation(['components', 'enums']);
   const [search, setSearch] = useSearchParams();
 
@@ -37,8 +42,15 @@ export const ItemVendorsFilters = (): ReactElement => {
               <select
                 value={career}
                 onChange={(event) => {
-                  search.set('career', event.target.value);
-                  setSearch(search);
+                  const next = new URLSearchParams(search);
+                  next.delete('after');
+                  next.delete('before');
+                  if (event.target.value === 'all') {
+                    next.delete('career');
+                  } else {
+                    next.set('career', event.target.value);
+                  }
+                  setSearch(next);
                 }}
               >
                 <option value="all">
@@ -119,6 +131,19 @@ export const ItemVendorsFilters = (): ReactElement => {
               </select>
             </div>
           </div>
+        </div>
+        <div className="is-flex is-justify-content-flex-end mt-2">
+          <WarhammerResetFilters
+            disabled={
+              career === 'all' && !search.has('after') && !search.has('before')
+            }
+            onClick={() => {
+              const next = new URLSearchParams(search);
+              ['career', 'after', 'before'].forEach((key) => next.delete(key));
+              setSearch(next);
+              onReset();
+            }}
+          />
         </div>
       </div>
     </div>
