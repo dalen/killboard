@@ -2,6 +2,30 @@ import { useSearchParams } from 'react-router';
 import { type ReactElement, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { InstanceEncounterRunFilterInput } from '@/__generated__/graphql';
+import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
+
+const instanceEncounterFilterKeys = [
+  'dateFrom',
+  'dateThrough',
+  'compare',
+  'completed',
+  'minItemRatingMin',
+  'minItemRatingMax',
+  'avgItemRatingMin',
+  'avgItemRatingMax',
+  'maxItemRatingMin',
+  'maxItemRatingMax',
+] as const;
+
+const hasInstanceEncounterFilters = (search: URLSearchParams): boolean =>
+  instanceEncounterFilterKeys.some((key) => {
+    const value = search.get(key);
+    if (value == null || value === '') return false;
+    if (key === 'completed') return value !== '0';
+    if (key === 'compare') return value === 'previous';
+    if (key.endsWith('Min') || key.endsWith('Max')) return value !== '0';
+    return Boolean(getValidDate(value));
+  });
 
 type DateRange = { from: string; through: string };
 
@@ -214,6 +238,10 @@ export const InstanceEncounterRunsFilters = (): ReactElement => {
     from: getValidDate(search.get('dateFrom')),
     through: getValidDate(search.get('dateThrough')),
   }));
+  const filtersChanged =
+    hasInstanceEncounterFilters(search) ||
+    dateRange.from !== getValidDate(search.get('dateFrom')) ||
+    dateRange.through !== getValidDate(search.get('dateThrough'));
   const completed =
     search.get('completed') && Number(search.get('completed') ?? 0);
   const minItemRatingMin =
@@ -274,6 +302,12 @@ export const InstanceEncounterRunsFilters = (): ReactElement => {
     }
     setSearch(next);
   };
+  const resetFilters = (): void => {
+    const next = new URLSearchParams(search);
+    instanceEncounterFilterKeys.forEach((key) => next.delete(key));
+    setDateRange({ from: '', through: '' });
+    setSearch(next);
+  };
   const invalidDateRange =
     dateRange.from && dateRange.through && dateRange.from > dateRange.through;
   const comparisonRange =
@@ -324,7 +358,7 @@ export const InstanceEncounterRunsFilters = (): ReactElement => {
                   }
                 />
               </div>
-              <div className="column is-narrow">
+              <div className="column is-narrow is-flex is-align-items-flex-end is-flex-wrap-wrap gap-2">
                 <button
                   className="button is-warning"
                   type="button"
@@ -333,6 +367,10 @@ export const InstanceEncounterRunsFilters = (): ReactElement => {
                 >
                   {t('components:scenarioFilters.applyDateFilters')}
                 </button>
+                <WarhammerResetFilters
+                  disabled={!filtersChanged}
+                  onClick={resetFilters}
+                />
               </div>
             </div>
           </div>
@@ -402,7 +440,7 @@ export const InstanceEncounterRunsFilters = (): ReactElement => {
                   type="number"
                   step={1}
                   placeholder="0"
-                  value={minItemRatingMax ?? undefined}
+                  value={minItemRatingMax ?? ''}
                   onChange={(event) => {
                     search.set('minItemRatingMax', event.target.value);
                     setSearch(search);
@@ -424,7 +462,7 @@ export const InstanceEncounterRunsFilters = (): ReactElement => {
                   type="number"
                   step={1}
                   placeholder="0"
-                  value={minItemRatingMin ?? undefined}
+                  value={minItemRatingMin ?? ''}
                   onChange={(event) => {
                     search.set('minItemRatingMin', event.target.value);
                     setSearch(search);
@@ -449,7 +487,7 @@ export const InstanceEncounterRunsFilters = (): ReactElement => {
                   type="number"
                   step={1}
                   placeholder="0"
-                  value={avgItemRatingMax ?? undefined}
+                  value={avgItemRatingMax ?? ''}
                   onChange={(event) => {
                     search.set('avgItemRatingMax', event.target.value);
                     setSearch(search);
@@ -471,7 +509,7 @@ export const InstanceEncounterRunsFilters = (): ReactElement => {
                   type="number"
                   step={1}
                   placeholder="0"
-                  value={avgItemRatingMin ?? undefined}
+                  value={avgItemRatingMin ?? ''}
                   onChange={(event) => {
                     search.set('avgItemRatingMin', event.target.value);
                     setSearch(search);
@@ -496,7 +534,7 @@ export const InstanceEncounterRunsFilters = (): ReactElement => {
                   type="number"
                   step={1}
                   placeholder="0"
-                  value={maxItemRatingMax ?? undefined}
+                  value={maxItemRatingMax ?? ''}
                   onChange={(event) => {
                     search.set('maxItemRatingMax', event.target.value);
                     setSearch(search);
@@ -518,7 +556,7 @@ export const InstanceEncounterRunsFilters = (): ReactElement => {
                   type="number"
                   step={1}
                   placeholder="0"
-                  value={maxItemRatingMin ?? undefined}
+                  value={maxItemRatingMin ?? ''}
                   onChange={(event) => {
                     search.set('maxItemRatingMin', event.target.value);
                     setSearch(search);

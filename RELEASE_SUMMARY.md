@@ -1,4 +1,12 @@
-# Latest deployed release — Character Scenario record summary
+# Latest deployed release — Creature and Guild Members Reset Filters
+
+Deployed to Dalen `main` in commit `d1115a1fc52d1bda8a4f3fbbd2cee075780d74f6` (`feat: add reset filters to creatures and guild members`). GitHub Actions Build and Deploy run [46288911200](https://github.com/dalen/killboard/actions/runs/46288911200) succeeded.
+
+Production Creature Reset cleared the realm filter, restored the default 50 rows, disabled itself and preserved unrelated URL state. Production Goblin Workers Union members (#3936) reset from page 3 (9 rows) to page 1 (25 rows), clearing career/page filters while retaining sort and page-size settings. Desktop/tablet/phone checks passed with no overflow, page errors or failed responses.
+
+Only the Creature page, shared form-control layout, Guild Member list styling and release records were included.
+
+## Previous deployed release — Character Scenario record summary
 
 Deployed to Dalen `main` in commit `0d32fad03bcc90eca1d678a92fd8b5332f50cc73`. GitHub Actions Build and Deploy run [46287489070](https://github.com/dalen/killboard/actions/runs/46287489070) succeeded.
 
@@ -12,13 +20,13 @@ Production `/items?query=overlord` reset immediately to the default first 25 res
 
 Only `src/pages/Items.tsx` and the associated release records were included.
 
-## Current local candidate — Creature and Guild Member Reset Filters
+## Current local candidate — Instance Runs and Instance Statistics Reset Filters
 
-Based on deployed Dalen `main` at `ed7792fa2d9cbeff474bfa0b3be0a4b22583e3b5`. The candidate changes `src/pages/Creatures.tsx`, shared filter-control layout in `src/components/global/WarhammerFormControls.scss`, and Guild Member reset behavior in `src/components/guild/GuildMemberList.tsx` and its stylesheet.
+Based on deployed Dalen `main` at `d1115a1fc52d1bda8a4f3fbbd2cee075780d74f6`. The candidate changes only `src/components/instance_run/InstanceRunsFilters.tsx` and `src/components/instance_statistics/InstanceEncounterRunsFilters.tsx`.
 
-Creature Reset clears name, realm, role, location and cursor filters, restores 50 rows, and updates the name field and results immediately. Guild Members uses the shared Reset action to clear career/rank and return to the first member page while preserving sort and page-size preferences. Both actions disable at defaults.
+Instance Runs Reset restores the established Last 7 days, All instances, no additional encounter/rating constraints, first page and 25 rows. It immediately updates the form/results and removes its filter/cursor parameters while preserving unrelated query values. Instance Statistics Reset restores the established all-history defaults (blank dates, not completed-only, no comparison or rating bounds), updates every visible control immediately, clears only its filter keys, and preserves the instance route and unrelated query values.
 
-Populated headless Chrome checks returned two filtered creatures and 478 loaded Goblin Workers Union members. Creature Reset cleared the realm filter and cursor state, restored page size 50, disabled itself, and preserved an unrelated `foo=keep` parameter. Guild Members Reset returned from filtered page 3 to page 1 (9 to 25 rows), removed career and page filters, and preserved `memberSort=level`, `memberDirection=desc` and `membersPerPage=25`. Desktop/tablet/phone checks showed no horizontal overflow, page errors or failed responses. `npm test` and `git diff --check` passed on the exact application candidate. This candidate is uncommitted and undeployed.
+Headless Chrome passed populated filter and reset interactions. Instance Statistics #260 returned 23 encounter rows for a bounded date window; after reset, both date fields, completion checkbox, and all six rating inputs cleared, previous-period comparison turned off, and Reset disabled. Instance Runs returned to period `7d`, instance `all`, disabled custom date controls, and Reset disabled. Desktop/tablet/phone layouts had no overflow, browser page errors or failed responses. `npm test` and `git diff --check` passed on the exact application candidate. This candidate is uncommitted and undeployed.
 
 # Previous deployed release — Instance Run encounter attempt history
 

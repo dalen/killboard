@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 import type { InstanceRunFilterInput } from '@/__generated__/graphql';
 import type { ReactElement } from 'react';
+import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
 import {
   getInstanceRunFamily,
   INSTANCE_RUN_FAMILIES,
@@ -105,6 +106,41 @@ export const getInstanceRunDateRange = (
   const through = getValidDate(search.get('through'));
   // Treat an empty custom URL as the safe default instead of an all-history query.
   return !from && !through ? getPresetDateRange('7d') : { from, through };
+};
+
+const instanceRunFilterKeys = [
+  'instance',
+  'period',
+  'from',
+  'through',
+  'completedEncounters',
+  'minItemRatingMin',
+  'minItemRatingMax',
+  'avgItemRatingMin',
+  'avgItemRatingMax',
+  'maxItemRatingMin',
+  'maxItemRatingMax',
+] as const;
+const instanceRunRatingKeys = instanceRunFilterKeys.filter((key) =>
+  key.toLowerCase().includes('itemrating'),
+);
+
+const hasInstanceRunFilters = (params: URLSearchParams): boolean => {
+  const rawPeriod = params.get('period');
+  const period = getSelectedPeriod(params);
+  const completed = params.get('completedEncounters');
+  return (
+    (params.has('instance') && params.get('instance') !== 'all') ||
+    (rawPeriod !== null && rawPeriod !== '7d') ||
+    period !== '7d' ||
+    (completed !== null && completed !== '' && completed !== '0') ||
+    instanceRunRatingKeys.some((key) => {
+      const value = params.get(key);
+      return value !== null && value.trim() !== '' && value !== '0';
+    }) ||
+    params.has('after') ||
+    params.has('before')
+  );
 };
 
 const getCompletedEncountersFilters = (
@@ -295,6 +331,18 @@ export const InstanceRunsFilters = ({
     setSearch(next);
     onApply();
   };
+
+  const resetFilters = (): void => {
+    const next = new URLSearchParams(search);
+    [...instanceRunFilterKeys, 'after', 'before'].forEach((key) =>
+      next.delete(key),
+    );
+    setDraft(next);
+    setSearch(next);
+    onApply();
+  };
+  const filtersChanged =
+    hasInstanceRunFilters(search) || hasInstanceRunFilters(draft);
 
   const requestedInstance = draft.get('instance') ?? 'all';
   const instance =
@@ -575,7 +623,11 @@ export const InstanceRunsFilters = ({
             </div>
           </div>
         </div>
-        <div className="is-flex is-justify-content-flex-end mt-2">
+        <div className="is-flex is-justify-content-flex-end is-align-items-center is-flex-wrap-wrap gap-2 mt-2">
+          <WarhammerResetFilters
+            disabled={!filtersChanged}
+            onClick={resetFilters}
+          />
           <button
             className="button is-primary"
             type="submit"
