@@ -2,18 +2,19 @@
   "schemaVersion": 1,
   "project": "Killboard Core",
   "updatedAt": "2026-11-29",
-  "completionRule": "Only requirements marked Verified and Complete with production or explicit acceptance evidence count as complete.",
+  "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "705fe94104cb237a07c6eb3af36bf374ac87c4ce",
-    "primaryWorktreeHead": "705fe94104cb237a07c6eb3af36bf374ac87c4ce",
-    "primaryWorktreeState": "codex/killboard-core-primary; KC-026 and KC-027 deployed as 705fe94104cb237a07c6eb3af36bf374ac87c4ce; KC-028 remains outstanding."
+    "deployedMain": "74197d7",
+    "primaryWorktreeHead": "74197d7",
+    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main at 74197d7 with local KC-029 and KC-030/KC-031 release candidates. Routine verified Killboard batches are authorized for deployment without another prompt. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
     "Outstanding": "Actionable work not yet implemented or verified.",
     "In Development": "A preserved local candidate is actively being integrated.",
     "Implemented — Awaiting Verification": "Implementation exists; required final evidence is missing.",
-    "API / External Dependency": "Requires a documented upstream data contract or service change before accurate implementation."
+    "API / External Dependency": "Requires a documented upstream data contract or service change before accurate implementation.",
+    "Retired — Out of Scope": "Permanently excluded from the actionable workload and completion denominator; reported separately and not treated as complete or blocked."
   },
   "requirements": [
     {
@@ -98,7 +99,7 @@
         "Reset is disabled at defaults and every new filterable page includes it."
       ],
       "evidence": "Shared reset control plus deployed route-by-route reset batches.",
-      "nextAction": "Complete remaining page audit in KC-026 through KC-028."
+      "nextAction": "Retain the shared reset standard. KC-029 audits only non-retired routes."
     },
     {
       "id": "KC-007",
@@ -406,7 +407,7 @@
       "id": "KC-028",
       "category": "Reset Filters",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "Retired — Out of Scope",
       "title": "Audit Ranked Leaderboard selectors for reset behavior",
       "dependencies": [
         "KC-006"
@@ -415,32 +416,81 @@
         "Document whether season/type selectors constitute filters and whether default season/solo state warrants an immediate reset action.",
         "If applicable, reset returns latest season and solo defaults without losing unrelated context."
       ],
-      "evidence": "Route has season/type selectors; no documented reset audit result yet.",
-      "nextAction": "Inspect current source once, then update the workload based on evidence."
+      "evidence": "EXEC-00 instruction #13 (2026-11-29): Ranked Leaderboard and Ranked gameplay are permanently retired. The local src/pages/RankedLeaderboard.tsx edit is preserved as inactive recovery material only; do not test, restore, include in a release, or deploy it. Existing production route/code remain unchanged.",
+      "nextAction": "No further Ranked work. Preserve local edits as inactive recovery material; exclude this requirement from actionable completion totals."
     },
     {
       "id": "KC-029",
       "category": "Reset Filters",
       "priority": "P1",
-      "status": "Outstanding",
+      "status": "Implemented — Awaiting Verification",
       "title": "Close the site-wide Reset Filters audit",
       "dependencies": [
-        "KC-026",
-        "KC-027",
-        "KC-028"
+        "KC-006"
       ],
       "acceptanceCriteria": [
-        "Every existing filterable Killboard route is inventoried and either has a verified reset or a documented reason reset is inappropriate.",
-        "Every new filterable route includes shared Reset Filters by default."
+        "Every non-retired filterable Killboard route is inventoried and has a verified Reset Filters action or a documented reason reset is inappropriate.",
+        "Every new filterable route includes the shared Reset Filters action.",
+        "Retired Ranked work is excluded from this route audit and from the actionable completion denominator."
       ],
-      "evidence": "All previously approved reset batches are deployed; Guild Register, Storyline and RankedLeaderboard remain to resolve.",
-      "nextAction": "Complete KC-026 through KC-028, then record route inventory."
+      "evidence": "Completed the non-Ranked route audit. Added the shared immediate Reset Filters action to the Storylines catalogue search. Local populated Playwright: 9 storyline cards by default, Greenskin search returned 2, reset restored 9 and disabled again at desktop (1440), tablet (768) and phone (390); no browser errors, failed requests or horizontal overflow. npm test and git diff --check passed. Production verification remains pending; routine verified Killboard releases are authorized without another prompt.",
+      "nextAction": "Ship KC-029 in its own small release and verify production, then finish the KC-030/KC-031 Scenario reference batch.",
+      "routeAudit": [
+        {
+          "route": "/scenarios and character/guild/scenario scenario tabs",
+          "result": "Shared Reset Filters in ScenarioFilters; deployed and verified."
+        },
+        {
+          "route": "/kills, /activity, /zone-comparison, /zone_heatmap/:id",
+          "result": "Shared reset controls present in their filter panels; deployed batches already verified."
+        },
+        {
+          "route": "/guild-register, /guild/:id/members, /guild/:id/feud/:id",
+          "result": "Guild Register, member and feud reset controls present; Guild Register batch production-verified; remaining controls covered by deployed batches."
+        },
+        {
+          "route": "/character/:id kills/scenarios/skirmishes and /guild/:id kills/scenarios/skirmishes",
+          "result": "Reuse KillsFilters, ScenarioFilters and SkirmishFilters with reset actions; deployed."
+        },
+        {
+          "route": "/skirmishes and skirmish detail tabs",
+          "result": "Browse/detail routes have no page-level user filter state; not applicable."
+        },
+        {
+          "route": "/instances, /instance-runs, /instance-statistics/:id",
+          "result": "Shared reset actions in list and statistics filters; deployed and verified."
+        },
+        {
+          "route": "/items, /equipment, /item/:id purchase/vendor/chapter/drop tabs, /creature/:id/vendorItems",
+          "result": "Reset actions present for item browsing, set compare, purchases, vendors, chapters, drops and creature vendor items; deployed."
+        },
+        {
+          "route": "/creatures, /gameobjects, /quests, /storylines/:id",
+          "result": "Shared reset actions present; deployed and verified."
+        },
+        {
+          "route": "/storylines",
+          "result": "Local catalogue search is a filter. Shared Reset Filters added in this KC-029 candidate; clears immediately."
+        },
+        {
+          "route": "/search/:query and /search/guild/:query",
+          "result": "Search term is required route identity and results are paginated from that term; no empty-query browse state, so Reset Filters is not applicable."
+        },
+        {
+          "route": "/character/:playerId/feud/:playerId, /player/:id comparisons, event calendar, entity detail pages and Equipment Armory",
+          "result": "No adjustable page filter state; not applicable."
+        },
+        {
+          "route": "/ranked-leaderboard",
+          "result": "Explicitly excluded from inventory by EXEC-00 #13; existing production route/code is untouched."
+        }
+      ]
     },
     {
       "id": "KC-030",
       "category": "Scenarios",
       "priority": "P1",
-      "status": "Outstanding",
+      "status": "In Development",
       "title": "Prepare the approved Scenario detail visual reference",
       "dependencies": [
         "KC-003",
@@ -451,14 +501,14 @@
         "Current calculations, character links and responsive behavior are preserved.",
         "Show the populated desktop/tablet/phone reference in the in-chat browser before broader panel rollout."
       ],
-      "evidence": "User selected Scenario detail as the reference for the wider Return of Reckoning redesign.",
-      "nextAction": "Start after the Reset Filters audit is complete."
+      "evidence": "Implemented compact framed Scenario detail reference using existing approved Warhammer panels, tabs and form controls. Populated Garden of Morr (scenario 03c367ae-7d2a-430d-9ebf-b3c70c351fbf): 10 scoreboard rows, Order 40 / Destruction 115, recorded team composition and match leaders. Headless Playwright passed desktop 1440, tablet 768 and phone 390 layouts, populated data, time-zone URL updates, tab navigation and browser back/forward; no failed requests, page errors or document overflow. npm test and git diff --check passed. The interactive in-chat browser is unavailable; desktop/tablet/phone screenshots were presented inline for visual review.",
+      "nextAction": "Keep this implementation as the Scenario visual reference. Ship only after KC-031's shared panel wrapper is complete; wait for new visual direction before rolling the panel treatment across other pages."
     },
     {
       "id": "KC-031",
       "category": "Warhammer design system",
       "priority": "P1",
-      "status": "Outstanding",
+      "status": "Implemented — Awaiting Verification",
       "title": "Define the reusable Warhammer panel frame",
       "dependencies": [
         "KC-030"
@@ -468,7 +518,8 @@
         "The frame has no seams, clipping or incorrect stretching at supported zoom levels."
       ],
       "evidence": "Design direction approved; Scenario detail remains the first visual reference.",
-      "nextAction": "Derive component from the approved Scenario reference, not a parallel page-specific system."
+      "evidence": "Added reusable WarhammerPanel with the existing window-frame nine-slice, optional semantic heading levels, and caller-controlled responsive layout. Applied it to the Scenario match header, scoreboard frame, team-composition panels and match-leader panels. npm test passed. Populated headless Playwright on Garden of Morr passed at desktop 1440, tablet 768 and phone 390: 9 framed panels, 10 scoreboard rows, Order 40 / Destruction 115, source frame URL confirmed, no document overflow, failed requests or page errors. Time-zone URL changes, Kills tab navigation and browser back/forward passed. Renders at 75%, 80%, 100%, 125%, 150%, 175% and 200% zoom-equivalent device scales used a matching CSS viewport and device scale factor; all retained the single-image border frame with no visible seams/clipping in inspected 125% and 175% captures. Ctrl +/- does not control browser chrome zoom in headless mode; this is recorded as scale-equivalent rendering evidence.",
+      "nextAction": "Ship with the Scenario reference and verify the deployed panels. Continue to page-family rollout after new visual direction; do not reopen accepted artwork without a defect."
     },
     {
       "id": "KC-032",
@@ -1118,5 +1169,12 @@
       "evidence": "Permanent small-release and production verification rules.",
       "nextAction": "Apply to the next approved batch without repeating unrelated tests."
     }
-  ]
+  ],
+  "workloadTotals": {
+    "requirements": 75,
+    "actionable": 74,
+    "verifiedComplete": 29,
+    "completionPercent": 39.2,
+    "retiredOutOfScope": 1
+  }
 }

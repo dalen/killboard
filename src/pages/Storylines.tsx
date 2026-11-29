@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
+import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
 import type { ReactElement } from 'react';
 import './Storylines.scss';
 import type { GetWarJournalStorylinesQuery } from '@/__generated__/graphql';
@@ -74,14 +75,21 @@ export const Storylines = (): ReactElement => {
               <label className="label" htmlFor="storyline-search">
                 {t('pages:warJournalStorylines.search')}
               </label>
-              <input
-                id="storyline-search"
-                className="input"
-                type="search"
-                value={search}
-                placeholder={t('pages:warJournalStorylines.searchPlaceholder')}
-                onChange={(event) => setSearch(event.currentTarget.value)}
-              />
+              <div className="is-flex is-align-items-center is-flex-wrap-wrap" style={{ gap: '0.5rem' }}>
+                <input
+                  id="storyline-search"
+                  className="input"
+                  type="search"
+                  value={search}
+                  placeholder={t('pages:warJournalStorylines.searchPlaceholder')}
+                  onChange={(event) => setSearch(event.currentTarget.value)}
+                  style={{ flex: '1 1 16rem' }}
+                />
+                <WarhammerResetFilters
+                  disabled={!search.trim()}
+                  onClick={() => setSearch('')}
+                />
+              </div>
             </div>
           </div>
         </div>

@@ -19,18 +19,20 @@
 - Keep the designated lead preview server available for user review. A specialist's temporary server must use its isolated worktree and port, then be closed immediately after verification. Never commit browser auth state or expose credentials.
 - Never open, control, resize, or interfere with the user's personal desktop browser during development. Use the in-chat browser for interactive previews; if it is unavailable, use headless Playwright screenshots/checks and state that limitation.
 
-## Independent subagent browser verification
+## Single-lead development and worktree policy
 
-- Each implementation subagent must verify its own work before returning it to the lead. Use headless Chrome by default, reuse the documented Playwright setup and repository verification utilities, and run only against an isolated worktree, browser context/profile and development port.
-- Up to three project-owned browser verification sessions may run simultaneously. Reduce concurrency if CPU, GPU or memory contention appears. Respect API rate limits and avoid duplicate broad queries.
-- Preserve hardware-accelerated WebGL when verifying 3D rendering; do not silently fall back to software rendering. For required visual checks, capture and inspect screenshots at requested viewports and interaction states. Check actual behavior, console errors and failed requests; compilation and unit tests alone do not establish success.
-- Close each browser, context and temporary server started by the subagent immediately after verification. Use `finally` cleanup so assertions, crashes and timeouts do not leave Chrome processes or servers behind. Do not terminate any process unless its executable, profile, parent and owning project have been verified.
-- The lead performs final integrated regression testing on the assembled candidate and reuses specialist evidence for unchanged behavior instead of repeating every successful specialist test.
+- The lead agent is the sole developer for this project. Do not spawn or assign subagents unless the user explicitly approves delegation for that task.
+- Use the configured primary development worktree consistently. Complete one feature at a time, including implementation, functional checks and rendered desktop/tablet/phone verification, before moving on.
+- Create another worktree only when required to isolate a release candidate or prevent a demonstrated conflict. Before worktree changes, inventory paths, branches, commits, staged/modified/untracked files and owned processes. Never delete a worktree, discard or overwrite changes, reset, clean, force-push or perform destructive consolidation without the user's approval.
+- Consolidate only reviewed compatible changes. Preserve uncertain, conflicting or unverified candidates in place and record their exact worktree and next action in the single recovery checkpoint.
+- Reuse prior research and valid verification evidence. Do not repeat audits or tests when the intervening changes do not affect their scope.
+- Use headless Chrome by default and the documented Playwright setup. Check actual functionality, console errors, failed requests and rendered screenshots where visual verification is required. Keep hardware-accelerated WebGL for 3D checks; close browser/context/server resources in `finally` immediately after verification.
+- Do not terminate a process unless its executable, profile, parent and project ownership are confirmed. Do not interfere with the user's personal browser or another project session.
 ## Change verification
 
 - Verify the rendered route and populated behavior; a passing build alone does not establish that a UI change works.
 - Include phone and tablet viewport checks in the implementation task for responsive UI work.
-- Do not push, merge, or deploy without fresh explicit user approval.
+- Follow the user's standing release authorization for routine small batches. A current instruction that explicitly withholds deployment authorization, a material scope change, or a safety blocker takes precedence.
 
 ## Small, frequent releases
 
@@ -40,7 +42,7 @@
 - Maintain `RELEASE_SUMMARY.md` incrementally and keep a running inventory of verified changes and outstanding defects.
 - Reuse valid verification evidence when later changes have not affected the tested behavior. Run the final required release pipeline against the exact release candidate.
 - Keep major experimental features, including the Dressing Room, isolated in separate branches and checkouts. Do not let an unfinished feature indefinitely delay independently verified improvements; preserve unfinished work safely for a later release.
-- Request explicit approval before pushing to `main` or deploying. After deployment, verify production and immediately resume the development queue.
+- For routine, small and verified Killboard batches within the active queue, commit, push to `main` and deploy without requesting another approval. Stop for approval if the user limits the release scope, a safety blocker appears, or the release materially expands beyond the authorized queue. After deployment, verify production and immediately resume the development queue.
 - Aim for smaller, safer and faster releases, less repeated testing, lower context use and easier rollback.
 
 ## Player-facing design preference
@@ -90,8 +92,10 @@
 - Maintain the task queue and audit ledger through interruptions and compaction. Progress summaries are checkpoints, not completion. Pause only when requested, when the goal is complete, or when only documented external blockers remain.
 - Conserve context: rely on the persistent ledger, avoid repeating completed research or tests on unchanged code, inspect only relevant files, and continue independent work when one item is blocked. Keep progress updates concise.
 - Every UI change includes populated desktop, phone, and tablet rendering in the implementation pass, plus a check that desktop behavior remains sound. A passing build alone is insufficient. Localize new strings using project conventions.
-- Browser resource discipline is part of verification: allow up to three isolated headless specialist runs in parallel when resources permit, retain the lead preview server, and close each temporary browser session and server immediately after its evidence is captured. Keep in-chat interactive review on the lead-controlled queue.
-- Require fresh explicit user approval for each commit/push/merge/deployment. Approval for one release does not authorize another.
+- Browser resource discipline is part of verification: run one project-owned browser session at a time, retain the designated lead preview server, and close each temporary browser session and server immediately after its evidence is captured. Keep in-chat interactive review on the lead-controlled queue.
+- Maintain exactly one authoritative `KILLBOARD_CORE_MASTER_WORKLOAD.json` and one concise `KILLBOARD_CORE_CHECKPOINT.md` in the primary worktree. Keep durable requirement IDs, priorities, status, acceptance criteria, API dependencies, evidence and next action in the workload; use the checkpoint only for current branch/worktree state and the immediate resume point. Integrate only allowlisted workload summaries into the Command Center, and never infer completion without evidence.
+- Command Center reporting must not interrupt feature implementation. Let synchronization run automatically; do not repeatedly inspect, modify, test or visually verify the dashboard. Record synchronization or infrastructure failures for DEV-01 and continue feature work. Keep routine reporting and checkpoint administration to 60 seconds per milestone.
+- Follow the user's standing release authorization: routine small, independently verified batches in the agreed Killboard queue may be committed, pushed and deployed without asking again. Do not deploy when the current task explicitly withholds deployment authorization, when scope changes materially, or when a safety blocker appears.
 
 ## Gear Preview release isolation and rollback
 

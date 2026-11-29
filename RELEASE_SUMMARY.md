@@ -5,6 +5,9 @@ Deployed to Dalen `main` in commit `705fe94104cb237a07c6eb3af36bf374ac87c4ce` (`
 Production Guild Register showed 25 default guilds; filtering for Kingsmen returned one row, and Reset restored the default results and URL immediately. Greenskin Storyline #1 showed 36 entries; search returned a matching entry, and Reset cleared only its filters while preserving unrelated query state. Desktop, tablet and phone layouts passed without document overflow. Both routes hydrated and loaded populated data. The static host returned its configured 404 fallback for direct deep-link document requests; the application rendered normally. No failed application data requests or page errors were observed.
 
 The feature commit contains only `src/pages/GuildRegister.tsx`, `src/pages/Storyline.tsx` and this release record. KC-028 and unrelated local changes were excluded.
+## Retired local-only recovery — KC-028 Ranked Leaderboard Reset Filters
+
+`src/pages/RankedLeaderboard.tsx` adds the shared immediate Reset Filters action. Season and Solo/Group selections remain in the URL; reset returns to latest main season and Solo while preserving unrelated query state. Local `npm test`, `git diff --check` and targeted Oxlint passed. Headless Playwright verified selectors, URL changes, Back/Forward, reset disabled/enabled states, unrelated parameter preservation, and desktop/tablet/phone layouts without document overflow. The current Season 18 and tested Preseason 1 Group returned no leaderboard entries, so the empty table state was inspected. Screenshots: `kc028-ranked-desktop-final.png`, `kc028-ranked-768-final.png`, `kc028-ranked-390-final.png` in `%TEMP%`. EXEC-00 instruction #13 permanently retires Ranked Leaderboard work. Preserve the local edit in `src/pages/RankedLeaderboard.tsx` as inactive recovery material; exclude it from release scope and do not restore, test, or deploy it. Existing production code remains untouched.
 # Latest deployed release — Item Purchase and Vendor Reset Filters
 
 Deployed to Dalen `main` in commit `98bdffccac82444c1831f78ac525473c66e69f36` (`feat: add reset filters to item vendors`). GitHub Actions Build and Deploy run [46294563894](https://github.com/dalen/killboard/actions/runs/46294563894) succeeded.
@@ -464,6 +467,12 @@ Status: deployed to Dalen's `main` at `0ad71f48c128226e69c7f05fc81c265211becb84`
 Build and Deploy run [46101783455](https://github.com/dalen/killboard/actions/runs/46101783455) completed successfully. Production verification confirmed the populated Creature filter controls at `/creatures`, career selection on Imperator Yran (#4) narrowed the current vendor page to the two Bright Wizard-compatible items while War Crest costs remained visible, and Mrak (#3207915) shows “Equipment” with the original `/armory` route intact. The pushed tree contains only the eight reviewed files listed in this batch. The incomplete Instance Run edit and all 29 untracked Gear Preview texture files were preserved and excluded. Local `HEAD` and `origin/main` are synchronized at the deployed commit.
 
 The Equipment discovery and comparison hub is queued as a separate future feature; it is not part of this deployment.
+
+## Current local candidates — 2026-11-29
+
+- **KC-029 Storylines Reset Filters:** local verification passed with 9 default records, 2 Greenskin matches, immediate reset to all 9 records, correct disabled state, and desktop/tablet/phone layouts. No deployment recorded yet.
+- **KC-030/KC-031 Scenario reference and reusable Warhammer panel:** Garden of Morr populated reference and shared panel wrapper passed `npm test` and headless Playwright for responsive layouts, data, timezone URL state, navigation/history, and zoom-equivalent render scales. This is a separate candidate; do not combine it with the Storylines feature commit.
+- Keep `src/pages/RankedLeaderboard.tsx`, Gear Preview, its rollback procedure, and all 29 untracked texture files out of release staging.
 
 ## Released batch — Reset Filters for chapter rewards and creature vendor items
 
