@@ -16,16 +16,20 @@ const pageNumberByRoute = new Map<string, number>();
 export const QueryPagination = ({
   pageInfo,
   totalCount,
+  paginationId = 'main',
   perPage,
   refetch,
   onPerPageChange,
+  showPageSize = true,
   className = 'field is-grouped is-align-items-center is-pulled-right',
   layout = 'legacy',
 }: {
   pageInfo: PageInfo;
   totalCount?: number;
+  paginationId?: string;
   perPage: number;
   onPerPageChange: (perPage: number) => void;
+  showPageSize?: boolean;
   className?: string;
   layout?: 'legacy' | 'footer';
   refetch: (
@@ -38,7 +42,7 @@ export const QueryPagination = ({
   Array.from(paginationContext.keys())
     .filter((key) => /after|before|cursor|page|perpage/i.test(key))
     .forEach((key) => paginationContext.delete(key));
-  const paginationKey = `${window.location.pathname}?${paginationContext.toString()}`;
+  const paginationKey = `${window.location.pathname}?${paginationContext.toString()}:${paginationId}`;
   const [currentPage, setCurrentPage] = useState(
     () => pageNumberByRoute.get(paginationKey) ?? 1,
   );
@@ -147,24 +151,26 @@ export const QueryPagination = ({
       className={`query-pagination-footer ${className}`.trim()}
       aria-label={`${t('common:prevPage')} / ${t('common:nextPage')}`}
     >
-      <WarhammerSelect
-        id={`query-pagination-page-size-${controlId}`}
-        label={t('common:itemsPerPage')}
-        value={String(safePerPage)}
-        options={FOOTER_PAGE_SIZE_OPTIONS}
-        layout="inline"
-        onChange={(value) => {
-          const nextPerPage = Number(value);
-          pageNumberByRoute.set(paginationKey, 1);
-          onPerPageChange(nextPerPage);
-          void refetch({
-            after: undefined,
-            before: undefined,
-            first: nextPerPage,
-            last: undefined,
-          });
-        }}
-      />
+      {showPageSize && (
+        <WarhammerSelect
+          id={`query-pagination-page-size-${controlId}`}
+          label={t('common:itemsPerPage')}
+          value={String(safePerPage)}
+          options={FOOTER_PAGE_SIZE_OPTIONS}
+          layout="inline"
+          onChange={(value) => {
+            const nextPerPage = Number(value);
+            pageNumberByRoute.set(paginationKey, 1);
+            onPerPageChange(nextPerPage);
+            void refetch({
+              after: undefined,
+              before: undefined,
+              first: nextPerPage,
+              last: undefined,
+            });
+          }}
+        />
+      )}
       <div className="query-pagination-actions">
         <button
           className="button is-small"

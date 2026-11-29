@@ -27,6 +27,9 @@ export const KillsList = ({
   showTotalCount = true,
   description,
   includeZoneFilter = false,
+  onPerPageChange,
+  showPageSize = true,
+  paginationId = 'main',
 }: {
   query: DocumentNode;
   queryOptions?: useQuery.Options<Query>;
@@ -42,8 +45,14 @@ export const KillsList = ({
   showTotalCount?: boolean;
   description?: string;
   includeZoneFilter?: boolean;
+  onPerPageChange?: (perPage: number) => void;
+  showPageSize?: boolean;
+  paginationId?: string;
 }): React.ReactElement | null => {
-  const [currentPerPage, setPerPage] = React.useState(perPage >= 50 ? 50 : 25);
+  const [localPerPage, setLocalPerPage] = React.useState(perPage >= 50 ? 50 : 25);
+  const currentPerPage = onPerPageChange
+    ? (perPage >= 50 ? 50 : 25)
+    : localPerPage;
   const { t } = useTranslation(['common', 'components']);
   const [search] = useSearchParams();
   const searchKey = search.toString();
@@ -111,8 +120,10 @@ export const KillsList = ({
         layout="footer"
         pageInfo={pageInfo}
         totalCount={kills.totalCount ?? undefined}
+        paginationId={paginationId}
         perPage={currentPerPage}
-        onPerPageChange={setPerPage}
+        onPerPageChange={onPerPageChange ?? setLocalPerPage}
+        showPageSize={showPageSize}
         refetch={refetch}
       />
     </div>

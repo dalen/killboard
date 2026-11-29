@@ -62,7 +62,15 @@ const RECENT_KILLS = gql`
   }
 `;
 
-export const CharacterRecentKills = ({ id }: { id: number }): ReactElement => {
+export const CharacterRecentKills = ({
+  id,
+  perPage,
+  onPerPageChange,
+}: {
+  id: number;
+  perPage: number;
+  onPerPageChange: (perPage: number) => void;
+}): ReactElement => {
   const { t } = useTranslation('components');
 
   return (
@@ -72,7 +80,9 @@ export const CharacterRecentKills = ({ id }: { id: number }): ReactElement => {
       queryOptions={{
         variables: { id, time: {} },
       }}
-      perPage={25}
+      perPage={perPage}
+      onPerPageChange={onPerPageChange}
+      paginationId="character-kills"
       showTime={false}
       showKiller={false}
       mobileCards

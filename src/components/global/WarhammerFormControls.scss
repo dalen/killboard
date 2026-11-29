@@ -215,17 +215,22 @@
   position: absolute;
   top: calc(100% + 2px);
   z-index: 60;
+
+  &.is-open-upward {
+    bottom: calc(100% + 2px);
+    top: auto;
+  }
 }
 
 .warhammer-select-menu-scroll {
   height: auto;
-  max-height: min(280px, 52vh);
+  max-height: var(--warhammer-select-menu-max-height, min(280px, 52vh));
   min-height: 0;
   min-width: 0;
   width: 100%;
 
   .warhammer-scroll-viewport {
-    max-height: min(280px, 52vh);
+    max-height: var(--warhammer-select-menu-max-height, min(280px, 52vh));
   }
 }
 

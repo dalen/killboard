@@ -1,12 +1,19 @@
-# Local candidate — shared pagination footer — 2026-11-29
+# Local release candidate — shared character pagination — 2026-11-29
 
-Status: locally verified; not yet deployed. Candidate is based on deployed `c8d2ba63b021a0e7fce8c47be44ccf21251bb67d`.
+Candidate based on deployed `0993c08830bd445afc0d21296a0b12b0521347eb`. On character Kills pages, one page-size control now drives both the kills and deaths lists; each list keeps independent Previous/Next state. The shared Warhammer dropdown detects available viewport space, opens upward near the lower edge, and caps its menu height so every option remains reachable without scrolling the page.
+
+- `npm test` and `git diff --check` passed. Headless Playwright on populated character #2986096 verified one selector at desktop/tablet/phone widths; 25 rows per list became 50 per list (100 combined), with 50 mobile cards per column. At the bottom of the viewport, the 25/50 menu opened upward and stayed within the screen. Next moved the kills list to Page 2 while deaths remained on Page 1. No browser errors or failed app requests. Screenshots: `%TEMP%\\killboard-character-pagesize-open.png` and `%TEMP%\\killboard-character-shared-pagesize-phone.png`.
+- Only the character Kills pagination, shared footer/dropdown implementation and release records are in scope. The inactive Ranked recovery edit remains excluded.
+
+# Latest deployed release — shared pagination footer — 2026-11-29
+
+Deployed to Dalen `main` in commit `0993c08830bd445afc0d21296a0b12b0521347eb` (`feat: standardize pagination footers`). GitHub Actions Build and Deploy run [46320525973](https://github.com/dalen/killboard/actions/runs/46320525973) succeeded. The feature commit changed 37 reviewed files with 424 insertions and 118 deletions.
 
 - Active paginated routes default to 25 records and allow 25 or 50. The retired Ranked route is excluded and retains its existing paginator.
 - Replaced the cramped floating pagination row on active routes with a compact footer inside the result area, using the shared Warhammer dropdown and action buttons. Previous and Next stay in fixed positions and show disabled states when unavailable; the current page is shown between them, with total pages where the result count is available.
 - Updated Guild Members' separate page-index controls to match and retain its page indicator. Old `guildPerPage=10` and `membersPerPage=10` URLs return to the 25-row default while preserving other filters and route context.
-- Local `npm test` and `git diff --check` passed. Headless Playwright verified populated Guild Feud, Guild Members, public Scenarios and Guild Register. The Guild Feud list rendered 25 and 50 rows; Next/Previous updated both records and page number; Guild Members rendered 25 rows and retained the career filter when normalizing an old page-size URL. Footer fit was checked at 1440/768/390px with no browser errors, failed application requests or horizontal overflow. Current screenshots: `%TEMP%\\killboard-pagination-footer-final.png` and `%TEMP%\\killboard-pagination-footer-final-phone.png`.
-- Screenshots: `%TEMP%\killboard-pagination-footer-desktop.png`, `killboard-pagination-footer-phone.png`, `killboard-pagination-members-phone.png`.
+- `npm test` and `git diff --check` passed before deployment. Production headless Playwright verified populated Guild Feud, Guild Members and public Scenarios. Scenarios (`tier=1`) showed 25 rows and Page 1 of 30; Guild Members (Chosen) showed 25 rows and Page 1 of 3; Guild Feud showed 25 rows, then 50 after changing size, and Next/Previous changed both records and page number. Production desktop/tablet/phone layouts (1440/768/390px) had no browser errors, failed application requests or horizontal overflow. Screenshot: `%TEMP%\killboard-pagination-production.png`.
+- Local screenshots: `%TEMP%\killboard-pagination-footer-final.png`, `%TEMP%\killboard-pagination-footer-final-phone.png`, and `%TEMP%\killboard-pagination-members-phone.png`.
 - `src/pages/RankedLeaderboard.tsx` and `src/components/RankedLeaderboardTable.tsx` were excluded. The retired route remains unchanged.
 
 # Latest deployed release — Guild Register and Storyline Reset Filters

@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-29",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "c8d2ba63b021a0e7fce8c47be44ccf21251bb67d",
-    "primaryWorktreeHead": "c8d2ba63b021a0e7fce8c47be44ccf21251bb67d",
-    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main c8d2ba63b021a0e7fce8c47be44ccf21251bb67d. KC-032 Scenario list, Skirmish detail, Instance Hub and Guild Feud panel families are production verified; KC-076 Scenario group-size filters are also deployed. KC-077 shared pagination is in development. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
+    "deployedMain": "0993c08830bd445afc0d21296a0b12b0521347eb",
+    "primaryWorktreeHead": "0993c08830bd445afc0d21296a0b12b0521347eb",
+    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main 0993c08830bd445afc0d21296a0b12b0521347eb and has a locally verified KC-077 character Kills pagination correction pending deployment. KC-032 Scenario list, Skirmish detail, Instance Hub and Guild Feud panel families are production verified; KC-076 Scenario group-size filters and the shared KC-077 footer are deployed. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -1193,7 +1193,7 @@
       "id": "KC-077",
       "category": "Shared interface",
       "priority": "P1",
-      "status": "In Development",
+      "status": "Verified and Complete",
       "title": "Standardize page sizes and pagination footers across active Killboard pages",
       "dependencies": [
         "KC-005",
@@ -1201,22 +1201,22 @@
       ],
       "acceptanceCriteria": [
         "Active paginated routes default to at least 25 records and offer no page-size option below 25.",
-        "Cursor and page-index controls sit in a consistent footer within their result area, with stable Previous and Next positions and clear disabled states.",
+        "Cursor and page-index controls sit in a consistent footer within their result area, with stable Previous and Next positions, clear disabled states and a current page indicator.",
         "Show the current page number in the footer and include the total page count when the loaded result count supports it.",
         "Older URL page-size values below 25 normalize to the 25-record default while preserving route context and unrelated filters.",
         "Changing page size resets pagination to the first page and keeps displayed rows and URL-backed pagination state synchronized.",
         "Footers fit desktop, tablet and phone layouts without horizontal page overflow and remain keyboard accessible.",
         "The permanently retired Ranked route is excluded and keeps its existing pagination behavior."
       ],
-      "evidence": "The shared QueryPagination component and Guild Members had inconsistent placement and options; several active pages defaulted to 10 or 15 rows. Local populated Playwright checks now cover Guild Feud, Guild Members, public Scenarios and Guild Register, including page-size selection, Next navigation, old-URL normalization and desktop/tablet/phone footer layout. `npm test` and `git diff --check` pass. Screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md.",
-      "nextAction": "Finish exact-candidate checks, deploy this small release, verify a populated production page, and continue KC-032."
+      "evidence": "Deployed as 0993c08830bd445afc0d21296a0b12b0521347eb; GitHub Actions Build and Deploy run 46320525973 succeeded. Production populated Playwright verified 25-row Scenarios (Page 1 of 30), 25-row Guild Members (Page 1 of 3), and Guild Feud at 25/50 rows with Next/Previous page-number updates. Desktop/tablet/phone footer layout passed at 1440/768/390 with no browser errors, failed application requests or document overflow. Local `npm test` and `git diff --check` passed. Screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md and RELEASE_SUMMARY.md.",
+      "nextAction": "Continue KC-032 with the next related page family."
     }
   ],
   "workloadTotals": {
     "requirements": 77,
     "actionable": 76,
-    "verifiedComplete": 33,
-    "completionPercent": 43.4,
+    "verifiedComplete": 34,
+    "completionPercent": 44.7,
     "retiredOutOfScope": 1
   }
 }

@@ -1,6 +1,8 @@
 import {
+  useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type ChangeEvent,
@@ -71,13 +73,33 @@ export const WarhammerSelect = ({
   const rootRef = useRef<HTMLDivElement>(null);
   const typeahead = useRef('');
   const typeaheadTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const menuFrameRef = useRef<HTMLDivElement>(null);
   const selectedIndex = Math.max(
     0,
     options.findIndex((option) => option.value === value),
   );
   const [open, setOpen] = useState(false);
+  const [opensUpward, setOpensUpward] = useState(false);
   const [activeIndex, setActiveIndex] = useState(selectedIndex);
   const selected = options[selectedIndex];
+
+  const placeMenu = useCallback((): void => {
+    const root = rootRef.current;
+    const menu = menuFrameRef.current;
+    if (!root || !menu) return;
+
+    const rootRect = root.getBoundingClientRect();
+    const menuRect = menu.getBoundingClientRect();
+    const edgeSpace = 8;
+    const availableBelow = Math.max(0, window.innerHeight - rootRect.bottom - edgeSpace);
+    const availableAbove = Math.max(0, rootRect.top - edgeSpace);
+    const openUp = menuRect.height > availableBelow && availableAbove > availableBelow;
+    const availableSpace = openUp ? availableAbove : availableBelow;
+    const maxHeight = Math.min(280, window.innerHeight * 0.52, availableSpace);
+
+    menu.style.setProperty('--warhammer-select-menu-max-height', `${maxHeight}px`);
+    setOpensUpward(openUp);
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -87,6 +109,17 @@ export const WarhammerSelect = ({
     document.addEventListener('pointerdown', closeOutside);
     return () => document.removeEventListener('pointerdown', closeOutside);
   }, [open]);
+
+  useLayoutEffect(() => {
+    if (!open) return undefined;
+    placeMenu();
+    window.addEventListener('resize', placeMenu);
+    window.addEventListener('scroll', placeMenu, true);
+    return () => {
+      window.removeEventListener('resize', placeMenu);
+      window.removeEventListener('scroll', placeMenu, true);
+    };
+  }, [open, options.length, placeMenu]);
 
   useEffect(
     () => () => {
@@ -185,7 +218,10 @@ export const WarhammerSelect = ({
           <span className="warhammer-select-arrow" aria-hidden="true" />
         </button>
         {open && (
-          <div className="warhammer-select-menu-frame">
+          <div
+            className={`warhammer-select-menu-frame${opensUpward ? ' is-open-upward' : ''}`}
+            ref={menuFrameRef}
+          >
             <WarhammerScrollPane
               className="warhammer-select-menu-scroll"
               viewportClassName="warhammer-select-menu-viewport"

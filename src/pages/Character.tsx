@@ -9,7 +9,7 @@ import { CharacterScenarioSummary } from '@/components/scenario/CharacterScenari
 import { ScenarioFilters } from '@/components/scenario/ScenarioFilters';
 import { CharacterArmory } from '@/components/character/CharacterArmory';
 import { CharacterLatestSkirmishes } from '@/components/character/CharacterLatestSkirmishes';
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import './Character.scss';
 
 export const Character = ({
@@ -20,6 +20,7 @@ export const Character = ({
   const { t } = useTranslation(['common', 'pages']);
 
   const { id } = useParams();
+  const [killsPerPage, setKillsPerPage] = useState(25);
   return (
     <div className="container is-max-widescreen character-page">
       <nav className="breadcrumb character-breadcrumb" aria-label="breadcrumbs">
@@ -71,10 +72,18 @@ export const Character = ({
           <KillsFilters />
           <div className="columns is-desktop character-kill-columns">
             <div className="column">
-              <CharacterRecentKills id={Number(id)} />
+              <CharacterRecentKills
+                id={Number(id)}
+                perPage={killsPerPage}
+                onPerPageChange={setKillsPerPage}
+              />
             </div>
             <div className="column">
-              <CharacterRecentDeaths id={Number(id)} />
+              <CharacterRecentDeaths
+                id={Number(id)}
+                perPage={killsPerPage}
+                onPerPageChange={setKillsPerPage}
+              />
             </div>
           </div>
         </>
