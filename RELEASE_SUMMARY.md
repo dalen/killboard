@@ -1,16 +1,18 @@
-# Latest deployed release — Instance Runs and Instance Statistics Reset Filters
+# Latest deployed release — Game Objects and Instances Reset Filters
+
+Deployed to Dalen `main` in commit `543eab1b73bc17c02d5258b195fb354a4d41c7d7` (`feat: add reset filters to game objects and instances`). GitHub Actions Build and Deploy run [46292622095](https://github.com/dalen/killboard/actions/runs/46292622095) succeeded.
+
+Production Game Objects `query=thul&direction=desc` reset from one row to the default 25, restoring ascending name order. Production Instances `name=gunbad` reset from one match to 12 rows. Both cleared only their filters, preserved unrelated `foo=keep` state, disabled Reset at defaults, and showed no browser errors. The local candidate passed `npm test`, `git diff --check` and desktop/tablet/phone rendering.
+
+Only `src/pages/GameObjects.tsx`, `src/pages/Instances.tsx` and the two release records were included. Gear Preview, InstanceRun partial work and all 29 unrelated textures were preserved.
+
+## Previous deployed release — Instance Runs and Instance Statistics Reset Filters
 
 Deployed to Dalen `main` in commit `f3d0c9f8cb82968f90fd3701c7bbc3e45ea3dadb` (`feat: add reset filters to instance run views`). GitHub Actions Build and Deploy run [46289892216](https://github.com/dalen/killboard/actions/runs/46289892216) succeeded.
 
 Production Instance Runs reset cleared instance, period, encounter/rating and cursor filters, returned 25 populated filtered rows to 16 rows in the default 7-day window, preserved the unrelated `foo=keep` value and disabled itself. Production Instance Statistics #260 retained 23 populated encounter rows while reset cleared date, comparison, completion and rating filters, preserved the route and unrelated query state, and disabled itself. The deployed static host returned its SPA fallback response for direct deep links; the app rendered both populated routes and all reset interactions completed. No data requests failed. Desktop/tablet/phone checks passed locally on the exact candidate.
 
 Only the two Instance filter components and associated release records were included. Previous Creature and Guild Members Reset deployment remains recorded below.
-
-## Current local candidate — Game Objects and Instances Reset Filters
-
-Adds the shared Reset Filters action to `src/pages/GameObjects.tsx` and `src/pages/Instances.tsx`. Game Objects reset clears search, descending sort and cursor state, restores ascending name order and the first page. Instances reset clears its name filter and cursor state while preserving page context and unrelated URL parameters.
-
-`npm test` and `git diff --check` pass. Headless Chrome on the populated local app verified Game Objects `query=thul&direction=desc` reset from 1 matching row to the default 25, including after advancing a page; Instances `name=gunbad` reset from 1 match to 12 listed groups. Both preserved unrelated URL state and disabled Reset at defaults. Desktop, tablet and phone layouts had no document overflow, browser exceptions or failed requests. Screenshots: `%TEMP%\gameobjects-reset-desktop.png`, `%TEMP%\instances-reset-desktop.png`, `%TEMP%\gameobjects-reset-phone.png` and `%TEMP%\instances-reset-phone.png`. This candidate is not committed or deployed.
 
 ## Previous deployed release — Character Scenario record summary
 
