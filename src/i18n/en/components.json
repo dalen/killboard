@@ -280,6 +280,11 @@
     "title": "Top Skirmishes in past week"
   },
   "skirmishFilters": {
+    "timePeriod": "Time period",
+    "all": "Any time",
+    "last24h": "Last 24 hours",
+    "last7d": "Last 7 days",
+    "last30d": "Last 30 days",
     "locationType": "Location Type",
     "locationTypeAll": "All",
     "locationTypeRvr": "T2+ RvR",
@@ -289,7 +294,12 @@
     "minPlayersAll": "All",
     "minPlayers12": "12+",
     "minPlayers48": "48+",
-    "minPlayers100": "100+"
+    "minPlayers100": "100+",
+    "minKills": "Minimum kills",
+    "killsAll": "Any total",
+    "kills100": "100+",
+    "kills500": "500+",
+    "kills1000": "1,000+"
   },
   "itemVendorsFilters": {
     "all": "All",

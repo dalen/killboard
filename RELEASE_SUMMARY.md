@@ -1,3 +1,15 @@
+# Local candidate — Skirmish filters (not deployed)
+
+The map-link correction was deployed separately by the delegated release task in `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611`; GitHub Actions run [46224342760](https://github.com/dalen/killboard/actions/runs/46224342760) succeeded and production Creature/Quest maps were verified.
+
+The current local Skirmish candidate adds URL-backed time periods and minimum-kill filters, with immediate Reset Filters that preserves other route context. Existing location-type, minimum-player, summary tables and paginated results remain in place. `npm test` and `git diff --check` passed. Populated local filter results, URL refresh persistence and reset behavior passed; desktop 1440px, tablet 768px and phone 390px renders had no document overflow. The in-chat browser shows populated Skirmish results. Three obsolete GraphQL requests were aborted during quick filter changes; there were no page errors. No Skirmish code or documentation has been committed or deployed. The three source files are the only application changes; the two modified documents record this checkpoint.
+
+## Next step
+
+Request release approval for the local Skirmish filter batch. Preserve the authorized Gear Preview, partial `src/pages/InstanceRun.tsx` work and all 29 untracked texture files.
+
+---
+
 # Latest deployed release — advanced Zone Heatmap filters
 
 Status: deployed to Dalen `main` in `d8893552ecb971f75724fb68df73aa4c44b6aa8e` (`Add advanced Zone Heatmap filters`). GitHub Actions Build and Deploy run [46224954515](https://github.com/dalen/killboard/actions/runs/46224954515) succeeded.

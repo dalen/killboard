@@ -1,18 +1,20 @@
 
-## Current release checkpoint — 2026-11-28
+## Current release checkpoint — 2026-11-29
 
-The current Dalen `main` baseline is `d8893552ecb971f75724fb68df73aa4c44b6aa8e`; it includes the authorized Gear Preview developer preview. Gear Preview was not changed by the latest Killboard batch. Rollback inventory and tested selective procedure: `GEAR_PREVIEW_ROLLBACK.md`.
+The current Dalen `main` baseline is `6cba12d03ae7a43fa5ed4d40c099f2543558dd05`; it includes the authorized Gear Preview developer preview. Gear Preview was not changed by the latest Killboard batch. Rollback inventory and tested selective procedure: `GEAR_PREVIEW_ROLLBACK.md`.
 
 Latest application release: `d8893552ecb971f75724fb68df73aa4c44b6aa8e` (`Add advanced Zone Heatmap filters`); GitHub Actions Build and Deploy run `46224954515` succeeded. Production zone #106 loaded populated map and heat overlay data with all five numeric filters. Applying Solo kills only preserved the selected seven-day period in the URL; Reset cleared the filters, unchecked Solo and restored the 30-day default. No browser errors or failed requests occurred.
 
 Previous application release: `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove PvP heatmap links from location maps`); Build and Deploy run `46224342760` succeeded. Production Creature and Quest pages retained useful maps and markers without linking to the PvP kill heatmap. The expanded Nordland quest-giver map had no page errors.
+
+Current local candidate — Skirmish filters (not deployed): added URL-backed time periods and minimum recorded kills alongside the existing location type and minimum player filters. Reset clears only Skirmish filters and pagination, preserves other query context, restores defaults immediately and disables when no filters are active. `npm test` and `git diff --check` passed. Populated local results, filter persistence through refresh, minimum-kill narrowing and reset were checked. Sequential headless renders at desktop (1440), tablet (768) and phone (390) had no document-width overflow; the in-chat browser shows the populated page. Three in-flight GraphQL requests were aborted when a later filter selection superseded them; no page errors occurred. This candidate has not been committed or deployed.
 
 Equipment Phase 1–3a, scenario queue-group identification and advanced Zone Heatmap filters are deployed. Continue with the next actionable item in the focused API capability review. Loot-table, item acquisition-source, zone game-object discovery, and event-classification items remain blocked on currently unavailable production schema fields. Preserve partial `src/pages/InstanceRun.tsx` work, all untracked texture files, and separate Gear Preview development. Do not alter or stage those items.
 
 
 # Killboard Continuous Improvement — Phase II
 
-Updated: 2026-11-28. Deployed main includes the authorized Gear Preview developer preview in `ea49b36993b04bad1df97655a1ebbefe3f28e2ad`. The latest Killboard feature release is advanced Zone Heatmap filters at `d8893552ecb971f75724fb68df73aa4c44b6aa8e` (Build and Deploy run `46224954515`); see the production evidence above.
+Updated: 2026-11-29. Deployed main includes the authorized Gear Preview developer preview in `ea49b36993b04bad1df97655a1ebbefe3f28e2ad`. The latest Killboard feature release is advanced Zone Heatmap filters at `d8893552ecb971f75724fb68df73aa4c44b6aa8e` (Build and Deploy run `46224954515`); see the production evidence above. The map-link correction is also deployed in `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (run `46224342760`). The Skirmish-filter candidate described above remains local.
 
 ### Focused upstream RoR capability review (2026-11-29)
 
@@ -31,7 +33,7 @@ Updated: 2026-11-28. Deployed main includes the authorized Gear Preview develope
 4. **Guild head-to-head statistics** — the existing Guild Feud view already uses `kills(guildFeudFilter:)`; inspect for any specific unmet metric before expanding it. Preserve bounded dates and sample coverage.
 5. **Advanced heatmap filters** — deployed in `d8893552ecb971f75724fb68df73aa4c44b6aa8e`; production zone #106 verified the populated map, filter URL persistence, Solo-only and immediate reset behavior. Local headless checks covered all filters, validation, desktop/tablet/phone layouts and the complete test pipeline. Do not filter for a missing instance/NULL value.
 6. **Character activity analytics** — existing activity uses career-bounded `activeCharactersSeries`; assess adding realm/level bounds only if it improves player-facing analysis. Label the measure as recorded kill activity and retain exact UTC bounds.
-7. **Skirmish filtering** — existing filters already use available time, scenario/zone/area/instance, kills and population fields; check for a concrete gap before changing the page.
+7. **Skirmish filtering** — the concrete gap is addressed in the current local candidate: add bounded time presets and minimum recorded-kill thresholds to the existing type and player filters. URL state, refresh, minimum-kill results and immediate reset work; desktop/tablet/phone layouts are verified. Keep this as one small release and preserve the existing top-skirmish summary and table behavior.
 8. **Zone game-object discovery** — `gameObjects` can be listed/name-filtered and each object has spawn positions with zones, but there is no direct zone filter. Keep any exploration bounded; request a server-side zone filter before promising complete per-zone coverage.
 9. **Event Calendar and scenario event classification** — keep the current calendar; live event records have ID/name/start/end and event union types. Weekend-warfront distinction is not exposed in the observed contract. Revisit when a schema change is verified.
 10. **Quest realm filtering** — newly observed `QuestFilterInput.realm` can filter by the realm of quest-giving NPCs (neutral for none or mixed realms). Add only alongside a future Quests filter batch; keep existing quest filters and result counts intact.
