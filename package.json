@@ -7,6 +7,8 @@
     "@apollo/client": "^4.2.0",
     "@fortawesome/fontawesome-free": "^7.2.0",
     "@graphql-typed-document-node/core": "^3.2.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
@@ -21,7 +23,8 @@
     "react-i18next": "^17.0.16",
     "react-router": "^7.16.0",
     "sass": "^1.100.0",
-    "simpleheat": "^0.4.0"
+    "simpleheat": "^0.4.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@graphql-codegen/cli": "^7.1.1",
