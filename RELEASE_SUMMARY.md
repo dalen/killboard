@@ -1,12 +1,18 @@
-# Current approved local candidate — Character Scenario record summary
+# Latest deployed release — Character Scenario record summary
 
-Based on deployed Dalen `main` at `b2c619f1650c8b09eb8dd34a7245540895a54528`. This standalone candidate changes `src/pages/Character.tsx`, the shared `CharacterScenarioSummary` component and stylesheet, English component strings, and the character-statistics API request and release records. It replaces the two standalone win/loss headings on character Scenarios with a compact summary that follows existing date, queue, tier and group-size filters.
+Deployed to Dalen `main` in commit `0d32fad03bcc90eca1d678a92fd8b5332f50cc73`. GitHub Actions Build and Deploy run [46287489070](https://github.com/dalen/killboard/actions/runs/46287489070) succeeded.
 
-For character #2986096, the populated 30-day view returned 509 matches, a 272–237 record, 53% wins among matches with a recorded winner, 47 solo and 17 grouped records. Group size was unavailable for 445 older matches, shown explicitly. Solo (47), Small (16) and Large (0) filters synchronized; Reset restored the default range. Headless Chrome passed desktop/tablet/phone without document overflow, page errors, failed requests or bad responses. Screenshots: `C:\Users\Trevor\AppData\Local\Temp\character-scenario-summary-{desktop,tablet,phone}.png`.
+Production `/character/2986096/scenarios` showed populated results: 272–238, 53% wins among matches with a recorded winner, 47 solo and 18 grouped records. Group size was unavailable for 445 older matches and is identified as such. Production was checked at desktop, tablet and phone widths with no overflow or page errors.
 
-The exact code candidate passed `npm test` and `git diff --check`; only the documentation base has advanced to include Instance Run commit `b2c619f`. No Gear Preview code, rollback files, InstanceRun source changes or unrelated textures are included.
+## Current local candidate — Items Reset Filters
 
-# Latest deployed release — Instance Run encounter attempt history
+Based on deployed Dalen `main` at `0d32fad03bcc90eca1d678a92fd8b5332f50cc73`. Only `src/pages/Items.tsx` is changed. Both `/items` and Equipment Browse previously lacked Reset Filters; Equipment Compare Sets already had its own reset and was not changed.
+
+The shared action resets Items filters immediately, clears that route's filter and cursor parameters, returns to the first page with 25 items, updates controls/results/URL together, and disables at defaults. Equipment Browse retains the selected career and browse view. Existing sort parameters and unrelated URL preferences are preserved.
+
+Populated headless Playwright checks passed for applying/reloading/resetting Items filters, pagination reset, valid sort preservation, and Equipment Browse reset with `career=ARCHMAGE` preserved. Desktop/tablet/phone screenshots and no-overflow checks are recorded in the specialist handoff. `npm test` and `git diff --check` passed before rebase; the only source change after those checks was the base advancing to `0d32fad`, with `Items.tsx` unchanged, so the existing verification evidence remains valid. Existing React 19 `element.ref` console warnings and canceled image/analytics requests during navigation were observed; page errors were empty. This candidate is uncommitted and undeployed.
+
+# Previous deployed release — Instance Run encounter attempt history
 
 Deployed to Dalen `main` in commit `b2c619f1650c8b09eb8dd34a7245540895a54528` (`feat: show grouped dungeon encounter attempts`). GitHub Actions Build and Deploy run [46286577983](https://github.com/dalen/killboard/actions/runs/46286577983) completed successfully.
 

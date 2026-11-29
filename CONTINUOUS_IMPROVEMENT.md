@@ -1,11 +1,11 @@
 
 ## Phase III active checkpoint — 2026-11-29
 
-The current Dalen `main` baseline is `b2c619f1650c8b09eb8dd34a7245540895a54528`, including authorized Gear Preview, Kills-section filters, Quests realm filters, Scenario group-size filters, Guild Feud improvements and Instance Run encounter attempt history. Instance Run Build and Deploy run `46286577983` succeeded. The separate Gear Preview rollback ledger is maintained in `GEAR_PREVIEW_ROLLBACK.md`.
+The current Dalen `main` baseline is `0d32fad03bcc90eca1d678a92fd8b5332f50cc73`, including authorized Gear Preview, Kills-section filters, Quests realm filters, Scenario group-size filters, Guild Feud improvements, Instance Run encounter attempt history and the Character Scenario record summary. Character Scenario summary Build and Deploy run `46287489070` succeeded; the preceding Instance Run deployment is `b2c619f` (run `46286577983`). The separate Gear Preview rollback ledger is maintained in `GEAR_PREVIEW_ROLLBACK.md`.
 
 Each implementation specialist verifies its own isolated change with headless Chrome, then closes its browser context and temporary server. Up to three isolated sessions may run concurrently; lower concurrency if resources contend. The lead reuses specialist evidence and performs integrated regression checks. Older one-browser-at-a-time notes below are historical.
 
-Instance Run encounter history is deployed and verified. Character Scenario record summary is a separate approved candidate, based on `b2c619f`; populated #2986096 data and desktop/tablet/phone behavior were verified, with `npm test` and `git diff --check` passing. The next action is to reconcile this candidate with deployed main, commit it separately, deploy it and verify production. The 29 untracked texture files remain untouched.
+Instance Run encounter history and Character Scenario record summary are deployed and verified. Production character #2986096 showed 272–238, 53% wins among recorded outcomes, 47 solo and 18 grouped matches; group size is unavailable for 445 older records. Desktop/tablet/phone production views were checked. The next isolated candidate adds Reset Filters to `/items` and Equipment Browse; specialist testing passed before rebase onto `0d32fad`, and the source is unchanged by that rebase. The 29 untracked texture files remain untouched.
 
 Previous application release `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove PvP heatmap links from location maps`) passed Build and Deploy run `46224342760`; production Creature and Quest maps retained location markers without linking to PvP heatmaps.
 
@@ -16,8 +16,8 @@ Previous application release `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove
 | Character activity career/realm filters | Populated query, 16 chart points, URL selection/reset, preserved time zone and unrelated URL state verified at desktop/tablet/phone | Level filters remain deferred: production rejects numeric nullable `Byte` arguments at runtime |
 | Guild Feud totals and filters | Deployed at `ca7b280`; populated totals, period reset and responsive views verified | Completed; retain as deployed behavior |
 | Instance Run attempt history | Deployed at `b2c619f`; populated wipe/completion history verified in production | Completed; retain as deployed behavior |
-| Character Scenario record summary | Approved, locally verified candidate; no code conflicts after rebase | Commit and deploy as a separate release |
-| Reset Filters rollout | Activity, Zone Comparison and Kills reset verified | Continue with search/catalog routes in the next batch |
+| Character Scenario record summary | Deployed at `0d32fad`; populated totals and responsive production views verified | Completed; retain as deployed behavior |
+| Reset Filters rollout | Activity, Zone Comparison, Kills, Quests, Scenario group-size and Guild Feud resets are deployed; Items and Equipment Browse candidate is verified in isolation | Lead review of Items candidate; then continue with remaining search/catalog routes |
 | Mask Finder / Pie Finder | Pending; prior comparative audit is the starting evidence | Focused assessment after current releases |
 | Career guides and analytics | Pending | Assess a useful source-backed first feature after current releases |
 | API-dependent requests | Blocked individually as documented in `DALEN_API_REQUESTS.md` | Recheck only when deployed schema evidence changes |
@@ -173,7 +173,7 @@ The previously documented feature-specific requests, their evidence boundaries, 
 
 ## Exact next action
 
-Exact next action: obtain release approval for Equipment Phase 1. After deployment approval and production verification, implement Phase 2 using the bounded career-specific set catalogue and existing `ItemSet` membership/stat/bonus data. Follow with Phase 3 mixed/custom loadout comparison and supported acquisition refinements. Keep the partial Instance Run work preserved for a later batch and the 29 untracked Gear Preview textures excluded. Use one headless browser at a time, close it in `finally`, never use the personal desktop browser, and keep Vite on port 3002.
+Exact next action: review the isolated Items Reset Filters candidate at `C:\Users\Trevor\.codex\worktrees\items-reset-filters-2026-11-29` (branch `codex/items-reset-filters-2026-11-29`). Its only application change is `src/pages/Items.tsx`; `/items` and Equipment Browse lacked reset behavior, while Compare Sets already had one. Reuse its completed `npm test`, diff check and populated desktop/tablet/phone evidence unless review finds a source change. Keep it uncommitted until separately approved. Then continue the Reset Filters audit across remaining search/catalog routes and prepare the next small release. Preserve the authorized Gear Preview, unfinished InstanceRun work and all 29 untracked textures.
 
 ## Historical technical and verification evidence (archive; current policy above supersedes archived checkpoints)
 

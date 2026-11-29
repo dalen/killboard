@@ -20,6 +20,7 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
 import {
   WarhammerFilterPanel,
+  WarhammerResetFilters,
   WarhammerSelect,
   WarhammerTextInput,
 } from '@/components/global/WarhammerFormControls';
@@ -159,6 +160,44 @@ const SORT_FIELDS = [
   'speed',
 ] as const;
 
+const ITEM_FILTER_PARAMS = [
+  'query',
+  'type',
+  'slot',
+  'rarity',
+  'career',
+  'stat',
+  'unique',
+  'levelMin',
+  'levelMax',
+  'renownMin',
+  'renownMax',
+  'itemLevelMin',
+  'itemLevelMax',
+] as const;
+
+const ITEM_PAGINATION_PARAMS = ['after', 'before'] as const;
+
+const hasItemFilter = (
+  search: URLSearchParams,
+  equipmentMode: boolean,
+): boolean => {
+  const params = equipmentMode
+    ? ITEM_FILTER_PARAMS.filter((key) => key !== 'career')
+    : ITEM_FILTER_PARAMS;
+
+  return params.some((key) => {
+    const value = search.get(key);
+    if (value == null) return false;
+    if (key === 'query') return value.trim().length > 0;
+    if (key === 'type' || key === 'slot' || key === 'rarity' || key === 'unique') {
+      return value !== 'all' && value !== '';
+    }
+    if (key === 'stat') return value !== 'any' && value !== '';
+    return value.trim().length > 0;
+  });
+};
+
 const getSort = (search: URLSearchParams): ItemSortInput[] => {
   const field =
     SORT_FIELDS.find((value) => value === search.get('sort')) ?? 'name';
@@ -296,6 +335,27 @@ export const Items = ({
     next.delete('before');
     setSearch(next, { replace: true });
   };
+  const resetFilters = () => {
+    const next = new URLSearchParams(search);
+    ITEM_FILTER_PARAMS.forEach((key) => {
+      // Career selection is the browsing context on Equipment, not a filter.
+      if (equipmentMode && key === 'career') return;
+      next.delete(key);
+    });
+    ITEM_PAGINATION_PARAMS.forEach((key) => next.delete(key));
+    setDraftSearch(new URLSearchParams(next));
+    setSearch(next);
+    setPerPage(25);
+    void refetch({
+      after: undefined,
+      before: undefined,
+      first: 25,
+      last: undefined,
+    });
+  };
+  const filtersChanged =
+    hasItemFilter(search, equipmentMode) ||
+    hasItemFilter(draftSearch, equipmentMode);
 
   if (loading) {
     if (!isSetView) return <progress className="progress" />;
@@ -711,7 +771,11 @@ export const Items = ({
               />
             </div>
           </div>
-          <div className="is-flex is-justify-content-flex-end">
+          <div className="is-flex is-justify-content-flex-end is-align-items-center is-flex-wrap-wrap gap-2">
+            <WarhammerResetFilters
+              disabled={!filtersChanged}
+              onClick={resetFilters}
+            />
             <button className="button is-primary" type="submit">
               {t('pages:items.applyFilters')}
             </button>
