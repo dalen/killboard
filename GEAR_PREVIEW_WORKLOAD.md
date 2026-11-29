@@ -1,6 +1,6 @@
 # Gear Preview Workload — Current Source of Truth
 
-Updated: 2026-11-29 07:11Z.
+Updated: 2026-11-29 07:23Z.
 
 ## Current instructions and scope
 
@@ -200,3 +200,9 @@ Complete each milestone before moving to the next unless a technical dependency 
 - Focused appearance stopping checkpoint (2026-11-27): `node scripts/gear-preview-verify-appearance-helm-beard.cjs` verified KotBS Beard 1/None render changes, Hair 3 restoration after hiding the Ruin helm, and empty armour/weapon set selectors after Clear Equipment. It also reproduced the unresolved defect: Hair 3 still changes the visible render while the helm is equipped. Ruin displays the canonical short label. No page errors or relevant failed requests. Source fix in progress uses actual NPC `skin_1` as the head-atlas underlay per Wartool `NpcViewer.tsx`; screenshot evidence is recorded in `GEAR_PREVIEW_CURRENT_TASK.md`. Overall remains **18/64 = 28.1%**; camera zoom/reset is explicitly Phase 2.
 
 - Published stopping checkpoint `2e676f46` to `Emissaryx/killboard` branch `codex/gear-preview`; included appearance source data/generators, head-atlas underlay and targeted regression, short labels, Clear Equipment latch, and current-task/workload/technical handoff updates. `npx tsc --noEmit` and staged `git diff --check` passed. Verified completion remains 18/64 (28.1%); helm hair leak remains open and camera is deferred to Phase 2.
+
+### Focused follow-up evidence — 2026-11-29 07:23Z
+
+- **#16 Swordmaster Root/attachment runtime:** Female/male-independent High Elf Swordmaster model 1010 (`hem_skeleton`) was checked against Wartool `NpcViewer.tsx` `HeldModel`. Blade of the Subjugator (model 1862, held node 0) uses the intentional Main Hand fallback; Pavise (1861, node 3) attaches to `Attach_Shield`; Masterblade (1863, node 1) uses the intentional Main Hand fallback and leaves Off Hand empty. Each live Root had zero local position, identity quaternion, source weaponScale, and exact parentWorld×local matrix (max error 0). Selected GLBs returned 200. RTX 3080 Ti / ANGLE D3D11 front/rear captures were inspected; no page, console, GraphQL, failed-request or bad-response errors. `scripts/gear-preview-verify-swordmaster-root-runtime.cjs`. This is one additional runtime sample, not completion of #16.
+- **#64 female White Lion hair palette:** Art 236 creator Hair 1 maps to `base_hair_b_01`, FigurePart 36 owns locations 23/25, `colorChoiceA=0` selects Hair colour trait 4/palette 4. Desert Yellow `#87785d` to Scorched Brown `#634632` visibly changed exposed hair with helm cleared; serialized share state retained Hair 1 and source-indexed creator selection. The hair GLB, diffuse/specular/tint sources and TintSets returned 200. RTX 3080 Ti / ANGLE D3D11 captures and enlarged crops were inspected; no page, console or relevant request errors. `scripts/gear-preview-verify-whitelion-female-hair-colour.cjs`. #64 remains In Development.
+- These targeted samples do not change the verified workload total (34/65). The generated source scripts were copied from their specialists' isolated worktrees; no application code was changed.

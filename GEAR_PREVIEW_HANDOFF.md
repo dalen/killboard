@@ -412,3 +412,9 @@ Wartool `NpcViewer.tsx` `HeldModel` behavior was verified on the actual Black Or
 ### 2026-11-29 unavailable source-resolved beard specular (#65)
 
 For matched City-Watch Beard 6, Wartool/Killboard resolve FigurePart 64's correct mask/diffuse source (13920) and specular source (467318, `emm_base_beard_g_spec_01.png`) through the established ArtSwitch. The canonical public `assets.warol.net` specular URL returns 404, so this is an asset publication gap rather than a resolver mismatch. No alternate source path/fallback or safe renderer fix is established. Keep legacy default and camera unchanged; track the missing asset as a parity limitation.
+
+## 2026-11-29 targeted weapon Root and appearance palette checks
+
+A further High Elf Swordmaster runtime case (`hem_skeleton`, NPC model 1010) confirms Wartool `NpcViewer.tsx` HeldModel behavior: Blade of the Subjugator node 0 and Masterblade node 1 use Main Hand fallback; Pavise node 3 attaches to Shield. All sampled Roots reset quaternion/position and use source weapon scale, with runtime parentWorld×local matrix error 0. Hardware-WebGL front/rear captures and request/console checks passed; see `scripts/gear-preview-verify-swordmaster-root-runtime.cjs`. This extends coverage by one playable skeleton without closing broader grip or motion parity.
+
+Female White Lion Art 236 Hair 1 is source-bound to FigurePart 36 at locations 23/25 and hair palette feature 4/palette 4. Switching Desert Yellow to Scorched Brown visibly changed the uncovered hair; share state preserved the creator indices. The geometry, source diffuse/specular/tint maps and TintSets loaded successfully on hardware WebGL with inspected before/after crops. See `scripts/gear-preview-verify-whitelion-female-hair-colour.cjs`. This is an additional rendered channel check; #64 remains open.
