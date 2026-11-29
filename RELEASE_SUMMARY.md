@@ -1,9 +1,19 @@
-# Current release — Instance Run attempt history
+# Current approved local candidate — Character Scenario record summary
 
-Approved standalone feature candidate based on deployed Dalen `main` at `a5ea54cd3e34aa0e1c9c2963c20abef4801e5ed7`. It adds grouped boss encounter attempts to Instance Run details, showing wipe and completion order with attempt timestamps and expanding per-attempt details. Only `src/pages/InstanceRun.tsx` and its six English labels are part of the feature commit. The candidate was already visually verified on populated Bastion Stair data at desktop/tablet/phone; `npm test` and `git diff --check` passed against the exact source candidate. Production and deployment details will be recorded after the push.
+Based on deployed Dalen `main` at `b2c619f1650c8b09eb8dd34a7245540895a54528`. This standalone candidate changes `src/pages/Character.tsx`, the shared `CharacterScenarioSummary` component and stylesheet, English component strings, and the character-statistics API request and release records. It replaces the two standalone win/loss headings on character Scenarios with a compact summary that follows existing date, queue, tier and group-size filters.
 
-Gear Preview, its rollback procedure, all 29 unrelated textures and all other local work remain excluded.
-# Latest deployed release — Guild Feud comparison improvements
+For character #2986096, the populated 30-day view returned 509 matches, a 272–237 record, 53% wins among matches with a recorded winner, 47 solo and 17 grouped records. Group size was unavailable for 445 older matches, shown explicitly. Solo (47), Small (16) and Large (0) filters synchronized; Reset restored the default range. Headless Chrome passed desktop/tablet/phone without document overflow, page errors, failed requests or bad responses. Screenshots: `C:\Users\Trevor\AppData\Local\Temp\character-scenario-summary-{desktop,tablet,phone}.png`.
+
+The exact code candidate passed `npm test` and `git diff --check`; only the documentation base has advanced to include Instance Run commit `b2c619f`. No Gear Preview code, rollback files, InstanceRun source changes or unrelated textures are included.
+
+# Latest deployed release — Instance Run encounter attempt history
+
+Deployed to Dalen `main` in commit `b2c619f1650c8b09eb8dd34a7245540895a54528` (`feat: show grouped dungeon encounter attempts`). GitHub Actions Build and Deploy run [46286577983](https://github.com/dalen/killboard/actions/runs/46286577983) completed successfully.
+
+Production `/instance-run/74d47d21-0cd6-4365-81b5-0eb88321a921?runs=74d47d21-0cd6-4365-81b5-0eb88321a921` showed populated Bastion Stair data. Expanding the encounter displays Attempt 1 (Wipe, 10:57–11:00, 2m29s) followed by Attempt 2 (Completed, 11:01–11:07, 5m55s), with links to each attempt. Production layout was checked at 1440, 768 and 390px without document overflow. Direct deep-link requests use the known static-host SPA fallback; navigating through the app renders the route and data correctly.
+
+Only `InstanceRun.tsx`, its English strings and release records were included. Gear Preview, its rollback procedure, the 29 untracked textures and unrelated local work were preserved.
+# Previous deployed release — Guild Feud comparison improvements
 
 Deployed to Dalen `main` in commit `ca7b28082f9de7f6a82016063558e48715291dd3` (`feat: improve Guild Feud comparisons`) after explicit approval. GitHub Actions Build and Deploy run [46283164349](https://github.com/dalen/killboard/actions/runs/46283164349) completed successfully.
 

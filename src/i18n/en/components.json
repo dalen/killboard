@@ -11,6 +11,15 @@
   "characterRecentKills": {
     "title": "Kills"
   },
+  "characterScenarioSummary": {
+    "title": "Scenario record",
+    "record": "Wins · losses",
+    "winRate": "Win rate",
+    "queueBreakdown": "Solo {{solo}} · Group {{group}}",
+    "groupDataUnavailable_one": "Group details unavailable for {{formattedCount}} older match.",
+    "groupDataUnavailable_other": "Group details unavailable for {{formattedCount}} older matches.",
+    "coverage": "Win rate uses matches with a recorded winner."
+  },
   "guildFeud": {
     "title": "Guild Feud"
   },
