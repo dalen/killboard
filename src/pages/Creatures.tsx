@@ -17,6 +17,7 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
 import {
   WarhammerFilterPanel,
+  WarhammerResetFilters,
   WarhammerSelect,
   WarhammerTextInput,
   type WarhammerOption,
@@ -205,6 +206,34 @@ export const Creatures = (): ReactElement => {
     [locationId, perPage, refetch, search, setSearch],
   );
 
+  const hasFilters =
+    Boolean(search.get('name')) ||
+    Boolean(search.get('realm')) ||
+    Boolean(search.get('role')) ||
+    Boolean(search.get('location')) ||
+    perPage !== 50;
+
+  const resetFilters = (): void => {
+    const nextSearch = new URLSearchParams(search);
+    ['name', 'realm', 'role', 'location', 'after', 'before'].forEach((key) =>
+      nextSearch.delete(key),
+    );
+    setDraftName('');
+    setPerPage(50);
+    setSearch(nextSearch);
+
+    // Changing the location query switches the document and starts a new request.
+    if (locationId) return;
+
+    void refetch({
+      after: undefined,
+      before: undefined,
+      first: 50,
+      last: undefined,
+      where: {},
+    });
+  };
+
   useEffect(() => {
     const normalized = draftName.trim();
     if (normalized === (search.get('name') ?? '')) return undefined;
@@ -292,6 +321,12 @@ export const Creatures = (): ReactElement => {
             options={locationOptions}
             onChange={(value) => updateFilter('location', value)}
           />
+          <div className="warhammer-filter-actions">
+            <WarhammerResetFilters
+              disabled={!hasFilters}
+              onClick={resetFilters}
+            />
+          </div>
         </div>
       </WarhammerFilterPanel>
 

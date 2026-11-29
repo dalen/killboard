@@ -35,7 +35,14 @@
 .creature-filter-grid {
   display: grid;
   gap: 0.65rem 0.8rem;
-  grid-template-columns: minmax(10rem, 1.3fr) repeat(3, minmax(9rem, 1fr));
+  grid-template-columns:
+    minmax(10rem, 1.3fr) repeat(3, minmax(9rem, 1fr)) auto;
+}
+
+.creature-filter-grid .warhammer-filter-actions {
+  align-items: end;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .creature-filter-shell {
@@ -405,6 +412,10 @@
   .scenario-filter-actions {
     grid-column: 1 / -1;
     justify-content: flex-end;
+  }
+
+  .creature-filter-grid .warhammer-filter-actions {
+    grid-column: 1 / -1;
   }
 
   .kills-filter-grid,

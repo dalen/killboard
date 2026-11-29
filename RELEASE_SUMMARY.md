@@ -4,13 +4,21 @@ Deployed to Dalen `main` in commit `0d32fad03bcc90eca1d678a92fd8b5332f50cc73`. G
 
 Production `/character/2986096/scenarios` showed populated results: 272–238, 53% wins among matches with a recorded winner, 47 solo and 18 grouped records. Group size was unavailable for 445 older matches and is identified as such. Production was checked at desktop, tablet and phone widths with no overflow or page errors.
 
-## Current local candidate — Items Reset Filters
+## Previous deployed release — Items and Equipment Browse Reset Filters
 
-Based on deployed Dalen `main` at `0d32fad03bcc90eca1d678a92fd8b5332f50cc73`. Only `src/pages/Items.tsx` is changed. Both `/items` and Equipment Browse previously lacked Reset Filters; Equipment Compare Sets already had its own reset and was not changed.
+Deployed to Dalen `main` in commit `ed7792fa2d9cbeff474bfa0b3be0a4b22583e3b5` (`feat: add reset filters to item browsing`). GitHub Actions Build and Deploy run [46288216253](https://github.com/dalen/killboard/actions/runs/46288216253) succeeded.
 
-The shared action resets Items filters immediately, clears that route's filter and cursor parameters, returns to the first page with 25 items, updates controls/results/URL together, and disables at defaults. Equipment Browse retains the selected career and browse view. Existing sort parameters and unrelated URL preferences are preserved.
+Production `/items?query=overlord` reset immediately to the default first 25 results and disabled Reset. Equipment Browse reset preserved `career=ARCHMAGE` and `view=browse`, cleared the name filter and disabled Reset. Both routes rendered populated data without page errors or failed responses; desktop/tablet/phone widths had no horizontal overflow.
 
-Populated headless Playwright checks passed for applying/reloading/resetting Items filters, pagination reset, valid sort preservation, and Equipment Browse reset with `career=ARCHMAGE` preserved. Desktop/tablet/phone screenshots and no-overflow checks are recorded in the specialist handoff. `npm test` and `git diff --check` passed before rebase; the only source change after those checks was the base advancing to `0d32fad`, with `Items.tsx` unchanged, so the existing verification evidence remains valid. Existing React 19 `element.ref` console warnings and canceled image/analytics requests during navigation were observed; page errors were empty. This candidate is uncommitted and undeployed.
+Only `src/pages/Items.tsx` and the associated release records were included.
+
+## Current local candidate — Creature and Guild Member Reset Filters
+
+Based on deployed Dalen `main` at `ed7792fa2d9cbeff474bfa0b3be0a4b22583e3b5`. The candidate changes `src/pages/Creatures.tsx`, shared filter-control layout in `src/components/global/WarhammerFormControls.scss`, and Guild Member reset behavior in `src/components/guild/GuildMemberList.tsx` and its stylesheet.
+
+Creature Reset clears name, realm, role, location and cursor filters, restores 50 rows, and updates the name field and results immediately. Guild Members uses the shared Reset action to clear career/rank and return to the first member page while preserving sort and page-size preferences. Both actions disable at defaults.
+
+Populated headless Chrome checks returned two filtered creatures and 478 loaded Goblin Workers Union members. Creature Reset cleared the realm filter and cursor state, restored page size 50, disabled itself, and preserved an unrelated `foo=keep` parameter. Guild Members Reset returned from filtered page 3 to page 1 (9 to 25 rows), removed career and page filters, and preserved `memberSort=level`, `memberDirection=desc` and `membersPerPage=25`. Desktop/tablet/phone checks showed no horizontal overflow, page errors or failed responses. `npm test` and `git diff --check` passed on the exact application candidate. This candidate is uncommitted and undeployed.
 
 # Previous deployed release — Instance Run encounter attempt history
 

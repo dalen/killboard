@@ -9,6 +9,7 @@ import { CareerIcon } from '@/components/CareerIcon';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import {
   WarhammerFilterPanel,
+  WarhammerResetFilters,
   WarhammerSelect,
 } from '@/components/global/WarhammerFormControls';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
@@ -411,19 +412,14 @@ export const GuildMemberList = ({
                 total: totalCount,
               })}
                 </span>
-                {(careerFilter || rankFilter) && (
-                  <button
-                    className="button is-small guild-member-clear-filters"
-                    type="button"
-                    onClick={() => updateMemberSearch({
-                      career: null,
-                      guildRank: null,
-                      membersPage: null,
-                    })}
-                  >
-                    {t('pages:guildMembers.clearFilters')}
-                  </button>
-                )}
+                <WarhammerResetFilters
+                  disabled={!careerFilter && !rankFilter}
+                  onClick={() => updateMemberSearch({
+                    career: null,
+                    guildRank: null,
+                    membersPage: null,
+                  })}
+                />
               </div>
             </div>
           </WarhammerFilterPanel>
