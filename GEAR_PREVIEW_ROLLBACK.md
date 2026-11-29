@@ -2,7 +2,7 @@
 
 ## Current deployed baseline
 
-Gear Preview is authorized on Dalen's `main` and is part of the current production baseline. Do not remove or disable it unless Dalen requests that action. This record is preparation only; no rollback or disable operation is being performed.
+Gear Preview is authorized on Dalen's `main` and is part of the current production baseline. The latest baseline is `5d7b9e84dc56f96575b21e26f033199832b7b43e`; Build and Deploy run `46233629776` succeeded. Do not remove or disable it unless Dalen requests that action. This record is preparation only; no rollback or disable operation is being performed.
 
 The initial deployment was merged as `ea49b36993b04bad1df97655a1ebbefe3f28e2ad` on 2026-11-28. The commit immediately before that deployment was `429aebab3e96af75ec9bb3d3f9d8826d8822bc16` (`feat: add career equipment discovery`).
 
@@ -13,6 +13,10 @@ The initial deployment was merged as `ea49b36993b04bad1df97655a1ebbefe3f28e2ad` 
 3. `ec5456cb599c97e7b1fec1b5e4d938f6ebe56930` — `Fix female Figleaf dye source resolution`.
 4. `81018d466c34856e099fb52bf606d7cb3eb958e0` — `Record Gear Preview candidate CI verification` (verification documentation).
 5. `ea49b36993b04bad1df97655a1ebbefe3f28e2ad` — merge of the preview into `main`; first deployed changeset. Its parents are `429aebab3e96af75ec9bb3d3f9d8826d8822bc16` and `81018d466c34856e099fb52bf606d7cb3eb958e0`.
+6. `8b73028e2d886e80f56d98e093e38d2c667f98c3` — Gear Preview candidate integration commit. It merged current `main` into the dedicated preview branch and included preview window/layout changes, the `warhammer-character-window-ornament.png` asset, and a shorter preview guide. Its first parent is `81018d466c34856e099fb52bf606d7cb3eb958e0`; its second parent is `a74d2899258ff9943114e084dce4e965b68165b9`. Do not revert this commit separately; the PR merge below contains its net Gear Preview changes.
+7. `05e7c23` (`05e7c23b92dde298f4538950131f4bfaceb97b2e`) — `Fix tattoo appearance colours in preview`; renderer appearance and preview guide update.
+8. `f40a558` (`f40a558c19a3fc21112018a556e519f0450e3f92`) — `Correct preview guide Players route`; documentation-only correction.
+9. `5d7b9e84dc56f96575b21e26f033199832b7b43e` — merge of PR #1083 into `main`; Gear Preview updates after its initial deployment. Its first parent is `a74d2899258ff9943114e084dce4e965b68165b9` and its second parent is `f40a558c19a3fc21112018a556e519f0450e3f92`. Build and Deploy run `46233629776` succeeded.
 
 The Emissaryx Gear Preview development branch has unpublished work through `6dc8df6fc3e5364b7950386ea3c9a6f9964e553b`. That branch-only work is not part of this deployed rollback list. Preserve its checkout, commits and uncommitted files when responding to a request to remove the deployed preview.
 
@@ -48,12 +52,13 @@ Never hard-reset, force-push, or rewrite `main`. Work from a current fetch in a 
 For the currently deployed merge:
 
 1. Create a rollback branch from the latest `origin/main` and record its starting SHA.
-2. Revert only the Gear Preview merge with its first parent as mainline: `git revert -m 1 ea49b36993b04bad1df97655a1ebbefe3f28e2ad`. This removes the merged preview route, renderer, preview-only catalogue/data, and the three renderer dependencies while preserving later independent commits.
-3. Review every conflict and changed path. Keep all current `RELEASE_SUMMARY.md` content and add a concise rollback record; do not let the merge revert erase subsequent Killboard release history.
-4. Restore from the pre-revert tree any shared artwork or code that is still referenced outside the preview. In particular, preserve all `public/gear-preview/ui/**` files that existed at the recorded pre-deployment baseline and any later file with non-preview references. Do not bulk-delete the directory.
-5. If Gear Preview was later updated in dedicated commits after the initial merge, revert those Gear Preview-only commits first in reverse chronological order, then revert the initial merge. Never include unrelated Killboard commits in a revert list.
-6. Run `git diff --check`, `npm test`, and the production build. Confirm the preview route no longer resolves and the preview-only lazy chunk/data are no longer emitted. Confirm the shared Armory/profile tabs, buttons, forms, frames, tooltips and chain scrollbar still load and function; smoke-test `/equipment`, `/items`, `/character/2986096/armory`, `/character/2986096/kills`, `/guild/16` and the other currently released routes at desktop/tablet/phone widths as relevant.
-7. Review the exact staged paths and resulting diff. A rollback commit and deployment still require the applicable approval from Dalen.
+2. Revert the later Gear Preview update merge with its first parent as mainline: `git revert -m 1 5d7b9e84dc56f96575b21e26f033199832b7b43e`. This removes the net changes from PR #1083 while preserving the earlier deployed preview and intervening Killboard releases.
+3. Revert the initial Gear Preview merge with its first parent as mainline: `git revert -m 1 ea49b36993b04bad1df97655a1ebbefe3f28e2ad`. This removes the merged preview route, renderer, preview-only catalogue/data, and the three renderer dependencies while preserving later independent commits.
+4. Review every conflict and changed path. Keep all current `RELEASE_SUMMARY.md` content and add a concise rollback record; do not let the merge revert erase subsequent Killboard release history.
+5. Restore from the pre-revert tree any shared artwork or code that is still referenced outside the preview. In particular, preserve all `public/gear-preview/ui/**` files that existed at the recorded pre-deployment baseline and any later file with non-preview references. Do not bulk-delete the directory.
+6. For future dedicated Gear Preview-only updates after #1083, revert those update merges/commits first in reverse chronological order, then revert the initial merge. Never revert the `8b73028` main-integration commit independently; never include unrelated Killboard commits in a revert list.
+7. Run `git diff --check`, `npm test`, and the production build. Confirm the preview route no longer resolves and the preview-only lazy chunk/data are no longer emitted. Confirm the shared Armory/profile tabs, buttons, forms, frames, tooltips and chain scrollbar still load and function; smoke-test `/equipment`, `/items`, `/character/2986096/armory`, `/character/2986096/kills`, `/guild/16` and the other currently released routes at desktop/tablet/phone widths as relevant.
+8. Review the exact staged paths and resulting diff. A rollback commit and deployment still require the applicable approval from Dalen.
 
 ### Immediate access disable alternative
 
