@@ -99,3 +99,7 @@ The ScryTome archive explicitly identifies hair-state resolution from the actual
 ### 2026-11-29 authorized hair asset limitation
 
 ScryTome's exact Empire Hair 1 helm-state GLB is marked `documented-not-copied` and its public URL returned HTTP 403; no restriction was bypassed. Do not describe the shared hair correction as externally blocked: the full Emm Hair 1 source geometry is available, so restoring full hair under a hidden/removed helm is independently implementable and testable. Exact per-style helmet-compatible parity remains unresolved until source-backed client variant composition or an authorized equivalent is found; do not relabel/fabricate geometry. Same-state Sovereign comparison is pending.
+
+#### Body-specific hair mesh reconciliation — 2026-11-29
+
+Do not interpret the aggregate DevAPI FigurePart locations as mesh IDs present in every body GLB. The aggregate `emm` Hair1 row reports `[23,25]`, but the actual authorized public GLBs show body locations `[0,2,4–9]`, head `[20,22,23,24]`, and Hair1 `[23]`; no loaded body/head asset contains location25. ScryTome `baseVariants.emm.hair` likewise identifies full Hair1 as region23. This confirms the selected full Empire Hair1 geometry is available and that restoring it with no visible helm is the correct source-backed target. The City-Watch `helm` state is distinct and still needs its exact state variant or ScryTome-compatible missing-variant behavior; don't use aggregate location25 to suppress or claim a missing full hairstyle.

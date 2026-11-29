@@ -13,7 +13,7 @@ This register records durable fixes and currently open regressions. A status is 
 
 ## Open priority defect: generic hair-state resolution
 
-**Status:** confirmed City-Watch visual mismatch; Sovereign hidden-helm complaint is under matched-state verification. No renderer code has changed yet.
+**Status:** generic state resolver is being implemented in `GearPreview.tsx`; focused regression and rendered evidence are pending. City-Watch visible-helm scalp-gap mismatch is confirmed. Verify Sovereign Show Plain Helm in an exact matched ScryTome state before asserting a second visual mismatch.
 
 ### Reproductions and evidence
 
@@ -30,3 +30,7 @@ This register records durable fixes and currently open regressions. A status is 
 Resolve visible worn equipment hair state in ScryTome's original slot order, then select the same hairstyle's full/hat/helm geometry variant or remove it for none. Preserve source FigurePart locations and coverage ownership. Prioritize full hairstyle restoration with helm hidden/removed; verify helmet-compatible variants and every restoration transition afterward. Implement across supported careers/body rigs and source-defined hairstyles, not a KotBS Hair 1 special case.
 
 Permanent hardware-WebGL regression must cover supported race/body combinations and hairstyle switching, helm show/hide, Show Plain Helm, helm removal, armour changes, career switches, Randomize, shared-link refresh, and restoration to full hair. Inspect actual geometry/coverage/material inputs and rendered front/side/rear captures against Wartool and ScryTome. Prioritize the independently testable no-helm/hidden-helm full-hair restoration; exact per-style helm mesh parity remains a separate source-availability investigation. No code fix or workload closure until the transition suite passes. Owner: `hair_regression`; owns only `src/components/character/GearPreview.tsx` and `scripts/gear-preview-verify-head-assembly.cjs`. Lead owns integration and shared documentation; no production deployment is authorized.
+
+### Hair GLB location correction — 2026-11-29
+
+A source-matched hardware-WebGL run found the public body/head GLB mesh locations are body `[0,2,4–9]`, head `[20,22,23,24]`, Hair1 `[23]`; location25 is absent from the loaded meshes. Although the aggregate `emm` FigurePart location row says Hair1 `[23,25]`, this is not a per-body mesh inventory. ScryTome's full `baseVariants.emm.hair` Hair1 region is 23. Use the actual selected FigurePart/body GLB mesh IDs for coverage assertions. Full Hair1 is the authorized no-helm restoration target. City-Watch's explicitly requested `helm` variant remains separate; if hair-state metadata exists and that exact variant is absent, follow ScryTome's removal behavior rather than silently showing full hair. Multi-angle captures were reported by the specialist, but final verifier bookkeeping and independent lead review are pending.
