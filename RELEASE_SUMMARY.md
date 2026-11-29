@@ -1,6 +1,6 @@
 # Current release candidate — Equipment set comparison and concise character rows
 
-Status: user authorized this batch for commit, push and deployment after the required checks pass. Candidate is based on the currently deployed Dalen `main`, including the authorized Gear Preview preview. Local verification passed; production deployment is pending.
+Status: deployed to Dalen `main` in `5c4850d4c2419bb796fcd254579f7585e7e293f0` (`feat: compare career armor sets`). GitHub Actions Build and Deploy run [46214814427](https://github.com/dalen/killboard/actions/runs/46214814427) succeeded. Focused production verification passed.
 
 ## Included
 
@@ -24,7 +24,16 @@ Files: `AGENTS.md`, `CONTINUOUS_IMPROVEMENT.md`, `GEAR_PREVIEW_ROLLBACK.md`, `RE
 - The same rendered check confirmed the character Kills page on `/character/2986096` has populated rows, no redundant realm tags and no horizontal overflow at desktop, tablet or phone widths. Screenshots are in `%TEMP%\character-realm-labels-{desktop,tablet,phone}.png`.
 - Browser console and page-error checks were clean. The browser closed in `finally`; only headless Playwright and the in-chat browser were used.
 - `git diff --check` passed. `npm audit --omit=dev` passed with zero production vulnerabilities. Full `npm audit` still reports the documented moderate development-only minimatch alert #175; the suggested Codegen downgrade is a major change and was not applied.
-- Production deployment and focused live verification remain pending the GitHub Actions run.
+- Production Equipment loaded 36 level-ordered choices. Headless Chromium selected Carnage and Hunter and confirmed URL state, six set pieces, eight combined-stat rows, and active set bonuses.
+- Production `/character/2986096` showed 25 populated character Kills rows with no redundant realm tags. Both routes had no horizontal overflow at 1440×1000, 768×1024, and 390×844.
+- Direct deep routes rendered through the existing static-host SPA fallback. No missing asset, API, or application errors occurred; the browser closed after verification.
+- The MYP source index differs from current membership for some sets; partial counts and mismatches are labelled in the comparison. This remains a known catalogue coverage limitation.
+
+## Change totals
+
+- Feature commit `5c4850d`: 15 files, 1,242 insertions, 163 deletions.
+- Included Equipment set discovery/comparison, shared gear-stat aggregation, concise character Kills/Deaths realm labels, rollback documentation, release rules, and the release/queue checkpoint.
+- No dependencies or Gear Preview runtime files changed. The authorized Gear Preview remains in the deployed baseline. The unfinished `InstanceRun.tsx` edit and 29 untracked texture extracts remain excluded.
 
 ---
 
