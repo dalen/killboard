@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-29",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "bd3bec80c81a467796ed1d0fa50842553f28a8a4",
-    "primaryWorktreeHead": "bd3bec80c81a467796ed1d0fa50842553f28a8a4",
-    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main at bd3bec80c81a467796ed1d0fa50842553f28a8a4. Scenario list and Skirmish detail panel families are deployed and verified; Instance Hub header/navigation is deployed and verified. Scenario group-size refinement KC-076 passed local functional, URL, reset and responsive verification and is being released under the user's standing authorization for tested routine batches. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
+    "deployedMain": "b6c51405d59c4a89a0b9217425346e90323a69ce",
+    "primaryWorktreeHead": "b6c51405d59c4a89a0b9217425346e90323a69ce",
+    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is synchronized with deployed main at b6c51405d59c4a89a0b9217425346e90323a69ce. Scenario list, Skirmish detail, Instance Hub panels and KC-076 recorded group-size filters are deployed and production verified. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -534,7 +534,7 @@
         "Existing data tables, links, filters, navigation and item art remain unchanged."
       ],
       "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch framed ScenarioList outcomes and results/pagination across public, character and guild routes in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; populated desktop/tablet/phone checks passed, tier URL state and Reset Filters passed, npm test passed, and Build and Deploy run 46310127995 succeeded. The second family, deployed in 4ea0fbef4d66b802e3257edc51628d551254582b (Build and Deploy run 46311339386), frames the populated Skirmish summary, top guilds/players, leader panels, heatmap and scoreboard. Production match 42ad911a-ef39-4817-9075-3eea1fb3ad52 rendered 9 framed panels and 25 scoreboard rows at 1440/768/390px, with no page errors, failed requests or document overflow; Kills/Scoreboard navigation passed. npm test passed before release. A cache-disabled fresh browser loaded the deployed bundle after a stale initial deep-route response. The next local family candidate applies WarhammerPanel and shared Warhammer tab styling to the Instance Hub header/navigation. Populated local Gunbad (#60) showed 10 runs; Runs, Characters and Leaderboards each loaded their existing populated view and updated URL tab state. Desktop/tablet/phone at 1440/768/390px had no overflow, page errors or failed requests. npm test passed; screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md. The third family, deployed in bd3bec80c81a467796ed1d0fa50842553f28a8a4 (Build and Deploy run 46312126154), applies the shared framed panel and navigation to the Instance Hub. Cache-disabled production verification on Gunbad (#60) showed the framed title, 10 populated Runs rows, all three working URL-backed tabs, and desktop/tablet/phone layouts without errors, failed requests or overflow.",
-      "nextAction": "Release the verified Instance Hub header/navigation candidate as a small batch, then continue KC-032 with the next related page family."
+      "nextAction": "Continue the remaining related page families one small batch at a time; Instance Hub header/navigation is complete."
     },
     {
       "id": "KC-033",
@@ -1172,7 +1172,7 @@
       "id": "KC-076",
       "category": "Scenarios",
       "priority": "P1",
-      "status": "In Development",
+      "status": "Verified and Complete",
       "title": "Refine Scenario recorded group-size filters",
       "dependencies": [
         "KC-011",
@@ -1186,15 +1186,15 @@
         "Character Scenario summary counts remain coherent for every selection.",
         "Previously shared groupSize=large URLs retain their former 6+ meaning until Reset Filters is used."
       ],
-      "evidence": "DEV-02 Instruction #15 requests six categories across public, character and guild Scenario pages. Production data check for City Siege (queue type 4) returned 1,751 Scenario records but only one with a recorded premadeSize: one solo and one duo matching-record count; zero matches in size ranges 3–5, 6, or 7+. The live data therefore confirms query-field availability but does not demonstrate a City Siege group of 7+ in current production records. Existing coverage text explains that older records may lack group details. Local implementation adds the six categories with exact size ranges; final functional and responsive verification is in progress. This update is local and not authorized for production deployment. Legacy groupSize=large links are still rendered as Large group (6+) and preserve the original >=6 query; Reset Filters removes the legacy filter and keeps unrelated parameters. Keyboard-only operation of the shared dropdown selects Solo (1) and updates the URL.",
-      "nextAction": "Release the locally verified six-category filter batch, verify production, then resume the next KC-032 page family."
+      "evidence": "DEV-02 Instruction #15 shipped in b6c51405d59c4a89a0b9217425346e90323a69ce; GitHub Actions Build and Deploy run 46314566729 succeeded. Production public, character and guild Scenario routes all expose All groups, Solo (1), Duo (2), Small group (3–5), Full group (6) and Warband (7+); selecting Warband synchronizes the control and URL on all three routes. No page errors, failed requests or horizontal overflow at desktop/tablet/phone widths. Local populated checks verified exact server-side ranges, browser history, immediate reset and unrelated query preservation. Legacy groupSize=large links preserve their previous >=6 meaning. City Siege currently has no records showing 7+; this is a data observation, not a statement that larger groups cannot occur. Older missing-size records remain included in All groups and excluded from size-specific filters.",
+      "nextAction": "Preserve the shared filter across all Scenario routes; continue KC-032 with the next related page family."
     }
   ],
   "workloadTotals": {
-    "requirements": 75,
-    "actionable": 74,
-    "verifiedComplete": 32,
-    "completionPercent": 43.2,
+    "requirements": 76,
+    "actionable": 75,
+    "verifiedComplete": 33,
+    "completionPercent": 44.0,
     "retiredOutOfScope": 1
   }
 }
