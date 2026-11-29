@@ -9,6 +9,7 @@ import type {
 } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
+import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
 import { type ReactElement, useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { getInstanceRunFamily } from '@/components/instance_run/instanceRunFamilies';
@@ -180,6 +181,22 @@ export const Instances = (): ReactElement => {
     setDraftName(search.get('name') ?? '');
   }, [search]);
 
+  const filtersChanged =
+    Boolean(search.get('name')?.trim()) || Boolean(draftName.trim());
+  const resetFilters = (): void => {
+    const next = new URLSearchParams(search);
+    ['name', 'after', 'before'].forEach((key) => next.delete(key));
+    setDraftName('');
+    setSearch(next);
+    void refetch({
+      after: undefined,
+      before: undefined,
+      first: perPage,
+      last: undefined,
+      where: {},
+    });
+  };
+
   if (loading) {
     return <progress className="progress" />;
   }
@@ -252,6 +269,10 @@ export const Instances = (): ReactElement => {
                   >
                     {t('pages:instanceRuns.title')}
                   </Link>
+                  <WarhammerResetFilters
+                    disabled={!filtersChanged}
+                    onClick={resetFilters}
+                  />
                 </form>
               </div>
             </div>

@@ -12,6 +12,7 @@ import {
 } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
+import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { isPlayerFacingZone } from '@/utils';
 
@@ -95,12 +96,32 @@ export const GameObjects = (): ReactElement => {
 
   const { nodes, pageInfo } = data.gameObjects;
   const currentDirection = search.get('direction') === 'desc' ? 'desc' : 'asc';
+  const filtersChanged =
+    Boolean(search.get('query')?.trim()) ||
+    search.get('direction') === 'desc' ||
+    search.has('after') ||
+    search.has('before') ||
+    Boolean(draftSearch.get('query')?.trim());
   const toggleNameSort = () => {
     const next = new URLSearchParams(search);
     next.delete('after');
     next.delete('before');
     next.set('direction', currentDirection === 'asc' ? 'desc' : 'asc');
     setSearch(next);
+  };
+  const resetFilters = () => {
+    const next = new URLSearchParams(search);
+    ['query', 'direction', 'after', 'before'].forEach((key) => next.delete(key));
+    setDraftSearch(new URLSearchParams(next));
+    setSearch(next);
+    void refetch({
+      after: undefined,
+      before: undefined,
+      first: perPage,
+      last: undefined,
+      where: {},
+      order: [{ name: SortEnumType.Asc }, { id: SortEnumType.Asc }],
+    });
   };
 
   return (
@@ -153,7 +174,11 @@ export const GameObjects = (): ReactElement => {
               </span>
             </p>
           </div>
-          <div className="is-flex is-justify-content-flex-end mt-4">
+          <div className="is-flex is-justify-content-flex-end is-align-items-center is-flex-wrap-wrap gap-2 mt-4">
+            <WarhammerResetFilters
+              disabled={!filtersChanged}
+              onClick={resetFilters}
+            />
             <button className="button is-primary" type="submit">
               {t('pages:gameObjects.applyFilters')}
             </button>
