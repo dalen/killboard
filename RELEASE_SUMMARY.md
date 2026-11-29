@@ -1,18 +1,18 @@
-# Latest deployed release — Scenario group-size filters
+# Latest deployed release — Guild Feud comparison improvements
+
+Deployed to Dalen `main` in commit `ca7b28082f9de7f6a82016063558e48715291dd3` (`feat: improve Guild Feud comparisons`) after explicit approval. GitHub Actions Build and Deploy run [46283164349](https://github.com/dalen/killboard/actions/runs/46283164349) completed successfully.
+
+Production `/guild/16/feud/3936?period=90` showed populated Kingsmen versus Goblin Workers Union results: 1,126 and 1,684 directional recorded kills, a difference of 558, across 10 rows. Reset returned to Last 30 days, cleared the period parameter and disabled itself. Desktop, tablet and phone layouts were verified; no page errors or failed requests occurred. Screenshot: `C:\Users\Trevor\AppData\Local\Temp\production-guild-feud-ca7b280.png`.
+
+Only the Guild Feud page, its styling, English strings and associated release documentation were included. Gear Preview, Instance Run work and the 29 untracked textures were preserved.
+
+## Previous deployed release — Scenario group-size filters
 
 Deployed to Dalen `main` in commit `a1c45f34e4f211a04dc516d55166bca474c334bf` (`feat: filter scenario scoreboards by group size`) after explicit approval. Build and Deploy run [46282827093](https://github.com/dalen/killboard/actions/runs/46282827093) completed successfully for this SHA.
 
 Production headless Chromium rendered 609 recent scenarios with Solo (1) selected and 25 rows per page. Reset returned the selector to All groups, removed the group-size filter from the URL, restored 10,282 recent results and disabled itself. No page errors occurred; one data request was canceled as the reset query replaced it. Local Solo/Small/Large predicates, URL/history, keyboard selection and desktop/tablet/phone layouts were verified before release.
 
 The release included only the Scenario filter, its shared control styling, English strings and the two release documents. Gear Preview, Quests source, Instance Run changes, the 29 untracked textures and other local work were preserved and excluded.
-
-## Next approved candidate — Guild Feud totals and filters
-
-Candidate is based on current `origin/main` `a8f8698aa8c6495f7c7325993a8f8482a97a48a5`. Only `src/pages/GuildFeudPage.tsx`, `src/pages/GuildFeudPage.scss` and the Guild Feud English strings in `src/i18n/en/pages.json` change.
-
-Kingsmen (#16) versus Goblin Workers Union (#3936) displays directional totals of 1,126 and 1,684 (absolute difference 558, 10 rows). The 7-day filter updates the URL; Reset restores Last 30 days, clears the period parameter and disables itself. `npm test` and `git diff --check` passed on the integrated application changes. Populated desktop/tablet/phone layouts were inspected without overflow, page errors or failed requests. Screenshots: `C:\Users\Trevor\AppData\Local\Temp\guild-feud-release-{desktop,tablet,phone}.png`.
-
-Status: user-approved, release candidate ready for the dedicated push and deployment. Keep it separate from the Instance Run batch and preserve Gear Preview, textures and all unrelated local work.
 
 ## Previous deployed release — Quests realm filters and Reset Filters
 
@@ -40,9 +40,9 @@ The map-link correction was deployed separately by the delegated release task in
 
 Commit: `a74d2899258ff9943114e084dce4e965b68165b9` (`feat: add compact skirmish filters`). GitHub Actions Build and Deploy run [46227257234](https://github.com/dalen/killboard/actions/runs/46227257234) passed. Production `/skirmishes?type=scenario` rendered 15 populated rows; Last 7 days plus 500+ kills narrowed results to five, refresh preserved URL state, and Reset restored 15. No page errors occurred.
 
-## Phase III continuation
+## Next verified candidate — Instance Run attempt history
 
-After the Quests release, continue with Scenario group-size filters, then grouped Instance Run encounter history and Guild Feud period totals as separate small batches. These features have specialist populated responsive evidence and should reuse it unless their code changes. Preserve the 29 untracked textures and authorized Gear Preview work.
+The candidate is based on current `origin/main` `ca7b28082f9de7f6a82016063558e48715291dd3`. It contains only `src/pages/InstanceRun.tsx` and six English strings in `src/i18n/en/pages.json`. `npm test` and `git diff --check` passed. Populated Bastion Stair attempts show a wipe followed by a completion with dates, durations and links. Desktop, tablet and phone layouts passed without document overflow, page errors or failed requests; screenshots are in `C:\Users\Trevor\AppData\Local\Temp\instance-run-attempts-ca7b280-{desktop,tablet,phone}.png`. This candidate remains uncommitted pending its own release approval.
 
 ---
 
