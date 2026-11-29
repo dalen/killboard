@@ -444,3 +444,7 @@ Selected exact KOTBS Faulds of Ruin item437918/model6011 (ACCESSORY/BELT), mappe
 ### 2026-11-29 third source body-coverage sample (#3)
 
 Male High Elf Swordmaster/`hem` with source set option 7166 Triumphant Defender Kit verified the exact FigureParts and WAR mesh locations for Platecoat, Taen helm and Balancers shoulders. Wartool coverage leaves underlay where no upper layer owns the location; all selected GLBs loaded and inspected front/rear captures show no visible gap/clipping for this configuration. RTX 3080 Ti / ANGLE D3D11; no page/asset errors except the previously known React ref/key warnings. Verifier: `scripts/gear-preview-verify-swordmaster-body-coverage.cjs`. Combined with Witch Elf/Beastlord and Ironbreaker/Oppressor, this is three bounded samples, not completion of #3.
+
+### 2026-11-29 fourth distinct body-coverage sample (#3)
+
+Male Chosen/Chaos `cwm` with the live selectable Conqueror visual set used exact Chosen mappings for body model9704, helm9701 and shoulder9700. FigurePart and source mesh locations match Wartool coverage ownership; selected GLBs returned 200. The inspected front/rear RTX 3080 Ti/ANGLE captures show intact full body and underlay without obvious gaps. One unrelated Chaos head-accessory tint returned 404; there were no failed requests or page errors. Verifier `scripts/gear-preview-verify-chosen-body-coverage.cjs`. Four different race/body families have sample coverage, but #3 remains open.
