@@ -422,3 +422,7 @@ Female White Lion Art 236 Hair 1 is source-bound to FigurePart 36 at locations 2
 ### 2026-11-29 Witch Elf body-underlay sample (#3)
 
 Female Witch Elf (`def` body) with Beastlord corset model 8669, helm 8677 and shoulder 3748 was checked against Wartool coverage and WornItems mesh ownership. All observed GLBs returned 200; front/rear hardware-WebGL captures showed the remaining body/underlay with no obvious gaps or clipping for this configuration. Existing React 19 ref/key console warnings were the only console notices. Verifier: `scripts/gear-preview-verify-witchelf-body-coverage.cjs`. This is one race/set sample; #3 remains open for broader coverage.
+
+### 2026-11-29 female Chaos Zealot skin palette (#64)
+
+Art 16 Face 1 maps FigurePart 2 primary colour choice to source Skin colour feature 4/palette 4 and secondary choice independently to Eye colour feature 5/palette 5. The female face resolves mask/diffuse 983, specular 984 and tint 985; the GLB/maps/TintSets all returned 200. Ivory to Dark produced a visibly darker face and 965 changed ROI pixels on RTX 3080 Ti / ANGLE D3D11, with creator indices preserved in share state. See `scripts/gear-preview-verify-zealot-female-skin-colour.cjs` and the inspected full/crop captures under `%TEMP%`. This confirms one skin channel; #64 remains open.

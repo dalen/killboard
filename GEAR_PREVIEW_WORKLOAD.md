@@ -1,6 +1,6 @@
 # Gear Preview Workload — Current Source of Truth
 
-Updated: 2026-11-29 07:29Z.
+Updated: 2026-11-29 07:31Z.
 
 ## Current instructions and scope
 
@@ -209,3 +209,6 @@ Complete each milestone before moving to the next unless a technical dependency 
 ### Focused body and underlay sample — 2026-11-29 07:29Z
 
 The #3 follow-up used female Witch Elf (Dark Elf `def` body, NPC model source 5/gender female) with the Beastlord set. Corset model 8669 resolves to `armor_light_04_a_body`, helm model 8677 to `de_helm_we_04_a`, and shoulder model 3748 to `de_armor_we_05_shoulder`. Wartool `Coverage`/`WornItems` mesh IDs were checked against the rendered part selection; stable front hash, distinct rear view, all selected GLBs HTTP 200. The inspected front/rear captures show hands, legs and torso underlay with no obvious gap or clipping for this one family. RTX 3080 Ti / ANGLE D3D11; no page exceptions or failed model requests; only existing React 19 ref/key console warnings. `scripts/gear-preview-verify-witchelf-body-coverage.cjs`. This bounded sample does not complete #3; another career/family remains assigned.
+### Focused female Zealot skin-colour sample — 2026-11-29 07:31Z
+
+Female Chaos Zealot Art 16 Face 1 maps `base_head_a_01` FigurePart 2 `colorChoiceA=1` to Skin colour trait 4/palette 4; `colorChoiceB=2` independently remains Eye colour/palette 5, matching Wartool `lookDyes()`. `resolveSource()` selects female `chaosHumanFemale` mask/diffuse 983, specular 984 and tint 985; both TintSet tuples are present. Ivory `#8a786b`→Dark `#5c3e2e` visibly changed the face (965 ROI pixels). Head GLB, maps and TintSets returned 200; share state retained `head=base_head_a_01`, `skinColor=4`, `trait_1=13`, and no helm. Inspected full and enlarged captures on RTX 3080 Ti / ANGLE D3D11; no page/console/relevant request errors. Verifier: `scripts/gear-preview-verify-zealot-female-skin-colour.cjs`. This sample adds cross-race female skin evidence only; #64 remains open.
