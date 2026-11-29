@@ -1,3 +1,27 @@
+# Latest deployed release — scenario group identification
+
+Status: deployed to Dalen `main` in `6fac4c1a5458fe9fcd56b0817d6e484b642a0e07` (`feat: show scenario queue groups`). GitHub Actions Build and Deploy run [46218693179](https://github.com/dalen/killboard/actions/runs/46218693179) succeeded.
+
+## Included
+
+- Scenario scoreboards now show verified queue-group IDs and recorded group sizes, mark solo players, identify quitters, and explain when older records lack group details.
+- Generated GraphQL types include the production-verified group fields and bounded historical group-size filter. The small `ItemCompare.tsx` query refactor was needed for type generation.
+- Updated `DALEN_API_REQUESTS.md` and `CONTINUOUS_IMPROVEMENT.md` with the verified capability, limitations, and remaining queue.
+
+## Verification
+
+- The exact candidate passed `npm test` and `git diff --check`. The full test command exits successfully with existing repository-wide Oxlint warnings, Sass deprecations, and bundle-size notices. Production dependency audit remains clean; the documented development-only `minimatch` alert #175 is unchanged.
+- Local headless Playwright checked a populated recent scenario at desktop, tablet, and phone widths, plus a legacy scenario with unavailable group data. Group and solo counts and the unavailable state matched the rendered records; no horizontal overflow or page errors occurred.
+- Production headless Playwright checked the populated Reikland Factory scenario at desktop and phone widths. It displayed 4 grouped scoreboard labels, 8 Solo labels, and 1 Quitter marker, with no application errors or phone-width overflow. The static host returned HTTP 404 for the initial deep-route document request, then its existing SPA fallback hydrated the page and rendered live scenario data normally.
+- No Dressing Room, partial `InstanceRun.tsx` work, or untracked texture files were staged or changed. The existing authorized Gear Preview baseline remains intact.
+- Local branch `codex/equipment-phase2-main-release` and `origin/main` are synchronized at `6fac4c1a5458fe9fcd56b0817d6e484b642a0e07`.
+
+## Next queue
+
+Continue with the next actionable API-enabled feature from `CONTINUOUS_IMPROVEMENT.md`: advanced heatmap filters. Keep it as its own small batch and preserve the separate Gear Preview checkout and all excluded local work.
+
+---
+
 # Latest release — Equipment set comparison and mixed loadouts
 
 Status: deployed to Dalen `main` in `31cec37b8834231313d5fbc12dd6c0e1c029ad23` (`feat: compare mixed equipment loadouts`). GitHub Actions Build and Deploy run [46216257627](https://github.com/dalen/killboard/actions/runs/46216257627) succeeded. Focused production verification passed. The Phase 2 feature commit is `5c4850d4c2419bb796fcd254579f7585e7e293f0`.
