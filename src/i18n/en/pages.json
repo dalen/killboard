@@ -460,6 +460,9 @@
   "quests": {
     "title": "Quests",
     "search": "Search",
+    "realm": "Quest giver realm",
+    "allRealms": "All realms",
+    "realmNote": "Realm reflects the NPCs who give a quest. Neutral quests have no recorded giver or have givers from more than one realm.",
     "name": "Name",
     "minLevel": "Min Level",
     "maxLevel": "Max Level",

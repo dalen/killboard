@@ -45,6 +45,11 @@
 
 ## Player-facing design preference
 
+- Aim for a site that is unmistakably a Return of Reckoning community project: roughly 70% authentic Warhammer visual identity and 30% modern web usability. Reuse the existing MYP catalogue, extracted art and approved shared controls before researching new assets. Never generate substitute fantasy artwork where suitable game art already exists.
+- When a new shared visual treatment is needed, assign one owner to the shared components and have page specialists reuse them; coordinate file ownership to avoid competing dashboard or panel systems. Prefer extending existing components such as panels, headers, realm panels, stat lists, tables, badges and dividers.
+- For the Scenario detail page, first prepare a populated visual reference using compact authentic match framing, Order/Destruction panels, aligned match-leader rows and a cohesive scoreboard. Show that reference in the in-chat browser for approval before broad rollout. Preserve accurate calculations and all existing functionality.
+- Before accepting player-facing work, judge whether it feels like a considered Return of Reckoning project made by people who know the game, rather than a generic analytics dashboard with Warhammer colors. A design the user has approved and that passes its required functional and responsive checks is accepted; do not repeatedly redesign or retest it without evidence of a defect.
+
 ### Player-facing content standard
 
 - Write descriptions and labels for players, not developers. Avoid implementation terms such as public API, GraphQL, endpoints, schema and query limitations in ordinary interface copy.

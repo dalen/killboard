@@ -4,7 +4,7 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import type { GetQuestsQuery, QuestFilterInput } from '@/__generated__/graphql';
-import { QuestRepeatableType, SortEnumType } from '@/__generated__/schema-types';
+import { QuestRepeatableType, Realm, SortEnumType } from '@/__generated__/schema-types';
 import type { QuestSortInput } from '@/__generated__/schema-types';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { GoldPrice } from '@/components/GoldPrice';
@@ -13,6 +13,28 @@ import { questTypeIcon } from '../utils';
 import { QueryPagination } from '@/components/global/QueryPagination';
 import { type FormEvent, type ReactElement, useEffect, useState } from 'react';
 import clsx from 'clsx';
+import {
+  WarhammerFilterPanel,
+  WarhammerResetFilters,
+  WarhammerSelect,
+  WarhammerTextInput,
+} from '@/components/global/WarhammerFormControls';
+
+const QUEST_FILTER_KEYS = [
+  'name',
+  'minLevel',
+  'maxLevel',
+  'type',
+  'repeatability',
+  'realm',
+] as const;
+
+const hasQuestFilters = (search: URLSearchParams): boolean =>
+  QUEST_FILTER_KEYS.some((key) => Boolean(search.get(key))) ||
+  Boolean(search.get('after')) ||
+  Boolean(search.get('before'));
+
+const formatQuestNumber = new Intl.NumberFormat('en-US');
 
 const QUESTS = gql`
   query GetQuests(
@@ -144,6 +166,12 @@ const getQuestRepeatabilityFilter = (
   return { repeatableType: { eq: repeatability as QuestRepeatableType } };
 };
 
+const getQuestRealmFilter = (search: URLSearchParams): QuestFilterInput => {
+  const realm = search.get('realm');
+  if (!Object.values(Realm).includes(realm as Realm)) return {};
+  return { realm: { eq: realm as Realm } };
+};
+
 const getSort = (search: URLSearchParams): QuestSortInput[] => {
   const field = search.get('sort');
   if (field !== 'minLevel' && field !== 'xp' && field !== 'gold') {
@@ -165,6 +193,7 @@ const getFilters = (search: URLSearchParams): QuestFilterInput => ({
   ...getQuestMinLevelFilter(search),
   ...getQuestTypeFilter(search),
   ...getQuestRepeatabilityFilter(search),
+  ...getQuestRealmFilter(search),
 });
 
 export const Quests = (): ReactElement => {
@@ -203,7 +232,42 @@ export const Quests = (): ReactElement => {
 
   const applyFilters = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSearch(new URLSearchParams(draftSearch));
+    const nextSearch = new URLSearchParams(draftSearch);
+    const filtersChanged = QUEST_FILTER_KEYS.some(
+      (key) => (nextSearch.get(key) ?? '') !== (search.get(key) ?? ''),
+    );
+    if (filtersChanged) {
+      nextSearch.delete('after');
+      nextSearch.delete('before');
+    }
+    setSearch(nextSearch);
+    if (filtersChanged) {
+      void refetch({
+        first: perPage,
+        last: undefined,
+        after: undefined,
+        before: undefined,
+        where: getFilters(nextSearch),
+        order: getSort(nextSearch),
+      });
+    }
+  };
+
+  const resetFilters = (): void => {
+    const nextSearch = new URLSearchParams(search);
+    [...QUEST_FILTER_KEYS, 'after', 'before'].forEach((key) =>
+      nextSearch.delete(key),
+    );
+    setDraftSearch(new URLSearchParams(nextSearch));
+    setSearch(nextSearch);
+    void refetch({
+      first: perPage,
+      last: undefined,
+      after: undefined,
+      before: undefined,
+      where: getFilters(nextSearch),
+      order: getSort(nextSearch),
+    });
   };
 
   const updateSort = (field: 'minLevel' | 'xp' | 'gold') => {
@@ -263,132 +327,91 @@ export const Quests = (): ReactElement => {
         </ul>
       </nav>
 
-      <form className="card mb-5" onSubmit={applyFilters}>
-        <div className="card-content">
-          <div className="columns is-multiline">
-            <div className="column is-12-tablet is-4-desktop">
-              <div className="field">
-                <label className="label" htmlFor="quest-search">
-                  {t('pages:quests.search')}
-                </label>
-                <p className="control has-icons-left">
-                  <input
-                    className="input"
-                    id="quest-search"
-                    type="search"
-                    placeholder={t('components:searchBox.placeholder')}
-                    value={draftSearch.get('name') ?? ''}
-                    onChange={(event) =>
-                      updateDraftFilters({ name: event.currentTarget.value })
-                    }
-                  />
-                  <span className="icon is-small is-left">
-                    <i className="fas fa-search" />
-                  </span>
-                </p>
-              </div>
-            </div>
-            <div className="column is-6-tablet is-2-desktop">
-              <div className="field">
-                <label className="label" htmlFor="quest-min-level">
-                  {t('pages:quests.minLevel')}
-                </label>
-                <input
-                  className="input"
-                  id="quest-min-level"
-                  type="number"
-                  min={0}
-                  max={40}
-                  step={1}
-                  value={draftSearch.get('minLevel') ?? ''}
-                  onChange={(event) => {
-                    const { value } = event.target;
-                    const parsedValue = Number(value);
-                    if (
-                      value === '' ||
-                      (Number.isInteger(parsedValue) &&
-                        parsedValue >= 0 &&
-                        parsedValue <= 40)
-                    ) {
-                      updateDraftFilters({ minLevel: value });
-                    }
-                  }}
-                />
-              </div>
-            </div>
-            <div className="column is-6-tablet is-2-desktop">
-              <div className="field">
-                <label className="label" htmlFor="quest-max-level">
-                  {t('pages:quests.maxLevel')}
-                </label>
-                <input
-                  className="input"
-                  id="quest-max-level"
-                  type="number"
-                  min={0}
-                  max={40}
-                  step={1}
-                  value={draftSearch.get('maxLevel') ?? ''}
-                  onChange={(event) => {
-                    const { value } = event.target;
-                    const parsedValue = Number(value);
-                    if (
-                      value === '' ||
-                      (Number.isInteger(parsedValue) &&
-                        parsedValue >= 0 &&
-                        parsedValue <= 40)
-                    ) {
-                      updateDraftFilters({ maxLevel: value });
-                    }
-                  }}
-                />
-              </div>
-            </div>
-            <div className="column is-6-tablet is-2-desktop">
-              <div className="field">
-                <label className="label" htmlFor="quest-type">{t('pages:quests.type')}</label>
-                <div className="select is-fullwidth">
-                  <select
-                    id="quest-type"
-                    value={draftSearch.get('type') ?? 'all'}
-                    onChange={(event) =>
-                      updateDraftFilters({ type: event.target.value })
-                    }
-                  >
-                    <option value="all">{t('pages:quests.allTypes')}</option>
-                    {(['group', 'travel', 'tome', 'rvr', 'playerKill', 'epic'] as const).map((type) => (
-                      <option key={type} value={type}>{t(`pages:quests.typeOptions.${type}`)}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-            <div className="column is-6-tablet is-2-desktop">
-              <div className="field">
-                <label className="label" htmlFor="quest-repeatability">{t('pages:quests.repeatability')}</label>
-                <div className="select is-fullwidth">
-                  <select
-                    id="quest-repeatability"
-                    value={draftSearch.get('repeatability') ?? 'all'}
-                    onChange={(event) =>
-                      updateDraftFilters({ repeatability: event.target.value })
-                    }
-                  >
-                    <option value="all">{t('pages:quests.allRepeatability')}</option>
-                    <option value={QuestRepeatableType.None}>{t('pages:quests.repeatabilityOptions.none')}</option>
-                    <option value={QuestRepeatableType.Done}>{t('pages:quests.repeatabilityOptions.done')}</option>
-                    <option value={QuestRepeatableType.Weekly}>{t('pages:quests.repeatabilityOptions.weekly')}</option>
-                  </select>
-                </div>
-              </div>
-            </div>
+      <form onSubmit={applyFilters}>
+        <WarhammerFilterPanel className="quest-filter-panel">
+          <div className="quest-filter-grid">
+            <WarhammerTextInput
+              id="quest-search"
+              label={t('pages:quests.search')}
+              type="search"
+              inputMode="search"
+              placeholder={t('components:searchBox.placeholder')}
+              value={draftSearch.get('name') ?? ''}
+              onChange={(value) => updateDraftFilters({ name: value })}
+            />
+            <WarhammerTextInput
+              id="quest-min-level"
+              label={t('pages:quests.minLevel')}
+              inputMode="numeric"
+              value={draftSearch.get('minLevel') ?? ''}
+              onChange={(value) => {
+                const parsedValue = Number(value);
+                if (value === '' || (Number.isInteger(parsedValue) && parsedValue >= 0 && parsedValue <= 40)) {
+                  updateDraftFilters({ minLevel: value });
+                }
+              }}
+            />
+            <WarhammerTextInput
+              id="quest-max-level"
+              label={t('pages:quests.maxLevel')}
+              inputMode="numeric"
+              value={draftSearch.get('maxLevel') ?? ''}
+              onChange={(value) => {
+                const parsedValue = Number(value);
+                if (value === '' || (Number.isInteger(parsedValue) && parsedValue >= 0 && parsedValue <= 40)) {
+                  updateDraftFilters({ maxLevel: value });
+                }
+              }}
+            />
+            <WarhammerSelect
+              id="quest-type"
+              label={t('pages:quests.type')}
+              value={draftSearch.get('type') ?? 'all'}
+              options={[
+                { value: 'all', label: t('pages:quests.allTypes') },
+                ...(['group', 'travel', 'tome', 'rvr', 'playerKill', 'epic'] as const).map((type) => ({
+                  value: type,
+                  label: t(`pages:quests.typeOptions.${type}`),
+                })),
+              ]}
+              onChange={(value) => updateDraftFilters({ type: value })}
+            />
+            <WarhammerSelect
+              id="quest-repeatability"
+              label={t('pages:quests.repeatability')}
+              value={draftSearch.get('repeatability') ?? 'all'}
+              options={[
+                { value: 'all', label: t('pages:quests.allRepeatability') },
+                { value: QuestRepeatableType.None, label: t('pages:quests.repeatabilityOptions.none') },
+                { value: QuestRepeatableType.Done, label: t('pages:quests.repeatabilityOptions.done') },
+                { value: QuestRepeatableType.Weekly, label: t('pages:quests.repeatabilityOptions.weekly') },
+              ]}
+              onChange={(value) => updateDraftFilters({ repeatability: value })}
+            />
+            <WarhammerSelect
+              id="quest-realm"
+              label={t('pages:quests.realm')}
+              value={draftSearch.get('realm') ?? 'all'}
+              options={[
+                { value: 'all', label: t('pages:quests.allRealms') },
+                { value: Realm.Order, label: t('common:realmOrder') },
+                { value: Realm.Destruction, label: t('common:realmDestruction') },
+                { value: Realm.Neutral, label: t('common:realmNeutral') },
+              ]}
+              onChange={(value) => updateDraftFilters({ realm: value })}
+            />
           </div>
-          <div className="quest-filter-actions is-flex is-justify-content-flex-end mt-2">
-            <button className="button is-primary" type="submit">
+          <p className="quest-realm-note">{t('pages:quests.realmNote')}</p>
+          <div className="quest-filter-actions">
+            <WarhammerResetFilters
+              disabled={!hasQuestFilters(search) && !hasQuestFilters(draftSearch)}
+              onClick={resetFilters}
+            />
+            <button className="button is-small" type="submit">
               {t('pages:items.applyFilters')}
             </button>
           </div>
-        </div>
+        </WarhammerFilterPanel>
       </form>
 
       <div className="table-container">
@@ -398,6 +421,7 @@ export const Quests = (): ReactElement => {
             'is-striped',
             'is-hoverable',
             isMobile ? 'is-narrow' : 'is-fullwidth',
+            'quest-results-table',
           )}
         >
           <thead>
@@ -439,8 +463,8 @@ export const Quests = (): ReactElement => {
                     </div>
                   </Link>
                 </td>
-                <td>{quest.minLevel}</td>
-                <td align="right">{quest.xp}</td>
+                <td>{formatQuestNumber.format(quest.minLevel)}</td>
+                <td align="right">{formatQuestNumber.format(quest.xp)}</td>
                 <td align="right" aria-labelledby="table_gold">
                   <GoldPrice price={quest.gold} />
                 </td>

@@ -432,11 +432,58 @@ $tooltip-item-bonus: rgb(255, 255, 0);
 
   .quest-filter-actions {
     justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+.quest-filter-grid {
+  align-items: end;
+  display: grid;
+  gap: 0.65rem 0.8rem;
+  grid-template-columns: minmax(13rem, 1.5fr) repeat(2, minmax(6rem, 0.6fr)) repeat(3, minmax(9rem, 1fr));
+}
+
+.quest-results-table th,
+.quest-results-table td {
+  padding-bottom: 0.45rem;
+  padding-top: 0.45rem;
+}
+
+.quest-results-table .mb-2 {
+  margin-bottom: 0.25rem !important;
+}
+
+.quest-realm-note {
+  color: #8fadd3;
+  font-size: 0.78rem;
+  margin: 0.5rem 0;
+}
+
+.quest-filter-actions {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+  justify-content: flex-end;
+}
+
+@media screen and (max-width: 1023px) {
+  .quest-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .quest-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .quest-filter-actions .button {
-    max-width: 100%;
-    width: auto;
+  .quest-filter-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quest-filter-actions > .button {
+    width: 100%;
   }
 }
 
