@@ -35,6 +35,17 @@ Files: `AGENTS.md`, `CONTINUOUS_IMPROVEMENT.md`, `GEAR_PREVIEW_ROLLBACK.md`, `RE
 - Included Equipment set discovery/comparison, shared gear-stat aggregation, concise character Kills/Deaths realm labels, rollback documentation, release rules, and the release/queue checkpoint.
 - No dependencies or Gear Preview runtime files changed. The authorized Gear Preview remains in the deployed baseline. The unfinished `InstanceRun.tsx` edit and 29 untracked texture extracts remain excluded.
 
+## Next local batch — Equipment Phase 3a mixed loadouts (not deployed)
+
+Status: implemented and verified locally on `codex/equipment-phase2-main-release`. No commit, push or deployment has been made for this batch.
+
+- Added URL-backed per-slot choices between compatible pieces from the two selected armor sets. Players can also unequip a slot; Reset Filters clears the compared sets and all loadout overrides while preserving the selected career.
+- Combined statistics and active numeric set thresholds now reflect the chosen pieces. Conditional effects remain listed, item requirements remain visible, and the comparison warns when the two loadouts cover different slots or piece counts.
+- Fixed source-index labeling so a selected piece from either chosen set is recognized as catalogued for that career. Singular and plural set-piece counts render correctly.
+- Populated Bright Wizard Carnage/Hunter rendering confirmed a body swap changes active thresholds from four to three, persists in the URL, and recalculates displayed totals. Unequipping shows the coverage warning. Keyboard dropdown opening and dismissal passed.
+- Desktop, tablet and phone checks passed without horizontal page overflow. Screenshots: `%TEMP%\equipment-phase3-mixed-{desktop,tablet,phone}.png`.
+- `npm test` and `git diff --check` passed. Existing build/lint warnings remain nonblocking. Preserve partial `src/pages/InstanceRun.tsx`, the 29 untracked texture files and all Gear Preview work.
+
 ---
 
 # Deployed baseline — Gear Preview developer preview

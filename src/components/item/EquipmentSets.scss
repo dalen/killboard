@@ -68,6 +68,28 @@
   }
 }
 
+.equipment-set-piece-copy .warhammer-select {
+  margin-top: 0.18rem;
+  max-width: 100%;
+}
+
+.equipment-set-piece-copy .warhammer-select-trigger {
+  font-size: 0.76rem;
+  height: 29px;
+}
+
+.equipment-loadout-bonus-set + .equipment-loadout-bonus-set {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 0.35rem;
+  padding-top: 0.3rem;
+}
+
+.equipment-loadout-bonus-set h4 {
+  color: #c8b47d;
+  font-size: 0.76rem;
+  margin: 0.2rem 0;
+}
+
 .equipment-set-piece-icon {
   border: 1px solid rgba(191, 160, 96, 0.65);
   flex: 0 0 42px;

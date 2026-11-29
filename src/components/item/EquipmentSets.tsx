@@ -170,6 +170,10 @@ const updateParam = (
   const next = new URLSearchParams(search);
   if (value) next.set(key, value);
   else next.delete(key);
+  if (key === 'setA' || key === 'setB') {
+    [...next.keys()].filter((param) => param.startsWith('loadoutA_') || param.startsWith('loadoutB_'))
+      .forEach((param) => next.delete(param));
+  }
   next.delete('after');
   next.delete('before');
   setSearch(next, { replace: true });
@@ -198,6 +202,7 @@ export const EquipmentSets = ({
   const careerIds = career
     ? [...new Set(setCatalogue.flatMap((set) => set.itemIdsByCareer[career] ?? []))]
     : [];
+  const careerIndexedIds = new Set(careerIds);
   const discoveryChunks = [
     careerIds.slice(0, 50),
     careerIds.slice(50, 100),
@@ -354,8 +359,8 @@ export const EquipmentSets = ({
   ];
   const resetComparison = (): void => {
     const next = new URLSearchParams(search);
-    next.delete('setA');
-    next.delete('setB');
+    [...next.keys()].filter((param) => param === 'setA' || param === 'setB' || param.startsWith('loadoutA_') || param.startsWith('loadoutB_'))
+      .forEach((param) => next.delete(param));
     next.delete('after');
     next.delete('before');
     setSearch(next, { replace: true });
@@ -370,9 +375,23 @@ export const EquipmentSets = ({
   const firstPieces = getPieces(first);
   const secondPieces = getPieces(second);
   const hasDetail = detailItems.length > 0;
-  const firstStats = aggregateEquipmentStats(firstPieces as EquipmentStatsItem[]);
-  const secondStats = aggregateEquipmentStats(secondPieces as EquipmentStatsItem[]);
-  for (const [items, totals] of [[firstPieces, firstStats], [secondPieces, secondStats]] as const) {
+  const piecePool = [...new Map([...firstPieces, ...secondPieces].map((item) => [item.id, item])).values()];
+  const slots = [...new Set(piecePool.map((item) => item.slot))].sort((a, b) => a.localeCompare(b));
+  const getLoadout = (side: 'A' | 'B', basePieces: SetItem[]): SetItem[] => slots.flatMap((slot) => {
+    const baseItem = basePieces.find((item) => item.slot === slot);
+    const override = search.get(`loadout${side}_${slot}`);
+    if (override === 'none') return [];
+    if (override) {
+      const selected = piecePool.find((item) => item.slot === slot && item.id === override);
+      if (selected) return [selected];
+    }
+    return baseItem ? [baseItem] : [];
+  });
+  const loadoutA = getLoadout('A', firstPieces);
+  const loadoutB = getLoadout('B', secondPieces);
+  const firstStats = aggregateEquipmentStats(loadoutA as EquipmentStatsItem[]);
+  const secondStats = aggregateEquipmentStats(loadoutB as EquipmentStatsItem[]);
+  for (const [items, totals] of [[loadoutA, firstStats], [loadoutB, secondStats]] as const) {
     const recordedArmor = items.reduce((total, item) => total + item.armor, 0);
     if (recordedArmor > 0) {
       const existingArmor = totals.get(Stat.Armor) ?? { flat: 0, percent: 0 };
@@ -391,8 +410,12 @@ export const EquipmentSets = ({
     const text = statText(difference);
     return text === '—' ? '0' : text;
   };
-  const firstBonuses = firstPieces[0]?.itemSet?.bonuses ?? [];
-  const secondBonuses = secondPieces[0]?.itemSet?.bonuses ?? [];
+  const getLoadoutSets = (items: SetItem[]) => [...new Map(items.flatMap((item) => item.itemSet
+    ? [[item.itemSet.id, { name: compactSetName(item.itemSet.name), count: items.filter((entry) => entry.itemSet?.id === item.itemSet?.id).length, bonuses: item.itemSet.bonuses } as const]]
+    : [],
+  )).values()];
+  const loadoutSetsA = getLoadoutSets(loadoutA);
+  const loadoutSetsB = getLoadoutSets(loadoutB);
   const liveMemberIds = (candidate: Candidate | undefined): Set<string> => new Set(
     detailItems
       .filter((item) => item.itemSet?.id === candidate?.apiId)
@@ -420,35 +443,57 @@ export const EquipmentSets = ({
     first?.conflictingSetIds.length || second?.conflictingSetIds.length ||
     detailQuery.error || extrasQuery.error,
   );
-  const renderSetPieces = (candidate: Candidate | undefined, pieces: SetItem[]) => (
+  const renderSetPieces = (candidate: Candidate | undefined, basePieces: SetItem[], loadout: SetItem[], side: 'A' | 'B') => (
     <section className="equipment-set-column">
-      <h2>{candidate?.name ?? t('pages:equipment.chooseSet')}</h2>
-      {pieces.length === 0 ? (
+      <h2>{t(side === 'A' ? 'pages:equipment.loadoutA' : 'pages:equipment.loadoutB', { name: candidate?.name ?? t('pages:equipment.chooseSet') })}</h2>
+      {piecePool.length === 0 ? (
         <p className="equipment-set-muted">{t('pages:equipment.chooseSet')}</p>
       ) : (
         <ul className="equipment-set-piece-list">
-          {pieces.map((item) => (
-            <li key={item.id}>
-              <Link to={`/item/${item.id}`} className="equipment-set-piece-icon" aria-label={item.name}>
-                <img src={item.iconUrl} alt="" loading="lazy" />
-              </Link>
+          {slots.map((slot) => {
+            const baseItem = basePieces.find((item) => item.slot === slot);
+            const item = loadout.find((entry) => entry.slot === slot);
+            const slotOptions = piecePool.filter((entry) => entry.slot === slot);
+            return <li key={`${side}-${slot}`}>
+              {item ? (
+                <Link to={`/item/${item.id}`} className="equipment-set-piece-icon" aria-label={item.name}>
+                  <img src={item.iconUrl} alt="" loading="lazy" />
+                </Link>
+              ) : <span className="equipment-set-piece-icon equipment-set-piece-empty" aria-hidden="true" />}
               <div className="equipment-set-piece-copy">
-                <span className="equipment-set-piece-slot">{t(`enums:itemSlot.${item.slot}`)}</span>
-                <Link to={`/item/${item.id}`} className={itemNameClass(item)}>{item.name}</Link>
-                {candidate && !candidate.expectedIds.includes(item.id) && <span className="equipment-set-unindexed">{t('pages:equipment.notInSourceIndex')}</span>}
-                <span className="equipment-set-requirements">
-                  {item.levelRequirement > 0 && t('pages:equipment.levelRequirement', { level: item.levelRequirement })}
-                  {item.levelRequirement > 0 && item.renownRankRequirement > 0 && ' · '}
-                  {item.renownRankRequirement > 0 && t('pages:equipment.renownRequirement', { rank: item.renownRankRequirement })}
-                </span>
-                {item.raceRestriction.length > 0 && (
+                <span className="equipment-set-piece-slot">{t(`enums:itemSlot.${slot}`)}</span>
+                {item ? <>
+                  <Link to={`/item/${item.id}`} className={itemNameClass(item)}>{item.name}</Link>
+                  {!careerIndexedIds.has(item.id) && <span className="equipment-set-unindexed">{t('pages:equipment.notInSourceIndex')}</span>}
                   <span className="equipment-set-requirements">
-                    {t('pages:equipment.raceRestriction', { races: item.raceRestriction.map((race) => t(`enums:race.${race}`)).join(', ') })}
+                    {item.levelRequirement > 0 && t('pages:equipment.levelRequirement', { level: item.levelRequirement })}
+                    {item.levelRequirement > 0 && item.renownRankRequirement > 0 && ' · '}
+                    {item.renownRankRequirement > 0 && t('pages:equipment.renownRequirement', { rank: item.renownRankRequirement })}
                   </span>
-                )}
+                  {item.raceRestriction.length > 0 && <span className="equipment-set-requirements">{t('pages:equipment.raceRestriction', { races: item.raceRestriction.map((race) => t(`enums:race.${race}`)).join(', ') })}</span>}
+                </> : <span className="equipment-set-muted">{t('pages:equipment.unequipped')}</span>}
+                {slotOptions.length > 1 && <WarhammerSelect
+                  id={`loadout-${side}-${slot}`}
+                  label={t('pages:equipment.choosePiece', { slot: t(`enums:itemSlot.${slot}`) })}
+                  value={item?.id ?? 'none'}
+                  options={[
+                    { value: 'none', label: t('pages:equipment.unequipped') },
+                    ...slotOptions.map((option) => ({
+                      value: option.id,
+                      label: `${option.name}${option.levelRequirement > 0 ? ` · ${t('pages:equipment.setRequirementSummary', { level: option.levelRequirement, rankSuffix: '' })}` : ''}`,
+                    })),
+                  ]}
+                  onChange={(value) => {
+                    const next = new URLSearchParams(search);
+                    const param = `loadout${side}_${slot}`;
+                    if (value === baseItem?.id || (value === 'none' && !baseItem)) next.delete(param);
+                    else next.set(param, value);
+                    setSearch(next, { replace: true });
+                  }}
+                />}
               </div>
-            </li>
-          ))}
+            </li>;
+          })}
         </ul>
       )}
       {candidate && ((candidate === first && firstCatalogueMissing.length > 0) || (candidate === second && secondCatalogueMissing.length > 0)) && (
@@ -509,9 +554,12 @@ export const EquipmentSets = ({
             </div>
           )}
           {comparisonIncomplete && <div className="equipment-set-warning" role="status">{t('pages:equipment.partialComparisonWarning')}</div>}
+          {(loadoutA.length !== loadoutB.length || slots.some((slot) => loadoutA.some((item) => item.slot === slot) !== loadoutB.some((item) => item.slot === slot))) && (
+            <div className="equipment-set-warning" role="status">{t('pages:equipment.loadoutCoverageDiffers')}</div>
+          )}
           <div className="equipment-set-pieces-grid">
-            {renderSetPieces(first, firstPieces)}
-            {renderSetPieces(second, secondPieces)}
+            {renderSetPieces(first, firstPieces, loadoutA, 'A')}
+            {renderSetPieces(second, secondPieces, loadoutB, 'B')}
           </div>
           <WarhammerFilterPanel className="equipment-set-comparison-panel">
             <h2>{t('pages:equipment.statisticsComparison')}</h2>
@@ -519,8 +567,8 @@ export const EquipmentSets = ({
               <table className="table is-fullwidth is-striped equipment-set-stats-table">
                 <thead><tr>
                   <th>{t('pages:itemCompare.stats')}</th>
-                  <th>{first.name}</th>
-                  <th>{second.name}</th>
+                  <th>{t('pages:equipment.loadoutName', { name: first.name })} ({loadoutA.length})</th>
+                  <th>{t('pages:equipment.loadoutName', { name: second.name })} ({loadoutB.length})</th>
                   <th>{t('pages:itemCompare.difference')}</th>
                 </tr></thead>
                 <tbody>
@@ -541,26 +589,34 @@ export const EquipmentSets = ({
               </table>
             </div>
             <div className="equipment-set-bonuses-grid">
-              {[{ name: first.name, bonuses: firstBonuses, count: firstPieces.length }, { name: second.name, bonuses: secondBonuses, count: secondPieces.length }].map((set) => (
-                <section key={set.name}>
-                  <h3>{t('pages:equipment.setBonuses', { name: set.name })}</h3>
-                  {set.bonuses.length === 0 ? <p>{t('pages:equipment.noSetBonuses')}</p> : (
-                    <ul>{set.bonuses.map((bonus, index) => (
-                      <li key={`${bonus.itemsRequired}-${index}`}>
-                        <strong>{t('pages:equipment.pieceThreshold', { count: bonus.itemsRequired })}</strong>{' '}
-                        {bonus.bonus.__typename === 'ItemStat'
-                          ? <span><span className="equipment-set-bonus-type">{t('pages:equipment.statBonus')}:</span> {t(`enums:stat.${bonus.bonus.stat}`)} {bonus.bonus.value > 0 ? '+' : ''}{bonus.bonus.value}{bonus.bonus.percentage ? '%' : ''}</span>
-                          : <span><span className="equipment-set-bonus-type">{t('pages:equipment.conditionalEffect')}:</span> {bonus.bonus.description}</span>}
-                        {set.count >= bonus.itemsRequired && <span className="equipment-set-active">{t('pages:equipment.active')}</span>}
-                      </li>
-                    ))}</ul>
-                  )}
+              {[
+                { label: t('pages:equipment.loadoutName', { name: first.name }), sets: loadoutSetsA },
+                { label: t('pages:equipment.loadoutName', { name: second.name }), sets: loadoutSetsB },
+              ].map((loadout) => (
+                <section key={loadout.label}>
+                  <h3>{t('pages:equipment.loadoutBonuses', { name: loadout.label })}</h3>
+                  {loadout.sets.length === 0 ? <p>{t('pages:equipment.noSetBonuses')}</p> : loadout.sets.map((set) => (
+                    <div key={set.name} className="equipment-loadout-bonus-set">
+                      <h4>{set.name} · {t('pages:equipment.pieceCount', { count: set.count })}</h4>
+                      {set.bonuses.length === 0 ? <p>{t('pages:equipment.noSetBonuses')}</p> : (
+                        <ul>{set.bonuses.map((bonus, index) => (
+                          <li key={`${set.name}-${bonus.itemsRequired}-${index}`}>
+                            <strong>{t('pages:equipment.pieceThreshold', { count: bonus.itemsRequired })}</strong>{' '}
+                            {bonus.bonus.__typename === 'ItemStat'
+                              ? <span><span className="equipment-set-bonus-type">{t('pages:equipment.statBonus')}:</span> {t(`enums:stat.${bonus.bonus.stat}`)} {bonus.bonus.value > 0 ? '+' : ''}{bonus.bonus.value}{bonus.bonus.percentage ? '%' : ''}</span>
+                              : <span><span className="equipment-set-bonus-type">{t('pages:equipment.conditionalEffect')}:</span> {bonus.bonus.description}</span>}
+                            {set.count >= bonus.itemsRequired && <span className="equipment-set-active">{t('pages:equipment.active')}</span>}
+                          </li>
+                        ))}</ul>
+                      )}
+                    </div>
+                  ))}
                 </section>
               ))}
             </div>
             <div className="equipment-set-delta-summary">
               <section>
-                <h3>{t('pages:equipment.higherRecordedValues')}</h3>
+                <h3>{t('pages:equipment.higherRecordedLoadoutValues')}</h3>
                 <ul>{statKeys.filter((stat) => {
                   const delta = getDifference(firstStats.get(stat), secondStats.get(stat));
                   return delta.flat > 0 || delta.percent > 0;
@@ -569,7 +625,7 @@ export const EquipmentSets = ({
                 ))}</ul>
               </section>
               <section>
-                <h3>{t('pages:equipment.lowerRecordedValues')}</h3>
+                <h3>{t('pages:equipment.lowerRecordedLoadoutValues')}</h3>
                 <ul>{statKeys.filter((stat) => {
                   const delta = getDifference(firstStats.get(stat), secondStats.get(stat));
                   return delta.flat < 0 || delta.percent < 0;
@@ -579,7 +635,7 @@ export const EquipmentSets = ({
               </section>
             </div>
             <p className="equipment-set-comparison-footnote">
-              {t('pages:equipment.comparisonMethodNote')}
+              {t('pages:equipment.loadoutComparisonMethodNote')}
             </p>
           </WarhammerFilterPanel>
         </>

@@ -215,6 +215,13 @@
     "setDataUnavailable": "Set data is unavailable right now.",
     "firstSet": "First set",
     "secondSet": "Second set",
+    "loadoutA": "First loadout · {{name}}",
+    "loadoutB": "Second loadout · {{name}}",
+    "loadoutName": "{{name}} loadout",
+    "choosePiece": "Choose {{slot}}",
+    "unequipped": "Unequipped",
+    "pieceCount_one": "{{count}} piece",
+    "pieceCount_other": "{{count}} pieces",
     "chooseSet": "Choose an armor set",
     "setRequirementSummary": "Lvl {{level}}{{rankSuffix}}",
     "noCompatibleSets": "No armor sets for this career were confirmed.",
@@ -230,6 +237,7 @@
     "raceRestriction": "Race: {{races}}",
     "statisticsComparison": "Combined equipment statistics",
     "setBonuses": "{{name}} set bonuses",
+    "loadoutBonuses": "{{name}} bonuses",
     "noSetBonuses": "No set bonuses are recorded.",
     "pieceThreshold": "{{count}} pieces:",
     "active": "Active with confirmed pieces",
@@ -237,7 +245,11 @@
     "conditionalEffect": "Conditional effect",
     "higherRecordedValues": "Higher recorded values in the second set",
     "lowerRecordedValues": "Lower recorded values in the second set",
-    "comparisonMethodNote": "Totals include item statistics and numeric set bonuses whose piece thresholds are met. Conditional ability effects are listed separately. Differences are second set minus first; recorded values alone do not determine which set is better."
+    "higherRecordedLoadoutValues": "Higher recorded values in the second loadout",
+    "lowerRecordedLoadoutValues": "Lower recorded values in the second loadout",
+    "loadoutCoverageDiffers": "These loadouts have different equipped slots or piece counts. Keep that difference in mind when comparing totals.",
+    "comparisonMethodNote": "Totals include item statistics and numeric set bonuses whose piece thresholds are met. Conditional ability effects are listed separately. Differences are second set minus first; recorded values alone do not determine which set is better.",
+    "loadoutComparisonMethodNote": "Totals reflect the selected pieces and active numeric set bonuses. Conditional effects are listed separately. Differences are second loadout minus first; recorded values alone do not determine which build is better."
   },
   "playerFeud": {
     "playerFeudId": "#{{playerId1}} vs #{{playerId2}}"
