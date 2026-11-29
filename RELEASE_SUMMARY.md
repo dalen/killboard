@@ -1,4 +1,14 @@
-# Latest deployed release — concise Equipment set labels
+# Latest deployed release — PvP heatmap links removed from location maps
+
+Status: deployed to Dalen `main` in `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove PvP heatmap links from location maps`). GitHub Actions Build and Deploy run [46224342760](https://github.com/dalen/killboard/actions/runs/46224342760) succeeded.
+
+- Removed the PvP kill-heatmap link from Creature and quest-giver location panels. The creature spawn map, quest-giver map, zone labels and location markers remain.
+- `npm test` and `git diff --check` passed. Fresh production checks confirmed both pages retain their maps and markers, have zero links to `/zone_heatmap/`, and no JavaScript errors. The expanded Quest Givers panel showed Cuthbert's Nordland map.
+- Four separate Zone Heatmap filter files remain local and unstaged; they are not part of this deployment. The 29 untracked textures, Gear Preview, and partial `InstanceRun.tsx` work were excluded and untouched.
+
+---
+
+# Previous deployed release — concise Equipment set labels
 
 Status: deployed to Dalen `main` in `ab30f8fce13769521487b05422db2e2c0c2436d0` (`fix: shorten armor set comparison labels`). GitHub Actions Build and Deploy run [46223104187](https://github.com/dalen/killboard/actions/runs/46223104187) succeeded.
 

@@ -260,6 +260,7 @@ export const WarhammerTextInput = ({
   onChange,
   placeholder,
   type = 'text',
+  inputMode,
 }: {
   id: string;
   label: string;
@@ -267,6 +268,7 @@ export const WarhammerTextInput = ({
   onChange: (value: string) => void;
   placeholder?: string;
   type?: 'text' | 'search';
+  inputMode?: 'text' | 'numeric' | 'decimal' | 'search';
 }): ReactElement => (
   <div className="warhammer-form-field">
     <label className="warhammer-form-label" htmlFor={id}>
@@ -278,6 +280,7 @@ export const WarhammerTextInput = ({
       type={type}
       value={value}
       placeholder={placeholder}
+      inputMode={inputMode}
       onChange={(event: ChangeEvent<HTMLInputElement>) =>
         onChange(event.currentTarget.value)
       }
