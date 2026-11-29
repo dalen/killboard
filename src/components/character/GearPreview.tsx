@@ -1632,8 +1632,12 @@ export const GearPreview = ({ id }: { id: number }) => {
     setUnavailableAppearancePartKeys((current) => current.has(key) ? current : new Set(current).add(key));
   };
   useEffect(() => {
-    if (animation && selectedAnimation !== animation) setSelectedAnimation(animation);
-  }, [animation, selectedAnimation]);
+    // Keep a shared animation selection intact while the stance catalogue is still loading.
+    // Before `animSet` resolves, the computed animation falls back to `__model__`; persisting
+    // that transient value here would replace the hash-selected pose with the ready default.
+    if (!animSet || animation === '__model__') return;
+    if (selectedAnimation !== animation) setSelectedAnimation(animation);
+  }, [animSet, animation, selectedAnimation]);
   const armorCatalogRequest = useRef<{ career: string; id: number } | null>(null);
   const armorCatalogRequestSequence = useRef(0);
   const loadCareerArmorSetCatalog = async (career: string) => {
