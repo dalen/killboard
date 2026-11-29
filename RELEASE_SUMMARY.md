@@ -1,7 +1,10 @@
-## Approved release candidate — Guild Register and Storyline Reset Filters
+# Latest deployed release — Guild Register and Storyline Reset Filters
 
-Candidate branch: `codex/killboard-core-primary`, based on deployed `main` `7222ff28cf556fd8af1a1de5420602774f22a10e`. Includes `src/pages/GuildRegister.tsx` and `src/pages/Storyline.tsx`; the original candidate worktrees remain untouched. `npm test` and `git diff --check` passed. Populated headless browser checks verified immediate reset, default disabled state, filter URL behavior, refresh and browser history, unrelated query preservation, and desktop/tablet/phone layouts. Screenshots: `kc026-guild-register-{desktop,768,390}.png` and `kc027-storyline-{desktop,768,390}.png` under `%TEMP%`. No application page errors, console errors or failed data requests; two analytics requests were aborted during route navigation. The user approved this batch for release. Production verification will be recorded after deployment.
+Deployed to Dalen `main` in commit `705fe94104cb237a07c6eb3af36bf374ac87c4ce` (`feat: add reset filters to guild register and storylines`). GitHub Actions Build and Deploy run [46302371944](https://github.com/dalen/killboard/actions/runs/46302371944) succeeded.
 
+Production Guild Register showed 25 default guilds; filtering for Kingsmen returned one row, and Reset restored the default results and URL immediately. Greenskin Storyline #1 showed 36 entries; search returned a matching entry, and Reset cleared only its filters while preserving unrelated query state. Desktop, tablet and phone layouts passed without document overflow. Both routes hydrated and loaded populated data. The static host returned its configured 404 fallback for direct deep-link document requests; the application rendered normally. No failed application data requests or page errors were observed.
+
+The feature commit contains only `src/pages/GuildRegister.tsx`, `src/pages/Storyline.tsx` and this release record. KC-028 and unrelated local changes were excluded.
 # Latest deployed release — Item Purchase and Vendor Reset Filters
 
 Deployed to Dalen `main` in commit `98bdffccac82444c1831f78ac525473c66e69f36` (`feat: add reset filters to item vendors`). GitHub Actions Build and Deploy run [46294563894](https://github.com/dalen/killboard/actions/runs/46294563894) succeeded.

@@ -1,0 +1,1122 @@
+{
+  "schemaVersion": 1,
+  "project": "Killboard Core",
+  "updatedAt": "2026-11-29",
+  "completionRule": "Only requirements marked Verified and Complete with production or explicit acceptance evidence count as complete.",
+  "baseline": {
+    "deployedMain": "705fe94104cb237a07c6eb3af36bf374ac87c4ce",
+    "primaryWorktreeHead": "705fe94104cb237a07c6eb3af36bf374ac87c4ce",
+    "primaryWorktreeState": "codex/killboard-core-primary; KC-026 and KC-027 deployed as 705fe94104cb237a07c6eb3af36bf374ac87c4ce; KC-028 remains outstanding."
+  },
+  "statusDefinitions": {
+    "Verified and Complete": "Released and verified against the stated acceptance evidence.",
+    "Outstanding": "Actionable work not yet implemented or verified.",
+    "In Development": "A preserved local candidate is actively being integrated.",
+    "Implemented — Awaiting Verification": "Implementation exists; required final evidence is missing.",
+    "API / External Dependency": "Requires a documented upstream data contract or service change before accurate implementation."
+  },
+  "requirements": [
+    {
+      "id": "KC-001",
+      "category": "Core navigation",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Maintain the established Killboard route hierarchy",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Primary Killboard routes remain reachable through the existing navigation hierarchy.",
+        "No duplicate feature links or abandoned route aliases are introduced."
+      ],
+      "evidence": "Production navigation and deployed release records; latest baseline 7222ff2.",
+      "nextAction": "Preserve during future route work."
+    },
+    {
+      "id": "KC-002",
+      "category": "Core navigation",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Use shared Warhammer navigation tabs for character pages",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Kills, Scenarios, Skirmishes and Equipment tabs remain visible on each character page.",
+        "Existing /armory bookmarks continue to open the Equipment tab."
+      ],
+      "evidence": "Deployed character tab work and retained /armory route.",
+      "nextAction": "Preserve shared component."
+    },
+    {
+      "id": "KC-003",
+      "category": "Core navigation",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Use one shared Kills section navigation component",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Kills, Recent Activity and Zone Comparison remain visible on all three routes.",
+        "Active state, direct URLs, refresh and browser history remain correct."
+      ],
+      "evidence": "Deployed Kills-section release and focused production checks.",
+      "nextAction": "Preserve shared component."
+    },
+    {
+      "id": "KC-004",
+      "category": "Warhammer design system",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Render seamless authentic Warhammer navigation tabs",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Normal, hover, pressed and selected MYP states have no seams at 75%, 80%, 100%, 125%, 150%, 175% and 200% browser zoom.",
+        "Labels render above the complete border-image artwork."
+      ],
+      "evidence": "User visually approved the reconstructed tab artwork after multi-zoom checks.",
+      "nextAction": "Reuse the accepted border-image method."
+    },
+    {
+      "id": "KC-005",
+      "category": "Warhammer design system",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Provide shared Warhammer form controls",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Shared selects, text inputs, checkboxes and filter panels preserve keyboard and touch behavior.",
+        "Existing filters retain their URL and result semantics."
+      ],
+      "evidence": "Shared controls shipped and reused across catalog, scenario, skirmish and filter batches.",
+      "nextAction": "Extend the shared components for new filterable routes."
+    },
+    {
+      "id": "KC-006",
+      "category": "Warhammer design system",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Provide the shared Reset Filters behavior",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Reset restores established defaults immediately, clears only relevant filters and pagination, and preserves route context and unrelated preferences.",
+        "Reset is disabled at defaults and every new filterable page includes it."
+      ],
+      "evidence": "Shared reset control plus deployed route-by-route reset batches.",
+      "nextAction": "Complete remaining page audit in KC-026 through KC-028."
+    },
+    {
+      "id": "KC-007",
+      "category": "Combat and activity",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Provide bounded Kill history filters",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Time range and solo filters update results and shareable URL state.",
+        "Counts and date bounds match the selected range."
+      ],
+      "evidence": "Deployed Kills filter release; populated browser checks.",
+      "nextAction": "Preserve current query contract."
+    },
+    {
+      "id": "KC-008",
+      "category": "Combat and activity",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Show compact Recent Activity across supported record types",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Recent kills, skirmishes and dungeon runs use accurate per-type caps and matching totals.",
+        "Displayed time, activity type and location remain understandable on phone widths."
+      ],
+      "evidence": "Deployed Recent Activity release; production populated-route checks.",
+      "nextAction": "Keep record limits and coverage wording accurate."
+    },
+    {
+      "id": "KC-009",
+      "category": "Combat and activity",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Compare recorded activity between two selected zones",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Both zone totals use the same bounded dates and common scale.",
+        "Combined total, numeric and percentage difference are accurate; zero and same-zone cases are handled.",
+        "Copy does not imply campaign outcome or realm strength."
+      ],
+      "evidence": "Deployed Zone Comparison release and production checks.",
+      "nextAction": "Preserve recorded-kill caveat."
+    },
+    {
+      "id": "KC-010",
+      "category": "Scenarios",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Show bounded Scenario outcome and match summaries",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Winner rates use only records with a recorded winner and show their denominator.",
+        "Duration, kills and player averages match the applied filter range."
+      ],
+      "evidence": "Deployed Scenario analytics and populated production data.",
+      "nextAction": "Preserve denominators and date bounds."
+    },
+    {
+      "id": "KC-011",
+      "category": "Scenarios",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Show recorded group membership on completed Scenario scoreboards",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Recorded group IDs and sizes distinguish solos, groups and missing legacy data.",
+        "The view does not imply live queue state or infer membership where fields are absent."
+      ],
+      "evidence": "Production schema capability and deployed scenario scoreboard group work.",
+      "nextAction": "Keep legacy-data labels explicit."
+    },
+    {
+      "id": "KC-012",
+      "category": "Scenarios",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Filter Scenario results by recorded group size",
+      "dependencies": [
+        "KC-011"
+      ],
+      "acceptanceCriteria": [
+        "Solo, small-group and large-group selections persist in the URL and reset correctly.",
+        "The filter applies server-side to bounded scenario results."
+      ],
+      "evidence": "Scenario group-filter feature is present in deployed main history.",
+      "nextAction": "Preserve existing filter and Reset behavior."
+    },
+    {
+      "id": "KC-013",
+      "category": "Skirmishes",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Filter Skirmish records with shared Warhammer controls",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Type and minimum-player filters preserve populated results, URL state and browser history.",
+        "Desktop, tablet and phone layouts remain usable."
+      ],
+      "evidence": "Deployed Skirmish filter release; populated production checks.",
+      "nextAction": "Preserve current bounded query behavior."
+    },
+    {
+      "id": "KC-014",
+      "category": "Guild analytics",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Show Guild Feud totals and filtered head-to-head records",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Guild-pair totals and records use the selected date bounds.",
+        "Displayed totals and pagination are consistent."
+      ],
+      "evidence": "Guild Feud release recorded in deployed main history.",
+      "nextAction": "Use server-side guild-pair filtering for future comparisons."
+    },
+    {
+      "id": "KC-015",
+      "category": "Character analytics",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Show a Character Scenario statistics summary",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Character totals and summaries reflect the supported bounded scenario records.",
+        "Direct character route and existing profile navigation remain intact."
+      ],
+      "evidence": "Character Scenario summary commit 0d32fad production-verified in release records.",
+      "nextAction": "Do not imply unavailable complete historical coverage."
+    },
+    {
+      "id": "KC-016",
+      "category": "Instance Runs",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Group dungeon Instance Run attempts without hiding failures",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Encounter attempts retain timestamps and completion state.",
+        "A later boss kill does not erase prior wiped attempts from the record."
+      ],
+      "evidence": "Instance Run attempt-history release and populated Gunbad checks.",
+      "nextAction": "Preserve per-attempt detail and avoid arbitrary duration cutoffs."
+    },
+    {
+      "id": "KC-017",
+      "category": "Instance analytics",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Compare bounded Instance Statistics periods",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Current and immediately previous equal-length periods use server aggregates.",
+        "Date windows, sample counts and empty-period states are explicit."
+      ],
+      "evidence": "Deployed Instance Statistics comparison and populated checks.",
+      "nextAction": "Keep histograms deferred until server support exists."
+    },
+    {
+      "id": "KC-018",
+      "category": "Equipment",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Provide career-focused Equipment discovery and set comparison",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Career, set and piece selections persist in the URL.",
+        "Statistics recalculate from selected pieces and active numeric bonuses; conditional effects and requirements are distinguished.",
+        "Existing Items and Item Compare routes remain intact."
+      ],
+      "evidence": "Equipment phases 1, 2 and 3a deployed and production-verified.",
+      "nextAction": "Keep catalogue mismatches and missing records labelled."
+    },
+    {
+      "id": "KC-019",
+      "category": "Events",
+      "priority": "P2",
+      "status": "Verified and Complete",
+      "title": "Show active and upcoming server events",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Event dates show local and Altdorf times.",
+        "Unavailable event data has a player-friendly state without technical error details."
+      ],
+      "evidence": "Live Event Calendar production-verified with eight populated events.",
+      "nextAction": "Preserve concise player-facing copy."
+    },
+    {
+      "id": "KC-020",
+      "category": "Search",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Debounce shared character, guild and Creature searches",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Typed search waits 300 ms and Enter submits immediately.",
+        "Focus remains usable as results load; query parameters encode and restore search state."
+      ],
+      "evidence": "Deployed shared search release and populated production checks.",
+      "nextAction": "Reuse SearchBox and retain character-only query behavior."
+    },
+    {
+      "id": "KC-021",
+      "category": "Creature data",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Filter Creature vendor items by name and career",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Career filtering includes unrestricted items and preserves source price data.",
+        "Filtering remains bounded to currently loaded records and does not misstate pagination."
+      ],
+      "evidence": "Deployed Creature vendor filtering and live populated checks.",
+      "nextAction": "Keep career labels limited to verified compatibility data."
+    },
+    {
+      "id": "KC-022",
+      "category": "Player profiles",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Keep compact character identity and Equipment tab labels",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Character identity is consistent across profile tabs.",
+        "Equipment label retains the legacy /armory route and bookmarks."
+      ],
+      "evidence": "Deployed profile header and tab updates; Mrak production verification.",
+      "nextAction": "Preserve route compatibility."
+    },
+    {
+      "id": "KC-023",
+      "category": "Guild profiles",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Keep guild profile identity stable while descriptions expand",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Emblem, name, motto, realm, level, members and leader stay anchored.",
+        "Only the description and bottom boundary expand."
+      ],
+      "evidence": "Kingsmen guild profile layout was implemented and visually accepted.",
+      "nextAction": "Retain shared profile header implementation."
+    },
+    {
+      "id": "KC-024",
+      "category": "Equipment",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Use short armor-set names and ascending level order",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Set choices use concise set names such as Carnage, Hunter and Protector.",
+        "Choices sort by minimum level and renown requirement."
+      ],
+      "evidence": "User-requested Equipment set selector correction is in deployed history.",
+      "nextAction": "Preserve short labels without losing full item names in piece details."
+    },
+    {
+      "id": "KC-025",
+      "category": "Combat and activity",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Remove redundant realm words from character Kills and Deaths rows",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Realm remains identifiable through existing icons/colors without repeated Order/Destruction tags.",
+        "Character and guild links remain intact."
+      ],
+      "evidence": "Production-verified character kill table change in deployed main history.",
+      "nextAction": "Apply only where the realm is already unambiguous."
+    },
+    {
+      "id": "KC-026",
+      "category": "Reset Filters",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Add Reset Filters to Guild Register",
+      "dependencies": [
+        "KC-006"
+      ],
+      "acceptanceCriteria": [
+        "Reset clears name, realm and level filters, restores default sort/page, updates URL and results immediately.",
+        "Kingsmen remains the populated verification route at desktop, tablet and phone widths."
+      ],
+      "evidence": "Deployed in 705fe94104cb237a07c6eb3af36bf374ac87c4ce. GitHub Actions Build and Deploy run 46302371944 succeeded. Production Guild Register returned 25 default guilds; Kingsmen returned one row; Reset immediately restored the default URL, controls and results. Desktop/tablet/phone checks passed with no document overflow or failed application requests. Local npm test and diff checks passed.",
+      "nextAction": "Preserve the verified Reset Filters behavior."
+    },
+    {
+      "id": "KC-027",
+      "category": "Reset Filters",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Add Reset Filters to Storyline browsing",
+      "dependencies": [
+        "KC-006"
+      ],
+      "acceptanceCriteria": [
+        "Reset clears supported search, zone, area and RvR filters and restores first-page results.",
+        "Direct URL, refresh and browser back/forward remain synchronized."
+      ],
+      "evidence": "Deployed in 705fe94104cb237a07c6eb3af36bf374ac87c4ce. GitHub Actions Build and Deploy run 46302371944 succeeded. Production Greenskin Storyline #1 showed 36 entries; search returned a matching row; Reset restored controls and results immediately while preserving unrelated query parameters. Desktop/tablet/phone checks passed with no document overflow or failed application requests. Local filter, history and responsive checks passed.",
+      "nextAction": "Preserve the verified Reset Filters behavior."
+    },
+    {
+      "id": "KC-028",
+      "category": "Reset Filters",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Audit Ranked Leaderboard selectors for reset behavior",
+      "dependencies": [
+        "KC-006"
+      ],
+      "acceptanceCriteria": [
+        "Document whether season/type selectors constitute filters and whether default season/solo state warrants an immediate reset action.",
+        "If applicable, reset returns latest season and solo defaults without losing unrelated context."
+      ],
+      "evidence": "Route has season/type selectors; no documented reset audit result yet.",
+      "nextAction": "Inspect current source once, then update the workload based on evidence."
+    },
+    {
+      "id": "KC-029",
+      "category": "Reset Filters",
+      "priority": "P1",
+      "status": "Outstanding",
+      "title": "Close the site-wide Reset Filters audit",
+      "dependencies": [
+        "KC-026",
+        "KC-027",
+        "KC-028"
+      ],
+      "acceptanceCriteria": [
+        "Every existing filterable Killboard route is inventoried and either has a verified reset or a documented reason reset is inappropriate.",
+        "Every new filterable route includes shared Reset Filters by default."
+      ],
+      "evidence": "All previously approved reset batches are deployed; Guild Register, Storyline and RankedLeaderboard remain to resolve.",
+      "nextAction": "Complete KC-026 through KC-028, then record route inventory."
+    },
+    {
+      "id": "KC-030",
+      "category": "Scenarios",
+      "priority": "P1",
+      "status": "Outstanding",
+      "title": "Prepare the approved Scenario detail visual reference",
+      "dependencies": [
+        "KC-003",
+        "KC-004"
+      ],
+      "acceptanceCriteria": [
+        "A populated match detail uses authentic compact match framing, aligned Order/Destruction panels and a cohesive scoreboard.",
+        "Current calculations, character links and responsive behavior are preserved.",
+        "Show the populated desktop/tablet/phone reference in the in-chat browser before broader panel rollout."
+      ],
+      "evidence": "User selected Scenario detail as the reference for the wider Return of Reckoning redesign.",
+      "nextAction": "Start after the Reset Filters audit is complete."
+    },
+    {
+      "id": "KC-031",
+      "category": "Warhammer design system",
+      "priority": "P1",
+      "status": "Outstanding",
+      "title": "Define the reusable Warhammer panel frame",
+      "dependencies": [
+        "KC-030"
+      ],
+      "acceptanceCriteria": [
+        "One shared panel component supports authentic frame art, compact heading hierarchy and responsive content.",
+        "The frame has no seams, clipping or incorrect stretching at supported zoom levels."
+      ],
+      "evidence": "Design direction approved; Scenario detail remains the first visual reference.",
+      "nextAction": "Derive component from the approved Scenario reference, not a parallel page-specific system."
+    },
+    {
+      "id": "KC-032",
+      "category": "Warhammer design system",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Roll approved panel styling across related Killboard routes",
+      "dependencies": [
+        "KC-031"
+      ],
+      "acceptanceCriteria": [
+        "Adopt the shared panel in small page-family releases.",
+        "Existing data tables, links, filters, navigation and item art remain unchanged."
+      ],
+      "evidence": "Broad rollout is intentionally gated on approval of the Scenario reference.",
+      "nextAction": "Plan one page family at a time after KC-031 approval."
+    },
+    {
+      "id": "KC-033",
+      "category": "Scenario rankings",
+      "priority": "P1",
+      "status": "API / External Dependency",
+      "title": "Add accurate server-wide Scenario leaderboards",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Server provides a deterministic bounded aggregate over the requested window and ranking metric.",
+        "Rankings include complete population and sample coverage rather than current-page records.",
+        "UI states coverage and does not label partial data as server-wide."
+      ],
+      "evidence": "DALEN_API_REQUESTS.md documents missing efficient authoritative ranking aggregates; partial page rows cannot support server-wide ranks.",
+      "nextAction": "Keep request documented; do not fabricate rankings."
+    },
+    {
+      "id": "KC-034",
+      "category": "Character analytics",
+      "priority": "P1",
+      "status": "API / External Dependency",
+      "title": "Provide recent teammate history",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "A bounded server resolver returns the latest ordered appearances for requested characters in one request.",
+        "Results include scenario ID/time, requested participants/team and completeness metadata.",
+        "History limits are enforced server-side."
+      ],
+      "evidence": "Documented API request: current scenario connection lacks deterministic ordering and batched per-character coverage.",
+      "nextAction": "Wait for the documented resolver contract; do not fetch full history client-side."
+    },
+    {
+      "id": "KC-035",
+      "category": "Campaign analytics",
+      "priority": "P1",
+      "status": "API / External Dependency",
+      "title": "Provide authoritative campaign history and outcomes",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Server returns campaign objective/keep/zone transitions with timestamps and canonical outcome semantics.",
+        "The UI distinguishes recorded kill activity from campaign outcomes."
+      ],
+      "evidence": "Current public contract does not provide canonical campaign pairing, lock or outcome history.",
+      "nextAction": "Keep the upstream request documented."
+    },
+    {
+      "id": "KC-036",
+      "category": "Campaign analytics",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Expose canonical RvR pairing information",
+      "dependencies": [
+        "KC-035"
+      ],
+      "acceptanceCriteria": [
+        "Server supplies authoritative zone pairings and their effective dates.",
+        "Historical views use the pairing active at the selected time."
+      ],
+      "evidence": "Existing zone kill totals do not establish campaign pairings.",
+      "nextAction": "Do not derive pairings from player activity."
+    },
+    {
+      "id": "KC-037",
+      "category": "Equipment data",
+      "priority": "P1",
+      "status": "API / External Dependency",
+      "title": "Expose authoritative item career and race eligibility",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Eligibility is represented in a stable queryable contract for item browse and comparison.",
+        "Unknown eligibility is kept distinct from unrestricted eligibility."
+      ],
+      "evidence": "Current item career compatibility is incomplete; race eligibility is not safely inferable from existing client fields.",
+      "nextAction": "Use only verified existing item records until server contract is available."
+    },
+    {
+      "id": "KC-038",
+      "category": "Equipment data",
+      "priority": "P1",
+      "status": "Outstanding",
+      "title": "Reconcile Equipment set catalogue with current item records",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Every catalogue set/piece is matched by stable identifiers where possible.",
+        "Missing, renamed and stale source-index entries are labelled and excluded from definitive totals."
+      ],
+      "evidence": "Existing MYP set catalogue and API membership differ for some records; mismatch caveat is already documented.",
+      "nextAction": "Maintain bounded reconciliation against item-set relationships; do not pull the full item database."
+    },
+    {
+      "id": "KC-039",
+      "category": "Equipment data",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Add acquisition-source filtering before Item pagination",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Item search filters by supported source types before count and pagination.",
+        "Source category and missing data remain explicit."
+      ],
+      "evidence": "Current item filter has no acquisition relation; local client filtering cannot preserve total counts efficiently.",
+      "nextAction": "Keep requested filter in DALEN_API_REQUESTS.md."
+    },
+    {
+      "id": "KC-040",
+      "category": "Equipment data",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Expose item live-availability state",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Server distinguishes currently obtainable items from historical/unavailable records with defined freshness.",
+        "UI filter uses that server-backed state."
+      ],
+      "evidence": "Current Item schema lacks a live-state field/filter; external source state is not equivalent to API availability.",
+      "nextAction": "Do not approximate with client catalogue data."
+    },
+    {
+      "id": "KC-041",
+      "category": "Creature data",
+      "priority": "P1",
+      "status": "API / External Dependency",
+      "title": "Expose Creature death-loot groups and conditions",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Creature details return bounded loot groups, candidate items, event kind, chance and gating conditions.",
+        "Conditional, quest and gathering records are separated from ordinary death loot."
+      ],
+      "evidence": "Current public Creature query does not expose loot groups; server request is recorded.",
+      "nextAction": "Keep any future display labelled as possible loot, not guaranteed per kill."
+    },
+    {
+      "id": "KC-042",
+      "category": "World data",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Expose Game Object loot contents",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Game Object detail returns its linked loot records with source semantics and eligibility.",
+        "Missing data is not presented as an empty confirmed loot table."
+      ],
+      "evidence": "Game Object loot-table resolver is requested upstream; no current field confirmed.",
+      "nextAction": "Implement only after query fields are available."
+    },
+    {
+      "id": "KC-043",
+      "category": "Combat analytics",
+      "priority": "P1",
+      "status": "API / External Dependency",
+      "title": "Provide efficient historical aggregate statistics",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Aggregates support bounded dates and supported realm/career/zone/scenario dimensions.",
+        "Counts and time-series bins are server-computed over the complete matching dataset."
+      ],
+      "evidence": "Accurate cross-dataset totals/time series require bounded aggregate support; page-wise sums are incomplete.",
+      "nextAction": "Specify concrete aggregate shapes in upstream requests before UI work."
+    },
+    {
+      "id": "KC-044",
+      "category": "Data quality",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Expose source-data freshness timestamps",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Each relevant feed exposes authoritative last-ingested/updated time and its scope.",
+        "UI labels freshness separately from event timestamps."
+      ],
+      "evidence": "Current schema has no ingestion timestamp; event occurrence time is not freshness evidence.",
+      "nextAction": "Keep a plain-language freshness request in DALEN_API_REQUESTS.md."
+    },
+    {
+      "id": "KC-045",
+      "category": "Player analytics",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Provide population and retention analytics",
+      "dependencies": [
+        "KC-043",
+        "KC-044"
+      ],
+      "acceptanceCriteria": [
+        "Server defines active/population measures, unique-player semantics, sample coverage and retention windows.",
+        "The UI does not equate kill activity with players online or retained."
+      ],
+      "evidence": "Current API activity series is recorded kill activity, not online population, play hours or retention.",
+      "nextAction": "Do not present inferred population metrics."
+    },
+    {
+      "id": "KC-046",
+      "category": "Guild analytics",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Expand bounded Guild head-to-head views",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Use the supported guild-pair filter with explicit date bounds and accurate totals.",
+        "Player-facing copy describes recorded kills, not campaign wins."
+      ],
+      "evidence": "Production supports guild1Id/guild2Id kill filtering; existing Guild Feud groundwork is deployed.",
+      "nextAction": "Scope one focused head-to-head improvement from user value."
+    },
+    {
+      "id": "KC-047",
+      "category": "Maps and heatmaps",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Add advanced PvP heatmap filters",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Character, guild, solo and instance filters preserve the zone/date bounds and shareable URL.",
+        "PvP-only heatmap links are offered from player combat contexts, not Creature or quest location maps."
+      ],
+      "evidence": "Current production heatmap query supports killer/victim IDs, soloOnly and instance ID; creature/map links were clarified as non-PvP maps.",
+      "nextAction": "Use existing filters and keep heatmaps limited to player-versus-player context."
+    },
+    {
+      "id": "KC-048",
+      "category": "Skirmishes",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Add richer Skirmish scoreboard filters",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Apply only verified fields to bounded skirmish records.",
+        "Preserve accurate participants, URL state and pagination."
+      ],
+      "evidence": "New server commit adds a skirmish scoreboard filter; production access must be confirmed before implementation.",
+      "nextAction": "Check whether this capability is deployed and accessible when evidence changes."
+    },
+    {
+      "id": "KC-049",
+      "category": "World data",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Discover zone Game Objects with bounded filters",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Zone lookup supports bounded pagination and stable type/name filtering.",
+        "Coordinates and map relations are returned only when present."
+      ],
+      "evidence": "Zone Game Object capability is committed upstream; current deployed schema access remains unconfirmed.",
+      "nextAction": "Avoid repeated schema research until deployment evidence changes."
+    },
+    {
+      "id": "KC-050",
+      "category": "Events",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Differentiate Scenario Weeks from other live events",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Event kind and schedule distinctions follow returned event identifiers/types.",
+        "Live event ID corrections are reconciled with current production data."
+      ],
+      "evidence": "Event type differentiation and live ID correction exist in newer server commits; deployed accessibility is not yet recorded in this primary checkpoint.",
+      "nextAction": "Use event fields only after production capability is verified."
+    },
+    {
+      "id": "KC-051",
+      "category": "Scenarios",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Provide live scenario queue membership and wait data",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Server identifies queued groups, sizes, solo players and queue timestamps before a match starts.",
+        "Live queue telemetry is distinguished from completed-match scoreboard membership."
+      ],
+      "evidence": "Completed Scenario records expose historical group membership; no live queue telemetry contract is documented.",
+      "nextAction": "Keep live queue request separate from historical premade fields."
+    },
+    {
+      "id": "KC-052",
+      "category": "Equipment data",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Show Equipment acquisition costs where records support them",
+      "dependencies": [
+        "KC-039"
+      ],
+      "acceptanceCriteria": [
+        "Costs show currency, amount and source with a link to the supported source record.",
+        "Unknown costs are not treated as zero or unavailable everywhere."
+      ],
+      "evidence": "Vendor costs are available on some current records; general acquisition relationships remain incomplete.",
+      "nextAction": "Wait for bounded source filtering before expanding global search."
+    },
+    {
+      "id": "KC-053",
+      "category": "Instance Runs",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Validate dungeon family aliases and outlier durations",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Candidate dungeon IDs are checked against populated run records before grouping.",
+        "No arbitrary duration cutoff discards valid runs."
+      ],
+      "evidence": "Historical release ledger flags Gunbad IDs 63/64 and a proposed seven-hour cutoff for validation.",
+      "nextAction": "Review populated examples only when changing grouping logic."
+    },
+    {
+      "id": "KC-054",
+      "category": "Instance analytics",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Add histogram and percentile encounter summaries",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Server returns bounded duration/death distributions or requested percentiles with sample sizes.",
+        "No distribution is reconstructed from paginated rows."
+      ],
+      "evidence": "Current encounter aggregates provide median/average but not histogram buckets or broader percentiles.",
+      "nextAction": "Keep the histogram request documented."
+    },
+    {
+      "id": "KC-055",
+      "category": "Player analytics",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Audit Mask Finder opportunity",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Identify one player task the existing mask/item data can support without unbounded client filtering.",
+        "Build only if source coverage and a useful route are verified."
+      ],
+      "evidence": "Recorded comparative-audit opportunity; no implementation authorized yet.",
+      "nextAction": "Assess after current release queue and source checks."
+    },
+    {
+      "id": "KC-056",
+      "category": "Player analytics",
+      "priority": "P3",
+      "status": "Outstanding",
+      "title": "Assess Pie Finder opportunity",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Define exact player need, data source and bounded query before proposing UI.",
+        "Avoid duplicating Items or Equipment browse."
+      ],
+      "evidence": "Recorded comparative-audit opportunity; implementation scope remains undefined.",
+      "nextAction": "Keep as a discovery item, not a committed feature."
+    },
+    {
+      "id": "KC-057",
+      "category": "Career resources",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Assess career guide and progression reference",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Use verified career/ability data and a concise player task.",
+        "Do not duplicate external game guides without a clear Killboard benefit."
+      ],
+      "evidence": "Long-term opportunity identified in prior comparative audit.",
+      "nextAction": "Define the smallest useful reference view."
+    },
+    {
+      "id": "KC-058",
+      "category": "Quest data",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Complete Quest page Warhammer styling",
+      "dependencies": [
+        "KC-005",
+        "KC-006"
+      ],
+      "acceptanceCriteria": [
+        "Search, numeric fields and selects use shared controls; Apply and Reset sit together where practical.",
+        "Quest icons, reward tooltips, pagination and number formatting remain accurate."
+      ],
+      "evidence": "Queued Quest styling request; current main includes prior reset and career filtering improvements.",
+      "nextAction": "Treat as a small independent page-family release."
+    },
+    {
+      "id": "KC-059",
+      "category": "World data",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Improve Creature and vendor catalogue usability",
+      "dependencies": [
+        "KC-005",
+        "KC-006"
+      ],
+      "acceptanceCriteria": [
+        "Career eligibility, name filters and item source context remain bounded and URL-backed.",
+        "Creature location maps never imply PvP activity."
+      ],
+      "evidence": "Core Creature filter and vendor work is deployed; this requirement covers only future focused improvements.",
+      "nextAction": "Add only a specific verified player need."
+    },
+    {
+      "id": "KC-060",
+      "category": "Guild analytics",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Add useful guild activity summaries",
+      "dependencies": [
+        "KC-043"
+      ],
+      "acceptanceCriteria": [
+        "Guild summaries use complete bounded aggregates and show sample/time coverage.",
+        "Do not imply campaign outcomes or member online status from kills."
+      ],
+      "evidence": "Accurate broad guild time-series totals depend on aggregate capability.",
+      "nextAction": "Keep the UI deferred until suitable aggregate queries exist."
+    },
+    {
+      "id": "KC-061",
+      "category": "Character analytics",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Extend character activity views with bounded comparisons",
+      "dependencies": [
+        "KC-043"
+      ],
+      "acceptanceCriteria": [
+        "Career, realm, zone and scenario slices use same-range server-complete totals.",
+        "Time-zone and date boundaries remain consistent."
+      ],
+      "evidence": "Existing character and Kills pages provide bounded records; broad historical aggregates need server support.",
+      "nextAction": "Reuse the deployed activity chart once aggregate contracts are available."
+    },
+    {
+      "id": "KC-062",
+      "category": "Scenarios",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Improve Scenario detail scoreboard clarity",
+      "dependencies": [
+        "KC-030",
+        "KC-031"
+      ],
+      "acceptanceCriteria": [
+        "Players can identify teams, leaders, career composition and relevant outcomes without inflated headings or excess panel space.",
+        "All shown values match the selected scenario record."
+      ],
+      "evidence": "Scenario detail is the user-approved first visual reference.",
+      "nextAction": "Implement alongside the visual reference, not before it."
+    },
+    {
+      "id": "KC-063",
+      "category": "Scenarios",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Show complete Scenario server-wide leaderboards by career or role",
+      "dependencies": [
+        "KC-033"
+      ],
+      "acceptanceCriteria": [
+        "Ranking population and tie-breaking are defined server-side.",
+        "Filters do not create rankings from the current page or partial dataset."
+      ],
+      "evidence": "Depends on complete bounded ranking aggregates not currently documented.",
+      "nextAction": "Hold until KC-033 is available."
+    },
+    {
+      "id": "KC-064",
+      "category": "Data quality",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Standardize plain-language data coverage notes",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "New and touched pages state only the coverage limits players need to interpret results.",
+        "No developer terms or redundant introductions appear in player copy."
+      ],
+      "evidence": "Permanent Player-facing Content Standard in AGENTS.md.",
+      "nextAction": "Apply when a page is already being changed; no separate rewrite."
+    },
+    {
+      "id": "KC-065",
+      "category": "Responsive quality",
+      "priority": "P1",
+      "status": "Outstanding",
+      "title": "Preserve responsive behavior for each feature release",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Changed routes are rendered with populated data at desktop, tablet and phone sizes.",
+        "No document overflow, clipped controls or lost table functionality remains."
+      ],
+      "evidence": "Permanent project verification rule; each batch carries its own viewport evidence.",
+      "nextAction": "Apply in the implementation pass for every future UI requirement."
+    },
+    {
+      "id": "KC-066",
+      "category": "Accessibility",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Keep shared filters and actions keyboard accessible",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Controls have labels, visible focus, expected keyboard operation and touch targets.",
+        "Informational content is not presented as clickable."
+      ],
+      "evidence": "Shared-control and accessibility standards in AGENTS.md.",
+      "nextAction": "Include in each touched feature's acceptance evidence."
+    },
+    {
+      "id": "KC-067",
+      "category": "Performance",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Keep browser verification resource-bounded",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "One project browser session runs at a time in the primary checkout.",
+        "Temporary contexts and servers close on success, error and timeout; no orphan process remains."
+      ],
+      "evidence": "Permanent user-directed single-lead operating policy.",
+      "nextAction": "Use the documented Playwright configuration and `finally` cleanup."
+    },
+    {
+      "id": "KC-068",
+      "category": "Release management",
+      "priority": "P1",
+      "status": "Outstanding",
+      "title": "Maintain small, reviewable release checkpoints",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Release summary is updated incrementally after each small batch.",
+        "Exact candidate verification and deployment evidence are recorded before new unrelated work accumulates."
+      ],
+      "evidence": "Permanent small-release cadence in AGENTS.md.",
+      "nextAction": "Update the release record when the next batch is actually ready."
+    },
+    {
+      "id": "KC-069",
+      "category": "Release management",
+      "priority": "P1",
+      "status": "Outstanding",
+      "title": "Keep Gear Preview isolated from ordinary Killboard changes",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Existing authorized preview remains in the baseline.",
+        "Future preview work uses dedicated commits; rollback ledger lists preview-specific versus shared dependencies.",
+        "No Killboard release removes shared Armory assets/components."
+      ],
+      "evidence": "GEAR_PREVIEW_ROLLBACK.md and permanent project policy.",
+      "nextAction": "Preserve the separately owned Gear Preview worktree; do not touch it during ordinary work."
+    },
+    {
+      "id": "KC-070",
+      "category": "Command Center",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Publish the authoritative Killboard Core workload to the Command Center",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "The dashboard shows the full requirement denominator, verified-complete count, priority and outstanding items from the canonical workload file.",
+        "Completion counts derive only from Verified and Complete rows; private criteria, absolute paths and sensitive coordination text stay local."
+      ],
+      "evidence": "Command Center reads the canonical workload through the primary path, validates 75 unique requirements and exposes only summary fields. Live dashboard verification is recorded in the current checkpoint.",
+      "nextAction": "Keep the public summary synchronized whenever the canonical workload changes."
+    },
+    {
+      "id": "KC-071",
+      "category": "Recovery and continuity",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Record one concise Killboard recovery checkpoint",
+      "dependencies": [
+        "KC-070"
+      ],
+      "acceptanceCriteria": [
+        "Checkpoint identifies the designated worktree, baseline, dirty state, deployed head, verified queue status and exact next task.",
+        "No duplicate master workload or repeated audit is created."
+      ],
+      "evidence": "KILLBOARD_CORE_CHECKPOINT.md records the named primary branch, deployed base, all dirty recovery candidates, preserved Gear Preview rollback state, stopped DEV-02 servers, verification evidence and next task.",
+      "nextAction": "Refresh this one checkpoint at each meaningful milestone."
+    },
+    {
+      "id": "KC-072",
+      "category": "Data quality",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Use documented new backend capabilities only after deployment confirmation",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Each new field is confirmed accessible in production before a player-facing query depends on it.",
+        "Committed server work is distinguished from deployed/live capability."
+      ],
+      "evidence": "DALEN_API_REQUESTS.md records recent upstream commits and production/development schema comparison boundaries.",
+      "nextAction": "Recheck only when deployment evidence changes."
+    },
+    {
+      "id": "KC-073",
+      "category": "Instance Runs",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Keep Instance Run summaries accurate under filters and grouping",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Group totals, encounter attempts, completion and date filters use the same bounded record set.",
+        "Pagination or display caps are disclosed and never represented as total-run coverage."
+      ],
+      "evidence": "Existing bounded Instance Run improvements are deployed; future changes must preserve their tested scope.",
+      "nextAction": "Use populated dungeon records for any future regression."
+    },
+    {
+      "id": "KC-074",
+      "category": "World data",
+      "priority": "P2",
+      "status": "Outstanding",
+      "title": "Improve item purchase and vendor provenance where records exist",
+      "dependencies": [
+        "KC-039"
+      ],
+      "acceptanceCriteria": [
+        "Vendor, currency and price appear only for a confirmed item/source relationship.",
+        "Missing vendor spawns remain a data gap rather than a zero-price result."
+      ],
+      "evidence": "Purchase and vendor reset releases are deployed; one checked purchase relationship had no displayable vendor spawn.",
+      "nextAction": "Preserve truthful empty/missing-source states."
+    },
+    {
+      "id": "KC-075",
+      "category": "Release management",
+      "priority": "P1",
+      "status": "Outstanding",
+      "title": "Verify production for each completed release and resume the queue",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "GitHub Actions deployment status is confirmed for an authorized release.",
+        "Affected populated production routes and direct navigation are checked; result and deployed commit are recorded.",
+        "Next independent queued requirement starts immediately afterward."
+      ],
+      "evidence": "Permanent small-release and production verification rules.",
+      "nextAction": "Apply to the next approved batch without repeating unrelated tests."
+    }
+  ]
+}
