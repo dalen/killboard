@@ -415,32 +415,35 @@ const switchValue = (values: Record<string, number | null> | null | undefined, b
 
 const stripPng = (name: string | undefined) => name?.replace(/\.png$/i, '').toLowerCase();
 
-const resolveFigleafValue = (
-  value: number | null | undefined,
+const resolveFigleafSource = (
+  male: number | null | undefined,
+  female: number | null | undefined,
   artSwitch: number | null | undefined,
   switches: Record<string, FigleafArtSwitch>,
   field: 'decalValues' | 'colors',
   body: FigleafBody,
-) => artSwitch == null ? value ?? null : switchValue(switches[String(artSwitch)]?.[field], body);
+) => artSwitch == null
+  ? (body.gender === 2 ? female : male) ?? null
+  : switchValue(switches[String(artSwitch)]?.[field], body);
 
 const resolveFigleafDecal = (
   decal: FigleafPartDecal,
   switches: Record<string, FigleafArtSwitch>,
   body: FigleafBody,
 ) => {
-  const ref = (key: string, switchKey: string, field: 'decalValues' | 'colors' = 'decalValues') =>
-    resolveFigleafValue(decal[key], decal[switchKey], switches, field, body);
+  const ref = (maleKey: string, femaleKey: string, switchKey: string, field: 'decalValues' | 'colors' = 'decalValues') =>
+    resolveFigleafSource(decal[maleKey], decal[femaleKey], decal[switchKey], switches, field, body);
   return {
     atlas: decal.textureAtlasId,
-    mask: ref('maskMale', 'maskArtSwitch'),
-    diffuse: ref('diffuseMale', 'diffuseArtSwitch'),
-    specular: ref('specularMale', 'specularArtSwitch'),
-    diffuseTint: ref('diffuseTintMale', 'diffuseTintArtSwitch'),
-    specularTint: ref('specularTintMale', 'specularTintSwitch'),
-    diffuseDyeA: ref('diffuseDyeA', 'diffuseDyeAArtSwitch', 'colors'),
-    diffuseDyeB: ref('diffuseDyeB', 'diffuseDyeBArtSwitch', 'colors'),
-    specularDyeA: ref('specularDyeA', 'specularDyeAArtSwitch', 'colors'),
-    specularDyeB: ref('specularDyeB', 'specularDyeBArtSwitch', 'colors'),
+    mask: ref('maskMale', 'maskFemale', 'maskArtSwitch'),
+    diffuse: ref('diffuseMale', 'diffuseFemale', 'diffuseArtSwitch'),
+    specular: ref('specularMale', 'specularFemale', 'specularArtSwitch'),
+    diffuseTint: ref('diffuseTintMale', 'diffuseTintFemale', 'diffuseTintArtSwitch'),
+    specularTint: ref('specularTintMale', 'specularTintFemale', 'specularTintSwitch'),
+    diffuseDyeA: ref('diffuseDyeA', 'diffuseDyeA', 'diffuseDyeAArtSwitch', 'colors'),
+    diffuseDyeB: ref('diffuseDyeB', 'diffuseDyeB', 'diffuseDyeBArtSwitch', 'colors'),
+    specularDyeA: ref('specularDyeA', 'specularDyeA', 'specularDyeAArtSwitch', 'colors'),
+    specularDyeB: ref('specularDyeB', 'specularDyeB', 'specularDyeBArtSwitch', 'colors'),
   };
 };
 

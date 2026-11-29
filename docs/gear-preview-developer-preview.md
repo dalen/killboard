@@ -23,6 +23,21 @@ reuses the current Killboard shell, shared navbar, CharacterItemPopup, paper-dol
 slot art and existing UI textures. It contains no private ScryTome archive, credentials,
 development hooks or unrelated fork features.
 
+## Female Figleaf texture/dye source correction
+
+This candidate selectively includes the verified resolver correction from Emissaryx
+development checkpoint `36d350a`. For direct Figleaf decal fields with no ArtSwitch,
+female bodies (`gender === 2`) now select the corresponding female mask, diffuse,
+specular, tint and texture source fields. ArtSwitch records continue to resolve
+through the race/gender switch table. This matches Wartool's
+`figurePartDyes.ts` `resolveSource` behavior and adds no runtime dependency on
+Wartool, ScryTome or the private reference archive.
+
+Later development checkpoints through `6dc8df6` were reviewed for additional
+release-critical fixes. They contain verification-only career loadout scripts and
+technical/workload notes; no further confirmed candidate-critical code changes were
+identified. Their unfinished work remains outside this release candidate.
+
 ## Verification
 
 Verified locally against a production Vite build:
@@ -45,6 +60,16 @@ Verified locally against a production Vite build:
   referenced by Dalen's shared Killboard UI.
 - Document width matched the viewport and side panels had no horizontal overflow at
   1600×1000, 900×900 and 390×844.
+- After the female resolver correction, Witch Elf female hair colour endpoints
+  changed the rendered hair ROI (black to purple), and eye colour endpoints changed
+  the iris ROI (purple to dark blue/black). Dwarf male beard/skin and KotBS male
+  hair/beard/skin palette checks also changed their rendered regions. All runs had
+  no page errors or relevant failed asset requests.
+- Current desktop captures show the Dressing Room with Looks and Dyes panels at
+  `%TEMP%\gear-preview-release-updated-left-dressing-room.png`,
+  `%TEMP%\gear-preview-release-updated-right-looks.png` and
+  `%TEMP%\gear-preview-release-updated-right-dyes.png`; combined view:
+  `%TEMP%\gear-preview-release-updated-desktop-looks.png`.
 
 Build output includes the repository's existing Sass deprecation notices and a
 large-chunk warning. Gear Preview is emitted as its own lazy route chunk; it is not

@@ -3,6 +3,29 @@
 Status: prepared on codex/gear-preview-preview-release, based on Dalen main
 429aebab3e96af75ec9bb3d3f9d8826d8822bc16. Not merged or deployed.
 
+## Latest candidate correction — female Figleaf source resolution
+
+The candidate now includes the narrowly selected resolver fix from Emissaryx
+checkpoint `36d350a`: direct Figleaf decal source fields resolve to the female
+mask, diffuse/specular, tint sources when the rendered body is female; ArtSwitch
+lookups remain unchanged. Later development checkpoints through `6dc8df6` were
+reviewed. They contain additional career/appearance verification scripts and
+documentation, but no other confirmed release-critical renderer corrections;
+those unfinished workload changes remain excluded.
+
+Candidate `npm test` passed (TypeScript, Vite production build and type-aware Oxlint).
+Production-style hardware-WebGL regressions passed for Witch Elf female hair and eye
+palettes, Dwarf male beard and skin, and Knight of the Blazing Sun male hair, beard
+and skin. The direct route and refresh populated; robots remained
+`noindex,nofollow,noarchive`. Both side panels rendered at 1600×1000, and the
+ordinary character route made zero preview-only chunk/catalogue/appearance/model
+requests. Page errors and failed requests: zero. Screenshots:
+`%TEMP%\gear-preview-release-updated-desktop-looks.png`,
+`%TEMP%\gear-preview-release-updated-left-dressing-room.png`,
+`%TEMP%\gear-preview-release-updated-right-looks.png`, and
+`%TEMP%\gear-preview-release-updated-right-dyes.png`. GitHub CI is pending for the
+candidate update. Existing Sass and large-chunk warnings remain. Not merged/deployed.
+
 The isolated candidate adds the unlisted direct route
 /character/:id/gear-preview, uses the existing Killboard shell/navbar and the
 original Warhammer side-panel textures/fonts, and shows a discreet ongoing Developer
