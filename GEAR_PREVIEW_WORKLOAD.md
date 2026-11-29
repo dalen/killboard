@@ -1,6 +1,6 @@
 # Gear Preview Workload — Current Source of Truth
 
-Updated: 2026-11-29 08:05Z.
+Updated: 2026-11-29 08:09Z.
 
 ## Current instructions and scope
 
@@ -238,3 +238,8 @@ The Wartool/Killboard resolver is correct: FigurePart64 uses specular ArtSwitch1
 ### Black Orc Teeth colour channel (#64) — 2026-11-29 08:05Z
 
 Black Orc art251/`orm`, Face1 uses Teeth1 (trait group1 value0), selecting `or_base_tusk_norm`, `or_base_tusk_l_clean_cracked` and `or_base_tusk_r_clean`. The two colored tusk FigureParts (2048 and 2044) bind `colorChoiceA=3` and `colorChoiceB=0` to Teeth metal palette6 / Teeth colour palette3; the base tusk has no colour palette. Wartool `lookDyes()` maps the selected palette3 option to creator feature3. Dheneb Stone `#614b31`→Granite `#1a1109` changed 735 WebGL pixels only within the visible face/tusk area; share state kept Black Orc, Face1, Teeth1 and `creatorColor_3=8`. Equipment was hidden to isolate the colored tusks. Head/body/tusk GLBs and all tusk diffuse/specular/tint textures returned 200; RTX 3080 Ti / ANGLE D3D11; no page/console/relevant request errors. Full captures and enlarged comparison inspected: `%TEMP%\gear-preview-black-orc-teeth-colour-{dheneb-stone,granite,comparison}.png`. Verifier `scripts/gear-preview-verify-black-orc-teeth-colour.cjs`. This is another rendered source channel; #64 stays open.
+### Focused live compatibility matrix (#10) — 2026-11-29 08:09Z
+
+The real selector filter passed positive and negative source-backed checks: Archmage displays High Elf-only Shining Steward's Cloak item9113 and Archmage-only Redeemer's Circlet item542; Ironbreaker and Swordmaster omit each appropriately. A Helm circlet query in Back returns zero items. Archmage displays Hem-compatible Cincture of the Arcanist model8252/`armor_cast_04_b_belt`, but omits API-returned Captain Belt model7432 because its only FigurePart `npc_em_armor_kislevw_02_belt` supports `emm`, not `hem`. Knight Braggart Guardian Kit6009 also confirms selected-set hydration preserves Faulds of the Braggart item13000260 when its FigurePart geometry record is absent. RTX 3080 Ti / ANGLE D3D11, no page errors/failed requests, five known optional decal 404s and existing React warnings. `scripts/gear-preview-verify-armor-compatibility.cjs`; screenshot `%TEMP%\gear-preview-armor-compatibility.png` inspected. This verifies representative runtime restriction cases only; exact-slot rules for every slot and each compatibility path remain unproven, so #10 stays In Development.
+
+**Mapping correction:** older handoff notes said Knight Belt model2630 had no figure-index mapping. Current source index maps career-7 model2630 to `em_armor_kn_01_belt`, but `figures.parts` has no geometry record for that FigurePart; compatible-set hydration retains the catalog item/icon and the renderer skips its absent mesh. Do not call this a missing item/model index mapping, and do not fabricate substitute geometry.

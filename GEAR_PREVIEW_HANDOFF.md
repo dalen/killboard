@@ -456,3 +456,9 @@ The exact FigurePart64 humanMale specular comes from switch165 value467318 (`emm
 ### 2026-11-29 Black Orc Teeth colour (#64)
 
 Black Orc Art251/`orm` Teeth1 selects two colored tusk parts; source A/B bindings map to Teeth metal palette6 and Teeth colour palette3, while the base tusk has no palette. Changing Dheneb Stone to Granite visibly recoloured both tusks, changing 735 WebGL pixels confined to the mouth/tusk region; share state preserved Teeth1 and creatorColor_3. The source GLBs and diffuse/specular/tint textures returned 200; before/after and enlarged crops were inspected on RTX 3080 Ti / ANGLE D3D11 with no page/console/relevant request errors. Verifier `scripts/gear-preview-verify-black-orc-teeth-colour.cjs`; #64 remains In Development.
+
+### 2026-11-29 runtime armor compatibility selector (#10)
+
+The integrated compatibility filter was exercised using live item selectors. Verified cases: race-restricted Shining Steward's Cloak and career-restricted Redeemer's Circlet appear only for allowed races/careers; querying a Helm item in the Back slot returns no rows; Archmage shows a Hem-compatible FigurePart item but suppresses an API-returned Belt whose only FigurePart supports Empire; Braggart set hydration retains a compatible catalog item when its FigurePart geometry record is absent. RTX 3080 Ti/ANGLE-D3D11; no page errors or failed requests. Five unrelated optional decals returned 404. Verifier `scripts/gear-preview-verify-armor-compatibility.cjs`. This matrix does not cover all slots or compatibility branches; #10 remains open.
+
+Correction to earlier Belt-model note: model2630 is present in the public figure index and maps for the Knight to `em_armor_kn_01_belt`, but no corresponding `figures.parts` geometry record is available. Set hydration retains the item and icon; renderer has no mesh to draw. No substitute is appropriate.
