@@ -440,3 +440,7 @@ The Dressing Room now uses the source race mapping to hide both sex radios for O
 ### 2026-11-29 exact Faulds of Ruin geometry (#13)
 
 Selected exact KOTBS Faulds of Ruin item437918/model6011 (ACCESSORY/BELT), mapped through the public figure index to `armor_hvy_04_a_belt` on `emm_skeleton`, with WAR location1. Its source GLB returned 200. Rendered with cloak and Body slot hidden to expose thigh coverage; inspected front/rear captures show no obvious local gap or clipping. Four unrelated optional decal maps returned 404; no failed model GLBs or page errors. See `scripts/gear-preview-verify-ruin-faulds-geometry.cjs`. This does not satisfy #13's required matching in-game comparison: no exact reference image/configuration is available in the supplied evidence, so #13 remains Awaiting Verification.
+
+### 2026-11-29 third source body-coverage sample (#3)
+
+Male High Elf Swordmaster/`hem` with source set option 7166 Triumphant Defender Kit verified the exact FigureParts and WAR mesh locations for Platecoat, Taen helm and Balancers shoulders. Wartool coverage leaves underlay where no upper layer owns the location; all selected GLBs loaded and inspected front/rear captures show no visible gap/clipping for this configuration. RTX 3080 Ti / ANGLE D3D11; no page/asset errors except the previously known React ref/key warnings. Verifier: `scripts/gear-preview-verify-swordmaster-body-coverage.cjs`. Combined with Witch Elf/Beastlord and Ironbreaker/Oppressor, this is three bounded samples, not completion of #3.

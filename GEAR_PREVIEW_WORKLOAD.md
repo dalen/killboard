@@ -1,6 +1,6 @@
 # Gear Preview Workload — Current Source of Truth
 
-Updated: 2026-11-29 07:49Z.
+Updated: 2026-11-29 07:55Z.
 
 ## Current instructions and scope
 
@@ -226,3 +226,6 @@ Art16/Face1 FigurePart2 `colorChoiceB=2` maps independently to Eye colour trait5
 ### Ruin Faulds exact model render (#13) — 2026-11-29 07:49Z
 
 The exact live catalogue item is Faulds of Ruin, item 437918, model 6011, ACCESSORY/BELT with KOTBS career restriction. The published figure index maps 6011 to `armor_hvy_04_a_belt`; its `emm` GLB supports `emm_skeleton`, includes WAR location 1, and returned 200. The preview equipped that exact item while hiding cloak and removing the Body slot to expose the thigh/underlay. Front/rear hashes were stable/distinct as expected (2358697677, 3049320827); screenshots `%TEMP%\gear-preview-ruin-faulds-{front,rear}.png` inspected and show the faulds plus exposed thigh skin without obvious local gap/clipping. RTX 3080 Ti / ANGLE D3D11; no failed model GLBs or page exceptions; four unrelated optional decal 404s and existing React warnings. Verifier: `scripts/gear-preview-verify-ruin-faulds-geometry.cjs`. **Do not close #13:** none of the supplied game images or archived project evidence contains this exact matched Faulds configuration, so the required visual comparison against the in-game reference could not be performed. The sample must not be presented as game parity.
+### Third distinct body-coverage sample (#3) — 2026-11-29 07:55Z
+
+Male High Elf Swordmaster (`hem`, race 4, gender 1), live set option 7166 Triumphant Defender Kit (visually merged with the Victorious equivalent) exercised Wartool `Coverage`/`WornItems` on a third race-specific rig. Exact source set pieces: Platecoat model8188→`he_armor_sm_05_body`, Taen helm8192→`he_helm_sm_05`, Balancers shoulders8191→`he_armor_sm_05_shoulder`; each maps to `hem`. Base WAR locations are 0,2,4,5,6,7,8,9; chest owns 0,2,6,8; helm 19/22; shoulders 10/11. Relevant GLBs returned 200; stable front hash 2897296417 and distinct rear 3901044313. RTX 3080 Ti / ANGLE D3D11 captures inspected with no failed requests or page errors; existing React ref/key warnings only. `scripts/gear-preview-verify-swordmaster-body-coverage.cjs`. All three samples now pass (Dark Elf/Witch Elf Beastlord; Dwarf/Ironbreaker Oppressor; High Elf/Swordmaster Triumphant), but broad #3 coverage is incomplete.
