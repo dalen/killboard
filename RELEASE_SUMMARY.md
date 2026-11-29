@@ -1,8 +1,12 @@
-# Latest deployed release — scenario group identification
+# Latest deployed release — Scenarios default to 25
 
-Unreleased follow-up in the local checkout: the main Scenarios listing defaults to 25 rows (previously 10). Populated local `/scenarios?tier=1` verification rendered exactly 25 rows, showed 25 in the page-size control, preserved the tier URL filter, and had no page errors. Character and guild scenario-list defaults are unchanged. This follow-up has not been committed or deployed.
+Status: deployed to Dalen `main` in `c7d1934d1a5e64979a72459244681d315db9f82b` (`fix: default scenario listings to 25`). GitHub Actions Build and Deploy run [46221778323](https://github.com/dalen/killboard/actions/runs/46221778323) succeeded.
 
-Status: deployed to Dalen `main` in `6fac4c1a5458fe9fcd56b0817d6e484b642a0e07` (`feat: show scenario queue groups`). GitHub Actions Build and Deploy run [46218693179](https://github.com/dalen/killboard/actions/runs/46218693179) succeeded.
+- The main Scenarios listing now requests 25 records by default instead of 10; character and guild scenario-list defaults are unchanged.
+- Local headless Playwright confirmed 25 populated rows, a 25-item selector, preserved `tier=1`, no errors, and no horizontal overflow at desktop, tablet, and phone widths.
+- Production headless Playwright confirmed 25 populated rows, a 25-item selector, preserved `tier=1`, no page errors, and no desktop overflow. As with other static-host deep routes, the initial document response is 404 before the SPA fallback hydrates and renders the live data.
+
+Previous feature batch: scenario queue-group identification shipped in `6fac4c1a5458fe9fcd56b0817d6e484b642a0e07`; its workflow and production verification are recorded below.
 
 ## Included
 
