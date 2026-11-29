@@ -1,7 +1,7 @@
 
 ## Phase III active checkpoint — 2026-11-29
 
-The current Dalen `main` baseline is `a1c45f34e4f211a04dc516d55166bca474c334bf`, including authorized Gear Preview, Kills-section filters, Quests realm filters and Scenario group-size filters. Build and Deploy run `46282827093` succeeded. The separate rollback-ledger commit is `1d400ba`; rollback inventory and selective procedure are current through PR #1083 in `GEAR_PREVIEW_ROLLBACK.md`.
+The current Dalen `main` baseline is `a8f8698aa8c6495f7c7325993a8f8482a97a48a5`, including authorized Gear Preview, Kills-section filters, Quests realm filters and Scenario group-size filters. The Scenario feature deployment run `46282827093` succeeded; documentation follow-up run `46283051724` also succeeded. The separate rollback-ledger commit is `1d400ba`; rollback inventory and selective procedure are current through PR #1083 in `GEAR_PREVIEW_ROLLBACK.md`.
 
 Current agent workflow: each implementation specialist verifies its own isolated change with headless Chrome and closes its context/browser and temporary server. Up to three isolated browser sessions may run concurrently, with concurrency reduced if resources contend. The lead reuses specialist evidence and runs integrated regression checks on the assembled candidate. The older one-browser-at-a-time notes below are historical checkpoints, not current concurrency policy.
 
@@ -9,7 +9,7 @@ Latest Killboard release: `a1c45f34e4f211a04dc516d55166bca474c334bf` (`feat: fil
 
 Previous application release: `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove PvP heatmap links from location maps`); Build and Deploy run `46224342760` succeeded. Production Creature and Quest pages retained useful maps and markers without linking to the PvP kill heatmap. The expanded Nordland quest-giver map had no page errors.
 
-The Kills section, Quests realm filtering/Apply/Reset and Scenario group-size filtering are deployed and verified. Grouped Instance Run attempts and Guild Feud period totals remain separately verified for later releases. The 29 untracked texture files remain untouched.
+The Kills section, Quests realm filtering/Apply/Reset and Scenario group-size filtering are deployed and verified. The Guild Feud candidate is user-approved and retested on the latest application baseline; grouped Instance Run attempts remain separately verified for a later release. The 29 untracked texture files remain untouched.
 
 | Feature | Current state | Next step |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ The Kills section, Quests realm filtering/Apply/Reset and Scenario group-size fi
 | Instance Run encounter-attempt history | Specialist verified populated repeated wipe/completion sequences and responsive attempts; integrated `npm test` passes | Keep as its own small dungeon-reporting release |
 | Quests realm filter + Apply/Reset | Deployed at `3721edc`; production Order view and Reset verified, local three-realm/pagination/history/responsive checks pass | Completed; retain as deployed behavior |
 | Character activity career/realm filters | Lead verified populated query and 16 chart points, URL-backed selection/reset, preserved time-zone and unrelated URL state at desktop/tablet/phone | Level filters remain deferred: production rejects numeric nullable `Byte` arguments at runtime |
-| Guild Feud exact direction totals and difference | Specialist verified Kingsmen vs Goblin Workers Union totals/reset at desktop/tablet/phone; integrated `npm test` passes | Keep separate from unrelated feature work; exact directional labels remain |
+| Guild Feud exact direction totals and difference | Latest-main implementation and `npm test` pass; populated Kingsmen/GWU totals, URL period, Reset and desktop/tablet/phone verified | Deploy as the current approved small candidate; keep Instance Runs separate |
 | Reset Filters rollout | Activity and Zone Comparison tested for URL reset, preference/context preservation, defaults and responsive layouts; Kills reset tested | Continue with search/catalog routes in the next batch |
 | Mask Finder / Pie Finder | Pending; previous comparative audit is the starting evidence | Assign focused implementation assessment after current release batches |
 | Career guides and analytics | Pending | Assess the best source-backed, useful first feature after earlier batches |

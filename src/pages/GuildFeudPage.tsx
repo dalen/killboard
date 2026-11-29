@@ -5,6 +5,11 @@ import { useQuery } from '@apollo/client/react';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { GUILD_INFO_FRAGMENT, GuildInfo } from '@/components/guild/GuildInfo';
 import { GuildFeud } from '@/components/guild/GuildFeud';
+import {
+  WarhammerFilterPanel,
+  WarhammerResetFilters,
+  WarhammerSelect,
+} from '@/components/global/WarhammerFormControls';
 import './GuildFeudPage.scss';
 import type {
   DateTimeOperationFilterInput,
@@ -75,6 +80,9 @@ export const GuildFeudPage = (): ReactElement => {
   const period = PERIODS.includes(requestedPeriod as (typeof PERIODS)[number])
     ? requestedPeriod
     : '30';
+  const hasChangedPeriod =
+    period !== '30' ||
+    (search.get('period') !== null && search.get('period') !== '30');
   const time = useMemo(() => {
     if (period === 'all') {
       return undefined;
@@ -108,6 +116,28 @@ export const GuildFeudPage = (): ReactElement => {
     return <ErrorMessage customText={t('common:notFound')} />;
   }
 
+  const guild1Kills = data.guild1kills?.totalCount ?? 0;
+  const guild2Kills = data.guild2kills?.totalCount ?? 0;
+  const killDifference = Math.abs(guild1Kills - guild2Kills);
+  const periodOptions = [
+    { value: '7', label: t('pages:guildFeud.lastDays', { count: 7 }) },
+    { value: '30', label: t('pages:guildFeud.lastDays', { count: 30 }) },
+    { value: '90', label: t('pages:guildFeud.lastDays', { count: 90 }) },
+    { value: 'all', label: t('pages:guildFeud.allTime') },
+  ];
+
+  const updatePeriod = (nextPeriod: string): void => {
+    const next = new URLSearchParams(search);
+    next.set('period', nextPeriod);
+    setSearch(next);
+  };
+
+  const resetFilters = (): void => {
+    const next = new URLSearchParams(search);
+    next.delete('period');
+    setSearch(next);
+  };
+
   return (
     <div className="container is-max-widescreen mt-2">
       <nav className="breadcrumb" aria-label="breadcrumbs">
@@ -138,47 +168,54 @@ export const GuildFeudPage = (): ReactElement => {
               />
             </figure>
           </div>
-          <div className="field mt-4">
-            <label className="label" htmlFor="guild-feud-period">
-              {t('pages:guildFeud.periodLabel')}
-            </label>
-            <div className="select is-fullwidth">
-              <select
-                id="guild-feud-period"
-                value={period}
-                onChange={(event) => {
-                  const next = new URLSearchParams(search);
-                  next.set('period', event.target.value);
-                  setSearch(next);
-                }}
-              >
-                <option value="7">
-                  {t('pages:guildFeud.lastDays', { count: 7 })}
-                </option>
-                <option value="30">
-                  {t('pages:guildFeud.lastDays', { count: 30 })}
-                </option>
-                <option value="90">
-                  {t('pages:guildFeud.lastDays', { count: 90 })}
-                </option>
-                <option value="all">{t('pages:guildFeud.allTime')}</option>
-              </select>
-            </div>
-          </div>
-          <div className="container is-flex is-justify-content-center">
-            <span className="has-text-weight-bold has-text-info">
-              {data.guild1kills?.totalCount ?? 0}
-            </span>
-            <span className="mx-3">vs</span>{' '}
-            <span className="has-text-weight-bold has-text-info">
-              {data.guild2kills?.totalCount ?? 0}
-            </span>
-          </div>
         </div>
         <div className="column is-5">
           <GuildInfo guild={data.guild2} />
         </div>
       </div>
+      <WarhammerFilterPanel className="guild-feud-filter-panel">
+        <div className="guild-feud-filter-controls">
+          <WarhammerSelect
+            id="guild-feud-period"
+            label={t('pages:guildFeud.periodLabel')}
+            value={period}
+            options={periodOptions}
+            onChange={updatePeriod}
+          />
+          <WarhammerResetFilters
+            disabled={!hasChangedPeriod}
+            onClick={resetFilters}
+          />
+        </div>
+        <div
+          className="guild-feud-kill-counts"
+          aria-live="polite"
+          aria-label={t('pages:guildFeud.recordedKills')}
+        >
+          <div>
+            <span>
+              {t('pages:guildFeud.directionCount', {
+                guild1: data.guild1.name,
+                guild2: data.guild2.name,
+              })}
+            </span>
+            <strong>{guild1Kills.toLocaleString()}</strong>
+          </div>
+          <div>
+            <span>
+              {t('pages:guildFeud.directionCount', {
+                guild1: data.guild2.name,
+                guild2: data.guild1.name,
+              })}
+            </span>
+            <strong>{guild2Kills.toLocaleString()}</strong>
+          </div>
+          <div>
+            <span>{t('pages:guildFeud.killDifference')}</span>
+            <strong>{killDifference.toLocaleString()}</strong>
+          </div>
+        </div>
+      </WarhammerFilterPanel>
       <GuildFeud guild1={guildId1 || ''} guild2={guildId2 || ''} time={time} />
     </div>
   );

@@ -31,7 +31,10 @@
     "periodLabel": "Head-to-head period",
     "lastDays_one": "Last {{count}} day",
     "lastDays_other": "Last {{count}} days",
-    "allTime": "All time"
+    "allTime": "All time",
+    "recordedKills": "Recorded kills in this head-to-head",
+    "directionCount": "{{guild1}} kills against {{guild2}}",
+    "killDifference": "Kill difference"
   },
   "guildPage": {
     "description": "Description:",

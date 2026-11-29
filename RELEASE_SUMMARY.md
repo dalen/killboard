@@ -6,6 +6,14 @@ Production headless Chromium rendered 609 recent scenarios with Solo (1) selecte
 
 The release included only the Scenario filter, its shared control styling, English strings and the two release documents. Gear Preview, Quests source, Instance Run changes, the 29 untracked textures and other local work were preserved and excluded.
 
+## Next approved candidate — Guild Feud totals and filters
+
+Candidate is based on current `origin/main` `a8f8698aa8c6495f7c7325993a8f8482a97a48a5`. Only `src/pages/GuildFeudPage.tsx`, `src/pages/GuildFeudPage.scss` and the Guild Feud English strings in `src/i18n/en/pages.json` change.
+
+Kingsmen (#16) versus Goblin Workers Union (#3936) displays directional totals of 1,126 and 1,684 (absolute difference 558, 10 rows). The 7-day filter updates the URL; Reset restores Last 30 days, clears the period parameter and disables itself. `npm test` and `git diff --check` passed on the integrated application changes. Populated desktop/tablet/phone layouts were inspected without overflow, page errors or failed requests. Screenshots: `C:\Users\Trevor\AppData\Local\Temp\guild-feud-release-{desktop,tablet,phone}.png`.
+
+Status: user-approved, release candidate ready for the dedicated push and deployment. Keep it separate from the Instance Run batch and preserve Gear Preview, textures and all unrelated local work.
+
 ## Previous deployed release — Quests realm filters and Reset Filters
 
 Deployed to Dalen `main` in commit `3721edcb0e33a7ea160b2e6a88e742f7d3100dcb` (`feat: add Warhammer quest realm filters`). Build and Deploy run [46281871852](https://github.com/dalen/killboard/actions/runs/46281871852) succeeded.

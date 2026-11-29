@@ -1,11 +1,82 @@
+.guild-feud-filter-panel {
+  margin-top: 0.85rem;
+}
+
+.guild-feud-filter-controls {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  .warhammer-form-field {
+    flex: 0 1 18rem;
+  }
+
+  .button {
+    margin-bottom: 0.1rem;
+  }
+}
+
+.guild-feud-kill-counts {
+  display: grid;
+  gap: 0.6rem 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0.7rem;
+
+  > div {
+    align-items: center;
+    background: rgba(0, 0, 0, 0.28);
+    border-left: 2px solid #a77938;
+    display: flex;
+    gap: 0.65rem;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 0.55rem 0.65rem;
+  }
+
+  span {
+    color: #e5ddcb;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    color: #f2d36f;
+    flex: 0 0 auto;
+    font-size: 1.1rem;
+  }
+}
+
 @media screen and (max-width: 1023px) {
   .guild-feud-comparison {
     margin-left: 0;
     margin-right: 0;
 
     > .column {
+      flex: none;
       padding-left: 0;
       padding-right: 0;
+      width: 100%;
     }
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .guild-feud-filter-controls {
+    align-items: stretch;
+    flex-direction: column;
+
+    .warhammer-form-field {
+      flex-basis: auto;
+      width: 100%;
+    }
+
+    .button {
+      align-self: flex-start;
+    }
+  }
+
+  .guild-feud-kill-counts {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
