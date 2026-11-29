@@ -457,3 +457,13 @@ Status: deployed to Dalen's `main` at `0ad71f48c128226e69c7f05fc81c265211becb84`
 Build and Deploy run [46101783455](https://github.com/dalen/killboard/actions/runs/46101783455) completed successfully. Production verification confirmed the populated Creature filter controls at `/creatures`, career selection on Imperator Yran (#4) narrowed the current vendor page to the two Bright Wizard-compatible items while War Crest costs remained visible, and Mrak (#3207915) shows “Equipment” with the original `/armory` route intact. The pushed tree contains only the eight reviewed files listed in this batch. The incomplete Instance Run edit and all 29 untracked Gear Preview texture files were preserved and excluded. Local `HEAD` and `origin/main` are synchronized at the deployed commit.
 
 The Equipment discovery and comparison hub is queued as a separate future feature; it is not part of this deployment.
+
+## Released batch — Reset Filters for chapter rewards and creature vendor items
+
+Status: approved for deployment from `e269054`; release verification is in progress.
+
+- Chapter reward career filtering is URL-backed and Reset Filters clears only its career and cursor parameters, immediately restoring all careers and the first page while retaining item/route context.
+- Creature vendor item name and career filters, cursor and page state are URL-backed. Reset Filters clears only those keys and returns to the unfiltered first page while preserving the current creature and unrelated query parameters.
+- Both routes use the shared Warhammer Reset Filters control and disable it at their established defaults.
+- The exact rebased candidate passed `npm test` and `git diff --check`. Existing Sass deprecations, bundle-size notice and repository lint warnings remain.
+- Specialist verification on the implementation base covered populated behavior, URL persistence, reset/pagination and responsive desktop/tablet/phone layouts. The latest main rebase changed neither route implementation nor shared reset components; production confirmation will be appended after deployment.

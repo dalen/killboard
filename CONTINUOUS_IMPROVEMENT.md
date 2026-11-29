@@ -243,6 +243,10 @@ The populated Murked profile at 390×844 showed 20 kill/death cards and opponent
 
 TypeScript, production build, and `git diff --check` all passed after the responsive CSS/TSX fix. Build emitted existing Sass deprecation and large-chunk warnings. No API research was repeated and no push, merge, or deployment occurred. Going forward, required phone/tablet viewport rendering belongs to the initial UI task; do not defer it to a later audit.
 
+### Reset Filters rollout — chapter rewards and creature vendor items (2026-11-29)
+
+Added the shared Reset Filters action to chapter reward career filtering and creature vendor item search/career filtering. Both reset immediately, clear only their own filter and pagination URL keys, preserve route/context and unrelated query parameters, restore the unfiltered first page, and disable at defaults. The exact candidate rebased on `e269054` passed `npm test` and `git diff --check`. Existing specialist evidence covers populated routes, filter URL persistence, pagination, and desktop/tablet/phone behavior. Current release workflow and production verification status are tracked in `RELEASE_SUMMARY.md`.
+
 ### Recent Teammate History feasibility conclusion (2026-11-26)
 
 Do not implement client-side from the current schema. `ScenarioRecordFilterInput` can express `startTime.lt` and `scoreboardEntries.some.characterId.eq`, but generated `QueryScenariosArgs` has no ordering input. A live `scenarios(first:50)` request returned scenario start times in nonchronological order. Therefore `first:N` per character cannot be relied on to select the latest N appearances, and retrieving every earlier scenario to sort client-side would be unbounded. `Character` exposes no scenario history connection.

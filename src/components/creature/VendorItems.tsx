@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import {
   CombinedGraphQLErrors,
   type OperationVariables,
@@ -12,7 +12,11 @@ import { Career } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
 import { GoldPrice } from '@/components/GoldPrice';
-import { WarhammerSelect, WarhammerTextInput } from '@/components/global/WarhammerFormControls';
+import {
+  WarhammerResetFilters,
+  WarhammerSelect,
+  WarhammerTextInput,
+} from '@/components/global/WarhammerFormControls';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import '@/components/global/WarhammerProfileStyles.scss';
 
@@ -87,9 +91,19 @@ export const VendorItems = ({
   creatureId: string | undefined;
 }) => {
   const [perPage, setPerPage] = useState(25);
-  const [pageStart, setPageStart] = useState(0);
-  const [itemFilter, setItemFilter] = useState('');
-  const [careerFilter, setCareerFilter] = useState('');
+  const [search, setSearch] = useSearchParams();
+  const itemFilter = search.get('vendorItemsQuery') ?? '';
+  const requestedCareer = search.get('vendorItemsCareer') ?? '';
+  const requestedPageStart = Number(search.get('vendorItemsPage') ?? 0);
+  const pageStart =
+    Number.isSafeInteger(requestedPageStart) && requestedPageStart > 0
+      ? requestedPageStart
+      : 0;
+  const careerFilter = Object.values(Career).includes(
+    requestedCareer as Career,
+  )
+    ? requestedCareer
+    : '';
   const [recoveredPage, setRecoveredPage] = useState<{
     key: string;
     status: 'loading' | 'done' | 'failed';
@@ -105,6 +119,8 @@ export const VendorItems = ({
       variables: {
         creatureId,
         first: perPage,
+        after: search.get('vendorItemsAfter') ?? undefined,
+        before: search.get('vendorItemsBefore') ?? undefined,
       },
       errorPolicy: 'all',
     },
@@ -282,12 +298,57 @@ export const VendorItems = ({
   const rangeEnd = Math.min(pageStart + perPage, totalCount);
 
   const changePage = (nextVariables?: Partial<OperationVariables>) => {
+    const next = new URLSearchParams(search);
     if (nextVariables?.after) {
-      setPageStart((start) => start + perPage);
+      next.set('vendorItemsAfter', String(nextVariables.after));
+      next.delete('vendorItemsBefore');
+      next.set('vendorItemsPage', String(pageStart + perPage));
     } else if (nextVariables?.before) {
-      setPageStart((start) => Math.max(0, start - perPage));
+      next.set('vendorItemsBefore', String(nextVariables.before));
+      next.delete('vendorItemsAfter');
+      const previousPageStart = Math.max(0, pageStart - perPage);
+      if (previousPageStart === 0) {
+        next.delete('vendorItemsPage');
+      } else {
+        next.set('vendorItemsPage', String(previousPageStart));
+      }
+    } else {
+      next.delete('vendorItemsAfter');
+      next.delete('vendorItemsBefore');
+      next.delete('vendorItemsPage');
     }
+    setSearch(next);
     return refetch(nextVariables);
+  };
+  const changeFilter = (
+    key: 'vendorItemsQuery' | 'vendorItemsCareer',
+    value: string,
+  ) => {
+    const next = new URLSearchParams(search);
+    if (value.trim()) {
+      next.set(key, value);
+    } else {
+      next.delete(key);
+    }
+    setSearch(next, { replace: key === 'vendorItemsQuery' });
+  };
+  const filtersChanged =
+    Boolean(itemFilter.trim()) ||
+    requestedCareer !== '' ||
+    search.has('vendorItemsAfter') ||
+    search.has('vendorItemsBefore') ||
+    search.has('vendorItemsPage');
+  const resetFilters = (): void => {
+    const next = new URLSearchParams(search);
+    [
+      'vendorItemsQuery',
+      'vendorItemsCareer',
+      'vendorItemsAfter',
+      'vendorItemsBefore',
+      'vendorItemsPage',
+    ].forEach((key) => next.delete(key));
+    setSearch(next);
+    setRecoveredPage(null);
   };
 
   return (
@@ -309,14 +370,14 @@ export const VendorItems = ({
           id="vendor-item-filter"
           label={t('components:itemVendors.filterItems')}
           value={itemFilter}
-          onChange={setItemFilter}
+          onChange={(value) => changeFilter('vendorItemsQuery', value)}
           type="search"
         />
         <WarhammerSelect
           id="vendor-item-career-filter"
           label={t('components:itemVendors.careerFilter')}
           value={careerFilter}
-          onChange={setCareerFilter}
+          onChange={(value) => changeFilter('vendorItemsCareer', value)}
           options={[
             { value: '', label: t('components:itemVendors.allCareers') },
             ...Object.values(Career).map((career) => ({
@@ -324,6 +385,12 @@ export const VendorItems = ({
               label: t(`enums:career.${career}`),
             })),
           ]}
+        />
+      </div>
+      <div className="is-flex is-justify-content-flex-end mt-2">
+        <WarhammerResetFilters
+          disabled={!filtersChanged}
+          onClick={resetFilters}
         />
       </div>
       {entries.length > 0 && (
@@ -426,7 +493,13 @@ export const VendorItems = ({
           className="field is-grouped is-align-items-center mb-0"
           onPerPageChange={(size) => {
             setPerPage(size);
-            setPageStart(0);
+            const next = new URLSearchParams(search);
+            [
+              'vendorItemsAfter',
+              'vendorItemsBefore',
+              'vendorItemsPage',
+            ].forEach((key) => next.delete(key));
+            setSearch(next);
           }}
         />
       </div>

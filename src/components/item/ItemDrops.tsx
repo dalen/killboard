@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { Career, type Query, Realm } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { HoverPopupTrigger } from '@/components/global/HoverPopupTrigger';
 import { QueryPagination } from '@/components/global/QueryPagination';
+import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import { ItemPopupTrigger } from '@/components/item/ItemPopupTrigger';
 import { canUseItem } from '@/itemUtils';
@@ -122,7 +123,12 @@ export const ItemDrops = ({
   source: ItemDropSource;
 }) => {
   const [perPage, setPerPage] = useState(25);
-  const [career, setCareer] = useState<Career | 'all'>('all');
+  const [search, setSearch] = useSearchParams();
+  const rawCareer = search.get('career');
+  const career: Career | 'all' =
+    rawCareer != null && Object.values(Career).includes(rawCareer as Career)
+      ? (rawCareer as Career)
+      : 'all';
   const { t } = useTranslation(['common', 'components', 'pages']);
   const { loading, error, data, refetch } = useQuery<Query>(ITEM_DROPS, {
     variables: {
@@ -158,6 +164,26 @@ export const ItemDrops = ({
         (reward) => reward.item.careerRestriction.length > 0,
       ),
     ) ?? false;
+  const filtersChanged =
+    career !== 'all' ||
+    search.has('career') ||
+    search.has('after') ||
+    search.has('before');
+  const resetFilters = (): void => {
+    const next = new URLSearchParams(search);
+    ['career', 'after', 'before'].forEach((key) => next.delete(key));
+    setSearch(next);
+    void refetch({
+      itemId,
+      first: perPage,
+      last: undefined,
+      after: undefined,
+      before: undefined,
+      includeCreatures: source === 'creatures',
+      includeGameObjects: source === 'gameObjects',
+      includeChapters: source === 'chapters',
+    });
+  };
 
   return (
     <>
@@ -171,9 +197,28 @@ export const ItemDrops = ({
               <select
                 id="chapter-rewards-career-select"
                 value={career}
-                onChange={(event) =>
-                  setCareer(event.target.value as Career | 'all')
-                }
+                onChange={(event) => {
+                  const next = new URLSearchParams(search);
+                  const selectedCareer = event.target.value;
+                  if (selectedCareer === 'all') {
+                    next.delete('career');
+                  } else {
+                    next.set('career', selectedCareer);
+                  }
+                  next.delete('after');
+                  next.delete('before');
+                  setSearch(next);
+                  void refetch({
+                    itemId,
+                    first: perPage,
+                    last: undefined,
+                    after: undefined,
+                    before: undefined,
+                    includeCreatures: false,
+                    includeGameObjects: false,
+                    includeChapters: true,
+                  });
+                }}
               >
                 <option value="all">
                   {t('pages:warJournalStoryline.allCareers')}
@@ -186,6 +231,14 @@ export const ItemDrops = ({
               </select>
             </div>
           </div>
+        </div>
+      )}
+      {source === 'chapters' && showChapterCareerFilter && (
+        <div className="is-flex is-justify-content-flex-end pr-2 mb-3">
+          <WarhammerResetFilters
+            disabled={!filtersChanged}
+            onClick={resetFilters}
+          />
         </div>
       )}
       <WarhammerScrollPane
