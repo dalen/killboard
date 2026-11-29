@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-29",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "abb47e622865c124097d762ff597443c8d817142",
-    "primaryWorktreeHead": "abb47e622865c124097d762ff597443c8d817142",
-    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main at abb47e622865c124097d762ff597443c8d817142. The first KC-032 Scenarios page-family batch is deployed and production-verified; the Skirmish detail family has a local candidate under verification. Routine verified Killboard batches are authorized for deployment without another prompt. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
+    "deployedMain": "4ea0fbef4d66b802e3257edc51628d551254582b",
+    "primaryWorktreeHead": "4ea0fbef4d66b802e3257edc51628d551254582b",
+    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main at 4ea0fbef4d66b802e3257edc51628d551254582b. KC-032 Scenario lists and Skirmish detail panels are deployed and production-verified. The next page family is queued. Routine verified Killboard batches are authorized for deployment without another prompt. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -501,7 +501,6 @@
         "Current calculations, character links and responsive behavior are preserved.",
         "Show the populated desktop/tablet/phone reference in the in-chat browser before broader panel rollout."
       ],
-      "evidence": "Implemented compact framed Scenario detail reference using existing approved Warhammer panels, tabs and form controls. Populated Garden of Morr (scenario 03c367ae-7d2a-430d-9ebf-b3c70c351fbf): 10 scoreboard rows, Order 40 / Destruction 115, recorded team composition and match leaders. Headless Playwright passed desktop 1440, tablet 768 and phone 390 layouts, populated data, time-zone URL updates, tab navigation and browser back/forward; no failed requests, page errors or document overflow. npm test and git diff --check passed. The interactive in-chat browser is unavailable; desktop/tablet/phone screenshots were presented inline for visual review.",
       "evidence": "Garden of Morr populated Scenario detail deployed in aadd107c13448f631d8e802fce414586024719d6. Production headless browser rendered the current record with 10 scoreboard rows, Order 40 and Destruction 115; desktop/tablet/phone had 9 shared framed panels, no horizontal overflow, no page errors or failed requests. GitHub Actions Build and Deploy run 46309129143 succeeded. Direct deep-link navigation returns a 404 document status from the static host fallback, but the fallback loads the SPA route and populated data successfully.",
       "nextAction": "Use this Scenario page as the accepted reference. KC-032 may begin the site-wide panel rollout one page family at a time."
     },
@@ -518,8 +517,6 @@
         "One shared panel component supports authentic frame art, compact heading hierarchy and responsive content.",
         "The frame has no seams, clipping or incorrect stretching at supported zoom levels."
       ],
-      "evidence": "Design direction approved; Scenario detail remains the first visual reference.",
-      "evidence": "Added reusable WarhammerPanel with the existing window-frame nine-slice, optional semantic heading levels, and caller-controlled responsive layout. Applied it to the Scenario match header, scoreboard frame, team-composition panels and match-leader panels. npm test passed. Populated headless Playwright on Garden of Morr passed at desktop 1440, tablet 768 and phone 390: 9 framed panels, 10 scoreboard rows, Order 40 / Destruction 115, source frame URL confirmed, no document overflow, failed requests or page errors. Time-zone URL changes, Kills tab navigation and browser back/forward passed. Renders at 75%, 80%, 100%, 125%, 150%, 175% and 200% zoom-equivalent device scales used a matching CSS viewport and device scale factor; all retained the single-image border frame with no visible seams/clipping in inspected 125% and 175% captures. Ctrl +/- does not control browser chrome zoom in headless mode; this is recorded as scale-equivalent rendering evidence.",
       "evidence": "Reusable WarhammerPanel shipped and production-verified with the Scenario reference in aadd107c13448f631d8e802fce414586024719d6. Build/deploy run 46309129143 succeeded. Production visual check confirmed the frame on the header and content panels at desktop, tablet and phone; no overflow, page errors or failed requests. Local zoom-equivalent evidence and interaction checks are retained in the checkpoint.",
       "nextAction": "Reuse the shared wrapper for KC-032 and later page-family panel rollouts; do not reopen accepted artwork without a demonstrated defect."
     },
@@ -536,8 +533,8 @@
         "Adopt the shared panel in small page-family releases.",
         "Existing data tables, links, filters, navigation and item art remain unchanged."
       ],
-      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch replaced generic Bulma cards on the shared ScenarioList with the existing Warhammer frame for outcome summary and results/pagination. Local populated Playwright verified /scenarios, /character/3207915/scenarios and /guild/16/scenarios with 25/25/15 rows; all routes passed desktop/tablet/phone at 1440/768/390px without body overflow, page errors or failed requests. Tier selection updated URL state and Reset Filters immediately restored defaults. npm test passed. Deployed in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; GitHub Actions run 46310127995 succeeded and production verified all three contexts and viewports with 2 shared framed panels per list. The next KC-032 family candidate converts existing Skirmish detail summary, guild/player leaders, heatmap and scoreboard containers to WarhammerPanel without changing recorded data or tab routes. Local populated Playwright on /skirmish/42ad911a-ef39-4817-9075-3eea1fb3ad52 found 25 scoreboard rows and 9 framed panels; desktop/tablet/phone at 1440/768/390px had no overflow, page errors or failed requests. Kills-tab navigation and return to Scoreboard passed. npm test passed. The Skirmish family remains local; unrelated filters, results and tab styling are untouched.",
-      "nextAction": "Release and production-verify the Skirmish detail family as its own small batch, then continue the panel rollout one related page family at a time."
+      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch framed ScenarioList outcomes and results/pagination across public, character and guild routes in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; populated desktop/tablet/phone checks passed, tier URL state and Reset Filters passed, npm test passed, and Build and Deploy run 46310127995 succeeded. The second family, deployed in 4ea0fbef4d66b802e3257edc51628d551254582b (Build and Deploy run 46311339386), frames the populated Skirmish summary, top guilds/players, leader panels, heatmap and scoreboard. Production match 42ad911a-ef39-4817-9075-3eea1fb3ad52 rendered 9 framed panels and 25 scoreboard rows at 1440/768/390px, with no page errors, failed requests or document overflow; Kills/Scoreboard navigation passed. npm test passed before release. A cache-disabled fresh browser loaded the deployed bundle after a stale initial deep-route response.",
+      "nextAction": "Continue the shared panel rollout with the next related page family as an independent release; preserve the existing data, links, filters and navigation."
     },
     {
       "id": "KC-033",

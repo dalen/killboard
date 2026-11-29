@@ -2,7 +2,7 @@
 
 The authoritative backlog is [`KILLBOARD_CORE_MASTER_WORKLOAD.json`](KILLBOARD_CORE_MASTER_WORKLOAD.json). Do not maintain another active feature queue here. The concise current-state and recovery inventory is [`KILLBOARD_CORE_CHECKPOINT.md`](KILLBOARD_CORE_CHECKPOINT.md).
 
-- Deployed feature: `de3516f2cf0f6bbb843d2ddd1499e9dec30714ea` (first KC-032 Scenarios family panel batch); current main checkpoint `abb47e622865c124097d762ff597443c8d817142`.
+- Deployed feature: `4ea0fbef4d66b802e3257edc51628d551254582b` (KC-032 Skirmish detail panel batch); current main checkpoint `4ea0fbef4d66b802e3257edc51628d551254582b`.
 - Primary worktree: `C:\Users\Trevor\.codex\worktrees\phase3-item-chapters-reset`; branch `codex/killboard-core-primary`; currently based directly on deployed main.
 - One lead developer, one active feature at a time, no subagents without explicit user approval. Other worktrees remain inactive recovery copies; no cleanup or destructive consolidation.
 - The Command Center reads the canonical workload from this primary. It must show all requirements and evidence-based completion counts.
@@ -10,7 +10,7 @@ The authoritative backlog is [`KILLBOARD_CORE_MASTER_WORKLOAD.json`](KILLBOARD_C
 - Master workload: 75 recorded requirements; 74 actionable, 32 verified complete (43.2%), 25 outstanding, 17 API/external, and 1 retired out of scope. Command Center synchronization issues are assigned to DEV-01 and will not interrupt feature work.
 - KC-030/031 are deployed at `aadd107c13448f631d8e802fce414586024719d6`; GitHub Actions Build and Deploy run `46309129143` succeeded. Populated production Garden of Morr verification found 10 scoreboard rows, Order 40 / Destruction 115 and 9 shared framed panels. Desktop/tablet/phone rendered without overflow, page errors or failed requests. Direct deep links return a 404 document status from the static host fallback, but the SPA route and populated page load. Wider rollout remains queued for visual steering. Local fractional-scale image evidence uses matching CSS viewport/device scale factors, not browser chrome zoom.
 - KC-032 first page-family batch deployed in `de3516f2cf0f6bbb843d2ddd1499e9dec30714ea`; GitHub Actions run `46310127995` succeeded. Production verified populated Scenarios, character Scenarios and guild Scenarios at desktop/tablet/phone with the shared panels and no browser errors or failed requests. Continue the remaining page families separately.
-- KC-032's Skirmish detail family is the active local candidate. Summary, leaders, heatmap and scoreboard containers now reuse WarhammerPanel; data, links and tab routes remain unchanged. Local populated desktop/tablet/phone, scoreboard row rendering and tab navigation passed.
+- KC-032's Skirmish detail panel batch is deployed in `4ea0fbef4d66b802e3257edc51628d551254582b`; Build and Deploy run `46311339386` succeeded. Populated production match `42ad911a-ef39-4817-9075-3eea1fb3ad52` rendered 9 shared framed panels and 25 scoreboard rows at desktop/tablet/phone widths (1440/768/390px), with no page errors, failed requests or document overflow. Kills/Scoreboard navigation passed. An initial cached direct-route load served the previous bundle; disabling browser cache and entering from `/skirmishes` loaded the deployed bundle. Continue KC-032 with the next related page family.
 
 ### Focused upstream RoR capability review (2026-11-29)
 
