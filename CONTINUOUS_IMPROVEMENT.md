@@ -2,14 +2,14 @@
 
 The authoritative backlog is [`KILLBOARD_CORE_MASTER_WORKLOAD.json`](KILLBOARD_CORE_MASTER_WORKLOAD.json). Do not maintain another active feature queue here. The concise current-state and recovery inventory is [`KILLBOARD_CORE_CHECKPOINT.md`](KILLBOARD_CORE_CHECKPOINT.md).
 
-- Deployed feature: `aadd107c13448f631d8e802fce414586024719d6` (KC-030/031 Scenario reference and reusable panel); current main checkpoint `bc9ad1de0def4a5b95b24e6da0a97ae5696a0ba6`.
+- Deployed feature: `de3516f2cf0f6bbb843d2ddd1499e9dec30714ea` (first KC-032 Scenarios family panel batch); current main checkpoint `de3516f2cf0f6bbb843d2ddd1499e9dec30714ea`.
 - Primary worktree: `C:\Users\Trevor\.codex\worktrees\phase3-item-chapters-reset`; branch `codex/killboard-core-primary`; currently based directly on deployed main.
 - One lead developer, one active feature at a time, no subagents without explicit user approval. Other worktrees remain inactive recovery copies; no cleanup or destructive consolidation.
 - The Command Center reads the canonical workload from this primary. It must show all requirements and evidence-based completion counts.
 - KC-026 Guild Register and KC-027 Storyline Reset Filters were deployed in `705fe94104cb237a07c6eb3af36bf374ac87c4ce`. KC-029's remaining Storylines catalogue reset and route audit are deployed in `e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f`; production verified. EXEC-00 #13 permanently retires KC-028 Ranked Leaderboard; the existing production route stays untouched and its local edit remains inactive recovery, excluded from the completion denominator. Ordinary Scenario leaderboards remain in scope.
 - Master workload: 75 recorded requirements; 74 actionable, 32 verified complete (43.2%), 25 outstanding, 17 API/external, and 1 retired out of scope. Command Center synchronization issues are assigned to DEV-01 and will not interrupt feature work.
 - KC-030/031 are deployed at `aadd107c13448f631d8e802fce414586024719d6`; GitHub Actions Build and Deploy run `46309129143` succeeded. Populated production Garden of Morr verification found 10 scoreboard rows, Order 40 / Destruction 115 and 9 shared framed panels. Desktop/tablet/phone rendered without overflow, page errors or failed requests. Direct deep links return a 404 document status from the static host fallback, but the SPA route and populated page load. Wider rollout remains queued for visual steering. Local fractional-scale image evidence uses matching CSS viewport/device scale factors, not browser chrome zoom.
-- KC-032 candidate (not deployed): the shared ScenarioList outcome summary and result/pagination sections now use WarhammerPanel across Scenarios, character Scenarios and guild Scenarios. Populated local data and filters passed desktop/tablet/phone checks; scoped to this one page family.
+- KC-032 first page-family batch deployed in `de3516f2cf0f6bbb843d2ddd1499e9dec30714ea`; GitHub Actions run `46310127995` succeeded. Production verified populated Scenarios, character Scenarios and guild Scenarios at desktop/tablet/phone with the shared panels and no browser errors or failed requests. Continue the remaining page families separately.
 
 ### Focused upstream RoR capability review (2026-11-29)
 
