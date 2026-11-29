@@ -16,7 +16,9 @@ Dalen's current Armory and shared profile controls already use those same files.
 ## Candidate basis
 
 This branch is based on Dalen main commit
-429aebab3e96af75ec9bb3d3f9d8826d8822bc16. It carries the route-scoped Gear Preview
+429aebab3e96af75ec9bb3d3f9d8826d8822bc16. Updated candidate: `ec5456cb599c97e7b1fec1b5e4d938f6ebe56930`, draft PR
+[1082](https://github.com/dalen/killboard/pull/1082). GitHub Actions Build run
+[46209423527](https://github.com/dalen/killboard/actions/runs/46209423527) passed. It carries the route-scoped Gear Preview
 implementation, renderer dependencies, authorized game-data mappings and catalogue
 snapshots, plus the original client UI crops/fonts used by the two side panels. It
 reuses the current Killboard shell, shared navbar, CharacterItemPopup, paper-doll

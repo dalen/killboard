@@ -23,8 +23,7 @@ requests. Page errors and failed requests: zero. Screenshots:
 `%TEMP%\gear-preview-release-updated-desktop-looks.png`,
 `%TEMP%\gear-preview-release-updated-left-dressing-room.png`,
 `%TEMP%\gear-preview-release-updated-right-looks.png`, and
-`%TEMP%\gear-preview-release-updated-right-dyes.png`. GitHub CI is pending for the
-candidate update. Existing Sass and large-chunk warnings remain. Not merged/deployed.
+`%TEMP%\gear-preview-release-updated-right-dyes.png`. Updated candidate `ec5456cb599c97e7b1fec1b5e4d938f6ebe56930` is on draft PR [1082](https://github.com/dalen/killboard/pull/1082); GitHub Actions Build run [46209423527](https://github.com/dalen/killboard/actions/runs/46209423527) passed. Existing Sass and large-chunk warnings remain. Not merged/deployed.
 
 The isolated candidate adds the unlisted direct route
 /character/:id/gear-preview, uses the existing Killboard shell/navbar and the
