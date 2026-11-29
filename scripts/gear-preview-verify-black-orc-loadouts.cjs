@@ -7,15 +7,23 @@ const root = path.join(__dirname, '..');
 const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4176';
 const heldMetadata = JSON.parse(fs.readFileSync(path.join(root, 'public/gear-preview/held-item-metadata.v1.json'), 'utf8')).items;
 const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'public/gear-preview/catalogues/v1/BLACK_ORC.json'), 'utf8'));
+const heldModels = JSON.parse(fs.readFileSync(path.join(root, 'public/gear-preview/held-models.json'), 'utf8')).models;
+const weaponScales = JSON.parse(fs.readFileSync(path.join(root, 'public/gear-preview/weapon-scales.v1.json'), 'utf8'));
 
 withGearPreviewBrowser(async (browser) => {
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
   const pageErrors = [];
   const graphQLErrors = [];
   const apiItems = [];
+  const assetResponses = [];
+  const playerModelResponses = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   page.on('response', async (response) => {
-    if (!response.url().includes('/graphql')) return;
+    const url = response.url();
+    if (url.includes('/art/equipment/') && url.toLowerCase().endsWith('.glb')) assetResponses.push({ url, status: response.status() });
+    const modelMatch = url.match(/\/npcs\/(\d+)\.glb(?:\?|$)/i);
+    if (modelMatch) playerModelResponses.push({ id: modelMatch[1], status: response.status() });
+    if (!url.includes('/graphql')) return;
     try {
       const payload = await response.json();
       for (const result of (Array.isArray(payload) ? payload : [payload])) {
@@ -74,6 +82,22 @@ withGearPreviewBrowser(async (browser) => {
   await page.waitForTimeout(1_200);
   const pairResult = await inspectSlots();
   await page.locator('.gear-preview__scene-viewport canvas').screenshot({ path: path.join(os.tmpdir(), 'gear-preview-black-orc-axe-shield.png') });
+  const canvas = page.locator('.gear-preview__scene-viewport canvas');
+  const canvasBounds = await canvas.boundingBox();
+  if (!canvasBounds) throw new Error('Black Orc canvas has no measurable viewport');
+  const dragX = canvasBounds.height * 0.45;
+  const dragY = canvasBounds.y + canvasBounds.height * 0.5;
+  await page.mouse.move(canvasBounds.x + canvasBounds.width * 0.5, dragY);
+  await page.mouse.down();
+  await page.mouse.move(canvasBounds.x + canvasBounds.width * 0.5 + dragX, dragY, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  await canvas.screenshot({ path: path.join(os.tmpdir(), 'gear-preview-black-orc-axe-shield-rear.png') });
+  await page.mouse.move(canvasBounds.x + canvasBounds.width * 0.5 + dragX, dragY);
+  await page.mouse.down();
+  await page.mouse.move(canvasBounds.x + canvasBounds.width * 0.5, dragY, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForTimeout(500);
 
   await weaponSelect.selectOption(twoHand.value);
   await waitForHands(true);

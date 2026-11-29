@@ -3,35 +3,37 @@ const os = require('node:os');
 const path = require('node:path');
 const { chromium } = require('C:/Users/Trevor/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright');
 
-const lockPath = path.join(os.tmpdir(), 'emissaryx-gear-preview-browser.lock');
+const lockPaths = [0, 1, 2].map((slot) => path.join(os.tmpdir(), `emissaryx-gear-preview-browser-${slot}.lock`));
 const chromePath = 'C:/Users/Trevor/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
 const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 const maxBrowserRunMs = 120_000;
 
 async function acquireLock() {
   while (true) {
-    try {
-      const descriptor = fs.openSync(lockPath, 'wx');
-      fs.writeFileSync(descriptor, JSON.stringify({ pid: process.pid, started: Date.now() }));
-      fs.closeSync(descriptor);
-      return;
-    } catch (error) {
-      if (error.code !== 'EEXIST') throw error;
+    for (const lockPath of lockPaths) {
       try {
-        const { pid } = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
-        if (Number.isInteger(pid)) process.kill(pid, 0);
-        else if (Date.now() - fs.statSync(lockPath).mtimeMs > 60_000) fs.unlinkSync(lockPath);
-      } catch (lockError) {
-        if (lockError.code === 'EPERM') { await wait(300); continue; }
-        try { fs.unlinkSync(lockPath); } catch { /* Another waiting run may have already removed it. */ }
+        const descriptor = fs.openSync(lockPath, 'wx');
+        fs.writeFileSync(descriptor, JSON.stringify({ pid: process.pid, started: Date.now() }));
+        fs.closeSync(descriptor);
+        return lockPath;
+      } catch (error) {
+        if (error.code !== 'EEXIST') throw error;
+        try {
+          const { pid } = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+          if (Number.isInteger(pid)) process.kill(pid, 0);
+          else if (Date.now() - fs.statSync(lockPath).mtimeMs > 60_000) fs.unlinkSync(lockPath);
+        } catch (lockError) {
+          if (lockError.code === 'EPERM') continue;
+          try { fs.unlinkSync(lockPath); } catch { /* Another waiting run may have already removed it. */ }
+        }
       }
-      await wait(300);
     }
+    await wait(300);
   }
 }
 
 async function withGearPreviewBrowser(run) {
-  await acquireLock();
+  const lockPath = await acquireLock();
   let browser;
   let runTimeout;
   try {

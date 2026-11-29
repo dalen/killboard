@@ -161,17 +161,13 @@
 }
 
 .gear-preview__crest {
-  display: grid;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid #977344;
-  border-radius: 50%;
-  color: #e1b762;
-  background: radial-gradient(circle, #45331d, #17130e 72%);
-  box-shadow: 0 0 12px rgba(216, 167, 82, 0.18), inset 0 0 8px #090807;
-  font-size: 1.55rem;
+  display: block;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 0;
+  background: url('/gear-preview/ui/warhammer-character-window-ornament.png') center / contain no-repeat;
 }
 
 .gear-preview__identity {
