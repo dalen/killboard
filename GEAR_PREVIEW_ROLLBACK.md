@@ -4,6 +4,8 @@
 
 Gear Preview is authorized on Dalen's `main` and is part of the current production baseline. Do not remove or disable it unless Dalen requests that action. This record is preparation only; no rollback or disable operation is being performed.
 
+The latest approved preview update is PR [#1083](https://github.com/dalen/killboard/pull/1083), merged as `5d7b9e84dc56f96575b21e26f033199832b7b43e` on 2026-11-29. Build and Deploy run [46233629776](https://github.com/dalen/killboard/actions/runs/46233629776) succeeded. The live route was opened and refreshed in hardware-WebGL Chrome; it rendered with route-scoped `noindex,nofollow,noarchive`. Live ordinary-route smoke tests are recorded in `GEAR_PREVIEW_CURRENT_TASK.md`. The user authorized only this release; do not deploy further without fresh explicit approval.
+
 The initial deployment was merged as `ea49b36993b04bad1df97655a1ebbefe3f28e2ad` on 2026-11-28. The commit immediately before that deployment was `429aebab3e96af75ec9bb3d3f9d8826d8822bc16` (`feat: add career equipment discovery`).
 
 ### Gear Preview commits on deployed `main` (chronological)
@@ -13,6 +15,7 @@ The initial deployment was merged as `ea49b36993b04bad1df97655a1ebbefe3f28e2ad` 
 3. `ec5456cb599c97e7b1fec1b5e4d938f6ebe56930` — `Fix female Figleaf dye source resolution`.
 4. `81018d466c34856e099fb52bf606d7cb3eb958e0` — `Record Gear Preview candidate CI verification` (verification documentation).
 5. `ea49b36993b04bad1df97655a1ebbefe3f28e2ad` — merge of the preview into `main`; first deployed changeset. Its parents are `429aebab3e96af75ec9bb3d3f9d8826d8822bc16` and `81018d466c34856e099fb52bf606d7cb3eb958e0`.
+6. `5d7b9e84dc56f96575b21e26f033199832b7b43e` — merge of approved PR #1083, focused female Zealot Tattoo colour correction, restored side-panel styling and updated maintainer guide; production deployment succeeded (run `46233629776`).
 
 The Emissaryx Gear Preview development branch has unpublished work through `6dc8df6fc3e5364b7950386ea3c9a6f9964e553b`. That branch-only work is not part of this deployed rollback list. Preserve its checkout, commits and uncommitted files when responding to a request to remove the deployed preview.
 
@@ -54,6 +57,10 @@ For the currently deployed merge:
 5. If Gear Preview was later updated in dedicated commits after the initial merge, revert those Gear Preview-only commits first in reverse chronological order, then revert the initial merge. Never include unrelated Killboard commits in a revert list.
 6. Run `git diff --check`, `npm test`, and the production build. Confirm the preview route no longer resolves and the preview-only lazy chunk/data are no longer emitted. Confirm the shared Armory/profile tabs, buttons, forms, frames, tooltips and chain scrollbar still load and function; smoke-test `/equipment`, `/items`, `/character/2986096/armory`, `/character/2986096/kills`, `/guild/16` and the other currently released routes at desktop/tablet/phone widths as relevant.
 7. Review the exact staged paths and resulting diff. A rollback commit and deployment still require the applicable approval from Dalen.
+
+For the latest preview update only, start from current `origin/main`, create a new rollback branch/worktree, and revert merge `5d7b9e84dc56f96575b21e26f033199832b7b43e` with mainline parent 1 (`git revert -m 1 5d7b9e84dc56f96575b21e26f033199832b7b43e`). Review the exact diff, preserve unrelated Dalen commits and all shared UI assets, then run the required test/build and browser checks. The update should restore the previous preview behavior while leaving the initial preview deployed. This is a documented procedure only; a rollback or deployment requires fresh approval unless responding to an observed production regression under a specific user instruction.
+
+To remove the complete preview from the currently deployed tree, revert the update merge `5d7b9e84dc56f96575b21e26f033199832b7b43e` first, then revert the original preview merge `ea49b36993b04bad1df97655a1ebbefe3f28e2ad` with first-parent mainline. Reconcile conflicts against the then-current Dalen `main`; preserve later release notes, shared components, and every UI asset still referenced outside Gear Preview. The disposable full-removal simulation recorded in the 2026-11-29 current-task checkpoint predates this final docs-only RC correction, but exercised the same application/code rollback scope. Revalidate the complete removal against the latest main before using it.
 
 ### Immediate access disable alternative
 

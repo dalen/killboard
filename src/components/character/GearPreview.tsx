@@ -749,7 +749,11 @@ const WornPart = ({ npc, coverage, part, body, layer, skins, appearanceData, dye
           // Wartool builds the player skin atlas first, then paints all FigurePart
           // decals over it. Keep that order even when a manual palette produced a
           // composed atlas; otherwise transparent beard pixels become untextured.
-          copy.map = layer > 0 && skin ? overSkin(composed, skin) : composed;
+          // Creator FigureParts can be decal-only and have no public GLB. Those
+          // selected parts are supplied through decalParts and painted onto the
+          // host skin atlas (as Wartool's useFigureTextures does), including the
+          // base body host at layer 0.
+          copy.map = (layer > 0 || decalParts.length > 0) && skin ? overSkin(composed, skin) : composed;
         } else if (layer > 0 && copy.map && skin) copy.map = overSkin(copy.map, skin);
         if (specularAtlas) {
           const sourceSpecular = copy instanceof MeshPhysicalMaterial ? copy.specularColorMap : null;
@@ -979,18 +983,16 @@ const WornItems = ({ npc, items, figures, body, career, facialParts, traitLocati
     ? skinDyes?.[part]
     : /(?:^|_)beard_/.test(part) ? beardDyes?.[part]
       : /(?:^|_)hair_/.test(part) ? hairDyes : undefined);
-  const selectedHeadPart = facialParts.find((candidate) => /(?:^|_)head_/.test(candidate));
-  const headAtlasDecalParts = useMemo(() => effectiveFacialParts
-    .filter((candidate) => candidate !== selectedHeadPart
-      && appearanceData?.parts[`${candidate}.figpart`]?.decals.some((decal) => decal.textureAtlasId === 1))
-    .map((candidate) => ({ part: candidate, dyes: dyesForPart(candidate) ?? noAppearanceDyes })),
-  [appearanceData, beardDyes, creatorAppearanceDyes, effectiveFacialParts, hairDyes, selectedHeadPart, skinDyes]);
+  const appearanceDecalParts = useMemo(() => [...new Set(effectiveFacialParts)].flatMap((part) => {
+    const record = appearanceData?.parts[`${part}.figpart`];
+    return record?.decals.length ? [{ part, dyes: dyesForPart(part) ?? noAppearanceDyes }] : [];
+  }), [appearanceData, creatorAppearanceDyes, effectiveFacialParts, hairDyes, beardDyes, skinDyes]);
   const coverage = useMemo(() => new Coverage(npc), [npc]);
   const skinColorForPart = (part: string) => ({ skinColor: skinColors?.[part], defaultSkinColor: defaultSkinColors?.[part] });
   return <>
     <TraitLocations coverage={coverage} locations={effectiveTraitLocations} />
-    {bodyPart && <PreviewAssetErrorBoundary key={`0:${bodyPart}`}><Suspense fallback={null}><WornPart npc={npc} coverage={coverage} part={bodyPart} body={body} layer={coverageLayers.model} skins={skinTextures} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} manualDyes={dyesForPart(bodyPart)} variantRequests={variantRequests} {...skinColorForPart(bodyPart)} /></Suspense></PreviewAssetErrorBoundary>}
-    {traitParts.map((part) => <PreviewAssetErrorBoundary key={`1:${part}`} onError={() => onAppearancePartError(part, body)}><Suspense fallback={null}><WornPart npc={npc} coverage={coverage} part={part} body={body} layer={coverageLayers.traits} skins={skinTextures} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} manualDyes={dyesForPart(part)} decalParts={part === selectedHeadPart ? headAtlasDecalParts : noDecalParts} visibleLocations={effectiveTraitPartLocations[part]} variantRequests={variantRequests} {...skinColorForPart(part)} /></Suspense></PreviewAssetErrorBoundary>)}
+    {bodyPart && <PreviewAssetErrorBoundary key={`0:${bodyPart}`}><Suspense fallback={null}><WornPart npc={npc} coverage={coverage} part={bodyPart} body={body} layer={coverageLayers.model} skins={skinTextures} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} manualDyes={dyesForPart(bodyPart)} decalParts={appearanceDecalParts} variantRequests={variantRequests} {...skinColorForPart(bodyPart)} /></Suspense></PreviewAssetErrorBoundary>}
+    {traitParts.map((part) => <PreviewAssetErrorBoundary key={`1:${part}`} onError={() => onAppearancePartError(part, body)}><Suspense fallback={null}><WornPart npc={npc} coverage={coverage} part={part} body={body} layer={coverageLayers.traits} skins={skinTextures} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} manualDyes={dyesForPart(part)} decalParts={appearanceDecalParts.filter((entry) => entry.part !== part)} visibleLocations={effectiveTraitPartLocations[part]} variantRequests={variantRequests} {...skinColorForPart(part)} /></Suspense></PreviewAssetErrorBoundary>)}
     {visibleParts.map(([part, figure]) => <PreviewAssetErrorBoundary key={`2:${part}`}><Suspense fallback={null}><WornPart npc={npc} coverage={coverage} part={part} body={figure.body} layer={coverageLayers.armour} skins={skinTextures} appearanceData={appearanceData} dyeData={dyeData} figleafStrings={figleafStrings} bodyIdentity={bodyIdentity} manualDyes={equipmentDyes[figure.equipSlot]} variantRequests={variantRequests} /></Suspense></PreviewAssetErrorBoundary>)}
   </>;
 };

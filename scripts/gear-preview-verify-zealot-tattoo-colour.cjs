@@ -44,15 +44,29 @@ if (!decal || decal.maskFemale !== 533114 || decal.diffuseFemale !== 533114) {
 withGearPreviewBrowser(async (browser) => {
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
   const pageErrors = [];
+  const consoleErrors = [];
+  const knownDevelopmentWarnings = [];
   const failedRelevantRequests = [];
   const badRelevantResponses = [];
+  const loadedTargetResponses = [];
   const isRelevant = (url) => /figleaf|decal|gear-preview|assets\.warol/i.test(url);
   page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() !== 'error') return;
+    const text = message.text();
+    if (text.includes('Accessing element.ref was removed in React 19')
+      || text.includes('Each child in a list should have a unique "key" prop.')) {
+      knownDevelopmentWarnings.push(text);
+    } else consoleErrors.push(text);
+  });
   page.on('requestfailed', (request) => {
     if (isRelevant(request.url())) failedRelevantRequests.push({ url: request.url(), error: request.failure()?.errorText ?? 'request failed' });
   });
   page.on('response', (response) => {
     if (response.status() >= 400 && isRelevant(response.url())) badRelevantResponses.push({ url: response.url(), status: response.status() });
+    if (/figleaf-item-tint-sets\.json|art\/figures\/|decals\/|cm_base_bacc_06|cmm_base_bacc_01_tint_01/i.test(response.url())) {
+      loadedTargetResponses.push({ url: response.url(), status: response.status() });
+    }
   });
 
   await page.goto(`${baseUrl}/character/645193/gear-preview#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
@@ -97,7 +111,8 @@ withGearPreviewBrowser(async (browser) => {
     const context = node.getContext('webgl2') || node.getContext('webgl');
     if (!context) return 'no-webgl';
     context.finish();
-    const region = { left: 0.30, top: 0.30, width: 0.40, height: 0.24 };
+    // The tattoo sits high on the torso; keep the frozen ROI on the chest rather than abdomen.
+    const region = { left: 0.30, top: 0.16, width: 0.40, height: 0.20 };
     const left = Math.floor(node.width * region.left);
     const width = Math.floor(node.width * region.width);
     const top = Math.floor(node.height * region.top);
@@ -108,8 +123,24 @@ withGearPreviewBrowser(async (browser) => {
     for (const pixel of pixels) hash = Math.imul(hash ^ pixel, 16777619);
     return `${width}x${height}:${hash >>> 0}`;
   });
+  const gpuRenderer = await canvas.evaluate((node) => {
+    const context = node.getContext('webgl2') || node.getContext('webgl');
+    if (!context) return { version: 'none', renderer: 'none' };
+    const extension = context.getExtension('WEBGL_debug_renderer_info');
+    return {
+      version: context.getParameter(context.VERSION),
+      renderer: extension ? context.getParameter(extension.UNMASKED_RENDERER_WEBGL) : context.getParameter(context.RENDERER),
+    };
+  });
 
+  const tintSetsResponsePromise = page.waitForResponse((response) => response.url().includes('/gear-preview/figleaf-item-tint-sets.json') && response.status() === 200, { timeout: 15_000 });
   await colorSwatches.nth(0).click();
+  const tintSetsResponse = await tintSetsResponsePromise;
+  const tintSetAsset = await tintSetsResponse.json();
+  const tintSetFields = Object.fromEntries(tintSetAsset.fields.map((field, index) => [field, index]));
+  const runtimeTintSet = tintSetAsset.rows.find((row) => row[tintSetFields.maskSourceIndex] === 533114
+    && row[tintSetFields.colorSourceIndex] === 533114 && row[tintSetFields.tintSourceIndex] === 533138);
+  if (!runtimeTintSet) throw new Error('Runtime tint-set snapshot did not contain the exact Zealot tattoo source tuple');
   await page.waitForTimeout(1_500);
   const before = await readTorsoRegionHash();
   await canvas.screenshot({ path: path.join(os.tmpdir(), 'gear-preview-zealot-tattoo-colour-before.png') });
@@ -150,7 +181,7 @@ withGearPreviewBrowser(async (browser) => {
       },
       paletteIndex: 6,
       paletteColorChoiceIndex: palette.colorChoiceIndex,
-      swatches: swatches.map(({ value, color }) => ({ value, color })),
+      swatches: swatches.map(({ value, color, diffuse }) => ({ value, color, diffuse })),
       femaleDecal: { atlas: decal.textureAtlasId, mask: decal.maskFemale, diffuse: decal.diffuseFemale, tint: decal.diffuseTintFemale },
     },
     runtime: {
@@ -160,10 +191,15 @@ withGearPreviewBrowser(async (browser) => {
       tattooSelected: await tattooChoice.getAttribute('aria-pressed'),
       tattooColourSelected: await colorSwatches.nth(1).getAttribute('aria-pressed'),
       encodedSourceSelection,
+      runtimeTintSet: runtimeTintSet.map((value, index) => ({ field: tintSetAsset.fields[index], value })),
+      loadedTargetResponses,
       torsoPixelsChanged: before !== after,
       torsoBefore: before,
       torsoAfter: after,
       pageErrors,
+      consoleErrors,
+      knownDevelopmentWarnings,
+      gpuRenderer,
       failedRelevantRequests,
       badRelevantResponses,
     },
@@ -173,7 +209,13 @@ withGearPreviewBrowser(async (browser) => {
     || result.runtime.tattooSelected !== 'true' || result.runtime.tattooColourSelected !== 'true'
     || result.runtime.encodedSourceSelection.tattooTraitIndex1 !== '0'
     || result.runtime.encodedSourceSelection.tattooColourFeatureIndex6 !== '1'
-    || !result.runtime.torsoPixelsChanged || pageErrors.length || failedRelevantRequests.length || badRelevantResponses.length) {
+    || JSON.stringify(swatches[0]?.diffuse) !== JSON.stringify([6, 36, 35, 255])
+    || JSON.stringify(swatches[1]?.diffuse) !== JSON.stringify([44, 31, 89, 255])
+    || runtimeTintSet[tintSetFields.maxDye2Red] !== 255
+    || !loadedTargetResponses.some(({ url, status }) => status === 200 && /decals\/cmf_base_bacc_06\/diffuse\/cmf_base_bacc_06\.png/.test(url))
+    || !loadedTargetResponses.some(({ url, status }) => status === 200 && /decals\/cmf_base_bacc_06\/tint\/cmm_base_bacc_01_tint_01\.png/.test(url))
+    || !result.runtime.torsoPixelsChanged || !/NVIDIA|ANGLE.*D3D/i.test(gpuRenderer.renderer)
+    || /SwiftShader/i.test(gpuRenderer.renderer) || pageErrors.length || consoleErrors.length || failedRelevantRequests.length || badRelevantResponses.length) {
     throw new Error('Female Zealot Tattoo colour swatches did not change the frozen torso render cleanly');
   }
 }).catch((error) => { console.error(error); process.exitCode = 1; });
