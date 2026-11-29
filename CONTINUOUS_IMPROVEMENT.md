@@ -245,7 +245,7 @@ TypeScript, production build, and `git diff --check` all passed after the respon
 
 ### Reset Filters rollout — chapter rewards and creature vendor items (2026-11-29)
 
-Added the shared Reset Filters action to chapter reward career filtering and creature vendor item search/career filtering. Both reset immediately, clear only their own filter and pagination URL keys, preserve route/context and unrelated query parameters, restore the unfiltered first page, and disable at defaults. The exact candidate rebased on `e269054` passed `npm test` and `git diff --check`. Existing specialist evidence covers populated routes, filter URL persistence, pagination, and desktop/tablet/phone behavior. Current release workflow and production verification status are tracked in `RELEASE_SUMMARY.md`.
+Added the shared Reset Filters action to chapter reward career filtering and creature vendor item search/career filtering. Both reset immediately, clear only their own filter and pagination URL keys, preserve route/context and unrelated query parameters, restore the unfiltered first page, and disable at defaults. The exact candidate rebased on `e269054` passed `npm test` and `git diff --check`, then deployed at `cc6f3b8`; Actions run 46295255431 succeeded. Production verification confirmed populated chapter and Thul the Overlord vendor results, immediate resets, preserved route/query context, and responsive layouts. Details and screenshot paths are in `RELEASE_SUMMARY.md`.
 
 ### Recent Teammate History feasibility conclusion (2026-11-26)
 

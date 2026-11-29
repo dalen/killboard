@@ -460,10 +460,13 @@ The Equipment discovery and comparison hub is queued as a separate future featur
 
 ## Released batch — Reset Filters for chapter rewards and creature vendor items
 
-Status: approved for deployment from `e269054`; release verification is in progress.
+Status: deployed to Dalen's `main` at `cc6f3b8f92a1e91288ace70aae4819162df829ed` (base `e269054`). GitHub Actions Build and Deploy run [46295255431](https://github.com/dalen/killboard/actions/runs/46295255431) completed successfully.
 
 - Chapter reward career filtering is URL-backed and Reset Filters clears only its career and cursor parameters, immediately restoring all careers and the first page while retaining item/route context.
 - Creature vendor item name and career filters, cursor and page state are URL-backed. Reset Filters clears only those keys and returns to the unfiltered first page while preserving the current creature and unrelated query parameters.
 - Both routes use the shared Warhammer Reset Filters control and disable it at their established defaults.
 - The exact rebased candidate passed `npm test` and `git diff --check`. Existing Sass deprecations, bundle-size notice and repository lint warnings remain.
-- Specialist verification on the implementation base covered populated behavior, URL persistence, reset/pagination and responsive desktop/tablet/phone layouts. The latest main rebase changed neither route implementation nor shared reset components; production confirmation will be appended after deployment.
+- Production verification on `/item/37964/chapters` showed the populated Black Orc chapter reward, URL-backed career selection and the expected reward-count change. Reset Filters restored All Careers immediately, removed only career/cursor parameters, and preserved the item route plus `foo=keep`. Desktop, tablet and phone widths (1440, 768 and 390px) had no horizontal overflow.
+- Production verification on Thul the Overlord's vendor items (`/creature/5/vendorItems`) showed 96 items. An Iron search plus second-page state narrowed to one visible entry; Reset Filters immediately restored 25 rows on page 1, cleared search/career/cursor state and kept the creature route and `foo=keep`. The Bright Wizard filter showed two compatible entries and reset returned to the full page. No failed API requests or page exceptions occurred. Direct deep-route document responses used the site's existing SPA fallback (HTTP 404) while the application shell and populated client route rendered; this is unrelated to this batch.
+- Production screenshots: `%TEMP%\chapters-prod-desktop-final.png`, `%TEMP%\chapters-prod-tablet-final.png`, `%TEMP%\chapters-prod-phone-final.png`, `%TEMP%\vendor-prod-desktop.png`, `%TEMP%\vendor-prod-tablet.png`, `%TEMP%\vendor-prod-phone.png`.
+- Local `origin/main` is synchronized at the deployed feature commit. No Dressing Room textures or unrelated work were included.
