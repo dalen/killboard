@@ -1,6 +1,6 @@
 # Gear Preview Workload — Current Source of Truth
 
-Updated: 2026-11-29 07:23Z.
+Updated: 2026-11-29 07:29Z.
 
 ## Current instructions and scope
 
@@ -206,3 +206,6 @@ Complete each milestone before moving to the next unless a technical dependency 
 - **#16 Swordmaster Root/attachment runtime:** Female/male-independent High Elf Swordmaster model 1010 (`hem_skeleton`) was checked against Wartool `NpcViewer.tsx` `HeldModel`. Blade of the Subjugator (model 1862, held node 0) uses the intentional Main Hand fallback; Pavise (1861, node 3) attaches to `Attach_Shield`; Masterblade (1863, node 1) uses the intentional Main Hand fallback and leaves Off Hand empty. Each live Root had zero local position, identity quaternion, source weaponScale, and exact parentWorld×local matrix (max error 0). Selected GLBs returned 200. RTX 3080 Ti / ANGLE D3D11 front/rear captures were inspected; no page, console, GraphQL, failed-request or bad-response errors. `scripts/gear-preview-verify-swordmaster-root-runtime.cjs`. This is one additional runtime sample, not completion of #16.
 - **#64 female White Lion hair palette:** Art 236 creator Hair 1 maps to `base_hair_b_01`, FigurePart 36 owns locations 23/25, `colorChoiceA=0` selects Hair colour trait 4/palette 4. Desert Yellow `#87785d` to Scorched Brown `#634632` visibly changed exposed hair with helm cleared; serialized share state retained Hair 1 and source-indexed creator selection. The hair GLB, diffuse/specular/tint sources and TintSets returned 200. RTX 3080 Ti / ANGLE D3D11 captures and enlarged crops were inspected; no page, console or relevant request errors. `scripts/gear-preview-verify-whitelion-female-hair-colour.cjs`. #64 remains In Development.
 - These targeted samples do not change the verified workload total (34/65). The generated source scripts were copied from their specialists' isolated worktrees; no application code was changed.
+### Focused body and underlay sample — 2026-11-29 07:29Z
+
+The #3 follow-up used female Witch Elf (Dark Elf `def` body, NPC model source 5/gender female) with the Beastlord set. Corset model 8669 resolves to `armor_light_04_a_body`, helm model 8677 to `de_helm_we_04_a`, and shoulder model 3748 to `de_armor_we_05_shoulder`. Wartool `Coverage`/`WornItems` mesh IDs were checked against the rendered part selection; stable front hash, distinct rear view, all selected GLBs HTTP 200. The inspected front/rear captures show hands, legs and torso underlay with no obvious gap or clipping for this one family. RTX 3080 Ti / ANGLE D3D11; no page exceptions or failed model requests; only existing React 19 ref/key console warnings. `scripts/gear-preview-verify-witchelf-body-coverage.cjs`. This bounded sample does not complete #3; another career/family remains assigned.
