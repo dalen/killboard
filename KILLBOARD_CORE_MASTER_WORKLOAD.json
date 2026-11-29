@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-29",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "aadd107c13448f631d8e802fce414586024719d6",
-    "primaryWorktreeHead": "aadd107c13448f631d8e802fce414586024719d6",
-    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is synchronized with deployed main at aadd107c13448f631d8e802fce414586024719d6. KC-030/KC-031 Scenario reference and reusable panel are production-verified. Routine verified Killboard batches are authorized for deployment without another prompt. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
+    "deployedMain": "bc9ad1de0def4a5b95b24e6da0a97ae5696a0ba6",
+    "primaryWorktreeHead": "bc9ad1de0def4a5b95b24e6da0a97ae5696a0ba6",
+    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main at bc9ad1de0def4a5b95b24e6da0a97ae5696a0ba6. KC-032 has a local Scenarios family panel candidate with production data-style and responsive verification complete. Routine verified Killboard batches are authorized for deployment without another prompt. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -536,8 +536,8 @@
         "Adopt the shared panel in small page-family releases.",
         "Existing data tables, links, filters, navigation and item art remain unchanged."
       ],
-      "evidence": "Broad rollout is intentionally gated on approval of the Scenario reference.",
-      "nextAction": "Plan one page family at a time after KC-031 approval."
+      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. First KC-032 family candidate replaces generic Bulma cards on the shared ScenarioList with the shared frame for outcome summary and results/pagination. Local populated Playwright verified /scenarios (10,469 matches), /character/3207915/scenarios (153) and /guild/16/scenarios (4,961), with 25/25/15 rows respectively; all three routes passed desktop/tablet/phone at 1440/768/390px without body overflow, page errors or failed requests. Tier selection updated the URL and Reset Filters immediately restored the default state. npm test and git diff --check passed. This first family candidate is ready for release; no other route families are included.",
+      "nextAction": "Ship the verified Scenarios list family as a small batch, verify production, then select the next related route family."
     },
     {
       "id": "KC-033",

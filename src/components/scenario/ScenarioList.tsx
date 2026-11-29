@@ -11,6 +11,7 @@ import {
 } from '@/components/scenario/ScenarioFilters';
 import { ScenarioListTable } from '@/components/scenario/ScenarioListTable';
 import { QueryPagination } from '@/components/global/QueryPagination';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 
 const SCENARIO_LIST = gql`
   query GetScenarioList(
@@ -215,11 +216,12 @@ export const ScenarioList = ({
           })}
         </p>
       </div>
-      <section
-        className="card scenario-outcome-summary mb-4"
+      <WarhammerPanel
+        as="section"
+        className="scenario-outcome-summary mb-4"
         aria-labelledby="scenario-outcome-summary-title"
       >
-        <div className="card-content">
+        <div className="scenario-outcome-summary__content">
           <div
             className="is-flex is-flex-wrap-wrap is-justify-content-space-between is-align-items-baseline mb-3"
             style={{ gap: '0.25rem 1rem' }}
@@ -329,14 +331,16 @@ export const ScenarioList = ({
             )}
           </div>
         </div>
-      </section>
-      <ScenarioListTable data={scenarios} />
-      <QueryPagination
-        pageInfo={pageInfo}
-        perPage={perPage}
-        onPerPageChange={setPerPage}
-        refetch={refetch}
-      />
+      </WarhammerPanel>
+      <WarhammerPanel className="scenario-list-results mb-4">
+        <ScenarioListTable data={scenarios} />
+        <QueryPagination
+          pageInfo={pageInfo}
+          perPage={perPage}
+          onPerPageChange={setPerPage}
+          refetch={refetch}
+        />
+      </WarhammerPanel>
     </>
   );
 };
