@@ -24,7 +24,7 @@ export const Home = ({
       {tab === 'scenarios' && (
         <>
           <ScenarioFilters />
-          <ScenarioList perPage={10} />
+          <ScenarioList perPage={25} />
         </>
       )}
       {tab === 'players' && (

@@ -1,5 +1,7 @@
 # Latest deployed release — scenario group identification
 
+Unreleased follow-up in the local checkout: the main Scenarios listing defaults to 25 rows (previously 10). Populated local `/scenarios?tier=1` verification rendered exactly 25 rows, showed 25 in the page-size control, preserved the tier URL filter, and had no page errors. Character and guild scenario-list defaults are unchanged. This follow-up has not been committed or deployed.
+
 Status: deployed to Dalen `main` in `6fac4c1a5458fe9fcd56b0817d6e484b642a0e07` (`feat: show scenario queue groups`). GitHub Actions Build and Deploy run [46218693179](https://github.com/dalen/killboard/actions/runs/46218693179) succeeded.
 
 ## Included
