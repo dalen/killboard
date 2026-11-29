@@ -1,6 +1,6 @@
 # Gear Preview Agent Status
 
-Updated 2026-11-29 17:25Z. Lead checkout: `C:\Users\Trevor\.codex\worktrees\gear-preview-tattoo-colour-2026-11-29\killboard-emissaryx`, detached `58900be`; latest continuity state is published to origin/codex/gear-preview. Prototype checkout remains isolated. At most three owned headless hardware-WebGL sessions; each owner cleans resources.
+Updated 2026-11-29 17:25Z. Lead checkout: `C:\Users\Trevor\.codex\worktrees\gear-preview-tattoo-colour-2026-11-29\killboard-emissaryx`; verify its HEAD against origin/codex/gear-preview before editing. Prototype checkout remains isolated. At most three owned headless hardware-WebGL sessions; each owner cleans resources.
 
 | Agent | Workload | Files / boundary | State and evidence required |
 |---|---|---|---|
