@@ -1267,6 +1267,8 @@ export const GearPreview = ({ id }: { id: number }) => {
   const careerGenders = validGendersForCareer(previewCareer as Career);
   const lookGender = careerGenders.includes(gender) ? gender : defaultGenderForCareer(previewCareer as Career);
   const lookRace = careerRace[previewCareer] ?? 2;
+  // The original character-select window hides both controls for Greenskins.
+  const showSexControls = raceEnum[lookRace] !== Race.Orc && raceEnum[lookRace] !== Race.Goblin;
   const lookBodies = figures ? Object.entries(figures.bodies).filter(([, value]) => value.race === lookRace) : [];
   const generalLookBody = lookBodies.find(([, value]) => value.gender === lookGender || value.gender === 0)?.[0] ?? lookBodies[0]?.[0];
   const careerArt = appearanceCatalog?.arts.find((art) => art.career === previewCareer && (art.gender === 0 || art.gender === lookGender));
@@ -2393,10 +2395,10 @@ export const GearPreview = ({ id }: { id: number }) => {
           <div><input id="gear-import-character" type="search" value={importName} onChange={(event) => { setImportName(event.target.value); setImportMessage(''); }} placeholder="Exact character name" /><button type="submit" disabled={!importName.trim() || characterLookup.loading}>Load</button></div>
           {importMessage && <small role="status">{importMessage}</small>}
         </form>
-        <fieldset className="gear-preview__sex-control"><legend>Sex</legend>
+        {showSexControls && <fieldset className="gear-preview__sex-control"><legend>Sex</legend>
           <label><input type="radio" name="gear-body" checked={lookGender === 1} disabled={!supportsCareerGender(1)} onChange={() => { setGender(1); setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setAppearanceSelections({}); setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(null); setCreatorColorSelections({}); }} /> Male</label>
           <label><input type="radio" name="gear-body" checked={lookGender === 2} disabled={!supportsCareerGender(2)} onChange={() => { setGender(2); setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setAppearanceSelections({}); setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(null); setCreatorColorSelections({}); }} /> Female</label>
-        </fieldset>
+        </fieldset>}
         <details className="gear-preview__dresser-section" open={equipmentControlsOpen} onToggle={(event) => setEquipmentControlsOpen(event.currentTarget.open)}>
           <summary>Equipment</summary>
           <div className="gear-preview__dresser-fields" role="group" aria-label="Career equipment and set controls">

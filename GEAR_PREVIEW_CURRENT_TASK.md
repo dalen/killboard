@@ -1,6 +1,6 @@
 # Gear Preview Current Task
 
-Updated: 2026-11-29 07:39Z
+Updated: 2026-11-29 07:47Z
 
 ## Active milestone
 
@@ -10,7 +10,7 @@ Permanent acceptance steering (2026-11-28): for identical character, appearance,
 
 ## Exact next action
 
-Checkpoint `36875e197f1d42f9930d02a0b764b8da5ba3b914` is published and confirmed on Emissaryx `codex/gear-preview`; production remains at Dalen merge `5d7b9e84dc56f96575b21e26f033199832b7b43e`. Verified workload stays 34/65. #3 now has passing female Witch Elf/Beastlord and male Ironbreaker/Oppressor underlay cases; a third distinct race/family is in progress as resources permit. #16 includes the Swordmaster Root sample; #64 includes White Lion hair and now a distinct Chaos Zealot skin-colour sample. `motion_events` is implementing the source-confirmed Greenskin radio-visibility correction for #53, `renderer_parity` has completed two bounded #3 samples and is checking #13 next, and `zealot_tattoo_colour` is verifying the independent female Chaos Zealot eye-colour channel. Root's exact next action: publish the #53 source discrepancy and verifier evidence, then continue non-overlapping P0 work. The shared browser runner currently has one lock held by the #53 agent; preserve the three-session cap. No new production deployment is authorized.
+Checkpoint `cab8d8bd7e4f09d379699997207e3abf32931559` is published and confirmed on Emissaryx `codex/gear-preview`; production remains Dalen merge `5d7b9e84dc56f96575b21e26f033199832b7b43e`. Workload remains 34/65. #3 has two passing distinct-race/armour body-underlay cases, and its specialist is verifying the next #13 item/part mapping. #53 source evidence established the Greenskin control mismatch; the narrow race-based fix now hides both controls for Orc/Goblin while preserving model/gender state. Seven-career hardware-WebGL assertions pass, and mobile/tablet widths have no horizontal overflow. #64 now has a visually isolated female Chaos Zealot skin and eye palette pair plus White Lion hair; broader career appearance coverage remains open. Lead next action: record integrated #53 and #64 results, publish the verified app/test checkpoint, then reassign completed specialists to bounded open P0 requirements. No deployment or production modification is authorized; the previous deployment authorization is exhausted. No root browser session or server is running beyond the persistent 4176/4177 processes.
 
 Release outcome and rollback records were committed/pushed to authorized Emissaryx `origin/codex/gear-preview` as `73a3e55e413a5c9d9fc5c48dc05b5a70007cbaa2`, `e6b0d728814c587ca62be6ab6b3048356f6b6608`, pose/appearance checkpoint `40b00c32e85ccf090693d46d288407f80f84fd2d`, and focused verification checkpoint `2897d650da94373cd383acdb2f7f33ed14a0660d`; each remote ref was confirmed. The latest checkpoint adds #54 stance round-trip evidence, Black Orc Root transform verification and the #65 canonical beard-specular gap. Only this short current-task agent-resume note is pending after that push; it will be published promptly. Dalen production remains at `5d7b9e84dc56f96575b21e26f033199832b7b43e`; no further deployment is authorized.
 
