@@ -1,6 +1,6 @@
 # Gear Preview Workload — Current Source of Truth
 
-Updated: 2026-11-29 07:47Z.
+Updated: 2026-11-29 07:49Z.
 
 ## Current instructions and scope
 
@@ -223,3 +223,6 @@ The source discrepancy recorded above is fixed narrowly by race: both Orc and Go
 ### Female Chaos Zealot Eye colour channel (#64) — 2026-11-29 07:47Z
 
 Art16/Face1 FigurePart2 `colorChoiceB=2` maps independently to Eye colour trait5/palette5, while primary A remains Skin palette4. Sky Blue `#4e5669`→Black `#0a0a0a` changed 17 eye ROI pixels and zero cheek/skin control pixels; share state retained Celtic skin `skinColor=2`, `eyeColor=9`, face and source trait indices. Source diffuse/specular/tint, TintSets and GLB returned 200. RTX 3080 Ti / ANGLE D3D11, before/after and enlarged eye crop inspected; no page/console/relevant request errors. `scripts/gear-preview-verify-zealot-female-eye-colour.cjs`. This complements the skin sample but does not complete #64.
+### Ruin Faulds exact model render (#13) — 2026-11-29 07:49Z
+
+The exact live catalogue item is Faulds of Ruin, item 437918, model 6011, ACCESSORY/BELT with KOTBS career restriction. The published figure index maps 6011 to `armor_hvy_04_a_belt`; its `emm` GLB supports `emm_skeleton`, includes WAR location 1, and returned 200. The preview equipped that exact item while hiding cloak and removing the Body slot to expose the thigh/underlay. Front/rear hashes were stable/distinct as expected (2358697677, 3049320827); screenshots `%TEMP%\gear-preview-ruin-faulds-{front,rear}.png` inspected and show the faulds plus exposed thigh skin without obvious local gap/clipping. RTX 3080 Ti / ANGLE D3D11; no failed model GLBs or page exceptions; four unrelated optional decal 404s and existing React warnings. Verifier: `scripts/gear-preview-verify-ruin-faulds-geometry.cjs`. **Do not close #13:** none of the supplied game images or archived project evidence contains this exact matched Faulds configuration, so the required visual comparison against the in-game reference could not be performed. The sample must not be presented as game parity.
