@@ -53,3 +53,17 @@ Hair owner implementation update (2026-11-29 15:57Z): the generic visible-equipm
 `/root/engineer_rifle_stance` completed a thirteenth #10 sample at `03c76ab`: Witch Elf equips Dark Elf/Greenskin/Chaos compatible Standard187705; High Elf Swordmaster excludes it, exact state retained. Hardware WebGL, no page/request errors, full cleanup. Reassigned to next distinct compatibility case.
 
 `/root/weapon_grip` confirmed a second #56 defect using verifier `scripts/gear-preview-verify-besieger-selector-regression.cjs`: Warrior Priest weapon catalog reaches ready and enables/selects/restores presets; Knight of the Blazing Sun shows a correct loaded pair/default plus valid solo 2H and share state, but remains disabled at `Loading weapon sets…` through 45s. The screen also reported `Loading armour sets…`. Selection could not be tested because the control was disabled. No page/API/failed requests; screenshot `%TEMP%\gear-preview-besieger-selector-knight.png` inspected; browser/port4206/lock cleaned. Agent now inspects only non-overlapping catalogue loader/helper modules; no edits to GearPreview or shared docs.
+
+`/root/engineer_rifle_stance` completed a fourteenth #10 Event-slot sample at `3f9cf14`: Ironbreaker accepts Royal Medal of Brawn225003; Archmage excluded; exact state/hardware WebGL, no page/request failures, own browser/server/lock cleaned. Reassigned for another path.
+
+Lead inspected priority hair front/rear screenshots at 2026-11-29 16:20Z: full Hair1 geometry is present from rear in City-Watch hidden/removed helm and Sovereign Show Plain Helm. The visible City-Watch helm remains an explicit ScryTome hairline mismatch. Specialist reports full multiview run and `npm test` success, but exact final verifier diff/bookkeeping and code review are still pending. Browser resources cleared; Vite ownership confirmation requested.
+
+`/root/engineer_rifle_stance` completed a fifteenth #10 Off Hand alias check at `3f9cf14`: Swordmaster shield item2436 appears/equips under `[OFF_HAND,EITHER_HAND]`; Archmage excluded; exact share state and hardware WebGL pass, no request failures, own resources cleaned and unrelated lock preserved. Reassigned.
+
+### Priority shift — 2026-11-29 16:26Z
+
+`/root/hair_regression` is now the isolated renderer-prototype owner, worktree `C:\Users\Trevor\.codex\worktrees\gear-preview-head-render-prototype-2026-11-29\killboard-emissaryx`, detached `3f9cf14`. It will start from Wartool's complete `NpcViewer`/`WornModel`/`Coverage` pipeline and ScryTome composition, build only head/face/hair/beard/skin/helm/materials, select an exact source-backed asset configuration, and prove visually against both references front/side/rear before any integration. Existing tattoo-colour worktree WIP is preserved and frozen; it is not the prototype base.
+
+`/root/weapon_grip` completed the Knight selector diagnosis: initial generic set is ready/enabled (225 options); reselecting Knight clears catalogue state, unchanged `previewCareer` skips generic loader, while Besieger success leaves generic state loading. Warrior Priest change/selection works. No app edits. It is released for reassignment. `/root/engineer_rifle_stance` continues #10 verifier work in its existing scope.
+
+`/root/engineer_rifle_stance` completed a sixteenth #10 case at `3f9cf14`: Swordmaster Main Hand item2412 appears through `[MAIN_HAND,EITHER_HAND]`, Archmage excluded, exact state and hardware WebGL pass, no request/asset errors, resources cleaned. Reassigned.
