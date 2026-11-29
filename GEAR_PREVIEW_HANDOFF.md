@@ -13,6 +13,9 @@ Updated: 2026-11-29 05:31Z
 This repository copy is the committed technical continuity source; `C:\EmissaryDev\GEAR_PREVIEW_HANDOFF.md` is its synchronized working mirror.
 
 ## Active milestone / exact next action
+## Current priority regression — 2026-11-29
+
+The user reported two related male KotBS head assembly failures (Face 1/Hair 1/Beard 1/Eye Patch 1): City-Watch Casque visible shows scalp gaps; Sovereign Casque hidden with Show Plain Helm shows incomplete hair. The 2026-11-28 Ruin variant-8 coverage check is narrower and does not establish these states. Do not patch individual styles/helms. Compare complete Wartool `Coverage`/`WornModel` location ownership and restoration with ScryTome hair-state/variant resolution, and inspect original FigurePart locations 20–25 plus texture/decal composition order. A dedicated owner reproduced both states on the local RTX 3080 Ti / ANGLE D3D11 renderer: visible City-Watch exposes scalp, and hidden Sovereign helm leaves Hair 1 incomplete. Initial captures show no JS/request errors but include four optional decal 404s; valid camera-reset front/side/rear source comparisons remain in progress. No root cause or correction is confirmed. See `GEAR_PREVIEW_CURRENT_TASK.md`, `GEAR_PREVIEW_REGRESSIONS.md` and `GEAR_PREVIEW_AGENT_STATUS.md`. No source-level cause is confirmed yet.
 
 ## Current steering — 2026-11-29
 

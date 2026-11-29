@@ -1,0 +1,24 @@
+# Gear Preview Regression Register
+
+This register records durable fixes and currently open regressions. A status is complete only when its named test and rendered evidence pass. See the workload for acceptance scope and `.codex/recovery/GEAR_PREVIEW_RECOVERY_CHECKPOINT.md` for current recovery state.
+
+## Verified fixes
+
+| Defect | Root cause and correction | Regression evidence |
+|---|---|---|
+| Tattoo colour selection changed state but not the rendered Zealot tattoo | Decal-only FigureParts have no standalone GLB and were filtered out before their atlas decal could be composited onto the host skin. Corrected the host-atlas composition path. | Commit `05e7c23` (release commit `73a3e55`); `scripts/gear-preview-verify-zealot-tattoo-colour.cjs`; female Chaos Zealot Art 16 Tattoo 1 teal→purple changed the chest ROI on RTX 3080 Ti / ANGLE D3D11. |
+| Creator appearance palettes shared by FigurePart channels did not update both channels | The primary/secondary resolver applied a shared palette to one channel only. It now resolves A and B independently and retains source diffuse/specular defaults when unmapped. | Commit `72b1405`; `scripts/gear-preview-verify-figure-part-palette-bindings.cjs` validates all 18 shared bindings and 1,800 mappings; `scripts/gear-preview-verify-shared-ab-palette-render.cjs` verifies rendered female Magus change. |
+| Greenskin careers exposed gender controls contrary to character-creation behavior | Original client hides both controls for Greenskin. UI now hides controls without changing model/gender state. | Commit `739a679`; `scripts/gear-preview-verify-male-only-careers.cjs`; seven-career hardware-WebGL/control checks passed, including mobile/tablet overflow checks. |
+| Shared animation URL could refresh to the default ready pose | State normalization ran while the animation-set catalogue was unresolved and replaced the requested clip. It now waits for a concrete clip. | Commit `8230c01` includes the published correction; `scripts/gear-preview-verify-pose-controls.cjs` verifies `cor_walk`, speed, animate state, item identity and refresh persistence on RTX 3080 Ti / ANGLE D3D11. |
+
+## Open critical regression: hair, scalp and helmet composition
+
+**Reported 2026-11-29.** Confirmed locally on 2026-11-29 after correcting a harness readiness predicate that incorrectly expected Ironbreaker while the route initializes to KotBS. City-Watch/Casque visible reproduces exposed scalp; Sovereign with Show Plain Helm enabled reproduces incomplete Hair 1. No renderer edit, root cause or fix yet. Initial hardware-WebGL captures used RTX 3080 Ti / ANGLE D3D11, with no JS errors or failed requests; four known optional decal 404s. Valid front/side/rear and source comparison are in progress. Do not treat the earlier Ruin-only test as coverage of these cases.
+
+1. Exact case A: male Knight of the Blazing Sun, Face 1, Hair 1, Beard 1, Eye Patch 1, City-Watch armour/Casque, helmet visible. Supplied screenshot shows large scalp gaps through the helmet.
+2. Exact case B: male Knight of the Blazing Sun, Face 1, Hair 1, Beard 1, Eye Patch 1, Sovereign armour/Casque, Show Plain Helm enabled. Supplied screenshot shows incomplete hair/scalp composition with the helm hidden.
+3. Initial source trace confirms Wartool tested ownership: hair FigurePart locations `[23,25]` and head `[20,22,23,24]` use smallest-owner filtering; local trait composition follows that behavior. ScryTome independently selects `full/hat/helm/none` variants from ordered worn `stateOverride.hair`. Exact local City-Watch variant/state mapping remains unresolved. Required source trace: all hair geometry variants (full/hat/helm/hidden); source FigurePart locations 20–25 and ownership; Wartool `Coverage`/`WornModel` filtering and restoration; helm requested-variant mapping; alpha/diffuse/specular and decal-atlas ordering; ScryTome hair-state selection; compare production Developer Preview, Emissaryx `8230c01`, and the earlier `2026-11-28` Ruin verification.
+4. Required durable suite: supported race/body combinations, hairstyle changes, helmet show/hide/removal, armour-set and career changes, Randomize, and shared-look refresh. Render and inspect front, side and rear; assert source-selected geometry/coverage and resolved texture inputs as well as visible appearance. Pixel hash or successful requests alone do not pass.
+5. Assigned owner: `hair_regression`; owns only `src/components/character/GearPreview.tsx` and `scripts/gear-preview-verify-hair-helmet-variants.cjs`. Lead owns shared documents and integration. No production release/deployment is authorized.
+
+Status: **OPEN — reproduce exact inputs first; no criterion is complete on this evidence.** Related workload rows #3, #19, #50, #64 and #65 remain open/in development; #3 has been reopened because its prior completion claim is invalidated by this report.
