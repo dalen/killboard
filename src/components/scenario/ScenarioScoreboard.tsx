@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Career } from '@/__generated__/graphql';
 import type { ScenarioScoreboardEntryFragment } from '@/__generated__/graphql';
 import { CareerIcon } from '@/components/CareerIcon';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import { GuildHeraldry } from '@/components/guild/GuildHeraldry';
 import { useSortableData } from '@/hooks/useSortableData';
 import type { ReactElement } from 'react';
@@ -162,7 +163,7 @@ export const ScenarioScoreboard = ({
         <div className="columns is-variable is-3 mb-0">
           {compositionByTeam.map(({ team, playerCount, roles }) => (
             <div className="column pt-2 pb-2" key={team}>
-              <div className={`scenario-team-composition__side scenario-team-composition__side--${team}`}>
+              <WarhammerPanel as="div" className={`scenario-team-composition__side scenario-team-composition__side--${team}`}>
                 <h3 className="has-text-weight-bold mb-2">
                   {team === 0
                     ? t('pages:scenarioPage.order')
@@ -204,7 +205,7 @@ export const ScenarioScoreboard = ({
                     {t('components:scenarioScoreboard.noRecordedPlayers')}
                   </p>
                 )}
-              </div>
+              </WarhammerPanel>
             </div>
           ))}
         </div>
@@ -226,7 +227,7 @@ export const ScenarioScoreboard = ({
                 className="column is-6-tablet is-4-widescreen"
                 key={highlight.key}
               >
-                <div className={`scenario-match-leaders__card scenario-match-leaders__card--${highlight.cardTone}`}>
+                <WarhammerPanel as="div" className={`scenario-match-leaders__card scenario-match-leaders__card--${highlight.cardTone}`}>
                   <p className="has-text-grey is-size-7 mb-1">
                     {highlight.label}
                   </p>
@@ -256,7 +257,7 @@ export const ScenarioScoreboard = ({
                       );
                     })}
                   </p>
-                </div>
+                </WarhammerPanel>
               </div>
             ))}
           </div>

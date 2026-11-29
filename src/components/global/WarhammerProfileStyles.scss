@@ -19,6 +19,18 @@
   padding: 0.65rem 0.8rem;
 }
 
+.warhammer-panel__header {
+  min-width: 0;
+}
+
+.warhammer-panel__heading {
+  color: #f1e7d1;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
 .warhammer-profile-tabs {
   margin: 0 0 0.55rem !important;
   overflow-x: auto;

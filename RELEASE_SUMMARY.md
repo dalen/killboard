@@ -470,7 +470,7 @@ The Equipment discovery and comparison hub is queued as a separate future featur
 
 ## Current local candidates — 2026-11-29
 
-- **KC-029 Storylines Reset Filters:** local verification passed with 9 default records, 2 Greenskin matches, immediate reset to all 9 records, correct disabled state, and desktop/tablet/phone layouts. No deployment recorded yet.
+- **KC-029 Storylines Reset Filters:** deployed to Dalen's `main` in `e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f`; GitHub Actions Build and Deploy run [46308467502](https://github.com/dalen/killboard/actions/runs/46308467502) succeeded. Production populated verification passed: 9 default records, 2 Greenskin matches, immediate reset to all 9 and disabled state; desktop/tablet/phone layouts had no browser errors or failed requests.
 - **KC-030/KC-031 Scenario reference and reusable Warhammer panel:** Garden of Morr populated reference and shared panel wrapper passed `npm test` and headless Playwright for responsive layouts, data, timezone URL state, navigation/history, and zoom-equivalent render scales. This is a separate candidate; do not combine it with the Storylines feature commit.
 - Keep `src/pages/RankedLeaderboard.tsx`, Gear Preview, its rollback procedure, and all 29 untracked texture files out of release staging.
 

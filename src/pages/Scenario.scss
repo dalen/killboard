@@ -1,7 +1,153 @@
+@use '../components/global/WarhammerProfileStyles';
+
 .scenario-time-zone-select {
   margin-left: 0.35rem;
   max-width: 100%;
   vertical-align: middle;
+}
+
+.scenario-match-header {
+  align-items: center;
+  display: grid;
+  gap: 1rem 1.25rem;
+  grid-template-columns: minmax(14rem, 1fr) minmax(20rem, 1.15fr);
+  margin: 0 0 0.4rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.scenario-match-results {
+  min-width: 0;
+}
+
+.scenario-match-header > .warhammer-panel__header {
+  grid-column: 1;
+}
+
+.scenario-match-name {
+  color: #f1e7d1;
+  font-family: var(--font-family-secondary, Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.55rem;
+}
+
+.scenario-match-facts {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin: 0;
+}
+
+.scenario-match-facts > div {
+  min-width: 0;
+}
+
+.scenario-match-facts dt {
+  color: #d8b354;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.scenario-match-facts dd {
+  color: #e7e1d6;
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+.scenario-match-time-zone {
+  flex: 0 1 11rem;
+}
+
+.scenario-match-time-zone .warhammer-form-field {
+  margin-bottom: 0;
+}
+
+.scenario-match-time-zone .warhammer-form-label {
+  font-size: 0.65rem;
+  margin-bottom: 0.15rem;
+}
+
+.scenario-match-time-zone .warhammer-select-trigger {
+  min-height: 2rem;
+}
+
+.scenario-match-results {
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scenario-result-card {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  border-left: 3px solid currentColor;
+  display: flex;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+}
+
+.scenario-result-card--order {
+  color: #3298dc;
+}
+
+.scenario-result-card--destruction {
+  color: #f14668;
+}
+
+.scenario-result-card > img:first-child {
+  flex: 0 0 42px;
+  height: 42px;
+  object-fit: contain;
+  width: 42px;
+}
+
+.scenario-result-card > div {
+  display: grid;
+  min-width: 0;
+}
+
+.scenario-result-realm {
+  color: #e4ded4;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.scenario-result-card .scenario-score-order,
+.scenario-result-card .scenario-score-destruction {
+  font-size: 1.4rem;
+  line-height: 1.05;
+}
+
+.scenario-result-card .scenario-most-kills {
+  font-size: 0.68rem;
+  margin: 0;
+}
+
+.scenario-surrender-mark {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.scenario-detail-tabs {
+  margin-bottom: 0.45rem !important;
+}
+
+.scenario-scoreboard-panel {
+  min-width: 0;
+  padding: 0.55rem;
+}
+
+.scenario-result-card--order .scenario-score-order {
+  color: #3298dc;
+}
+
+.scenario-result-card--destruction .scenario-score-destruction {
+  color: #f14668;
 }
 
 .scenario-time-zone-select select {
@@ -21,6 +167,14 @@
 }
 
 @media screen and (max-width: 768px) {
+  .scenario-match-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scenario-match-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .scenario-breadcrumb ul {
     flex-wrap: wrap;
   }
@@ -62,5 +216,29 @@
   .scenario-match-leaders > .columns {
     margin-left: 0;
     margin-right: 0;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .scenario-match-header {
+    gap: 0.75rem;
+    padding: 0.55rem;
+  }
+
+  .scenario-match-name {
+    font-size: 1.2rem;
+  }
+
+  .scenario-match-facts {
+    gap: 0.35rem 0.65rem;
+  }
+
+  .scenario-match-results {
+    gap: 0.35rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scenario-result-card {
+    padding: 0.35rem 0.45rem;
   }
 }

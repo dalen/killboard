@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-29",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "74197d7",
-    "primaryWorktreeHead": "74197d7",
-    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main at 74197d7 with local KC-029 and KC-030/KC-031 release candidates. Routine verified Killboard batches are authorized for deployment without another prompt. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
+    "deployedMain": "e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f",
+    "primaryWorktreeHead": "e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f",
+    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is synchronized with deployed main at e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f. KC-030/KC-031 Scenario reference candidate is local. Routine verified Killboard batches are authorized for deployment without another prompt. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -423,7 +423,7 @@
       "id": "KC-029",
       "category": "Reset Filters",
       "priority": "P1",
-      "status": "Implemented — Awaiting Verification",
+      "status": "Verified and Complete",
       "title": "Close the site-wide Reset Filters audit",
       "dependencies": [
         "KC-006"
@@ -433,8 +433,8 @@
         "Every new filterable route includes the shared Reset Filters action.",
         "Retired Ranked work is excluded from this route audit and from the actionable completion denominator."
       ],
-      "evidence": "Completed the non-Ranked route audit. Added the shared immediate Reset Filters action to the Storylines catalogue search. Local populated Playwright: 9 storyline cards by default, Greenskin search returned 2, reset restored 9 and disabled again at desktop (1440), tablet (768) and phone (390); no browser errors, failed requests or horizontal overflow. npm test and git diff --check passed. Production verification remains pending; routine verified Killboard releases are authorized without another prompt.",
-      "nextAction": "Ship KC-029 in its own small release and verify production, then finish the KC-030/KC-031 Scenario reference batch.",
+      "evidence": "Completed the non-Ranked route audit. Added the shared immediate Reset Filters action to the Storylines catalogue search. Local populated Playwright: 9 storyline cards by default, Greenskin search returned 2, reset restored 9 and disabled again at desktop (1440), tablet (768) and phone (390); no browser errors, failed requests or horizontal overflow. npm test and git diff --check passed. Deployed separately in e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f; GitHub Actions Build and Deploy run 46308467502 succeeded. Production Playwright confirmed the same 9 → 2 → 9 search/reset behavior and responsive layouts with no browser errors or failed requests.",
+      "nextAction": "Continue with the KC-030/KC-031 Scenario visual reference and reusable Warhammer panel candidate.",
       "routeAudit": [
         {
           "route": "/scenarios and character/guild/scenario scenario tabs",
@@ -470,7 +470,7 @@
         },
         {
           "route": "/storylines",
-          "result": "Local catalogue search is a filter. Shared Reset Filters added in this KC-029 candidate; clears immediately."
+          "result": "Shared Reset Filters clears the catalogue search immediately; deployed and production-verified in e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f."
         },
         {
           "route": "/search/:query and /search/guild/:query",
@@ -1173,8 +1173,8 @@
   "workloadTotals": {
     "requirements": 75,
     "actionable": 74,
-    "verifiedComplete": 29,
-    "completionPercent": 39.2,
+    "verifiedComplete": 30,
+    "completionPercent": 40.5,
     "retiredOutOfScope": 1
   }
 }

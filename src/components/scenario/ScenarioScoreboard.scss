@@ -1,17 +1,14 @@
 .scenario-team-composition__side {
-  background: rgba(20, 22, 25, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0.35rem;
   height: 100%;
-  padding: 0.75rem;
+  padding: 0.65rem;
 }
 
 .scenario-team-composition__side--0 {
-  border-top: 2px solid #3298dc;
+  box-shadow: inset 2px 0 #3298dc;
 }
 
 .scenario-team-composition__side--1 {
-  border-top: 2px solid #f14668;
+  box-shadow: inset -2px 0 #f14668;
 }
 
 .scenario-team-composition__careers {
@@ -65,23 +62,20 @@
 }
 
 .scenario-match-leaders__card {
-  background: rgba(20, 22, 25, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0.35rem;
   height: 100%;
-  padding: 0.75rem;
+  padding: 0.65rem;
 }
 
 .scenario-match-leaders__card--order {
-  border: 2px solid rgba(50, 152, 220, 0.9);
+  box-shadow: inset 2px 0 rgba(50, 152, 220, 0.9);
 }
 
 .scenario-match-leaders__card--destruction {
-  border: 2px solid rgba(241, 70, 104, 0.9);
+  box-shadow: inset 2px 0 rgba(241, 70, 104, 0.9);
 }
 
 .scenario-match-leaders__card--mixed {
-  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 2px 0 rgba(255, 255, 255, 0.55);
 }
 
 .scenario-match-leaders__names {

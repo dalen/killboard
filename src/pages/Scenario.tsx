@@ -10,6 +10,8 @@ import { ScenarioKills } from '@/components/scenario/ScenarioKills';
 import { ScenarioScoreboard } from '@/components/scenario/ScenarioScoreboard';
 import { ScenarioHeatmap } from '@/components/scenario/ScenarioHeatmap';
 import { ScenarioSkirmishes } from '@/components/scenario/ScenarioSkirmishes';
+import { WarhammerSelect } from '@/components/global/WarhammerFormControls';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import type { ReactElement } from 'react';
 import type { GetScenarioInfoQuery } from '@/__generated__/graphql';
 import './Scenario.scss';
@@ -160,155 +162,112 @@ export const Scenario = ({
           </li>
         </ul>
       </nav>
-      <div className="card mb-5">
-        <div className="card-content">
-          <div className="columns">
-            <div className="column is-4">
-              <p className="is-size-4">
-                <strong>{scenario.scenario.name}</strong>
-              </p>
-              <p>
-                <strong>{t('pages:scenarioPage.date')}: </strong>
-                {formatKillTime(startDate, timeZoneMode, 'date')}
-              </p>
-              <p>
-                <strong>{t('pages:scenarioPage.time')}: </strong>
-                {formatKillTime(startDate, timeZoneMode, 'time')}{' '}
-                <span className="select is-small scenario-time-zone-select">
-                  <select
-                    aria-label={t('components:killsFilters.timeZone')}
-                    value={timeZoneMode}
-                    onChange={(event) => {
-                      const nextSearchParams = new URLSearchParams(searchParams);
-                      if (event.target.value === 'local') {
-                        nextSearchParams.set('timeZone', 'local');
-                      } else {
-                        nextSearchParams.delete('timeZone');
-                      }
-                      setSearchParams(nextSearchParams, { replace: true });
-                    }}
-                  >
-                    <option value="altdorf">
-                      {t('components:killsFilters.altdorfTime')}
-                    </option>
-                    <option value="local">
-                      {t('components:killsFilters.computerTime')}
-                    </option>
-                  </select>
-                </span>
-              </p>
-              <p>
-                <strong>{t('pages:scenarioPage.duration')}: </strong>
-                {duration}
-              </p>
-              <p>
-                <strong>{t('pages:scenarioPage.type')}: </strong>
-                {ScenarioQueueTypes[scenario.queueType]}
-              </p>
-              <p>
-                <strong>{t('pages:scenarioPage.tier')}: </strong>
-                {scenario.tier}
-              </p>
+      <WarhammerPanel
+        className="scenario-match-header"
+        aria-label={scenario.scenario.name}
+        heading={scenario.scenario.name}
+        headingLevel="h1"
+        headingClassName="scenario-match-name"
+        headingContent={(
+          <dl className="scenario-match-facts">
+            <div>
+              <dt>{t('pages:scenarioPage.date')}</dt>
+              <dd>{formatKillTime(startDate, timeZoneMode, 'date')}</dd>
             </div>
-            <div className="column is-2 has-text-centered">
-              <p>
-                <img
-                  src="/images/icons/scenario/order.png"
-                  width={55}
-                  height={55}
-                  alt={t('pages:scenarioPage.order') ?? ''}
-                />
-              </p>
-              <p
-                className="is-size-4 scenario-score-order"
-                title={t('pages:scenarioPage.order') ?? ''}
-              >
-                {scenario.points?.[0]}
-              </p>
-              <p className="is-size-7 scenario-most-kills scenario-most-kills--order">
-                {t('components:scenarioScoreboard.mostKills')}: <strong>{mostKillsByTeam[0]}</strong>
-              </p>
-              {scenario.wasSurrender &&
-              scenario.points[1] > scenario.points[0] ? (
-                <img
-                  src="/images/icons/scenario/surrender.png"
-                  width={40}
-                  height={40}
-                  title={t('pages:scenarioPage.surrender') ?? ''}
-                  alt={t('pages:scenarioPage.surrender') ?? ''}
-                />
-              ) : (
-                <div
-                  style={{
-                    display: 'inline-block',
-                    height: '40px',
-                    width: '40px',
+            <div>
+              <dt>{t('pages:scenarioPage.time')}</dt>
+              <dd>{formatKillTime(startDate, timeZoneMode, 'time')}</dd>
+            </div>
+            <div className="scenario-match-time-zone">
+              <dt className="is-sr-only">{t('components:killsFilters.timeZone')}</dt>
+              <dd>
+                <WarhammerSelect
+                  id="scenario-time-zone"
+                  label={t('components:killsFilters.timeZone') ?? ''}
+                  value={timeZoneMode}
+                  options={[
+                    { value: 'altdorf', label: t('components:killsFilters.altdorfTime') ?? '' },
+                    { value: 'local', label: t('components:killsFilters.computerTime') ?? '' },
+                  ]}
+                  onChange={(value) => {
+                    const nextSearchParams = new URLSearchParams(searchParams);
+                    if (value === 'local') nextSearchParams.set('timeZone', 'local');
+                    else nextSearchParams.delete('timeZone');
+                    setSearchParams(nextSearchParams, { replace: true });
                   }}
                 />
-              )}
+              </dd>
             </div>
-            <div className="column is-2 has-text-centered">
-              <p>
-                <img
-                  src="/images/icons/scenario/destruction.png"
-                  width={55}
-                  height={55}
-                  alt={t('pages:scenarioPage.destruction') ?? ''}
-                />
-              </p>
-              <p
-                className="is-size-4 scenario-score-destruction"
-                title={t('pages:scenarioPage.destruction') ?? ''}
-              >
-                {scenario.points?.[1]}
-              </p>
-              <p className="is-size-7 scenario-most-kills scenario-most-kills--destruction">
-                {t('components:scenarioScoreboard.mostKills')}: <strong>{mostKillsByTeam[1]}</strong>
-              </p>
-              {scenario.wasSurrender &&
-              scenario.points[0] > scenario.points[1] ? (
-                <img
-                  src="/images/icons/scenario/surrender.png"
-                  width={40}
-                  height={40}
-                  title="Surrender"
-                  alt="Surrender"
-                />
-              ) : (
-                <div
-                  style={{
-                    display: 'inline-block',
-                    height: '40px',
-                    width: '40px',
-                  }}
-                />
-              )}
+            <div>
+              <dt>{t('pages:scenarioPage.duration')}</dt>
+              <dd>{duration}</dd>
             </div>
+            <div>
+              <dt>{t('pages:scenarioPage.type')}</dt>
+              <dd>{ScenarioQueueTypes[scenario.queueType]}</dd>
+            </div>
+            <div>
+              <dt>{t('pages:scenarioPage.tier')}</dt>
+              <dd>{scenario.tier}</dd>
+            </div>
+          </dl>
+        )}
+      >
+        <div className="scenario-match-results" role="group" aria-label={t('pages:scenarioPage.score') ?? 'Scenario score'}>
+          <div className="scenario-result-card scenario-result-card--order">
+            <img src="/images/icons/scenario/order.png" width={42} height={42} alt="" />
+            <div>
+              <span className="scenario-result-realm">{t('pages:scenarioPage.order')}</span>
+              <strong className="scenario-score-order">{scenario.points?.[0]}</strong>
+              <span className="scenario-most-kills scenario-most-kills--order">
+                {t('components:scenarioScoreboard.mostKills')}: {mostKillsByTeam[0]}
+              </span>
+            </div>
+            {scenario.wasSurrender && scenario.points[1] > scenario.points[0] && (
+              <img className="scenario-surrender-mark" src="/images/icons/scenario/surrender.png" width={28} height={28} title={t('pages:scenarioPage.surrender') ?? ''} alt={t('pages:scenarioPage.surrender') ?? ''} />
+            )}
+          </div>
+          <div className="scenario-result-card scenario-result-card--destruction">
+            <img src="/images/icons/scenario/destruction.png" width={42} height={42} alt="" />
+            <div>
+              <span className="scenario-result-realm">{t('pages:scenarioPage.destruction')}</span>
+              <strong className="scenario-score-destruction">{scenario.points?.[1]}</strong>
+              <span className="scenario-most-kills scenario-most-kills--destruction">
+                {t('components:scenarioScoreboard.mostKills')}: {mostKillsByTeam[1]}
+              </span>
+            </div>
+            {scenario.wasSurrender && scenario.points[0] > scenario.points[1] && (
+              <img className="scenario-surrender-mark" src="/images/icons/scenario/surrender.png" width={28} height={28} title={t('pages:scenarioPage.surrender') ?? ''} alt={t('pages:scenarioPage.surrender') ?? ''} />
+            )}
           </div>
         </div>
-      </div>
-      <div className="tabs scenario-detail-tabs">
+      </WarhammerPanel>
+      <nav className="tabs is-boxed warhammer-profile-tabs scenario-detail-tabs" aria-label={t('common:scenarioNavigation') ?? t('common:scenarios')}>
+        <ul>
         <li className={tab === 'scoreboard' ? 'is-active' : ''}>
-          <Link to={`/scenario/${id}`}>
-            {t('pages:scenarioPage.scoreboard')}
+          <Link to={`/scenario/${id}`} aria-current={tab === 'scoreboard' ? 'page' : undefined}>
+            <span className="warhammer-tab-label">{t('pages:scenarioPage.scoreboard')}</span>
           </Link>
         </li>
         <li className={tab === 'kills' ? 'is-active' : ''}>
-          <Link to={`/scenario/${id}/kills`}>
-            {t('pages:scenarioPage.kills')}
+          <Link to={`/scenario/${id}/kills`} aria-current={tab === 'kills' ? 'page' : undefined}>
+            <span className="warhammer-tab-label">{t('pages:scenarioPage.kills')}</span>
           </Link>
         </li>
         <li className={tab === 'skirmishes' ? 'is-active' : ''}>
-          <Link to={`/scenario/${id}/skirmishes`}>
-            {t('pages:scenarioPage.skirmishes')}
+          <Link to={`/scenario/${id}/skirmishes`} aria-current={tab === 'skirmishes' ? 'page' : undefined}>
+            <span className="warhammer-tab-label">{t('pages:scenarioPage.skirmishes')}</span>
           </Link>
         </li>
         <li className={tab === 'map' ? 'is-active' : ''}>
-          <Link to={`/scenario/${id}/map`}>{t('pages:scenarioPage.map')}</Link>
+          <Link to={`/scenario/${id}/map`} aria-current={tab === 'map' ? 'page' : undefined}><span className="warhammer-tab-label">{t('pages:scenarioPage.map')}</span></Link>
         </li>
-      </div>
+        </ul>
+      </nav>
       {tab === 'scoreboard' && (
-        <ScenarioScoreboard entries={scenario.scoreboardEntries} />
+        <WarhammerPanel className="scenario-scoreboard-panel" aria-label={t('pages:scenarioPage.scoreboard')}>
+          <ScenarioScoreboard entries={scenario.scoreboardEntries} />
+        </WarhammerPanel>
       )}
       {tab === 'kills' && <ScenarioKills id={id || ''} />}
       {tab === 'skirmishes' && <ScenarioSkirmishes id={id || ''} />}
