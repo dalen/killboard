@@ -2783,6 +2783,8 @@ export type QuestFilterInput = {
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<QuestFilterInput>>;
   raceRestriction?: InputMaybe<RaceMaskOperationFilterInput>;
+  /** Realm of the NPCs that give the quest; NEUTRAL if none do or they are of more than one realm */
+  realm?: InputMaybe<RealmsOperationFilterInput>;
   /** Repeat time for the quest if repeatableType is not None */
   repeatableTime?: InputMaybe<DurationOperationFilterInput>;
   repeatableType?: InputMaybe<QuestRepeatableTypeOperationFilterInput>;
@@ -3243,6 +3245,12 @@ export type ScenarioScoreboardEntry = {
   medals: Scalars['UnsignedInt']['output'];
   /** Objective Score */
   objectiveScore: Scalars['UnsignedInt']['output'];
+  /** The scenario-local queued group identifier, shared by recorded members across both teams. */
+  premadeGroup?: Maybe<Scalars['UnsignedByte']['output']>;
+  /** Players from this queued group recorded in the scenario; 1 indicates a solo queue. */
+  premadeSize?: Maybe<Scalars['UnsignedByte']['output']>;
+  /** The scenario-local warband identifier when multiple recorded groups belong to that warband. */
+  premadeWarband?: Maybe<Scalars['UnsignedByte']['output']>;
   /** Damage Prevented */
   protection: Scalars['UnsignedInt']['output'];
   /** Protection of others */
@@ -3272,6 +3280,8 @@ export type ScenarioScoreboardEntryFilterInput = {
   /** If the entry is on the winning team */
   isWinner?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<ScenarioScoreboardEntryFilterInput>>;
+  /** Players from this queued group recorded in the scenario; 1 indicates a solo queue. */
+  premadeSize?: InputMaybe<UnsignedByteOperationFilterInput>;
 };
 
 export enum ScenarioType {

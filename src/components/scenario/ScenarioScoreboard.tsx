@@ -17,6 +17,9 @@ export const ScenarioScoreboard = ({
   const { items, requestSort, sortConfig } = useSortableData(entries);
   const { t } = useTranslation(['components', 'enums', 'pages']);
   const quitterCount = entries.filter((entry) => entry.quitter).length;
+  const hasQueueGroupData = entries.some(
+    (entry) => entry.premadeSize != null || entry.premadeGroup != null,
+  );
   const tankCareers = new Set<Career>([
     Career.BlackGuard, Career.BlackOrc, Career.Chosen, Career.IronBreaker,
     Career.KnightOfTheBlazingSun, Career.SwordMaster,
@@ -140,6 +143,11 @@ export const ScenarioScoreboard = ({
         {t('components:scenarioScoreboard.quittersSummary', {
           count: quitterCount,
         })}
+      </p>
+      <p className="has-text-grey is-size-7 mb-2" role="note">
+        {hasQueueGroupData
+          ? t('components:scenarioScoreboard.queueGroupNote')
+          : t('components:scenarioScoreboard.queueGroupUnavailableNote')}
       </p>
       <section
         className="scenario-team-composition mb-4"
@@ -372,6 +380,42 @@ export const ScenarioScoreboard = ({
                     {t('components:scenarioScoreboard.quitter')}
                   </span>
                 )}
+                <div className="scenario-scoreboard__queue-groups" aria-label={t('components:scenarioScoreboard.queueGroupDetails')}>
+                  {entry.premadeGroup != null && (
+                    <span className="scenario-scoreboard__queue-label" title={t('components:scenarioScoreboard.queueGroupTitle')}>
+                      {t('components:scenarioScoreboard.queueGroup', {
+                        group: entry.premadeGroup,
+                      })}
+                      {entry.premadeSize != null && (
+                        <> · {t('components:scenarioScoreboard.queuePlayerCount', { count: entry.premadeSize })}</>
+                      )}
+                    </span>
+                  )}
+                  {entry.premadeGroup == null && entry.premadeSize === 1 && (
+                    <span className="scenario-scoreboard__queue-label scenario-scoreboard__queue-label--solo" title={t('components:scenarioScoreboard.queueSoloTitle')}>
+                      {t('components:scenarioScoreboard.queueSolo')}
+                    </span>
+                  )}
+                  {entry.premadeGroup == null && entry.premadeSize != null && entry.premadeSize > 1 && (
+                    <span className="scenario-scoreboard__queue-label" title={t('components:scenarioScoreboard.queueGroupTitle')}>
+                      {t('components:scenarioScoreboard.queuePlayerCount', {
+                        count: entry.premadeSize,
+                      })}
+                    </span>
+                  )}
+                  {entry.premadeGroup == null && entry.premadeSize == null && (
+                    <span className="scenario-scoreboard__queue-label scenario-scoreboard__queue-label--unknown" title={t('components:scenarioScoreboard.queueGroupUnavailableTitle')}>
+                      {t('components:scenarioScoreboard.queueGroupUnavailable')}
+                    </span>
+                  )}
+                  {entry.premadeWarband != null && (
+                    <span className="scenario-scoreboard__queue-label scenario-scoreboard__queue-label--warband" title={t('components:scenarioScoreboard.queueWarbandTitle')}>
+                      {t('components:scenarioScoreboard.queueWarband', {
+                        warband: entry.premadeWarband,
+                      })}
+                    </span>
+                  )}
+                </div>
               </td>
               <td>
                 {entry.guild && (

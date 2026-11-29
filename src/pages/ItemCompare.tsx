@@ -8,32 +8,6 @@ import { EquipSlot, type ItemFilterInput, type Query, type Stat } from '@/__gene
 import type { ReactElement, ReactNode } from 'react';
 import './ItemCompare.scss';
 
-const ITEM_COMPARE_FIELDS = `
-  id
-  name
-  iconUrl
-  type
-  slot
-  careerRestriction
-  raceRestriction
-  rarity
-  itemLevel
-  levelRequirement
-  renownRankRequirement
-  armor
-  dps
-  speed
-  talismanSlots
-  stats {
-    stat
-    value
-    percentage
-  }
-  itemSet {
-    name
-  }
-`;
-
 const ITEM_COMPARE_SEARCH = gql`
   query ItemCompareSearch($where: ItemFilterInput!, $first: Int!) {
     items(where: $where, first: $first) {
@@ -54,7 +28,29 @@ const ITEM_COMPARE_QUERY = gql`
   query ItemCompareItems($ids: [ID!]!) {
     items(where: { id: { in: $ids } }, first: 2) {
       nodes {
-        ${ITEM_COMPARE_FIELDS}
+        id
+        name
+        iconUrl
+        type
+        slot
+        careerRestriction
+        raceRestriction
+        rarity
+        itemLevel
+        levelRequirement
+        renownRankRequirement
+        armor
+        dps
+        speed
+        talismanSlots
+        stats {
+          stat
+          value
+          percentage
+        }
+        itemSet {
+          name
+        }
       }
     }
   }

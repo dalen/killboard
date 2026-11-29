@@ -34,6 +34,9 @@ export const SCENARIO_SCOREBOARD_FRAGMENT = gql`
       }
     }
     team
+    premadeGroup
+    premadeSize
+    premadeWarband
     level
     renownRank
     quitter

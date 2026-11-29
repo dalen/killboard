@@ -1,14 +1,15 @@
-# Current release candidate — Equipment set comparison and concise character rows
+# Latest release — Equipment set comparison and mixed loadouts
 
-Status: deployed to Dalen `main` in `5c4850d4c2419bb796fcd254579f7585e7e293f0` (`feat: compare career armor sets`). GitHub Actions Build and Deploy run [46214814427](https://github.com/dalen/killboard/actions/runs/46214814427) succeeded. Focused production verification passed.
+Status: deployed to Dalen `main` in `31cec37b8834231313d5fbc12dd6c0e1c029ad23` (`feat: compare mixed equipment loadouts`). GitHub Actions Build and Deploy run [46216257627](https://github.com/dalen/killboard/actions/runs/46216257627) succeeded. Focused production verification passed. The Phase 2 feature commit is `5c4850d4c2419bb796fcd254579f7585e7e293f0`.
 
 ## Included
 
 - Equipment Phase 2: career-specific armor-set discovery from bounded catalogue item IDs and current set membership; compact familiar set names sorted by minimum level; compare set pieces, rank/renown requirements, combined equipment statistics, numerical gains/losses, active numerical set thresholds, conditional effects, and catalogue/API coverage differences. Existing `/items` and `/item-compare` routes remain unchanged. Character profile identity tab displays `Armory` and retains `/character/:id/armory`.
+- Equipment Phase 3a: URL-backed per-slot compatible piece selection across the two compared sets, including unequipped slots; recalculate combined statistics and active numerical set thresholds from each loadout; list conditional effects and disclose unequal slot coverage.
 - Recent character Kills and Deaths: remove the redundant Order/Destruction word tags beside character names; keep career icons, character links, guild links and level/renown details.
 - Gear Preview rollback record and permanent release rules; current deployed Gear Preview code, route, assets and dependencies are unchanged.
 
-Files: `AGENTS.md`, `CONTINUOUS_IMPROVEMENT.md`, `GEAR_PREVIEW_ROLLBACK.md`, `RELEASE_SUMMARY.md`, `src/components/character/CharacterArmory.tsx`, `src/components/global/WarhammerFormControls.tsx`, `src/components/kill/KillsListTable.tsx`, `src/components/item/EquipmentSets.tsx`, `src/components/item/EquipmentSets.scss`, `src/components/item/equipmentStats.ts`, `src/data/armorSetCatalogue.json`, `src/i18n/en/common.json`, `src/i18n/en/pages.json`, `src/pages/Items.tsx`, and `src/style.scss`.
+Phase 2 files: `AGENTS.md`, `CONTINUOUS_IMPROVEMENT.md`, `GEAR_PREVIEW_ROLLBACK.md`, `RELEASE_SUMMARY.md`, `src/components/character/CharacterArmory.tsx`, `src/components/global/WarhammerFormControls.tsx`, `src/components/kill/KillsListTable.tsx`, `src/components/item/EquipmentSets.tsx`, `src/components/item/EquipmentSets.scss`, `src/components/item/equipmentStats.ts`, `src/data/armorSetCatalogue.json`, `src/i18n/en/common.json`, `src/i18n/en/pages.json`, `src/pages/Items.tsx`, and `src/style.scss`. Phase 3a files: `CONTINUOUS_IMPROVEMENT.md`, `RELEASE_SUMMARY.md`, `src/components/item/EquipmentSets.scss`, `src/components/item/EquipmentSets.tsx`, and `src/i18n/en/pages.json`.
 
 ## Excluded and preserved
 
@@ -26,47 +27,20 @@ Files: `AGENTS.md`, `CONTINUOUS_IMPROVEMENT.md`, `GEAR_PREVIEW_ROLLBACK.md`, `RE
 - `git diff --check` passed. `npm audit --omit=dev` passed with zero production vulnerabilities. Full `npm audit` still reports the documented moderate development-only minimatch alert #175; the suggested Codegen downgrade is a major change and was not applied.
 - Production Equipment loaded 36 level-ordered choices. Headless Chromium selected Carnage and Hunter and confirmed URL state, six set pieces, eight combined-stat rows, and active set bonuses.
 - Production `/character/2986096` showed 25 populated character Kills rows with no redundant realm tags. Both routes had no horizontal overflow at 1440×1000, 768×1024, and 390×844.
+- Phase 3a production loaded Carnage (level 5) and Hunter (level 8), three confirmed items each, eight combined-stat rows and four active thresholds. Swapping the first loadout's body item to Hunter's Flamerobe persisted `loadoutA_BODY=2646`, changed displayed differences and correctly reduced active thresholds to three. Production had no page errors or desktop overflow; local desktop/tablet/phone checks passed. Screenshot: `%TEMP%\\equipment-phase3-production-swapped.png`.
 - Direct deep routes rendered through the existing static-host SPA fallback. No missing asset, API, or application errors occurred; the browser closed after verification.
 - The MYP source index differs from current membership for some sets; partial counts and mismatches are labelled in the comparison. This remains a known catalogue coverage limitation.
 
 ## Change totals
 
-- Feature commit `5c4850d`: 15 files, 1,242 insertions, 163 deletions.
+- Phase 2 feature commit `5c4850d`: 15 files, 1,242 insertions, 163 deletions.
+- Phase 3a commit `31cec37`: 5 files, 157 insertions, 60 deletions.
 - Included Equipment set discovery/comparison, shared gear-stat aggregation, concise character Kills/Deaths realm labels, rollback documentation, release rules, and the release/queue checkpoint.
 - No dependencies or Gear Preview runtime files changed. The authorized Gear Preview remains in the deployed baseline. The unfinished `InstanceRun.tsx` edit and 29 untracked texture extracts remain excluded.
 
-## Next local batch — Equipment Phase 3a mixed loadouts (not deployed)
+## Next queue
 
-Status: implemented and verified locally on `codex/equipment-phase2-main-release`. No commit, push or deployment has been made for this batch.
-
-- Added URL-backed per-slot choices between compatible pieces from the two selected armor sets. Players can also unequip a slot; Reset Filters clears the compared sets and all loadout overrides while preserving the selected career.
-- Combined statistics and active numeric set thresholds now reflect the chosen pieces. Conditional effects remain listed, item requirements remain visible, and the comparison warns when the two loadouts cover different slots or piece counts.
-- Fixed source-index labeling so a selected piece from either chosen set is recognized as catalogued for that career. Singular and plural set-piece counts render correctly.
-- Populated Bright Wizard Carnage/Hunter rendering confirmed a body swap changes active thresholds from four to three, persists in the URL, and recalculates displayed totals. Unequipping shows the coverage warning. Keyboard dropdown opening and dismissal passed.
-- Desktop, tablet and phone checks passed without horizontal page overflow. Screenshots: `%TEMP%\equipment-phase3-mixed-{desktop,tablet,phone}.png`.
-- `npm test` and `git diff --check` passed. Existing build/lint warnings remain nonblocking. Preserve partial `src/pages/InstanceRun.tsx`, the 29 untracked texture files and all Gear Preview work.
-
----
-
-# Deployed baseline — Gear Preview developer preview
-
-The authorized preview was merged into Dalen `main` and deployed in `ea49b36993b04bad1df97655a1ebbefe3f28e2ad` (2026-11-28). It is part of the production baseline and is not part of this release's changes. Its pre-deployment main commit is `429aebab3e96af75ec9bb3d3f9d8826d8822bc16`. The feature commits are `33ca5eee5277619ad06832f64915a0450d32046b`, `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`, `ec5456cb599c97e7b1fec1b5e4d938f6ebe56930`, and `81018d466c34856e099fb52bf606d7cb3eb958e0`, in chronological order. Selective rollback, shared asset preservation and route-only emergency disable steps are maintained in `GEAR_PREVIEW_ROLLBACK.md`; no disable or rollback is being performed.
-
----
-# Historical checkpoint — Equipment discovery Phase 1
-
-Status: Phase 1 completed and deployed in 429aebab3e96af75ec9bb3d3f9d8826d8822bc16; details are in its deployed release record. The Database menu now links to `/equipment` as Equipment, grouped career choices expose all 24 existing icons, and career selection is URL-backed. Career-compatible browsing reuses the existing item query and shared Warhammer form controls; individual comparison stays at `/item-compare`, and `/items` remains intact. Bright Wizard plus Helm filtering returned 25 populated records and persisted across refresh/back navigation. Headless checks at 1440×1000, 768×1024 and 390×844 had no client errors or horizontal overflow.
-
-Review of the existing item detail query, `ItemSet` membership/bonus relations, character gear-stat aggregation, and the compact MYP armor-set catalogue found a bounded path for set discovery and comparison. A production check matched all 24 career-specific item IDs in one catalogue row to their recorded career restrictions and item sets. Phase 2 can query only selected career/set item IDs and then fetch the two selected sets' pieces and bonus relations; it does not require downloading the item database. The source catalogue is dated, so completeness must be validated and missing pieces disclosed before release. Phase 3 remains mixed/custom loadout comparison and supported acquisition refinements. API requests and existing limitations are consolidated in [DALEN_API_REQUESTS.md](DALEN_API_REQUESTS.md); no upstream schema re-investigation or dependency changes were made.
-
-**Included in this candidate:** `src/App.tsx`, `src/components/global/MainNav.tsx`, `src/i18n/en/pages.json`, `src/pages/Items.tsx`, `src/pages/Equipment.scss`, `CONTINUOUS_IMPROVEMENT.md`, `RELEASE_SUMMARY.md`, and `DALEN_API_REQUESTS.md`.
-
-Candidate diff: 8 files, 450 insertions and 115 deletions, excluding the unrelated Instance Run edit and 29 Dressing Room textures.
-
-**Excluded and preserved:** the partial `src/pages/InstanceRun.tsx` work, all 29 untracked `public/gear-preview/ui/` textures, and the separate Dressing Room checkout/feature. No files were staged, committed, pushed, or deployed. No dependency files changed.
-
-**Release checks:** the isolated candidate `npm test` passed after temporarily using the checked-in `InstanceRun.tsx`; the exact unfinished local file was restored afterward. The unisolated command fails only on four existing unused-variable/import lint errors in that excluded partial file. Focused Oxlint on the changed application files passed. Production Vite build and TypeScript passed. `npm audit --omit=dev` found zero vulnerabilities; full `npm audit` reports the already documented moderate development-only `minimatch` #175 issue and proposes a breaking forced Codegen downgrade, which was not applied. `git diff --check` passed. Existing Sass deprecation and large-chunk build warnings remain.
-
+The next local batch uses production-verified scenario queue group fields in the scoreboard. It displays true scenario group IDs, observed group sizes and solo queue status; legacy data is marked unavailable. Desktop, tablet and phone rendered checks passed against a populated recent scenario, and a bounded 2025 data read confirmed the legacy null state. This batch is local and not deployed. The production/development schema comparison and queue decisions are documented in `DALEN_API_REQUESTS.md` and `CONTINUOUS_IMPROVEMENT.md`. Preserve partial `src/pages/InstanceRun.tsx`, all untracked texture files and separate Gear Preview development.
 ---
 
 # Latest deployed batch — shared debounced search
