@@ -6,6 +6,7 @@ The controls follow the client window skin definitions in `INTERFACE.MYP/interfa
 
 - `textures/EA_Shared01_32b.dds` and `textures/defaultskintextures.xml`: shared window, button, dropdown, separator, checkbox, radio, and scrollbar sprites.
 - `source/defaultframe.xml`: frame-only window nine-slice and section separator layout.
+- `ea_characterwindow/source/characterwindow.xml` defines `CharacterWindowDefaultBG` using the `Background-Metal-Fill-*` atlas regions at `(256,157)` through `(366,212)` with a `78×25` center tile. The existing `warhammer-window-fill.png` is that original center tile and now textures the expanded character window surround behind the existing golden scene and equipment slots.
 - `source/defaultbutton.xml`: horizontal three-slice button states and checkbox overlays.
 - `source/defaultcombobox.xml`: dropdown frame and arrow overlay.
 - `source/defaultscrollbar.xml`: vertical scrollbar thumb slices.

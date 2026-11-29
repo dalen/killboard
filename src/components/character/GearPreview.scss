@@ -145,9 +145,8 @@
   border-image-slice: 8 11 19 11;
   border-image-width: 18px;
   border-image-repeat: stretch;
-  background:
-    linear-gradient(135deg, rgba(47, 39, 29, 0.98), rgba(18, 17, 15, 0.98) 36%, rgba(33, 29, 24, 0.98)),
-    url('/images/bar-bg-red.jpg') center / cover;
+  background: #181715 url('/gear-preview/ui/warhammer-window-fill.png') repeat;
+  background-size: 78px 25px;
   box-shadow: inset 0 0 0 2px #171513, inset 0 0 0 3px rgba(194, 151, 77, 0.42), 0 12px 34px rgba(0, 0, 0, 0.48);
 }
 
@@ -664,7 +663,7 @@
   padding: 0.55rem;
   border: 8px solid transparent;
   border-width: 8px 11px 19px;
-  border-image-source: url('/gear-preview/ui/warhammer-window-frame.png');
+  border-image-source: url('/gear-preview/ui/default-window-frame.png');
   border-image-slice: 8 11 19 11;
   border-image-width: 8px 11px 19px;
   border-image-repeat: stretch;
@@ -731,6 +730,8 @@
   font-size: 0.92rem;
   text-transform: uppercase;
 }
+
+.gear-preview__dresser > header strong { white-space: nowrap; font-size: 0.82rem; }
 
 .gear-preview__dresser > header span { color: #8c897f; }
 
@@ -918,7 +919,61 @@
 
 .gear-preview__look-options button:hover,
 .gear-preview__look-options button:active { border-color: #968459; background: linear-gradient(rgba(28, 29, 28, 0.82), rgba(15, 16, 16, 0.9)), url('/gear-preview/ui/warhammer-window-fill.png') center / 78px 25px; }
-.gear-preview__look-options button[aria-pressed='true'] { border-color: #c0a253; color: #f1d98a; box-shadow: inset 0 0 0 1px rgba(185, 152, 73, 0.38); }
+.gear-preview__looks-panel .gear-preview__look-options button[aria-pressed='true'] { border-color: #f0c653; outline: 1px solid rgba(240, 198, 83, 0.82); outline-offset: 1px; color: #ffe38c; background-color: rgba(124, 92, 34, 0.24); box-shadow: inset 0 0 0 1px #907136, 0 0 0 1px #4a3616; }
+
+.gear-preview__dresser-fields > .button {
+  min-height: 1.6rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #6c593c;
+  border-radius: 2px;
+  color: #e4c47e;
+  background: linear-gradient(#373027, #1d1a16);
+  font: 0.66rem Georgia, 'Times New Roman', serif;
+  font-variant: small-caps;
+}
+
+.gear-preview__looks-panel > header button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.6rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid #6c593c;
+  border-radius: 2px;
+  color: #e4c47e;
+  background: linear-gradient(#373027, #1d1a16);
+  font: 0.66rem/1.15 Georgia, 'Times New Roman', serif;
+  font-variant: small-caps;
+  white-space: nowrap;
+}
+
+.gear-preview__looks-panel > header button:hover {
+  border-color: #b6924c;
+  color: #f5d984;
+  background: linear-gradient(#49402f, #292117);
+}
+
+.gear-preview__looks-panel > header button:focus-visible {
+  outline: 1px solid #f0cb68;
+  outline-offset: 2px;
+}
+
+.gear-preview__catalogue-note {
+  margin: 0.12rem 0 0.28rem;
+  padding-top: 0.22rem;
+  border-top: 1px dotted rgba(184, 169, 130, 0.24);
+  color: #aaa28f;
+  font-size: 0.61rem;
+}
+
+.gear-preview__catalogue-note > summary {
+  color: #a99d7e;
+  cursor: pointer;
+  font-size: 0.61rem;
+  list-style-position: inside;
+}
+
+.gear-preview__catalogue-note > small { display: block; padding: 0.22rem 0 0.1rem 0.6rem; line-height: 1.35; }
 
 .gear-preview__dye-apply-all { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 0.35rem; background-size: 13px 42px, auto 42px, 13px 42px; font-size: 0.58rem; line-height: 1.1; white-space: normal; }
 .gear-preview__dye-reset { white-space:normal; }
