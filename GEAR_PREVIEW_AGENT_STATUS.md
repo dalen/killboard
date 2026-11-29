@@ -1,6 +1,6 @@
 # Gear Preview Agent Status
 
-Updated 2026-11-29 17:49Z. Lead checkout: `C:\Users\Trevor\.codex\worktrees\gear-preview-tattoo-colour-2026-11-29\killboard-emissaryx`; verify HEAD against origin/codex/gear-preview before edits. Prior prototype preserved unaccepted. Maximum three owned headless hardware-WebGL sessions; each owner cleans resources.
+Updated 2026-11-29 17:51Z. Lead checkout: `C:\Users\Trevor\.codex\worktrees\gear-preview-tattoo-colour-2026-11-29\killboard-emissaryx`; verify HEAD against origin/codex/gear-preview before edits. Prior prototype preserved unaccepted. Maximum three owned headless hardware-WebGL sessions; each owner cleans resources.
 
 | Agent | Workload | Files / boundary | State and evidence required |
 |---|---|---|---|
