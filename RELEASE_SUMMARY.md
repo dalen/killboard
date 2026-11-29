@@ -6,6 +6,14 @@ Production headless Chromium rendered 25 populated quests with Order selected. R
 
 The release included only three Quest application files plus `AGENTS.md`, `CONTINUOUS_IMPROVEMENT.md` and `RELEASE_SUMMARY.md`. Gear Preview, partial Instance Run changes, the 29 untracked textures and other local work were preserved and excluded.
 
+## Next verified candidate — Scenario group-size filters
+
+Based on current `origin/main` `53e11354ac65f802ea767e669d18dcdc98ac867b`. The isolated candidate changes only `src/components/scenario/ScenarioFilters.tsx`, `src/components/global/WarhammerFormControls.scss` and `src/i18n/en/components.json`.
+
+Adds recorded group-size filters for All, Solo, Small (2–5) and Large (6+), with server-side predicates and URL-backed Reset behavior. Populated checks confirmed All 10,268, Solo 595, Small 390 and Large 40 matches; 25 rows per page. Direct URLs, refresh, history, keyboard selection, Reset and desktop/tablet/phone layouts passed. The shared control style change was checked against deployed Quests form and Reset at all three widths. `npm test` and `git diff --check` passed. No application errors or failed requests occurred; one pre-existing shared React 19 console warning remains. Screenshots: `C:\Users\Trevor\AppData\Local\Temp\scenario-group-{desktop,tablet,phone,solo}.png` and `quests-smoke-{desktop,tablet,phone}.png`.
+
+Status: verified, local and awaiting its own release approval. It is separate from the deployed Quests batch.
+
 ## Previous deployed release — Kills activity filters and Reset Filters
 
 Deployed in feature commit `44725fd72fc538171249e062083835826f63189d` (`feat: add Kills activity filters and reset controls`) after the separately committed Gear Preview rollback-ledger update `1d400ba`. Build and Deploy run [46280212829](https://github.com/dalen/killboard/actions/runs/46280212829) succeeded.

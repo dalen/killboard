@@ -16,13 +16,13 @@
   display: grid;
   gap: 0.65rem 0.8rem;
   grid-template-columns:
-    minmax(8.5rem, 1.2fr) minmax(7rem, 0.8fr) minmax(9rem, 1fr)
-    auto;
+    minmax(8.5rem, 1.1fr) minmax(7rem, 0.8fr) minmax(8.5rem, 1fr)
+    minmax(9rem, 1fr) auto;
 
   &.is-custom-date-range {
     grid-template-columns:
-      minmax(8.5rem, 1.1fr) minmax(7rem, 0.8fr) minmax(8.5rem, 1fr)
-      repeat(2, minmax(9rem, 1.1fr)) auto;
+      minmax(8rem, 1fr) minmax(7rem, 0.8fr) minmax(8rem, 1fr)
+      minmax(8rem, 1fr) repeat(2, minmax(8.5rem, 1.05fr)) auto;
   }
 }
 
@@ -383,6 +383,11 @@
   }
 }
 
+.scenario-group-size-help {
+  font-size: 0.78rem;
+  margin: 0.45rem 0 0;
+}
+
 .scenario-filter-actions {
   align-items: center;
   display: flex;
@@ -472,7 +477,7 @@
     justify-content: stretch;
 
     > .button {
-      flex: 1 1 100%;
+      flex: 1 1 8rem;
     }
   }
 }

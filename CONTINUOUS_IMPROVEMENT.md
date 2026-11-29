@@ -9,11 +9,11 @@ Latest Killboard release: `3721edcb0e33a7ea160b2e6a88e742f7d3100dcb` (`feat: add
 
 Previous application release: `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove PvP heatmap links from location maps`); Build and Deploy run `46224342760` succeeded. Production Creature and Quest pages retained useful maps and markers without linking to the PvP kill heatmap. The expanded Nordland quest-giver map had no page errors.
 
-The Kills section filters and Quests realm filtering/Apply/Reset are deployed and verified. Scenario group-size filtering is next as a separate small candidate; grouped Instance Run attempts and Guild Feud period totals remain separately verified for later small releases. The 29 untracked texture files remain untouched.
+The Kills section filters and Quests realm filtering/Apply/Reset are deployed and verified. Scenario group-size filtering is the next verified small candidate and awaits separate approval; grouped Instance Run attempts and Guild Feud period totals remain separately verified for later releases. The 29 untracked texture files remain untouched.
 
 | Feature | Current state | Next step |
 | --- | --- | --- |
-| Scenario group-size filters | Specialist and integrated pipeline verified; populated desktop/tablet/phone, keyboard, URL, reset and server predicate mapping pass | Keep as a small filter release; do not merge unrelated feature work |
+| Scenario group-size filters | Current-main candidate verified; populated results, server predicates, URL, reset, keyboard and responsive layouts pass | Present this standalone candidate for release approval |
 | Instance Run encounter-attempt history | Specialist verified populated repeated wipe/completion sequences and responsive attempts; integrated `npm test` passes | Keep as its own small dungeon-reporting release |
 | Quests realm filter + Apply/Reset | Deployed at `3721edc`; production Order view and Reset verified, local three-realm/pagination/history/responsive checks pass | Completed; retain as deployed behavior |
 | Character activity career/realm filters | Lead verified populated query and 16 chart points, URL-backed selection/reset, preserved time-zone and unrelated URL state at desktop/tablet/phone | Level filters remain deferred: production rejects numeric nullable `Byte` arguments at runtime |

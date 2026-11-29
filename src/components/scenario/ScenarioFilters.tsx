@@ -1,5 +1,6 @@
 import type {
   DateTimeOperationFilterInput,
+  ScenarioScoreboardEntryFilterInput,
   ScenarioRecordFilterInput,
 } from '@/__generated__/graphql';
 import { format, subDays, subMonths, subYears } from 'date-fns';
@@ -10,8 +11,31 @@ import {
   WarhammerCheckbox,
   WarhammerDateInput,
   WarhammerFilterPanel,
+  WarhammerResetFilters,
   WarhammerSelect,
 } from '@/components/global/WarhammerFormControls';
+
+const GROUP_SIZES = ['all', 'solo', 'small', 'large'] as const;
+
+type GroupSizeFilter = (typeof GROUP_SIZES)[number];
+
+const getGroupSizeFilter = (
+  value: string | null,
+): ScenarioScoreboardEntryFilterInput | undefined => {
+  switch (value as GroupSizeFilter | null) {
+    case 'solo': {
+      return { premadeSize: { eq: 1 } };
+    }
+    case 'small': {
+      return { premadeSize: { gte: 2, lte: 5 } };
+    }
+    case 'large': {
+      return { premadeSize: { gte: 6 } };
+    }
+    default:
+      return undefined;
+  }
+};
 
 const getQueueTypeFilters = (
   search: URLSearchParams,
@@ -173,6 +197,7 @@ export const getScenarioFilters = (
   } = {},
 ): ScenarioRecordFilterInput => {
   const { queueType, premadeOnly } = getQueueTypeFilters(search);
+  const groupSize = getGroupSizeFilter(search.get('groupSize'));
   const where: ScenarioRecordFilterInput = {
     ...getTierFilters(search),
   };
@@ -186,11 +211,14 @@ export const getScenarioFilters = (
     where.queueType = { eq: queueType };
   }
 
-  const scoreboardEntry: Record<string, unknown> = {};
+  const scoreboardEntry: ScenarioScoreboardEntryFilterInput = {};
   if (characterId) scoreboardEntry.characterId = { eq: characterId };
   if (guildId) scoreboardEntry.guildId = { eq: guildId };
   if (wins !== undefined) scoreboardEntry.isWinner = { eq: wins };
   if (premadeOnly) scoreboardEntry.isGuildPremade = { eq: true };
+  if (groupSize?.premadeSize) {
+    scoreboardEntry.premadeSize = groupSize.premadeSize;
+  }
 
   if (Object.keys(scoreboardEntry).length > 0) {
     where.scoreboardEntries = { some: scoreboardEntry };
@@ -215,6 +243,24 @@ export const ScenarioFilters = ({
     getMatchingDatePreset(dateRange),
   );
   const queueType = search.get('queue_type') || 'all';
+  const groupSize = GROUP_SIZES.includes(
+    search.get('groupSize') as GroupSizeFilter,
+  )
+    ? (search.get('groupSize') as GroupSizeFilter)
+    : 'all';
+  const defaultDateRange = defaultLast30Days
+    ? getPresetDateRange('30d')
+    : { from: '', through: '' };
+  const hasFilters =
+    (queueType !== 'all' && queueType !== '') ||
+    (search.get('tier') !== null && search.get('tier') !== 'all') ||
+    search.get('premadeOnly') === 'true' ||
+    groupSize !== 'all' ||
+    search.has('dateFrom') ||
+    search.has('dateThrough') ||
+    datePreset !== (defaultLast30Days ? '30d' : 'custom') ||
+    dateRange.from !== defaultDateRange.from ||
+    dateRange.through !== defaultDateRange.through;
 
   useEffect(() => {
     const nextRange = getScenarioDateRange(search, defaultLast30Days);
@@ -241,6 +287,25 @@ export const ScenarioFilters = ({
     if (value !== 'custom') setDateRange(getPresetDateRange(value));
   };
 
+  const resetFilters = () => {
+    const next = new URLSearchParams(search);
+    [
+      'queue_type',
+      'tier',
+      'premadeOnly',
+      'groupSize',
+      'dateFrom',
+      'dateThrough',
+      'after',
+      'before',
+      'first',
+      'last',
+    ].forEach((key) => next.delete(key));
+    setSearch(next);
+    setDateRange(defaultDateRange);
+    setDatePreset(defaultLast30Days ? '30d' : 'custom');
+  };
+
   const queueOptions = [
     { value: 'all', label: t('scenarioFilters.queueTypeAll') },
     { value: 'standard', label: t('scenarioFilters.queueTypeStandard') },
@@ -262,6 +327,12 @@ export const ScenarioFilters = ({
     { value: '6m', label: t('scenarioFilters.last6Months') },
     { value: '1y', label: t('scenarioFilters.lastYear') },
     { value: 'custom', label: t('scenarioFilters.customDates') },
+  ];
+  const groupSizeOptions = [
+    { value: 'all', label: t('scenarioFilters.groupSizeAll') },
+    { value: 'solo', label: t('scenarioFilters.groupSizeSolo') },
+    { value: 'small', label: t('scenarioFilters.groupSizeSmall') },
+    { value: 'large', label: t('scenarioFilters.groupSizeLarge') },
   ];
 
   return (
@@ -288,6 +359,22 @@ export const ScenarioFilters = ({
           onChange={(value) => {
             const next = new URLSearchParams(search);
             next.set('tier', value);
+            setSearch(next);
+          }}
+        />
+        <WarhammerSelect
+          id="scenario-group-size"
+          label={t('scenarioFilters.groupSize')}
+          value={groupSize}
+          options={groupSizeOptions}
+          onChange={(value) => {
+            const next = new URLSearchParams(search);
+            if (value === 'all') next.delete('groupSize');
+            else next.set('groupSize', value);
+            next.delete('after');
+            next.delete('before');
+            next.delete('first');
+            next.delete('last');
             setSearch(next);
           }}
         />
@@ -320,6 +407,7 @@ export const ScenarioFilters = ({
           <button className="button is-primary" type="button" onClick={applyDateFilters}>
             {t('scenarioFilters.applyDateFilters')}
           </button>
+          <WarhammerResetFilters disabled={!hasFilters} onClick={resetFilters} />
           {showPremadeOnly && (
             <WarhammerCheckbox
               id="scenario-premade-only"
@@ -337,6 +425,9 @@ export const ScenarioFilters = ({
           )}
         </div>
       </div>
+      <p className="help scenario-group-size-help">
+        {t('scenarioFilters.groupSizeCoverage')}
+      </p>
     </WarhammerFilterPanel>
   );
 };
