@@ -2123,11 +2123,13 @@ export const GearPreview = ({ id }: { id: number }) => {
     return true;
   };
   const loadBesiegerWeapons = async (targetCareer: string, targetGender: number, sequence: number, applyToPreview = true) => {
-    setWeaponCatalogState('loading');
+    // This loader owns only the Besieger presets. The shared weaponCatalogState
+    // belongs to the full career catalogue loader below; changing preset
+    // readiness here can strand a same-career selector when previewCareer does
+    // not change and its full catalogue therefore does not reload.
     const authoritativeMetadata = heldItemMetadata ?? await heldItemMetadataRequest.current?.catch(() => undefined);
     if (sequence !== careerChangeSequence.current) return false;
     if (!authoritativeMetadata) {
-      setWeaponCatalogState('error');
       setWeaponPresetCareer(targetCareer);
       setWeaponPresetOptions([]);
       return false;
@@ -2148,7 +2150,6 @@ export const GearPreview = ({ id }: { id: number }) => {
         try { sessionStorage.setItem(cacheKey, JSON.stringify(items)); } catch { /* Session caching is optional. */ }
       }
     } catch {
-      if (sequence === careerChangeSequence.current) setWeaponCatalogState('error');
       return false;
     }
     if (sequence !== careerChangeSequence.current) return false;
@@ -2216,6 +2217,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     return true;
   };
   const changeCareer = async (nextCareer: Career) => {
+    const samePreviewCareer = nextCareer === previewCareer;
     const sequence = ++careerChangeSequence.current;
     careerWasChanged.current = true;
     setCareerOverride(nextCareer);
@@ -2229,7 +2231,12 @@ export const GearPreview = ({ id }: { id: number }) => {
     setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setSelectedFacialDetail(''); setAppearanceSelections({});
     setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(null); setCreatorColorSelections({});
     setSelectedStance(''); setSelectedAnimation('');
-    setSelectedArmorSet(''); setSelectedWeaponSet(''); setArmorCatalogCareer(''); setArmorCatalogItems([]); setWeaponCatalogCareer(''); setWeaponCatalogItems([]); setWeaponPresetCareer(''); setWeaponPresetOptions([]); setArmorCatalogState('idle'); setWeaponCatalogState('loading'); setEquipmentMessage('Loading this career’s Sovereign set…');
+    setSelectedArmorSet(''); setSelectedWeaponSet('');
+    if (!samePreviewCareer) {
+      setArmorCatalogCareer(''); setArmorCatalogItems([]); setWeaponCatalogCareer(''); setWeaponCatalogItems([]);
+      setWeaponPresetCareer(''); setWeaponPresetOptions([]); setArmorCatalogState('idle'); setWeaponCatalogState('loading');
+    }
+    setEquipmentMessage('Loading this career’s Sovereign set…');
     // These independent career defaults used to be fetched in sequence, leaving
     // the generic preview unarmed until both network round-trips had completed.
     const [armourLoaded, weaponsLoaded] = await Promise.all([
