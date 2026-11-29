@@ -98,6 +98,41 @@
   @extend .warhammer-profile-tabs;
 }
 
+.character-kill-pagination {
+  background: rgba(8, 8, 8, 0.82);
+  border: 1px solid rgba(190, 142, 70, 0.55);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+
+  .character-kill-pagination-slot {
+    min-width: 0;
+  }
+
+  .character-kill-pagination-slot + .character-kill-pagination-slot {
+    border-left: 1px solid rgba(190, 142, 70, 0.35);
+  }
+
+  .character-kill-pagination-item {
+    background: transparent;
+    border: 0;
+    margin: 0;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 900px) {
+  .character-kill-pagination-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .character-kill-pagination-item .query-pagination-actions {
+    width: 100%;
+  }
+}
+
 @media screen and (max-width: 480px) {
   .character-identity-card {
     align-items: flex-start;
@@ -124,6 +159,15 @@
 
     span {
       font-size: 0.7rem;
+    }
+  }
+
+  .character-kill-pagination {
+    grid-template-columns: minmax(0, 1fr);
+
+    .character-kill-pagination-slot + .character-kill-pagination-slot {
+      border-left: 0;
+      border-top: 1px solid rgba(190, 142, 70, 0.35);
     }
   }
 }

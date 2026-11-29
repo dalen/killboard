@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-29",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "0993c08830bd445afc0d21296a0b12b0521347eb",
-    "primaryWorktreeHead": "0993c08830bd445afc0d21296a0b12b0521347eb",
-    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main 0993c08830bd445afc0d21296a0b12b0521347eb and has a locally verified KC-077 character Kills pagination correction pending deployment. KC-032 Scenario list, Skirmish detail, Instance Hub and Guild Feud panel families are production verified; KC-076 Scenario group-size filters and the shared KC-077 footer are deployed. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
+    "deployedMain": "6955bedacad871aed842864f9bb6369a25d643fe",
+    "primaryWorktreeHead": "6955bedacad871aed842864f9bb6369a25d643fe",
+    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed KC-077 character pagination correction 6955bedacad871aed842864f9bb6369a25d643fe; the full-width shared character footer and non-floating framed-panel pagination fix are the locally verified follow-up. KC-032 Scenario list, Skirmish detail, Instance Hub and Guild Feud panel families are production verified; KC-076 Scenario group-size filters and KC-077 shared pagination are deployed. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -1208,7 +1208,7 @@
         "Footers fit desktop, tablet and phone layouts without horizontal page overflow and remain keyboard accessible.",
         "The permanently retired Ranked route is excluded and keeps its existing pagination behavior."
       ],
-      "evidence": "Deployed as 0993c08830bd445afc0d21296a0b12b0521347eb; GitHub Actions Build and Deploy run 46320525973 succeeded. Production populated Playwright verified 25-row Scenarios (Page 1 of 30), 25-row Guild Members (Page 1 of 3), and Guild Feud at 25/50 rows with Next/Previous page-number updates. Desktop/tablet/phone footer layout passed at 1440/768/390 with no browser errors, failed application requests or document overflow. Local `npm test` and `git diff --check` passed. Screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md and RELEASE_SUMMARY.md.",
+      "evidence": "Shared footers deployed in 0993c08830bd445afc0d21296a0b12b0521347eb (Build and Deploy 46320525973); character Kills and Deaths shared selector and viewport-aware menu deployed in 6955bedacad871aed842864f9bb6369a25d643fe (Build and Deploy 46322423350). Production populated Playwright verified Scenarios (25 rows, Page 1 of 30), Guild Members (25 rows, Page 1 of 3), Guild Feud at 25/50 rows, and character #2986096 at 25/50 rows per column. The character selector appears once, the dropdown stays on-screen at the bottom edge, and independent navigation was verified locally. Desktop/tablet/phone layouts passed without page errors, failed application requests or document overflow. Local `npm test` and `git diff --check` passed. Screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md and RELEASE_SUMMARY.md.",
       "nextAction": "Continue KC-032 with the next related page family."
     }
   ],

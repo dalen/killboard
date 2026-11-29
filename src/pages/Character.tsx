@@ -86,6 +86,19 @@ export const Character = ({
               />
             </div>
           </div>
+          <div
+            className="character-kill-pagination"
+            id="character-kill-pagination-footer"
+          >
+            <div
+              className="character-kill-pagination-slot"
+              id="character-kills-pagination-slot"
+            />
+            <div
+              className="character-kill-pagination-slot"
+              id="character-deaths-pagination-slot"
+            />
+          </div>
         </>
       )}
       {tab === 'scenarios' && (

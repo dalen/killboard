@@ -30,6 +30,8 @@ export const KillsList = ({
   onPerPageChange,
   showPageSize = true,
   paginationId = 'main',
+  paginationTargetId,
+  paginationClassName,
 }: {
   query: DocumentNode;
   queryOptions?: useQuery.Options<Query>;
@@ -48,6 +50,8 @@ export const KillsList = ({
   onPerPageChange?: (perPage: number) => void;
   showPageSize?: boolean;
   paginationId?: string;
+  paginationTargetId?: string;
+  paginationClassName?: string;
 }): React.ReactElement | null => {
   const [localPerPage, setLocalPerPage] = React.useState(perPage >= 50 ? 50 : 25);
   const currentPerPage = onPerPageChange
@@ -121,6 +125,8 @@ export const KillsList = ({
         pageInfo={pageInfo}
         totalCount={kills.totalCount ?? undefined}
         paginationId={paginationId}
+        paginationTargetId={paginationTargetId}
+        className={paginationClassName}
         perPage={currentPerPage}
         onPerPageChange={onPerPageChange ?? setLocalPerPage}
         showPageSize={showPageSize}

@@ -1,8 +1,15 @@
-# Local release candidate — shared character pagination — 2026-11-29
+# Local release candidate — full-width character pagination — 2026-11-29
 
-Candidate based on deployed `0993c08830bd445afc0d21296a0b12b0521347eb`. On character Kills pages, one page-size control now drives both the kills and deaths lists; each list keeps independent Previous/Next state. The shared Warhammer dropdown detects available viewport space, opens upward near the lower edge, and caps its menu height so every option remains reachable without scrolling the page.
+Candidate based on deployed character pagination correction `6955bedacad871aed842864f9bb6369a25d643fe`. The character Kills and Deaths pagers now sit in one framed footer across both result columns. The single page-size selector stays in the Kills slot, and each side retains its own page controls. Footer-style pagination no longer floats, so Warhammer result panels include their footer within the frame instead of ending behind it.
 
-- `npm test` and `git diff --check` passed. Headless Playwright on populated character #2986096 verified one selector at desktop/tablet/phone widths; 25 rows per list became 50 per list (100 combined), with 50 mobile cards per column. At the bottom of the viewport, the 25/50 menu opened upward and stayed within the screen. Next moved the kills list to Page 2 while deaths remained on Page 1. No browser errors or failed app requests. Screenshots: `%TEMP%\\killboard-character-pagesize-open.png` and `%TEMP%\\killboard-character-shared-pagesize-phone.png`.
+- `npm test` and `git diff --check` passed. Populated local character #2986096 verified the full-width shared footer at desktop/tablet/phone, exactly one page-size selector and two independent pagers. Changing 25 to 50 rendered 50 records in each column; Next advanced Kills to Page 2 while Deaths stayed on Page 1. The dropdown opened upward and remained onscreen at the viewport bottom. Character Scenario result panels had 24px between the table and footer and 18px clearance to the panel's bottom edge at desktop/tablet/phone. No page errors, failed app requests or document overflow. Screenshot: `%TEMP%\\killboard-character-wide-pagination-footer.png`; Scenario panel: `%TEMP%\\killboard-scenario-panel-footer-gap.png`.
+- After deployment, perform focused production verification of the shared character footer and framed result-panel spacing.
+
+# Deployed release — shared character pagination — 2026-11-29
+
+Deployed to Dalen `main` in commit `6955bedacad871aed842864f9bb6369a25d643fe` (`fix: share character kill pagination control`). GitHub Actions Build and Deploy run [46322423350](https://github.com/dalen/killboard/actions/runs/46322423350) succeeded. The change is based on deployed `0993c08830bd445afc0d21296a0b12b0521347eb`.
+
+- `npm test` and `git diff --check` passed before deployment. Headless Playwright on populated character #2986096 verified one selector at desktop/tablet/phone widths; 25 rows per list became 50 per list (100 combined), with 50 mobile cards per column. At the bottom of the viewport, the 25/50 menu opened upward and stayed within the screen. Next moved the kills list to Page 2 while deaths remained on Page 1. Production verification passed at desktop and phone sizes with no browser errors or failed requests. Screenshots: `%TEMP%\\killboard-character-pagesize-open.png` and `%TEMP%\\killboard-character-shared-pagesize-phone.png`.
 - Only the character Kills pagination, shared footer/dropdown implementation and release records are in scope. The inactive Ranked recovery edit remains excluded.
 
 # Latest deployed release — shared pagination footer — 2026-11-29

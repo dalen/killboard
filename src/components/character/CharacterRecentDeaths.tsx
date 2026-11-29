@@ -81,6 +81,8 @@ export const CharacterRecentDeaths = ({
       onPerPageChange={onPerPageChange}
       showPageSize={false}
       paginationId="character-deaths"
+      paginationTargetId="character-deaths-pagination-slot"
+      paginationClassName="character-kill-pagination-item"
       showTime={false}
       showVictim={false}
       mobileCards

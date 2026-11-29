@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { OperationVariables } from '@apollo/client';
 import { useTranslation } from 'react-i18next';
 import type { PageInfo } from '@/__generated__/graphql';
@@ -17,16 +18,18 @@ export const QueryPagination = ({
   pageInfo,
   totalCount,
   paginationId = 'main',
+  paginationTargetId,
   perPage,
   refetch,
   onPerPageChange,
   showPageSize = true,
-  className = 'field is-grouped is-align-items-center is-pulled-right',
+  className,
   layout = 'legacy',
 }: {
   pageInfo: PageInfo;
   totalCount?: number;
   paginationId?: string;
+  paginationTargetId?: string;
   perPage: number;
   onPerPageChange: (perPage: number) => void;
   showPageSize?: boolean;
@@ -37,6 +40,9 @@ export const QueryPagination = ({
   ) => Promise<unknown>;
 }): ReactNode => {
   const { t } = useTranslation(['common']);
+  const resolvedClassName =
+    className ??
+    (layout === 'legacy' ? 'field is-grouped is-align-items-center is-pulled-right' : '');
   const controlId = useId();
   const paginationContext = new URLSearchParams(window.location.search);
   Array.from(paginationContext.keys())
@@ -75,7 +81,7 @@ export const QueryPagination = ({
     }
 
     return (
-      <div className={className}>
+      <div className={resolvedClassName}>
         <label className="label is-small mb-0">{t('common:itemsPerPage')}</label>
         <div className="control">
           <div className="select is-small">
@@ -146,9 +152,9 @@ export const QueryPagination = ({
     ? undefined
     : Math.max(1, Math.ceil(totalCount / safePerPage));
 
-  return (
+  const footer = (
     <nav
-      className={`query-pagination-footer ${className}`.trim()}
+      className={`query-pagination-footer ${resolvedClassName}`.trim()}
       aria-label={`${t('common:prevPage')} / ${t('common:nextPage')}`}
     >
       {showPageSize && (
@@ -226,4 +232,8 @@ export const QueryPagination = ({
       </div>
     </nav>
   );
+  const target = paginationTargetId
+    ? document.getElementById(paginationTargetId)
+    : null;
+  return target ? createPortal(footer, target) : footer;
 };
