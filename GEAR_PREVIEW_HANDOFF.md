@@ -452,3 +452,7 @@ Male Chosen/Chaos `cwm` with the live selectable Conqueror visual set used exact
 ### 2026-11-29 Beard 6 source-map availability (#65)
 
 The exact FigurePart64 humanMale specular comes from switch165 value467318 (`emm_base_beard_g_spec_01.png`). The canonical Emm URL returns 404. Original ART/ART2/ART3 MYP extracted paths contain the Emm beard diffuse/tint/mask but no Emm specular; ART2 has only the different Cmm specular (`cmm_base_beard_g_spec_01.specular`, 9,708 bytes), correctly resolved by separate switch value791. There is no source evidence supporting Cmm→Emm substitution, and no game asset was copied. This is an asset availability limitation, not a figurepart resolver mismatch. Keep legacy default; #65 remains open.
+
+### 2026-11-29 Black Orc Teeth colour (#64)
+
+Black Orc Art251/`orm` Teeth1 selects two colored tusk parts; source A/B bindings map to Teeth metal palette6 and Teeth colour palette3, while the base tusk has no palette. Changing Dheneb Stone to Granite visibly recoloured both tusks, changing 735 WebGL pixels confined to the mouth/tusk region; share state preserved Teeth1 and creatorColor_3. The source GLBs and diffuse/specular/tint textures returned 200; before/after and enlarged crops were inspected on RTX 3080 Ti / ANGLE D3D11 with no page/console/relevant request errors. Verifier `scripts/gear-preview-verify-black-orc-teeth-colour.cjs`; #64 remains In Development.

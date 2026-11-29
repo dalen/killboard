@@ -1,6 +1,6 @@
 # Gear Preview Workload — Current Source of Truth
 
-Updated: 2026-11-29 08:01Z.
+Updated: 2026-11-29 08:05Z.
 
 ## Current instructions and scope
 
@@ -235,3 +235,6 @@ Male Chosen/Chaos `cwm_skeleton`, source set option4424 (Conqueror visual config
 ### Beard 6 original-client specular availability reconciliation (#65) — 2026-11-29 08:01Z
 
 The Wartool/Killboard resolver is correct: FigurePart64 uses specular ArtSwitch165; its humanMale value467318 maps to `emm_base_beard_g_spec_01.png`, whose canonical `assets.warol.net/live/art/figures/decals/emm_base_beard_g/specular/emm_base_beard_g_spec_01.png` returns 404. Exact-name/ID inspection of available original ART.MYP, ART2.MYP and ART3.MYP extracted paths finds Emm diffuse, tint and mask files but no corresponding Emm specular. ART2 contains only `cmm_base_beard_g_spec_01.specular` (9,708 bytes), which maps to distinct source value791; it is not equivalent. Do not alias it or claim a safe fallback. No game asset was copied. This establishes a public and available-client-source asset gap, not a renderer/resolver fix. `renderer_parity` is now checking a separate matched Zealot face surface for #65; legacy remains the default.
+### Black Orc Teeth colour channel (#64) — 2026-11-29 08:05Z
+
+Black Orc art251/`orm`, Face1 uses Teeth1 (trait group1 value0), selecting `or_base_tusk_norm`, `or_base_tusk_l_clean_cracked` and `or_base_tusk_r_clean`. The two colored tusk FigureParts (2048 and 2044) bind `colorChoiceA=3` and `colorChoiceB=0` to Teeth metal palette6 / Teeth colour palette3; the base tusk has no colour palette. Wartool `lookDyes()` maps the selected palette3 option to creator feature3. Dheneb Stone `#614b31`→Granite `#1a1109` changed 735 WebGL pixels only within the visible face/tusk area; share state kept Black Orc, Face1, Teeth1 and `creatorColor_3=8`. Equipment was hidden to isolate the colored tusks. Head/body/tusk GLBs and all tusk diffuse/specular/tint textures returned 200; RTX 3080 Ti / ANGLE D3D11; no page/console/relevant request errors. Full captures and enlarged comparison inspected: `%TEMP%\gear-preview-black-orc-teeth-colour-{dheneb-stone,granite,comparison}.png`. Verifier `scripts/gear-preview-verify-black-orc-teeth-colour.cjs`. This is another rendered source channel; #64 stays open.
