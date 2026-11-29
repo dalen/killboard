@@ -76,8 +76,13 @@ export const CharacterScenarioSummary = ({
   const [search] = useSearchParams();
   const baseWhere = getScenarioFilters(search, { characterId });
   const groupSize = search.get('groupSize');
-  const filterAlreadySelectsOneGroup =
-    groupSize === 'solo' || groupSize === 'small' || groupSize === 'large';
+  const groupSizeIsSelected =
+    groupSize === 'solo' ||
+    groupSize === 'duo' ||
+    groupSize === 'small' ||
+    groupSize === 'full' ||
+    groupSize === 'warband' ||
+    groupSize === 'large';
 
   const { loading, error, data } = useQuery<CharacterScenarioSummaryQuery>(
     CHARACTER_SCENARIO_SUMMARY,
@@ -86,10 +91,10 @@ export const CharacterScenarioSummary = ({
         played: baseWhere,
         wins: withEntryFilter(baseWhere, { isWinner: { eq: true } }, true),
         losses: withEntryFilter(baseWhere, { isWinner: { eq: false } }, true),
-        solo: filterAlreadySelectsOneGroup
+        solo: groupSizeIsSelected
           ? baseWhere
           : withEntryFilter(baseWhere, { premadeSize: { eq: 1 } }),
-        grouped: filterAlreadySelectsOneGroup
+        grouped: groupSizeIsSelected
           ? baseWhere
           : withEntryFilter(baseWhere, { premadeSize: { gte: 2 } }),
       },
@@ -116,9 +121,7 @@ export const CharacterScenarioSummary = ({
   const wins = data.wins.totalCount;
   const losses = data.losses.totalCount;
   const solo =
-    groupSize === 'small' || groupSize === 'large'
-      ? 0
-      : data.solo.totalCount;
+    groupSizeIsSelected && groupSize !== 'solo' ? 0 : data.solo.totalCount;
   const grouped = groupSize === 'solo' ? 0 : data.grouped.totalCount;
   const knownOutcomes = wins + losses;
   const winRate = knownOutcomes ? Math.round((wins / knownOutcomes) * 100) : null;

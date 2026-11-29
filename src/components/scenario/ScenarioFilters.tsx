@@ -15,7 +15,7 @@ import {
   WarhammerSelect,
 } from '@/components/global/WarhammerFormControls';
 
-const GROUP_SIZES = ['all', 'solo', 'small', 'large'] as const;
+const GROUP_SIZES = ['all', 'solo', 'duo', 'small', 'full', 'warband', 'large'] as const;
 
 type GroupSizeFilter = (typeof GROUP_SIZES)[number];
 
@@ -26,11 +26,20 @@ const getGroupSizeFilter = (
     case 'solo': {
       return { premadeSize: { eq: 1 } };
     }
+    case 'duo': {
+      return { premadeSize: { eq: 2 } };
+    }
     case 'small': {
-      return { premadeSize: { gte: 2, lte: 5 } };
+      return { premadeSize: { gte: 3, lte: 5 } };
+    }
+    case 'full': {
+      return { premadeSize: { eq: 6 } };
     }
     case 'large': {
       return { premadeSize: { gte: 6 } };
+    }
+    case 'warband': {
+      return { premadeSize: { gte: 7 } };
     }
     default:
       return undefined;
@@ -331,8 +340,13 @@ export const ScenarioFilters = ({
   const groupSizeOptions = [
     { value: 'all', label: t('scenarioFilters.groupSizeAll') },
     { value: 'solo', label: t('scenarioFilters.groupSizeSolo') },
+    { value: 'duo', label: t('scenarioFilters.groupSizeDuo') },
     { value: 'small', label: t('scenarioFilters.groupSizeSmall') },
-    { value: 'large', label: t('scenarioFilters.groupSizeLarge') },
+    { value: 'full', label: t('scenarioFilters.groupSizeFull') },
+    { value: 'warband', label: t('scenarioFilters.groupSizeWarband') },
+    ...(groupSize === 'large'
+      ? [{ value: 'large', label: t('scenarioFilters.groupSizeLegacyLarge') }]
+      : []),
   ];
 
   return (

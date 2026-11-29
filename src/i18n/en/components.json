@@ -264,8 +264,11 @@
     "groupSize": "Recorded group size",
     "groupSizeAll": "All groups",
     "groupSizeSolo": "Solo (1)",
-    "groupSizeSmall": "Small group (2–5)",
-    "groupSizeLarge": "Large group (6+)",
+    "groupSizeDuo": "Duo (2)",
+    "groupSizeSmall": "Small group (3–5)",
+    "groupSizeFull": "Full group (6)",
+    "groupSizeWarband": "Warband (7+)",
+    "groupSizeLegacyLarge": "Large group (6+)",
     "groupSizeCoverage": "Group-size filters include scenarios with recorded group details. Older records may not have them."
   },
   "scenarioHeatmap": {
