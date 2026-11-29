@@ -1,0 +1,85 @@
+.query-pagination-footer {
+  align-items: center;
+  background: rgba(8, 8, 8, 0.82);
+  border-top: 1px solid rgba(190, 142, 70, 0.48);
+  display: flex;
+  gap: 0.8rem;
+  justify-content: space-between;
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  width: 100%;
+}
+
+.query-pagination-footer > .warhammer-form-field.is-inline {
+  align-items: center;
+  display: grid !important;
+  flex: 0 0 auto;
+  gap: 0.55rem;
+  grid-template-columns: max-content 5.5rem;
+  width: max-content;
+
+  .warhammer-form-label {
+    margin: 0;
+  }
+
+  .warhammer-select {
+    width: 5.5rem;
+  }
+}
+
+.query-pagination-actions {
+  align-items: center;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(104px, 1fr) auto minmax(104px, 1fr);
+  gap: 0.5rem;
+
+  > .button:first-child {
+    justify-self: start;
+  }
+
+  > .button:last-child {
+    justify-self: end;
+  }
+
+  > .button {
+    min-width: 104px;
+  }
+}
+
+.query-pagination-size-control {
+  min-width: 0;
+}
+
+.query-pagination-page {
+  color: #dfcfb0;
+  font-size: 0.82rem;
+  min-width: 5rem;
+  text-align: center;
+}
+
+@media screen and (max-width: 600px) {
+  .query-pagination-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.55rem;
+  }
+
+  .query-pagination-actions {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.35rem;
+
+    > .button {
+      justify-self: stretch !important;
+      min-width: 0 !important;
+    }
+
+    .query-pagination-page {
+      font-size: 0.74rem;
+      min-width: 0;
+      white-space: nowrap;
+    }
+  }
+}

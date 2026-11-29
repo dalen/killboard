@@ -69,7 +69,7 @@ interface MembersData {
 
 type SortKey = 'name' | 'level' | 'renownRank' | 'rank';
 type SortDirection = 'asc' | 'desc';
-const pageSizes = [10, 15, 20, 25, 50] as const;
+const pageSizes = [25, 50] as const;
 const sortKeys: SortKey[] = ['name', 'level', 'renownRank', 'rank'];
 
 const getSortValue = (member: Member, key: SortKey): string | number => {
@@ -118,11 +118,23 @@ export const GuildMemberList = ({
     : 'name';
   const sortDirection: SortDirection = search.get('memberDirection') === 'desc' ? 'desc' : 'asc';
   const selectedPageSize = Number(search.get('membersPerPage'));
+  const searchKey = search.toString();
   const perPage = pageSizes.includes(selectedPageSize as (typeof pageSizes)[number])
     ? selectedPageSize
     : 25;
   const selectedPage = Number(search.get('membersPage'));
   const page = Number.isInteger(selectedPage) && selectedPage >= 0 ? selectedPage : 0;
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchKey);
+    if (!params.has('membersPerPage') || pageSizes.includes(selectedPageSize as (typeof pageSizes)[number])) {
+      return;
+    }
+    const next = new URLSearchParams(searchKey);
+    next.delete('membersPerPage');
+    next.delete('membersPage');
+    setSearch(next, { replace: true });
+  }, [searchKey, selectedPageSize, setSearch]);
 
   const updateMemberSearch = (updates: Record<string, string | number | null>) => {
     const nextSearch = new URLSearchParams(search);
@@ -473,59 +485,49 @@ export const GuildMemberList = ({
             </table>
           </div>
 
-          <div className="is-flex is-flex-wrap-wrap is-justify-content-space-between is-align-items-center mt-3">
-            <div className="is-flex is-align-items-center">
-              <label className="label is-small mb-0 mr-2" htmlFor="guild-members-per-page">
-                {t('common:itemsPerPage')}
-              </label>
-              <div className="select is-small">
-                <select
-                  id="guild-members-per-page"
-                  value={perPage}
-                  onChange={(event) => {
-                    updateMemberSearch({
-                      membersPerPage: Number(event.currentTarget.value),
-                      membersPage: null,
-                    });
-                  }}
-                >
-                  {pageSizes.map((size) => (
-                    <option key={size} value={size}>
-                      {size}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            {pageCount > 1 && (
-              <div className="buttons are-small mb-0">
-                <button
-                  className="button is-info"
-                  type="button"
-                  disabled={currentPage === 0}
-                  onClick={() =>
-                    updateMemberSearch({ membersPage: Math.max(0, currentPage - 1) })
-                  }
-                >
-                  {t('common:prevPage')}
-                </button>
-                <span className="button is-static">
+          <nav className="query-pagination-footer" aria-label={`${t('common:prevPage')} / ${t('common:nextPage')}`}>
+            <WarhammerSelect
+              id="guild-members-per-page"
+              label={t('common:itemsPerPage')}
+              value={String(perPage)}
+              options={pageSizes.map((size) => ({ value: String(size), label: String(size) }))}
+              layout="inline"
+              onChange={(value) => {
+                updateMemberSearch({
+                  membersPerPage: Number(value),
+                  membersPage: null,
+                });
+              }}
+            />
+            <div className="query-pagination-actions">
+              <button
+                className="button is-small"
+                type="button"
+                disabled={currentPage === 0}
+                onClick={() =>
+                  updateMemberSearch({ membersPage: Math.max(0, currentPage - 1) })
+                }
+              >
+                {t('common:prevPage')}
+              </button>
+              {pageCount > 1 && (
+                <span className="query-pagination-page" aria-live="polite">
                   {t('pages:guildMembers.pageOf', {
                     page: currentPage + 1,
                     pages: pageCount,
                   })}
                 </span>
-                <button
-                  className="button is-info"
-                  type="button"
-                  disabled={currentPage + 1 >= pageCount}
-                  onClick={() => updateMemberSearch({ membersPage: currentPage + 1 })}
-                >
-                  {t('common:nextPage')}
-                </button>
-              </div>
-            )}
-          </div>
+              )}
+              <button
+                className="button is-small"
+                type="button"
+                disabled={currentPage + 1 >= pageCount}
+                onClick={() => updateMemberSearch({ membersPage: currentPage + 1 })}
+              >
+                {t('common:nextPage')}
+              </button>
+            </div>
+          </nav>
         </>
       )}
     </div>

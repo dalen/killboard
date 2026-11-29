@@ -825,6 +825,7 @@ export const Items = ({
         </table>
       </div>
       <QueryPagination
+        layout="footer"
         // items/pageInfo exists on the Browse Equipment route, which owns pagination.
         pageInfo={pageInfo!}
         perPage={perPage}

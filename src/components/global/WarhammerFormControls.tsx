@@ -56,6 +56,7 @@ export const WarhammerSelect = ({
   options,
   onChange,
   disabled = false,
+  layout = 'stacked',
 }: {
   id: string;
   label: string;
@@ -63,6 +64,7 @@ export const WarhammerSelect = ({
   options: readonly WarhammerOption[];
   onChange: (value: string) => void;
   disabled?: boolean;
+  layout?: 'stacked' | 'inline';
 }): ReactElement => {
   const generatedId = useId();
   const listboxId = `${id}-${generatedId}-listbox`;
@@ -157,7 +159,7 @@ export const WarhammerSelect = ({
   };
 
   return (
-    <div className="warhammer-form-field">
+    <div className={`warhammer-form-field${layout === 'inline' ? ' is-inline' : ''}`}>
       <label className="warhammer-form-label" id={`${id}-label`}>
         {label}
       </label>

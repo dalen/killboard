@@ -319,6 +319,7 @@ export const SkirmishScoreboard = ({ id }: { id: string }): ReactElement => {
         </tbody>
       </table>
       <QueryPagination
+        layout="footer"
         pageInfo={pageInfo}
         perPage={perPage}
         onPerPageChange={setPerPage}

@@ -151,7 +151,7 @@ export const Kills = (): ReactElement => {
         <section className="warhammer-window-panel kills-results-panel">
           <KillsList
             query={period === 'all' ? LATEST_KILLS_WITHOUT_COUNT : LATEST_KILLS}
-            perPage={10}
+            perPage={25}
             mobileCards
             defaultPeriod="last7d"
             timeZoneMode={timeZoneMode}

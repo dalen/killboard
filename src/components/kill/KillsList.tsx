@@ -43,7 +43,7 @@ export const KillsList = ({
   description?: string;
   includeZoneFilter?: boolean;
 }): React.ReactElement | null => {
-  const [currentPerPage, setPerPage] = React.useState(perPage);
+  const [currentPerPage, setPerPage] = React.useState(perPage >= 50 ? 50 : 25);
   const { t } = useTranslation(['common', 'components']);
   const [search] = useSearchParams();
   const searchKey = search.toString();
@@ -108,7 +108,9 @@ export const KillsList = ({
         timeZoneMode={timeZoneMode}
       />
       <QueryPagination
+        layout="footer"
         pageInfo={pageInfo}
+        totalCount={kills.totalCount ?? undefined}
         perPage={currentPerPage}
         onPerPageChange={setPerPage}
         refetch={refetch}

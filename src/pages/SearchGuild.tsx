@@ -50,7 +50,7 @@ const SEARCH_GUILD = gql`
 `;
 
 export const SearchGuild = (): ReactElement => {
-  const [perPage, setPerPage] = useState(15);
+  const [perPage, setPerPage] = useState(25);
 
   const { t } = useTranslation(['common', 'pages']);
   const { query } = useParams();
@@ -122,6 +122,7 @@ export const SearchGuild = (): ReactElement => {
             </table>
           </div>
           <QueryPagination
+            layout="footer"
             pageInfo={guilds.pageInfo}
             perPage={perPage}
             onPerPageChange={setPerPage}

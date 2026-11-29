@@ -114,6 +114,22 @@
   display: grid;
   gap: 0.25rem;
   min-width: 0;
+
+  &.is-inline {
+    align-items: center;
+    display: flex;
+    gap: 0.55rem;
+    grid-template-columns: none;
+
+    .warhammer-form-label {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    .warhammer-select {
+      flex: 0 0 5.5rem;
+    }
+  }
 }
 
 .warhammer-form-label {

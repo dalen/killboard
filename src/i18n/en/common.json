@@ -12,6 +12,8 @@
   "prevPage": "Previous",
   "nextPage": "Next",
   "itemsPerPage": "Items per page",
+  "pageNumber": "Page {{page}}",
+  "pageNumberOf": "Page {{page}} of {{total}}",
   "realmOrder": "Order",
   "realmDestruction": "Destruction",
   "realmNeutral": "Neutral",

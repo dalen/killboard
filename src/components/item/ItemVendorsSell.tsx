@@ -342,6 +342,7 @@ export const ItemVendorsSell = ({ itemId }: { itemId: string | undefined }) => {
         </table>
       </WarhammerScrollPane>
       <QueryPagination
+        layout="footer"
         pageInfo={pageInfo}
         refetch={refetch}
         perPage={perPage}

@@ -735,7 +735,9 @@ export const InstanceRunsList = ({
         </tbody>
       </table>
       <QueryPagination
+        layout="footer"
         pageInfo={pageInfo}
+        totalCount={data.instanceRuns.totalCount}
         perPage={perPage}
         onPerPageChange={setPerPage}
         refetch={refetch}

@@ -444,6 +444,7 @@ export const Instances = (): ReactElement => {
         </table>
       </div>
       <QueryPagination
+        layout="footer"
         pageInfo={pageInfo}
         perPage={perPage}
         onPerPageChange={setPerPage}

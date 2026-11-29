@@ -69,7 +69,7 @@ interface PlayerSearchData {
 }
 
 export const Search = (): ReactElement => {
-  const [perPage, setPerPage] = useState(15);
+  const [perPage, setPerPage] = useState(25);
   const { t } = useTranslation(['common', 'pages']);
   const { query = '' } = useParams();
   const { loading, error, data, refetch } = useQuery<PlayerSearchData>(
@@ -158,6 +158,7 @@ export const Search = (): ReactElement => {
             </table>
           </div>
           <QueryPagination
+            layout="footer"
             pageInfo={characters.pageInfo}
             perPage={perPage}
             onPerPageChange={setPerPage}

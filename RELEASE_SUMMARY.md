@@ -1,3 +1,14 @@
+# Local candidate — shared pagination footer — 2026-11-29
+
+Status: locally verified; not yet deployed. Candidate is based on deployed `c8d2ba63b021a0e7fce8c47be44ccf21251bb67d`.
+
+- Active paginated routes default to 25 records and allow 25 or 50. The retired Ranked route is excluded and retains its existing paginator.
+- Replaced the cramped floating pagination row on active routes with a compact footer inside the result area, using the shared Warhammer dropdown and action buttons. Previous and Next stay in fixed positions and show disabled states when unavailable; the current page is shown between them, with total pages where the result count is available.
+- Updated Guild Members' separate page-index controls to match and retain its page indicator. Old `guildPerPage=10` and `membersPerPage=10` URLs return to the 25-row default while preserving other filters and route context.
+- Local `npm test` and `git diff --check` passed. Headless Playwright verified populated Guild Feud, Guild Members, public Scenarios and Guild Register. The Guild Feud list rendered 25 and 50 rows; Next/Previous updated both records and page number; Guild Members rendered 25 rows and retained the career filter when normalizing an old page-size URL. Footer fit was checked at 1440/768/390px with no browser errors, failed application requests or horizontal overflow. Current screenshots: `%TEMP%\\killboard-pagination-footer-final.png` and `%TEMP%\\killboard-pagination-footer-final-phone.png`.
+- Screenshots: `%TEMP%\killboard-pagination-footer-desktop.png`, `killboard-pagination-footer-phone.png`, `killboard-pagination-members-phone.png`.
+- `src/pages/RankedLeaderboard.tsx` and `src/components/RankedLeaderboardTable.tsx` were excluded. The retired route remains unchanged.
+
 # Latest deployed release — Guild Register and Storyline Reset Filters
 
 Deployed to Dalen `main` in commit `705fe94104cb237a07c6eb3af36bf374ac87c4ce` (`feat: add reset filters to guild register and storylines`). GitHub Actions Build and Deploy run [46302371944](https://github.com/dalen/killboard/actions/runs/46302371944) succeeded.

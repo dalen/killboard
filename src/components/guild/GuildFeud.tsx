@@ -96,7 +96,7 @@ export const GuildFeud = ({
         queryOptions={{
           variables: { guild1Id: guild1, guild2Id: guild2, time },
         }}
-        perPage={10}
+        perPage={25}
         mobileCards
       />
     </WarhammerPanel>

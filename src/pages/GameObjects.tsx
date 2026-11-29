@@ -249,6 +249,7 @@ export const GameObjects = (): ReactElement => {
         </table>
       </div>
       <QueryPagination
+        layout="footer"
         pageInfo={pageInfo}
         perPage={perPage}
         onPerPageChange={setPerPage}

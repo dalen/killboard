@@ -88,7 +88,7 @@ export const PlayerFeud = ({
         queryOptions={{
           variables: { player1Id: player1, player2Id: player2 },
         }}
-        perPage={10}
+        perPage={25}
       />
     </div>
   );

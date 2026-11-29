@@ -487,10 +487,11 @@ export const VendorItems = ({
           })}
         </p>
         <QueryPagination
+          layout="footer"
           pageInfo={pageInfo}
+          totalCount={totalCount}
           refetch={changePage}
           perPage={perPage}
-          className="field is-grouped is-align-items-center mb-0"
           onPerPageChange={(size) => {
             setPerPage(size);
             const next = new URLSearchParams(search);

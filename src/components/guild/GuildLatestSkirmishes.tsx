@@ -74,7 +74,7 @@ const LATEST_SKIRMISHES = gql`
 
 export const GuildLatestSkirmishes = ({
   guildId,
-  perPage = 15,
+  perPage = 25,
 }: {
   guildId?: string;
   perPage?: number;

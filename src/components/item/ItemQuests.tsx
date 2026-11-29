@@ -275,6 +275,7 @@ export const ItemQuests = ({ itemId }: { itemId: string | undefined }) => {
         </table>
       </WarhammerScrollPane>
       <QueryPagination
+        layout="footer"
         pageInfo={pageInfo}
         perPage={perPage}
         onPerPageChange={setPerPage}

@@ -226,6 +226,7 @@ export const ItemVendorsPurchase = ({
         </table>
       </WarhammerScrollPane>
       <QueryPagination
+        layout="footer"
         pageInfo={pageInfo}
         refetch={refetch}
         perPage={perPage}

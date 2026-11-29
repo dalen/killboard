@@ -64,7 +64,7 @@ const GUILD_REGISTER = gql`
 
 type GuildRegisterData = Pick<Query, 'guilds'>;
 const DEFAULT_PER_PAGE = 25;
-const PAGE_SIZES = [10, 15, 20, 25, 50];
+const PAGE_SIZES = [25, 50];
 const GUILD_PAGINATION_KEYS = [
   'guildAfter',
   'guildBefore',
@@ -116,6 +116,17 @@ export const GuildRegister = (): ReactElement => {
   useEffect(() => {
     setDraft(new URLSearchParams(searchKey));
   }, [searchKey]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchKey);
+    if (!params.has('guildPerPage') || PAGE_SIZES.includes(requestedPerPage)) {
+      return;
+    }
+    const next = new URLSearchParams(searchKey);
+    next.delete('guildPerPage');
+    GUILD_PAGINATION_KEYS.slice(0, 3).forEach((key) => next.delete(key));
+    setSearch(next, { replace: true });
+  }, [requestedPerPage, searchKey, setSearch]);
 
   const variables = useMemo(
     () => ({
@@ -355,6 +366,7 @@ export const GuildRegister = (): ReactElement => {
       )}
       {pageInfo && (
         <QueryPagination
+          layout="footer"
           pageInfo={pageInfo}
           perPage={perPage}
           onPerPageChange={() => undefined}

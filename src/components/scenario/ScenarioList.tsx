@@ -131,7 +131,7 @@ const hasBoundedDateRange = (
 export const ScenarioList = ({
   characterId,
   guildId,
-  perPage: initialPerPage = 15,
+  perPage: initialPerPage = 25,
   defaultLast30Days = true,
 }: {
   characterId?: string;
@@ -335,7 +335,9 @@ export const ScenarioList = ({
       <WarhammerPanel className="scenario-list-results mb-4">
         <ScenarioListTable data={scenarios} />
         <QueryPagination
+          layout="footer"
           pageInfo={pageInfo}
+          totalCount={totalCount}
           perPage={perPage}
           onPerPageChange={setPerPage}
           refetch={refetch}

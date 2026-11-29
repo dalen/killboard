@@ -417,7 +417,9 @@ export const ItemDrops = ({
         </table>
       </WarhammerScrollPane>
       <QueryPagination
+        layout="footer"
         pageInfo={connection.pageInfo}
+        totalCount={connection.totalCount}
         perPage={perPage}
         onPerPageChange={setPerPage}
         refetch={refetch}

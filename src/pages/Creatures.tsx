@@ -451,6 +451,7 @@ export const Creatures = (): ReactElement => {
       )}
       {!loading && pageInfo && (
         <QueryPagination
+          layout="footer"
           pageInfo={pageInfo}
           perPage={perPage}
           onPerPageChange={setPerPage}

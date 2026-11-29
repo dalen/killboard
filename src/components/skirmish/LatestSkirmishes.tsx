@@ -72,7 +72,7 @@ const LATEST_SKIRMISHES = gql`
 `;
 
 export const LatestSkirmishes = ({
-  perPage = 10,
+  perPage = 25,
 }: {
   perPage?: number;
 }): ReactElement => {
