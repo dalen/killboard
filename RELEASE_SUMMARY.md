@@ -495,3 +495,7 @@ Status: deployed to Dalen's `main` at `cc6f3b8f92a1e91288ace70aae4819162df829ed`
 
 - **Instance Hub:** deployed in `bd3bec80c81a467796ed1d0fa50842553f28a8a4`; Build and Deploy run [46312126154](https://github.com/dalen/killboard/actions/runs/46312126154) succeeded. Gunbad (#60) production showed the shared framed header, three tabs and 10 populated Runs rows. Runs/Characters/Leaderboards updated URL state and loaded populated content; desktop/tablet/phone checks had no page errors, failed requests or overflow.
 - **KC-076 Scenario group-size refinement:** deployed in `b6c51405d59c4a89a0b9217425346e90323a69ce`; Build and Deploy run [46314566729](https://github.com/dalen/killboard/actions/runs/46314566729) passed. Production public, character and guild routes display all six group-size options and correctly synchronize Warband selection with URL state. All three routes loaded without browser errors; no horizontal overflow at desktop/tablet/phone sizes. Full local test and responsive evidence is recorded above.
+
+## KC-032 Guild Feud results panel — candidate
+
+- The Guild Feud recent-kill list now uses the shared WarhammerPanel frame and heading. Goblin Workers Union (#3936) versus Kingsmen (#16) rendered 10 populated rows; desktop/tablet/phone layouts, period URL filtering, immediate Reset Filters, preserved query context, totals, links and pagination passed. `npm test` passed. Screenshots: `%TEMP%\guild-feud-panel-desktop.png`, `%TEMP%\guild-feud-panel-phone.png`.

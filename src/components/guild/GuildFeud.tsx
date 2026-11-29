@@ -1,6 +1,7 @@
 import { gql } from '@apollo/client';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import { KillsList } from '@/components/kill/KillsList';
 import type { DateTimeOperationFilterInput } from '@/__generated__/graphql';
 import type { ReactElement } from 'react';
@@ -82,12 +83,14 @@ export const GuildFeud = ({
   const { t } = useTranslation('components');
 
   return (
-    <div className="mt-3">
-      <div className="is-size-4 is-family-secondary is-uppercase">
+    <WarhammerPanel
+      className="mt-3 guild-feud-results-panel"
+      heading={
         <Link to={`/guild/${guild1}/feud/${guild2}`}>
           {t('guildFeud.title')}
         </Link>
-      </div>
+      }
+    >
       <KillsList
         query={GUILD_FEUD}
         queryOptions={{
@@ -96,6 +99,6 @@ export const GuildFeud = ({
         perPage={10}
         mobileCards
       />
-    </div>
+    </WarhammerPanel>
   );
 };
