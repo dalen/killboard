@@ -1,12 +1,30 @@
-# Local candidate — Skirmish filters (not deployed)
+# Current deployed baseline — authorized Gear Preview update
+
+Dalen `main` is at `5d7b9e84dc56f96575b21e26f033199832b7b43e`. PR #1083 updated the authorized Gear Preview preview files; GitHub Actions Build and Deploy run [46233629776](https://github.com/dalen/killboard/actions/runs/46233629776) succeeded. The Gear Preview commit history and selective rollback instructions are recorded in `GEAR_PREVIEW_ROLLBACK.md`.
+
+The latest Killboard feature release remains compact Skirmish filters:
 
 The map-link correction was deployed separately by the delegated release task in `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611`; GitHub Actions run [46224342760](https://github.com/dalen/killboard/actions/runs/46224342760) succeeded and production Creature/Quest maps were verified.
 
-The current local Skirmish candidate adds URL-backed time periods and minimum-kill filters, with immediate Reset Filters that preserves other route context. Existing location-type, minimum-player, summary tables and paginated results remain in place. `npm test` and `git diff --check` passed. Populated local filter results, URL refresh persistence and reset behavior passed; desktop 1440px, tablet 768px and phone 390px renders had no document overflow. The in-chat browser shows populated Skirmish results. Three obsolete GraphQL requests were aborted during quick filter changes; there were no page errors. No Skirmish code or documentation has been committed or deployed. The three source files are the only application changes; the two modified documents record this checkpoint.
+Commit: `a74d2899258ff9943114e084dce4e965b68165b9` (`feat: add compact skirmish filters`). GitHub Actions Build and Deploy run [46227257234](https://github.com/dalen/killboard/actions/runs/46227257234) passed. Production `/skirmishes?type=scenario` rendered 15 populated rows; Last 7 days plus 500+ kills narrowed results to five, refresh preserved URL state, and Reset restored 15. No page errors occurred.
 
-## Next step
+## Current Phase III work — local, not released
 
-Request release approval for the local Skirmish filter batch. Preserve the authorized Gear Preview, partial `src/pages/InstanceRun.tsx` work and all 29 untracked texture files.
+### Prepared small release candidate — Kills section filters
+
+Branch: `codex/phase3-kills-filters-release-2026-11-29`, based on deployed `main` at `5d7b9e84dc56f96575b21e26f033199832b7b43e`.
+
+Included: URL-backed career and realm activity filters on the Kills chart; immediate Reset Filters on Kills, Recent Activity and Zone Comparison; compact responsive controls; concise player-facing methodology text. The unsupported min/max activity-level controls are excluded because production rejects numeric nullable `Byte` arguments.
+
+Verified behavior: populated chart returned 16 points, filters persisted in the URL and reset to defaults while preserving time-zone and unrelated URL state. Activity and Zone Comparison reset behavior, populated results and desktop/tablet/phone layouts passed headless checks. Their rendered feature files match the integrated candidate screenshots byte-for-byte. This exact candidate on current `main` passed `npm test` and `git diff --check`; English translation JSON parses successfully. Existing Sass deprecations, bundle-size notices and Oxlint findings remain non-failing.
+
+No changes are staged, committed, pushed or deployed. Gear Preview remains part of the baseline and was not modified. The 29 untracked textures remain untouched.
+
+### Other verified Phase III work preserved outside this release candidate
+
+Scenario group-size filters, Quests realm filters, Instance Run encounter-attempt history, and Guild Feud period totals remain in the separate Phase III integration worktree. Each has specialist populated responsive evidence; they are excluded from this Kills section release so they can ship in separate small batches.
+
+Visual evidence for the Kills pages is recorded in `CONTINUOUS_IMPROVEMENT.md`; accepted unchanged artwork is not being re-investigated. Stage only this candidate's reviewed paths after release approval.
 
 ---
 

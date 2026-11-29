@@ -12,6 +12,7 @@ import { useSearchParams } from 'react-router';
 import {
   WarhammerCheckbox,
   WarhammerFilterPanel,
+  WarhammerResetFilters,
   WarhammerSelect,
 } from '@/components/global/WarhammerFormControls';
 
@@ -168,6 +169,25 @@ export const KillsFilters = ({
     else next.delete(key);
     setSearch(next);
   };
+  const activityFilterKeys = [
+    'activityCareer',
+    'activityRealm',
+    'activityMinLevel',
+    'activityMaxLevel',
+  ];
+  const filtersChanged =
+    period !== defaultPeriod ||
+    search.get('soloOnly') === 'true' ||
+    activityFilterKeys.some((key) => search.has(key)) ||
+    search.has('after') ||
+    search.has('before');
+  const resetFilters = (): void => {
+    const next = new URLSearchParams(search);
+    ['period', 'soloOnly', ...activityFilterKeys, 'after', 'before'].forEach(
+      (key) => next.delete(key),
+    );
+    setSearch(next);
+  };
 
   return (
     <WarhammerFilterPanel className="character-filters">
@@ -204,6 +224,12 @@ export const KillsFilters = ({
             }
           />
         )}
+        <div className="kills-filter-reset">
+          <WarhammerResetFilters
+            disabled={!filtersChanged}
+            onClick={resetFilters}
+          />
+        </div>
       </div>
     </WarhammerFilterPanel>
   );

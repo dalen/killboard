@@ -2,6 +2,15 @@
   margin-bottom: 0.45rem;
 }
 
+.warhammer-filter-grid.zone-comparison-filter-grid {
+  grid-template-columns: minmax(10rem, 1fr) minmax(10rem, 1fr) minmax(8rem, 0.6fr) auto;
+}
+
+.zone-comparison-reset-action {
+  align-self: end;
+  justify-self: end;
+}
+
 .zone-comparison-results {
   padding: 0.7rem 0.8rem;
 }
@@ -67,7 +76,19 @@
   font-weight: 700;
 }
 
+@media screen and (max-width: 1023px) {
+  .warhammer-filter-grid.zone-comparison-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zone-comparison-filter-grid .zone-comparison-reset-action {
+    grid-column: 1 / -1;
+  }
+}
+
 @media screen and (max-width: 600px) {
+  .warhammer-filter-grid.zone-comparison-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .zone-comparison-cards {
     grid-template-columns: 1fr;
   }

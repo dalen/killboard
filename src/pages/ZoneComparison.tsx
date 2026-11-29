@@ -8,6 +8,7 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { WarhammerKillTabs } from '@/components/global/WarhammerKillTabs';
 import {
   WarhammerFilterPanel,
+  WarhammerResetFilters,
   WarhammerSelect,
 } from '@/components/global/WarhammerFormControls';
 import './ZoneComparison.scss';
@@ -115,6 +116,15 @@ export const ZoneComparison = (): ReactElement => {
     next.set(key, value);
     setSearch(next);
   };
+  const resetFilters = () => {
+    const next = new URLSearchParams(search);
+    ['zoneA', 'zoneB', 'period'].forEach((key) => next.delete(key));
+    setSearch(next);
+  };
+  const filtersChanged =
+    zoneA !== DEFAULT_ZONE_A ||
+    zoneB !== DEFAULT_ZONE_B ||
+    period !== 'last7d';
 
   const nameA = getZoneName(zoneA);
   const nameB = getZoneName(zoneB);
@@ -182,6 +192,12 @@ export const ZoneComparison = (): ReactElement => {
               )}
               onChange={(value) => updateSearch('period', value)}
             />
+            <div className="zone-comparison-reset-action">
+              <WarhammerResetFilters
+                disabled={!filtersChanged}
+                onClick={resetFilters}
+              />
+            </div>
           </div>
         </WarhammerFilterPanel>
 

@@ -7,6 +7,7 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { WarhammerKillTabs } from '@/components/global/WarhammerKillTabs';
 import {
   WarhammerFilterPanel,
+  WarhammerResetFilters,
   WarhammerSelect,
 } from '@/components/global/WarhammerFormControls';
 import { CareerIcon } from '@/components/CareerIcon';
@@ -304,6 +305,17 @@ export const Activity = (): ReactElement => {
     else next.delete(key);
     setSearch(next);
   };
+  const resetFilters = () => {
+    const next = new URLSearchParams(search);
+    ['period', 'activityType', 'after', 'before', 'first', 'last'].forEach(
+      (key) => next.delete(key),
+    );
+    setSearch(next);
+  };
+  const filtersChanged =
+    period !== 'last24h' ||
+    activityKind !== 'all' ||
+    ['after', 'before', 'first', 'last'].some((key) => search.has(key));
 
   return (
     <div className="container is-max-widescreen mt-2 activity-page">
@@ -383,6 +395,12 @@ export const Activity = (): ReactElement => {
                   updateSearch('timeZone', value === 'local' ? 'local' : '')
                 }
               />
+              <div className="activity-reset-action">
+                <WarhammerResetFilters
+                  disabled={!filtersChanged}
+                  onClick={resetFilters}
+                />
+              </div>
             </div>
           </WarhammerFilterPanel>
         </div>

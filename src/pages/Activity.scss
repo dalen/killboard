@@ -25,6 +25,15 @@
   padding: 0.45rem 0.55rem;
 }
 
+.activity-page-filters.activity-filter-grid {
+  grid-template-columns: repeat(3, minmax(8rem, 1fr)) auto;
+}
+
+.activity-reset-action {
+  align-self: end;
+  justify-self: end;
+}
+
 .activity-page-filters .warhammer-form-label {
   font-size: 0.72rem;
 }
@@ -235,6 +244,21 @@
     grid-column: 2;
     grid-row: 3;
     justify-self: end;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  .activity-page-filters.activity-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .activity-page-filters.activity-filter-grid .activity-reset-action {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .activity-page-filters.activity-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

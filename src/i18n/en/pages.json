@@ -118,7 +118,7 @@
     "noBaseline": "No lower-activity baseline",
     "heatmap": "View heatmap",
     "chooseDifferentZones": "Choose two different zones to compare.",
-    "methodology": "Counts are recorded player-kill events, not unique players or faction strength. The API provides no canonical campaign-pairing membership or outcome data."
+    "methodology": "Counts show recorded player-kill events, not unique players or realm strength. They do not show campaign-pairing membership or outcomes."
   },
   "activityPage": {
     "title": "Recent Activity",

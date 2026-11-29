@@ -3,7 +3,7 @@
 ## Browser verification
 
 - Use headless Chromium and Playwright for routine automated browser verification. The user does not need to watch routine testing.
-- Run no more than one project-owned headless browser instance at a time, and keep viewport cases sequential inside that instance. Playwright scripts must close the browser in `finally`, including failed assertions and timeouts. Before terminating a Chrome for Testing process, confirm its executable, profile, parent and owning project; never terminate the user's Chrome or another development session.
+- Allow up to three project-owned headless browser verification sessions at once, each isolated to its own worktree, browser context/profile and development port. Keep viewport cases sequential inside each session and reduce concurrency if resource contention appears. Playwright scripts must close the browser in `finally`, including failed assertions and timeouts. Before terminating a Chrome for Testing process, confirm its executable, profile, parent and owning project; never terminate the user's Chrome or another development session.
 - Do not force SwiftShader for visual checks by default. Inspect Chromium's GPU/WebGL capabilities and use hardware acceleration when available; if the environment requires software rendering, record that fact and preserve screenshot fidelity. Disable continuous character animation only for static captures where animation is not under test.
 - When a task requires an authenticated route, first check whether an authorized browser session can be reused securely.
 - If manual authentication is required, use the in-chat browser. Never launch, control, resize, or interfere with the user's desktop browser; if in-chat authentication is unavailable, explain that and continue independent work.
@@ -11,13 +11,21 @@
 - Never expose credentials, authentication tokens, or session cookies in logs, source code, screenshots, or project documentation.
 - Never commit browser authentication state to the repository.
 - If authentication blocks one task, continue other independent tasks where practical. Treat authentication as a project-wide blocker only when it prevents all remaining work.
-- Known working headless Playwright setup for this Windows checkout (verified 2026-11-27): from a `.cjs` script, load `chromium` with `require('C:/Users/Trevor/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright-core')`; launch with `headless: true`, `executablePath: 'C:/Users/Trevor/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe'`, and `args: ['--enable-gpu', '--use-gl=angle']`. Keep one browser instance, run viewport checks sequentially, and close it in `finally`. Reuse this exact setup instead of importing `playwright` from the project or searching other package directories. If the recorded path is no longer present, inspect recent successful Killboard scripts for the updated path before changing the setup.
+- Known working headless Playwright setup for this Windows checkout (verified 2026-11-27): from a `.cjs` script, load `chromium` with `require('C:/Users/Trevor/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright-core')`; launch with `headless: true`, `executablePath: 'C:/Users/Trevor/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe'`, and `args: ['--enable-gpu', '--use-gl=angle']`. Reuse this exact setup instead of importing `playwright` from the project or searching other package directories. If the recorded path is no longer present, inspect recent successful Killboard scripts for the updated path before changing the setup.
 
 ## Player-facing feature review
 
-- For newly implemented player-facing features, open each populated local route in the in-chat browser so the user can review and interact while development continues. Do not wait for approval between features unless a decision is required; apply visual feedback as steering and follow the current checkpoint.
-- Keep the local development server running throughout development so the user can independently review changes. Continue headless Playwright for automated behavior, screenshots, responsive and regression checks. Never commit browser auth state or expose credentials.
+- For newly implemented player-facing features, open each populated local route in the in-chat browser when it helps the user review and interact while development continues. Do not wait for approval between features unless a decision is required; apply visual feedback as steering and follow the current checkpoint.
+- Keep the designated lead preview server available for user review. A specialist's temporary server must use its isolated worktree and port, then be closed immediately after verification. Never commit browser auth state or expose credentials.
 - Never open, control, resize, or interfere with the user's personal desktop browser during development. Use the in-chat browser for interactive previews; if it is unavailable, use headless Playwright screenshots/checks and state that limitation.
+
+## Independent subagent browser verification
+
+- Each implementation subagent must verify its own work before returning it to the lead. Use headless Chrome by default, reuse the documented Playwright setup and repository verification utilities, and run only against an isolated worktree, browser context/profile and development port.
+- Up to three project-owned browser verification sessions may run simultaneously. Reduce concurrency if CPU, GPU or memory contention appears. Respect API rate limits and avoid duplicate broad queries.
+- Preserve hardware-accelerated WebGL when verifying 3D rendering; do not silently fall back to software rendering. For required visual checks, capture and inspect screenshots at requested viewports and interaction states. Check actual behavior, console errors and failed requests; compilation and unit tests alone do not establish success.
+- Close each browser, context and temporary server started by the subagent immediately after verification. Use `finally` cleanup so assertions, crashes and timeouts do not leave Chrome processes or servers behind. Do not terminate any process unless its executable, profile, parent and owning project have been verified.
+- The lead performs final integrated regression testing on the assembled candidate and reuses specialist evidence for unchanged behavior instead of repeating every successful specialist test.
 ## Change verification
 
 - Verify the rendered route and populated behavior; a passing build alone does not establish that a UI change works.
@@ -42,6 +50,7 @@
 - Write descriptions and labels for players, not developers. Avoid implementation terms such as public API, GraphQL, endpoints, schema and query limitations in ordinary interface copy.
 - Explain data coverage or limitations in concise plain language only when players need that context. Keep headings and explanatory text short; remove redundant introductions.
 - Keep technical details in development documentation. Apply this standard to new features and existing player-facing text whenever that area is updated; do not initiate a separate site-wide copy rewrite unless requested.
+- Keep the site unmistakably specific to Warhammer Online: Return of Reckoning and its community. Use natural player language and established game terms; avoid generic assistant-like copy, filler introductions, formulaic dashboard headings and interchangeable SaaS styling. Make each layout feel deliberate through authentic game artwork, the approved Warhammer controls, compact hierarchy and careful alignment. Do not add prose merely to make a page sound polished.
 
 - Prioritize usable screen space. Keep character headers, navigation and decoration compact so they do not unnecessarily push primary content down the page.
 - When recreating the original Warhammer interface, prioritize authentic MYP textures and UI definitions over approximations.
@@ -65,14 +74,18 @@
 - Verify normal, hover, focus, expanded/selected and disabled states at desktop, tablet and phone widths. Compare rendered output with source atlases to catch seams, clipping and incorrect stretching.
 - Once the user has visually approved a design and its required functional and responsive checks pass, consider it accepted. Do not repeatedly inspect, redesign or retest accepted visual work without new evidence of a defect.
 
+## Filter reset standard
+
+- Every new filterable page must include the shared Warhammer Reset Filters action. Disable it when filters are at their established defaults. Reset immediately, clear only that page's filter parameters, restore its established defaults and first page, and preserve route context and unrelated preferences such as the selected time zone. Keep the visible controls, results and URL synchronized. Audit existing filterable routes in small batches and retain correct reset implementations.
+
 ## Continuous improvement and handoff
 
 - For continuing Killboard work, read `CONTINUOUS_IMPROVEMENT.md` and the original comparative audit ledger before acting. Treat user steering as additive unless the user explicitly cancels/replaces the goal. Checkpoint the active task and resume point before switching; after urgent interruptions, resume automatically.
-- The current objective is the broader Phase II player-experience program recorded in the current sections of `CONTINUOUS_IMPROVEMENT.md`. The original comparative audit is evidence and a source of opportunities, not the scope limit. Historical handoffs that paused work pending an API update are superseded; an individual API limitation never stops independent queue work.
+- The current objective is Killboard Phase III, recorded in the current sections of `CONTINUOUS_IMPROVEMENT.md`. The original comparative audit is evidence and a source of opportunities, not the scope limit. Historical handoffs that paused work pending an API update are superseded; an individual API limitation never stops independent queue work.
 - Maintain the task queue and audit ledger through interruptions and compaction. Progress summaries are checkpoints, not completion. Pause only when requested, when the goal is complete, or when only documented external blockers remain.
 - Conserve context: rely on the persistent ledger, avoid repeating completed research or tests on unchanged code, inspect only relevant files, and continue independent work when one item is blocked. Keep progress updates concise.
 - Every UI change includes populated desktop, phone, and tablet rendering in the implementation pass, plus a check that desktop behavior remains sound. A passing build alone is insufficient. Localize new strings using project conventions.
-- Browser resource discipline is part of verification: avoid parallel browser runs, retain the local development server, and close each test session immediately after its evidence is captured.
+- Browser resource discipline is part of verification: allow up to three isolated headless specialist runs in parallel when resources permit, retain the lead preview server, and close each temporary browser session and server immediately after its evidence is captured. Keep in-chat interactive review on the lead-controlled queue.
 - Require fresh explicit user approval for each commit/push/merge/deployment. Approval for one release does not authorize another.
 
 ## Gear Preview release isolation and rollback

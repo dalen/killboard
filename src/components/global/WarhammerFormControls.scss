@@ -62,7 +62,7 @@
 
 .kills-filter-grid {
   align-items: end;
-  grid-template-columns: minmax(9rem, 1.15fr) auto minmax(10rem, 1fr);
+  grid-template-columns: minmax(9rem, 1.15fr) auto minmax(10rem, 1fr) auto;
 }
 
 .skirmish-filter-grid {
@@ -76,12 +76,18 @@
 }
 
 .kills-filter-grid:not(.has-time-zone) {
-  grid-template-columns: minmax(9rem, 1fr) auto;
+  grid-template-columns: minmax(9rem, 1fr) auto auto;
 }
 
 .kills-filter-grid .warhammer-checkbox {
   align-self: end;
   margin-bottom: 0.3rem;
+}
+
+.kills-filter-reset {
+  align-self: end;
+  justify-self: end;
+  margin-bottom: 0.2rem;
 }
 
 .activity-filter-grid {
@@ -404,6 +410,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .kills-filter-reset {
+    grid-column: 1 / -1;
+  }
+
   .skirmish-filter-actions {
     grid-column: 1 / -1;
     justify-self: end;
@@ -441,6 +451,10 @@
   .zone-comparison-filter-grid,
   .skirmish-filter-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kills-filter-reset {
+    grid-column: auto;
   }
 
   .skirmish-filter-actions {

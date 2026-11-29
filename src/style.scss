@@ -827,8 +827,22 @@ $tooltip-item-bonus: rgb(255, 255, 0);
   justify-content: space-between;
 }
 
-.kill-activity-heading .warhammer-form-field {
-  flex: 0 1 17rem;
+.kill-activity-filters {
+  align-items: end;
+  display: flex;
+  flex: 1 1 32rem;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  justify-content: flex-end;
+}
+
+.kill-activity-filters .warhammer-form-field {
+  flex: 1 1 8rem;
+  max-width: 12rem;
+}
+
+.kill-activity-filters > button {
+  flex: 0 0 auto;
 }
 
 .kill-activity-heading .warhammer-form-label {
@@ -860,8 +874,18 @@ $tooltip-item-bonus: rgb(255, 255, 0);
   .kill-activity-panel {
     padding: 0.55rem;
   }
-  .kill-activity-heading .warhammer-form-field {
+  .kill-activity-filters {
+    display: grid;
     flex-basis: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kill-activity-filters .warhammer-form-field {
+    max-width: none;
+  }
+
+  .kill-activity-filters > button {
+    justify-self: start;
   }
 }
 

@@ -10,7 +10,7 @@ import {
 } from 'date-fns';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Career, type Query } from '@/__generated__/graphql';
+import { Career, Realm, type Query } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { WarhammerSelect } from '@/components/global/WarhammerFormControls';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
@@ -22,8 +22,14 @@ const ACTIVE_CHARACTERS_SERIES = gql`
     $from: DateTime!
     $to: DateTime!
     $career: Career
+    $realm: Realm
   ) {
-    activeCharactersSeries(from: $from, to: $to, career: $career) {
+    activeCharactersSeries(
+      from: $from
+      to: $to
+      career: $career
+      realm: $realm
+    ) {
       hour
       order
       destruction
@@ -119,6 +125,17 @@ export const KillActivity = ({
   const career = Object.values(Career).includes(careerValue as Career)
     ? (careerValue as Career)
     : undefined;
+  const realmValue = search.get('activityRealm');
+  const realm = Object.values(Realm).includes(realmValue as Realm)
+    ? (realmValue as Realm)
+    : undefined;
+  const updateActivityFilter = (key: string, value: string): void => {
+    const next = new URLSearchParams(search);
+    const param = `activity${key}`;
+    if (value === 'all' || value === '') next.delete(param);
+    else next.set(param, value);
+    setSearch(next);
+  };
   const variables = React.useMemo(() => {
     const { from, to } = getActivityRange(period);
 
@@ -126,8 +143,9 @@ export const KillActivity = ({
       from: from.toISOString(),
       to: to.toISOString(),
       ...(career ? { career } : {}),
+      ...(realm ? { realm } : {}),
     };
-  }, [career, period]);
+  }, [career, period, realm]);
 
   const { loading, error, data } = useQuery<Query>(ACTIVE_CHARACTERS_SERIES, {
     variables,
@@ -175,13 +193,48 @@ export const KillActivity = ({
     ? t('components:killActivity.dailyAverage')
     : '';
   const valueDescription = dailyAverage ? `${dailyAverageLabel}; ` : '';
+  const activityFilters = (
+    <div className="kill-activity-filters">
+      <WarhammerSelect
+        id="kill-activity-career"
+        label={t('components:killActivity.careerFilter')}
+        value={career ?? 'all'}
+        options={[
+          { value: 'all', label: t('components:killActivity.allCareers') },
+          ...Object.values(Career).map((careerOption) => ({
+            value: careerOption,
+            label: t(`enums:career.${careerOption}`),
+          })),
+        ]}
+        onChange={(value) => updateActivityFilter('Career', value)}
+      />
+      <WarhammerSelect
+        id="kill-activity-realm"
+        label={t('components:killActivity.realmFilter')}
+        value={realm ?? 'all'}
+        options={[
+          { value: 'all', label: t('components:killActivity.allRealms') },
+          { value: Realm.Order, label: t('components:killActivity.order') },
+          {
+            value: Realm.Destruction,
+            label: t('components:killActivity.destruction'),
+          },
+          { value: Realm.Neutral, label: t('components:killActivity.neutral') },
+        ]}
+        onChange={(value) => updateActivityFilter('Realm', value)}
+      />
+    </div>
+  );
 
   if (loading) {
     return (
       <div className="warhammer-window-panel kill-activity-panel mb-3">
-        <p className="is-size-5 has-text-weight-semibold mb-2">
-          {activityTitle}
-        </p>
+        <div className="kill-activity-heading">
+          <h2 className="is-size-5 has-text-weight-semibold mb-1">
+            {activityTitle}
+          </h2>
+          {activityFilters}
+        </div>
         <progress className="progress" />
       </div>
     );
@@ -190,9 +243,12 @@ export const KillActivity = ({
   if (error) {
     return (
       <div className="warhammer-window-panel kill-activity-panel mb-3">
-        <p className="is-size-5 has-text-weight-semibold mb-2">
-          {activityTitle}
-        </p>
+        <div className="kill-activity-heading">
+          <h2 className="is-size-5 has-text-weight-semibold mb-1">
+            {activityTitle}
+          </h2>
+          {activityFilters}
+        </div>
         <ErrorMessage name={error.name} message={error.message} />
       </div>
     );
@@ -201,9 +257,12 @@ export const KillActivity = ({
   if (points.length === 0) {
     return (
       <div className="warhammer-window-panel kill-activity-panel mb-3">
-        <p className="is-size-5 has-text-weight-semibold mb-2">
-          {activityTitle}
-        </p>
+        <div className="kill-activity-heading">
+          <h2 className="is-size-5 has-text-weight-semibold mb-1">
+            {activityTitle}
+          </h2>
+          {activityFilters}
+        </div>
         <p>{t('common:noResults')}</p>
       </div>
     );
@@ -263,24 +322,7 @@ export const KillActivity = ({
         >
           {activityTitle}
         </h2>
-        <WarhammerSelect
-          id="kill-activity-career"
-          label={t('components:killActivity.careerFilter')}
-          value={career ?? 'all'}
-          options={[
-            { value: 'all', label: t('components:killActivity.allCareers') },
-            ...Object.values(Career).map((careerOption) => ({
-              value: careerOption,
-              label: t(`enums:career.${careerOption}`),
-            })),
-          ]}
-          onChange={(value) => {
-            const next = new URLSearchParams(search);
-            if (value === 'all') next.delete('activityCareer');
-            else next.set('activityCareer', value);
-            setSearch(next);
-          }}
-        />
+        {activityFilters}
       </div>
       <p className="has-text-grey kill-activity-description">
         {t('components:killActivity.description')}
