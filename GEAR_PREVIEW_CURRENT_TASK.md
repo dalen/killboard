@@ -1,6 +1,6 @@
 # Gear Preview Current Task
 
-Updated: 2026-11-29 06:34Z
+Updated: 2026-11-29 06:35Z
 
 ## Active milestone
 
@@ -12,7 +12,7 @@ Permanent acceptance steering (2026-11-28): for identical character, appearance,
 
 Resume the master workload now; do not deploy production again without fresh approval. Workload remains 32/65. Continue #16 weapons/held attachment parity and #65 matched City-Watch rendering in their specialist worktrees, then address other `In Development` rows from the tracker. Avoid duplicate investigations and do not close #64 broadly from the one verified tattoo case. Reconcile only verified acceptance evidence. See `.codex/recovery/GEAR_PREVIEW_RECOVERY_CHECKPOINT.md` for exact working tree, active agent and process state.
 
-Exact next actions: (1) update the Emissaryx rollback/task/handoff checkpoint with the completed production release and actual live evidence; (2) publish this coherent checkpoint to the authorized Emissaryx `codex/gear-preview` branch, preserving the pre-existing local source changes; (3) resume #16 and #65 with the existing subagents and isolated browser queue; (4) continue the master workload. Dalen production is verified at `5d7b9e84dc56f96575b21e26f033199832b7b43e`; no further deploy is authorized.
+Release outcome and rollback records are committed and pushed to authorized Emissaryx `origin/codex/gear-preview` as `73a3e55e413a5c9d9fc5c48dc05b5a70007cbaa2`; the remote ref matches. The functional tattoo fix, focused verifier, multi-agent browser rules and pre-existing work are included. `npx tsc --noEmit`, `node --check scripts/gear-preview-verify-zealot-tattoo-colour.cjs` and `git diff --check` passed before the commit. Exact next action: continue #16 and #65 with isolated specialist worktrees and browser slots, then proceed through the remaining master workload. Dalen production is verified at `5d7b9e84dc56f96575b21e26f033199832b7b43e`; no further deploy is authorized.
 
 ### Historical pre-merge candidate acceptance checkpoint — 2026-11-29 06:23Z
 
