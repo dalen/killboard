@@ -8,6 +8,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import './WarhammerFormControls.scss';
 
@@ -27,6 +28,26 @@ export const WarhammerFilterPanel = ({
     {children}
   </section>
 );
+
+export const WarhammerResetFilters = ({
+  disabled,
+  onClick,
+}: {
+  disabled: boolean;
+  onClick: () => void;
+}): ReactElement => {
+  const { t } = useTranslation('common');
+  return (
+    <button
+      className="button is-small"
+      type="button"
+      disabled={disabled}
+      onClick={onClick}
+    >
+      {t('resetFilters')}
+    </button>
+  );
+};
 
 export const WarhammerSelect = ({
   id,

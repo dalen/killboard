@@ -1,54 +1,41 @@
-# Gear Preview Developer Preview — release candidate
+# Current release candidate — Equipment set comparison and concise character rows
 
-Status: prepared on codex/gear-preview-preview-release, based on Dalen main
-429aebab3e96af75ec9bb3d3f9d8826d8822bc16. Not merged or deployed.
+Status: user authorized this batch for commit, push and deployment after the required checks pass. Candidate is based on the currently deployed Dalen `main`, including the authorized Gear Preview preview. Local verification passed; production deployment is pending.
 
-## Latest candidate correction — female Figleaf source resolution
+## Included
 
-The candidate now includes the narrowly selected resolver fix from Emissaryx
-checkpoint `36d350a`: direct Figleaf decal source fields resolve to the female
-mask, diffuse/specular, tint sources when the rendered body is female; ArtSwitch
-lookups remain unchanged. Later development checkpoints through `6dc8df6` were
-reviewed. They contain additional career/appearance verification scripts and
-documentation, but no other confirmed release-critical renderer corrections;
-those unfinished workload changes remain excluded.
+- Equipment Phase 2: career-specific armor-set discovery from bounded catalogue item IDs and current set membership; compact familiar set names sorted by minimum level; compare set pieces, rank/renown requirements, combined equipment statistics, numerical gains/losses, active numerical set thresholds, conditional effects, and catalogue/API coverage differences. Existing `/items` and `/item-compare` routes remain unchanged. Character profile identity tab displays `Armory` and retains `/character/:id/armory`.
+- Recent character Kills and Deaths: remove the redundant Order/Destruction word tags beside character names; keep career icons, character links, guild links and level/renown details.
+- Gear Preview rollback record and permanent release rules; current deployed Gear Preview code, route, assets and dependencies are unchanged.
 
-Candidate `npm test` passed (TypeScript, Vite production build and type-aware Oxlint).
-Production-style hardware-WebGL regressions passed for Witch Elf female hair and eye
-palettes, Dwarf male beard and skin, and Knight of the Blazing Sun male hair, beard
-and skin. The direct route and refresh populated; robots remained
-`noindex,nofollow,noarchive`. Both side panels rendered at 1600×1000, and the
-ordinary character route made zero preview-only chunk/catalogue/appearance/model
-requests. Page errors and failed requests: zero. Screenshots:
-`%TEMP%\gear-preview-release-updated-desktop-looks.png`,
-`%TEMP%\gear-preview-release-updated-left-dressing-room.png`,
-`%TEMP%\gear-preview-release-updated-right-looks.png`, and
-`%TEMP%\gear-preview-release-updated-right-dyes.png`. Updated candidate `ec5456cb599c97e7b1fec1b5e4d938f6ebe56930` is on draft PR [1082](https://github.com/dalen/killboard/pull/1082); GitHub Actions Build run [46209423527](https://github.com/dalen/killboard/actions/runs/46209423527) passed. Existing Sass and large-chunk warnings remain. Not merged/deployed.
+Files: `AGENTS.md`, `CONTINUOUS_IMPROVEMENT.md`, `GEAR_PREVIEW_ROLLBACK.md`, `RELEASE_SUMMARY.md`, `src/components/character/CharacterArmory.tsx`, `src/components/global/WarhammerFormControls.tsx`, `src/components/kill/KillsListTable.tsx`, `src/components/item/EquipmentSets.tsx`, `src/components/item/EquipmentSets.scss`, `src/components/item/equipmentStats.ts`, `src/data/armorSetCatalogue.json`, `src/i18n/en/common.json`, `src/i18n/en/pages.json`, `src/pages/Items.tsx`, and `src/style.scss`.
 
-The isolated candidate adds the unlisted direct route
-/character/:id/gear-preview, uses the existing Killboard shell/navbar and the
-original Warhammer side-panel textures/fonts, and shows a discreet ongoing Developer
-Preview label. The renderer remains lazy-loaded; no public navigation or character
-tab links were added. Route-scoped noindex,nofollow,noarchive is retained.
+## Excluded and preserved
 
-Verification: npm ci, npm test, npm run build and focused production-style hardware
-WebGL checks passed. Direct access and refresh populated the character and preserved
-robots metadata. At 1600x1000, 900x900 and 390x844, the Killboard navbar matched the
-ordinary character page and neither the page nor side panels overflowed horizontally.
-Ordinary pages made no preview-only chunk, catalogue, appearance, model-asset or
-Gear Preview GraphQL requests. Three original shared Warhammer UI images still load
-because the existing Armory/profile UI already uses them. Existing Sass deprecation
-and large-chunk build warnings remain.
+- Partial, unrelated `src/pages/InstanceRun.tsx` edits.
+- The 29 separate untracked texture extracts. Do not stage, alter or delete them.
+- Uncommitted Gear Preview work in the Emissaryx checkout. The already deployed preview is retained as the authorized baseline.
+- No dependency changes or Gear Preview runtime changes.
 
-Known gaps and rollback are recorded in docs/gear-preview-developer-preview.md.
-Local screenshots: %TEMP%\gear-preview-release-desktop.png and
-%TEMP%\gear-preview-release-mobile.png. No merge/deploy has been performed.
+## Verification
+
+- Exact candidate `npm test` passed: TypeScript, production Vite build and type-aware Oxlint. Existing Sass deprecation, bundle-size and repository-wide Oxlint warnings remain; the command exits successfully.
+- One headless Playwright instance selected populated Bright Wizard Carnage (level 5) and Hunter (level 8) sets, then verified URL-backed `setA`/`setB`, confirmed pieces, combined statistics, numerical differences and active set thresholds. Levels are sorted ascending. Desktop, tablet and phone screenshots are in `%TEMP%\equipment-sets-{desktop,tablet,phone}.png`; all three widths had no document overflow.
+- The same rendered check confirmed the character Kills page on `/character/2986096` has populated rows, no redundant realm tags and no horizontal overflow at desktop, tablet or phone widths. Screenshots are in `%TEMP%\character-realm-labels-{desktop,tablet,phone}.png`.
+- Browser console and page-error checks were clean. The browser closed in `finally`; only headless Playwright and the in-chat browser were used.
+- `git diff --check` passed. `npm audit --omit=dev` passed with zero production vulnerabilities. Full `npm audit` still reports the documented moderate development-only minimatch alert #175; the suggested Codegen downgrade is a major change and was not applied.
+- Production deployment and focused live verification remain pending the GitHub Actions run.
 
 ---
 
-# Current local work — Equipment discovery Phase 1
+# Deployed baseline — Gear Preview developer preview
 
-Status: implemented and locally verified; not committed or deployed. The Database menu now links to `/equipment` as Equipment, grouped career choices expose all 24 existing icons, and career selection is URL-backed. Career-compatible browsing reuses the existing item query and shared Warhammer form controls; individual comparison stays at `/item-compare`, and `/items` remains intact. Bright Wizard plus Helm filtering returned 25 populated records and persisted across refresh/back navigation. Headless checks at 1440×1000, 768×1024 and 390×844 had no client errors or horizontal overflow.
+The authorized preview was merged into Dalen `main` and deployed in `ea49b36993b04bad1df97655a1ebbefe3f28e2ad` (2026-11-28). It is part of the production baseline and is not part of this release's changes. Its pre-deployment main commit is `429aebab3e96af75ec9bb3d3f9d8826d8822bc16`. The feature commits are `33ca5eee5277619ad06832f64915a0450d32046b`, `3cc08d83ccaec1409d67fb3a58c6cf2d909f5b31`, `ec5456cb599c97e7b1fec1b5e4d938f6ebe56930`, and `81018d466c34856e099fb52bf606d7cb3eb958e0`, in chronological order. Selective rollback, shared asset preservation and route-only emergency disable steps are maintained in `GEAR_PREVIEW_ROLLBACK.md`; no disable or rollback is being performed.
+
+---
+# Historical checkpoint — Equipment discovery Phase 1
+
+Status: Phase 1 completed and deployed in 429aebab3e96af75ec9bb3d3f9d8826d8822bc16; details are in its deployed release record. The Database menu now links to `/equipment` as Equipment, grouped career choices expose all 24 existing icons, and career selection is URL-backed. Career-compatible browsing reuses the existing item query and shared Warhammer form controls; individual comparison stays at `/item-compare`, and `/items` remains intact. Bright Wizard plus Helm filtering returned 25 populated records and persisted across refresh/back navigation. Headless checks at 1440×1000, 768×1024 and 390×844 had no client errors or horizontal overflow.
 
 Review of the existing item detail query, `ItemSet` membership/bonus relations, character gear-stat aggregation, and the compact MYP armor-set catalogue found a bounded path for set discovery and comparison. A production check matched all 24 career-specific item IDs in one catalogue row to their recorded career restrictions and item sets. Phase 2 can query only selected career/set item IDs and then fetch the two selected sets' pieces and bonus relations; it does not require downloading the item database. The source catalogue is dated, so completeness must be validated and missing pieces disclosed before release. Phase 3 remains mixed/custom loadout comparison and supported acquisition refinements. API requests and existing limitations are consolidated in [DALEN_API_REQUESTS.md](DALEN_API_REQUESTS.md); no upstream schema re-investigation or dependency changes were made.
 

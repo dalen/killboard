@@ -20,5 +20,6 @@
   "instances": "Instances",
   "scenarios": "Scenarios",
   "tier": "Tier",
-  "noResults": "No results found"
+  "noResults": "No results found",
+  "resetFilters": "Reset Filters"
 }

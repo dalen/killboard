@@ -856,20 +856,6 @@ $tooltip-item-bonus: rgb(255, 255, 0);
   vertical-align: middle;
 }
 
-.kill-realm-label {
-  display: inline-block;
-  font-size: 0.68rem;
-  margin-left: 0.35rem;
-  white-space: nowrap;
-}
-
-.kill-realm-label.is-order {
-  color: #64b3f0;
-}
-.kill-realm-label.is-destruction {
-  color: #f06070;
-}
-
 @media screen and (max-width: 600px) {
   .kill-activity-panel {
     padding: 0.55rem;

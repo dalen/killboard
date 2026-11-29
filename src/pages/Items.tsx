@@ -29,6 +29,7 @@ import { ITEM_FRAGMENT } from '@/components/item/ItemListEntryFragment';
 import { itemNameClass } from '@/itemUtils';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { careerIcon } from '@/utils';
+import { EquipmentSets } from '@/components/item/EquipmentSets';
 import './Equipment.scss';
 
 const SEARCH_ITEMS = gql`
@@ -246,6 +247,8 @@ export const Items = ({
 }): ReactElement => {
   const [perPage, setPerPage] = useState(25);
   const [search, setSearch] = useSearchParams();
+  const selectedCareer = getCareer(search);
+  const isSetView = equipmentMode && search.get('view') === 'sets';
   const [draftSearch, setDraftSearch] = useState(
     () => new URLSearchParams(search),
   );
@@ -263,6 +266,7 @@ export const Items = ({
         order: getSort(search),
         first: perPage,
       },
+      skip: isSetView,
     },
   );
   const sourceItemIds = (data?.items?.nodes ?? []).map(({ id }) => id);
@@ -273,7 +277,7 @@ export const Items = ({
         itemIds: sourceItemIds,
         first: sourceItemIds.length,
       },
-      skip: sourceItemIds.length === 0,
+      skip: isSetView || sourceItemIds.length === 0,
     },
   );
   const { width } = useWindowDimensions();
@@ -281,7 +285,6 @@ export const Items = ({
   const careers = Object.values(Career).toSorted((left, right) =>
     t(`enums:career.${left}`).localeCompare(t(`enums:career.${right}`)),
   );
-  const selectedCareer = getCareer(search);
   const updateCareer = (career?: Career) => {
     const next = new URLSearchParams(search);
     if (career) {
@@ -295,16 +298,17 @@ export const Items = ({
   };
 
   if (loading) {
-    return <progress className="progress" />;
+    if (!isSetView) return <progress className="progress" />;
   }
-  if (error) {
+  if (error && !isSetView) {
     return <ErrorMessage name={error.name} message={error.message} />;
   }
-  if (data?.items?.nodes == null) {
+  if ((data?.items?.nodes == null || data.items.pageInfo == null) && !isSetView) {
     return <ErrorMessage customText={t('common:notFound')} />;
   }
 
-  const { nodes: entries, pageInfo } = data.items;
+  const entries = data?.items?.nodes ?? [];
+  const pageInfo = data?.items?.pageInfo;
   const sourceByItemId = new Map(
     (sourceData?.items?.nodes ?? []).map((item) => [item.id, item]),
   );
@@ -358,6 +362,87 @@ export const Items = ({
       {t(`enums:itemRarity.${rarity}`)}
     </option>
   ));
+  const renderCareerPicker = () => (
+    <WarhammerFilterPanel className="equipment-career-panel">
+      <div className="equipment-career-heading">
+        <h2>{t('pages:equipment.chooseCareer')}</h2>
+        <button
+          type="button"
+          className="button is-small"
+          aria-pressed={!selectedCareer}
+          onClick={() => updateCareer()}
+        >
+          {t('pages:equipment.allCareers')}
+        </button>
+      </div>
+      <div className="equipment-career-realms">
+        {(['order', 'destruction'] as const).map((realm) => (
+          <section className={`equipment-career-group is-${realm}`} key={realm}>
+            <h3>{t(`pages:equipment.${realm}`)}</h3>
+            <div className="equipment-career-grid">
+              {careers
+                .filter((career) => getCareerRealm(career) === realm)
+                .map((career) => (
+                  <button
+                    className="equipment-career-option button is-small"
+                    type="button"
+                    key={career}
+                    title={t(`enums:career.${career}`)}
+                    aria-pressed={selectedCareer === career}
+                    onClick={() => updateCareer(career)}
+                  >
+                    <img src={careerIcon(career)} alt="" loading="lazy" />
+                    <span>{t(`enums:career.${career}`)}</span>
+                  </button>
+                ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </WarhammerFilterPanel>
+  );
+  const equipmentModeUrl = (view?: 'browse' | 'sets'): string => {
+    const next = new URLSearchParams(search);
+    if (view === 'sets') next.set('view', 'sets');
+    else next.delete('view');
+    return `/equipment${next.size ? `?${next.toString()}` : ''}`;
+  };
+  const renderEquipmentModeTabs = () => (
+    <div className="tabs is-boxed warhammer-profile-tabs equipment-mode-tabs">
+      <ul>
+        <li className={!isSetView ? 'is-active' : undefined}>
+          <Link to={equipmentModeUrl('browse')} aria-current={!isSetView ? 'page' : undefined}>
+            {t('pages:equipment.browseEquipment')}
+          </Link>
+        </li>
+        <li className={isSetView ? 'is-active' : undefined}>
+          <Link to={equipmentModeUrl('sets')} aria-current={isSetView ? 'page' : undefined}>
+            {t('pages:equipment.compareSets')}
+          </Link>
+        </li>
+      </ul>
+    </div>
+  );
+
+  if (isSetView) {
+    return (
+      <div className="container is-max-widescreen equipment-page mt-2">
+        <nav className="breadcrumb" aria-label="breadcrumbs">
+          <ul>
+            <li><Link to="/">{t('common:home')}</Link></li>
+            <li className="is-active"><Link to="/equipment">{t('pages:equipment.title')}</Link></li>
+          </ul>
+        </nav>
+        <header className="equipment-page-heading">
+          <h1 className="title is-3">{t('pages:equipment.title')}</h1>
+          <Link className="button" to="/item-compare">{t('pages:equipment.compareItems')}</Link>
+        </header>
+        {renderCareerPicker()}
+        {renderEquipmentModeTabs()}
+        <EquipmentSets career={selectedCareer} search={search} setSearch={setSearch} />
+      </div>
+    );
+  }
   const selectFilter = ({
     id,
     label,
@@ -457,46 +542,8 @@ export const Items = ({
               {t('pages:equipment.compareItems')}
             </Link>
           </header>
-          <WarhammerFilterPanel className="equipment-career-panel">
-            <div className="equipment-career-heading">
-              <h2>{t('pages:equipment.chooseCareer')}</h2>
-              <button
-                type="button"
-                className="button is-small"
-                aria-pressed={!selectedCareer}
-                onClick={() => updateCareer()}
-              >
-                {t('pages:equipment.allCareers')}
-              </button>
-            </div>
-            <div className="equipment-career-realms">
-              {(['order', 'destruction'] as const).map((realm) => (
-                <section
-                  className={`equipment-career-group is-${realm}`}
-                  key={realm}
-                >
-                  <h3>{t(`pages:equipment.${realm}`)}</h3>
-                  <div className="equipment-career-grid">
-                    {careers
-                      .filter((career) => getCareerRealm(career) === realm)
-                      .map((career) => (
-                        <button
-                          className="equipment-career-option button is-small"
-                          type="button"
-                          key={career}
-                          title={t(`enums:career.${career}`)}
-                          aria-pressed={selectedCareer === career}
-                          onClick={() => updateCareer(career)}
-                        >
-                          <img src={careerIcon(career)} alt="" loading="lazy" />
-                          <span>{t(`enums:career.${career}`)}</span>
-                        </button>
-                      ))}
-                  </div>
-                </section>
-              ))}
-            </div>
-          </WarhammerFilterPanel>
+          {renderCareerPicker()}
+          {renderEquipmentModeTabs()}
         </>
       ) : null}
       {!equipmentMode && (
@@ -714,7 +761,8 @@ export const Items = ({
         </table>
       </div>
       <QueryPagination
-        pageInfo={pageInfo}
+        // items/pageInfo exists on the Browse Equipment route, which owns pagination.
+        pageInfo={pageInfo!}
         perPage={perPage}
         onPerPageChange={setPerPage}
         refetch={refetch}

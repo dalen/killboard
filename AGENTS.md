@@ -74,3 +74,12 @@
 - Every UI change includes populated desktop, phone, and tablet rendering in the implementation pass, plus a check that desktop behavior remains sound. A passing build alone is insufficient. Localize new strings using project conventions.
 - Browser resource discipline is part of verification: avoid parallel browser runs, retain the local development server, and close each test session immediately after its evidence is captured.
 - Require fresh explicit user approval for each commit/push/merge/deployment. Approval for one release does not authorize another.
+
+## Gear Preview release isolation and rollback
+
+- Treat deployed `origin/main`, including the authorized Gear Preview developer preview, as the baseline. Do not remove, revert, disable, or modify that deployed preview unless explicitly requested.
+- Keep new Gear Preview development in its dedicated checkout and branch. Gear Preview changes must use dedicated commits and must never share a commit with unrelated Killboard improvements.
+- Maintain `GEAR_PREVIEW_ROLLBACK.md` whenever Gear Preview changes. Record deployed commits, pre-deployment base, preview-only code/assets/dependencies, and shared Killboard dependencies.
+- Preserve backward compatibility for shared components. Before rollback, inspect current references and retain every component or asset used outside the preview. Keep existing character Armory, tooltip, Warhammer navigation, controls, frames and chain scrollbar functionality intact.
+- Roll back with selective `git revert` commits in a new branch/worktree. Never use `git reset --hard` or force-push. Validate rollback feasibility in an isolated worktree; never test rollback by modifying `main`.
+- Keep a documented route-level access-disable procedure available for urgent removal of preview access; do not disable the currently authorized preview without a request.

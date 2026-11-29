@@ -1,24 +1,13 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { Career, type Kill } from '@/__generated__/graphql';
+import { type Kill } from '@/__generated__/graphql';
 import { CareerIcon } from '@/components/CareerIcon';
 import { GuildLink } from '@/components/global/GuildLink';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import clsx from 'clsx';
 import { type KillTimeZoneMode, formatKillTime } from './killTime';
-import { getCareerRealm } from './careerRealm';
 import './KillsListTable.scss';
-
-const RealmLabel = ({ career }: { career: Career }): React.ReactElement => {
-  const { t } = useTranslation('components');
-  const realm = getCareerRealm(career);
-  return (
-    <span className={`kill-realm-label is-${realm}`}>
-      {t(`killsList.${realm}`)}
-    </span>
-  );
-};
 
 export const KillsListTable = ({
   data,
@@ -74,7 +63,6 @@ export const KillsListTable = ({
                       <Link to={`/character/${attacker.character.id}`}>
                         <strong>{attacker.character.name}</strong>
                       </Link>
-                      <RealmLabel career={attacker.character.career} />
                       <GuildLink guild={attacker.guild} />
                       <small>
                         Lvl {attacker.level} · RR {attacker.renownRank}
@@ -97,7 +85,6 @@ export const KillsListTable = ({
                       <Link to={`/character/${victim.character.id}`}>
                         <strong>{victim.character.name}</strong>
                       </Link>
-                      <RealmLabel career={victim.character.career} />
                       <GuildLink guild={victim.guild} />
                       <small>
                         Lvl {victim.level} · RR {victim.renownRank}
@@ -203,9 +190,6 @@ export const KillsListTable = ({
                           >
                             <strong>{kill.attackers[0].character.name}</strong>
                           </Link>
-                          <RealmLabel
-                            career={kill.attackers[0].character.career}
-                          />
                           <br />
                           <GuildLink guild={kill.attackers[0].guild} />
                         </div>
@@ -231,7 +215,6 @@ export const KillsListTable = ({
                           <Link to={`/character/${kill.victim.character.id}`}>
                             <strong>{kill.victim.character.name}</strong>
                           </Link>
-                          <RealmLabel career={kill.victim.character.career} />
                           <br />
                           <GuildLink guild={kill.victim.guild} />
                         </div>
