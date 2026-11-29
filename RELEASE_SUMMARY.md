@@ -1,10 +1,10 @@
-# Latest deployed release — Creature and Guild Members Reset Filters
+# Latest deployed release — Instance Runs and Instance Statistics Reset Filters
 
-Deployed to Dalen `main` in commit `d1115a1fc52d1bda8a4f3fbbd2cee075780d74f6` (`feat: add reset filters to creatures and guild members`). GitHub Actions Build and Deploy run [46288911200](https://github.com/dalen/killboard/actions/runs/46288911200) succeeded.
+Deployed to Dalen `main` in commit `f3d0c9f8cb82968f90fd3701c7bbc3e45ea3dadb` (`feat: add reset filters to instance run views`). GitHub Actions Build and Deploy run [46289892216](https://github.com/dalen/killboard/actions/runs/46289892216) succeeded.
 
-Production Creature Reset cleared the realm filter, restored the default 50 rows, disabled itself and preserved unrelated URL state. Production Goblin Workers Union members (#3936) reset from page 3 (9 rows) to page 1 (25 rows), clearing career/page filters while retaining sort and page-size settings. Desktop/tablet/phone checks passed with no overflow, page errors or failed responses.
+Production Instance Runs reset cleared instance, period, encounter/rating and cursor filters, returned 25 populated filtered rows to 16 rows in the default 7-day window, preserved the unrelated `foo=keep` value and disabled itself. Production Instance Statistics #260 retained 23 populated encounter rows while reset cleared date, comparison, completion and rating filters, preserved the route and unrelated query state, and disabled itself. The deployed static host returned its SPA fallback response for direct deep links; the app rendered both populated routes and all reset interactions completed. No data requests failed. Desktop/tablet/phone checks passed locally on the exact candidate.
 
-Only the Creature page, shared form-control layout, Guild Member list styling and release records were included.
+Only the two Instance filter components and associated release records were included. Previous Creature and Guild Members Reset deployment remains recorded below.
 
 ## Previous deployed release — Character Scenario record summary
 
@@ -20,13 +20,11 @@ Production `/items?query=overlord` reset immediately to the default first 25 res
 
 Only `src/pages/Items.tsx` and the associated release records were included.
 
-## Current local candidate — Instance Runs and Instance Statistics Reset Filters
+## Previous deployed release — Creature and Guild Members Reset Filters
 
-Based on deployed Dalen `main` at `d1115a1fc52d1bda8a4f3fbbd2cee075780d74f6`. The candidate changes only `src/components/instance_run/InstanceRunsFilters.tsx` and `src/components/instance_statistics/InstanceEncounterRunsFilters.tsx`.
+Deployed to Dalen `main` in commit `d1115a1fc52d1bda8a4f3fbbd2cee075780d74f6` (`feat: add reset filters to creatures and guild members`). GitHub Actions Build and Deploy run [46288911200](https://github.com/dalen/killboard/actions/runs/46288911200) succeeded.
 
-Instance Runs Reset restores the established Last 7 days, All instances, no additional encounter/rating constraints, first page and 25 rows. It immediately updates the form/results and removes its filter/cursor parameters while preserving unrelated query values. Instance Statistics Reset restores the established all-history defaults (blank dates, not completed-only, no comparison or rating bounds), updates every visible control immediately, clears only its filter keys, and preserves the instance route and unrelated query values.
-
-Headless Chrome passed populated filter and reset interactions. Instance Statistics #260 returned 23 encounter rows for a bounded date window; after reset, both date fields, completion checkbox, and all six rating inputs cleared, previous-period comparison turned off, and Reset disabled. Instance Runs returned to period `7d`, instance `all`, disabled custom date controls, and Reset disabled. Desktop/tablet/phone layouts had no overflow, browser page errors or failed responses. `npm test` and `git diff --check` passed on the exact application candidate. This candidate is uncommitted and undeployed.
+Production Creature Reset cleared the realm filter, restored the default 50 rows, disabled itself and preserved unrelated URL state. Production Goblin Workers Union members (#3936) reset from page 3 (9 rows) to page 1 (25 rows), clearing career/page filters while retaining sort and page-size settings. Desktop/tablet/phone checks passed with no overflow or failed data requests.
 
 # Previous deployed release — Instance Run encounter attempt history
 

@@ -1,11 +1,11 @@
 
 ## Phase III active checkpoint — 2026-11-29
 
-The current Dalen `main` baseline is `d1115a1fc52d1bda8a4f3fbbd2cee075780d74f6`, including authorized Gear Preview, Kills-section filters, Quests realm filters, Scenario group-size filters, Guild Feud improvements, Instance Run attempt history, Character Scenario summary, Items/Equipment Browse Reset, and Creature/Guild Members Reset Filters. Creature/Guild Members Reset Build and Deploy run `46288911200` succeeded. The separate Gear Preview rollback ledger is maintained in `GEAR_PREVIEW_ROLLBACK.md`.
+The current Dalen `main` baseline is `f3d0c9f8cb82968f90fd3701c7bbc3e45ea3dadb`, including authorized Gear Preview, Kills-section filters, Quests realm filters, Scenario group-size filters, Guild Feud improvements, Instance Run attempt history, Character Scenario summary, and Reset Filters coverage through Instance Runs and Instance Statistics. Build and Deploy run `46289892216` succeeded. The separate Gear Preview rollback ledger is maintained in `GEAR_PREVIEW_ROLLBACK.md`.
 
 Each implementation specialist verifies its own isolated change with headless Chrome, then closes its browser context and temporary server. Up to three isolated sessions may run concurrently; lower concurrency if resources contend. The lead reuses specialist evidence and performs integrated regression checks. Older one-browser-at-a-time notes below are historical.
 
-Instance Run encounter history, Character Scenario record summary, Items/Equipment Browse Reset, and Creature/Guild Members Reset are deployed and verified. Production Creature and populated Goblin Workers Union Members pages reset to defaults while preserving unrelated URL context and sort/page-size preferences. The next local Reset Filters candidate covers Instance Runs and Instance Statistics; populated reset behavior and responsive layouts passed on deployed base `d1115a1`. The 29 untracked texture files remain untouched.
+Instance Run encounter history, Character Scenario record summary, and Reset Filters for Items, Equipment Browse, Creatures, Guild Members, Instance Runs and Instance Statistics are deployed. Production Instance Runs reset from a filtered 25-row Gunbad list to the default 7-day results (16 rows), preserve unrelated URL state and disable Reset. Instance Statistics #260 retained 23 populated rows while clearing its date, comparison, completion and rating filters and preserving its route. Candidate `f3d0c9f` passed `npm test`, diff checks, and desktop/tablet/phone verification; GitHub Actions and production behavior passed. The 29 untracked texture files remain untouched.
 
 Previous application release `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove PvP heatmap links from location maps`) passed Build and Deploy run `46224342760`; production Creature and Quest maps retained location markers without linking to PvP heatmaps.
 
@@ -19,8 +19,8 @@ Previous application release `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove
 | Character Scenario record summary | Deployed at `0d32fad`; populated totals and responsive production views verified | Completed; retain as deployed behavior |
 | Items and Equipment Browse Reset Filters | Deployed at `ed7792f`; production reset verified on both routes with selected career context preserved | Completed; retain as deployed behavior |
 | Creatures and Guild Members Reset Filters | Deployed at `d1115a1`; production pagination reset and preference preservation verified | Completed; retain as deployed behavior |
-| Instance Runs and Instance Statistics Reset Filters | Populated local interactions, reset defaults, URL preservation and desktop/tablet/phone layouts verified | Prepare the next small release; then continue with game-object, instance search and item-detail filters |
-| Reset Filters rollout | Activity, Zone Comparison, Kills, Quests, Scenario group-size, Guild Feud, Items, Equipment Sets, Creatures and Guild Members are covered | Continue remaining route families from the audit ledger |
+| Instance Runs and Instance Statistics Reset Filters | Deployed at `f3d0c9f`; populated production reset and local responsive verification passed | Completed; continue with Game Objects and Instances search filters |
+| Reset Filters rollout | Activity, Zone Comparison, Kills, Quests, Scenario group-size, Guild Feud, Items, Equipment Sets, Creatures, Guild Members, Instance Runs and Instance Statistics are covered | Continue remaining route families from the audit ledger: Game Objects, Instances, item purchase/vendors/chapters and Creature vendor items |
 | Mask Finder / Pie Finder | Pending; prior comparative audit is the starting evidence | Focused assessment after current releases |
 | Career guides and analytics | Pending | Assess a useful source-backed first feature after current releases |
 | API-dependent requests | Blocked individually as documented in `DALEN_API_REQUESTS.md` | Recheck only when deployed schema evidence changes |
