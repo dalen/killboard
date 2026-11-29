@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-29",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "6955bedacad871aed842864f9bb6369a25d643fe",
-    "primaryWorktreeHead": "6955bedacad871aed842864f9bb6369a25d643fe",
-    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed KC-077 character pagination correction 6955bedacad871aed842864f9bb6369a25d643fe; the full-width shared character footer and non-floating framed-panel pagination fix are the locally verified follow-up. KC-032 Scenario list, Skirmish detail, Instance Hub and Guild Feud panel families are production verified; KC-076 Scenario group-size filters and KC-077 shared pagination are deployed. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
+    "deployedMain": "b8ee1300fd9e9a578316a3df71656bc416fa8b3c",
+    "primaryWorktreeHead": "b8ee1300fd9e9a578316a3df71656bc416fa8b3c",
+    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed KC-077 full-width character pagination commit b8ee1300fd9e9a578316a3df71656bc416fa8b3c. The character Kills and Deaths use one page-size selector in a shared full-width footer with independent page navigation; footer-style pagers no longer float over Warhammer panel frames. KC-032 Scenario list, Skirmish detail, Instance Hub and Guild Feud panel families are production verified; KC-076 Scenario group-size filters and KC-077 shared pagination are deployed. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -1208,7 +1208,7 @@
         "Footers fit desktop, tablet and phone layouts without horizontal page overflow and remain keyboard accessible.",
         "The permanently retired Ranked route is excluded and keeps its existing pagination behavior."
       ],
-      "evidence": "Shared footers deployed in 0993c08830bd445afc0d21296a0b12b0521347eb (Build and Deploy 46320525973); character Kills and Deaths shared selector and viewport-aware menu deployed in 6955bedacad871aed842864f9bb6369a25d643fe (Build and Deploy 46322423350). Production populated Playwright verified Scenarios (25 rows, Page 1 of 30), Guild Members (25 rows, Page 1 of 3), Guild Feud at 25/50 rows, and character #2986096 at 25/50 rows per column. The character selector appears once, the dropdown stays on-screen at the bottom edge, and independent navigation was verified locally. Desktop/tablet/phone layouts passed without page errors, failed application requests or document overflow. Local `npm test` and `git diff --check` passed. Screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md and RELEASE_SUMMARY.md.",
+      "evidence": "Shared footers deployed in 0993c08830bd445afc0d21296a0b12b0521347eb (Build and Deploy 46320525973); character Kills and Deaths shared selector and viewport-aware menu deployed in 6955bedacad871aed842864f9bb6369a25d643fe (Build and Deploy 46322423350); full-width footer and Warhammer frame clearance deployed in b8ee1300fd9e9a578316a3df71656bc416fa8b3c (Build and Deploy 46324140757). Production populated Playwright verified Scenarios (25 rows, Page 1 of 30), Guild Members (25 rows, Page 1 of 3), Guild Feud at 25/50 rows, and character #2986096 at 25/50 rows per column. The character selector appears once in a shared full-width footer, the dropdown stays on-screen at the bottom edge, and independent navigation was verified locally. Scenario panels keep 24px between table and footer and 18px from footer to the panel edge. Desktop/tablet/phone layouts passed without page errors, failed application requests or document overflow. Local `npm test` and `git diff --check` passed. Screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md and RELEASE_SUMMARY.md.",
       "nextAction": "Continue KC-032 with the next related page family."
     }
   ],
