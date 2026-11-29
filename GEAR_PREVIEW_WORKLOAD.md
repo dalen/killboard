@@ -1,6 +1,6 @@
 # Gear Preview Workload — Current Source of Truth
 
-Updated: 2026-11-29 07:55Z.
+Updated: 2026-11-29 08:01Z.
 
 ## Current instructions and scope
 
@@ -232,3 +232,6 @@ Male High Elf Swordmaster (`hem`, race 4, gender 1), live set option 7166 Triump
 ### Fourth distinct body-coverage sample (#3) — 2026-11-29 07:55Z
 
 Male Chosen/Chaos `cwm_skeleton`, source set option4424 (Conqueror visual configuration, selector canonicalizes an identical Dominator label): Conqueror Carapace item434352/model9704→`cw_armor_cc_04_al_body`; Skullcase 434340/model9701→`cw_helm_cc_04_al`; Shoulderguards 434328/model9700→`cw_armor_cc_04_al_shoulder`; each maps to `cwm`. Base mesh WAR IDs0,2,4,5,6,7,8,9; body 0,2,6,8; helm19,20,22,23,24; shoulder10,11. The actual compatible selected configuration and every observed GLB matched the index and returned 200. RTX 3080 Ti / ANGLE D3D11; stable front hash2278396873/rear3145770063; inspected captures show full body/underlay and no obvious gaps/clipping. No failed request/page errors; one unrelated Chaos head-accessory tint 404, with existing React warnings. `scripts/gear-preview-verify-chosen-body-coverage.cjs`. Four distinct coverage cases now pass (Dark Elf, Dwarf, High Elf, Chaos); this does not finish comprehensive #3.
+### Beard 6 original-client specular availability reconciliation (#65) — 2026-11-29 08:01Z
+
+The Wartool/Killboard resolver is correct: FigurePart64 uses specular ArtSwitch165; its humanMale value467318 maps to `emm_base_beard_g_spec_01.png`, whose canonical `assets.warol.net/live/art/figures/decals/emm_base_beard_g/specular/emm_base_beard_g_spec_01.png` returns 404. Exact-name/ID inspection of available original ART.MYP, ART2.MYP and ART3.MYP extracted paths finds Emm diffuse, tint and mask files but no corresponding Emm specular. ART2 contains only `cmm_base_beard_g_spec_01.specular` (9,708 bytes), which maps to distinct source value791; it is not equivalent. Do not alias it or claim a safe fallback. No game asset was copied. This establishes a public and available-client-source asset gap, not a renderer/resolver fix. `renderer_parity` is now checking a separate matched Zealot face surface for #65; legacy remains the default.

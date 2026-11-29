@@ -448,3 +448,7 @@ Male High Elf Swordmaster/`hem` with source set option 7166 Triumphant Defender 
 ### 2026-11-29 fourth distinct body-coverage sample (#3)
 
 Male Chosen/Chaos `cwm` with the live selectable Conqueror visual set used exact Chosen mappings for body model9704, helm9701 and shoulder9700. FigurePart and source mesh locations match Wartool coverage ownership; selected GLBs returned 200. The inspected front/rear RTX 3080 Ti/ANGLE captures show intact full body and underlay without obvious gaps. One unrelated Chaos head-accessory tint returned 404; there were no failed requests or page errors. Verifier `scripts/gear-preview-verify-chosen-body-coverage.cjs`. Four different race/body families have sample coverage, but #3 remains open.
+
+### 2026-11-29 Beard 6 source-map availability (#65)
+
+The exact FigurePart64 humanMale specular comes from switch165 value467318 (`emm_base_beard_g_spec_01.png`). The canonical Emm URL returns 404. Original ART/ART2/ART3 MYP extracted paths contain the Emm beard diffuse/tint/mask but no Emm specular; ART2 has only the different Cmm specular (`cmm_base_beard_g_spec_01.specular`, 9,708 bytes), correctly resolved by separate switch value791. There is no source evidence supporting Cmm→Emm substitution, and no game asset was copied. This is an asset availability limitation, not a figurepart resolver mismatch. Keep legacy default; #65 remains open.
