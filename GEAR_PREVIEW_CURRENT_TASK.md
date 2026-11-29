@@ -1,6 +1,6 @@
 # Gear Preview Current Task
 
-Updated: 2026-11-29 07:35Z
+Updated: 2026-11-29 07:39Z
 
 ## Active milestone
 
@@ -10,7 +10,7 @@ Permanent acceptance steering (2026-11-28): for identical character, appearance,
 
 ## Exact next action
 
-Checkpoint `af99bf63b3a7a233b4d5c6ac817b594491c99172` is published and confirmed on Emissaryx `codex/gear-preview`; production remains at Dalen merge `5d7b9e84dc56f96575b21e26f033199832b7b43e`. Verified workload stays 34/65. #3 has one passing female Witch Elf/Beastlord underlay case; a male Ironbreaker/Dominator case is selected and awaiting the shared browser slot. #16 includes the Swordmaster Root sample; #64 includes White Lion hair and now a distinct Chaos Zealot skin-colour sample. `motion_events` is implementing the source-confirmed Greenskin radio-visibility correction for #53, `renderer_parity` owns the second #3 sample, and `zealot_tattoo_colour` is verifying the independent female Chaos Zealot eye-colour channel. Root's exact next action: publish the #53 source discrepancy and verifier evidence, then continue non-overlapping P0 work. The shared browser runner currently has one lock held by the #53 agent; preserve the three-session cap. No new production deployment is authorized.
+Checkpoint `36875e197f1d42f9930d02a0b764b8da5ba3b914` is published and confirmed on Emissaryx `codex/gear-preview`; production remains at Dalen merge `5d7b9e84dc56f96575b21e26f033199832b7b43e`. Verified workload stays 34/65. #3 now has passing female Witch Elf/Beastlord and male Ironbreaker/Oppressor underlay cases; a third distinct race/family is in progress as resources permit. #16 includes the Swordmaster Root sample; #64 includes White Lion hair and now a distinct Chaos Zealot skin-colour sample. `motion_events` is implementing the source-confirmed Greenskin radio-visibility correction for #53, `renderer_parity` has completed two bounded #3 samples and is checking #13 next, and `zealot_tattoo_colour` is verifying the independent female Chaos Zealot eye-colour channel. Root's exact next action: publish the #53 source discrepancy and verifier evidence, then continue non-overlapping P0 work. The shared browser runner currently has one lock held by the #53 agent; preserve the three-session cap. No new production deployment is authorized.
 
 Release outcome and rollback records were committed/pushed to authorized Emissaryx `origin/codex/gear-preview` as `73a3e55e413a5c9d9fc5c48dc05b5a70007cbaa2`, `e6b0d728814c587ca62be6ab6b3048356f6b6608`, pose/appearance checkpoint `40b00c32e85ccf090693d46d288407f80f84fd2d`, and focused verification checkpoint `2897d650da94373cd383acdb2f7f33ed14a0660d`; each remote ref was confirmed. The latest checkpoint adds #54 stance round-trip evidence, Black Orc Root transform verification and the #65 canonical beard-specular gap. Only this short current-task agent-resume note is pending after that push; it will be published promptly. Dalen production remains at `5d7b9e84dc56f96575b21e26f033199832b7b43e`; no further deployment is authorized.
 

@@ -1,6 +1,6 @@
 # Gear Preview Workload — Current Source of Truth
 
-Updated: 2026-11-29 07:34Z.
+Updated: 2026-11-29 07:39Z.
 
 ## Current instructions and scope
 
@@ -215,3 +215,4 @@ Female Chaos Zealot Art 16 Face 1 maps `base_head_a_01` FigurePart 2 `colorChoic
 ### Career source controls: male-only careers (#53) — 2026-11-29 07:34Z
 
 Wartool/original client `characterselectwindow.lua` confirms all seven live male-only career samples select Male, disable Female and load the source-mapped player body. Slayer maps to model1001/`dwm_skeleton`; Black Orc and Choppa to 1003/`orm_skeleton`; Shaman and Squig Herder to 1004/`gom_skeleton`; Chosen and Marauder to 1009/`cwm_skeleton`. This resolves the apparent Marauder model1007 mismatch: the source look art maps Marauder to 1009. The only demonstrated UI mismatch is that the original client hides both gender buttons for Greenskin race, whereas the Dressing Room shows a selected Male and disabled Female radio for Black Orc, Choppa, Shaman and Squig Herder. Slayer, Chosen and Marauder radio controls match source behavior. All seven bodies populated (36–43 meshes); the four unique model GLBs returned 200. Source/UI screenshots were inspected on RTX 3080 Ti / ANGLE D3D11. The browser assertion run exited 1 because nine known unavailable optional hair/decal textures include a loader error for Slayer `dw_base_hair_sl_c_01/dwm.glb`; no GraphQL errors or failed requests. Treat these asset limitations separately from the observed control mismatch. `motion_events` is implementing the narrow Greenskin control visibility correction and regression on a clean worktree at current Emissaryx HEAD. #53 remains In Development pending Witch Elf comparison and integrated verification.
+A second #3 sample passed on male Ironbreaker/Dwarf `dwm_skeleton` with the actual selectable Oppressor set (the catalogue's Dominator set is not offered by the live compatible selector, so no fabricated state was used). Body model 8188 resolves to career-1 FigurePart `dw_armor_ib_05_body` with source mesh IDs 0,2,6,8; helm 8214 is `dw_helm_ib_05_a` (ID19), shoulder 8207 is `dw_armor_ib_05_b_shoulder` (IDs10,11), and base body IDs are 0,2,4,5,6,7,8,9. All selected GLBs returned 200; inspected stable front and distinct rear capture show boots, legs, skirt and underlay intact. RTX 3080 Ti / ANGLE D3D11; no page errors or failed GLBs; one unrelated beard specular 404 and existing React warnings. `scripts/gear-preview-verify-ironbreaker-body-coverage.cjs`. This adds a second family/race check and does not close #3.
