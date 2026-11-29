@@ -1,19 +1,19 @@
 
 ## Phase III active checkpoint — 2026-11-29
 
-The current Dalen `main` baseline is `3721edcb0e33a7ea160b2e6a88e742f7d3100dcb`, including authorized Gear Preview, Kills-section filters and Quests realm filters. Build and Deploy run `46281871852` succeeded. The separate rollback-ledger commit is `1d400ba`; rollback inventory and selective procedure are current through PR #1083 in `GEAR_PREVIEW_ROLLBACK.md`.
+The current Dalen `main` baseline is `a1c45f34e4f211a04dc516d55166bca474c334bf`, including authorized Gear Preview, Kills-section filters, Quests realm filters and Scenario group-size filters. Build and Deploy run `46282827093` succeeded. The separate rollback-ledger commit is `1d400ba`; rollback inventory and selective procedure are current through PR #1083 in `GEAR_PREVIEW_ROLLBACK.md`.
 
 Current agent workflow: each implementation specialist verifies its own isolated change with headless Chrome and closes its context/browser and temporary server. Up to three isolated browser sessions may run concurrently, with concurrency reduced if resources contend. The lead reuses specialist evidence and runs integrated regression checks on the assembled candidate. The older one-browser-at-a-time notes below are historical checkpoints, not current concurrency policy.
 
-Latest Killboard release: `3721edcb0e33a7ea160b2e6a88e742f7d3100dcb` (`feat: add Warhammer quest realm filters`); Build and Deploy run `46281871852` succeeded. Production `/quests?realm=ORDER` showed 25 populated rows and the selected Order control; Reset returned to all realms, removed `realm` from the URL and disabled itself. An initial request briefly served a cached old JS bundle; a fresh cache-busted request loaded the deployed bundle and verified the feature. Kills-section behavior remains verified at `44725fd`, run `46280212829`.
+Latest Killboard release: `a1c45f34e4f211a04dc516d55166bca474c334bf` (`feat: filter scenario scoreboards by group size`); Build and Deploy run `46282827093` succeeded. Production Solo showed 609 recent matches; Reset returned to All groups and 10,282 recent results and disabled itself. Kills-section and Quests behavior remains recorded in `RELEASE_SUMMARY.md`.
 
 Previous application release: `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove PvP heatmap links from location maps`); Build and Deploy run `46224342760` succeeded. Production Creature and Quest pages retained useful maps and markers without linking to the PvP kill heatmap. The expanded Nordland quest-giver map had no page errors.
 
-The Kills section filters and Quests realm filtering/Apply/Reset are deployed and verified. Scenario group-size filtering is the next verified small candidate and awaits separate approval; grouped Instance Run attempts and Guild Feud period totals remain separately verified for later releases. The 29 untracked texture files remain untouched.
+The Kills section, Quests realm filtering/Apply/Reset and Scenario group-size filtering are deployed and verified. Grouped Instance Run attempts and Guild Feud period totals remain separately verified for later releases. The 29 untracked texture files remain untouched.
 
 | Feature | Current state | Next step |
 | --- | --- | --- |
-| Scenario group-size filters | Current-main candidate verified; populated results, server predicates, URL, reset, keyboard and responsive layouts pass | Present this standalone candidate for release approval |
+| Scenario group-size filters | Deployed at `a1c45f3`; populated Solo and Reset verified in production | Completed; retain as deployed behavior |
 | Instance Run encounter-attempt history | Specialist verified populated repeated wipe/completion sequences and responsive attempts; integrated `npm test` passes | Keep as its own small dungeon-reporting release |
 | Quests realm filter + Apply/Reset | Deployed at `3721edc`; production Order view and Reset verified, local three-realm/pagination/history/responsive checks pass | Completed; retain as deployed behavior |
 | Character activity career/realm filters | Lead verified populated query and 16 chart points, URL-backed selection/reset, preserved time-zone and unrelated URL state at desktop/tablet/phone | Level filters remain deferred: production rejects numeric nullable `Byte` arguments at runtime |

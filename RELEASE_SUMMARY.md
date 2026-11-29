@@ -1,18 +1,18 @@
-# Latest deployed release — Quests realm filters and Reset Filters
+# Latest deployed release — Scenario group-size filters
 
-Deployed to Dalen `main` in commit `3721edcb0e33a7ea160b2e6a88e742f7d3100dcb` (`feat: add Warhammer quest realm filters`) after explicit approval. Build and Deploy run [46281871852](https://github.com/dalen/killboard/actions/runs/46281871852) completed successfully for this SHA.
+Deployed to Dalen `main` in commit `a1c45f34e4f211a04dc516d55166bca474c334bf` (`feat: filter scenario scoreboards by group size`) after explicit approval. Build and Deploy run [46282827093](https://github.com/dalen/killboard/actions/runs/46282827093) completed successfully for this SHA.
 
-Production headless Chromium rendered 25 populated quests with Order selected. Reset Filters cleared `realm`, restored the all-realms list and disabled itself; no page errors occurred. The first request briefly served a cached older asset; a fresh cache-busted load used the deployed bundle and passed. Local Order, Destruction and Neutral results, pagination, URL/history behavior and desktop/tablet/phone layouts were already verified on this exact application code.
+Production headless Chromium rendered 609 recent scenarios with Solo (1) selected and 25 rows per page. Reset returned the selector to All groups, removed the group-size filter from the URL, restored 10,282 recent results and disabled itself. No page errors occurred; one data request was canceled as the reset query replaced it. Local Solo/Small/Large predicates, URL/history, keyboard selection and desktop/tablet/phone layouts were verified before release.
 
-The release included only three Quest application files plus `AGENTS.md`, `CONTINUOUS_IMPROVEMENT.md` and `RELEASE_SUMMARY.md`. Gear Preview, partial Instance Run changes, the 29 untracked textures and other local work were preserved and excluded.
+The release included only the Scenario filter, its shared control styling, English strings and the two release documents. Gear Preview, Quests source, Instance Run changes, the 29 untracked textures and other local work were preserved and excluded.
 
-## Next verified candidate — Scenario group-size filters
+## Previous deployed release — Quests realm filters and Reset Filters
 
-Based on current `origin/main` `53e11354ac65f802ea767e669d18dcdc98ac867b`. The isolated candidate changes only `src/components/scenario/ScenarioFilters.tsx`, `src/components/global/WarhammerFormControls.scss` and `src/i18n/en/components.json`.
+Deployed to Dalen `main` in commit `3721edcb0e33a7ea160b2e6a88e742f7d3100dcb` (`feat: add Warhammer quest realm filters`). Build and Deploy run [46281871852](https://github.com/dalen/killboard/actions/runs/46281871852) succeeded.
 
-Adds recorded group-size filters for All, Solo, Small (2–5) and Large (6+), with server-side predicates and URL-backed Reset behavior. Populated checks confirmed All 10,268, Solo 595, Small 390 and Large 40 matches; 25 rows per page. Direct URLs, refresh, history, keyboard selection, Reset and desktop/tablet/phone layouts passed. The shared control style change was checked against deployed Quests form and Reset at all three widths. `npm test` and `git diff --check` passed. No application errors or failed requests occurred; one pre-existing shared React 19 console warning remains. Screenshots: `C:\Users\Trevor\AppData\Local\Temp\scenario-group-{desktop,tablet,phone,solo}.png` and `quests-smoke-{desktop,tablet,phone}.png`.
+Production headless Chromium rendered 25 populated Order quests. Reset restored all realms, removed the realm parameter and disabled itself. The complete local Order, Destruction and Neutral, pagination, URL/history and responsive checks passed. An initial browser request briefly received a cached old asset; the fresh cache-busted check used the deployed bundle successfully.
 
-Status: verified, local and awaiting its own release approval. It is separate from the deployed Quests batch.
+The release contained three Quest application files plus the release and design-system documentation. Gear Preview and unrelated local work were preserved and excluded.
 
 ## Previous deployed release — Kills activity filters and Reset Filters
 
