@@ -1,46 +1,32 @@
-# Latest deployed release — Kills activity filters and Reset Filters
+# Latest deployed release — Quests realm filters and Reset Filters
 
-Deployed to Dalen `main` at `44725fd72fc538171249e062083835826f63189d` after explicit approval. The separate Gear Preview rollback ledger update is commit `1d400ba` (`docs: update Gear Preview rollback ledger`); the Kills-section feature is commit `44725fd72fc538171249e062083835826f63189d` (`feat: add Kills activity filters and reset controls`). Both commits are on `origin/main`; local and remote main resolved to the feature commit after push.
+Deployed to Dalen `main` in commit `3721edcb0e33a7ea160b2e6a88e742f7d3100dcb` (`feat: add Warhammer quest realm filters`) after explicit approval. Build and Deploy run [46281871852](https://github.com/dalen/killboard/actions/runs/46281871852) completed successfully for this SHA.
 
-GitHub Actions Build and Deploy run [46280212829](https://github.com/dalen/killboard/actions/runs/46280212829) completed successfully. Production headless Chromium rendered populated `/kills`, `/activity` and `/zone-comparison`. Reset Filters cleared only page filter parameters, returned controls/results to defaults, disabled itself and preserved `timeZone=local` on Kills and Activity. No application page errors occurred. Direct deep-route requests return the static host's HTTP 404 fallback before the SPA hydrates and loads live data; an analytics request canceled during navigation did not affect the app.
+Production headless Chromium rendered 25 populated quests with Order selected. Reset Filters cleared `realm`, restored the all-realms list and disabled itself; no page errors occurred. The first request briefly served a cached older asset; a fresh cache-busted load used the deployed bundle and passed. Local Order, Destruction and Neutral results, pagination, URL/history behavior and desktop/tablet/phone layouts were already verified on this exact application code.
+
+The release included only three Quest application files plus `AGENTS.md`, `CONTINUOUS_IMPROVEMENT.md` and `RELEASE_SUMMARY.md`. Gear Preview, partial Instance Run changes, the 29 untracked textures and other local work were preserved and excluded.
+
+## Previous deployed release — Kills activity filters and Reset Filters
+
+Deployed in feature commit `44725fd72fc538171249e062083835826f63189d` (`feat: add Kills activity filters and reset controls`) after the separately committed Gear Preview rollback-ledger update `1d400ba`. Build and Deploy run [46280212829](https://github.com/dalen/killboard/actions/runs/46280212829) succeeded.
+
+Production headless Chromium rendered populated `/kills`, `/activity` and `/zone-comparison`. Reset Filters cleared only page filter parameters, returned controls/results to defaults, disabled itself and preserved `timeZone=local` on Kills and Activity. No application page errors occurred. Direct deep-route requests return the static host's HTTP 404 fallback before the SPA hydrates; an analytics request canceled during navigation did not affect the app.
 
 Gear Preview functionality, partial Instance Run changes, the 29 untracked textures and other local work were preserved and excluded.
 
-## Next small candidate — Quests realm filtering and Reset Filters
-
-Branch: `codex/phase3-quests-main-candidate`, based on deployed `main` at `44725fd72fc538171249e062083835826f63189d`. Candidate code changes: `src/pages/Quests.tsx`, `src/style.scss`, and `src/i18n/en/pages.json`; the associated release documentation and permanent Warhammer design standards are updated here and in `AGENTS.md`/`CONTINUOUS_IMPROVEMENT.md`.
-
-The page now uses the shared Warhammer form controls and compact framed filter panel, adds Order/Destruction/Neutral quest-giver filtering, keeps Apply and Reset together, formats XP and level counts, and preserves quest links, rewards, item tooltips, sorting and pagination. Headless verification on populated records confirmed 25 results for each realm, correct URL filters and direct navigation, reset-to-default with disabled state, pagination and browser history. Desktop, tablet and phone screenshots were inspected; no page overflow, page errors or HTTP error responses occurred. The complete `npm test` pipeline passed on the exact application candidate; only existing Sass, bundle-size and lint warnings plus a shared React 19 console warning remain. Tooltip requests canceled when rows unmounted during filtering; the actual filtered quest requests succeeded.
-
-Status: locally verified and awaiting separate release approval. Gear Preview and all unrelated local changes remain excluded.
-
-## Current deployed baseline — authorized Gear Preview update
+## Earlier deployed baseline — authorized Gear Preview update
 
 Dalen `main` is at `5d7b9e84dc56f96575b21e26f033199832b7b43e`. PR #1083 updated the authorized Gear Preview preview files; GitHub Actions Build and Deploy run [46233629776](https://github.com/dalen/killboard/actions/runs/46233629776) succeeded. The Gear Preview commit history and selective rollback instructions are recorded in `GEAR_PREVIEW_ROLLBACK.md`.
 
-The latest Killboard feature release remains compact Skirmish filters:
+At this historical checkpoint, the latest Killboard feature release was compact Skirmish filters:
 
 The map-link correction was deployed separately by the delegated release task in `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611`; GitHub Actions run [46224342760](https://github.com/dalen/killboard/actions/runs/46224342760) succeeded and production Creature/Quest maps were verified.
 
 Commit: `a74d2899258ff9943114e084dce4e965b68165b9` (`feat: add compact skirmish filters`). GitHub Actions Build and Deploy run [46227257234](https://github.com/dalen/killboard/actions/runs/46227257234) passed. Production `/skirmishes?type=scenario` rendered 15 populated rows; Last 7 days plus 500+ kills narrowed results to five, refresh preserved URL state, and Reset restored 15. No page errors occurred.
 
-## Current Phase III work — local, not released
+## Phase III continuation
 
-### Prepared small release candidate — Kills section filters
-
-Branch: `codex/phase3-kills-filters-release-2026-11-29`, based on deployed `main` at `5d7b9e84dc56f96575b21e26f033199832b7b43e`.
-
-Included: URL-backed career and realm activity filters on the Kills chart; immediate Reset Filters on Kills, Recent Activity and Zone Comparison; compact responsive controls; concise player-facing methodology text. The unsupported min/max activity-level controls are excluded because production rejects numeric nullable `Byte` arguments.
-
-Verified behavior: populated chart returned 16 points, filters persisted in the URL and reset to defaults while preserving time-zone and unrelated URL state. Activity and Zone Comparison reset behavior, populated results and desktop/tablet/phone layouts passed headless checks. Their rendered feature files match the integrated candidate screenshots byte-for-byte. This exact candidate on current `main` passed `npm test` and `git diff --check`; English translation JSON parses successfully. Existing Sass deprecations, bundle-size notices and Oxlint findings remain non-failing.
-
-No changes are staged, committed, pushed or deployed. Gear Preview remains part of the baseline and was not modified. The 29 untracked textures remain untouched.
-
-### Other verified Phase III work preserved outside this release candidate
-
-Scenario group-size filters, Quests realm filters, Instance Run encounter-attempt history, and Guild Feud period totals remain in the separate Phase III integration worktree. Each has specialist populated responsive evidence; they are excluded from this Kills section release so they can ship in separate small batches.
-
-Visual evidence for the Kills pages is recorded in `CONTINUOUS_IMPROVEMENT.md`; accepted unchanged artwork is not being re-investigated. Stage only this candidate's reviewed paths after release approval.
+After the Quests release, continue with Scenario group-size filters, then grouped Instance Run encounter history and Guild Feud period totals as separate small batches. These features have specialist populated responsive evidence and should reuse it unless their code changes. Preserve the 29 untracked textures and authorized Gear Preview work.
 
 ---
 

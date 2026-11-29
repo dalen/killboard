@@ -1,21 +1,21 @@
 
 ## Phase III active checkpoint — 2026-11-29
 
-The current Dalen `main` baseline is `44725fd72fc538171249e062083835826f63189d`, including the authorized Gear Preview developer preview and deployed Kills-section filters. Build and Deploy run `46280212829` succeeded. The separate rollback-ledger commit is `1d400ba`; rollback inventory and selective procedure are current through PR #1083 in `GEAR_PREVIEW_ROLLBACK.md`.
+The current Dalen `main` baseline is `3721edcb0e33a7ea160b2e6a88e742f7d3100dcb`, including authorized Gear Preview, Kills-section filters and Quests realm filters. Build and Deploy run `46281871852` succeeded. The separate rollback-ledger commit is `1d400ba`; rollback inventory and selective procedure are current through PR #1083 in `GEAR_PREVIEW_ROLLBACK.md`.
 
 Current agent workflow: each implementation specialist verifies its own isolated change with headless Chrome and closes its context/browser and temporary server. Up to three isolated browser sessions may run concurrently, with concurrency reduced if resources contend. The lead reuses specialist evidence and runs integrated regression checks on the assembled candidate. The older one-browser-at-a-time notes below are historical checkpoints, not current concurrency policy.
 
-Latest Killboard release: `44725fd72fc538171249e062083835826f63189d` (`feat: add Kills activity filters and reset controls`); GitHub Actions run `46280212829` succeeded. Production Kills, Recent Activity and Zone Comparison showed populated records. Reset Filters cleared page-specific URL filters, restored defaults, disabled itself and kept the local time-zone preference where applicable. Direct paths use the static host's SPA fallback and hydrate normally; no application errors occurred.
+Latest Killboard release: `3721edcb0e33a7ea160b2e6a88e742f7d3100dcb` (`feat: add Warhammer quest realm filters`); Build and Deploy run `46281871852` succeeded. Production `/quests?realm=ORDER` showed 25 populated rows and the selected Order control; Reset returned to all realms, removed `realm` from the URL and disabled itself. An initial request briefly served a cached old JS bundle; a fresh cache-busted request loaded the deployed bundle and verified the feature. Kills-section behavior remains verified at `44725fd`, run `46280212829`.
 
 Previous application release: `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove PvP heatmap links from location maps`); Build and Deploy run `46224342760` succeeded. Production Creature and Quest pages retained useful maps and markers without linking to the PvP kill heatmap. The expanded Nordland quest-giver map had no page errors.
 
-The Kills section filters are deployed and verified. Quests realm filtering and Apply/Reset is the next small release candidate, integrated on this main baseline and verified against populated Order, Destruction and Neutral results, pagination, URL/history state and desktop/tablet/phone layouts. Scenario group-size filtering, grouped Instance Run attempts and Guild Feud period totals remain separately verified for later small releases. The 29 untracked texture files remain untouched.
+The Kills section filters and Quests realm filtering/Apply/Reset are deployed and verified. Scenario group-size filtering is next as a separate small candidate; grouped Instance Run attempts and Guild Feud period totals remain separately verified for later small releases. The 29 untracked texture files remain untouched.
 
 | Feature | Current state | Next step |
 | --- | --- | --- |
 | Scenario group-size filters | Specialist and integrated pipeline verified; populated desktop/tablet/phone, keyboard, URL, reset and server predicate mapping pass | Keep as a small filter release; do not merge unrelated feature work |
 | Instance Run encounter-attempt history | Specialist verified populated repeated wipe/completion sequences and responsive attempts; integrated `npm test` passes | Keep as its own small dungeon-reporting release |
-| Quests realm filter + Apply/Reset | Specialist verified Order, Destruction and Neutral results, pagination, reset and desktop/tablet/phone; integrated `npm test` passes | Keep as a small quest-filter release |
+| Quests realm filter + Apply/Reset | Deployed at `3721edc`; production Order view and Reset verified, local three-realm/pagination/history/responsive checks pass | Completed; retain as deployed behavior |
 | Character activity career/realm filters | Lead verified populated query and 16 chart points, URL-backed selection/reset, preserved time-zone and unrelated URL state at desktop/tablet/phone | Level filters remain deferred: production rejects numeric nullable `Byte` arguments at runtime |
 | Guild Feud exact direction totals and difference | Specialist verified Kingsmen vs Goblin Workers Union totals/reset at desktop/tablet/phone; integrated `npm test` passes | Keep separate from unrelated feature work; exact directional labels remain |
 | Reset Filters rollout | Activity and Zone Comparison tested for URL reset, preference/context preservation, defaults and responsive layouts; Kills reset tested | Continue with search/catalog routes in the next batch |
