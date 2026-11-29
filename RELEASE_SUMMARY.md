@@ -1,10 +1,21 @@
-# Latest deployed release — PvP heatmap links removed from location maps
+# Latest deployed release — advanced Zone Heatmap filters
+
+Status: deployed to Dalen `main` in `d8893552ecb971f75724fb68df73aa4c44b6aa8e` (`Add advanced Zone Heatmap filters`). GitHub Actions Build and Deploy run [46224954515](https://github.com/dalen/killboard/actions/runs/46224954515) succeeded.
+
+- Added shared Warhammer filters for time period, killer/victim character and guild IDs, instance and solo-only. Filter selections persist in the URL; Reset restores the 30-day default and clears filter parameters while preserving the zone route.
+- `npm test` and `git diff --check` passed on the exact release candidate. Existing Sass deprecations, Oxlint warnings and bundle-size notices remain.
+- Production headless Playwright verified populated zone #106 map and heat overlay, five numeric filter fields, solo-only URL persistence and reset behavior. No page errors or failed requests occurred.
+- Only six reviewed application and documentation files were committed. The 29 untracked textures, Gear Preview and partial `InstanceRun.tsx` work were excluded and untouched.
+
+---
+
+# Previous deployed release — PvP heatmap links removed from location maps
 
 Status: deployed to Dalen `main` in `ec25e4423eb85b5f20a4b77ac83fa0617aeb9611` (`Remove PvP heatmap links from location maps`). GitHub Actions Build and Deploy run [46224342760](https://github.com/dalen/killboard/actions/runs/46224342760) succeeded.
 
 - Removed the PvP kill-heatmap link from Creature and quest-giver location panels. The creature spawn map, quest-giver map, zone labels and location markers remain.
 - `npm test` and `git diff --check` passed. Fresh production checks confirmed both pages retain their maps and markers, have zero links to `/zone_heatmap/`, and no JavaScript errors. The expanded Quest Givers panel showed Cuthbert's Nordland map.
-- Four separate Zone Heatmap filter files remain local and unstaged; they are not part of this deployment. The 29 untracked textures, Gear Preview, and partial `InstanceRun.tsx` work were excluded and untouched.
+- The 29 untracked textures, Gear Preview, and partial `InstanceRun.tsx` work were excluded and untouched.
 
 ---
 
