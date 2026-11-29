@@ -1,3 +1,7 @@
+## Approved release candidate — Guild Register and Storyline Reset Filters
+
+Candidate branch: `codex/killboard-core-primary`, based on deployed `main` `7222ff28cf556fd8af1a1de5420602774f22a10e`. Includes `src/pages/GuildRegister.tsx` and `src/pages/Storyline.tsx`; the original candidate worktrees remain untouched. `npm test` and `git diff --check` passed. Populated headless browser checks verified immediate reset, default disabled state, filter URL behavior, refresh and browser history, unrelated query preservation, and desktop/tablet/phone layouts. Screenshots: `kc026-guild-register-{desktop,768,390}.png` and `kc027-storyline-{desktop,768,390}.png` under `%TEMP%`. No application page errors, console errors or failed data requests; two analytics requests were aborted during route navigation. The user approved this batch for release. Production verification will be recorded after deployment.
+
 # Latest deployed release — Item Purchase and Vendor Reset Filters
 
 Deployed to Dalen `main` in commit `98bdffccac82444c1831f78ac525473c66e69f36` (`feat: add reset filters to item vendors`). GitHub Actions Build and Deploy run [46294563894](https://github.com/dalen/killboard/actions/runs/46294563894) succeeded.

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { gql } from '@apollo/client';
@@ -8,6 +8,7 @@ import type { ReactElement } from 'react';
 import type { GetWarJournalStorylineQuery } from '@/__generated__/graphql';
 import clsx from 'clsx';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
 
 const WAR_JOURNAL_STORYLINE_DETAILS = gql`
   query GetWarJournalStoryline($id: ID!) {
@@ -32,19 +33,28 @@ const WAR_JOURNAL_STORYLINE_DETAILS = gql`
   }
 `;
 
-type EntryFilters = {
+interface EntryFilters {
   query: string;
   zone: string;
   area: string;
   rvr: string;
-};
+}
 
 const readFilters = (search: URLSearchParams): EntryFilters => ({
   query: search.get('q') ?? '',
   zone: search.get('zone') ?? '',
   area: search.get('area') ?? '',
-  rvr: search.get('rvr') ?? 'all',
+  rvr: ['rvr', 'pve'].includes(search.get('rvr') ?? '')
+    ? (search.get('rvr') as 'rvr' | 'pve')
+    : 'all',
 });
+
+const DEFAULT_FILTERS: EntryFilters = {
+  query: '',
+  zone: '',
+  area: '',
+  rvr: 'all',
+};
 
 export const Storyline = (): ReactElement => {
   const { t } = useTranslation(['common', 'pages']);
@@ -82,14 +92,14 @@ export const Storyline = (): ReactElement => {
         .filter((entry) => entry.zone != null)
         .map((entry) => [entry.zone!.id, entry.zone!.name] as const),
     ),
-  ].sort((a, b) => a[1].localeCompare(b[1]));
+    ].toSorted((a, b) => a[1].localeCompare(b[1]));
   const areas = [
     ...new Map(
       storyline.entries
         .filter((entry) => entry.area?.name)
         .map((entry) => [entry.area!.id, entry.area!.name!] as const),
     ),
-  ].sort((a, b) => a[1].localeCompare(b[1]));
+    ].toSorted((a, b) => a[1].localeCompare(b[1]));
   const appliedFilters = readFilters(search);
   const normalizedQuery = appliedFilters.query.trim().toLocaleLowerCase();
   const filteredEntries = storyline.entries
@@ -108,14 +118,40 @@ export const Storyline = (): ReactElement => {
 
       return matchesQuery && matchesZone && matchesArea && matchesRvR;
     });
+  const filtersChanged =
+    search.has('q') ||
+    search.has('zone') ||
+    search.has('area') ||
+    search.has('rvr') ||
+    Object.keys(DEFAULT_FILTERS).some(
+      (key) =>
+        draftFilters[key as keyof EntryFilters] !==
+        appliedFilters[key as keyof EntryFilters],
+    );
 
   const applyFilters = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const next = new URLSearchParams();
-    if (draftFilters.query.trim()) next.set('q', draftFilters.query.trim());
-    if (draftFilters.zone) next.set('zone', draftFilters.zone);
-    if (draftFilters.area) next.set('area', draftFilters.area);
-    if (draftFilters.rvr !== 'all') next.set('rvr', draftFilters.rvr);
+    const next = new URLSearchParams(search);
+    const values: Record<string, string> = {
+      q: draftFilters.query.trim(),
+      zone: draftFilters.zone,
+      area: draftFilters.area,
+      rvr: draftFilters.rvr === 'all' ? '' : draftFilters.rvr,
+    };
+    Object.entries(values).forEach(([key, value]) => {
+      if (value) {
+        next.set(key, value);
+      } else {
+        next.delete(key);
+      }
+    });
+    setSearch(next);
+  };
+
+  const resetFilters = (): void => {
+    const next = new URLSearchParams(search);
+    ['q', 'zone', 'area', 'rvr'].forEach((key) => next.delete(key));
+    setDraftFilters(DEFAULT_FILTERS);
     setSearch(next);
   };
 
@@ -231,9 +267,15 @@ export const Storyline = (): ReactElement => {
               </div>
             </div>
             <div className="column is-flex is-align-items-flex-end is-justify-content-flex-end">
-              <button className="button is-primary" type="submit">
-                {t('pages:warJournalStoryline.applyFilters')}
-              </button>
+              <div className="buttons is-flex-wrap-wrap">
+                <WarhammerResetFilters
+                  disabled={!filtersChanged}
+                  onClick={resetFilters}
+                />
+                <button className="button is-primary" type="submit">
+                  {t('pages:warJournalStoryline.applyFilters')}
+                </button>
+              </div>
             </div>
           </div>
         </div>

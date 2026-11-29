@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import type { OperationVariables } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +12,7 @@ import type {
 import { GuildHeraldry } from '@/components/guild/GuildHeraldry';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
+import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import clsx from 'clsx';
 import type { ReactElement } from 'react';
@@ -61,6 +63,14 @@ const GUILD_REGISTER = gql`
 `;
 
 type GuildRegisterData = Pick<Query, 'guilds'>;
+const DEFAULT_PER_PAGE = 25;
+const PAGE_SIZES = [10, 15, 20, 25, 50];
+const GUILD_PAGINATION_KEYS = [
+  'guildAfter',
+  'guildBefore',
+  'guildPage',
+  'guildPerPage',
+];
 
 const validRealm = (value: string | null): Realm | undefined =>
   value === Realm.Order ||
@@ -91,7 +101,15 @@ export const GuildRegister = (): ReactElement => {
   const [search, setSearch] = useSearchParams();
   const searchKey = search.toString();
   const [draft, setDraft] = useState(() => new URLSearchParams(search));
-  const [perPage, setPerPage] = useState(25);
+  const requestedPerPage = Number(search.get('guildPerPage'));
+  const perPage = PAGE_SIZES.includes(requestedPerPage)
+    ? requestedPerPage
+    : DEFAULT_PER_PAGE;
+  const requestedPage = Number(search.get('guildPage'));
+  const pageStart =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? requestedPage
+      : 0;
   const { width } = useWindowDimensions();
   const isMobile = width <= 768;
 
@@ -100,8 +118,12 @@ export const GuildRegister = (): ReactElement => {
   }, [searchKey]);
 
   const variables = useMemo(
-    () => ({ where: getFilters(search) }),
-    [searchKey],
+    () => ({
+      where: getFilters(search),
+      after: search.get('guildAfter') ?? undefined,
+      before: search.get('guildBefore') ?? undefined,
+    }),
+    [searchKey, perPage],
   );
   const { loading, error, data, refetch } = useQuery<GuildRegisterData>(
     GUILD_REGISTER,
@@ -111,18 +133,69 @@ export const GuildRegister = (): ReactElement => {
   const updateDraft = (key: string, value: string) => {
     setDraft((current) => {
       const next = new URLSearchParams(current);
-      if (value) next.set(key, value);
+      if (value && !(key === 'sort' && value === 'name-asc'))
+        next.set(key, value);
       else next.delete(key);
       return next;
     });
   };
 
+  const hasNonDefaultFilters = (params: URLSearchParams): boolean => {
+    const requestedSize = Number(params.get('guildPerPage'));
+    return (
+      Boolean(params.get('name')?.trim()) ||
+      (params.has('realm') && params.get('realm') !== '') ||
+      (params.has('minLevel') && params.get('minLevel') !== '') ||
+      (params.has('maxLevel') && params.get('maxLevel') !== '') ||
+      (params.get('sort') ?? 'name-asc') !== 'name-asc' ||
+      GUILD_PAGINATION_KEYS.slice(0, 3).some((key) => params.has(key)) ||
+      (params.has('guildPerPage') && requestedSize !== DEFAULT_PER_PAGE)
+    );
+  };
+  const filtersChanged =
+    hasNonDefaultFilters(search) || hasNonDefaultFilters(draft);
+
+  const resetFilters = (): void => {
+    const next = new URLSearchParams(search);
+    ['name', 'realm', 'minLevel', 'maxLevel', 'sort', ...GUILD_PAGINATION_KEYS]
+      .forEach((key) => next.delete(key));
+    setDraft(new URLSearchParams(next));
+    setSearch(next);
+  };
+
   const applyFilters = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next = new URLSearchParams(draft);
-    next.delete('after');
-    next.delete('before');
+    GUILD_PAGINATION_KEYS.slice(0, 3).forEach((key) => next.delete(key));
     setSearch(next);
+  };
+
+  const changePage = (nextVariables?: Partial<OperationVariables>) => {
+    const next = new URLSearchParams(search);
+    const nextPageSize = Number(nextVariables?.first);
+    if (PAGE_SIZES.includes(nextPageSize) && nextPageSize !== perPage) {
+      if (nextPageSize === DEFAULT_PER_PAGE) next.delete('guildPerPage');
+      else next.set('guildPerPage', String(nextPageSize));
+      GUILD_PAGINATION_KEYS.slice(0, 3).forEach((key) =>
+        next.delete(key),
+      );
+    } else if (nextVariables?.after) {
+      next.set('guildAfter', String(nextVariables.after));
+      next.delete('guildBefore');
+      next.set('guildPage', String(pageStart + perPage));
+    } else if (nextVariables?.before) {
+      next.set('guildBefore', String(nextVariables.before));
+      next.delete('guildAfter');
+      const previousStart = Math.max(0, pageStart - perPage);
+      if (previousStart === 0) next.delete('guildPage');
+      else next.set('guildPage', String(previousStart));
+    } else {
+      GUILD_PAGINATION_KEYS.slice(0, 3).forEach((key) =>
+        next.delete(key),
+      );
+    }
+    setSearch(next);
+    return refetch(nextVariables);
   };
 
   if (error) return <ErrorMessage name={error.name} message={error.message} />;
@@ -219,10 +292,16 @@ export const GuildRegister = (): ReactElement => {
                   </select>
                 </div>
               </div>
-              <div className="column is-9 has-text-right">
-                <button className="button is-primary" type="submit">
-                  {t('pages:guildRegister.applyFilters')}
-                </button>
+              <div className="column is-9">
+                <div className="is-flex is-justify-content-flex-end is-align-items-center is-flex-wrap-wrap gap-2">
+                  <WarhammerResetFilters
+                    disabled={!filtersChanged}
+                    onClick={resetFilters}
+                  />
+                  <button className="button is-primary" type="submit">
+                    {t('pages:guildRegister.applyFilters')}
+                  </button>
+                </div>
               </div>
             </div>
           </form>
@@ -278,8 +357,8 @@ export const GuildRegister = (): ReactElement => {
         <QueryPagination
           pageInfo={pageInfo}
           perPage={perPage}
-          onPerPageChange={setPerPage}
-          refetch={refetch}
+          onPerPageChange={() => undefined}
+          refetch={changePage}
         />
       )}
     </div>
