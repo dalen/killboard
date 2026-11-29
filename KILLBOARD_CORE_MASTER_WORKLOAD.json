@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-29",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "4ea0fbef4d66b802e3257edc51628d551254582b",
-    "primaryWorktreeHead": "4ea0fbef4d66b802e3257edc51628d551254582b",
-    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main at 4ea0fbef4d66b802e3257edc51628d551254582b. KC-032 Scenario lists and Skirmish detail panels are deployed and production-verified. The next page family is queued. Routine verified Killboard batches are authorized for deployment without another prompt. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
+    "deployedMain": "25b53fbbb69868eff3c2c6ad439378669580aa09",
+    "primaryWorktreeHead": "25b53fbbb69868eff3c2c6ad439378669580aa09",
+    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed main at 25b53fbbb69868eff3c2c6ad439378669580aa09. KC-032 Scenario lists and Skirmish detail panels are deployed and production-verified. The Instance Hub header/navigation is the active local candidate. Routine verified Killboard batches are authorized for deployment without another prompt. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -533,8 +533,8 @@
         "Adopt the shared panel in small page-family releases.",
         "Existing data tables, links, filters, navigation and item art remain unchanged."
       ],
-      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch framed ScenarioList outcomes and results/pagination across public, character and guild routes in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; populated desktop/tablet/phone checks passed, tier URL state and Reset Filters passed, npm test passed, and Build and Deploy run 46310127995 succeeded. The second family, deployed in 4ea0fbef4d66b802e3257edc51628d551254582b (Build and Deploy run 46311339386), frames the populated Skirmish summary, top guilds/players, leader panels, heatmap and scoreboard. Production match 42ad911a-ef39-4817-9075-3eea1fb3ad52 rendered 9 framed panels and 25 scoreboard rows at 1440/768/390px, with no page errors, failed requests or document overflow; Kills/Scoreboard navigation passed. npm test passed before release. A cache-disabled fresh browser loaded the deployed bundle after a stale initial deep-route response.",
-      "nextAction": "Continue the shared panel rollout with the next related page family as an independent release; preserve the existing data, links, filters and navigation."
+      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch framed ScenarioList outcomes and results/pagination across public, character and guild routes in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; populated desktop/tablet/phone checks passed, tier URL state and Reset Filters passed, npm test passed, and Build and Deploy run 46310127995 succeeded. The second family, deployed in 4ea0fbef4d66b802e3257edc51628d551254582b (Build and Deploy run 46311339386), frames the populated Skirmish summary, top guilds/players, leader panels, heatmap and scoreboard. Production match 42ad911a-ef39-4817-9075-3eea1fb3ad52 rendered 9 framed panels and 25 scoreboard rows at 1440/768/390px, with no page errors, failed requests or document overflow; Kills/Scoreboard navigation passed. npm test passed before release. A cache-disabled fresh browser loaded the deployed bundle after a stale initial deep-route response. The next local family candidate applies WarhammerPanel and shared Warhammer tab styling to the Instance Hub header/navigation. Populated local Gunbad (#60) showed 10 runs; Runs, Characters and Leaderboards each loaded their existing populated view and updated URL tab state. Desktop/tablet/phone at 1440/768/390px had no overflow, page errors or failed requests. npm test passed; screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md.",
+      "nextAction": "Release the verified Instance Hub header/navigation candidate as a small batch, then continue KC-032 with the next related page family."
     },
     {
       "id": "KC-033",

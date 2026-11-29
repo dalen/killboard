@@ -536,6 +536,7 @@
     "viewRecentRuns": "View recent recorded runs (7 days)"
   },
   "instanceHub": {
+    "navigationLabel": "Instance sections",
     "tabs": {
       "runs": "Runs",
       "characters": "Characters",

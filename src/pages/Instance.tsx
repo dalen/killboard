@@ -4,6 +4,7 @@ import { Link, useParams, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { Query } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import { InstanceRunsList } from '@/components/instance_run/InstanceRunsList';
 import { InstanceRecentCharacters } from '@/components/instance_statistics/InstanceRecentCharacters';
 import { InstanceRecentLeaderboard } from '@/components/instance_statistics/InstanceRecentLeaderboard';
@@ -61,23 +62,29 @@ export const Instance = (): ReactElement => {
         </ul>
       </nav>
 
-      <div className="card mb-5">
-        <div className="card-content">
-          <h1 className="title is-4">{instance.name}</h1>
-        </div>
-      </div>
+      <WarhammerPanel
+        heading={instance.name}
+        headingLevel="h1"
+        className="instance-hub-header mb-4"
+      />
 
-      <div className="tabs is-boxed">
+      <nav
+        className="tabs is-boxed warhammer-profile-tabs instance-hub-tabs"
+        aria-label={t('pages:instanceHub.navigationLabel')}
+      >
         <ul>
           {(['runs', 'characters', 'leaderboards'] as const).map((tab) => (
             <li key={tab} className={activeTab === tab ? 'is-active' : ''}>
-              <Link to={`/instance/${id}?tab=${tab}`}>
+              <Link
+                to={`/instance/${id}?tab=${tab}`}
+                aria-current={activeTab === tab ? 'page' : undefined}
+              >
                 {t(`pages:instanceHub.tabs.${tab}`)}
               </Link>
             </li>
           ))}
         </ul>
-      </div>
+      </nav>
 
       {activeTab === 'runs' && <InstanceRunsList instanceId={id} />}
 
