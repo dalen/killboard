@@ -154,9 +154,9 @@ export const KillActivity = ({
   const activityPoints = data?.activeCharactersSeries ?? [];
   const rangeMilliseconds =
     Date.parse(variables.to) - Date.parse(variables.from);
-  const dailyAverage = rangeMilliseconds > 24 * 60 * 60 * 1000;
+  const dailyPeak = rangeMilliseconds > 24 * 60 * 60 * 1000;
   const points: ActivityPoint[] = React.useMemo(() => {
-    if (!dailyAverage) {
+    if (!dailyPeak) {
       return activityPoints;
     }
 
@@ -166,22 +166,12 @@ export const KillActivity = ({
       dailyPoints.set(day, [...(dailyPoints.get(day) ?? []), point]);
     }
 
-    return [...dailyPoints.values()].map((dayPoints) => ({
-      hour: dayPoints[0].hour,
-      order: Math.round(
-        dayPoints.reduce((total, point) => total + point.order, 0) /
-          dayPoints.length,
+    return [...dailyPoints.values()].map((dayPoints) =>
+      dayPoints.reduce((peak, point) =>
+        point.total > peak.total ? point : peak,
       ),
-      destruction: Math.round(
-        dayPoints.reduce((total, point) => total + point.destruction, 0) /
-          dayPoints.length,
-      ),
-      total: Math.round(
-        dayPoints.reduce((total, point) => total + point.total, 0) /
-          dayPoints.length,
-      ),
-    }));
-  }, [activityPoints, dailyAverage, timeZoneMode]);
+    );
+  }, [activityPoints, dailyPeak, timeZoneMode]);
   const periodLabel =
     period === 'all'
       ? t('components:killActivity.allTimeRange')
@@ -189,10 +179,10 @@ export const KillActivity = ({
   const activityTitle = t('components:killActivity.title', {
     range: periodLabel,
   });
-  const dailyAverageLabel = dailyAverage
-    ? t('components:killActivity.dailyAverage')
+  const dailyPeakLabel = dailyPeak
+    ? t('components:killActivity.dailyPeak')
     : '';
-  const valueDescription = dailyAverage ? `${dailyAverageLabel}; ` : '';
+  const valueDescription = dailyPeak ? `${dailyPeakLabel}; ` : '';
   const activityFilters = (
     <div className="kill-activity-filters">
       <WarhammerSelect
@@ -340,7 +330,7 @@ export const KillActivity = ({
           viewBox={`0 0 ${svgWidth} ${svgHeight}`}
           role="img"
           aria-label={t(
-            dailyAverage
+            dailyPeak
               ? 'components:killActivity.dailyChartLabel'
               : 'components:killActivity.chartLabel',
           )}
@@ -387,14 +377,14 @@ export const KillActivity = ({
                 r="4"
                 className="kill-activity-point-order"
                 tabIndex={0}
-                aria-label={`${formatKillTime(new Date(point.hour), timeZoneMode, dailyAverage ? 'day' : 'full')}; ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
+                aria-label={`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'day' : 'full')}; ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
                 onPointerEnter={() => showPointTooltip(index, point.order)}
                 onFocus={() => showPointTooltip(index, point.order)}
                 onPointerLeave={() => setHoveredPoint(null)}
                 onBlur={() => setHoveredPoint(null)}
               >
                 <title>
-                  {`${formatKillTime(new Date(point.hour), timeZoneMode, dailyAverage ? 'day' : 'full')} — ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${valueDescription}${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
+                  {`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'day' : 'full')} — ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${valueDescription}${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
                 </title>
               </circle>
               <circle
@@ -403,7 +393,7 @@ export const KillActivity = ({
                 r="4"
                 className="kill-activity-point-destruction"
                 tabIndex={0}
-                aria-label={`${formatKillTime(new Date(point.hour), timeZoneMode, dailyAverage ? 'day' : 'full')}; ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
+                aria-label={`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'day' : 'full')}; ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
                 onPointerEnter={() =>
                   showPointTooltip(index, point.destruction)
                 }
@@ -412,7 +402,7 @@ export const KillActivity = ({
                 onBlur={() => setHoveredPoint(null)}
               >
                 <title>
-                  {`${formatKillTime(new Date(point.hour), timeZoneMode, dailyAverage ? 'day' : 'full')} — ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${valueDescription}${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
+                  {`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'day' : 'full')} — ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${valueDescription}${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
                 </title>
               </circle>
             </g>
@@ -436,7 +426,7 @@ export const KillActivity = ({
                 {formatKillTime(
                   new Date(points[index].hour),
                   timeZoneMode,
-                  dailyAverage ? 'day' : 'chart',
+                  dailyPeak ? 'day' : 'chart',
                 )}
               </text>
             );
@@ -452,10 +442,10 @@ export const KillActivity = ({
               {formatKillTime(
                 new Date(points[hoveredPoint.index].hour),
                 timeZoneMode,
-                dailyAverage ? 'day' : 'full',
+                dailyPeak ? 'day' : 'full',
               )}
             </strong>
-            {dailyAverage && <em>{dailyAverageLabel}</em>}
+            {dailyPeak && <em>{dailyPeakLabel}</em>}
             <span>
               <i className="kill-activity-legend-order" />
               {t('components:killActivity.order')}:{' '}
