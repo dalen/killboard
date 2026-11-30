@@ -1,60 +1,25 @@
 import type { ReactElement } from 'react';
-import { useEffect, useRef } from 'react';
-import simpleheat from 'simpleheat';
+import { ZoneLeafletMap } from '@/components/map/ZoneLeafletMap';
+import { HeatmapLayer } from '@/components/map/HeatmapLayer';
+import type { HeatmapPoint } from '@/components/map/HeatmapLayer';
 
+/**
+ * Kill heatmap for a zone. `points` are `killsHeatmap` grid cells as returned
+ * by the API.
+ */
 export const ZoneHeatmap = ({
   zoneId,
-  max,
-  data,
-  size,
+  points,
+  size = 640,
 }: {
   zoneId: string;
-  max: number;
-  data: [number, number, number][];
-  size: number;
-}): ReactElement => {
-  const divElement = useRef<HTMLDivElement>(null);
-  const canvasElement = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    if (canvasElement.current == null || divElement.current == null) {
-      return;
-    }
-    const heat = simpleheat(canvasElement.current);
-    heat
-      .data(data)
-      .max(max)
-      .radius((size / 64) * 2.4)
-      .draw();
-  });
-
-  return (
-    <div
-      ref={divElement}
-      style={{
-        height: 'auto',
-        maxWidth: '100%',
-        position: 'relative',
-        width: `${size}px`,
-      }}
-    >
-      <img
-        src={`/images/maps/${zoneId}.webp`}
-        alt="Zone kills heatmap"
-        style={{ display: 'block', height: 'auto', width: '100%' }}
-      />
-      <canvas
-        ref={canvasElement}
-        width={size}
-        height={size}
-        style={{
-          height: 'auto',
-          left: '0px',
-          position: 'absolute',
-          top: '0px',
-          width: '100%',
-        }}
-      />
-    </div>
-  );
-};
+  points: readonly HeatmapPoint[];
+  /** Maximum width of the map in pixels; it shrinks to fit narrower containers. */
+  size?: number;
+}): ReactElement => (
+  <div style={{ maxWidth: '100%', width: `${size}px` }}>
+    <ZoneLeafletMap zoneId={zoneId} label="Zone kills heatmap">
+      <HeatmapLayer points={points} />
+    </ZoneLeafletMap>
+  </div>
+);

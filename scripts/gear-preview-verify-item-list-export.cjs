@@ -2,22 +2,25 @@ const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
 const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4192';
 const pageErrors = [];
+const browserDiagnostics = { consoleErrors: [], failedRequests: [], failedResponses: [] };
 
 withGearPreviewBrowser(async (browser) => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 950 }, deviceScaleFactor: 1 });
   page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') browserDiagnostics.consoleErrors.push(message.text()); });
+  page.on('requestfailed', (request) => browserDiagnostics.failedRequests.push({ url: request.url(), error: request.failure()?.errorText }));
+  page.on('response', (response) => { if (response.status() >= 400) browserDiagnostics.failedResponses.push({ status: response.status(), url: response.url() }); });
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
   await page.addInitScript(() => {
     window.__gearPreviewDownloads = [];
-    URL.createObjectURL = (blob) => {
-      blob.text().then((text) => window.__gearPreviewDownloads.push({ text }));
-      return 'blob:gear-preview-item-list-test';
-    };
     const nativeClick = HTMLAnchorElement.prototype.click;
     HTMLAnchorElement.prototype.click = function () {
-      if (this.hasAttribute('download') && this.href.startsWith('blob:gear-preview-item-list-test')) {
-        window.__gearPreviewDownloads.push({ name: this.download });
+      if (this.hasAttribute('download') && this.href.startsWith('blob:')) {
+        const name = this.download;
+        fetch(this.href)
+          .then((response) => response.text())
+          .then((text) => window.__gearPreviewDownloads.push({ name, text }));
         return;
       }
       return nativeClick.call(this);
@@ -28,7 +31,12 @@ withGearPreviewBrowser(async (browser) => {
     waitUntil: 'domcontentloaded',
     timeout: 45000,
   });
-  await page.locator('.gear-preview__scene-viewport [data-renderer="wartool"][data-renderer-model]').waitFor({ state: 'visible', timeout: 60000 });
+  try {
+    await page.locator('.gear-preview__scene-viewport [data-renderer="wartool"][data-renderer-model]').waitFor({ state: 'visible', timeout: 60000 });
+  } catch (error) {
+    console.log(JSON.stringify({ route: page.url(), browserDiagnostics, pageErrors, pageText: (await page.locator('body').innerText()).slice(0, 1600) }, null, 2));
+    throw error;
+  }
   await page.getByRole('button', { name: /Helm: Sovereign Casque of the Savior/ }).waitFor({ state: 'visible', timeout: 30000 });
   await page.getByRole('button', { name: 'Download item list' }).click();
   await page.waitForFunction(() => window.__gearPreviewDownloads.some((entry) => typeof entry.text === 'string'));
@@ -53,9 +61,11 @@ withGearPreviewBrowser(async (browser) => {
     && downloadText.includes('Character:')
     && downloadText.includes('Career:')
     && itemLines.length > 0
+    && browserDiagnostics.failedResponses.length === 0
+    && browserDiagnostics.failedRequests.length === 0
     && pageErrors.length === 0;
 
-  console.log(JSON.stringify({ origin: result.origin, cacheDisabled: true, activeRenderer: result.activeRenderer, rendererModel: result.rendererModel, robots: result.robots, previewNavigationLinks: result.previewNavigationLinks, downloadName, listedItems: itemLines.length, ...(!passed ? { downloadPreview: downloadText.slice(0, 500) } : {}), pageErrors, passed }, null, 2));
+  console.log(JSON.stringify({ origin: result.origin, cacheDisabled: true, activeRenderer: result.activeRenderer, rendererModel: result.rendererModel, robots: result.robots, previewNavigationLinks: result.previewNavigationLinks, downloadName, listedItems: itemLines.length, ...(!passed ? { downloadPreview: downloadText.slice(0, 500) } : {}), browserDiagnostics, pageErrors, passed }, null, 2));
   if (!passed) process.exitCode = 2;
 }).catch((error) => {
   console.error(error);

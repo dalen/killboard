@@ -8,6 +8,7 @@ import useWindowDimensions from '@/hooks/useWindowDimensions';
 import clsx from 'clsx';
 import { type KillTimeZoneMode, formatKillTime } from './killTime';
 import './KillsListTable.scss';
+import { ZoneLink } from '@/components/zone/ZoneLink';
 
 export const KillsListTable = ({
   data,
@@ -96,8 +97,14 @@ export const KillsListTable = ({
               <footer className="kill-mobile-footer">
                 <span>
                   {kill.scenario?.name ??
-                    kill.position.zone?.name ??
-                    (kill.scenario ? 'Scenario' : 'RvR')}
+                    (kill.position.zone?.name ? (
+                      <ZoneLink
+                        id={kill.position.zoneId}
+                        name={kill.position.zone.name}
+                      />
+                    ) : (
+                      'RvR'
+                    ))}
                 </span>
                 <div className="kill-mobile-actions">
                   {feudUrl && (
@@ -242,7 +249,10 @@ export const KillsListTable = ({
                         </figure>
                       </figure>
                       <div className="media-content">
-                        {kill.position.zone?.name}{' '}
+                        <ZoneLink
+                          id={kill.position.zoneId}
+                          name={kill.position.zone?.name}
+                        />{' '}
                         {kill.attackers[0].damagePercent === 100 && (
                           <p>
                             <span className="icon-text">

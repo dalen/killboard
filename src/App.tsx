@@ -17,6 +17,8 @@ import { ZoneComparison } from '@/pages/ZoneComparison';
 import { Activity } from '@/pages/Activity';
 import { Scenario } from '@/pages/Scenario';
 import { ZoneMap } from '@/pages/ZoneMap';
+import { Zone } from '@/pages/Zone';
+import { Zones } from '@/pages/Zones';
 import { Skirmish } from '@/pages/Skirmish';
 import { Item } from '@/pages/Item';
 import { ItemCompare } from '@/pages/ItemCompare';
@@ -163,6 +165,8 @@ const App = () => {
           element={<Skirmish tab="damage" />}
         />
         <Route path="/zone_heatmap/:id" element={<ZoneMap />} />
+        <Route path="/zones" element={<Zones />} />
+        <Route path="/zone/:id" element={<Zone />} />
 
         <Route path="/items" element={<Items />} />
         <Route path="/equipment" element={<Items equipmentMode />} />

@@ -1,0 +1,104 @@
+// The map and, beside it, the layer for tooltips that may reach past the
+// map's edges (OUTSIDE_TOOLTIP_PANE).
+.zone-leaflet-map-frame {
+  position: relative;
+  // Over the page around the map, below Bulma's navbar dropdowns and modals.
+  z-index: 1;
+}
+
+.zone-leaflet-map-outside {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+
+  .leaflet-tooltip {
+    max-width: 20rem;
+    padding: 0.4rem 0.6rem;
+    background: #1b1b1b;
+    border-color: #1b1b1b;
+    color: #e8e1d0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: normal;
+    width: max-content;
+    box-shadow: 0 3px 14px rgb(0 0 0 / 60%);
+
+    // Pinned by a click: its links can be followed.
+    &.is-pinned {
+      pointer-events: auto;
+      cursor: auto;
+    }
+  }
+
+  .leaflet-tooltip-top::before {
+    border-top-color: #1b1b1b;
+  }
+
+  .leaflet-tooltip-bottom::before {
+    border-bottom-color: #1b1b1b;
+  }
+
+  // The pinned tooltip's close button, at the end of its first line; an
+  // empty place for it while hovering.
+  .zone-map-tooltip-close {
+    float: right;
+    width: 1rem;
+    height: 1.2rem;
+    margin: -0.15rem -0.25rem 0 0.4rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #bbb;
+    font-size: 1rem;
+    line-height: 1.2rem;
+    text-align: center;
+  }
+
+  button.zone-map-tooltip-close {
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+    }
+  }
+}
+
+.zone-leaflet-map {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #0b0b0b;
+  border-radius: 4px;
+  // Keep Leaflet's panes and controls below Bulma's navbar dropdowns and modals.
+  isolation: isolate;
+  z-index: 0;
+
+  .leaflet-control-layers {
+    background: #1b1b1b;
+    color: #e8e1d0;
+  }
+
+  .leaflet-control-layers-overlays label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+  }
+
+  .zone-map-label {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: #f2e6c9;
+    font-weight: 600;
+    text-shadow:
+      0 0 3px #000,
+      0 0 3px #000;
+    padding: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+}

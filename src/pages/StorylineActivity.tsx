@@ -7,6 +7,7 @@ import type { ReactElement } from 'react';
 import type { GetWarJournalActivityQuery } from '@/__generated__/graphql';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import clsx from 'clsx';
+import { ZoneLink } from '@/components/zone/ZoneLink';
 
 const WAR_JOURNAL_ENTRY_DETAILS = gql`
   query GetWarJournalActivity($id: ID!) {
@@ -106,7 +107,13 @@ export const StorylineActivity = (): ReactElement => {
           </h1>
           <div className="tags mb-3">
             <span className="tag is-warning is-light">{entry.activityType}</span>
-            {entry.zone?.name && <span className="tag is-dark">{entry.zone.name}</span>}
+            {entry.zone?.name && (
+              <ZoneLink
+                id={entry.zone.id}
+                name={entry.zone.name}
+                className="tag is-dark"
+              />
+            )}
           </div>
           {entry.text && (
             <div className="content" dangerouslySetInnerHTML={{ __html: entry.text }} />
