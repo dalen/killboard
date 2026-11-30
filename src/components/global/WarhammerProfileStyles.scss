@@ -46,7 +46,7 @@
     border-bottom: 0;
     display: flex;
     flex-wrap: nowrap;
-    gap: 0.3rem;
+    gap: 0;
     min-width: 100%;
   }
 
@@ -132,10 +132,6 @@
 }
 
 @media screen and (max-width: 480px) {
-  .warhammer-profile-tabs ul {
-    gap: 0.15rem;
-  }
-
   .warhammer-profile-tabs li {
     min-width: 3.6rem;
   }
