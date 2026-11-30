@@ -44,10 +44,18 @@ const RANKED_LEADERBOARD = gql`
             id
             name
             heraldry {
-              emblem
-              pattern
-              color1
-              color2
+              emblemDetails {
+                id
+              }
+              patternDetails {
+                id
+              }
+              primaryColor {
+                id
+              }
+              secondaryColor {
+                id
+              }
               shape
             }
           }
