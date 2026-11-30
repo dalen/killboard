@@ -1,1 +1,0 @@
-This directory is a local, ignored recovery area written by the project Codex lifecycle hooks. It is not committed or published. The hooks record Git state, the latest focused evidence already written in GEAR_PREVIEW_CURRENT_TASK.md, a patch safety copy, and event receipts. The worktree remains authoritative; the patch is applied only if changes are demonstrably missing.
