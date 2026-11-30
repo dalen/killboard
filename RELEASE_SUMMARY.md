@@ -3,6 +3,18 @@
 No new application change was needed. The approved Scenario reference in aadd107c13448f631d8e802fce414586024719d6 (Build and Deploy 46309129143) displays both teams and player counts, recorded career composition with its estimate clearly labelled, recorded metric leaders/ties, and the sortable scoreboard. Production Garden of Morr verification recorded 10 rows and Order 40 / Destruction 115; desktop/tablet/phone checks passed without overflow, page errors or failed requests. The accepted reference already meets KC-062; existing evidence was reused.
 
 ---
+# Upstream production verification — Guild Register ordering — 2026-11-30
+
+Dalen PR [#1117](https://github.com/dalen/killboard/pull/1117) merged at `7424137d220581ee4cb993e1101b4e4f67ea9864`. It adds full-result ordering by guild name, level and member count. The PR says WarEmu [MR !636](https://gitlab.waremu.com/ReturnOfReckoning/Server/WarEmu/-/merge_requests/636), which adds `GuildInfoSortInput.memberCount` and applies the `order` argument, was deployed before merge. Killboard Build and Deploy [46486369582](https://github.com/dalen/killboard/actions/runs/46486369582) succeeded.
+
+- In a normal production Chrome session on `/guild-register`, members-most-first produced descending visible counts `156374`, `141850`, `2002`, `540`, `499`; members-fewest-first began with five one-member guilds in name order. The selected sort persisted in the URL as `sort=members-desc` / `sort=members-asc`, with 25 populated rows on page one.
+- Rendered at 1440×960, 768×1024 and 390×844. Document widths were 1425, 753 and 375 pixels respectively (no page-level horizontal overflow); on phone width the 538px table remains within its horizontally scrollable 333px table container.
+- Screenshots were displayed from the browser session during verification and were not saved as repository or temporary files. The CUA console reported storage-access-denied messages from the browser context during navigation; this check does not attribute them to the production application and does not claim a failed-network audit.
+- Dalen's PR reports 71 passing tests and local API-backed browser verification. DEV-02 did not rerun the test suite because no DEV-02 source change was made. The current workload has no guild-sorting requirement; this upstream capability does not change workload counts.
+
+---
+
+---
 # KC-057 Career guide and progression assessment — 2026-11-29
 
 Assessment complete; no new route was warranted. Current production provides ability lookup by ID and general text search (which can return AbilityInfo), but no career-filtered abilities collection or career-to-ability progression relation. AbilityInfo has mastery, minimum-level and combat fields but no career association. Existing Character, Items and Equipment routes cover character/career item browsing, and global search already supports ability lookup by name. A progression guide would duplicate external guides without a distinct Killboard benefit until an authoritative career mapping or specific player need exists.
