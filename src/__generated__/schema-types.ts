@@ -1202,6 +1202,7 @@ export type GuildHeraldry = {
 
 export type GuildInfoSortInput = {
   level?: InputMaybe<SortEnumType>;
+  memberCount?: InputMaybe<SortEnumType>;
   name?: InputMaybe<SortEnumType>;
 };
 
@@ -4390,7 +4391,7 @@ export type Zone = SearchContent & {
   id: Scalars['ID']['output'];
   /** Locations in the zone */
   locations: Array<Location>;
-  /** The points of the zone's map, in their order in its mappoints.xml */
+  /** The points of the zone's map, in their order in its mappoints.xml; not the pins of a live event that isn't an enabled one, which never show */
   mapPoints: Array<MapPoint>;
   /** The map setup of the zone */
   mapSetup?: Maybe<MapSetup>;
