@@ -226,10 +226,14 @@ describe('groupZonePoints', () => {
 });
 
 describe('exitDirection', () => {
-  it('picks the closest edge of the map', () => {
-    expect(exitDirection([-1, 128])).toBe('up');
-    expect(exitDirection([-255, 128])).toBe('down');
-    expect(exitDirection([-128, 1])).toBe('left');
-    expect(exitDirection([-128, 255])).toBe('right');
+  it('points past the map edge the exit lies on', () => {
+    expect(exitDirection({ x: 0, y: 30000 })).toBe('west');
+    expect(exitDirection({ x: 65535, y: 30000 })).toBe('east');
+    expect(exitDirection({ x: 30000, y: 0 })).toBe('north');
+    expect(exitDirection({ x: 30000, y: 65535 })).toBe('south');
+  });
+
+  it('points north from inside the map, as the game does', () => {
+    expect(exitDirection({ x: 1600, y: 29800 })).toBe('north');
   });
 });

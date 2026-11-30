@@ -1,7 +1,5 @@
 import { gql } from '@apollo/client';
-import type { LatLngTuple } from 'leaflet';
 import type { GetZoneQuery, ZoneMapPointsFragment } from '@/__generated__/graphql';
-import { MAP_SIZE } from '@/components/map/coordinates';
 
 /**
  * What a zone's map shows of each of its points (ZoneOverviewMap). On Zone
@@ -282,19 +280,16 @@ export const splitObjectiveName = (
   return { name, bonus: bonus || undefined };
 };
 
-/** Which edge of the map a zone exit sits on, for choosing its arrow. */
-export const exitDirection = (
-  position: LatLngTuple,
-): 'up' | 'down' | 'left' | 'right' => {
-  const [lat, lng] = position;
-  const distances = {
-    up: -lat,
-    down: MAP_SIZE + lat,
-    left: lng,
-    right: MAP_SIZE - lng,
-  };
-  return (Object.keys(distances) as (keyof typeof distances)[]).reduce(
-    (best, key) => (distances[key] < distances[best] ? key : best),
-    'up',
-  );
+export type ExitDirection = 'west' | 'east' | 'north' | 'south';
+
+/**
+ * Which way a zone exit's arrow points, as the game's world map picks it
+ * (EA_Window_WorldMap.CreateZoneTransitionPoints): by the map edge the exit
+ * lies on, and north for one inside the map.
+ */
+export const exitDirection = ({ x, y }: { x: number; y: number }): ExitDirection => {
+  if (x === 0) return 'west';
+  if (x === 65535) return 'east';
+  if (y === 65535) return 'south';
+  return 'north';
 };

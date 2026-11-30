@@ -995,3 +995,29 @@ export const leafletIcon = memoize((iconId: number): L.Icon =>
 export const neutralKeepIcon = toLeafletIcon(
   buildMapIconDetails('Keep-Grayed', 20, 21),
 );
+
+const ZONE_EXIT_SIZE = 32;
+
+/**
+ * A zone exit's arrow, as the game's world map draws it: the parchment
+ * skin's NextZoneArrow buttons (EA_BigMap01_d5, 57x57), green, or orange
+ * while hovered. It sits inside the map edge it points past.
+ */
+export const zoneExitIcon = memoize(
+  (direction: 'west' | 'east' | 'north' | 'south', hover: boolean): L.Icon => {
+    const size = ZONE_EXIT_SIZE;
+    const anchors = {
+      west: [0, size / 2],
+      east: [size, size / 2],
+      north: [size / 2, 0],
+      south: [size / 2, size],
+    } as const;
+    return L.icon({
+      iconUrl: `/images/maps/icons/next_zone_${direction}${hover ? '_hover' : ''}.webp`,
+      iconSize: [size, size],
+      iconAnchor: [...anchors[direction]],
+      className: 'zone-exit-icon',
+    });
+  },
+  (direction, hover) => `${direction}-${hover}`,
+);

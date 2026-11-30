@@ -1,6 +1,6 @@
 import { useCallback, useImperativeHandle, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { LayerGroup, LayersControl, Marker, Popup, Tooltip } from 'react-leaflet';
 import type L from 'leaflet';
 import type { ReactElement, ReactNode, Ref } from 'react';
@@ -14,7 +14,7 @@ import { HeatmapLayer } from '@/components/map/HeatmapLayer';
 import type { HeatmapPoint } from '@/components/map/HeatmapLayer';
 import { worldToLatLng } from '@/components/map/coordinates';
 import type { MapSetupBounds } from '@/components/map/coordinates';
-import { leafletIcon, neutralKeepIcon } from '@/components/map/mapIcons';
+import { leafletIcon, neutralKeepIcon, zoneExitIcon } from '@/components/map/mapIcons';
 import {
   activityJournalLinks,
   chapterJournalLink,
@@ -51,7 +51,6 @@ const ICON = {
   keepOutline: 1500,
   warcampOrder: 1051,
   warcampDestruction: 1050,
-  exit: { left: 1090, right: 1091, down: 1092, up: 1093 },
 } as const;
 
 const JournalLinks = ({ links }: { links: JournalLink[] }): ReactElement | null => {
@@ -133,6 +132,7 @@ export const ZoneOverviewMap = ({
   const { t } = useTranslation(['common', 'pages']);
   const mapRef = useRef<L.Map>(null);
   const markers = useRef(new Map<string, L.Marker>());
+  const navigate = useNavigate();
 
   useImperativeHandle(
     ref,
@@ -165,12 +165,17 @@ export const ZoneOverviewMap = ({
   );
 
   // A point's details show on hover; a click keeps them open (a popup), so
-  // their links can be followed. Both may reach past the map's edges.
+  // their links can be followed. Both may reach past the map's edges. A point
+  // with onClick does that on a click instead of opening a popup.
   const pointMarker = (
     point: ZoneMapPoint,
     icon: number | L.Icon,
     details: ReactNode,
-    zIndexOffset = 0,
+    {
+      zIndexOffset = 0,
+      hoverIcon,
+      onClick,
+    }: { zIndexOffset?: number; hoverIcon?: L.Icon; onClick?: () => void } = {},
   ): ReactElement => (
     <Marker
       key={pointKey(point)}
@@ -180,6 +185,14 @@ export const ZoneOverviewMap = ({
       alt={point.name}
       zIndexOffset={zIndexOffset}
       eventHandlers={{
+        ...(hoverIcon && {
+          mouseover: (event) => (event.target as L.Marker).setIcon(hoverIcon),
+          mouseout: (event) =>
+            (event.target as L.Marker).setIcon(
+              typeof icon === 'number' ? leafletIcon(icon) : icon,
+            ),
+        }),
+        ...(onClick && { click: onClick }),
         tooltipopen: (event) => {
           const marker = event.target as L.Marker;
           if (marker.isPopupOpen()) {
@@ -194,9 +207,11 @@ export const ZoneOverviewMap = ({
       <Tooltip pane={OUTSIDE_TOOLTIP_PANE} direction="top">
         {details}
       </Tooltip>
-      <Popup pane={OUTSIDE_POPUP_PANE} autoPan={false}>
-        {details}
-      </Popup>
+      {onClick == null && (
+        <Popup pane={OUTSIDE_POPUP_PANE} autoPan={false}>
+          {details}
+        </Popup>
+      )}
     </Marker>
   );
 
@@ -228,7 +243,7 @@ export const ZoneOverviewMap = ({
                   )}
                 />
               </>,
-              200,
+              { zIndexOffset: 200 },
             ),
           ),
         },
@@ -247,7 +262,7 @@ export const ZoneOverviewMap = ({
                 <div>{t('pages:zonePage.warcamp')}</div>
                 <JournalLinks links={link ? [link] : []} />
               </>,
-              200,
+              { zIndexOffset: 200 },
             );
           }),
         },
@@ -274,7 +289,7 @@ export const ZoneOverviewMap = ({
                   links={activityJournalLinks(journalEntries, 'Public Quest', point.name)}
                 />
               </>,
-              100,
+              { zIndexOffset: 100 },
             ),
           ),
         },
@@ -291,7 +306,7 @@ export const ZoneOverviewMap = ({
                   links={activityJournalLinks(journalEntries, 'Objective', name)}
                 />
               </>,
-              300,
+              { zIndexOffset: 300 },
             );
           }),
         },
@@ -312,7 +327,7 @@ export const ZoneOverviewMap = ({
                   )}
                 />
               </>,
-              300,
+              { zIndexOffset: 300 },
             ),
           ),
         },
@@ -331,20 +346,21 @@ export const ZoneOverviewMap = ({
         },
         {
           key: 'zoneExits',
-          markers: points.zoneExits.map((point) =>
-            pointMarker(
+          // A click goes to the zone, as in the game's world map.
+          markers: points.zoneExits.map((point) => {
+            const direction = exitDirection(point.position);
+            const { toZone } = point;
+            return pointMarker(
               point,
-              ICON.exit[exitDirection(position(point))],
-              point.toZone ? (
-                <Link to={`/zone/${point.toZone.id}`}>
-                  {t('pages:zonePage.toZone', { zone: point.toZone.name })}
-                </Link>
-              ) : (
-                point.name
-              ),
-              300,
-            ),
-          ),
+              zoneExitIcon(direction, false),
+              toZone ? t('pages:zonePage.toZone', { zone: toZone.name }) : point.name,
+              {
+                zIndexOffset: 300,
+                hoverIcon: zoneExitIcon(direction, true),
+                onClick: toZone ? () => navigate(`/zone/${toZone.id}`) : undefined,
+              },
+            );
+          }),
         },
   ];
 
