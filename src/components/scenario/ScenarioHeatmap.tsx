@@ -1,7 +1,6 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
-import _ from 'lodash';
 import type { Query } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { ZoneHeatmap } from '@/components/ZoneHeatmap';
@@ -44,20 +43,10 @@ export const ScenarioHeatmap = ({
     return <ErrorMessage customText={t('common:notFound')} />;
   }
 
-  const heatmapData = data.killsHeatmap.map(
-    (point): [number, number, number] => [
-      point.x * (size / 64) + size / 64 / 2,
-      point.y * (size / 64) + size / 64 / 2,
-      point.count,
-    ],
-  );
-
-  const max = _.maxBy(heatmapData, (d) => d[2])?.[2] || 1;
-
   return (
     <div>
       <p className="mb-2">{t('components:scenarioHeatmap.description')}</p>
-      <ZoneHeatmap zoneId={zoneId} max={max} data={heatmapData} size={size} />
+      <ZoneHeatmap zoneId={zoneId} points={data.killsHeatmap} size={size} />
     </div>
   );
 };

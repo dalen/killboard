@@ -1,0 +1,313 @@
+import { useCallback, useImperativeHandle, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
+import { LayerGroup, LayersControl, Marker, Popup } from 'react-leaflet';
+import type L from 'leaflet';
+import type { ReactElement, ReactNode, Ref } from 'react';
+import { ZoneLeafletMap } from '@/components/map/ZoneLeafletMap';
+import { HeatmapLayer } from '@/components/map/HeatmapLayer';
+import type { HeatmapPoint } from '@/components/map/HeatmapLayer';
+import { worldToLatLng } from '@/components/map/coordinates';
+import type { MapSetupBounds } from '@/components/map/coordinates';
+import { leafletIcon } from '@/components/map/mapIcons';
+import {
+  activityJournalLinks,
+  chapterJournalLink,
+  exitDirection,
+  formatRankRange,
+  pointKey,
+  splitObjectiveName,
+  warcampJournalLink,
+} from '@/components/zone/zonePoints';
+import type {
+  GroupedZonePoints,
+  JournalLink,
+  ZoneJournalEntry,
+  ZoneLayerKey,
+  ZoneMapPoint,
+} from '@/components/zone/zonePoints';
+import { Realm } from '@/__generated__/graphql';
+
+export type ZoneOverviewMapHandle = {
+  /** Pans to a point's marker and opens its popup. */
+  focus: (key: string) => void;
+};
+
+// Game map icon ids, see mapIcons.ts
+const ICON = {
+  publicQuest: 1313,
+  objective: 90,
+  keep: 1500,
+  warcampOrder: 1051,
+  warcampDestruction: 1050,
+  exit: { left: 1090, right: 1091, down: 1092, up: 1093 },
+} as const;
+
+const JournalLinks = ({ links }: { links: JournalLink[] }): ReactElement | null => {
+  const { t } = useTranslation('pages');
+  if (links.length === 0) return null;
+  return (
+    <div className="mt-1">
+      {links.map((link) => (
+        <div key={link.to}>
+          <Link to={link.to}>
+            {t('zonePage.inJournal', { storyline: link.storyline })}
+          </Link>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const realmName = (
+  realm: Realm | null | undefined,
+  t: (key: string) => string,
+): string | null => {
+  if (realm === Realm.Order) return t('common:realmOrder');
+  if (realm === Realm.Destruction) return t('common:realmDestruction');
+  return null;
+};
+
+export const ZoneOverviewMap = ({
+  zoneId,
+  mapSetup,
+  points,
+  journalEntries,
+  heatmap,
+  ref,
+}: {
+  zoneId: string;
+  mapSetup: MapSetupBounds;
+  points: GroupedZonePoints;
+  journalEntries: readonly ZoneJournalEntry[];
+  heatmap?: readonly HeatmapPoint[];
+  ref?: Ref<ZoneOverviewMapHandle>;
+}): ReactElement => {
+  const { t } = useTranslation(['common', 'pages']);
+  const mapRef = useRef<L.Map>(null);
+  const markers = useRef(new Map<string, L.Marker>());
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      focus: (key: string) => {
+        const map = mapRef.current;
+        const marker = markers.current.get(key);
+        if (map == null || marker == null) return;
+        map.getContainer().scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        map.setView(marker.getLatLng(), Math.max(map.getZoom(), map.getMinZoom() + 1));
+        if (map.hasLayer(marker)) {
+          marker.openPopup();
+        }
+      },
+    }),
+    [],
+  );
+
+  const registerMarker = useCallback(
+    (key: string) => (marker: L.Marker | null) => {
+      if (marker) markers.current.set(key, marker);
+      else markers.current.delete(key);
+    },
+    [],
+  );
+
+  const position = useCallback(
+    (point: ZoneMapPoint) => worldToLatLng(point.position.x, point.position.y, mapSetup),
+    [mapSetup],
+  );
+
+  const pointMarker = (
+    point: ZoneMapPoint,
+    icon: number,
+    popup: ReactNode,
+    zIndexOffset = 0,
+  ): ReactElement => (
+    <Marker
+      key={pointKey(point)}
+      ref={registerMarker(pointKey(point))}
+      position={position(point)}
+      icon={leafletIcon(icon)}
+      title={point.name}
+      zIndexOffset={zIndexOffset}
+    >
+      <Popup>{popup}</Popup>
+    </Marker>
+  );
+
+  const layers: { key: ZoneLayerKey; markers: ReactElement[] }[] = [
+        {
+          key: 'chapters',
+          markers: points.chapters.map((point) =>
+            pointMarker(
+              point,
+              point.mapIcon ?? 1003,
+              <>
+                <strong>
+                  {t('pages:zonePage.chapterNumber', { number: point.chapterNumber })}:{' '}
+                  {point.name}
+                </strong>
+                <div>
+                  {[
+                    realmName(point.realm, t),
+                    t('pages:zonePage.rankLabel', {
+                      range: formatRankRange(point.rankMin, point.rankMax),
+                    }),
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </div>
+                <JournalLinks
+                  links={[chapterJournalLink(journalEntries, point)].filter(
+                    (link) => link != null,
+                  )}
+                />
+              </>,
+              200,
+            ),
+          ),
+        },
+        {
+          key: 'warcamps',
+          markers: points.warcamps.map((point) => {
+            const link = warcampJournalLink(journalEntries, point);
+            return pointMarker(
+              point,
+              point.mapIcon ??
+                (point.realm === Realm.Order
+                  ? ICON.warcampOrder
+                  : ICON.warcampDestruction),
+              <>
+                <strong>{point.name}</strong>
+                <div>{t('pages:zonePage.warcamp')}</div>
+                <JournalLinks links={link ? [link] : []} />
+              </>,
+              200,
+            );
+          }),
+        },
+        {
+          key: 'publicQuests',
+          markers: points.publicQuests.map((point) =>
+            pointMarker(
+              point,
+              ICON.publicQuest,
+              <>
+                <strong>{point.name}</strong>
+                <div>
+                  {[
+                    realmName(point.realm, t),
+                    t(`pages:zonePage.difficulty.${point.difficulty}`),
+                    t('pages:zonePage.rankLabel', {
+                      range: formatRankRange(point.rankMin, point.rankMax),
+                    }),
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </div>
+                <JournalLinks
+                  links={activityJournalLinks(journalEntries, 'Public Quest', point.name)}
+                />
+              </>,
+              100,
+            ),
+          ),
+        },
+        {
+          key: 'objectives',
+          markers: points.objectives.map((point) => {
+            const { name, bonus } = splitObjectiveName(point);
+            return pointMarker(
+              point,
+              point.mapIcon ?? ICON.objective,
+              <>
+                <strong>{name}</strong>
+                {bonus && <div>{bonus}</div>}
+                <JournalLinks
+                  links={activityJournalLinks(journalEntries, 'Objective', name)}
+                />
+              </>,
+              300,
+            );
+          }),
+        },
+        {
+          key: 'keeps',
+          markers: points.keeps.map((point) =>
+            pointMarker(
+              point,
+              point.mapIcon ?? ICON.keep,
+              <>
+                <strong>{point.keep?.name ?? point.name}</strong>
+                <JournalLinks
+                  links={activityJournalLinks(
+                    journalEntries,
+                    'Objective',
+                    point.keep?.name ?? point.name,
+                  )}
+                />
+              </>,
+              300,
+            ),
+          ),
+        },
+        {
+          key: 'landmarks',
+          markers: points.landmarks.map((point) =>
+            pointMarker(
+              point,
+              point.mapIcon ?? 0,
+              <>
+                <strong>{point.name}</strong>
+                {point.liveEvent && <div>{point.liveEvent.name}</div>}
+              </>,
+            ),
+          ),
+        },
+        {
+          key: 'zoneExits',
+          markers: points.zoneExits.map((point) =>
+            pointMarker(
+              point,
+              ICON.exit[exitDirection(position(point))],
+              point.toZone ? (
+                <Link to={`/zone/${point.toZone.id}`}>
+                  {t('pages:zonePage.toZone', { zone: point.toZone.name })}
+                </Link>
+              ) : (
+                point.name
+              ),
+              300,
+            ),
+          ),
+        },
+  ];
+
+  return (
+    <ZoneLeafletMap
+      zoneId={zoneId}
+      scrollWheelZoom
+      mapRef={mapRef}
+      className="zone-overview-map"
+    >
+      <LayersControl position="topright">
+        {layers
+          .filter((layer) => layer.markers.length > 0)
+          .map((layer) => (
+            <LayersControl.Overlay
+              key={layer.key}
+              name={t(`pages:zonePage.layers.${layer.key}`)}
+              checked
+            >
+              <LayerGroup>{layer.markers}</LayerGroup>
+            </LayersControl.Overlay>
+          ))}
+        {heatmap && heatmap.length > 0 && (
+          <LayersControl.Overlay name={t('pages:zonePage.layers.heatmap')}>
+            <HeatmapLayer points={heatmap} />
+          </LayersControl.Overlay>
+        )}
+      </LayersControl>
+    </ZoneLeafletMap>
+  );
+};

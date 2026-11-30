@@ -1,7 +1,6 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useEffect, useMemo, useState } from 'react';
-import _ from 'lodash';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
@@ -128,15 +127,7 @@ export const ZoneMap = (): ReactElement => {
     },
   });
 
-  const heatmapData = (data?.killsHeatmap ?? []).map(
-    (point): [number, number, number] => [
-      point.x * (size / 64) + size / 64 / 2,
-      point.y * (size / 64) + size / 64 / 2,
-      point.count,
-    ],
-  );
-
-  const max = _.maxBy(heatmapData, (d) => d[2])?.[2] || 1;
+  const heatmapData = data?.killsHeatmap ?? [];
   const filtersChanged = !filtersEqual(draftFilters, appliedFilters);
   const hasActiveFilters = !filtersEqual(appliedFilters, {
     period: 'last30d',
@@ -185,10 +176,16 @@ export const ZoneMap = (): ReactElement => {
           <li>
             <Link to="/">{t('common:home')}</Link>
           </li>
-          <li className="is-active">
-            <Link to={`/zone_heatmap/${id}`}>
+          <li>
+            <Link to="/zones">{t('pages:zonesPage.title')}</Link>
+          </li>
+          <li>
+            <Link to={`/zone/${id}`}>
               {t('pages:mapPage.zoneId', { zoneId: id })}
             </Link>
+          </li>
+          <li className="is-active">
+            <Link to={`/zone_heatmap/${id}`}>{t('pages:mapPage.title')}</Link>
           </li>
         </ul>
       </nav>
@@ -288,9 +285,9 @@ export const ZoneMap = (): ReactElement => {
       ) : (
         <ZoneHeatmap
           zoneId={Number(id).toString()}
-          max={max}
-          data={heatmapData}
+          points={heatmapData}
           size={size}
+          scrollWheelZoom
         />
       )}
     </div>

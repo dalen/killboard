@@ -14,6 +14,7 @@ import {
 import './ZoneComparison.scss';
 import { creatureLocationOptions } from '@/data/creatureFilterOptions';
 import type { ReactElement } from 'react';
+import { ZoneLink } from '@/components/zone/ZoneLink';
 
 const ZONE_ACTIVITY_COMPARISON = gql`
   query GetZoneActivityComparison(
@@ -239,7 +240,9 @@ export const ZoneComparison = (): ReactElement => {
                               alt=""
                               loading="lazy"
                             />
-                            <strong>{zone.name}</strong>
+                            <strong>
+                              <ZoneLink id={zone.id} name={zone.name} />
+                            </strong>
                           </div>
                           <Link
                             to={`/zone_heatmap/${zone.id}?period=${period}`}

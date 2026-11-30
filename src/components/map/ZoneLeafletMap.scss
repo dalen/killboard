@@ -1,0 +1,55 @@
+.zone-leaflet-map {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #0b0b0b;
+  border-radius: 4px;
+  // Keep Leaflet's panes and controls below Bulma's navbar dropdowns and modals.
+  isolation: isolate;
+  z-index: 0;
+
+  .leaflet-popup-content {
+    margin: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    background: #1b1b1b;
+    color: #e8e1d0;
+    box-shadow: 0 3px 14px rgb(0 0 0 / 60%);
+  }
+
+  .leaflet-control-layers {
+    background: #1b1b1b;
+    color: #e8e1d0;
+  }
+
+  .leaflet-control-layers-overlays label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+  }
+
+  .leaflet-container a.leaflet-popup-close-button,
+  a.leaflet-popup-close-button {
+    color: #bbb;
+  }
+
+  .zone-map-label {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: #f2e6c9;
+    font-weight: 600;
+    text-shadow:
+      0 0 3px #000,
+      0 0 3px #000;
+    padding: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+}

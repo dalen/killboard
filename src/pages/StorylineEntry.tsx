@@ -11,6 +11,7 @@ import {
   InfluenceRewards,
 } from '@/components/storylineEntry/InfluenceRewards';
 import { MapFallback } from '@/components/MapFallback';
+import { ZoneLink } from '@/components/zone/ZoneLink';
 
 const WAR_JOURNAL_ENTRY_DETAILS = gql`
   query GetWarJournalEntry($id: ID!) {
@@ -154,7 +155,9 @@ export const StorylineEntry = (): ReactElement => {
                 )}
                 {entry.area?.name && <p>{entry.area.name}</p>}
                 {entry.zone?.name && (
-                  <p className="has-text-grey">{entry.zone.name}</p>
+                  <p className="has-text-grey">
+                    <ZoneLink id={entry.zone.id} name={entry.zone.name} />
+                  </p>
                 )}
                 {entry.locationText && (
                   <p className="mt-3">{entry.locationText}</p>
