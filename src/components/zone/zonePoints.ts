@@ -15,6 +15,7 @@ export const ZONE_MAP_POINTS = gql`
       index
       name
       position {
+        zoneId
         x
         y
       }
@@ -135,8 +136,14 @@ export const isLiveEventActive = (
 const byName = <T extends { name: string }>(a: T, b: T): number =>
   a.name.localeCompare(b.name);
 
+/**
+ * A zone map's points by layer. A tier 2 or 3 zone's map also lists its pair
+ * zone's keeps and objectives, in that zone's coordinates; the game places
+ * them past the map's edge, so they are left out here too.
+ */
 export const groupZonePoints = (
   points: readonly ZoneMapPoint[],
+  zoneId: string,
   now: Date = new Date(),
 ): GroupedZonePoints => {
   const grouped: GroupedZonePoints = {
@@ -149,6 +156,7 @@ export const groupZonePoints = (
     zoneExits: [],
   };
   for (const point of points) {
+    if (String(point.position.zoneId) !== zoneId) continue;
     switch (point.__typename) {
       case 'ChapterMapPoint':
         grouped.chapters.push(point);

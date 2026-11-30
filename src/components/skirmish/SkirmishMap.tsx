@@ -55,7 +55,10 @@ export const SkirmishMap = ({
     skip: zoneId === '',
   });
   const zone = data?.zone;
-  const points = useMemo(() => groupZonePoints(zone?.mapPoints ?? []), [zone]);
+  const points = useMemo(
+    () => groupZonePoints(zone?.mapPoints ?? [], zone?.id ?? ''),
+    [zone],
+  );
 
   if (zone?.mapSetup == null) {
     return <ZoneHeatmap zoneId={zoneId} points={heatmap} size={size} />;

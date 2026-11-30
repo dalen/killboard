@@ -137,8 +137,8 @@ export const Zone = (): ReactElement => {
   );
 
   const points = useMemo(
-    () => groupZonePoints(data?.zone?.mapPoints ?? []),
-    [data?.zone?.mapPoints],
+    () => groupZonePoints(data?.zone?.mapPoints ?? [], data?.zone?.id ?? id),
+    [data?.zone, id],
   );
 
   if (loading) {

@@ -82,7 +82,7 @@ const entries: ZoneJournalEntry[] = [
   },
 ];
 
-const position = { x: 100, y: 100 };
+const position = { zoneId: 208, x: 100, y: 100 };
 
 describe('journal links', () => {
   it('links a chapter hub to its war journal entry by area name', () => {
@@ -194,13 +194,30 @@ describe('groupZonePoints', () => {
   ];
 
   it('hides points for live events that are not running', () => {
-    const grouped = groupZonePoints(points, now);
+    const grouped = groupZonePoints(points, '208', now);
     expect(grouped.publicQuests.map((p) => p.name)).toEqual(['Running Event PQ']);
     expect(grouped.landmarks).toEqual([]);
   });
 
   it('lists each destination zone once', () => {
-    expect(groupZonePoints(points, now).zoneExits).toHaveLength(1);
+    expect(groupZonePoints(points, '208', now).zoneExits).toHaveLength(1);
+  });
+
+  it("leaves out the pair zone's points, which lie in that zone", () => {
+    const keep = (index: number, name: string, zoneId: number): ZoneMapPoint => ({
+      __typename: 'KeepMapPoint',
+      index,
+      name,
+      position: { ...position, zoneId },
+      mapIcon: null,
+      keep: { id: String(index), name, realm: Realm.Order, currentRealm: Realm.Order },
+    });
+    const grouped = groupZonePoints(
+      [keep(32, 'Well of Qhaysh', 208), keep(35, "Ghrond's Sacristy", 202)],
+      '208',
+      now,
+    );
+    expect(grouped.keeps.map((p) => p.name)).toEqual(['Well of Qhaysh']);
   });
 
   it('treats points without a live event as always active', () => {
