@@ -3,6 +3,10 @@
 Updated: 2026-11-30
 DEV-03 active priority: Dwarf female/male Art138 skin verification is complete; source-data closure for current scope is complete with TintSet mismatch documented/deferred. Owner accepted Choppa Tattoo1/None appearance and closed that investigation; don't reopen without regression. Next investigate Dalen's WarLib helmet/hair correction and asset rebuild need, then proceed through the owner priority list. #30 remains In Development; total stays 35/65.
 
+## Release checkpoint — approved helmet correction — 2026-11-30
+
+Released and verified on both Dalen `main` and Emissary `main`: `2812bbb2ddbfd5660d3dc53406666989d22ff7ab`. The focused source-work branch commit was `9955a337d368497329bbd34aa5e0b3e30729b896`. Mask2, mask4 fallback, mask8 and the separate source-verified region23-owning Barbute each passed the existing headless browser workflow and normal equip/remove checks. Focused 13-test Vitest, TypeScript, production build, Oxlint and `git diff --check` passed. Preserve full-body skin colour. Track exact Slayer Hair1 GLB 404 as an upstream asset dependency. NPC model-switch loading feedback remains a separate, uncommitted correction and is not in either main release.
+
 ## DEV-03 rendering recovery — 2026-11-30 — checkpoint
 
 Verified workload remains **35/65 (53.8%)**; #30 is **In Development**. No row is newly completed by this recovery handoff. The Knight set-6009 fix (empty FigurePart texture-map protection and exact-name FigurePart lookup fallback), CharacterArt race/gender identity, CMM Zealot/Magus underlay, CWM Marauder/Chosen clean player base, and the previously approved hair-state suppression/restoration are retained in the current uncommitted implementation. NPC model 1009's `skin_0` has Tattoo 13 baked in; clean `base_body_01/cwm.glb` is the player host. Dalen's upstream texture-source isolation from `fd45762da289526fe882482b924e5aa2210481f6` is incorporated (`copy.source = new Source(canvas)`). See the regression register for exact status and limitations.

@@ -1,5 +1,11 @@
 # Gear Preview Technical Handoff
 
+## Most recent release status — 2026-11-30
+
+The owner-approved helmet hair and FigurePart region-selection correction is released as `2812bbb2ddbfd5660d3dc53406666989d22ff7ab` on Dalen `main` and Emissary `main`. Emissary main was fast-forwarded from `a23660cc5d761563ab87a446632703328cb0b8f7`; the pre-release Dalen main was `627701313ae101e6fcb2167e0c78e74d461333c4`. Both were directly verified at the code release SHA before this handoff-only update. The isolated work branch commit was `9955a337d368497329bbd34aa5e0b3e30729b896`; it was cherry-picked onto current Dalen main so no earlier checkpoint or unrelated NPC work was brought into the release.
+
+Verification passed at the merged Dalen main code commit: mask2 (`hat_light_02_b`, item5390), mask8 (`hat_pirate_22_01`, item452137), mask4 (Protector's Casque item182054 with state-aware removal fallback), plus a separate source-verified Magus Barbute of Ruin item434883 region23 owner. Normal-selector repeated equip/remove checks, front/rear screenshots, focused 13-test Vitest suite, TypeScript, production build, Oxlint and whitespace checks passed. The exact Slayer Hair1 GLB remains a 404 dependency; it is not part of the passing-render claim. Full-body skin colour stays intact. NPC loading changes remain separate and uncommitted.
+
 ## Current authoritative integration state — 2026-11-30
 
 Use the current state below in place of older handoff instructions that predate recovery, renderer consolidation, and owner approval. The active worktree is `C:\Users\Trevor\.codex\worktrees\gear-preview-tattoo-colour-2026-11-29\killboard-emissaryx`. Recovery remains secured at `origin/codex/gear-preview` SHA `5a0804974d74d624846f94ecdc69f18564324ba4`. The consolidation branch merges Dalen `main` through `cc2f14ee04acbb2d80c3213175635d3fd9e9b526`, including PR #1118 API field migrations and #1121 documentation; draft PR #1119 targets `dalen/killboard:main`. Full `npm test`, `npm run codegen:check`, and the focused post-merge item-list browser verifier pass. No appearance verification was repeated.

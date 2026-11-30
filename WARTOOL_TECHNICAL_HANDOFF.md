@@ -185,6 +185,8 @@ Keep the three mechanisms separate in reasoning and tests:
 
 Fresh 1440x900 headless browser checks using the cached `playwright-core`/ANGLE setup passed for mask2, mask4, mask8 and the separate region23 owner, including front/rear views and repeated selector transitions for masks 2/4/8. Exact Knight evidence is in `verification/current/figurepart-region-selection-upstream-2026-11-30/`; mask2 and mask8 evidence is in `verification/current/helmet-matrix-2026-11-30/`. The only expected missing-asset response in the combined exact-character run is Slayer Hair 1 `dw_base_hair_sl_c_01/dwm.glb` 404; it is not counted as a render success. Verify each exact reported hairstyle rather than substituting another hairstyle.
 
+Owner-approved release commit `2812bbb2ddbfd5660d3dc53406666989d22ff7ab` is confirmed on both Dalen `main` and Emissary `main`. It was isolated from the work branch commit `9955a337d368497329bbd34aa5e0b3e30729b896` and cherry-picked onto current Dalen main; no NPC loading UI or Slayer Hair 1 asset substitution was included.
+
 `NpcViewer.tsx::WornModel` now prunes submeshes to the source FigurePart-selected geometry locations before cloning/skinning, so unselected geometry cannot bind invalid bones or render. Unit coverage uses the Slayer-style region23-selected / region98-unselected fixture. This region-ownership fix and tests are part of the focused helmet release; the separate NPC model-switch loading fallback is not.
 
 Verify with targeted automated coverage and source-backed fixtures:
