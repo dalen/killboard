@@ -204,7 +204,6 @@ export const EquipmentSets = ({
   const careerIds = career
     ? [...new Set(setCatalogue.flatMap((set) => set.itemIdsByCareer[career] ?? []))]
     : [];
-  const careerIndexedIds = new Set(careerIds);
   const discoveryChunks = [
     careerIds.slice(0, 50),
     careerIds.slice(50, 100),
@@ -252,18 +251,23 @@ export const EquipmentSets = ({
   const error = discoveryQueries.find((query) => query.error)?.error;
   const discovered = discoveryQueries.flatMap((query) => query.data?.items?.nodes ?? []);
   const byId = new Map(discovered.map((item) => [item.id, item]));
+  const unmatchedCatalogueSets = new Set<number>();
   const candidates: Candidate[] = (career
     ? setCatalogue.flatMap((set) => {
         const expectedIds = set.itemIdsByCareer[career] ?? [];
+        if (expectedIds.length === 0) return [];
         const resolved = expectedIds
           .map((id) => byId.get(id))
           .filter((item): item is DiscoveryItem =>
             Boolean(item?.itemSet && compatibleWithCareer(item.careerRestriction, career)),
           );
         const apiIds = [...new Set(resolved.map((item) => item.itemSet!.id))];
-        if (apiIds.length === 0) return [];
+        if (apiIds.length === 0) {
+          unmatchedCatalogueSets.add(set.id);
+          return [];
+        }
         const apiId = apiIds[0];
-        const missingIds = expectedIds.filter((id) => !byId.get(id)?.itemSet);
+        const missingIds = expectedIds.filter((id) => byId.get(id)?.itemSet?.id !== apiId);
         const incompatibleIds = expectedIds.filter((id) => {
           const item = byId.get(id);
           return Boolean(
@@ -295,6 +299,7 @@ export const EquipmentSets = ({
   const secondId = search.get('setB') ?? '';
   const first = candidates.find((candidate) => String(candidate.catalog.id) === firstId);
   const second = candidates.find((candidate) => String(candidate.catalog.id) === secondId);
+  const unmatchedCatalogueSetCount = unmatchedCatalogueSets.size;
   const selectedIds = [...new Set([
     ...(first?.expectedIds ?? []),
     ...(second?.expectedIds ?? []),
@@ -345,7 +350,7 @@ export const EquipmentSets = ({
     { value: '', label: t('pages:equipment.chooseSet') },
     ...candidates.map((candidate) => ({
       value: String(candidate.catalog.id),
-      label: `${candidate.missingIds.length || candidate.incompatibleIds.length
+      label: `${candidate.missingIds.length || candidate.incompatibleIds.length || candidate.conflictingSetIds.length
         ? t('pages:equipment.indexedPieceCount', {
             name: candidate.name,
             count: Math.max(candidate.expectedIds.length - candidate.missingIds.length - candidate.incompatibleIds.length, 0),
@@ -466,7 +471,7 @@ export const EquipmentSets = ({
                 <span className="equipment-set-piece-slot">{t(`enums:itemSlot.${slot}`)}</span>
                 {item ? <>
                   <Link to={`/item/${item.id}`} className={itemNameClass(item)}>{item.name}</Link>
-                  {!careerIndexedIds.has(item.id) && <span className="equipment-set-unindexed">{t('pages:equipment.notInSourceIndex')}</span>}
+                  {candidate && !(candidate.catalog.itemIdsByCareer[career] ?? []).includes(item.id) && <span className="equipment-set-unindexed">{t('pages:equipment.notInSourceIndex')}</span>}
                   <span className="equipment-set-requirements">
                     {item.levelRequirement > 0 && t('pages:equipment.levelRequirement', { level: item.levelRequirement })}
                     {item.levelRequirement > 0 && item.renownRankRequirement > 0 && ' · '}
@@ -533,6 +538,11 @@ export const EquipmentSets = ({
         </div>
         {candidates.length === 0 && (
           <p className="equipment-set-warning">{t('pages:equipment.noCompatibleSets')}</p>
+        )}
+        {unmatchedCatalogueSetCount > 0 && (
+          <p className="equipment-set-data-note" role="status">
+            {t('pages:equipment.unmatchedCatalogueSetCount', { count: unmatchedCatalogueSetCount })}
+          </p>
         )}
         {candidates.some((candidate) => candidate.missingIds.length > 0 || candidate.incompatibleIds.length > 0 || candidate.conflictingSetIds.length > 0) && (
           <p className="equipment-set-data-note">{t('pages:equipment.catalogueCoverageNote')}</p>

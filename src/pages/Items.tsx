@@ -24,12 +24,10 @@ import {
   WarhammerSelect,
   WarhammerTextInput,
 } from '@/components/global/WarhammerFormControls';
-import { getCareerRealm } from '@/components/kill/careerRealm';
 import { ItemListEntry } from '@/components/item/ItemListEntry';
 import { ITEM_FRAGMENT } from '@/components/item/ItemListEntryFragment';
 import { itemNameClass } from '@/itemUtils';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { careerIcon } from '@/utils';
 import { EquipmentSets } from '@/components/item/EquipmentSets';
 import './Equipment.scss';
 
@@ -324,6 +322,13 @@ export const Items = ({
   const careers = Object.values(Career).toSorted((left, right) =>
     t(`enums:career.${left}`).localeCompare(t(`enums:career.${right}`)),
   );
+  const careerOptions = [
+    { value: 'all', label: t('pages:equipment.allCareers') },
+    ...careers.map((career) => ({
+      value: career,
+      label: t(`enums:career.${career}`),
+    })),
+  ];
   const updateCareer = (career?: Career) => {
     const next = new URLSearchParams(search);
     if (career) {
@@ -424,40 +429,16 @@ export const Items = ({
   ));
   const renderCareerPicker = () => (
     <WarhammerFilterPanel className="equipment-career-panel">
-      <div className="equipment-career-heading">
-        <h2>{t('pages:equipment.chooseCareer')}</h2>
-        <button
-          type="button"
-          className="button is-small"
-          aria-pressed={!selectedCareer}
-          onClick={() => updateCareer()}
-        >
-          {t('pages:equipment.allCareers')}
-        </button>
-      </div>
-      <div className="equipment-career-realms">
-        {(['order', 'destruction'] as const).map((realm) => (
-          <section className={`equipment-career-group is-${realm}`} key={realm}>
-            <h3>{t(`pages:equipment.${realm}`)}</h3>
-            <div className="equipment-career-grid">
-              {careers
-                .filter((career) => getCareerRealm(career) === realm)
-                .map((career) => (
-                  <button
-                    className="equipment-career-option button is-small"
-                    type="button"
-                    key={career}
-                    title={t(`enums:career.${career}`)}
-                    aria-pressed={selectedCareer === career}
-                    onClick={() => updateCareer(career)}
-                  >
-                    <img src={careerIcon(career)} alt="" loading="lazy" />
-                    <span>{t(`enums:career.${career}`)}</span>
-                  </button>
-                ))}
-            </div>
-          </section>
-        ))}
+      <div className="equipment-career-picker">
+        <WarhammerSelect
+          id="equipment-career-select"
+          label={t('pages:equipment.chooseCareer')}
+          value={selectedCareer ?? 'all'}
+          options={careerOptions}
+          onChange={(career) =>
+            updateCareer(career === 'all' ? undefined : (career as Career))
+          }
+        />
       </div>
     </WarhammerFilterPanel>
   );
