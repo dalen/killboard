@@ -377,14 +377,14 @@ export const KillActivity = ({
                 r="4"
                 className="kill-activity-point-order"
                 tabIndex={0}
-                aria-label={`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'day' : 'full')}; ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
+                aria-label={`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'chart' : 'full')}; ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
                 onPointerEnter={() => showPointTooltip(index, point.order)}
                 onFocus={() => showPointTooltip(index, point.order)}
                 onPointerLeave={() => setHoveredPoint(null)}
                 onBlur={() => setHoveredPoint(null)}
               >
                 <title>
-                  {`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'day' : 'full')} — ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${valueDescription}${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
+                  {`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'chart' : 'full')} — ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${valueDescription}${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
                 </title>
               </circle>
               <circle
@@ -393,7 +393,7 @@ export const KillActivity = ({
                 r="4"
                 className="kill-activity-point-destruction"
                 tabIndex={0}
-                aria-label={`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'day' : 'full')}; ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
+                aria-label={`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'chart' : 'full')}; ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
                 onPointerEnter={() =>
                   showPointTooltip(index, point.destruction)
                 }
@@ -402,7 +402,7 @@ export const KillActivity = ({
                 onBlur={() => setHoveredPoint(null)}
               >
                 <title>
-                  {`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'day' : 'full')} — ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${valueDescription}${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
+                  {`${formatKillTime(new Date(point.hour), timeZoneMode, dailyPeak ? 'chart' : 'full')} — ${valueDescription}${t('components:killActivity.order')}: ${point.order}; ${valueDescription}${t('components:killActivity.destruction')}: ${point.destruction}; ${t('components:killActivity.total')}: ${point.total}`}
                 </title>
               </circle>
             </g>
@@ -442,7 +442,7 @@ export const KillActivity = ({
               {formatKillTime(
                 new Date(points[hoveredPoint.index].hour),
                 timeZoneMode,
-                dailyPeak ? 'day' : 'full',
+                dailyPeak ? 'chart' : 'full',
               )}
             </strong>
             {dailyPeak && <em>{dailyPeakLabel}</em>}
