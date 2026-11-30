@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-30",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "7ab55e9",
+    "deployedMain": "f431a71",
     "primaryWorktreeHead": "331828d",
-    "primaryWorktreeState": "Latest documented production main is 7ab55e9 (documentation follow-up; Build and Deploy 46451423153 passed); KC-081 app correction remains 098a182 and production-verified. The primary worktree C:\\Users\\Trevor\\.codex\\worktrees\\phase3-item-chapters-reset remains on codex/killboard-core-primary at 331828d and preserves modified retired src/pages/RankedLeaderboard.tsx; do not reset, stash or overwrite. Active DEV-02 branch codex/dev02-issue16-verify in C:\\Users\\Trevor\\.codex\\worktrees\\kc081-guild-heraldry is based on Dalen origin/main 7ab55e9 and contains documentation commits 8ddafbd/69fb0c9 plus the separate Kill Activity source/test commit 1633d21. The source candidate is committed and release-ready; preserve all related release documentation and do not conflate the primary worktree, DEV-02 branch, Dalen origin/main, Emissaryx fork or production deployment."
+    "primaryWorktreeState": "Latest deployed Dalen origin/main is f431a71 (Build and Deploy 46467375593 passed); Kill Activity tooltip containment is production-verified. The primary worktree C:\\Users\\Trevor\\.codex\\worktrees\\phase3-item-chapters-reset remains on codex/killboard-core-primary at 331828d and preserves modified retired src/pages/RankedLeaderboard.tsx; do not reset, stash or overwrite. Active DEV-02 branch codex/dev02-issue16-verify in C:\\Users\\Trevor\\.codex\\worktrees\\kc081-guild-heraldry is at f431a71 and contains the issue16, Kill Activity and documentation releases. Preserve all release documentation and do not conflate the primary worktree, DEV-02 branch, Dalen origin/main, Emissaryx fork or production deployment."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",

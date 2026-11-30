@@ -16,6 +16,13 @@ This register records reproducible defects and their corrective evidence. It is 
 - **Correction:** Both queries use the same selected date bounds.
 - **Verification:** Regression evidence and the deployed correction are recorded in `RELEASE_SUMMARY.md`; retain this behavior when changing Guild Feud date handling.
 
+## Kill Activity tooltip escaped the chart panel on narrow screens
+
+- **Observed defect:** On phone width, hovering/focusing the final daily peak point placed the tooltip below the chart panel, overlapping the Kills heading and result content.
+- **Correction:** Measure the panel, chart wrapper and tooltip after render, then clamp tooltip top to the available panel bounds. The layout effect runs consistently during loading, error and populated renders; the prior CSS translate-up heuristic is removed.
+- **Automated regression:** `src/components/kill/killActivityTooltip.test.ts` covers unchanged placement when it fits and clamping at the panel's top and bottom edges. Full `npm test` passed with 53 tests across 10 files; see `RELEASE_SUMMARY.md`.
+- **Production verification:** Build and Deploy `46467375593` succeeded for `f431a71`. A normal production browser loaded current JS/CSS assets with HTTP 200 and no response interception. Tooltip bounds remained within the panel at 1440×960, 768×1024 and 390×844; no horizontal overflow or page errors. Screenshots are listed in `RELEASE_SUMMARY.md`.
+
 ## Upstream compatibility and verification baseline — 2026-11-30
 
 - PRs #1088–#1092 remain present in the baseline: React Router 8, regenerated GraphQL types, Vitest/Testing Library, daily peak-hour activity chart data and gap-free Warhammer tabs. Preserve these changes during future releases.

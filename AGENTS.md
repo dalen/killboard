@@ -42,6 +42,15 @@
 - Automated tests supplement rendered browser verification; they do not replace populated desktop, tablet and phone checks or normal-browser production verification when a release requires it.
 - Preserve merged upstream PRs #1084–#1092, including zero spacing between Warhammer-style tabs, daily peak-hour chart information, Vitest/Testing Library, refreshed generated GraphQL types, React Router 8 and dependency updates. Do not restore older styling/dependencies or stale generated types while releasing unrelated work.
 
+## Shared API request tracking
+
+- Use the GitHub issue tracker in `dalen/killboard` as the shared source of truth for API requests, server dependencies, bugs and feature requests. Keep `DALEN_API_REQUESTS.md` as the internal technical specification/history and link each published request to its issue. Keep `KILLBOARD_CORE_MASTER_WORKLOAD.json` and the Command Center authoritative for DEV-02 requirement status, assignments and coordination; do not substitute one tracker for another.
+- Before proposing an issue, reconcile the relevant workload/request against all existing open and closed GitHub issues and repository labels. Link an existing issue when it already covers the same request; do not create duplicates, or edit/close another contributor's issue without authorization.
+- Prepare concrete issue drafts and proposed labels for Trevor's approval before publishing an issue or creating labels. An explicit approval of a draft authorizes only that draft and its stated labels.
+- Each API issue must state the player use case, minimum required data/fields, filters the existing or explicitly planned UI uses, bounded query/pagination or aggregation semantics where needed, and testable acceptance criteria. Do not request speculative dimensions, redundant precomputation or server work the client can accurately and cheaply do.
+- Distinguish implemented and production-verified fields, partial existing contracts, merged upstream changes awaiting deployment, development-only fields and unfulfilled requests. A merge or schema field alone does not complete a workload requirement; verify production behavior before integrating or updating status.
+- Proposed label vocabulary: use existing `enhancement`/`bug` where appropriate; add `api-request` for API contract requests, `server-dependency` for upstream work, `awaiting-deployment` only after a linked server change is merged, and optional `gear-preview`/`campaign` domain labels. Do not repurpose the existing `dependencies` label, which is used for dependency-update work.
+
 ## Small, frequent releases
 
 - Prepare a release after one substantial feature or two to three related smaller improvements.

@@ -2,6 +2,196 @@
 
 Updated: 2026-11-30
 
+## Shared GitHub API request tracking — reconciliation 2026-11-30
+
+The `dalen/killboard` GitHub issue tracker is the shared source of truth for API requests, server dependencies, bugs and feature requests. This file remains the internal technical specification/history; link each published request here. DEV-02 requirement completion remains in `KILLBOARD_CORE_MASTER_WORKLOAD.json`, and work assignment/coordination remains in the Command Center. Do not use one record in place of another.
+
+Repository reconciliation found four issues and no open issues. All four are closed and currently unlabeled; repository labels include `enhancement`, `bug` and `dependencies` (the latter is used for dependency-update work). No existing issue duplicates an outstanding DEV-02 API request:
+
+| Existing issue | State and relevance |
+| --- | --- |
+| [#547 — Filter by bracket when viewing completed scenarios](https://github.com/dalen/killboard/issues/547) | Closed; Dalen replied “this is added now.” It is a completed UI bracket filter, not the outstanding complete server-wide ranking/aggregate contract (KC-033/KC-063). Do not reopen or duplicate. |
+| [#611 — Stats are wrong if doing RvR & SC](https://github.com/dalen/killboard/issues/611) | Closed; Dalen said it should be fixed. It is a general stats defect report, not a defined historical aggregate API contract. Do not reopen or treat it as satisfying one. |
+| [#546 — Items search tooltip stuck at the top](https://github.com/dalen/killboard/issues/546) | Closed UI defect; unrelated to remaining API requests. |
+| [#230 — Pickup/duo scenario map results](https://github.com/dalen/killboard/issues/230) | Closed historical queue/map issue; unrelated to remaining API requests. |
+
+**Label proposal (not yet created):** apply existing `enhancement` where useful; create `api-request` for API contract requests and `server-dependency` while upstream work is outstanding; replace the latter with `awaiting-deployment` after a relevant server change is merged and before production verification. Add `gear-preview` and `campaign` only as optional subject labels. Keep existing `bug` for defects and do not repurpose `dependencies`. Individual issue drafts are awaiting Trevor's approval; no issue or label has been published/created. KC-037 is not drafted yet because merged Server MR !628 may overlap it; verify the deployed contract first. KC-048's exact scoreboard-entry filter list and KC-060's guild-summary metric need a concrete existing/planned UI use before requesting server fields.
+
+### Capability state against the DEV-02 request set
+
+| Classification | Evidence-backed state |
+| --- | --- |
+| Deployed and verified | `activeCharactersSeries(from,to,career,realm)` returns hourly unique kill participants and powers the current Kills Activity chart; date/career/realm is the chart's complete current filter contract. Scenario scoreboard `premadeSize` filtering, guild-pair kill filtering, heatmap filters and `items(hasStats:)` are deployed and used for their stated features. Known Game Object records expose their recorded `spawns` coordinates. |
+| Partially available; broader contract remains outstanding | Item restrictions plus `usableByCareer` do not establish item-specific character eligibility or unknown-versus-unrestricted semantics (KC-037). Scenario group-size filtering does not provide complete server-wide character rankings/denominators (KC-033/KC-063). Current activity series does not provide the additional bounded comparison slices in KC-061. Item/vendor and item-source relations do not establish a complete source filter before counts/pagination or current availability (KC-039/KC-040/KC-074). Known-object spawn coordinates do not provide bounded Zone-to-GameObject discovery (KC-049). Existing scenario/skirmish/event records do not supply scoreboard-row filters, authoritative weekend-warfront classification, live queue telemetry, campaign history, live population/retention, feed freshness, or encounter distributions (KC-035/036/044/045/048/050/051/054). |
+| Merged upstream; awaiting verified deployment | Seven reported WarEmu Server additions remain separate from unfulfilled requests: [!626 alternate equipped-item appearance](https://gitlab.waremu.com/ReturnOfReckoning/Server/-/merge_requests/626), [!627 Chapter reward choice/career data](https://gitlab.waremu.com/ReturnOfReckoning/Server/-/merge_requests/627), [!628 character item eligibility](https://gitlab.waremu.com/ReturnOfReckoning/Server/-/merge_requests/628), [!629 character appearance and detailed heraldry](https://gitlab.waremu.com/ReturnOfReckoning/Server/-/merge_requests/629), [!630 keep/objective relation](https://gitlab.waremu.com/ReturnOfReckoning/Server/-/merge_requests/630), [!631 character gender](https://gitlab.waremu.com/ReturnOfReckoning/Server/-/merge_requests/631), and [!633 keep realm/holder](https://gitlab.waremu.com/ReturnOfReckoning/Server/-/merge_requests/633). They have not been verified in production; do not count related requirements complete. |
+
+Use `## Requested API capabilities` below as the canonical requirement inventory. Issue drafts for the remaining concrete requirements will be published only after approval, and this table will then link the corresponding GitHub issues. Do not create a duplicate ticket for already deployed chart behavior or for the seven merged changes awaiting production verification.
+
+## Individual GitHub issue drafts — awaiting Trevor's approval
+
+These are proposed issue titles and bodies, not published issues. Proposed labels for each: new `api-request` and `server-dependency` plus existing `enhancement`; apply optional `campaign` only to campaign/event requests. Do not add `awaiting-deployment` until a relevant server change is merged. No proposed issue requests an unbounded client download or a full Cartesian product of aggregate dimensions.
+
+### Draft KC-033 — Add bounded grouped Scenario statistics
+
+**Title:** `[API] Add bounded Scenario summary aggregates`
+
+**Use case:** Show accurate server-wide Scenario summary trends without treating the currently loaded page as the complete population.
+
+**Required data and filters:** For a bounded `from`/`to` window, return exact completed-match counts and denominators for one requested grouping dimension at a time: map, tier, queue, career, role or guild. Preserve unknown/missing values and known-outcome coverage. Accept only filters already used by the Scenario views (date window, map/tier/queue, and selected career/role/guild where that view exposes them); do not compute every dimension combination at once.
+
+**Acceptance:** Results cover all matching retained records, report sample/coverage and time bounds, have deterministic ordering, and distinguish unknown outcomes from losses. Bounded queries do not require fetching individual scoreboards in the browser.
+
+### Draft KC-063 — Add complete filtered character Scenario rankings
+
+**Title:** `[API] Add bounded character Scenario leaderboard resolver`
+
+**Use case:** Rank all eligible characters for the selected period and Scenario filters; the browser must not rank only the currently fetched Scenario page.
+
+**Required data and filters:** Weekly or monthly period; tier; queue; realm; career; and recorded scoreboard group-size/group membership filters. Return character ID/name, played, wins, losses, known-outcome count/coverage, recorded quitter count, solo/group counts and rank metric. Provide bounded pagination and deterministic tie-breaking. A missing historical group/outcome value remains unknown.
+
+**Acceptance:** Filtering and ranking occur over the complete matching server population, with explicit population/coverage, stable ordering and bounded page size. Keep current `scoreboardEntries.some` filtering available; do not reconstruct an exhaustive leaderboard client-side.
+
+### Draft KC-034 — Add bounded recent teammate appearance history
+
+**Title:** `[API] Add bounded batched Scenario teammate history`
+
+**Use case:** Show recent recorded teammates for selected characters without downloading each character's full Scenario history.
+
+**Required data and filters:** Accept several character IDs in one request, an optional strict `before` timestamp, and a server-enforced per-character result limit (maximum 30 appearances). Return newest-first deduplicated appearances with Scenario ID, UTC time, requested participant IDs, team/realm and per-character completeness/coverage.
+
+**Acceptance:** The resolver applies the bound before returning data, handles multiple IDs in one call, uses strict-before cursor semantics, and reports when the requested history is incomplete. Co-appearance is reported as recorded co-appearance; it does not assert the players queued as a premade.
+
+### Draft KC-035 — Expose authoritative campaign outcome history
+
+**Title:** `[API] Expose authoritative RvR campaign events and outcomes`
+
+**Use case:** Show campaign progress/outcomes from recorded server events instead of inferring them from kill activity or feed order.
+
+**Required data and filters:** Bounded UTC time range and relevant zone/campaign IDs. Return canonical event ID/type, affected objective/keep/fortress/city/zone, event time, outcome/state transition, correction or supersession reference where records can be revised, and retained-data coverage.
+
+**Acceptance:** Consumers can distinguish objective/keep/zone transitions from kill events, identify corrected records, and see the queried time/coverage. Existing Killboard feed event timestamps alone are not treated as a complete campaign history.
+
+### Draft KC-036 — Add canonical historical RvR pairing membership
+
+**Title:** `[API] Expose effective-dated RvR zone pairing membership`
+
+**Use case:** Resolve which campaign pairing a zone belonged to at the time selected for a historical view.
+
+**Required data and filters:** Lookup by zone ID and effective UTC time or bounded date range; return canonical pairing ID, member zone IDs and effective start/end timestamps, with current status only when the server has an authoritative value.
+
+**Acceptance:** Historical zone membership is time-correct, stable and explicit when unavailable. Pairings are not inferred from player kills or current map lists. This is distinct from campaign outcome events; reported Server MR [!630](https://gitlab.waremu.com/ReturnOfReckoning/Server/-/merge_requests/630) only adds a keep/objective relation and does not by itself satisfy this contract.
+
+### Draft KC-039/KC-074 — Filter and report recorded item sources
+
+**Title:** `[API] Filter item search by recorded acquisition source`
+
+**Use case:** Let Item search find equipment through its recorded acquisition category without filtering only the current page or implying that a recorded source is currently available.
+
+**Required data and filters:** A bounded Item query accepts one or more supported recorded source categories (vendor, quest, chapter, creature or Game Object only where a relationship is actually stored). Apply the source filter before `totalCount` and pagination. Return the matching source category and linked record IDs/names where present; vendor currency/price and vendor-spawn details are returned only when explicitly recorded. Preserve unknown source data separately from a known empty source set.
+
+**Acceptance:** Counts and pages reflect the same server-side source filter; results do not infer current availability, drop chance, exhaustive sources, or zero price from missing relations. Unknown and confirmed-empty source states remain distinguishable.
+
+### Draft KC-040 — Add a time-scoped current Item availability state
+
+**Title:** `[API] Expose current Item availability with freshness metadata`
+
+**Use case:** Allow players to filter for items that can currently be obtained instead of treating a historical catalogue/source relation as proof of availability.
+
+**Required data and filters:** For Item records, return an explicit current availability state (obtainable, unavailable, or unknown), an `asOf`/last-verified timestamp, scope and source coverage. Item searches may filter by the state before count and pagination.
+
+**Acceptance:** Availability has a documented update/freshness contract; missing or stale evidence maps to unknown, not unavailable or available. The existing Item source relations remain historical provenance and are not silently promoted to current status.
+
+### Draft KC-041 — Expose grouped Creature death-loot records
+
+**Title:** `[API] Expose bounded Creature death-loot groups and conditions`
+
+**Use case:** Show players which items may come from a Creature's recorded death loot and the conditions that affect those drops.
+
+**Required data and filters:** Bounded Creature detail/query by creature ID, with loot group ID, candidate item ID, event kind, chance or possible/guaranteed semantics, eligibility/gating conditions and source coverage. Keep ordinary death loot separate from quest rewards, gathering and other conditional sources.
+
+**Acceptance:** Return only recorded source data, preserve unknown chance/conditions, and label possible drops accurately. Missing loot data is not an empty confirmed table; query size is bounded and item fields reuse the existing Item records.
+
+### Draft KC-042 — Expose Game Object loot relations
+
+**Title:** `[API] Expose Game Object loot contents and source semantics`
+
+**Use case:** Show recorded loot contents for a selected Game Object without assuming that every object has a confirmed loot table.
+
+**Required data and filters:** Bounded lookup by Game Object ID; return linked loot group/item IDs and available source/event semantics, eligibility and conditions. Reuse existing Item records and return only stored relations.
+
+**Acceptance:** Distinguish a known empty table from absent/uncollected loot data; preserve unknown conditions/eligibility; do not label a relation as a guaranteed drop without server evidence. Keep results bounded.
+
+### Draft KC-044 — Report ingestion freshness and coverage
+
+**Title:** `[API] Expose feed and aggregate ingestion freshness`
+
+**Use case:** Tell users how current a feed or long-range aggregate is without treating the latest event timestamp or an average as a data-ingestion guarantee.
+
+**Required data and filters:** For each relevant feed/aggregate result, return authoritative last-ingested/updated UTC time, affected data scope and retained/processed-through coverage. Do not add unrelated per-record timestamps.
+
+**Acceptance:** Metadata identifies the exact feed/aggregate and coverage window; event time remains separate from ingestion time. Consumers can distinguish delayed data from an empty result.
+
+### Draft KC-049 — Discover Game Objects from a Zone
+
+**Title:** `[API] Add bounded Zone-to-GameObject discovery`
+
+**Use case:** Let players discover Game Objects located in a selected zone without requiring an object name or loading the entire object catalogue.
+
+**Required data and filters:** Zone ID, bounded cursor pagination, optional name search and a stable object type/category filter if the server stores one. Return Game Object ID/name and recorded spawn positions/map references where present.
+
+**Acceptance:** Results are server-filtered by zone before pagination, use stable IDs and documented ordering, and preserve missing spawn data instead of manufacturing coordinates. Existing `GameObject.spawns` remains usable when an object is already known.
+
+### Draft KC-050 — Classify live events authoritatively
+
+**Title:** `[API] Add canonical live-event kind and weekend-warfront classification`
+
+**Use case:** Distinguish weekend warfronts from other live events using server classifications rather than event names or calendar guesses.
+
+**Required data and filters:** For each event, canonical ID, stable event-kind/classifier, start/end UTC time and correction/identity information where applicable. Query by event ID or bounded event window.
+
+**Acceptance:** The weekend-warfront distinction is an authoritative typed value, unknown kinds remain unknown, and corrected IDs can be reconciled. Event names alone never determine the classification.
+
+### Draft KC-051 — Expose live Scenario queue membership
+
+**Title:** `[API] Expose bounded live Scenario queue membership and wait data`
+
+**Use case:** Show who is currently queued and whether the queue contains solos or groups before a match starts; completed-match premade fields cannot answer this.
+
+**Required data and filters:** Bounded current query by queue/scenario type and realm where supported; queue snapshot/as-of time, queued character IDs, group ID/membership, group size, solo state and queue-joined UTC timestamp. Use cursor/page limits and a short documented freshness window.
+
+**Acceptance:** The response represents live queue state and wait time, not historical scoreboard data; timestamps and snapshot freshness are explicit, results are bounded, and groups are not inferred from completed matches.
+
+### Draft KC-054 — Add bounded instance encounter distributions
+
+**Title:** `[API] Add bounded Instance encounter duration and death summaries`
+
+**Use case:** Compare encounter difficulty and completion time using complete distributions rather than histograms reconstructed from paginated run rows.
+
+**Required data and filters:** Bounded time range and selected encounter/instance IDs; return duration and player-death distribution bins or specifically requested percentiles, plus the sample count and coverage for each result. Preserve unknown durations/deaths.
+
+**Acceptance:** Aggregates cover all matching retained runs, document exclusions and coverage, and return bounded output. A percentile is accompanied by its sample count; no client-side page sample is presented as a complete distribution.
+
+### Draft KC-082 — Return top guild opponents for the selected period
+
+**Title:** `[API] Add complete time-bounded top guild opponents`
+
+**Labels:** `api-request`, `server-dependency`, existing `enhancement`. Do not apply `campaign`; Guild Feud is distinct from the RvR campaign feature.
+
+**Use case:** In Guild Feud, show for each selected guild its three guilds with the most recorded kills by it and the three guilds responsible for the most recorded kills against it during the selected period.
+
+**Required data and filters:** Source guild ID and the exact inclusive-start/exclusive-end UTC bounds already used by the page. Compute the complete matching event population server-side, group by opposing guild and direction, then return the top three per direction with opponent guild ID/name/realm, exact event count, documented historical guild attribution and coverage. Use a stable tie-break.
+
+**Acceptance:** Ranking is based on all matching retained events, not loaded kill rows or a sample. Both directions use identical period bounds; empty/incomplete coverage is explicit. The current head-to-head totals and row list remain unchanged. The already deployed `kills(guildFeudFilter:)` pair filter does not provide this grouped ranking.
+
+### Requests deliberately held from issue drafting
+
+- **KC-037 item eligibility:** partial career/race fields are present, but Server MR [!628](https://gitlab.waremu.com/ReturnOfReckoning/Server/-/merge_requests/628) reportedly adds character-specific eligibility. Wait for verified deployment and query semantics before opening a potentially duplicate request; unknown must remain distinct from unrestricted.
+- **KC-043 current Kill Activity chart:** its production query already supports the current chart's full required bounds, hourly unique-participant counts, career and realm. Do not open another issue asking for existing behavior or raw kill-event totals that the chart does not use.
+- **KC-061 comparisons:** the recorded wish for same-range career/realm/zone/scenario slices does not identify the page, metric (participant count versus kill-event count), or visible controls. Specify those first; no additional chart filter combinations are requested here.
+- **KC-045 population/retention:** the requirement permits either live presence or historical login/session data. Select the player question and measure before asking for one or both server contracts.
+- **KC-048 scoreboard filters:** the workload does not identify the exact scoreboard-row filters already used/planned by the client. Define that filter list before asking Dalen to add a resolver.
+- **KC-060 guild activity summary:** no specific guild-page metric is defined. KC-082 is the concrete top-three opponent request; do not bundle speculative broad guild analytics into it.
+
 ## Separately tracked Server WebAPI additions reported merged — 2026-11-30
 
 These are Dalen’s additions from the user-pasted GitLab notifications, kept separate from the 21 pre-existing API / External Dependency workload requirements listed below. The notifications report merge commits and corresponding commits on release/2026-11-27; the latest pasted release pipeline (#25438) failed. Production schema comparison on 2026-11-30 found none of these additions in the live WebAPI. The configured mcp__waremu_devapi exposes WarEmu world-database REST resources, not the development WebAPI GraphQL schema. Killboard Apollo/codegen configuration points only to production, so development-only availability and representative dev GraphQL results could not be verified. Do not label any addition production or development-only, and do not mark dependent product work complete until schema and runtime behavior are verified.
