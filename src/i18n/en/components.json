@@ -104,15 +104,15 @@
   "killActivity": {
     "title": "Killboard activity ({{range}})",
     "allTimeRange": "All time — latest 30 days shown",
-    "description": "Unique characters recorded in kills by realm. Longer ranges show the average per hour for each day. All time shows the latest 30 days; recent kills may appear after processing. Times use the selected zone.",
-    "dailyAverage": "Daily average per hour",
+    "description": "Unique characters recorded in kills by realm. Longer ranges show the peak hour of each day. All time shows the latest 30 days; recent kills may appear after processing. Times use the selected zone.",
+    "dailyPeak": "Daily peak hour",
     "careerFilter": "Career activity",
     "allCareers": "All careers",
     "realmFilter": "Realm",
     "allRealms": "All realms",
     "neutral": "Neutral",
     "chartLabel": "Hourly unique kill participants for Order and Destruction",
-    "dailyChartLabel": "Daily average hourly unique kill participants for Order and Destruction",
+    "dailyChartLabel": "Daily peak hourly unique kill participants for Order and Destruction",
     "order": "Order",
     "destruction": "Destruction",
     "total": "Total"
