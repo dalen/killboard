@@ -10,6 +10,7 @@ import { hasUsableMapSetup, isPlayerFacingZone, questTypeIcon } from '../utils';
 import type { ReactElement } from 'react';
 import { VendorItems } from '@/components/creature/VendorItems';
 import { GoldPrice } from '@/components/GoldPrice';
+import { ZoneLink } from '@/components/zone/ZoneLink';
 
 const CREATURE_DETAILS = gql`
   query GetCreature($id: ID!) {
@@ -195,7 +196,7 @@ export const Creature = ({
         ) : (
           zone != null && (
             <p className="is-size-5 is-family-secondary has-text-info mb-4">
-              {zone.name}
+              <ZoneLink id={zone.id} name={zone.name} />
             </p>
           )
         )}

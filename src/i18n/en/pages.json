@@ -94,7 +94,8 @@
     "showQuests": "Quests",
     "showInstances": "Instances",
     "showEventCalendar": "Event Calendar",
-    "showStorylines": "Storylines"
+    "showStorylines": "Storylines",
+    "showZones": "Zones"
   },
   "eventCalendar": {
     "title": "Event Calendar",
@@ -715,5 +716,60 @@
     "taskName": "Task",
     "zone": "Zone",
     "noTasks": "No task details are recorded for this activity."
+  },
+  "zonesPage": {
+    "title": "Zones",
+    "intro": "Every open-world zone of the campaign. Pick one to see its map, chapters, public quests, battlefield objectives, keeps and landmarks.",
+    "tier": "Tier {{tier}}",
+    "fortress": "Fortress",
+    "fortresses": "Fortresses",
+    "capitals": "Capital cities",
+    "pairings": {
+      "greenskinDwarf": "Dwarfs vs Greenskins",
+      "chaosEmpire": "Empire vs Chaos",
+      "darkElfHighElf": "High Elves vs Dark Elves"
+    }
+  },
+  "zonePage": {
+    "killHeatmap": "Kill heatmap",
+    "recentKills": "Recent kills",
+    "closeDetails": "Close",
+    "mapHelp": "Scroll or pinch to zoom. Use the layer menu in the corner to show or hide markers. Click a name in the lists to find it on the map.",
+    "mapUnavailable": "A map isn't available for this zone yet.",
+    "showOnMap": "Show on map",
+    "inJournal": "{{storyline}} war journal",
+    "chapterNumber": "Chapter {{number}}",
+    "warcamp": "Warcamp",
+    "keep": "Keep",
+    "realmKeep": "{{realm}} keep",
+    "heldBy": "Held by {{realm}}",
+    "toZone": "To {{zone}}",
+    "rvrObjectives": "RvR objectives",
+    "name": "Name",
+    "realm": "Realm",
+    "rank": "Rank",
+    "players": "Players",
+    "journal": "War journal",
+    "difficultyLabel": "Difficulty",
+    "major": "Major",
+    "difficulty": {
+      "EASY": "Easy",
+      "MEDIUM": "Medium",
+      "HARD": "Hard",
+      "VERY_HARD": "Very hard"
+    },
+    "layers": {
+      "chapters": "Chapters",
+      "warcamps": "Warcamps",
+      "publicQuests": "Public quests",
+      "objectives": "Battlefield objectives",
+      "keeps": "Keeps",
+      "landmarks": "Landmarks",
+      "zoneExits": "Zone exits",
+      "heatmap": "Kills (last 7 days)",
+      "kills": "Kills"
+    },
+    "chaptersAndWarcamps": "Chapters & warcamps",
+    "rankLabel": "Rank {{range}}"
   }
 }
