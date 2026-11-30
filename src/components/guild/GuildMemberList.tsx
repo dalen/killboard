@@ -7,6 +7,7 @@ import { Link, useSearchParams } from 'react-router';
 import clsx from 'clsx';
 import { CareerIcon } from '@/components/CareerIcon';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import {
   WarhammerFilterPanel,
   WarhammerResetFilters,
@@ -436,98 +437,100 @@ export const GuildMemberList = ({
             </div>
           </WarhammerFilterPanel>
 
-          <div className="table-container">
-            <table
-              className={clsx(
-                'table',
-                'is-striped',
-                'is-hoverable',
-                'is-fullwidth',
-                'warhammer-guild-member-table',
-                isMobile && 'is-narrow',
-              )}
-            >
-              <thead>
-                <tr>
-                  <th aria-label={t('pages:guildMembers.class')} id="th-career">
-                    {t('pages:guildMembers.class')}
-                  </th>
-                  {sortHeader('name', t('pages:guildMembers.name'))}
-                  {sortHeader('level', t('pages:guildMembers.level'))}
-                  {sortHeader('renownRank', t('pages:guildMembers.renownRank'))}
-                  {sortHeader('rank', t('pages:guildMembers.guildRank'))}
-                </tr>
-              </thead>
-              <tbody>
-                {pageMembers.map((member) => (
-                  <tr key={member.character.id}>
-                    <td aria-labelledby="th-career">
-                      <CareerIcon career={member.character.career} />
-                    </td>
-                    <td>
-                      <Link to={`/character/${member.character.id}`}>
-                        {member.character.name}
-                      </Link>
-                    </td>
-                    <td>{member.character.level}</td>
-                    <td>{member.character.renownRank}</td>
-                    <td>{member.rank.name}</td>
-                  </tr>
-                ))}
-                {pageMembers.length === 0 && (
-                  <tr>
-                    <td colSpan={5} className="has-text-centered">
-                      {t('pages:guildMembers.noMatchingMembers')}
-                    </td>
-                  </tr>
+          <WarhammerPanel className="guild-member-results-panel mb-3">
+            <div className="table-container">
+              <table
+                className={clsx(
+                  'table',
+                  'is-striped',
+                  'is-hoverable',
+                  'is-fullwidth',
+                  'warhammer-guild-member-table',
+                  isMobile && 'is-narrow',
                 )}
-              </tbody>
-            </table>
-          </div>
-
-          <nav className="query-pagination-footer" aria-label={`${t('common:prevPage')} / ${t('common:nextPage')}`}>
-            <WarhammerSelect
-              id="guild-members-per-page"
-              label={t('common:itemsPerPage')}
-              value={String(perPage)}
-              options={pageSizes.map((size) => ({ value: String(size), label: String(size) }))}
-              layout="inline"
-              onChange={(value) => {
-                updateMemberSearch({
-                  membersPerPage: Number(value),
-                  membersPage: null,
-                });
-              }}
-            />
-            <div className="query-pagination-actions">
-              <button
-                className="button is-small"
-                type="button"
-                disabled={currentPage === 0}
-                onClick={() =>
-                  updateMemberSearch({ membersPage: Math.max(0, currentPage - 1) })
-                }
               >
-                {t('common:prevPage')}
-              </button>
-              {pageCount > 1 && (
-                <span className="query-pagination-page" aria-live="polite">
-                  {t('pages:guildMembers.pageOf', {
-                    page: currentPage + 1,
-                    pages: pageCount,
-                  })}
-                </span>
-              )}
-              <button
-                className="button is-small"
-                type="button"
-                disabled={currentPage + 1 >= pageCount}
-                onClick={() => updateMemberSearch({ membersPage: currentPage + 1 })}
-              >
-                {t('common:nextPage')}
-              </button>
+                <thead>
+                  <tr>
+                    <th aria-label={t('pages:guildMembers.class')} id="th-career">
+                      {t('pages:guildMembers.class')}
+                    </th>
+                    {sortHeader('name', t('pages:guildMembers.name'))}
+                    {sortHeader('level', t('pages:guildMembers.level'))}
+                    {sortHeader('renownRank', t('pages:guildMembers.renownRank'))}
+                    {sortHeader('rank', t('pages:guildMembers.guildRank'))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {pageMembers.map((member) => (
+                    <tr key={member.character.id}>
+                      <td aria-labelledby="th-career">
+                        <CareerIcon career={member.character.career} />
+                      </td>
+                      <td>
+                        <Link to={`/character/${member.character.id}`}>
+                          {member.character.name}
+                        </Link>
+                      </td>
+                      <td>{member.character.level}</td>
+                      <td>{member.character.renownRank}</td>
+                      <td>{member.rank.name}</td>
+                    </tr>
+                  ))}
+                  {pageMembers.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="has-text-centered">
+                        {t('pages:guildMembers.noMatchingMembers')}
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
-          </nav>
+
+            <nav className="query-pagination-footer" aria-label={`${t('common:prevPage')} / ${t('common:nextPage')}`}>
+              <WarhammerSelect
+                id="guild-members-per-page"
+                label={t('common:itemsPerPage')}
+                value={String(perPage)}
+                options={pageSizes.map((size) => ({ value: String(size), label: String(size) }))}
+                layout="inline"
+                onChange={(value) => {
+                  updateMemberSearch({
+                    membersPerPage: Number(value),
+                    membersPage: null,
+                  });
+                }}
+              />
+              <div className="query-pagination-actions">
+                <button
+                  className="button is-small"
+                  type="button"
+                  disabled={currentPage === 0}
+                  onClick={() =>
+                    updateMemberSearch({ membersPage: Math.max(0, currentPage - 1) })
+                  }
+                >
+                  {t('common:prevPage')}
+                </button>
+                {pageCount > 1 && (
+                  <span className="query-pagination-page" aria-live="polite">
+                    {t('pages:guildMembers.pageOf', {
+                      page: currentPage + 1,
+                      pages: pageCount,
+                    })}
+                  </span>
+                )}
+                <button
+                  className="button is-small"
+                  type="button"
+                  disabled={currentPage + 1 >= pageCount}
+                  onClick={() => updateMemberSearch({ membersPage: currentPage + 1 })}
+                >
+                  {t('common:nextPage')}
+                </button>
+              </div>
+            </nav>
+          </WarhammerPanel>
         </>
       )}
     </div>
