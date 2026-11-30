@@ -1932,7 +1932,10 @@ export const GearPreview = ({ id }: { id: number }) => {
       completeAppearanceData.parts[`${part}.figpart`]?.requestedVariants
         ?? figurePartVariantCatalog?.parts[`${part}.figpart`] ?? 0;
     const hairState = resolveGearPreviewHairState(visibleFigureParts, requestedVariantsForPart);
-    const hairGeometry = resolveGearPreviewHairGeometry(facialParts, hairState, body, figures.parts);
+    const hairStateMasks = Object.fromEntries(facialParts
+      .filter((part) => /(?:^|_)hair_/.test(part))
+      .map((part) => [part, completeAppearanceData.parts[`${part}.figpart`]?.decals.map(({ variants }) => variants) ?? []]));
+    const hairGeometry = resolveGearPreviewHairGeometry(facialParts, hairState, body, figures.parts, hairStateMasks);
     // Preserve the pre-consolidation shared FigurePart request list so selected creator
     // atlases and each worn part use the full, currently equipped state.
     const variantRequests = [...new Set([
@@ -1952,7 +1955,10 @@ export const GearPreview = ({ id }: { id: number }) => {
       ...traitComposition.decided,
       ...(hairGeometry.suppressHair ? hairGeometryLocations : []),
     ])];
-    const selectedParts = [...new Set(['base_body_01', ...facialParts])];
+    const selectedParts = [...new Set([
+      'base_body_01',
+      ...facialParts.filter((part) => !(hairGeometry.suppressHair && /(?:^|_)hair_/.test(part))),
+    ])];
     const neutralDyes = { diffuse: [0, 0, 0, 0, 0, 0, 0, 0], specular: [0, 0, 0, 0, 0, 0, 0, 0] };
     const figure = selectedParts.flatMap((part) => {
       const figurePart = completeAppearanceData.parts[`${part}.figpart`];

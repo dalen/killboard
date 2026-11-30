@@ -15,6 +15,22 @@ describe('Figure appearance state reconstruction', () => {
     expect(resolveGearPreviewHairState([...parts], (part) => requests[part])).toBe('helm');
   });
 
+  it('lets a later full-state request restore full hair after an earlier override', () => {
+    const parts: VisibleFigurePart[] = [
+      ['body', { body: 'emm', equipSlot: EquipSlot.Body }],
+      ['helm', { body: 'emm', equipSlot: EquipSlot.Helm }],
+    ];
+    const requests: Record<string, number> = { body: 0x08, helm: 0x01 };
+    expect(resolveGearPreviewHairState(parts, (part) => requests[part])).toBe('full');
+  });
+
+  it('decodes combined hair-state bits the same way as the complete FigurePart mask', () => {
+    const helm = [['helm', { body: 'emm', equipSlot: EquipSlot.Helm }]] as VisibleFigurePart[];
+    expect(resolveGearPreviewHairState(helm, () => 0x06)).toBe('helm');
+    expect(resolveGearPreviewHairState(helm, () => 0x09)).toBe('none');
+    expect(resolveGearPreviewHairState(helm, () => 0x00)).toBe('full');
+  });
+
   it('rebuilds complete nibble requests with the helm last and resets them when removed', () => {
     const parts: VisibleFigurePart[] = [
       ['helm', { body: 'emm', equipSlot: EquipSlot.Helm }],
@@ -52,5 +68,21 @@ describe('Figure appearance state reconstruction', () => {
   it('removes a missing state variant only when state metadata exists', () => {
     expect(resolveGearPreviewHairGeometry(['dw_hair_01'], 'hat', 'emm', { 'dw_hair_01__helm': ['emm'] }).parts).toEqual([]);
     expect(resolveGearPreviewHairGeometry(['dw_hair_01'], 'hat', 'emm', {}).parts).toEqual(['dw_hair_01']);
+  });
+
+  it('suppresses full hair when source decal masks declare a missing requested geometry state', () => {
+    const hair = 'base_hair_e_01';
+    const sourceMasks = { [hair]: [0xfffffff4, 0xfffffff2, 0xfffffff1] };
+    const missingHelm = resolveGearPreviewHairGeometry([hair], 'helm', 'emm', { [hair]: ['emm'] }, sourceMasks);
+    expect(missingHelm.parts).toEqual([]);
+    expect(missingHelm.suppressHair).toBe(true);
+
+    const noHelmMetadata = resolveGearPreviewHairGeometry([hair], 'helm', 'emm', { [hair]: ['emm'] }, { [hair]: [0xfffffff2, 0xfffffff1] });
+    expect(noHelmMetadata.parts).toEqual([hair]);
+
+    const publishedHelm = resolveGearPreviewHairGeometry([hair], 'helm', 'emm', {
+      [hair]: ['emm'], [`${hair}__helm`]: ['emm'],
+    }, sourceMasks);
+    expect(publishedHelm.parts).toEqual([`${hair}__helm`]);
   });
 });

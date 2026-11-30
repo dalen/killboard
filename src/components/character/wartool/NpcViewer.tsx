@@ -21,6 +21,7 @@ import type { PartDyes } from "./dyes";
 import type { DyedTextures, FigureBody } from "./figurePartDyes";
 import { useDyedTextures, useFigureTextures, usePartTextures } from "./figurePartDyes";
 import { withGameMaterials } from "./gameMaterial";
+import { selectFigurePartGeometry, warMeshId } from "./figurePartGeometry";
 import type { HeldItem, WornItem } from "./npcAssets";
 import { clipHeldMotionOrders, poseHeldMotionItems } from "../gearPreviewHeldMotion";
 import type { HeldMotionOrder, MiscHeldMotionRow } from "../gearPreviewHeldMotion";
@@ -394,12 +395,10 @@ const WornModel = ({
       }
     });
     const skinned: SkinnedMesh[] = [];
-    withGameMaterials(cloneSkinned(scene)).traverse((child) => {
-      if (
-        child instanceof SkinnedMesh &&
-        (piece.locations == null ||
-          piece.locations.some((location) => location === child.userData.war_mesh_id))
-      ) {
+    withGameMaterials(cloneSkinned(selectFigurePartGeometry(scene, piece.locations))).traverse((child) => {
+      if (child instanceof SkinnedMesh) {
+        const location = warMeshId(child);
+        if (location != null) child.userData.war_mesh_id = location;
         skinned.push(child);
       }
     });
@@ -542,8 +541,17 @@ const NpcModel = ({
     const inspect = () => {
       const meshes: Array<Record<string, unknown>> = [];
       const baseSkinMaterials: Array<Record<string, unknown>> = [];
+      const baseFigureMeshes: Array<Record<string, unknown>> = [];
       scene.traverse((child) => {
         if (!(child instanceof Mesh)) return;
+        if (child.userData.warLayer == null) {
+          baseFigureMeshes.push({
+            name: child.name,
+            location: warMeshId(child),
+            metadataLocation: child.userData.war_mesh_id ?? null,
+            visible: child.visible,
+          });
+        }
         const materials = Array.isArray(child.material) ? child.material : [child.material];
         if (child.userData.warLayer == null) {
           for (const material of materials) {
@@ -563,6 +571,8 @@ const NpcModel = ({
         meshes.push({
           name: child.name,
           layer: child.userData.warLayer,
+          location: child.userData.war_mesh_id ?? null,
+          visible: child.visible,
           materials: materials.map((material) => ({
             name: material.name,
             mapName: (material as MeshPhongMaterial).map?.name,
@@ -604,6 +614,8 @@ const NpcModel = ({
           diffuseDataUrl: textures.diffuse?.toDataURL(),
         })),
         wornParts: worn.map((piece) => piece.part),
+        traitParts: traitParts.map((piece) => ({ part: piece.part, locations: piece.locations ?? null })),
+        traitLocations,
         painted,
         skinAtlases: [...skins].map(([name, texture]) => ({ name, sourceUuid: texture.source.uuid })),
         wornTextureMap: wornTextures == null ? null : {
@@ -616,6 +628,7 @@ const NpcModel = ({
         },
         wornFigureUses: wornFigure?.uses.map((use) => use.part) ?? [],
         meshes,
+        baseFigureMeshes,
         baseSkinMaterials,
       };
       const target = window as Window & { __gearPreviewWartoolMaterials?: Record<string, unknown> };
@@ -625,7 +638,7 @@ const NpcModel = ({
     inspect();
     const interval = window.setInterval(inspect, 250);
     return () => window.clearInterval(interval);
-  }, [scene, painted, figure, figureTextures, playerBaseHost, wornFigure, wornTextures]);
+  }, [scene, painted, figure, figureTextures, playerBaseHost, wornFigure, wornTextures, traitParts, traitLocations]);
   useEffect(
     () =>
       figureTextures == null && !painted

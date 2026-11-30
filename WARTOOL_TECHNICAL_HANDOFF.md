@@ -157,6 +157,36 @@ Which is probably also your Braggart problem. Haven't seen exactly that one, her
 
 Before changing mask decoding, model conversion, state reconstruction or geometry ownership, compare current code and extracted assets with this source contract and Dalen's WarLib correction. First identify its exact repository/commit and asset rebuild status; do not implement a speculative workaround for the Knight 6009 hypothesis.
 
+### Gear Preview hair-state trace (2026-11-30)
+
+The current GearPreview path preserves the recovered ordered resolver and WarTool's independent mesh coverage lifecycle:
+
+1. `GearPreview.tsx::resolveVisibleFigureParts()` builds the input from currently visible, non-hidden armor slots using each item’s career-specific FigurePart mapping for the selected body.
+2. `figureStates.ts::resolveGearPreviewHairState()` reads source `requestedVariants` in Body → Belt → Boots → Gloves → Back → Shoulder → Helm order. Each later nonzero hair nibble wins; no item presence/toggle state is cached.
+3. `resolveGearPreviewHairGeometry()` maps the selected hairstyle to its `__full`, `__hat`, `__helm`, or no-hair result when those variants are published. The result becomes the trait geometry/location selection sent to `NpcModelView`; FigurePart requests are also sent to the shared texture composer, which filters decal masks through the same reconstructed variant mask.
+4. Removing/hiding equipment changes `worn`; the visible FigureParts, resolved state, geometry choice and decal mask are recalculated. Coverage separately attaches/detaches by actual mesh location.
+
+The protected recovery commit `5a0804974d74d624846f94ecdc69f18564324ba4` and current helper copy both omitted explicit `0x1 -> full`; they also failed to mirror `resolveFigureVariantMask()` when a hair nibble contains multiple bits. The resolver now selects the highest set bit in each nonzero hair nibble, identically to complete FigurePart mask reconstruction (`0x6 -> helm`, `0x9 -> none`), while zero remains no override. Tests cover later full after earlier none and composite bits. The focused state/geometry suite passes (13 tests).
+
+The remaining exact-case limitation is asset publication: on 2026-11-30 the live WarTool index lists `base_hair_e_01` but no `base_hair_e_01__hat` or `base_hair_e_01__helm`; both expected Knight variant GLB URLs return 404. Protector's Casque’s source FigurePart is 1817 / `helm_hvy_01.figpart`, item 182054, with requested hair state `0x4`; selected Knight Hair 1 is FigurePart 41 / `base_hair_e_01`. FigurePart 41 decal masks include helm state `0xfffffff4`, which is Wholdar's source-backed signal that the selected hair has a helm state. The prior code kept full hair when the public index had no state alias, and continued including Hair FigurePart 41 in the shared texture uses after geometry suppression. The correction now follows ScryTome's documented missing-state behavior: when source masks declare the requested hat/helm state and its exact hairstyle GLB is unavailable, omit the selected hairstyle from both geometry and shared FigurePart texture uses for that state, while retaining the appearance selection. On removal, the ordered request list is rebuilt; full geometry and texture use return. Exact local headless inspection confirms no Hair 1 geometry or FigurePart 41 use under the casque, and identifies the dark rear band as helmet mesh `emm_helm_hvy_01_19` at API-owned location19. The same run verifies Hair 1 restoration after removal and repeated transitions.
+
+The exact KotBS Hair 1 + Protector's Casque item182054/set3259 browser evidence is fresh in `verification/current/figurepart-region-selection-upstream-2026-11-30/` (front/rear equipped and removed). The old state-index fallback was the behavior defect; the missing hairstyle-specific `__helm` GLB remains a published-asset gap. Do not call the GLB regenerated or the WarLib build verified.
+
+Original WarTool `NpcViewer.tsx` remains the reference for FigurePart-selected region ownership, skeleton binding and layer coverage; `figurePartDyes.ts` applies FigurePart decal state masks. Its geometry coverage path is distinct from this Gear Preview state-variant extension. Do not treat its coverage lifecycle as a substitute for the missing generated helmet-state geometry. The exact source/build repository and regeneration command for Dalen’s merged WarLib hair correction are still unverified; no asset regeneration or WarTool runtime change is claimed. Preserve all approved captures. The current fresh exact-case run is in `verification/current/figurepart-region-selection-upstream-2026-11-30/`; its current verifier checks selected mesh IDs and transitions rather than relying on a screenshot hash.
+
+### Focused helmet release verification (2026-11-30)
+
+Keep the three mechanisms separate in reasoning and tests:
+
+1. Request mask 8 on FigurePart7260 `hat_pirate_22_01` / item452137 suppresses the selected Hair 1. Its Hem geometry does not provide region23, so region23 ownership is not part of this test. Removing the hat recalculates state and restores the same selected full hair.
+2. Request mask 2 on Shadow Warrior `hat_light_02_b` / item5390 uses its existing WarTool coverage lifecycle; removal restores the same selected Hair 1.
+3. Request mask 4 on Knight Protector's Casque / item182054 selects that hairstyle's helm state. When its exact `base_hair_e_01__helm/emm.glb` is unavailable but source decal masks declare the state, omit that hairstyle from geometry and its FigurePart decal use. Preserve the selected hairstyle; equipment removal reconstructs full geometry and decal state. If the exact asset is later published, the resolver selects it automatically.
+4. Test helmet-owned region23 geometry separately. Magus Barbute of Ruin item434883 uses FigurePart89 `cm_helm_ma_03_b`, request mask0, and source region23 geometry. The normal selector mounts its exact GLB region23 and removes the helmet on unequip. Do not make a mask8 helmet pass/fail on region23 unless its own FigurePart source includes that region.
+
+Fresh 1440x900 headless browser checks using the cached `playwright-core`/ANGLE setup passed for mask2, mask4, mask8 and the separate region23 owner, including front/rear views and repeated selector transitions for masks 2/4/8. Exact Knight evidence is in `verification/current/figurepart-region-selection-upstream-2026-11-30/`; mask2 and mask8 evidence is in `verification/current/helmet-matrix-2026-11-30/`. The only expected missing-asset response in the combined exact-character run is Slayer Hair 1 `dw_base_hair_sl_c_01/dwm.glb` 404; it is not counted as a render success. Verify each exact reported hairstyle rather than substituting another hairstyle.
+
+`NpcViewer.tsx::WornModel` now prunes submeshes to the source FigurePart-selected geometry locations before cloning/skinning, so unselected geometry cannot bind invalid bones or render. Unit coverage uses the Slayer-style region23-selected / region98-unselected fixture. This region-ownership fix and tests are part of the focused helmet release; the separate NPC model-switch loading fallback is not.
+
 Verify with targeted automated coverage and source-backed fixtures:
 
 1. Preserve the full 32-bit FigurePart state field; geometry region is read from `+0x08`, geometry state eligibility from `+0x0c`, and decal state masks from `+0x5c`.

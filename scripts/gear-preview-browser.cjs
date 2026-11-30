@@ -1,9 +1,9 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { chromium } = require('C:/Users/Trevor/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright');
+const { chromium } = require('C:/Users/Trevor/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright-core');
 
-const lockPaths = [0, 1, 2].map((slot) => path.join(os.tmpdir(), `emissaryx-gear-preview-browser-${slot}.lock`));
+const lockPaths = [path.join(os.tmpdir(), 'emissaryx-gear-preview-browser.lock')];
 const chromePath = 'C:/Users/Trevor/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
 const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 const maxBrowserRunMs = 120_000;
@@ -42,7 +42,7 @@ async function withGearPreviewBrowser(run) {
       executablePath: chromePath,
       // Prefer the installed GPU. This machine has a working NVIDIA/ANGLE D3D11 path;
       // do not force SwiftShader unless a specific GPU-less environment requires it.
-      args: ['--no-sandbox', '--enable-gpu', '--enable-webgl'],
+      args: ['--no-sandbox', '--enable-gpu', '--use-gl=angle'],
       timeout: 20_000,
     });
     const timedRun = new Promise((_, reject) => {
