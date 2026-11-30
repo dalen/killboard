@@ -23,6 +23,13 @@ This register records reproducible defects and their corrective evidence. It is 
 - **Automated regression:** `src/components/kill/killActivityTooltip.test.ts` covers unchanged placement when it fits and clamping at the panel's top and bottom edges. Full `npm test` passed with 53 tests across 10 files; see `RELEASE_SUMMARY.md`.
 - **Production verification:** Build and Deploy `46467375593` succeeded for `f431a71`. A normal production browser loaded current JS/CSS assets with HTTP 200 and no response interception. Tooltip bounds remained within the panel at 1440×960, 768×1024 and 390×844; no horizontal overflow or page errors. Screenshots are listed in `RELEASE_SUMMARY.md`.
 
+## Global search failed when a LiveEvent result was returned
+
+- **Observed defect:** A production `search(query: "Night of Murder")` query selecting common `SearchContent.id` and `name` returned GraphQL error HC0053 for `LiveEvent.id`; the resolver could not cast its database event object to `ISearchContent`. The same failure occurred on map-point `liveEvent { id }`.
+- **Client correction:** Search now selects IDs only inside concrete result-type fragments for routes that need them. It omits `LiveEvent.id`, but retains its name, translated category, calendar link and icon. This allows other matching results and LiveEvent results to render. The API defect is tracked in [dalen/killboard#1126](https://github.com/dalen/killboard/issues/1126).
+- **Automated regression:** `src/pages/searchResults.test.ts` covers new routes/icons and asserts the global query does not request the broken common or LiveEvent ID field. The exact query was replayed against production and returned the `Night of Murder` LiveEvent without errors.
+- **Release verification:** Pending successful release and ordinary rendered desktop/tablet/phone production verification; see `RELEASE_SUMMARY.md`.
+
 ## Upstream compatibility and verification baseline — 2026-11-30
 
 - PRs #1088–#1092 remain present in the baseline: React Router 8, regenerated GraphQL types, Vitest/Testing Library, daily peak-hour activity chart data and gap-free Warhammer tabs. Preserve these changes during future releases.
