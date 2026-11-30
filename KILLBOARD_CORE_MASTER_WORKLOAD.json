@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-30",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "dbcb89c",
+    "deployedMain": "e83fd6b",
     "primaryWorktreeHead": "331828d",
-    "primaryWorktreeState": "Latest deployed Dalen origin/main is dbcb89c (docs-only checkpoint update; Build and Deploy 46470372568 passed). Deployed application code f431a71 (Build and Deploy 46467375593) includes the production-verified Kill Activity tooltip fix. The primary worktree C:\\Users\\Trevor\\.codex\\worktrees\\phase3-item-chapters-reset remains on codex/killboard-core-primary at 331828d and preserves modified retired src/pages/RankedLeaderboard.tsx; do not reset, stash or overwrite. Active DEV-02 branch codex/dev02-issue16-verify in C:\\Users\\Trevor\\.codex\\worktrees\\kc081-guild-heraldry is at dbcb89c and contains the issue16, Kill Activity and documentation releases. Preserve all release documentation and do not conflate the primary worktree, DEV-02 branch, Dalen origin/main, Emissaryx fork or production deployment."
+    "primaryWorktreeState": "Latest deployed Dalen origin/main is e83fd6b (docs-only checkpoint correction; Build and Deploy 46471047699 passed). Deployed application code f431a71 (Build and Deploy 46467375593) includes the production-verified Kill Activity tooltip fix. The primary worktree C:\\Users\\Trevor\\.codex\\worktrees\\phase3-item-chapters-reset remains on codex/killboard-core-primary at 331828d and preserves modified retired src/pages/RankedLeaderboard.tsx; do not reset, stash or overwrite. Dalen origin/main is cc2f14ee, including PR #1118's deprecated API field migration and merged DEV-02 docs PRs #1116/#1120/#1121; DEV-02's active worktree C:\\Users\\Trevor\\.codex\\worktrees\\kc081-guild-heraldry is at this main snapshot. Four Kill Activity component/helper candidate files are present in current main; they are not uncommitted. PR #1118 reports production verification for the replacement GuildHeraldry and Kill.damage fields; these are compatibility replacements and do not close a workload API dependency. Gear Preview draft PR #1119 now targets base cc2f14ee at head 3f1c37d0; read-only merge-tree is clean and GitHub validate/build pass, but the PR remains draft and deployment awaits owner approval. The exact Dalen WarLib correction source and rebuild requirement remain unverified; accessible GitLab project discovery did not locate WarLib/WarClient2 and WarZoneLib is inaccessible. The similar Wartool2 commit 5076f6fa is authored by Emissaryx and is not proof of Dalen's correction. Preserve all release documentation and do not conflate the primary worktree, DEV-02 branch, Dalen origin/main, Emissaryx fork or production deployment."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -607,8 +607,8 @@
         "Eligibility is represented in a stable queryable contract for item browse and comparison.",
         "Unknown eligibility is kept distinct from unrestricted eligibility."
       ],
-      "evidence": "Current item career compatibility is incomplete; race eligibility is not safely inferable from existing client fields.",
-      "nextAction": "Use only verified existing item records until server contract is available."
+      "evidence": "Production now exposes Query.items(usableByCharacter: ID) and Item.usableBy(characterId: ID!) (verified 2026-11-30; Server MR !628). The resolver returned usable=true/reasons=[] for a public sample, but the API does not establish whether empty/missing restriction data means known unrestricted or unknown/incomplete. Follow-up API request: https://github.com/dalen/killboard/issues/1115.",
+      "nextAction": "Use the deployed character filter/usability result where appropriate; preserve unknown eligibility until the completeness contract in #1115 is resolved."
     },
     {
       "id": "KC-038",
@@ -661,10 +661,11 @@
       "dependencies": [],
       "acceptanceCriteria": [
         "Creature details return bounded loot groups, candidate items, event kind, chance and gating conditions.",
+        "Return recorded quantities where available and distinguish configured possible loot tables from actual observed drops.",
         "Conditional, quest and gathering records are separated from ordinary death loot."
       ],
-      "evidence": "Current public Creature query does not expose loot groups; server request is recorded.",
-      "nextAction": "Keep any future display labelled as possible loot, not guaranteed per kill."
+      "evidence": "Production Creature has no loot-group relation; Item-to-Creature links do not establish actual observed drops or quantity semantics. The revised request is https://github.com/dalen/killboard/issues/1108.",
+      "nextAction": "Keep configured possible drops distinct from observed drops; use only recorded quantity/chance/condition data."
     },
     {
       "id": "KC-042",
@@ -691,8 +692,8 @@
         "Aggregates support bounded dates and supported realm/career/zone/scenario dimensions.",
         "Counts and time-series bins are server-computed over the complete matching dataset."
       ],
-      "evidence": "Accurate cross-dataset totals/time series require bounded server aggregates; page-wise sums are incomplete. The existing Kills activity chart uses activeCharactersSeries: UTC hourly unique kill participants with order, destruction and total counts, optional career/realm, 31-day maximum, processed-hour lag. The chart only displays a rolling latest 30 days for its All time selection. The client derives longer-range daily values as the maximum hourly total within each date in the selected display timezone; this is not daily kill totals. See the Kills Activity chart contract in DALEN_API_REQUESTS.md. Other future consumers still require complete supported dimensions and sample/time coverage.",
-      "nextAction": "Specify concrete aggregate shapes in upstream requests before UI work."
+      "evidence": "Accurate cross-dataset totals/time series require bounded server aggregates; page-wise sums are incomplete. The existing Kills activity chart uses activeCharactersSeries for UTC hourly unique participants. Separate hourly raw kill-event counts with realm, optional career and soloOnly filters are requested in https://github.com/dalen/killboard/issues/1099. The chart only displays a rolling latest 30 days for All time; current resolver max is 31 days. The client derives longer-range daily values as the maximum hourly participant count per selected display-timezone date, not daily kill totals. Other future consumers still require complete supported dimensions and sample/time coverage; see DALEN_API_REQUESTS.md.",
+      "nextAction": "Implement only the event-count contract in #1099 when available; keep broader aggregate requests separate."
     },
     {
       "id": "KC-044",
@@ -1284,8 +1285,8 @@
         "Ranking uses complete server-side grouped results for the exact selected time bounds and a documented killer/victim guild attribution rule.",
         "Each result identifies the opponent guild and exact count; empty or incomplete coverage is stated rather than estimated from the loaded kill page."
       ],
-      "evidence": "The live production Query schema has kills filtered by killerGuildId, victimGuildId and time, but no grouped guild-opponent aggregate. Computing rankings from paginated kill rows would not guarantee complete results or scale to arbitrary date windows. No corresponding development GraphQL schema was reachable through configured tools on 2026-11-30. This user-requested ranking is separate from Dalen’s newly merged WebAPI enhancements.",
-      "nextAction": "Request an efficient complete time-bounded aggregate grouped by opposing guild and direction, returning guild ID/name/realm, exact kill count and coverage. Implement only after the API contract is available."
+      "evidence": "Production supports head-to-head guild kill filtering but no complete grouped guild-opponent aggregate. Computing rankings from paginated rows is incomplete. The request for top three opponents in both directions is published at https://github.com/dalen/killboard/issues/1114; no dev GraphQL schema was available 2026-11-30.",
+      "nextAction": "Implement only after the complete server-side aggregate contract in #1114 is available."
     }
   ],
   "workloadTotals": {
