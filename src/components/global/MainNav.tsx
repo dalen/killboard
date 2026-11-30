@@ -19,7 +19,9 @@ export const MainNav = (): ReactElement => {
     pathname.startsWith('/item') ||
     pathname.startsWith('/item-compare') ||
     pathname.startsWith('/quest') ||
-    pathname.startsWith('/storylines');
+    pathname.startsWith('/storylines') ||
+    pathname.startsWith('/zone/') ||
+    pathname === '/zones';
   useEffect(() => {
     const details = databaseRef.current;
     if (details == null) {
@@ -119,6 +121,7 @@ export const MainNav = (): ReactElement => {
               <Link to="/items">{t('pages:home.showItems')}</Link>
               <Link to="/quests">{t('pages:home.showQuests')}</Link>
               <Link to="/storylines">{t('pages:home.showStorylines')}</Link>
+              <Link to="/zones">{t('pages:home.showZones')}</Link>
             </div>
           </details>
         </li>

@@ -9,12 +9,11 @@ import {
 
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
-import _ from 'lodash';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { Realm } from '@/__generated__/graphql';
 import { SkirmishScoreboard } from '@/components/skirmish/SkirmishScoreboard';
 import { SkirmishTopPlayer } from '@/components/skirmish/SkirmishTopPlayer';
-import { ZoneHeatmap } from '@/components/ZoneHeatmap';
+import { SkirmishMap } from '@/components/skirmish/SkirmishMap';
 import { SkirmishKills } from '@/components/skirmish/SkirmishKills';
 import { GuildHeraldry } from '@/components/guild/GuildHeraldry';
 import { SkirmishDamage } from '@/components/skirmish/SkirmishDamage';
@@ -23,6 +22,7 @@ import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import './Skirmish.scss';
 import type { ReactElement } from 'react';
 import type { GetSkirmishInfoQuery } from '@/__generated__/graphql';
+import { ZoneLink } from '@/components/zone/ZoneLink';
 
 const SKIRMISH_INFO = gql`
   query GetSkirmishInfo($id: ID!) {
@@ -126,15 +126,6 @@ export const Skirmish = ({
   const duration = formatDuration(durationObject);
 
   const mapSize = 300;
-  const heatmapData = data.skirmish.heatmap.map(
-    (point): [number, number, number] => [
-      point.x * (mapSize / 64) + mapSize / 64 / 2,
-      point.y * (mapSize / 64) + mapSize / 64 / 2,
-      point.count,
-    ],
-  );
-
-  const [, , max] = _.maxBy(heatmapData, (d) => d[2]) || [0, 0, 1];
 
   return (
     <div className="container is-max-widescreen mt-2 skirmish-page">
@@ -163,7 +154,10 @@ export const Skirmish = ({
               <p className="is-size-5">
                 <strong>
                   {skirmish.instance == null ? (
-                    skirmish.primaryZone?.name
+                    <ZoneLink
+                      id={skirmish.primaryZone?.id}
+                      name={skirmish.primaryZone?.name}
+                    />
                   ) : (
                     <Link to={`/scenario/${skirmish.instance.id}`}>
                       {skirmish.instance.scenario.name}
@@ -339,10 +333,9 @@ export const Skirmish = ({
         <div className="column is-4">
           <div className="mx-4">
             <WarhammerPanel as="div" className="skirmish-heatmap-panel">
-              <ZoneHeatmap
+              <SkirmishMap
                 zoneId={skirmish.primaryZone?.id ?? ''}
-                max={max}
-                data={heatmapData}
+                heatmap={data.skirmish.heatmap}
                 size={mapSize}
               />
             </WarhammerPanel>

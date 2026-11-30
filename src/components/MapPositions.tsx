@@ -1,6 +1,8 @@
-import { forEach } from 'lodash';
 import type { ReactElement } from 'react';
-import { useEffect, useRef } from 'react';
+import { Marker } from 'react-leaflet';
+import { ZoneLeafletMap } from '@/components/map/ZoneLeafletMap';
+import { worldToLatLng } from '@/components/map/coordinates';
+import { pinIcon } from '@/components/map/markerIcons';
 
 export const MapPositions = ({
   positions,
@@ -16,65 +18,24 @@ export const MapPositions = ({
   nwCornerY: number;
   seCornerX: number;
   seCornerY: number;
-}): ReactElement => {
-  const canvasElement = useRef<HTMLCanvasElement>(null);
+}): ReactElement | null => {
+  if (zoneId == null) {
+    return null;
+  }
+  const mapSetup = { nwCornerX, nwCornerY, seCornerX, seCornerY };
 
-  useEffect(() => {
-    if (canvasElement.current) {
-      // Or 1 here to avoid any div by zero errors
-      const zoneWidth = seCornerX - nwCornerX || 1;
-      const zoneHeight = seCornerY - nwCornerY || 1;
-      const iconSize = 16;
-      const canvasWidth = canvasElement.current.width;
-      canvasElement.current.height = canvasWidth;
-
-      const ctx = canvasElement.current.getContext('2d');
-      if (ctx) {
-        const image = new Image();
-        const skullImage = new Image();
-        image.src = `/images/maps/${zoneId}.webp`;
-        image.addEventListener('load', () => {
-          ctx.drawImage(
-            image,
-            0,
-            0,
-            image.width,
-            image.height,
-            0,
-            0,
-            canvasWidth,
-            canvasWidth,
-          );
-          // Load the indicator image after the map, so it is drawn on top
-          skullImage.src = '/images/icons/map_marker_white.png';
-        });
-        skullImage.addEventListener('load', () => {
-          forEach(positions, (position) => {
-            const xTranslated =
-              position.x != null
-                ? ((position.x - nwCornerX) / zoneWidth) * canvasWidth -
-                  iconSize / 2
-                : undefined;
-            const yTranslated =
-              position.y != null
-                ? ((position.y - nwCornerY) / zoneHeight) * canvasWidth -
-                  iconSize / 2
-                : undefined;
-
-            if (xTranslated && yTranslated) {
-              ctx.drawImage(
-                skullImage,
-                xTranslated,
-                yTranslated,
-                iconSize,
-                iconSize,
-              );
-            }
-          });
-        });
-      }
-    }
-  }, [positions, zoneId, nwCornerX, nwCornerY, seCornerX, seCornerY]);
-
-  return <canvas ref={canvasElement} style={{ width: '100%' }} />;
+  return (
+    <ZoneLeafletMap zoneId={zoneId}>
+      {positions.map((position, index) => (
+        <Marker
+          // Positions have no id of their own and may repeat.
+          // eslint-disable-next-line react/no-array-index-key
+          key={`${position.x}-${position.y}-${index}`}
+          position={worldToLatLng(position.x, position.y, mapSetup)}
+          icon={pinIcon}
+          interactive={false}
+        />
+      ))}
+    </ZoneLeafletMap>
+  );
 };

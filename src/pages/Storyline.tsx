@@ -9,6 +9,7 @@ import type { GetWarJournalStorylineQuery } from '@/__generated__/graphql';
 import clsx from 'clsx';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
+import { ZoneLink } from '@/components/zone/ZoneLink';
 
 const WAR_JOURNAL_STORYLINE_DETAILS = gql`
   query GetWarJournalStoryline($id: ID!) {
@@ -316,7 +317,10 @@ export const Storyline = (): ReactElement => {
                     </Link>
                   </td>
                   <td>
-                    {[entry.area?.name, entry.zone?.name].filter(Boolean).join(' · ') || '—'}
+                    {entry.area?.name}
+                    {entry.area?.name && entry.zone?.name && ' · '}
+                    <ZoneLink id={entry.zone?.id} name={entry.zone?.name} />
+                    {!entry.area?.name && !entry.zone?.name && '—'}
                   </td>
                   <td>
                     {entry.isRvR ? (

@@ -6,6 +6,7 @@ import { Realm, type GetQuestInfoQuery } from '@/__generated__/graphql';
 import { MapFallback } from '@/components/MapFallback';
 import { MapPositions } from '@/components/MapPositions';
 import { isPlayerFacingZone } from '@/utils';
+import { ZoneLink } from '@/components/zone/ZoneLink';
 
 type QuestGiver = NonNullable<
   GetQuestInfoQuery['quest']
@@ -147,7 +148,10 @@ export const QuestGiverLocation = ({
                 <div className="card">
                   <div className="card-content">
                     <p className="is-family-secondary has-text-info mb-2">
-                      {activeLocation.zone.name}
+                      <ZoneLink
+                        id={activeLocation.zone.id}
+                        name={activeLocation.zone.name}
+                      />
                     </p>
                     {activeLocation.mapSetup != null ? (
                       <div

@@ -1,0 +1,35 @@
+.zones-page {
+  // Room for Bulma's negative .columns margins on phones.
+  @media screen and (max-width: 768px) {
+    padding-inline: 0.75rem;
+  }
+
+  .zones-zone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  .zones-zone-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    line-height: 1.2;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #0b0b0b;
+      transition: filter 0.15s ease;
+    }
+
+    &:hover img,
+    &:focus-visible img {
+      filter: brightness(1.2);
+    }
+  }
+}

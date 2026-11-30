@@ -18,6 +18,7 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { GuildHeraldry } from '@/components/guild/GuildHeraldry';
 import type { ReactElement } from 'react';
 import type { GetKillQuery } from '@/__generated__/graphql';
+import { ZoneLink } from '@/components/zone/ZoneLink';
 
 const KILL_DETAILS = gql`
   query GetKill($id: ID!) {
@@ -128,9 +129,14 @@ export const Kill = (): ReactElement => {
             <div className="media-content">
               <p className="is-size-4">
                 <strong>
-                  {kill.scenario == null
-                    ? kill.position.zone?.name
-                    : kill.scenario?.name}
+                  {kill.scenario == null ? (
+                    <ZoneLink
+                      id={kill.position.zoneId}
+                      name={kill.position.zone?.name}
+                    />
+                  ) : (
+                    kill.scenario?.name
+                  )}
                 </strong>
               </p>
               <p>

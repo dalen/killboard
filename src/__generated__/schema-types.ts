@@ -324,14 +324,23 @@ export type Chapter = SearchContent & {
   __typename?: 'Chapter';
   id: Scalars['ID']['output'];
   name?: Maybe<Scalars['String']['output']>;
+  /** Rewards for reaching the chapter's influence tiers. At each tier the player picks one of the rewards their career can use */
   rewards: Array<ChapterInfluenceReward>;
 };
 
+
+export type ChapterRewardsArgs = {
+  career?: InputMaybe<Career>;
+};
+
+/** An item offered for reaching a chapter's influence tier; the player takes one of the tier's rewards */
 export type ChapterInfluenceReward = {
   __typename?: 'ChapterInfluenceReward';
+  /** Number of the item given */
   count: Scalars['UnsignedShort']['output'];
   item: Item;
   realm: Realm;
+  /** Influence tier (1, 2 or 3) that offers it */
   tier: Scalars['UnsignedByte']['output'];
 };
 
@@ -373,8 +382,12 @@ export type ChapterMapPoint = Location & MapPoint & {
 /** Info about a character */
 export type Character = SearchContent & {
   __typename?: 'Character';
+  /** Appearance chosen at character creation or the barber (face, hair, colours and racial features), one value each, in the order the client sends them */
+  appearanceTraits: Array<Scalars['Int']['output']>;
   /** Career/Class of the character */
   career: Career;
+  /** Gender (body type) */
+  gender: Gender;
   /** Current Guild membership */
   guildMembership?: Maybe<GuildMember>;
   /** Character Id */
@@ -383,12 +396,22 @@ export type Character = SearchContent & {
   items: Array<CharacterItem>;
   /** Current Level */
   level: Scalars['UnsignedByte']['output'];
+  /** Body model chosen at character creation */
+  modelId: Scalars['Int']['output'];
   /** First name */
   name: Scalars['String']['output'];
+  /** Race */
+  race: Race;
   /** Scenario ratings for the character */
   ratings: Array<CharacterRating>;
   /** Current Renown Rank */
   renownRank: Scalars['UnsignedByte']['output'];
+  /** Whether the character shows its cloak */
+  showCloak: Scalars['Boolean']['output'];
+  /** Whether the character's cloak shows its guild's heraldry */
+  showCloakHeraldry: Scalars['Boolean']['output'];
+  /** Whether the character shows its helm */
+  showHelm: Scalars['Boolean']['output'];
 };
 
 export type CharacterFilterInput = {
@@ -406,11 +429,21 @@ export type CharacterFilterInput = {
 
 export type CharacterItem = {
   __typename?: 'CharacterItem';
+  /** Item whose look the equipped item takes instead of its own (its model), as the character is drawn; null when it shows its own */
+  alternateAppearance?: Maybe<Item>;
   /** Slot where the item is equipped */
   equipSlot: EquipSlot;
   /** Item info */
   item: Item;
+  /** Primary dye applied to the item; null when undyed, so it shows the item's basePrimaryDye */
+  primaryDye?: Maybe<Dye>;
+  /** Secondary dye applied to the item; null when undyed, so it shows the item's baseSecondaryDye */
+  secondaryDye?: Maybe<Dye>;
   talismans: Array<Item>;
+  /** Where on the character a trophy is attached, as the client numbers them; null off trophy slots */
+  trophyLocation?: Maybe<Scalars['Int']['output']>;
+  /** Which attachment point of the trophy location it hangs from; null off trophy slots */
+  trophyLocationIndex?: Maybe<Scalars['Int']['output']>;
 };
 
 /** Info about a quest objective */
@@ -523,6 +556,21 @@ export type CitySiegeEvent = Event & {
   endTime?: Maybe<Scalars['DateTime']['output']>;
   name: Scalars['String']['output'];
   startTime: Scalars['DateTime']['output'];
+};
+
+/** A colour as red, green and blue (0-255) and an intensity */
+export type ColorValue = {
+  __typename?: 'ColorValue';
+  /** Blue, 0-255 */
+  blue: Scalars['Int']['output'];
+  /** Green, 0-255 */
+  green: Scalars['Int']['output'];
+  /** Red, green and blue as #rrggbb */
+  hex: Scalars['String']['output'];
+  /** Intensity, as the client data gives it */
+  intensity: Scalars['Int']['output'];
+  /** Red, 0-255 */
+  red: Scalars['Int']['output'];
 };
 
 export enum CraftingItemType {
@@ -916,6 +964,23 @@ export type DurationOperationFilterInput = {
   nlte?: InputMaybe<Scalars['Duration']['input']>;
 };
 
+/** A colour of the client's equipment palette (tintpalette_equipment.csv), which items are coloured and dyed with */
+export type Dye = {
+  __typename?: 'Dye';
+  /** Diffuse colour */
+  diffuse: ColorValue;
+  /** Dye id */
+  id: Scalars['ID']['output'];
+  /** Dye name */
+  name: Scalars['String']['output'];
+  /** Price in brass of the dye at dye merchants; null when they don't sell it */
+  price?: Maybe<Scalars['Int']['output']>;
+  /** Races the palette marks the dye for (its race columns, whose use in the client is unconfirmed) */
+  races: Array<Race>;
+  /** Specular colour */
+  specular: ColorValue;
+};
+
 /** Character equipment slots */
 export enum EquipSlot {
   Back = 'BACK',
@@ -1045,6 +1110,14 @@ export type GameObjectsEdge = {
   node: GameObject;
 };
 
+/** Character gender (body type) */
+export enum Gender {
+  /** Female */
+  Female = 'FEMALE',
+  /** Male */
+  Male = 'MALE'
+}
+
 export type Guild = SearchContent & {
   __typename?: 'Guild';
   /** Recruiting brief description */
@@ -1095,14 +1168,34 @@ export type GuildFilterInput = {
 
 export type GuildHeraldry = {
   __typename?: 'GuildHeraldry';
-  /** Primary Color */
+  /**
+   * Primary Color
+   * @deprecated Use primaryColor instead, which has the colour's values
+   */
   color1: Scalars['Int']['output'];
-  /** Secondary Color */
+  /**
+   * Secondary Color
+   * @deprecated Use secondaryColor instead, which has the colour's values
+   */
   color2: Scalars['Int']['output'];
-  /** Emblem */
+  /**
+   * Emblem
+   * @deprecated Use emblemDetails instead
+   */
   emblem: Scalars['Int']['output'];
-  /** Pattern */
+  /** Emblem */
+  emblemDetails?: Maybe<HeraldryEmblem>;
+  /**
+   * Pattern
+   * @deprecated Use patternDetails instead
+   */
   pattern: Scalars['Int']['output'];
+  /** Background pattern */
+  patternDetails?: Maybe<HeraldryPattern>;
+  /** Primary colour */
+  primaryColor?: Maybe<HeraldryColor>;
+  /** Secondary colour */
+  secondaryColor?: Maybe<HeraldryColor>;
   /** Shape */
   shape: Scalars['Int']['output'];
 };
@@ -1150,6 +1243,51 @@ export type GuildsEdge = {
   cursor: Scalars['String']['output'];
   /** The item at the end of the edge. */
   node: Guild;
+};
+
+/** A colour of guild heraldry (heraldry_colors.csv) */
+export type HeraldryColor = {
+  __typename?: 'HeraldryColor';
+  /** Diffuse colour */
+  diffuse: ColorValue;
+  /** Colour id */
+  id: Scalars['ID']['output'];
+  /** Internal name; not shown in game */
+  name: Scalars['String']['output'];
+  /** Races the heraldry editor offers the colour to */
+  races: Array<Race>;
+  /** Specular colour */
+  specular: ColorValue;
+};
+
+/** An emblem of guild heraldry (heraldry_emblems.csv) */
+export type HeraldryEmblem = {
+  __typename?: 'HeraldryEmblem';
+  /** Figleaf figure part the client draws for the emblem; null for one it doesn't offer */
+  figurePartId?: Maybe<Scalars['Int']['output']>;
+  /** Groups the variants of one emblem (Ahriman - 01 to 04 share one); its use in the client is unconfirmed */
+  group: Scalars['Int']['output'];
+  /** Emblem id */
+  id: Scalars['ID']['output'];
+  /** Internal name; not shown in game */
+  name: Scalars['String']['output'];
+  /** Races the heraldry editor offers the emblem to */
+  races: Array<Race>;
+};
+
+/** A background pattern of guild heraldry (heraldry_patterns.csv), drawn on one banner shape */
+export type HeraldryPattern = {
+  __typename?: 'HeraldryPattern';
+  /** Figleaf figure part the client draws for the pattern; null for one it doesn't offer */
+  figurePartId?: Maybe<Scalars['Int']['output']>;
+  /** Pattern id */
+  id: Scalars['ID']['output'];
+  /** Internal name; not shown in game */
+  name: Scalars['String']['output'];
+  /** Races the heraldry editor offers the pattern to */
+  races: Array<Race>;
+  /** Banner shape (1-5) the pattern is drawn on */
+  shape: Scalars['Int']['output'];
 };
 
 /** A service a chapter's or war camp's map pin lists */
@@ -1531,6 +1669,10 @@ export type Item = SearchContent & {
   abilities: Array<Ability>;
   /** Armor value, block rating on shields */
   armor: Scalars['UnsignedShort']['output'];
+  /** Dye the item shows in its primary channel when undyed; for a dye item, the dye it applies (null removes dye) */
+  basePrimaryDye?: Maybe<Dye>;
+  /** Dye the item shows in its secondary channel when undyed */
+  baseSecondaryDye?: Maybe<Dye>;
   buffs: Array<Ability>;
   careerRestriction: Array<Career>;
   /** Description */
@@ -1541,6 +1683,8 @@ export type Item = SearchContent & {
   dropsFromCreatures?: Maybe<DropsFromCreaturesConnection>;
   /** Game Objects that drop this item */
   dropsFromGameObjects?: Maybe<DropsFromGameObjectsConnection>;
+  /** Whether the item can be dyed */
+  dyeable: Scalars['Boolean']['output'];
   iconUrl: Scalars['URL']['output'];
   /** Id */
   id: Scalars['ID']['output'];
@@ -1571,10 +1715,14 @@ export type Item = SearchContent & {
   stats: Array<ItemStat>;
   /** Number of talisman slots */
   talismanSlots: Scalars['UnsignedByte']['output'];
+  /** Whether the item is a two-handed weapon; an alternate appearance must match it */
+  twoHanded: Scalars['Boolean']['output'];
   /** Type */
   type: ItemType;
   /** Unique equipped */
   uniqueEquipped: Scalars['Boolean']['output'];
+  /** Whether a character can use or equip the item, and the requirements it doesn't meet, as the game checks them; null when there is no such character */
+  usableBy?: Maybe<ItemUsability>;
   /** Vendors that trade this item */
   usedToPurchase?: Maybe<UsedToPurchaseConnection>;
 };
@@ -1617,6 +1765,11 @@ export type ItemSoldByVendorsArgs = {
   before?: InputMaybe<Scalars['String']['input']>;
   first?: InputMaybe<Scalars['Int']['input']>;
   last?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type ItemUsableByArgs = {
+  characterId: Scalars['ID']['input'];
 };
 
 
@@ -1819,6 +1972,32 @@ export type ItemTypeOperationFilterInput = {
   nin?: InputMaybe<Array<ItemType>>;
 };
 
+/** A requirement of an item a character doesn't meet */
+export enum ItemUnusableReason {
+  /** The item is for other careers */
+  Career = 'CAREER',
+  /** The character's level is below the item's */
+  Level = 'LEVEL',
+  /** The item is for other races */
+  Race = 'RACE',
+  /** The character's renown rank is below the item's */
+  RenownRank = 'RENOWN_RANK',
+  /** The character's career lacks a skill the item needs, such as a weapon or armour type */
+  Skill = 'SKILL',
+  /** The item needs a Tome of Knowledge unlock to equip that the character doesn't have */
+  TomeOfKnowledge = 'TOME_OF_KNOWLEDGE'
+}
+
+/** Whether a character can use an item, and why not */
+export type ItemUsability = {
+  __typename?: 'ItemUsability';
+  character: Character;
+  /** The item's requirements the character doesn't meet; empty when it can use the item */
+  reasons: Array<ItemUnusableReason>;
+  /** True when the character meets all the item's requirements, so it can use or equip it */
+  usable: Scalars['Boolean']['output'];
+};
+
 /** A connection to a list of items. */
 export type ItemsConnection = {
   __typename?: 'ItemsConnection';
@@ -1843,11 +2022,15 @@ export type ItemsEdge = {
 
 export type Keep = Location & SearchContent & {
   __typename?: 'Keep';
+  /** The realm that holds the keep now. */
+  currentRealm: Realm;
   /** The unique identifier of the keep. */
   id: Scalars['ID']['output'];
   /** The name of the keep. */
   name: Scalars['String']['output'];
   position: Position;
+  /** The realm the keep belongs to when its campaign starts. */
+  realm: Realm;
 };
 
 /** A keep's pin on a zone's map */
@@ -1870,6 +2053,11 @@ export type KeepMapPoint = Location & MapPoint & {
   /** Internal name of the point */
   name: Scalars['String']['output'];
   /** Objective whose state the pin shows */
+  objective?: Maybe<Objective>;
+  /**
+   * Objective whose state the pin shows
+   * @deprecated Use objective instead
+   */
   objectiveId?: Maybe<Scalars['UnsignedShort']['output']>;
   /** Where the point is; its zone is not always the zone whose map lists it */
   position: Position;
@@ -2192,6 +2380,27 @@ export type NullableOfTomeSectionOperationFilterInput = {
   in?: InputMaybe<Array<InputMaybe<TomeOfKnowledgeSection>>>;
   neq?: InputMaybe<TomeOfKnowledgeSection>;
   nin?: InputMaybe<Array<InputMaybe<TomeOfKnowledgeSection>>>;
+};
+
+/** An objective of any kind: battlefield, keep, city or scenario (the objectives table) */
+export type Objective = {
+  __typename?: 'Objective';
+  /** Objective id */
+  id: Scalars['ID']['output'];
+  /** Whether it is a battlefield (RvR) objective */
+  isBattlefield: Scalars['Boolean']['output'];
+  /** Whether it is a city objective */
+  isCity: Scalars['Boolean']['output'];
+  /** Objective level */
+  level: Scalars['Int']['output'];
+  /** Objective name */
+  name: Scalars['String']['output'];
+  /** Zone the objective is in; null for none */
+  zone?: Maybe<Zone>;
+  /** Percent of zone control the objective grants Destruction */
+  zoneControlPercentDestruction: Scalars['Int']['output'];
+  /** Percent of zone control the objective grants Order */
+  zoneControlPercentOrder: Scalars['Int']['output'];
 };
 
 /** Information about pagination in a connection. */
@@ -2542,6 +2751,7 @@ export type QueryItemsArgs = {
   last?: InputMaybe<Scalars['Int']['input']>;
   order?: InputMaybe<Array<ItemSortInput>>;
   usableByCareer?: InputMaybe<Career>;
+  usableByCharacter?: InputMaybe<Scalars['ID']['input']>;
   where?: InputMaybe<ItemFilterInput>;
 };
 
@@ -3361,13 +3571,6 @@ export type SearchEdge = {
   node: SearchContent;
 };
 
-export enum Sex {
-  /** Female */
-  Female = 'FEMALE',
-  /** Male */
-  Male = 'MALE'
-}
-
 export type Skirmish = {
   __typename?: 'Skirmish';
   /** UTC Timestamp of Skirmish end */
@@ -4094,6 +4297,7 @@ export type WarJournalEntry = {
   activities: Array<WarJournalActivity>;
   area?: Maybe<ZoneArea>;
   id: Scalars['ID']['output'];
+  /** Rewards for reaching the chapter's influence tiers. At each tier the player picks one of the rewards their career can use */
   influenceRewards: Array<ChapterInfluenceReward>;
   isRvR: Scalars['Boolean']['output'];
   locationText?: Maybe<Scalars['String']['output']>;
@@ -4104,6 +4308,12 @@ export type WarJournalEntry = {
   text?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
   zone?: Maybe<Zone>;
+};
+
+
+/** Entries in the War Journal */
+export type WarJournalEntryInfluenceRewardsArgs = {
+  career?: InputMaybe<Career>;
 };
 
 export type WarJournalEntryFilterInput = {

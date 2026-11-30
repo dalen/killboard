@@ -1,0 +1,45 @@
+.zone-page {
+  // Room for Bulma's negative .columns margins on phones.
+  @media screen and (max-width: 768px) {
+    padding-inline: 0.75rem;
+  }
+
+  .zone-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .zone-point-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--bulma-link, #485fc7);
+    }
+  }
+
+  .zone-landmark-list {
+    columns: 2 16rem;
+    column-gap: 2rem;
+
+    li {
+      break-inside: avoid;
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  .table td {
+    vertical-align: middle;
+  }
+}
