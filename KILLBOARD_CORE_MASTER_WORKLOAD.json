@@ -4,17 +4,17 @@
   "updatedAt": "2026-11-30",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b",
-    "primaryWorktreeHead": "a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b",
-    "primaryWorktreeState": "KC-046 custom Guild Feud date ranges are deployed in a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b; Build and Deploy run 46335196418 succeeded. Production verification passed with populated records. Resume with KC-047. KC-028 Ranked recovery remains excluded and untouched; Gear Preview and unrelated worktrees remain preserved."
+    "deployedMain": "37bc63886c1cbf234969ecbbfbf03637ce72cfee",
+    "primaryWorktreeHead": "37bc63886c1cbf234969ecbbfbf03637ce72cfee",
+    "primaryWorktreeState": "KC-032 Guild Register panels deployed at 37bc63886c1cbf234969ecbbfbf03637ce72cfee; Build and Deploy 46339318569 succeeded. Production showed 25 populated rows in two framed panels at desktop and phone widths, without page errors or failed requests. Local filter/reset, pagination and desktop/tablet/phone checks passed. Resume KC-032 with the next related route family; the Encounter boss-count discussion remains closed. Preserve Gear Preview and unrelated worktree changes."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
     "Outstanding": "Actionable work not yet implemented or verified.",
     "In Development": "A preserved local candidate is actively being integrated.",
-    "Implemented — Awaiting Verification": "Implementation exists; required final evidence is missing.",
+    "Implemented \u2014 Awaiting Verification": "Implementation exists; required final evidence is missing.",
     "API / External Dependency": "Requires a documented upstream data contract or service change before accurate implementation.",
-    "Retired — Out of Scope": "Permanently excluded from the actionable workload and completion denominator; reported separately and not treated as complete or blocked."
+    "Retired \u2014 Out of Scope": "Permanently excluded from the actionable workload and completion denominator; reported separately and not treated as complete or blocked."
   },
   "requirements": [
     {
@@ -407,7 +407,7 @@
       "id": "KC-028",
       "category": "Reset Filters",
       "priority": "P2",
-      "status": "Retired — Out of Scope",
+      "status": "Retired \u2014 Out of Scope",
       "title": "Audit Ranked Leaderboard selectors for reset behavior",
       "dependencies": [
         "KC-006"
@@ -433,7 +433,7 @@
         "Every new filterable route includes the shared Reset Filters action.",
         "Retired Ranked work is excluded from this route audit and from the actionable completion denominator."
       ],
-      "evidence": "Completed the non-Ranked route audit. Added the shared immediate Reset Filters action to the Storylines catalogue search. Local populated Playwright: 9 storyline cards by default, Greenskin search returned 2, reset restored 9 and disabled again at desktop (1440), tablet (768) and phone (390); no browser errors, failed requests or horizontal overflow. npm test and git diff --check passed. Deployed separately in e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f; GitHub Actions Build and Deploy run 46308467502 succeeded. Production Playwright confirmed the same 9 → 2 → 9 search/reset behavior and responsive layouts with no browser errors or failed requests.",
+      "evidence": "Completed the non-Ranked route audit. Added the shared immediate Reset Filters action to the Storylines catalogue search. Local populated Playwright: 9 storyline cards by default, Greenskin search returned 2, reset restored 9 and disabled again at desktop (1440), tablet (768) and phone (390); no browser errors, failed requests or horizontal overflow. npm test and git diff --check passed. Deployed separately in e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f; GitHub Actions Build and Deploy run 46308467502 succeeded. Production Playwright confirmed the same 9 \u2192 2 \u2192 9 search/reset behavior and responsive layouts with no browser errors or failed requests.",
       "nextAction": "Continue with the KC-030/KC-031 Scenario visual reference and reusable Warhammer panel candidate.",
       "routeAudit": [
         {
@@ -524,7 +524,7 @@
       "id": "KC-032",
       "category": "Warhammer design system",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "In Development",
       "title": "Roll approved panel styling across related Killboard routes",
       "dependencies": [
         "KC-031"
@@ -533,8 +533,8 @@
         "Adopt the shared panel in small page-family releases.",
         "Existing data tables, links, filters, navigation and item art remain unchanged."
       ],
-      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch framed ScenarioList outcomes and results/pagination across public, character and guild routes in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; populated desktop/tablet/phone checks passed, tier URL state and Reset Filters passed, npm test passed, and Build and Deploy run 46310127995 succeeded. The second family, deployed in 4ea0fbef4d66b802e3257edc51628d551254582b (Build and Deploy run 46311339386), frames the populated Skirmish summary, top guilds/players, leader panels, heatmap and scoreboard. Production match 42ad911a-ef39-4817-9075-3eea1fb3ad52 rendered 9 framed panels and 25 scoreboard rows at 1440/768/390px, with no page errors, failed requests or document overflow; Kills/Scoreboard navigation passed. npm test passed before release. A cache-disabled fresh browser loaded the deployed bundle after a stale initial deep-route response. The next local family candidate applies WarhammerPanel and shared Warhammer tab styling to the Instance Hub header/navigation. Populated local Gunbad (#60) showed 10 runs; Runs, Characters and Leaderboards each loaded their existing populated view and updated URL tab state. Desktop/tablet/phone at 1440/768/390px had no overflow, page errors or failed requests. npm test passed; screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md. The third family, deployed in bd3bec80c81a467796ed1d0fa50842553f28a8a4 (Build and Deploy run 46312126154), applies the shared framed panel and navigation to the Instance Hub. Cache-disabled production verification on Gunbad (#60) showed the framed title, 10 populated Runs rows, all three working URL-backed tabs, and desktop/tablet/phone layouts without errors, failed requests or overflow. The fourth family, deployed in 71b1c293a52b74c62d1788e1abbd31e51ba90599 (Build and Deploy run 46315971484), frames Guild Feud's populated recent-kill list. Goblin Workers Union (#3936) versus Kingsmen (#16) showed 10 desktop rows and 10 mobile cards; production desktop/tablet/phone layouts had no page errors, failed requests or document overflow, and local period filtering and immediate reset remained correct. The next page-family candidate applies the shared WarhammerPanel to the populated Instance Encounter detail summary and scoreboard, with responsive metric grouping; the Instance Runs list labels its completed kill total “Bosses killed.” Populated local data checks verified 11 recorded kills out of 20 in the linked Bastion Stair grouping, retained the two recorded wipes, and omitted bosses with no kill or attempt. Instance Encounter and Instance Runs rendered at desktop/tablet/phone (1440/768/390px) without overflow, page errors or failed requests. npm test and git diff --check passed. Release and production verification are pending. Instance Encounter detail and the Instance Runs “Bosses killed” label deployed in 0f69d2952f55719b29b7321a5da6b437a68d9d27 (Build and Deploy 46333201524). Production /instance-run/45c697cd-a8f2-4b17-b504-8c36bb59747c/774513 rendered the shared framed Borzhar Rageborn summary and six populated scoreboard rows; local desktop/tablet/phone checks and npm test passed. Other related route families remain for later small releases.",
-      "nextAction": "Resume the remaining related page families after KC-046; release each as a small independently verified batch."
+      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch framed ScenarioList outcomes and results/pagination across public, character and guild routes in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; populated desktop/tablet/phone checks passed, tier URL state and Reset Filters passed, npm test passed, and Build and Deploy run 46310127995 succeeded. The second family, deployed in 4ea0fbef4d66b802e3257edc51628d551254582b (Build and Deploy run 46311339386), frames the populated Skirmish summary, top guilds/players, leader panels, heatmap and scoreboard. Production match 42ad911a-ef39-4817-9075-3eea1fb3ad52 rendered 9 framed panels and 25 scoreboard rows at 1440/768/390px, with no page errors, failed requests or document overflow; Kills/Scoreboard navigation passed. npm test passed before release. A cache-disabled fresh browser loaded the deployed bundle after a stale initial deep-route response. The next local family candidate applies WarhammerPanel and shared Warhammer tab styling to the Instance Hub header/navigation. Populated local Gunbad (#60) showed 10 runs; Runs, Characters and Leaderboards each loaded their existing populated view and updated URL tab state. Desktop/tablet/phone at 1440/768/390px had no overflow, page errors or failed requests. npm test passed; screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md. The third family, deployed in bd3bec80c81a467796ed1d0fa50842553f28a8a4 (Build and Deploy run 46312126154), applies the shared framed panel and navigation to the Instance Hub. Cache-disabled production verification on Gunbad (#60) showed the framed title, 10 populated Runs rows, all three working URL-backed tabs, and desktop/tablet/phone layouts without errors, failed requests or overflow. The fourth family, deployed in 71b1c293a52b74c62d1788e1abbd31e51ba90599 (Build and Deploy run 46315971484), frames Guild Feud's populated recent-kill list. Goblin Workers Union (#3936) versus Kingsmen (#16) showed 10 desktop rows and 10 mobile cards; production desktop/tablet/phone layouts had no page errors, failed requests or document overflow, and local period filtering and immediate reset remained correct. The next page-family candidate applies the shared WarhammerPanel to the populated Instance Encounter detail summary and scoreboard, with responsive metric grouping; the Instance Runs list labels its completed kill total \u201cBosses killed.\u201d Populated local data checks verified 11 recorded kills out of 20 in the linked Bastion Stair grouping, retained the two recorded wipes, and omitted bosses with no kill or attempt. Instance Encounter and Instance Runs rendered at desktop/tablet/phone (1440/768/390px) without overflow, page errors or failed requests. npm test and git diff --check passed. Release and production verification are pending. Instance Encounter detail and the Instance Runs \u201cBosses killed\u201d label deployed in 0f69d2952f55719b29b7321a5da6b437a68d9d27 (Build and Deploy 46333201524). Production /instance-run/45c697cd-a8f2-4b17-b504-8c36bb59747c/774513 rendered the shared framed Borzhar Rageborn summary and six populated scoreboard rows; local desktop/tablet/phone checks and npm test passed. Other related route families remain for later small releases. Guild Register is the next route family, deployed in 37bc63886c1cbf234969ecbbfbf03637ce72cfee (Build and Deploy 46339318569). Its search/realm/level filters, sort, links, 25-row default and pagination are preserved inside two shared WarhammerPanels. Local functional checks and desktop/tablet/phone renders passed; 25 populated rows, one Kingsmen result, immediate reset and pagination were verified without errors or document overflow. Production cache-busted desktop/phone renders show 25 rows and both panels with no page errors, failed requests or overflow. The initial unversioned production request served the established 404 SPA fallback; the cache-busted route rendered the current bundle. Screenshots and details are in RELEASE_SUMMARY.md.",
+      "nextAction": "Continue KC-032 with the next related route family. Do not revisit already accepted Scenario, Skirmish, Instance Hub, Guild Feud, Encounter or Guild Register styling without regression evidence."
     },
     {
       "id": "KC-033",
@@ -743,21 +743,21 @@
       "id": "KC-047",
       "category": "Maps and heatmaps",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "Verified and Complete",
       "title": "Add advanced PvP heatmap filters",
       "dependencies": [],
       "acceptanceCriteria": [
         "Character, guild, solo and instance filters preserve the zone/date bounds and shareable URL.",
         "PvP-only heatmap links are offered from player combat contexts, not Creature or quest location maps."
       ],
-      "evidence": "Current production heatmap query supports killer/victim IDs, soloOnly and instance ID; creature/map links were clarified as non-PvP maps.",
-      "nextAction": "Use existing filters and keep heatmaps limited to player-versus-player context."
+      "evidence": "Already deployed in d8893552ecb971f75724fb68df73aa4c44b6aa8e; GitHub Actions Build and Deploy run 46224954515 succeeded. RELEASE_SUMMARY.md records production verification on populated zone #106, URL persistence, solo filter and immediate reset with no page errors or failed requests. PvP-only heatmap links were separately removed from Creature and quest location maps in ec25e4423eb85b5f20a4b77ac83fa0617aeb9611; run 46224342760 succeeded and production retained maps/markers without heatmap links. Desktop/tablet/phone and local test evidence is recorded in the release ledger.",
+      "nextAction": "Preserve the verified PvP filters and keep heatmap links limited to player-combat contexts."
     },
     {
       "id": "KC-048",
       "category": "Skirmishes",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "API / External Dependency",
       "title": "Add richer Skirmish scoreboard filters",
       "dependencies": [],
       "acceptanceCriteria": [
@@ -765,7 +765,7 @@
         "Preserve accurate participants, URL state and pagination."
       ],
       "evidence": "New server commit adds a skirmish scoreboard filter; production access must be confirmed before implementation.",
-      "nextAction": "Check whether this capability is deployed and accessible when evidence changes."
+      "nextAction": "Skip until a deployed production schema exposes the scoreboard-entry filter. Do not repeat the schema check without new evidence."
     },
     {
       "id": "KC-049",
@@ -785,7 +785,7 @@
       "id": "KC-050",
       "category": "Events",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "API / External Dependency",
       "title": "Differentiate Scenario Weeks from other live events",
       "dependencies": [],
       "acceptanceCriteria": [
@@ -793,7 +793,7 @@
         "Live event ID corrections are reconciled with current production data."
       ],
       "evidence": "Event type differentiation and live ID correction exist in newer server commits; deployed accessibility is not yet recorded in this primary checkpoint.",
-      "nextAction": "Use event fields only after production capability is verified."
+      "nextAction": "Skip until production exposes an authoritative event-kind or weekend-warfront classifier; do not infer it from names or schedules."
     },
     {
       "id": "KC-051",
@@ -813,7 +813,7 @@
       "id": "KC-052",
       "category": "Equipment data",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "Verified and Complete",
       "title": "Show Equipment acquisition costs where records support them",
       "dependencies": [
         "KC-039"
@@ -822,8 +822,8 @@
         "Costs show currency, amount and source with a link to the supported source record.",
         "Unknown costs are not treated as zero or unavailable everywhere."
       ],
-      "evidence": "Vendor costs are available on some current records; general acquisition relationships remain incomplete.",
-      "nextAction": "Wait for bounded source filtering before expanding global search."
+      "evidence": "Released in b49974c589f1c11a82e447d4baff128e0a169c5c; GitHub Actions Build and Deploy run 46337548301 succeeded. Equipment browse requests vendor records only for the current 25-item page and caps each item's lookup at three listings. Production ARCHMAGE/Sovereign returned 19 items and 16 recorded price summaries including War Crest counts and named sellers; missing costs display Cost not listed rather than zero/free. View sellers opened the matching item route and rendered its vendor record. Desktop/tablet/phone production views at 1440/768/390px had no horizontal overflow. `npm test` and `git diff --check` passed on the exact candidate. Production showed no GraphQL errors; navigation-triggered canceled requests occurred only after opening the seller link. The existing static host returns its known 404 SPA fallback status for deep routes while the client route loads successfully.",
+      "nextAction": "Preserve bounded vendor-cost lookups and source links; never infer availability from missing price data."
     },
     {
       "id": "KC-053",
@@ -1179,14 +1179,14 @@
         "KC-012"
       ],
       "acceptanceCriteria": [
-        "Public, character and guild Scenario pages offer All groups, Solo (1), Duo (2), Small group (3–5), Full group (6), and Warband (7+) options.",
+        "Public, character and guild Scenario pages offer All groups, Solo (1), Duo (2), Small group (3\u20135), Full group (6), and Warband (7+) options.",
         "Each selection applies the matching recorded premadeSize bounds server-side and persists through URL navigation, refresh, browser back/forward and Reset Filters.",
         "Exactly six recorded participants match Full group; Warband starts at seven.",
         "Legacy Scenario records with missing group-size data remain included in All groups and are excluded from size-specific filters without being mislabeled.",
         "Character Scenario summary counts remain coherent for every selection.",
         "Previously shared groupSize=large URLs retain their former 6+ meaning until Reset Filters is used."
       ],
-      "evidence": "DEV-02 Instruction #15 shipped in b6c51405d59c4a89a0b9217425346e90323a69ce; GitHub Actions Build and Deploy run 46314566729 succeeded. Production public, character and guild Scenario routes all expose All groups, Solo (1), Duo (2), Small group (3–5), Full group (6) and Warband (7+); selecting Warband synchronizes the control and URL on all three routes. No page errors, failed requests or horizontal overflow at desktop/tablet/phone widths. Local populated checks verified exact server-side ranges, browser history, immediate reset and unrelated query preservation. Legacy groupSize=large links preserve their previous >=6 meaning. City Siege currently has no records showing 7+; this is a data observation, not a statement that larger groups cannot occur. Older missing-size records remain included in All groups and excluded from size-specific filters.",
+      "evidence": "DEV-02 Instruction #15 shipped in b6c51405d59c4a89a0b9217425346e90323a69ce; GitHub Actions Build and Deploy run 46314566729 succeeded. Production public, character and guild Scenario routes all expose All groups, Solo (1), Duo (2), Small group (3\u20135), Full group (6) and Warband (7+); selecting Warband synchronizes the control and URL on all three routes. No page errors, failed requests or horizontal overflow at desktop/tablet/phone widths. Local populated checks verified exact server-side ranges, browser history, immediate reset and unrelated query preservation. Legacy groupSize=large links preserve their previous >=6 meaning. City Siege currently has no records showing 7+; this is a data observation, not a statement that larger groups cannot occur. Older missing-size records remain included in All groups and excluded from size-specific filters.",
       "nextAction": "Preserve the shared filter across all Scenario routes; continue KC-032 with the next related page family."
     },
     {
@@ -1215,8 +1215,8 @@
   "workloadTotals": {
     "requirements": 77,
     "actionable": 76,
-    "verifiedComplete": 36,
-    "completionPercent": 47.4,
+    "verifiedComplete": 38,
+    "completionPercent": 50.0,
     "retiredOutOfScope": 1
   }
 }

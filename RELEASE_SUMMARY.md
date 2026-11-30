@@ -1,3 +1,25 @@
+# Deployed release — Guild Register Warhammer panels — 2026-11-30
+
+Deployed to Dalen `main` in commit `37bc63886c1cbf234969ecbbfbf03637ce72cfee` (`style: frame guild register panels`). GitHub Actions Build and Deploy run [46339318569](https://github.com/dalen/killboard/actions/runs/46339318569) succeeded.
+
+- Guild Register filter controls and results now use the accepted shared `WarhammerPanel` frame. Existing search, realm/level filters, current-page sorting, guild/leader links, 25-row default and pagination remain intact.
+- The exact candidate passed `npm test` and `git diff --check`. Local populated verification showed 25 rows at desktop/tablet/phone (1440/768/390px), with no document overflow, page errors or failed requests. Kingsmen filtering returned one result; Reset Filters immediately restored 25 rows, cleared the URL filter and disabled itself.
+- Production verification on the cache-busted `/guild-register?release=37bc638` route showed two framed panels and 25 records at desktop and phone widths, with no document overflow, page errors or failed requests. The client route rendered through the established static-host SPA fallback (HTTP 404 response).
+- Screenshots: `%TEMP%\kc032-guild-register-desktop.png`, `kc032-guild-register-tablet.png`, `kc032-guild-register-phone.png`, and production desktop/phone counterparts.
+
+---
+
+# Deployed release — Equipment vendor costs — 2026-11-30
+
+Deployed to Dalen `main` in commit `b49974c589f1c11a82e447d4baff128e0a169c5c` (`feat: show recorded vendor costs in Equipment`). GitHub Actions Build and Deploy run [46337548301](https://github.com/dalen/killboard/actions/runs/46337548301) succeeded.
+
+- Equipment browse fetches seller data only for the current page of item IDs, capped at three vendor listings per item. Rows show recorded currency amounts, a named seller and a link to the item's seller records. Missing price data is labelled “Cost not listed”; it is not treated as free or unavailable.
+- The exact candidate passed `npm test` and `git diff --check`. Populated local ARCHMAGE/Sovereign results returned 19 rows and 16 vendor summaries. Desktop/tablet/phone checks at 1440/768/390px showed no horizontal overflow. The seller link opened the item's vendor page with its recorded seller row.
+- Production verification returned the same populated 19-item list and 16 vendor summaries. War Crest amounts and named sellers were visible; “View sellers” opened the corresponding item page and seller record. Desktop/tablet/phone production layouts had no horizontal overflow or GraphQL errors. The static host returned its established 404 fallback status for the client route, which rendered normally; GraphQL requests canceled by the intentional seller-link navigation were not treated as data failures.
+- Screenshots: `%TEMP%\\kc052-equipment-production-final-desktop.png`, `kc052-equipment-production-final-tablet.png`, and `kc052-equipment-production-final-phone.png`.
+
+---
+
 # Deployed release — Equipment career selector and set catalogue reconciliation — 2026-11-29
 
 Deployed to Dalen `main` in commit `da706c1094d9e66b0296c900cddd36b2a6bf60ec` (`Simplify equipment career selection and reconcile sets`). GitHub Actions Build and Deploy run [46327919023](https://github.com/dalen/killboard/actions/runs/46327919023) completed successfully. The candidate was based directly on the latest `origin/main` commit `cd07bede24bc0ea1345394f8df74c0eb364aacf0` and contained only the four reviewed Equipment files.
