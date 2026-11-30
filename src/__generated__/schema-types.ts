@@ -3245,11 +3245,11 @@ export type ScenarioScoreboardEntry = {
   medals: Scalars['UnsignedInt']['output'];
   /** Objective Score */
   objectiveScore: Scalars['UnsignedInt']['output'];
-  /** The scenario-local queued group identifier, shared by recorded members across both teams. */
+  /** The premade the player queued in, numbered from 1 and unique within the scenario across both teams; null if no one else in the scenario queued in the player's group */
   premadeGroup?: Maybe<Scalars['UnsignedByte']['output']>;
-  /** Players from this queued group recorded in the scenario; 1 indicates a solo queue. */
+  /** How many players in the scenario queued in the player's group, the player included: 1 if they queued alone, null if the scenario was recorded before premades were */
   premadeSize?: Maybe<Scalars['UnsignedByte']['output']>;
-  /** The scenario-local warband identifier when multiple recorded groups belong to that warband. */
+  /** The warband the player queued in, numbered from 1 and unique within the scenario across both teams, when the warband's players in the scenario are in two or more of its groups; null otherwise */
   premadeWarband?: Maybe<Scalars['UnsignedByte']['output']>;
   /** Damage Prevented */
   protection: Scalars['UnsignedInt']['output'];
@@ -3280,7 +3280,7 @@ export type ScenarioScoreboardEntryFilterInput = {
   /** If the entry is on the winning team */
   isWinner?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<ScenarioScoreboardEntryFilterInput>>;
-  /** Players from this queued group recorded in the scenario; 1 indicates a solo queue. */
+  /** How many players in the scenario queued in the player's group: 1 if alone, null if recorded before premades were */
   premadeSize?: InputMaybe<UnsignedByteOperationFilterInput>;
 };
 
