@@ -567,7 +567,7 @@
     "title": "Instance Runs",
     "medianDuration": "Median Session Duration",
     "groupsOnPage": "Groups on this page",
-    "completedEncountersTotal": "Completed encounters",
+    "completedEncountersTotal": "Completed encounters on this page",
     "applyFilters": "Apply filters",
     "timePeriod": "Time period",
     "last7Days": "Last 7 days",
@@ -610,6 +610,7 @@
   "instanceRun": {
     "title": "#{{id}}",
     "attemptNumber": "Attempt {{attempt}}",
+    "relatedRunsLimitNote": "Related run lookup checks up to {{count}} nearby records; additional sections or attempts may be missing.",
     "attemptStatus": "Attempt {{attempt}} · {{status}}",
     "completed": "Completed",
     "wipe": "Wipe",

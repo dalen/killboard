@@ -22,20 +22,24 @@ import {
   isLostValeComplete,
 } from '@/components/instance_run/instanceRunFamilies';
 
+const INSTANCE_FAMILY_RUNS_LIMIT = 50;
+
 const INSTANCE_FAMILY_RUNS = gql`
   query InstanceFamilyRuns(
     $familyIds: [ID!]!
     $startFrom: DateTime!
     $startTo: DateTime!
+    $first: Int!
   ) {
     instanceRuns(
-      first: 50
+      first: $first
       where: {
         instanceId: { in: $familyIds }
         start: { gte: $startFrom, lte: $startTo }
       }
       order: { start: ASC }
     ) {
+      totalCount
       nodes {
         id
         start
@@ -200,6 +204,7 @@ export const InstanceRun = (): ReactElement => {
       familyIds: instanceFamily?.ids ?? [],
       startFrom: new Date(familySearchStart).toISOString(),
       startTo: new Date(familySearchEnd).toISOString(),
+      first: INSTANCE_FAMILY_RUNS_LIMIT,
     },
     skip: !groupedRunDetails || !instanceFamily || selectedRuns.length === 0,
   });
@@ -261,6 +266,9 @@ export const InstanceRun = (): ReactElement => {
       });
     },
   );
+  const relatedRunsMayBeTruncated =
+    (familyRunsData?.instanceRuns?.totalCount ?? 0) >
+    (familyRunsData?.instanceRuns?.nodes?.length ?? 0);
   const allRuns = [
     ...new Map(
       [...selectedRuns, ...relatedRuns].map((run) => [run.id, run]),
@@ -483,6 +491,14 @@ export const InstanceRun = (): ReactElement => {
           </article>
         </div>
       </div>
+
+      {groupedRunDetails && relatedRunsMayBeTruncated && (
+        <p className="is-size-7 has-text-warning mb-3" role="note">
+          {t('pages:instanceRun.relatedRunsLimitNote', {
+            count: INSTANCE_FAMILY_RUNS_LIMIT,
+          })}
+        </p>
+      )}
 
       <div className="table-container instance-run-detail-table">
         <table
