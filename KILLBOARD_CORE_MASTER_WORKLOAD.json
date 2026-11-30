@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-30",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "da706c1094d9e66b0296c900cddd36b2a6bf60ec",
-    "primaryWorktreeHead": "789f24d8b10fee408eb24917c62652ea33d8f37e",
-    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed origin/main 789f24d8b10fee408eb24917c62652ea33d8f37e. A locally verified KC-032 Instance Encounter detail and Instance Runs count-label candidate is being prepared for release; the separate KC-028 RankedLeaderboard recovery edit remains preserved and excluded. Earlier KC-032 panel families, KC-076 Scenario group-size filters and KC-077 shared pagination remain deployed and production verified. Gear Preview remains authorized and untouched."
+    "deployedMain": "0f69d2952f55719b29b7321a5da6b437a68d9d27",
+    "primaryWorktreeHead": "0f69d2952f55719b29b7321a5da6b437a68d9d27",
+    "primaryWorktreeState": "KC-032 Instance Encounter detail and Instance Runs count-label release 0f69d2952f55719b29b7321a5da6b437a68d9d27 is deployed on main; Build and Deploy run 46333201524 succeeded. Primary development resumes with KC-046. KC-028 Ranked recovery remains excluded and untouched; Gear Preview and unrelated worktrees remain preserved."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -524,7 +524,7 @@
       "id": "KC-032",
       "category": "Warhammer design system",
       "priority": "P2",
-      "status": "In Development",
+      "status": "Outstanding",
       "title": "Roll approved panel styling across related Killboard routes",
       "dependencies": [
         "KC-031"
@@ -533,8 +533,8 @@
         "Adopt the shared panel in small page-family releases.",
         "Existing data tables, links, filters, navigation and item art remain unchanged."
       ],
-      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch framed ScenarioList outcomes and results/pagination across public, character and guild routes in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; populated desktop/tablet/phone checks passed, tier URL state and Reset Filters passed, npm test passed, and Build and Deploy run 46310127995 succeeded. The second family, deployed in 4ea0fbef4d66b802e3257edc51628d551254582b (Build and Deploy run 46311339386), frames the populated Skirmish summary, top guilds/players, leader panels, heatmap and scoreboard. Production match 42ad911a-ef39-4817-9075-3eea1fb3ad52 rendered 9 framed panels and 25 scoreboard rows at 1440/768/390px, with no page errors, failed requests or document overflow; Kills/Scoreboard navigation passed. npm test passed before release. A cache-disabled fresh browser loaded the deployed bundle after a stale initial deep-route response. The next local family candidate applies WarhammerPanel and shared Warhammer tab styling to the Instance Hub header/navigation. Populated local Gunbad (#60) showed 10 runs; Runs, Characters and Leaderboards each loaded their existing populated view and updated URL tab state. Desktop/tablet/phone at 1440/768/390px had no overflow, page errors or failed requests. npm test passed; screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md. The third family, deployed in bd3bec80c81a467796ed1d0fa50842553f28a8a4 (Build and Deploy run 46312126154), applies the shared framed panel and navigation to the Instance Hub. Cache-disabled production verification on Gunbad (#60) showed the framed title, 10 populated Runs rows, all three working URL-backed tabs, and desktop/tablet/phone layouts without errors, failed requests or overflow. The fourth family, deployed in 71b1c293a52b74c62d1788e1abbd31e51ba90599 (Build and Deploy run 46315971484), frames Guild Feud's populated recent-kill list. Goblin Workers Union (#3936) versus Kingsmen (#16) showed 10 desktop rows and 10 mobile cards; production desktop/tablet/phone layouts had no page errors, failed requests or document overflow, and local period filtering and immediate reset remained correct. The next page-family candidate applies the shared WarhammerPanel to the populated Instance Encounter detail summary and scoreboard, with responsive metric grouping; the Instance Runs list labels its completed kill total “Bosses killed.” Populated local data checks verified 11 recorded kills out of 20 in the linked Bastion Stair grouping, retained the two recorded wipes, and omitted bosses with no kill or attempt. Instance Encounter and Instance Runs rendered at desktop/tablet/phone (1440/768/390px) without overflow, page errors or failed requests. npm test and git diff --check passed. Release and production verification are pending.",
-      "nextAction": "Release and production-verify the Instance Encounter detail and Instance Runs count-label family; then continue the remaining related routes one small batch at a time."
+      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch framed ScenarioList outcomes and results/pagination across public, character and guild routes in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; populated desktop/tablet/phone checks passed, tier URL state and Reset Filters passed, npm test passed, and Build and Deploy run 46310127995 succeeded. The second family, deployed in 4ea0fbef4d66b802e3257edc51628d551254582b (Build and Deploy run 46311339386), frames the populated Skirmish summary, top guilds/players, leader panels, heatmap and scoreboard. Production match 42ad911a-ef39-4817-9075-3eea1fb3ad52 rendered 9 framed panels and 25 scoreboard rows at 1440/768/390px, with no page errors, failed requests or document overflow; Kills/Scoreboard navigation passed. npm test passed before release. A cache-disabled fresh browser loaded the deployed bundle after a stale initial deep-route response. The next local family candidate applies WarhammerPanel and shared Warhammer tab styling to the Instance Hub header/navigation. Populated local Gunbad (#60) showed 10 runs; Runs, Characters and Leaderboards each loaded their existing populated view and updated URL tab state. Desktop/tablet/phone at 1440/768/390px had no overflow, page errors or failed requests. npm test passed; screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md. The third family, deployed in bd3bec80c81a467796ed1d0fa50842553f28a8a4 (Build and Deploy run 46312126154), applies the shared framed panel and navigation to the Instance Hub. Cache-disabled production verification on Gunbad (#60) showed the framed title, 10 populated Runs rows, all three working URL-backed tabs, and desktop/tablet/phone layouts without errors, failed requests or overflow. The fourth family, deployed in 71b1c293a52b74c62d1788e1abbd31e51ba90599 (Build and Deploy run 46315971484), frames Guild Feud's populated recent-kill list. Goblin Workers Union (#3936) versus Kingsmen (#16) showed 10 desktop rows and 10 mobile cards; production desktop/tablet/phone layouts had no page errors, failed requests or document overflow, and local period filtering and immediate reset remained correct. The next page-family candidate applies the shared WarhammerPanel to the populated Instance Encounter detail summary and scoreboard, with responsive metric grouping; the Instance Runs list labels its completed kill total “Bosses killed.” Populated local data checks verified 11 recorded kills out of 20 in the linked Bastion Stair grouping, retained the two recorded wipes, and omitted bosses with no kill or attempt. Instance Encounter and Instance Runs rendered at desktop/tablet/phone (1440/768/390px) without overflow, page errors or failed requests. npm test and git diff --check passed. Release and production verification are pending. Instance Encounter detail and the Instance Runs “Bosses killed” label deployed in 0f69d2952f55719b29b7321a5da6b437a68d9d27 (Build and Deploy 46333201524). Production /instance-run/45c697cd-a8f2-4b17-b504-8c36bb59747c/774513 rendered the shared framed Borzhar Rageborn summary and six populated scoreboard rows; local desktop/tablet/phone checks and npm test passed. Other related route families remain for later small releases.",
+      "nextAction": "Resume the remaining related page families after KC-046; release each as a small independently verified batch."
     },
     {
       "id": "KC-033",
@@ -729,7 +729,7 @@
       "id": "KC-046",
       "category": "Guild analytics",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "In Development",
       "title": "Expand bounded Guild head-to-head views",
       "dependencies": [],
       "acceptanceCriteria": [
@@ -737,7 +737,7 @@
         "Player-facing copy describes recorded kills, not campaign wins."
       ],
       "evidence": "Production supports guild1Id/guild2Id kill filtering; existing Guild Feud groundwork is deployed.",
-      "nextAction": "Scope one focused head-to-head improvement from user value."
+      "nextAction": "Inspect the existing Guild Feud implementation and production-backed pair/date filtering; choose one focused player-facing improvement with bounded dates and accurate recorded-kill totals."
     },
     {
       "id": "KC-047",
