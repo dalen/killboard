@@ -42,43 +42,33 @@ const FitZone = (): null => {
 };
 
 /**
- * Panes for tooltips and popups that aren't cut off at the map's edges: they
- * sit outside the map's container, which hides whatever leaves it, and follow
- * the map as it pans and zooms. Give their names as a Tooltip's or Popup's
- * `pane`.
+ * A pane for tooltips that aren't cut off at the map's edges: it sits outside
+ * the map's container, which hides whatever leaves it, and follows the map as
+ * it pans and zooms. Give its name as a Tooltip's `pane`.
  */
 export const OUTSIDE_TOOLTIP_PANE = 'outsideTooltipPane';
-export const OUTSIDE_POPUP_PANE = 'outsidePopupPane';
 
-const OutsidePanes = ({ layer }: { layer: HTMLDivElement }): null => {
+const OutsidePane = ({ layer }: { layer: HTMLDivElement }): null => {
   const map = useMap();
 
   useEffect(() => {
-    const panes = [
-      map.createPane(OUTSIDE_TOOLTIP_PANE, layer),
-      map.createPane(OUTSIDE_POPUP_PANE, layer),
-    ];
-    // Above the map's own panes, as Leaflet's tooltip and popup panes are.
-    panes[0].style.zIndex = '650';
-    panes[1].style.zIndex = '700';
+    const pane = map.createPane(OUTSIDE_TOOLTIP_PANE, layer);
+    // Above the map's own panes, as Leaflet's tooltip pane is.
+    pane.style.zIndex = '650';
 
-    // The panes take the map pane's place: layer points are relative to it.
+    // The pane takes the map pane's place: layer points are relative to it.
     const follow = (): void => {
       const container = map.getContainer();
       layer.style.left = `${container.offsetLeft}px`;
       layer.style.top = `${container.offsetTop}px`;
       const origin = map.containerPointToLayerPoint([0, 0]).multiplyBy(-1);
-      for (const pane of panes) {
-        DomUtil.setPosition(pane, origin);
-      }
+      DomUtil.setPosition(pane, origin);
     };
     follow();
     map.on('move zoom viewreset resize', follow);
     return () => {
       map.off('move zoom viewreset resize', follow);
-      for (const pane of panes) {
-        pane.remove();
-      }
+      pane.remove();
     };
   }, [map, layer]);
 
@@ -161,7 +151,7 @@ export const ZoneLeafletMap = ({
         aria-label={label}
       >
         <FitZone />
-        {outsideLayer && <OutsidePanes layer={outsideLayer} />}
+        {outsideLayer && <OutsidePane layer={outsideLayer} />}
         <ImageOverlay url={`/images/maps/${zoneId}.webp`} bounds={MAP_BOUNDS} />
         {children}
       </MapContainer>

@@ -1,11 +1,10 @@
-import { useCallback, useImperativeHandle, useRef } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
-import { LayerGroup, LayersControl, Marker, Popup, Tooltip } from 'react-leaflet';
+import { LayerGroup, LayersControl, Marker, Tooltip, useMapEvent } from 'react-leaflet';
 import type L from 'leaflet';
 import type { ReactElement, ReactNode, Ref } from 'react';
 import {
-  OUTSIDE_POPUP_PANE,
   OUTSIDE_TOOLTIP_PANE,
   ZoneLeafletMap,
   placeMarkerTooltip,
@@ -35,7 +34,7 @@ import type {
 import { Realm } from '@/__generated__/graphql';
 
 export type ZoneOverviewMapHandle = {
-  /** Pans to a point's marker and opens its popup. */
+  /** Pans to a point's marker and pins its tooltip open. */
   focus: (key: string) => void;
 };
 
@@ -103,6 +102,12 @@ const keepRealms = (
     .join(' · ');
 };
 
+// A click on the map, off the markers, lets go of a pinned tooltip.
+const UnpinOnMapClick = ({ unpin }: { unpin: () => void }): null => {
+  useMapEvent('click', unpin);
+  return null;
+};
+
 export const ZoneOverviewMap = ({
   zoneId,
   mapSetup,
@@ -133,6 +138,18 @@ export const ZoneOverviewMap = ({
   const mapRef = useRef<L.Map>(null);
   const markers = useRef(new Map<string, L.Marker>());
   const navigate = useNavigate();
+  // The point whose tooltip a click (or focus) pinned open.
+  const [pinned, setPinned] = useState<string | null>(null);
+  const unpin = useCallback(() => setPinned(null), []);
+
+  useEffect(() => {
+    if (pinned == null) return undefined;
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') unpin();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [pinned, unpin]);
 
   useImperativeHandle(
     ref,
@@ -144,7 +161,7 @@ export const ZoneOverviewMap = ({
         map.getContainer().scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         map.setView(marker.getLatLng(), Math.max(map.getZoom(), map.getMinZoom() + 1));
         if (map.hasLayer(marker)) {
-          marker.openPopup();
+          setPinned(key);
         }
       },
     }),
@@ -164,9 +181,9 @@ export const ZoneOverviewMap = ({
     [mapSetup],
   );
 
-  // A point's details show on hover; a click keeps them open (a popup), so
-  // their links can be followed. Both may reach past the map's edges. A point
-  // with onClick does that on a click instead of opening a popup.
+  // A point's details show in a tooltip on hover, which may reach past the
+  // map's edges. A click pins it open, the same tooltip, so its links can be
+  // followed; a point with onClick does that on a click instead.
   const pointMarker = (
     point: ZoneMapPoint,
     icon: number | L.Icon,
@@ -176,10 +193,13 @@ export const ZoneOverviewMap = ({
       hoverIcon,
       onClick,
     }: { zIndexOffset?: number; hoverIcon?: L.Icon; onClick?: () => void } = {},
-  ): ReactElement => (
+  ): ReactElement => {
+    const key = pointKey(point);
+    const isPinned = pinned === key;
+    return (
     <Marker
-      key={pointKey(point)}
-      ref={registerMarker(pointKey(point))}
+      key={key}
+      ref={registerMarker(key)}
       position={position(point)}
       icon={typeof icon === 'number' ? leafletIcon(icon) : icon}
       alt={point.name}
@@ -192,28 +212,41 @@ export const ZoneOverviewMap = ({
               typeof icon === 'number' ? leafletIcon(icon) : icon,
             ),
         }),
-        ...(onClick && { click: onClick }),
-        tooltipopen: (event) => {
-          const marker = event.target as L.Marker;
-          if (marker.isPopupOpen()) {
-            marker.closeTooltip();
-          } else {
-            placeMarkerTooltip(marker, event.tooltip);
-          }
-        },
-        popupopen: (event) => (event.target as L.Marker).closeTooltip(),
+        click: onClick ?? (() => setPinned(isPinned ? null : key)),
+        tooltipopen: (event) =>
+          placeMarkerTooltip(event.target as L.Marker, event.tooltip),
       }}
     >
-      <Tooltip pane={OUTSIDE_TOOLTIP_PANE} direction="top">
+      {/* Leaflet takes permanent and interactive when the tooltip is bound, so
+          pinning it binds a new one. */}
+      <Tooltip
+        key={isPinned ? 'pinned' : 'hover'}
+        pane={OUTSIDE_TOOLTIP_PANE}
+        direction="top"
+        permanent={isPinned}
+        interactive={isPinned}
+        className={isPinned ? 'is-pinned' : undefined}
+      >
+        {/* The close button's place is kept while hovering too, so the
+            tooltip doesn't change size when it's pinned. A point with onClick
+            isn't pinned. */}
+        {onClick != null ? null : isPinned ? (
+          <button
+            type="button"
+            className="zone-map-tooltip-close"
+            aria-label={t('pages:zonePage.closeDetails')}
+            onClick={unpin}
+          >
+            ×
+          </button>
+        ) : (
+          <span className="zone-map-tooltip-close" aria-hidden />
+        )}
         {details}
       </Tooltip>
-      {onClick == null && (
-        <Popup pane={OUTSIDE_POPUP_PANE} autoPan={false}>
-          {details}
-        </Popup>
-      )}
     </Marker>
-  );
+    );
+  };
 
   const layers: { key: ZoneLayerKey; markers: ReactElement[] }[] = [
         {
@@ -371,6 +404,7 @@ export const ZoneOverviewMap = ({
       mapRef={mapRef}
       className="zone-overview-map"
     >
+      <UnpinOnMapClick unpin={unpin} />
       <LayersControl position="topright">
         {layers
           .filter(
