@@ -22,28 +22,28 @@ The Guild Feud top-three opponents request is separately tracked as KC-082 and i
 
 ## Current workload dependency map for Dalen (2026-11-30)
 
-This is a status mapping to the existing documented requests, not a new schema audit. Production limitations below remain based on the dated evidence in this file; recheck only when deployed-schema or API-release evidence changes. The 22 API / External Dependency requirements map to these server capabilities:
+This is a status mapping to the existing documented requests, not a new schema audit. Production limitations below remain based on the dated evidence in this file; recheck only when deployed-schema or API-release evidence changes. Reconciled against the canonical workload on 2026-11-30: all 22 API / External Dependency requirements map to these server capabilities; the documented production features below satisfy only their stated partial uses, not the missing acceptance contracts.
 
 | Workload IDs | Dalen capability requested | Current product boundary |
 | --- | --- | --- |
 | KC-033, KC-063 | Complete bounded Scenario ranking aggregates with defined population, tie-breaking, filters and coverage. | Do not derive server-wide rankings from paginated rows or samples. |
 | KC-034 | Bounded, ordered, batched recent teammate history with scenario, time, team and completeness metadata. | Do not fetch full history client-side. |
 | KC-035, KC-036 | Canonical campaign/zone-pairing history and outcomes with effective timestamps. | Kill activity is not a campaign outcome or pairing record. |
-| KC-037 | Stable, queryable item career and race eligibility with unknown distinct from unrestricted. | Do not infer eligibility from incomplete client data. |
+| KC-037 | Stable, queryable item career and race eligibility with unknown distinct from unrestricted. | Production exposes item career/race restriction data and `usableByCareer`, but the item-specific eligibility update is not deployed and the required unknown-versus-unrestricted contract is not established. Do not infer eligibility from incomplete client data. |
 | KC-039, KC-074 | Acquisition-source filters applied before item counts and pagination. | Preserve source category and missing-data states; no page-local filtering presented as complete. |
 | KC-040 | Current item availability state with a defined freshness contract. | Historical catalogue presence does not prove current obtainability. |
 | KC-041 | Bounded Creature loot groups, candidate items, event kind, chance and conditions. | Keep death loot distinct from quest, gathering and conditional sources. |
 | KC-042 | Game Object loot relations with source semantics and eligibility. | A missing relation is not an empty, confirmed loot table. |
-| KC-043, KC-060, KC-061 | Efficient complete historical aggregates over bounded dates and supported dimensions, with sample/time coverage. | Enables truthful guild activity summaries and character career/realm/zone/scenario comparisons; never sum paginated pages as complete totals. |
+| KC-043, KC-060, KC-061 | Efficient complete historical aggregates over bounded dates and supported dimensions, with sample/time coverage. | The existing Active Characters series powers the deployed chart for its documented hourly/peak-hour participant metrics and date/career/realm filters; it does not provide the complete supported-dimension, guild, or coverage contract needed by these requirements. Never sum paginated pages as complete totals. |
 | KC-044 | Authoritative feed and aggregate ingestion/update timestamps with scope. | Event timestamps do not establish data freshness. |
 | KC-045 | Defined live population and historical retention measures with unique-player semantics and coverage. | Recorded kill activity is not online population, playtime or retention. |
 | KC-048 | Filterable, paginated Skirmish scoreboard entries. | Skirmish-level filters do not filter entries. |
-| KC-049 | Bounded Zone-to-GameObject discovery with stable type/name filters. | Existing spawn relations do not provide a zone-filtered connection. |
+| KC-049 | Bounded Zone-to-GameObject discovery with stable type/name filters. | Known Game Objects can expose recorded spawn coordinates through their spawn relation, but there is no bounded Zone-to-GameObject discovery connection. |
 | KC-050 | Authoritative event-kind/weekend-warfront classification and canonical event identifiers. | Do not infer event types from names or dates. |
 | KC-051 | Live queue membership, groups, solo state and wait timestamps. | Historical completed-match premade data is not queue telemetry. |
 | KC-054 | Bounded encounter duration/death distributions or percentiles with sample counts. | Do not reconstruct histograms from paginated rows. |
 
-KC-060 and KC-061 are downstream uses of KC-043; KC-074 is downstream of KC-039. They do not add distinct server contracts. KC-072 was removed from the API dependency count because it is an ongoing release acceptance standard: confirm new fields in production before use. Current totals: 22 API / External Dependency, 9 Outstanding items (8 ongoing standards and 1 opportunity-gated feature), 46 Verified and Complete, and 1 Retired.
+KC-060 and KC-061 are downstream uses of KC-043; KC-074 is downstream of KC-039. They do not add distinct server contracts. KC-072 was removed from the API dependency count because it is an ongoing release acceptance standard: confirm new fields in production before use. Current totals: 22 API / External Dependency, 9 Outstanding items (8 ongoing standards and 1 opportunity-gated feature), 50 Verified and Complete (61.7% of 81 actionable requirements), and 1 Retired.
 
 This file consolidates the API contract and remaining requests. On 2026-11-29, new upstream commit reports prompted a focused live production introspection. The named Server commit source could not be fetched from the configured project access, and no authorized development GraphQL endpoint is configured in the Killboard or Emissary checkouts. Production introspection is current evidence of what is deployed and accessible; it does not prove which commit introduced a field. The baseline checked-in types lacked three newly visible scenario scoreboard fields (`premadeGroup`, `premadeSize`, `premadeWarband`); the generated types and scenario scoreboard integration have since been deployed in `6fac4c1a5458fe9fcd56b0817d6e484b642a0e07`.
 
