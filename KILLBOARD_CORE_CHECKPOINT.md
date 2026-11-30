@@ -9,12 +9,12 @@
 
 ## Current release and primary
 
-- Primary worktree: `C:\Users\Trevor\.codex\worktrees\phase3-item-chapters-reset`; branch `codex/killboard-core-primary`; Deployed application commit and `origin/main`: `9e59de9` (KC-078/KC-079 production-verified Guild Feud access and card layout). recovery docs are being finalized separately; `src/pages/RankedLeaderboard.tsx` remains separate, modified, and unstaged as retired KC-028 recovery.
+- Primary worktree: `C:\Users\Trevor\.codex\worktrees\phase3-item-chapters-reset`; branch `codex/killboard-core-primary`; Deployed application commit and `origin/main`: `367ca83` (KC-078 navigation placement and KC-080 guild replacement). Recovery documentation is being finalized separately; `src/pages/RankedLeaderboard.tsx` remains separate, modified, and unstaged as retired KC-028 recovery.
 - The previous stale checkout `C:\Users\Trevor\.codex\worktrees\phase3-instance-runs\equipment-phase2-main-release` was preserved with its modified files and untracked workload records in `stash@{0}` (`preserve stale primary work before syncing origin/main 2026-11-29`). It has not been applied, deleted or discarded; other worktrees remain untouched.
 - Production app: Guild Feud custom date bounds are aligned between totals and rows in `e9895ce`; Build and Deploy `46353730736` succeeded. KC-073 summary disclosures remain deployed in `ef21ee1` (run `46350217163`). Gunbad family aliases remain deployed in `787b030`. Production returned populated records for Gunbad IDs 60, 63, 64, 65 and 66. Latest Guild page-family batches and responsive evidence are in RELEASE_SUMMARY.md.
-- Workload: 79 requirements; 78 actionable, 48 verified complete (62%), 9 outstanding ongoing acceptance standards, 0 in development, 21 API/external, and 1 retired.
+- Workload: 80 requirements; 79 actionable, 49 verified complete (62%), 9 outstanding ongoing standards, 0 in development, 21 API/external, and 1 retired.
 - Encounter styling is already complete: `0f69d2952f55719b29b7321a5da6b437a68d9d27`, Build and Deploy `46333201524`; production verification is recorded below. Do not repeat the approved boss-count discussion or its checks.
-- KC-073 Keep Instance Run summaries accurate under filters and grouping is verified complete in `ef21ee1`; evidence is recorded in RELEASE_SUMMARY.md. KC-078 initial Guild Feud access and KC-079 expanded About readability are deployed and production-verified in `023465b` / run `46358443451`; the user has since requested Guild Feud sit under Guilds instead of the global header, now tracked as KC-078 in development. KC-080 adds changing either guild from the comparison results page. Resume at KC-059 only if a separate concrete player need is verified; its existing Creature/vendor filters already shipped. KC-060/061 depend on KC-043 aggregate API capability; KC-074 depends on KC-039 source filtering. Apply the ongoing quality requirements during releases rather than broad re-audits.
+- KC-073 Keep Instance Run summaries accurate under filters and grouping is verified complete in `ef21ee1`; evidence is recorded in RELEASE_SUMMARY.md. KC-078 now places Guild Feud under Guilds, and KC-080 allows replacing one guild from the current comparison; both are production-verified in `367ca83` / run `46362536443`. KC-079 expanded About readability remains verified in `023465b` / run `46358443451`. Resume at KC-059 only if a separate concrete player need is verified; its existing Creature/vendor filters already shipped. KC-060/061 depend on KC-043 aggregate API capability; KC-074 depends on KC-039 source filtering. Apply the ongoing quality requirements during releases rather than broad re-audits.
 - EXEC-00 instruction #13 permanently retires Ranked Leaderboard and Ranked gameplay. KC-028 is `Retired — Out of Scope`; keep its local `src/pages/RankedLeaderboard.tsx` edit untouched as inactive recovery. Do not test, restore, release, or deploy it. Existing production routes/code remain unchanged. Ordinary Scenario leaderboards remain in scope.
 - KC-029 non-Ranked route audit and Storylines catalogue Reset Filters are deployed in `e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f`; GitHub Actions run `46308467502` succeeded. Production populated Playwright confirmed 9 default cards, 2 Greenskin matches, reset immediately restored all 9 and disabled, and desktop/tablet/phone layouts had no browser errors, failed requests or horizontal overflow.
 - Release policy: routine verified Killboard batches in the active queue are authorized for commit, push and deployment without another approval prompt. Keep release scopes separate and preserve all unrelated local work, the inactive KC-028 edit, Gear Preview, its rollback procedure and untracked textures.
@@ -34,7 +34,7 @@ Resume DEV-02 Killboard Core in C:/Users/Trevor/.codex/worktrees/phase3-item-cha
 
 KC-078 Guild Feud discovery (main nav, Guilds shortcut and bounded two-guild launcher) and KC-079 expanded guild About layout fix are deployed and production-verified. Live pair selection produced /guild/3936/feud/16; six GraphQL requests returned 200; expanded About passed 1440/768/390px without overflow or page errors. See RELEASE_SUMMARY.md.
 
-Canonical workload: 80 requirements; 79 actionable, 47 complete (59%), 9 outstanding ongoing acceptance standards, 2 in development (KC-078/KC-080), 21 API/external, 1 retired. KC-059 remains opportunity-gated. KC-060/061 depend on KC-043; KC-074 depends on KC-039. Keep DEV-01 synchronized and do not repeat Command Center audits.
+Canonical workload: 80 requirements; 79 actionable, 49 complete (62%), 9 outstanding ongoing acceptance standards, 0 in development, 21 API/external, 1 retired. KC-059 remains opportunity-gated. KC-060/061 depend on KC-043; KC-074 depends on KC-039. Keep DEV-01 synchronized and do not repeat Command Center audits.
 ```
 
 ## Verification and resume point
@@ -98,7 +98,8 @@ Three DEV-02 Vite servers tied to inactive recovery copies were verified and sto
 - Preserve modified, unstaged `src/pages/RankedLeaderboard.tsx` as retired KC-028 recovery. Gear Preview and all unrelated worktrees remain untouched.
 
 
-## Current work — 2026-11-30
+## KC-078 / KC-080 release — 2026-11-30
 
-- KC-078: move Guild Feud from the top header into the Guilds page button while preserving its launcher and comparison routes.
-- KC-080: add Change guilds to comparison results; reopen the launcher with both selections, allow removing/replacing either side, and persist partial IDs across refresh. Production verification and deployment pending.
+- Deployed in `367ca83`; Build and Deploy run `46362536443` succeeded. Guild Feud now appears as a button on the Guilds page, not in the global header. Production search and comparison routes remain populated.
+- Change guilds reopened the pair #16 vs #4542. Removing #16 retained #4542; choosing #3936 produced `/guild/3936/feud/4542`; refreshing kept both selections. Production controls passed 1440/768/390px without overflow. Seven GraphQL responses were HTTP 200; four in-flight calls were cancelled by SPA navigation (`ERR_ABORTED`); no page errors.
+- The 9 outstanding requirements are ongoing acceptance/release standards, 21 are API/external and KC-059 remains opportunity-gated. No standalone feature work remains. `DALEN_API_REQUESTS.md` is the consolidated API report for Dalen.

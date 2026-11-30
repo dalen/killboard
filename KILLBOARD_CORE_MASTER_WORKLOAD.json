@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-30",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "9e59de9",
-    "primaryWorktreeHead": "9e59de9",
-    "primaryWorktreeState": "KC-078 navigation placement and KC-080 guild replacement flow are in development in the primary worktree after the verified release. Preserve modified retired src/pages/RankedLeaderboard.tsx and do not stage it."
+    "deployedMain": "367ca83",
+    "primaryWorktreeHead": "367ca83",
+    "primaryWorktreeState": "KC-078 Guild Feud navigation placement and KC-080 pair replacement are deployed and production-verified in 367ca83 (Build and Deploy 46362536443). The application matches this release. Preserve modified retired src/pages/RankedLeaderboard.tsx and do not stage it."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -1215,7 +1215,7 @@
       "id": "KC-078",
       "category": "Guild Feud",
       "priority": "P1",
-      "status": "In Development",
+      "status": "Verified and Complete",
       "title": "Make Guild Feud easy to find and start",
       "dependencies": [],
       "acceptanceCriteria": [
@@ -1223,8 +1223,8 @@
         "The Guilds entry opens the paired-guild launcher and existing comparison links continue to work.",
         "Guild Feud remains usable at desktop, tablet and phone widths without horizontal page overflow."
       ],
-      "evidence": "The user requested that Guild Feud be placed under Guilds instead of the global header. Local code moves the entry to the Guilds page button and removes the top-level header item; final release verification pending.",
-      "nextAction": "Release together with KC-080 and verify Guilds-page navigation and direct pair links in production."
+      "evidence": "Deployed to origin/main in 367ca83188e0d225502743acff73f5a757562b02; GitHub Actions Build and Deploy run 46362536443 succeeded. Production no longer shows Guild Feud in the global header; the Guild Feud button is present on /guilds. From /guild/16/feud/4542, Change guilds reopened the launcher with Kingsmen (#16) and The Goblin Workers Union (#4542) selected. Remove guild cleared #16, retained #4542, and left one search field; searching/selecting Goblin Workers Union (#3936) generated /guild/3936/feud/4542. Refresh retained both selected IDs. Change/compare controls rendered at 1440/768/390px without document overflow; no page errors. Seven GraphQL responses returned HTTP 200; four in-flight GraphQL requests were cancelled during SPA route transitions (ERR_ABORTED). Production screenshots: %TEMP%\\guild-feud-replacement-prod-results-desktop.png and %TEMP%\\guild-feud-replacement-prod-launcher-phone.png.",
+      "nextAction": "Keep Guild Feud under the Guilds page button; do not restore a global header item."
     },
     {
       "id": "KC-079",
@@ -1244,7 +1244,7 @@
       "id": "KC-080",
       "category": "Guild Feud",
       "priority": "P1",
-      "status": "In Development",
+      "status": "Verified and Complete",
       "title": "Replace one guild from a Guild Feud comparison",
       "dependencies": [],
       "acceptanceCriteria": [
@@ -1253,15 +1253,15 @@
         "The selected IDs stay in the launcher URL across refresh, and Compare head-to-head is shown only for two distinct selected guilds.",
         "The change flow works at desktop, tablet and phone widths without horizontal page overflow."
       ],
-      "evidence": "Local interaction checks started at /guild/16/feud/4542, reopened the launcher with both names selected, removed Guild 16 while retaining 4542, selected Guild 3936, and generated /guild/3936/feud/4542. Refresh restored the selected pair. Desktop/tablet/phone had no document overflow or page errors. Production verification pending.",
-      "nextAction": "Release with KC-078; verify the change and one-side removal flow on production at desktop/tablet/phone."
+      "evidence": "Deployed to origin/main in 367ca83188e0d225502743acff73f5a757562b02; GitHub Actions Build and Deploy run 46362536443 succeeded. Production no longer shows Guild Feud in the global header; the Guild Feud button is present on /guilds. From /guild/16/feud/4542, Change guilds reopened the launcher with Kingsmen (#16) and The Goblin Workers Union (#4542) selected. Remove guild cleared #16, retained #4542, and left one search field; searching/selecting Goblin Workers Union (#3936) generated /guild/3936/feud/4542. Refresh retained both selected IDs. Change/compare controls rendered at 1440/768/390px without document overflow; no page errors. Seven GraphQL responses returned HTTP 200; four in-flight GraphQL requests were cancelled during SPA route transitions (ERR_ABORTED). Production screenshots: %TEMP%\\guild-feud-replacement-prod-results-desktop.png and %TEMP%\\guild-feud-replacement-prod-launcher-phone.png.",
+      "nextAction": "Preserve the current-pair handoff and one-side removal flow in future launcher changes."
     }
   ],
   "workloadTotals": {
     "requirements": 80,
     "actionable": 79,
-    "verifiedComplete": 47,
-    "completionPercent": 59,
+    "verifiedComplete": 49,
+    "completionPercent": 62,
     "retiredOutOfScope": 1
   }
 }
