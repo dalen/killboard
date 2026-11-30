@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-30",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "367ca83",
-    "primaryWorktreeHead": "367ca83",
-    "primaryWorktreeState": "KC-078 Guild Feud navigation placement and KC-080 pair replacement are deployed and production-verified in 367ca83 (Build and Deploy 46362536443). The application matches this release. Preserve modified retired src/pages/RankedLeaderboard.tsx and do not stage it."
+    "deployedMain": "098a182",
+    "primaryWorktreeHead": "331828d",
+    "primaryWorktreeState": "Guild heraldry alignment fix merged/deployed in 098a182 (Build and Deploy 46444305750). Primary worktree C:\\Users\\Trevor\\.codex\\worktrees\\phase3-item-chapters-reset remains on codex/killboard-core-primary at 331828d, based on the older 829bfac checkpoint; origin/main advanced and the worktree preserves modified retired src/pages/RankedLeaderboard.tsx. Do not reset, stash or overwrite it. Recovery docs are being updated in C:\\Users\\Trevor\\.codex\\worktrees\\kc081-guild-heraldry on codex/kc082-guild-opponent-api, based on 098a182."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -691,7 +691,7 @@
         "Aggregates support bounded dates and supported realm/career/zone/scenario dimensions.",
         "Counts and time-series bins are server-computed over the complete matching dataset."
       ],
-      "evidence": "Accurate cross-dataset totals/time series require bounded aggregate support; page-wise sums are incomplete.",
+      "evidence": "Accurate cross-dataset totals/time series require bounded server aggregates; page-wise sums are incomplete. The existing Kills activity chart uses activeCharactersSeries: UTC hourly unique kill participants with order, destruction and total counts, optional career/realm, 31-day maximum, processed-hour lag. The chart only displays a rolling latest 30 days for its All time selection. The client derives longer-range daily values as the maximum hourly total within each date in the selected display timezone; this is not daily kill totals. See the Kills Activity chart contract in DALEN_API_REQUESTS.md. Other future consumers still require complete supported dimensions and sample/time coverage.",
       "nextAction": "Specify concrete aggregate shapes in upstream requests before UI work."
     },
     {
@@ -1255,12 +1255,43 @@
       ],
       "evidence": "Deployed to origin/main in 367ca83188e0d225502743acff73f5a757562b02; GitHub Actions Build and Deploy run 46362536443 succeeded. Production no longer shows Guild Feud in the global header; the Guild Feud button is present on /guilds. From /guild/16/feud/4542, Change guilds reopened the launcher with Kingsmen (#16) and The Goblin Workers Union (#4542) selected. Remove guild cleared #16, retained #4542, and left one search field; searching/selecting Goblin Workers Union (#3936) generated /guild/3936/feud/4542. Refresh retained both selected IDs. Change/compare controls rendered at 1440/768/390px without document overflow; no page errors. Seven GraphQL responses returned HTTP 200; four in-flight GraphQL requests were cancelled during SPA route transitions (ERR_ABORTED). Production screenshots: %TEMP%\\guild-feud-replacement-prod-results-desktop.png and %TEMP%\\guild-feud-replacement-prod-launcher-phone.png.",
       "nextAction": "Preserve the current-pair handoff and one-side removal flow in future launcher changes."
+    },
+    {
+      "id": "KC-081",
+      "category": "Guild Feud",
+      "priority": "P1",
+      "status": "Verified and Complete",
+      "title": "Keep guild heraldry aligned with the guild name",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "When either or both Guild Feud About sections are expanded, each guild emblem stays alongside the guild name at the top of its card.",
+        "Desktop, tablet and phone layouts remain legible and do not overflow."
+      ],
+      "evidence": "The shared frame align-items:center overrode the expanded guild card grid and centered the emblem in the taller description row. Added align-items:start to .guild-profile-card.warhammer-identity-frame. Local populated Playwright at 1440/768/390px, with both About sections expanded, confirmed emblem/title y-coordinates match on both cards and no document overflow or page errors. Merged in 098a182fbb38f895e867714ba620a47220d327c6; Build and Deploy run 46444305750 passed. Production ordinary-browser desktop/tablet/phone checks used the live Guild Feud route with no stylesheet injection or response interception. The published stylesheet /assets/index-q48VlmuU.css returned HTTP 200 in each viewport. With both About sections expanded, both guild emblem/title y-coordinates matched at 1440/768/390px; no horizontal overflow, page errors or failed requests. Screenshots: %TEMP%\\guild-feud-heraldry-normal-prod-desktop.png, %TEMP%\\guild-feud-heraldry-normal-prod-tablet.png, %TEMP%\\guild-feud-heraldry-normal-prod-phone.png. The earlier stale CSS 404 is resolved for this verified production path. Added src/components/guild/GuildInfo.test.ts; the full npm test passed with 45 tests across 7 files, TypeScript, Vite build and Oxlint.",
+      "nextAction": "Keep the identity-card alignment override when changing shared guild frames; no further KC-081 work remains."
+    },
+    {
+      "id": "KC-082",
+      "category": "Guild Feud",
+      "priority": "P2",
+      "status": "API / External Dependency",
+      "title": "Show the top three guild opponents for the selected period",
+      "dependencies": [
+        "KC-043"
+      ],
+      "acceptanceCriteria": [
+        "For each compared guild, show its three guilds with the most recorded kills by it and the three guilds responsible for the most recorded kills against it within the selected Guild Feud period.",
+        "Ranking uses complete server-side grouped results for the exact selected time bounds and a documented killer/victim guild attribution rule.",
+        "Each result identifies the opponent guild and exact count; empty or incomplete coverage is stated rather than estimated from the loaded kill page."
+      ],
+      "evidence": "The live production Query schema has kills filtered by killerGuildId, victimGuildId and time, but no grouped guild-opponent aggregate. Computing rankings from paginated kill rows would not guarantee complete results or scale to arbitrary date windows. No corresponding development GraphQL schema was reachable through configured tools on 2026-11-30. This user-requested ranking is separate from Dalen’s newly merged WebAPI enhancements.",
+      "nextAction": "Request an efficient complete time-bounded aggregate grouped by opposing guild and direction, returning guild ID/name/realm, exact kill count and coverage. Implement only after the API contract is available."
     }
   ],
   "workloadTotals": {
-    "requirements": 80,
-    "actionable": 79,
-    "verifiedComplete": 49,
+    "requirements": 82,
+    "actionable": 81,
+    "verifiedComplete": 50,
     "completionPercent": 62,
     "retiredOutOfScope": 1
   }

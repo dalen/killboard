@@ -2,6 +2,10 @@
 
 Reviewed 2026-11-26 against the 38 open Dependabot alerts reported for `dalen/killboard`, the repository lockfile, npm's current advisory database, package paths, and the app source. The original 38 alerts covered 18 package families: 1 critical, 19 high, 16 moderate, and 2 low. Severity below is the highest severity among that package's alerts.
 
+## Superseding update — 2026-11-30
+
+The historical #1075 assessment below predates the merged upstream testing work. PR #1090 added Vitest 5 and the repository's Testing Library dependencies, with the suite integrated into `npm test`; PR #1089 refreshed generated GraphQL types, and #1088 upgraded React Router. Current package versions and release test requirements are maintained in `AGENTS.md`. The former statement that Testing Library remained unnecessary is superseded; retain the historical assessment as dated evidence.
+
 ## Current reconciliation — 2026-11-27
 
 GitHub Dependabot now reports 1 open alert, down from 38. Alert #175 is the only remaining record: Moderate, Development, Transitive, for `minimatch` potential denial of service via globparts amplification. No dependency files were changed for this reconciliation. The local lockfile still resolves the same documented path and semver conflict below; `npm audit --omit=dev` currently reports zero production vulnerabilities. This reconciliation is complete; retain #175 as a development-tooling maintenance item.

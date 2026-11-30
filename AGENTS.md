@@ -34,6 +34,14 @@
 - Include phone and tablet viewport checks in the implementation task for responsive UI work.
 - Follow the user's standing release authorization for routine small batches. A current instruction that explicitly withholds deployment authorization, a material scope change, or a safety blocker takes precedence.
 
+## Automated testing and upstream baseline
+
+- Use the repository's Vitest and Testing Library setup. Add focused unit tests for new logic and regression tests for reproducible defects; keep existing tests when changing their associated behavior. Never remove, weaken, skip or bypass tests to obtain a passing build.
+- Run the complete `npm test` script before each release candidate and record its result in `RELEASE_SUMMARY.md` and the release verification record. It runs TypeScript, `vitest run`, the Vite production build and type-aware Oxlint.
+- Add coverage where applicable for filter/reset behavior, date ranges and time calculations, pagination/sorting, Guild Feud calculations, equipment statistics/set bonuses, dungeon/instance classification, API response/missing-data handling, and navigation/URL persistence.
+- Automated tests supplement rendered browser verification; they do not replace populated desktop, tablet and phone checks or normal-browser production verification when a release requires it.
+- Preserve merged upstream PRs #1084–#1092, including zero spacing between Warhammer-style tabs, daily peak-hour chart information, Vitest/Testing Library, refreshed generated GraphQL types, React Router 8 and dependency updates. Do not restore older styling/dependencies or stale generated types while releasing unrelated work.
+
 ## Small, frequent releases
 
 - Prepare a release after one substantial feature or two to three related smaller improvements.
