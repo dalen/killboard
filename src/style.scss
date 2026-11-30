@@ -1256,6 +1256,10 @@ $tooltip-item-bonus: rgb(255, 255, 0);
     flex-direction: column;
   }
 
+  .instance-list-search-actions > button {
+    align-self: flex-start;
+  }
+
   .instance-list-runs-link {
     align-self: flex-end;
   }

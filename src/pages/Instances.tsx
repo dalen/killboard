@@ -10,6 +10,7 @@ import type {
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
 import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import { type ReactElement, useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { getInstanceRunFamily } from '@/components/instance_run/instanceRunFamilies';
@@ -226,13 +227,13 @@ export const Instances = (): ReactElement => {
         </ul>
       </nav>
 
-      <div className="card mb-5">
-        <div className="card-content">
+      <WarhammerPanel
+        heading={t('pages:home.showInstances')}
+        headingLevel="h1"
+        className="instance-list-filter-panel mb-4"
+      >
           <div className="columns is-vcentered is-variable is-5">
             <div className="column is-4">
-              <h1 className="is-size-3 is-family-secondary has-text-info mb-2">
-                {t('pages:home.showInstances')}
-              </h1>
               <p className="has-text-grey-light">
                 {t('pages:instances.description')}
               </p>
@@ -277,9 +278,9 @@ export const Instances = (): ReactElement => {
               </div>
             </div>
           </div>
-        </div>
-      </div>
+      </WarhammerPanel>
 
+      <WarhammerPanel className="instance-list-results-panel">
       <div className="table-container">
         <table
           className={clsx(
@@ -450,6 +451,7 @@ export const Instances = (): ReactElement => {
         onPerPageChange={setPerPage}
         refetch={refetch}
       />
+      </WarhammerPanel>
     </div>
   );
 };
