@@ -8,6 +8,7 @@ import type { AnimationAction, AnimationClip, Object3D, Texture } from "three";
 import {
   AnimationMixer,
   Bone,
+  Color,
   Mesh,
   MeshPhongMaterial,
   Skeleton,
@@ -369,6 +370,7 @@ const WornModel = ({
   piece,
   figureTextures,
   playerBaseHost = false,
+  variantRequests = [],
 }: {
   npc: Object3D;
   coverage: Coverage;
@@ -378,10 +380,11 @@ const WornModel = ({
   piece: WornPiece;
   figureTextures?: DyedTextures;
   playerBaseHost?: boolean;
+  variantRequests?: readonly number[];
 }) => {
   const { scene } = useGLTF(figurePartUrl(piece.part, piece.body));
   // The painted skins have its dyes already
-  const ownTextures = useDyedTextures(piece.part, piece.figure, painted ? undefined : piece.dyes);
+  const ownTextures = useDyedTextures(piece.part, piece.figure, painted ? undefined : piece.dyes, variantRequests);
   const dyed = figureTextures ?? ownTextures;
   const meshes = useMemo(() => {
     const bones = new Map<string, Bone>();
@@ -432,7 +435,7 @@ const WornModel = ({
       }
     }
     return skinned;
-  }, [npc, skins, painted, scene, piece.locations, layer, dyed, figureTextures, playerBaseHost]);
+  }, [npc, skins, painted, scene, piece.locations, layer, dyed, figureTextures, playerBaseHost, variantRequests]);
   useEffect(() => {
     npc.add(...meshes);
     const uncover = coverage.cover(
@@ -461,9 +464,12 @@ const NpcModel = ({
   traitLocations,
   figure,
   wornFigure,
+  variantRequests = [],
+  skinPaletteTints,
   playerBaseHost,
   speed,
   onMotionError,
+  onAppearancePartError,
 }: {
   modelUrl: string;
   motion: string | null;
@@ -482,20 +488,42 @@ const NpcModel = ({
    * decals of them all are painted on the skin every mesh shows
    */
   wornFigure?: WornFigure;
+  variantRequests?: readonly number[];
+  skinPaletteTints?: TraitLook['skinPaletteTints'];
   /** A player base FigurePart already has its skin texture; creator decals overlay it. */
   playerBaseHost: boolean;
   /** How fast the animation plays, 1 = as in the game */
   speed: number;
   onMotionError: (error: unknown) => void;
+  onAppearancePartError?: (part: string, body: string) => void;
 }) => {
   const npc = useGLTF(modelUrl);
   // The loader caches the scene, and a skinned scene needs a deep copy to be shown twice
-  const scene = useMemo(() => withGameMaterials(cloneSkinned(npc.scene)), [npc.scene]);
+  const scene = useMemo(() => {
+    const figure = withGameMaterials(cloneSkinned(npc.scene));
+    if (playerBaseHost && skinPaletteTints) {
+      figure.traverse((child) => {
+        if (!(child instanceof Mesh)) return;
+        const tintMaterials = (material: MeshPhongMaterial) => {
+          const atlas = /^skin_\d+$/.test(material.name) ? material.name : undefined;
+          const tint = atlas ? skinPaletteTints[atlas] : undefined;
+          if (!tint) return material;
+          const copy = material.clone();
+          copy.color.multiply(new Color().setRGB(tint[0], tint[1], tint[2]));
+          return copy;
+        };
+        child.material = Array.isArray(child.material)
+          ? child.material.map((material) => material instanceof MeshPhongMaterial ? tintMaterials(material) : material)
+          : child.material instanceof MeshPhongMaterial ? tintMaterials(child.material) : child.material;
+      });
+    }
+    return figure;
+  }, [npc.scene, playerBaseHost, skinPaletteTints]);
   const mixer = useMemo(() => new AnimationMixer(scene), [scene]);
   const activeHeldMotionRef = useRef<ActiveHeldMotion | null>(null);
   // Until the figure's textures are made the model shows its own, the art's default colours
-  const figureTextures = useFigureTextures(figure?.uses, figure?.body);
-  const wornTextures = usePartTextures(wornFigure?.uses, wornFigure?.body);
+  const figureTextures = useFigureTextures(figure?.uses, figure?.body, variantRequests);
+  const wornTextures = usePartTextures(wornFigure?.uses, wornFigure?.body, variantRequests);
   // Read before any of the meshes' textures are replaced
   const ownSkins = useMemo(() => skinTextures(scene), [scene]);
   const skins = useMemo(() => {
@@ -621,7 +649,7 @@ const NpcModel = ({
       <primitive object={scene} />
       <TraitLocations coverage={coverage} locations={traitLocations} />
       {traitParts.map((piece) => (
-        <ErrorBoundary key={`${piece.part}:${piece.locations?.join(",")}`} fallback={null}>
+        <ErrorBoundary key={`${piece.part}:${piece.locations?.join(",")}`} fallback={null} onError={() => onAppearancePartError?.(piece.part, piece.body)}>
           <Suspense fallback={null}>
             <WornModel
               npc={scene}
@@ -632,6 +660,7 @@ const NpcModel = ({
               piece={piece}
               figureTextures={figureTextures}
               playerBaseHost={playerBaseHost}
+              variantRequests={variantRequests}
             />
           </Suspense>
         </ErrorBoundary>
@@ -647,6 +676,7 @@ const NpcModel = ({
               skins={skins}
               painted={painted}
               piece={piece}
+              variantRequests={variantRequests}
             />
           </Suspense>
         </ErrorBoundary>
@@ -730,6 +760,7 @@ const NpcViewer = ({
   onCanvasReady,
   fitRef,
   fitKey,
+  onAppearancePartError,
 }: {
   creatureModelId?: number;
   /** A source-mapped player base FigurePart; bypasses NPC body geometry. */
@@ -755,6 +786,7 @@ const NpcViewer = ({
   onCanvasReady?: (canvas: HTMLCanvasElement) => void;
   fitRef?: MutableRefObject<(() => void) | null>;
   fitKey?: string;
+  onAppearancePartError?: (part: string, body: string) => void;
 }) => {
   const index = useNpcIndex();
   const figures = useFiguresIndex();
@@ -850,7 +882,7 @@ const NpcViewer = ({
             <directionalLight position={[-5, 4, -6]} intensity={1.5} />
             <Suspense fallback={null}>
       <Bounds fit clip observe margin={1.2}>
-                <NpcModel modelUrl={modelUrl} motion={requestedMotion} heldItems={heldItems} heldMotionRows={heldMotionRows} weaponScale={weaponScale} worn={worn.pieces} traitParts={traits.pieces} traitLocations={traits.locations} figure={traits.figure} wornFigure={worn.figure} playerBaseHost={playerBaseBody != null} speed={viewerSpeed} onMotionError={(error) => setMotionError(String(error))} />
+                <NpcModel modelUrl={modelUrl} motion={requestedMotion} heldItems={heldItems} heldMotionRows={heldMotionRows} weaponScale={weaponScale} worn={worn.pieces} traitParts={traits.pieces} traitLocations={traits.locations} figure={traits.figure} wornFigure={worn.figure} variantRequests={look?.variantRequests} skinPaletteTints={look?.skinPaletteTints} playerBaseHost={playerBaseBody != null} speed={viewerSpeed} onMotionError={(error) => setMotionError(String(error))} onAppearancePartError={onAppearancePartError} />
                 <FitCurrentCharacter fitRef={fitRef} fitKey={fitKey} />
               </Bounds>
             </Suspense>

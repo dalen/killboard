@@ -334,8 +334,12 @@ const loadFigureTextures = async (
   dataProvider: WartoolRecordProvider,
   uses: PartUse[],
   body: FigureBody,
+  variantRequests: readonly number[] = [],
 ): Promise<DyedTextures> => {
-  const variants = resolveFigureVariantMask(uses.map((use) => use.part.requestedVariants));
+  const variants = resolveFigureVariantMask([
+    ...uses.map((use) => use.part.requestedVariants),
+    ...variantRequests,
+  ]);
   const decals = uses.flatMap((use) =>
     use.part.decals
       .filter((decal) => figurePartAllowsVariants(decal.variants, variants))
@@ -430,17 +434,18 @@ export const useDyedTextures = (
   part: string,
   body: FigureBody | undefined,
   dyes: PartDyes | undefined,
+  variantRequests: readonly number[] = [],
 ) => {
   const dataProvider = useWartoolDataProvider();
   const enabled =
     body != null && dyes != null && (hasStrength(dyes.diffuse) || hasStrength(dyes.specular));
   const { data } = useQuery({
-    queryKey: ["figurePartDyes", part, body, dyes],
+    queryKey: ["figurePartDyes", part, body, dyes, variantRequests],
     queryFn: async () => {
       const figurePart = await loadFigurePart(dataProvider, part);
       return figurePart == null
         ? new Map()
-        : loadFigureTextures(dataProvider, [{ part: figurePart, dyes: dyes! }], body!);
+        : loadFigureTextures(dataProvider, [{ part: figurePart, dyes: dyes! }], body!, variantRequests);
     },
     enabled,
     staleTime: Infinity,
@@ -458,11 +463,12 @@ const ownDyes: PartDyes = { diffuse: [0, 0, 0, 0, 0, 0, 0, 0], specular: [0, 0, 
 export const usePartTextures = (
   uses: { part: string; dyes?: PartDyes }[] | undefined,
   body: FigureBody | undefined,
+  variantRequests: readonly number[] = [],
 ) => {
   const dataProvider = useWartoolDataProvider();
   const enabled = uses != null && body != null && uses.length > 0;
   const { data } = useQuery({
-    queryKey: ["partTextures", uses, body],
+    queryKey: ["partTextures", uses, body, variantRequests],
     queryFn: async () => {
       const parts = await Promise.all(uses!.map((use) => loadFigurePart(dataProvider, use.part)));
       return loadFigureTextures(
@@ -472,6 +478,7 @@ export const usePartTextures = (
           return part == null ? [] : [{ part, dyes: use.dyes ?? ownDyes }];
         }),
         body!,
+        variantRequests,
       );
     },
     enabled,
@@ -487,11 +494,12 @@ export const usePartTextures = (
 export const useFigureTextures = (
   uses: { figurePart: number; dyes: PartDyes }[] | undefined,
   body: FigureBody | undefined,
+  variantRequests: readonly number[] = [],
 ) => {
   const dataProvider = useWartoolDataProvider();
   const enabled = uses != null && body != null && uses.length > 0;
   const { data } = useQuery({
-    queryKey: ["figureTextures", uses, body],
+    queryKey: ["figureTextures", uses, body, variantRequests],
     queryFn: async () => {
       const { data: parts } = await dataProvider.getMany<FigurePart & { id: number }>(
         "figleaffigureparts",
@@ -507,6 +515,7 @@ export const useFigureTextures = (
           return part == null ? [] : [{ part, dyes: use.dyes }];
         }),
         body!,
+        variantRequests,
       );
     },
     enabled,

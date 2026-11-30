@@ -118,6 +118,8 @@ withGearPreviewBrowser(async (browser) => {
   await canvas.screenshot({ path: screenshot });
   const loadedPlayerModels = playerModelResponses.filter((entry) => entry.status === 200);
   const loadedRemainingFigureParts = figureResponses.filter((entry) => entry.status === 200);
+  const loadedPlayerBaseBodies = loadedRemainingFigureParts.filter((entry) => /\/art\/figures\/base_body_01\/dwm\.glb(?:\?|$)/i.test(entry.url));
+  const renderer = await page.locator('.gear-preview__scene-viewport').getAttribute('data-renderer');
   const unexpectedFigureFailures = figureResponses.filter((entry) => entry.status >= 400 && !missingAssetPattern.test(entry.url));
   const missingChoiceCountAfterFailure = await missingChoice.count();
   const result = {
@@ -128,7 +130,9 @@ withGearPreviewBrowser(async (browser) => {
     missingResponse: { status: missingResponse.status(), url: missingResponse.url() },
     selectionAfterFailure: selectionAfterFailure?.trim(),
     selectionRecoverableAs: availableHairLabel,
+    renderer,
     loadedPlayerModels,
+    loadedPlayerBaseBodies,
     loadedRemainingFigureParts,
     mountedCharacter,
     unexpectedFigureFailures,
@@ -141,7 +145,7 @@ withGearPreviewBrowser(async (browser) => {
   if (result.career !== career || result.gender !== gender || result.artId !== artId
     || missingResponse.status() !== 404 || missingChoiceCountAfterFailure !== 0
     || selectionAfterFailure?.trim() === missingHairLabel || !(await fallbackChoice.getAttribute('aria-pressed') === 'true')
-    || loadedPlayerModels.length === 0 || loadedRemainingFigureParts.length === 0
+    || renderer !== 'wartool' || (loadedPlayerModels.length === 0 && loadedPlayerBaseBodies.length === 0) || loadedRemainingFigureParts.length === 0
     || !mountedCharacter.available || mountedCharacter.visibleCharacterPixels === 0
     || unexpectedFigureFailures.length || result.unexpectedPageErrors.length) {
     throw new Error('Slayer missing-hair fallback failed or destabilized the remaining character render.');
