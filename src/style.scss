@@ -1004,10 +1004,6 @@ $tooltip-item-bonus: rgb(255, 255, 0);
   pointer-events: none;
 }
 
-.kill-activity-tooltip--above {
-  transform: translateY(-100%);
-}
-
 .kill-activity-tooltip strong {
   color: $text-strong;
 }

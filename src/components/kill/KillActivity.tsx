@@ -17,6 +17,7 @@ import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { useSearchParams } from 'react-router';
 import { type KillTimeZoneMode, formatKillTime } from './killTime';
 import { getActivityChartPoints, isDailyPeakRange } from './killActivityData';
+import { getClampedActivityTooltipTop } from './killActivityTooltip';
 
 const ACTIVE_CHARACTERS_SERIES = gql`
   query GetActiveCharactersSeries(
@@ -110,11 +111,13 @@ export const KillActivity = ({
   const timeZoneMode: KillTimeZoneMode =
     search.get('timeZone') === 'local' ? 'local' : 'altdorf';
   const chartRef = React.useRef<SVGSVGElement>(null);
+  const panelRef = React.useRef<HTMLElement>(null);
+  const chartWrapRef = React.useRef<HTMLDivElement>(null);
+  const tooltipRef = React.useRef<HTMLDivElement>(null);
   const [hoveredPoint, setHoveredPoint] = React.useState<{
     index: number;
     left: number;
     top: number;
-    above: boolean;
   } | null>(null);
   const isCompact = width <= 480;
   const svgWidth = isCompact ? 360 : 720;
@@ -151,6 +154,37 @@ export const KillActivity = ({
   const { loading, error, data } = useQuery<Query>(ACTIVE_CHARACTERS_SERIES, {
     variables,
   });
+
+  React.useLayoutEffect(() => {
+    if (!hoveredPoint) {
+      return;
+    }
+
+    const panel = panelRef.current;
+    const chartWrap = chartWrapRef.current;
+    const tooltip = tooltipRef.current;
+    if (!panel || !chartWrap || !tooltip) {
+      return;
+    }
+
+    const panelBounds = panel.getBoundingClientRect();
+    const wrapBounds = chartWrap.getBoundingClientRect();
+    const top = getClampedActivityTooltipTop(
+      hoveredPoint.top,
+      panelBounds.top,
+      panelBounds.bottom,
+      wrapBounds.top,
+      tooltip.getBoundingClientRect().height,
+    );
+
+    if (Math.abs(top - hoveredPoint.top) > 0.5) {
+      setHoveredPoint((current) =>
+        current && current.index === hoveredPoint.index
+          ? { ...current, top }
+          : current,
+      );
+    }
+  }, [hoveredPoint, width]);
 
   const activityPoints = data?.activeCharactersSeries ?? [];
   const rangeMilliseconds =
@@ -269,6 +303,7 @@ export const KillActivity = ({
   const labelIndexes = [
     ...new Set([0, Math.floor((points.length - 1) / 2), points.length - 1]),
   ];
+
   const showPointTooltip = (index: number, value: number): void => {
     const chart = chartRef.current;
     if (!chart) {
@@ -279,21 +314,19 @@ export const KillActivity = ({
     const pointX = (x(index) / svgWidth) * bounds.width;
     const pointY = (y(value) / svgHeight) * bounds.height;
     const tooltipWidth = Math.min(220, bounds.width - 12);
-    const above = pointY >= bounds.height * 0.45;
-
     setHoveredPoint({
       index,
       left: Math.max(
         6,
         Math.min(pointX - tooltipWidth / 2, bounds.width - tooltipWidth - 6),
       ),
-      top: above ? pointY - 10 : pointY + 12,
-      above,
+      top: pointY + 12,
     });
   };
 
   return (
     <section
+      ref={panelRef}
       className="warhammer-window-panel kill-activity-panel mb-3"
       aria-labelledby="kill-activity-title"
     >
@@ -315,7 +348,7 @@ export const KillActivity = ({
         <span className="kill-activity-legend-destruction" />
         {t('components:killActivity.destruction')}
       </div>
-      <div className="kill-activity-chart-wrap">
+      <div ref={chartWrapRef} className="kill-activity-chart-wrap">
         <svg
           ref={chartRef}
           className="kill-activity-chart"
@@ -426,7 +459,8 @@ export const KillActivity = ({
         </svg>
         {hoveredPoint && points[hoveredPoint.index] && (
           <div
-            className={`kill-activity-tooltip${hoveredPoint.above ? ' kill-activity-tooltip--above' : ''}`}
+            ref={tooltipRef}
+            className="kill-activity-tooltip"
             style={{ left: hoveredPoint.left, top: hoveredPoint.top }}
             role="status"
           >
