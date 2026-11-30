@@ -1,3 +1,14 @@
+# Deployed release — Instance Directory Warhammer panels — 2026-11-30
+
+Deployed to Dalen `main` in commit `394f3eb673a8ab49dd982ec443a0537ece430b3e` (`style: frame instance directory panels`). GitHub Actions Build and Deploy run [46340641990](https://github.com/dalen/killboard/actions/runs/46340641990) succeeded.
+
+- The Instances search filter and populated result table now use the shared WarhammerPanel. Search, Reset Filters, grouped instance sections, run/statistics links and pagination remain intact. The Reset Filters control stays compact on phone layouts.
+- The exact candidate passed `npm test` (TypeScript, Vite build and Oxlint; existing Sass/Oxlint/chunk-size warnings only) and `git diff --check`. Local desktop/tablet/phone verification showed 12 populated entries, no page overflow, page errors or failed requests. Gunbad search returned one row; Reset Filters restored 12 rows, cleared the URL and disabled itself.
+- Production cache-busted desktop/phone verification showed both framed panels and 12 populated entries. Gunbad filtering and immediate reset passed; no page overflow, browser errors or failed requests.
+- Screenshots: `%TEMP%\kc032-instance-directory-desktop-final.png`, `kc032-instance-directory-tablet-final.png`, `kc032-instance-directory-phone-final.png`, and production desktop/phone counterparts.
+
+---
+
 # Deployed release — Guild Register Warhammer panels — 2026-11-30
 
 Deployed to Dalen `main` in commit `37bc63886c1cbf234969ecbbfbf03637ce72cfee` (`style: frame guild register panels`). GitHub Actions Build and Deploy run [46339318569](https://github.com/dalen/killboard/actions/runs/46339318569) succeeded.
