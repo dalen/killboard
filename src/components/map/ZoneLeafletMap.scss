@@ -6,7 +6,8 @@
   z-index: 1;
 
   .leaflet-popup-content {
-    margin: 0.6rem 0.8rem;
+    // The right margin leaves room for the close button.
+    margin: 0.6rem 1.5rem 0.6rem 0.8rem;
     font-size: 0.85rem;
     line-height: 1.4;
   }
@@ -18,8 +19,28 @@
     box-shadow: 0 3px 14px rgb(0 0 0 / 60%);
   }
 
+  // Leaflet places the close button in a popup's top right corner only inside
+  // .leaflet-container; popups in OUTSIDE_POPUP_PANE are outside it.
   a.leaflet-popup-close-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
     color: #bbb;
+    font:
+      16px/24px Tahoma,
+      Verdana,
+      sans-serif;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      color: #fff;
+    }
   }
 }
 
