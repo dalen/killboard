@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "project": "Killboard Core",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-11-29",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "37bc63886c1cbf234969ecbbfbf03637ce72cfee",
-    "primaryWorktreeHead": "37bc63886c1cbf234969ecbbfbf03637ce72cfee",
-    "primaryWorktreeState": "KC-032 Guild Register panels deployed at 37bc63886c1cbf234969ecbbfbf03637ce72cfee; Build and Deploy 46339318569 succeeded. Production showed 25 populated rows in two framed panels at desktop and phone widths, without page errors or failed requests. Local filter/reset, pagination and desktop/tablet/phone checks passed. Resume KC-032 with the next related route family; the Encounter boss-count discussion remains closed. Preserve Gear Preview and unrelated worktree changes."
+    "deployedMain": "e9895ce",
+    "primaryWorktreeHead": "e9895ce",
+    "primaryWorktreeState": "Guild Feud custom date-filter regression is fixed and production-verified in e9895ce; run 46353730736 succeeded. No standalone feature is presently actionable: KC-059 is gated on a verified player need; 8 remaining items are ongoing acceptance/release standards; 21 requirements depend on Dalen/API capabilities. Recovery documentation is committed separately from application changes; retired RankedLeaderboard.tsx remains modified and unstaged."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -524,7 +524,7 @@
       "id": "KC-032",
       "category": "Warhammer design system",
       "priority": "P2",
-      "status": "In Development",
+      "status": "Verified and Complete",
       "title": "Roll approved panel styling across related Killboard routes",
       "dependencies": [
         "KC-031"
@@ -533,8 +533,8 @@
         "Adopt the shared panel in small page-family releases.",
         "Existing data tables, links, filters, navigation and item art remain unchanged."
       ],
-      "evidence": "KC-030/031 Scenario reference and reusable WarhammerPanel are deployed. The first KC-032 page-family batch framed ScenarioList outcomes and results/pagination across public, character and guild routes in de3516f2cf0f6bbb843d2ddd1499e9dec30714ea; populated desktop/tablet/phone checks passed, tier URL state and Reset Filters passed, npm test passed, and Build and Deploy run 46310127995 succeeded. The second family, deployed in 4ea0fbef4d66b802e3257edc51628d551254582b (Build and Deploy run 46311339386), frames the populated Skirmish summary, top guilds/players, leader panels, heatmap and scoreboard. Production match 42ad911a-ef39-4817-9075-3eea1fb3ad52 rendered 9 framed panels and 25 scoreboard rows at 1440/768/390px, with no page errors, failed requests or document overflow; Kills/Scoreboard navigation passed. npm test passed before release. A cache-disabled fresh browser loaded the deployed bundle after a stale initial deep-route response. The next local family candidate applies WarhammerPanel and shared Warhammer tab styling to the Instance Hub header/navigation. Populated local Gunbad (#60) showed 10 runs; Runs, Characters and Leaderboards each loaded their existing populated view and updated URL tab state. Desktop/tablet/phone at 1440/768/390px had no overflow, page errors or failed requests. npm test passed; screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md. The third family, deployed in bd3bec80c81a467796ed1d0fa50842553f28a8a4 (Build and Deploy run 46312126154), applies the shared framed panel and navigation to the Instance Hub. Cache-disabled production verification on Gunbad (#60) showed the framed title, 10 populated Runs rows, all three working URL-backed tabs, and desktop/tablet/phone layouts without errors, failed requests or overflow. The fourth family, deployed in 71b1c293a52b74c62d1788e1abbd31e51ba90599 (Build and Deploy run 46315971484), frames Guild Feud's populated recent-kill list. Goblin Workers Union (#3936) versus Kingsmen (#16) showed 10 desktop rows and 10 mobile cards; production desktop/tablet/phone layouts had no page errors, failed requests or document overflow, and local period filtering and immediate reset remained correct. The next page-family candidate applies the shared WarhammerPanel to the populated Instance Encounter detail summary and scoreboard, with responsive metric grouping; the Instance Runs list labels its completed kill total \u201cBosses killed.\u201d Populated local data checks verified 11 recorded kills out of 20 in the linked Bastion Stair grouping, retained the two recorded wipes, and omitted bosses with no kill or attempt. Instance Encounter and Instance Runs rendered at desktop/tablet/phone (1440/768/390px) without overflow, page errors or failed requests. npm test and git diff --check passed. Release and production verification are pending. Instance Encounter detail and the Instance Runs \u201cBosses killed\u201d label deployed in 0f69d2952f55719b29b7321a5da6b437a68d9d27 (Build and Deploy 46333201524). Production /instance-run/45c697cd-a8f2-4b17-b504-8c36bb59747c/774513 rendered the shared framed Borzhar Rageborn summary and six populated scoreboard rows; local desktop/tablet/phone checks and npm test passed. Other related route families remain for later small releases. Guild Register is the next route family, deployed in 37bc63886c1cbf234969ecbbfbf03637ce72cfee (Build and Deploy 46339318569). Its search/realm/level filters, sort, links, 25-row default and pagination are preserved inside two shared WarhammerPanels. Local functional checks and desktop/tablet/phone renders passed; 25 populated rows, one Kingsmen result, immediate reset and pagination were verified without errors or document overflow. Production cache-busted desktop/phone renders show 25 rows and both panels with no page errors, failed requests or overflow. The initial unversioned production request served the established 404 SPA fallback; the cache-busted route rendered the current bundle. Screenshots and details are in RELEASE_SUMMARY.md. Instance Directory panels deployed in 394f3eb673a8ab49dd982ec443a0537ece430b3e (Build and Deploy 46340641990). Exact candidate passed npm test (TypeScript, Vite build and Oxlint completed; existing Sass/Oxlint/chunk-size warnings remain) and git diff --check. Populated local desktop/tablet/phone checks showed 12 top-level entries, both shared panels, no page overflow, page errors or failed requests. Gunbad search returned one row; Reset Filters restored all 12 rows and disabled itself. Production cache-busted desktop/phone verification confirmed both shared frames, 12 entries, successful search/reset and no page overflow, errors or failed requests. The approved Encounter boss-count behavior was not retested. Screenshots: %TEMP%\\kc032-instance-directory-desktop-final.png, kc032-instance-directory-tablet-final.png, kc032-instance-directory-phone-final.png, and production desktop/phone counterparts.",
-      "nextAction": "Continue KC-032 with the Guild Members list and Career Composition panel family. Preserve member counts, career composition, filters, sorting, guild ranks, links and pagination; verify populated desktop/tablet/phone layouts. Do not revisit accepted route families without regression evidence."
+      "evidence": "All accepted WarhammerPanel rollout batches are deployed: public/character/guild Scenario lists, Skirmish detail, Instance Hub, Guild Feud, Encounter detail and Instance Runs label, Guild Register, Instance Directory, Guild Members, Guild Overview, Guild Kills/Deaths and Guild Skirmishes. This covers 11 family batches across 14 routes, including every Guild profile tab. The Guild Members, Guild Overview and Guild activity releases were production-verified with populated data and responsive desktop/tablet/phone layouts, with existing filters, links, pagination and navigation intact and no overflow, page errors or failed requests. See RELEASE_SUMMARY.md for each commit and workflow.",
+      "nextAction": "Preserve the verified panel rollout. Apply the shared panels to future routes only when that page-family work is approved."
     },
     {
       "id": "KC-033",
@@ -736,7 +736,7 @@
         "Use the supported guild-pair filter with explicit date bounds and accurate totals.",
         "Player-facing copy describes recorded kills, not campaign wins."
       ],
-      "evidence": "Custom local-date bounds are URL-backed and shared by summary counts and Guild Feud rows. Local populated Playwright verified the inclusive 2026-11-20 through 2026-11-27 range as gte 2026-11-20T05:00:00.000Z and lt 2026-11-28T05:00:00.000Z; reset removed filter/cursor parameters while retaining unrelated query context. Desktop/tablet/phone layouts passed without overflow, page errors or failed requests. Deployed in a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b; Build and Deploy run 46335196418 succeeded. Production #3936 vs #16 returned 25 rows and 483/332 directional kills (difference 151) for the selected range; reset restored Last 30 days. Production desktop/phone checks had no errors or failed requests.",
+      "evidence": "Custom local-date bounds are URL-backed and shared by summary counts and Guild Feud rows. Local populated Playwright verified the inclusive 2026-11-20 through 2026-11-27 range as gte 2026-11-20T05:00:00.000Z and lt 2026-11-28T05:00:00.000Z; reset removed filter/cursor parameters while retaining unrelated query context. Desktop/tablet/phone layouts passed without overflow, page errors or failed requests. Deployed in a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b; Build and Deploy run 46335196418 succeeded. Production #3936 vs #16 returned 25 rows and 483/332 directional kills (difference 151) for the selected range; reset restored Last 30 days. Production desktop/phone checks had no errors or failed requests. A production recheck later found GetGuildFeud rows were receiving time: {} while the directional totals used the custom range. Fixed in e9895ce926257a70205d40ba24cf3599f687998f (Build and Deploy 46353730736); the Guild Feud kill list now preserves the caller-provided time bound. Production Goblin Workers Union (#3936) vs Kingsmen (#16), Nov 20\u201327, returned identical gte 2026-11-20T05:00:00.000Z / lt 2026-11-28T05:00:00.000Z variables to both queries, 25 filtered rows and counts 483/332 (difference 151) at 1440/768/390px. No overflow, page errors or failed requests.",
       "nextAction": "Preserve URL-backed custom date bounds and keep both directional counts and rows on the same interval."
     },
     {
@@ -829,15 +829,15 @@
       "id": "KC-053",
       "category": "Instance Runs",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "Verified and Complete",
       "title": "Validate dungeon family aliases and outlier durations",
       "dependencies": [],
       "acceptanceCriteria": [
         "Candidate dungeon IDs are checked against populated run records before grouping.",
         "No arbitrary duration cutoff discards valid runs."
       ],
-      "evidence": "Historical release ledger flags Gunbad IDs 63/64 and a proposed seven-hour cutoff for validation.",
-      "nextAction": "Review populated examples only when changing grouping logic."
+      "evidence": "Read-only production GraphQL checks confirmed populated Gunbad Nursery ID 63 and Gunbad Lab ID 64 records, including completed six-player runs; ID 65 is Squig Boss and ID 66 is Gunbad Barracks. The deployed Gunbad family filter now includes IDs 60/63/64/65/66. Production Instance Runs on 2025-10-21 returned records from all five IDs, including Nursery and Lab, and rendered 10 groups at desktop/tablet/phone without overflow, browser errors or failed requests. Source review confirms there is no seven-hour duration cutoff: runs that do not join a segment group remain individual groups; the one-hour value only governs inter-segment joining. Commit 787b030; Build and Deploy 46347123045 succeeded.",
+      "nextAction": "Keep the verified Gunbad aliases; reconsider grouping only when new populated evidence or a grouping change warrants it."
     },
     {
       "id": "KC-054",
@@ -857,49 +857,49 @@
       "id": "KC-055",
       "category": "Player analytics",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "Verified and Complete",
       "title": "Audit Mask Finder opportunity",
       "dependencies": [],
       "acceptanceCriteria": [
         "Identify one player task the existing mask/item data can support without unbounded client filtering.",
         "Build only if source coverage and a useful route are verified."
       ],
-      "evidence": "Recorded comparative-audit opportunity; no implementation authorized yet.",
-      "nextAction": "Assess after current release queue and source checks."
+      "evidence": "Current production GraphQL introspection exposes Item.modelId, careerRestriction and raceRestriction, and Query.items(usableByCareer, where, first, after) for bounded server-side browsing. ItemFilterInput has no modelId or careerRestriction filter, so a distinct model-mask finder is not supported by the current item filter contract. Production returned 107,777 total items; usableByCareer returned 23,564 for Witch Hunter and 23,170 for Witch Elf while each request fetched one sample row. The existing /items route already offers a career selector, passes it to usableByCareer, requests one page (25 by default), and paginates server results. The supported player task is finding items usable by a chosen career; a separate Mask Finder would duplicate the existing route. Audit complete; no implementation warranted.",
+      "nextAction": "Do not add a separate Mask Finder unless a distinct task and new server filter/source are verified."
     },
     {
       "id": "KC-056",
       "category": "Player analytics",
       "priority": "P3",
-      "status": "Outstanding",
+      "status": "Verified and Complete",
       "title": "Assess Pie Finder opportunity",
       "dependencies": [],
       "acceptanceCriteria": [
         "Define exact player need, data source and bounded query before proposing UI.",
         "Avoid duplicating Items or Equipment browse."
       ],
-      "evidence": "Recorded comparative-audit opportunity; implementation scope remains undefined.",
-      "nextAction": "Keep as a discovery item, not a committed feature."
+      "evidence": "Assessment verified the live Pie Finder at https://maartenson.net/ror_pie_finder.html: it serves the distinct task of finding Pie Week recipes by effect or one/two ingredients, with 45 populated recipes and shareable filter state. Its production API calls are bounded: PieFinderOvens requests first:50 items with name contains \"Pie Oven\" and one vendor sample; PieFinderProducts requests first:50 by the discovered 45 item IDs with ability/buff data. The RoR Wiki documents the two-ingredient recipe model and pie effects. This task is already served by the existing tool; another Items/Equipment browse would duplicate it. No Killboard implementation warranted.",
+      "nextAction": "Do not add a duplicate route; revisit only for a distinct unmet player need or authoritative source gap."
     },
     {
       "id": "KC-057",
       "category": "Career resources",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "Verified and Complete",
       "title": "Assess career guide and progression reference",
       "dependencies": [],
       "acceptanceCriteria": [
         "Use verified career/ability data and a concise player task.",
         "Do not duplicate external game guides without a clear Killboard benefit."
       ],
-      "evidence": "Long-term opportunity identified in prior comparative audit.",
-      "nextAction": "Define the smallest useful reference view."
+      "evidence": "Current production GraphQL exposes ability(id) and general text search; the SearchContent interface includes AbilityInfo, but AbilityInfo has no career field and Query provides no abilities collection or career filter. Existing app routes include Character, Items and Equipment, but no career guide; item/equipment pages already support career browsing. The only directly supported ability task is lookup by name/details, already part of global search, while a career-progression guide would need verified career-to-ability unlock mapping that the current API does not expose. External guides already cover general career progression, and no distinct Killboard benefit is established. Assessment complete; no new route warranted.",
+      "nextAction": "Reassess only if production exposes an authoritative career-to-ability progression relation or a distinct player need is identified."
     },
     {
       "id": "KC-058",
       "category": "Quest data",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "Verified and Complete",
       "title": "Complete Quest page Warhammer styling",
       "dependencies": [
         "KC-005",
@@ -909,8 +909,8 @@
         "Search, numeric fields and selects use shared controls; Apply and Reset sit together where practical.",
         "Quest icons, reward tooltips, pagination and number formatting remain accurate."
       ],
-      "evidence": "Queued Quest styling request; current main includes prior reset and career filtering improvements.",
-      "nextAction": "Treat as a small independent page-family release."
+      "evidence": "The Quest filter styling shipped in 3721edcb0e33a7ea160b2e6a88e742f7d3100dcb; Build and Deploy 46281871852 succeeded. Current source uses WarhammerFilterPanel, WarhammerTextInput and WarhammerSelect for search, numeric min/max levels, type, repeatability and realm; Apply and Reset share the action row. Existing quest-type icons, ItemPopupTrigger reward tooltips, choice-count labels, Intl.NumberFormat values and QueryPagination remain in the route. The release ledger records local Order/Destruction/Neutral filters, pagination, URL/history and responsive checks, plus production rendering of 25 Order quests and a Reset that cleared realm and disabled itself. Pagination was later standardized in 0993c08. See RELEASE_SUMMARY.md; prior evidence reused without rerunning checks.",
+      "nextAction": "Preserve the verified controls and quest content; revisit only if a specific regression appears."
     },
     {
       "id": "KC-059",
@@ -933,7 +933,7 @@
       "id": "KC-060",
       "category": "Guild analytics",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "API / External Dependency",
       "title": "Add useful guild activity summaries",
       "dependencies": [
         "KC-043"
@@ -942,14 +942,14 @@
         "Guild summaries use complete bounded aggregates and show sample/time coverage.",
         "Do not imply campaign outcomes or member online status from kills."
       ],
-      "evidence": "Accurate broad guild time-series totals depend on aggregate capability.",
+      "evidence": "Depends on KC-043, which remains API / External Dependency: current broad guild time-series totals require efficient historical aggregate capability. Keep the UI deferred until the server contract is available.",
       "nextAction": "Keep the UI deferred until suitable aggregate queries exist."
     },
     {
       "id": "KC-061",
       "category": "Character analytics",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "API / External Dependency",
       "title": "Extend character activity views with bounded comparisons",
       "dependencies": [
         "KC-043"
@@ -958,14 +958,14 @@
         "Career, realm, zone and scenario slices use same-range server-complete totals.",
         "Time-zone and date boundaries remain consistent."
       ],
-      "evidence": "Existing character and Kills pages provide bounded records; broad historical aggregates need server support.",
+      "evidence": "Depends on KC-043, which remains API / External Dependency: bounded career/realm/zone/scenario comparisons require server-complete historical aggregate contracts. Existing character and Kills pages provide bounded records; do not imply complete totals from them.",
       "nextAction": "Reuse the deployed activity chart once aggregate contracts are available."
     },
     {
       "id": "KC-062",
       "category": "Scenarios",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "Verified and Complete",
       "title": "Improve Scenario detail scoreboard clarity",
       "dependencies": [
         "KC-030",
@@ -975,8 +975,8 @@
         "Players can identify teams, leaders, career composition and relevant outcomes without inflated headings or excess panel space.",
         "All shown values match the selected scenario record."
       ],
-      "evidence": "Scenario detail is the user-approved first visual reference.",
-      "nextAction": "Implement alongside the visual reference, not before it."
+      "evidence": "The approved Scenario reference in aadd107c13448f631d8e802fce414586024719d6 (Build and Deploy 46309129143) is also the implemented KC-062 clarity treatment. Current ScenarioScoreboard renders the selected record's Order/Destruction teams, player counts and career composition; labels the role estimate; highlights recorded metric leaders and ties; retains the sortable player scoreboard and direct selected-record score details. Production verification on Garden of Morr recorded 10 rows and totals of Order 40 / Destruction 115. Desktop/tablet/phone renders had no overflow, errors or failed requests. Existing visual approval and production evidence reused; no repeat audit or change warranted.",
+      "nextAction": "Preserve the approved scoreboard; revisit only if a concrete data or clarity regression is reported."
     },
     {
       "id": "KC-063",
@@ -1113,35 +1113,35 @@
       "id": "KC-072",
       "category": "Data quality",
       "priority": "P2",
-      "status": "API / External Dependency",
+      "status": "Outstanding",
       "title": "Use documented new backend capabilities only after deployment confirmation",
       "dependencies": [],
       "acceptanceCriteria": [
         "Each new field is confirmed accessible in production before a player-facing query depends on it.",
         "Committed server work is distinguished from deployed/live capability."
       ],
-      "evidence": "DALEN_API_REQUESTS.md records recent upstream commits and production/development schema comparison boundaries.",
-      "nextAction": "Recheck only when deployment evidence changes."
+      "evidence": "This is an ongoing release acceptance standard, not a missing API feature: new backend fields must be confirmed in production before player queries depend on them, and upstream commits must not be confused with deployed capability.",
+      "nextAction": "Apply to each release that introduces a backend field; do not recheck unchanged schema or commits."
     },
     {
       "id": "KC-073",
       "category": "Instance Runs",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "Verified and Complete",
       "title": "Keep Instance Run summaries accurate under filters and grouping",
       "dependencies": [],
       "acceptanceCriteria": [
         "Group totals, encounter attempts, completion and date filters use the same bounded record set.",
         "Pagination or display caps are disclosed and never represented as total-run coverage."
       ],
-      "evidence": "Existing bounded Instance Run improvements are deployed; future changes must preserve their tested scope.",
-      "nextAction": "Use populated dungeon records for any future regression."
+      "evidence": "Commit ef21ee1db600fd20d30235aab40744801b11df67; Build and Deploy 46350217163 succeeded. Local populated checks verified the page-scoped completed-encounter label, 10 filtered Gunbad groups, and simulated disclosure when the 50-candidate family lookup is truncated at desktop/tablet/phone. Production cache-disabled checks verified the label and 10 groups at 1440/768/390px, no overflow/errors/request failures, and 16 of 16 related family candidates for the selected group (no truncation warning needed). Filtered list and group selection use the same current-page records; detail attempts/completion are derived from selected plus matching bounded related runs.",
+      "nextAction": "Preserve the explicit page and candidate-set boundaries in future changes."
     },
     {
       "id": "KC-074",
       "category": "World data",
       "priority": "P2",
-      "status": "Outstanding",
+      "status": "API / External Dependency",
       "title": "Improve item purchase and vendor provenance where records exist",
       "dependencies": [
         "KC-039"
@@ -1150,7 +1150,7 @@
         "Vendor, currency and price appear only for a confirmed item/source relationship.",
         "Missing vendor spawns remain a data gap rather than a zero-price result."
       ],
-      "evidence": "Purchase and vendor reset releases are deployed; one checked purchase relationship had no displayable vendor spawn.",
+      "evidence": "Depends on KC-039, which remains API / External Dependency for acquisition-source filtering before Item pagination. Existing purchase/vendor reset behavior is deployed; preserve missing vendor-spawn records as data gaps, not zero-price results.",
       "nextAction": "Preserve truthful empty/missing-source states."
     },
     {
@@ -1215,8 +1215,8 @@
   "workloadTotals": {
     "requirements": 77,
     "actionable": 76,
-    "verifiedComplete": 38,
-    "completionPercent": 50.0,
+    "verifiedComplete": 44,
+    "completionPercent": 58,
     "retiredOutOfScope": 1
   }
 }

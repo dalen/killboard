@@ -1,3 +1,60 @@
+# KC-062 Scenario scoreboard clarity — satisfied by approved reference
+
+No new application change was needed. The approved Scenario reference in aadd107c13448f631d8e802fce414586024719d6 (Build and Deploy 46309129143) displays both teams and player counts, recorded career composition with its estimate clearly labelled, recorded metric leaders/ties, and the sortable scoreboard. Production Garden of Morr verification recorded 10 rows and Order 40 / Destruction 115; desktop/tablet/phone checks passed without overflow, page errors or failed requests. The accepted reference already meets KC-062; existing evidence was reused.
+
+---
+# KC-057 Career guide and progression assessment — 2026-11-29
+
+Assessment complete; no new route was warranted. Current production provides ability lookup by ID and general text search (which can return AbilityInfo), but no career-filtered abilities collection or career-to-ability progression relation. AbilityInfo has mastery, minimum-level and combat fields but no career association. Existing Character, Items and Equipment routes cover character/career item browsing, and global search already supports ability lookup by name. A progression guide would duplicate external guides without a distinct Killboard benefit until an authoritative career mapping or specific player need exists.
+
+---
+# KC-058 Quest page Warhammer styling — reused production evidence
+
+KC-058 is complete from the deployed Quest filter release in commit 3721edcb0e33a7ea160b2e6a88e742f7d3100dcb (Build and Deploy 46281871852). The current Quests catalogue uses WarhammerFilterPanel, WarhammerTextInput and WarhammerSelect for search, numeric levels, type, repeatability and realm, with Apply and Reset together. Existing quest icons, reward tooltips, choice counts, formatted numbers and pagination remain present. The release ledger records populated production results, successful Reset, URL/history and responsive local checks. Later shared pagination work shipped in 0993c08. Existing evidence was reused; no additional tests or deployment were needed.
+
+---
+# KC-055 Mask Finder opportunity assessment — 2026-11-30
+
+Assessment complete; no application change was warranted. The player task supported by the available career mask/item data is finding items usable by a selected career. The existing /items page already sends the selected career to production Query.items.usableByCareer, requests bounded pages (25 by default), and provides pagination. Live production GraphQL introspection confirmed Item.modelId/careerRestriction/raceRestriction fields and the current filter contract; ItemFilterInput has no modelId or careerRestriction predicate. Bounded live requests returned 107,777 total item records, 23,564 Witch Hunter matches and 23,170 Witch Elf matches. A separate Mask Finder would duplicate existing career browsing, and the current API has no server filter to power a distinct model-ID finder.
+
+---
+# Deployed release — Guild activity result panels — 2026-11-30
+
+Deployed to Dalen `main` in commit `7f9059ffb8b0878f96ee1b2c429bd09b15f1349e` (`feat: frame guild activity lists`). GitHub Actions Build and Deploy run [46345844773](https://github.com/dalen/killboard/actions/runs/46345844773) succeeded.
+
+- Guild Kills and Guild Deaths results now use separate shared WarhammerPanel frames, and Guild Skirmishes uses a shared frame around its populated results.
+- Local and production Kingsmen routes retained existing filters and 25 populated rows per result table/list. Desktop/tablet/phone verification at 1440/768/390px had no page overflow, page errors or failed requests.
+- Screenshots: `%TEMP%\guild-kills-panels-prod-final-{desktop,tablet,phone}.png` and `%TEMP%\guild-skirmishes-panels-prod-final-{desktop,tablet,phone}.png`.
+
+---
+
+# Deployed release — Guild Overview panels — 2026-11-30
+
+Deployed to Dalen `main` in commit `93c84d239fbc9660b9a34b17fce7f7ad09cef395` (`feat: frame guild overview panels`). GitHub Actions Build and Deploy run [46345241741](https://github.com/dalen/killboard/actions/runs/46345241741) succeeded.
+
+- The battle record, recent battles, and rivals sections now use WarhammerPanel; the existing populated summary, time-range select, battle rows and rival links remain intact.
+- Local and production Kingsmen verification confirmed five recent battles, three rivals, and working time-range selection at desktop/tablet/phone with no overflow, page errors or failed requests.
+
+---
+
+# Deployed release — Guild Member results frame — 2026-11-30
+
+Deployed to Dalen `main` in commit `a6ee3589b896ec583c544e0bf88cf9be3ec38046` (`feat: frame guild member results`). GitHub Actions Build and Deploy run [46344264084](https://github.com/dalen/killboard/actions/runs/46344264084) succeeded.
+
+- The existing Guild Members table and pagination footer now sit in a shared WarhammerPanel. Career Composition, filters, clickable career bars, Reset Filters, sorting, ranks, links and pagination were preserved.
+- Local and production Kingsmen verification showed 25 populated rows and functional page 1-to-2 navigation at desktop/tablet/phone, with no overflow, page errors or failed requests.
+
+---
+# Deployed release — Gunbad dungeon family aliases — 2026-11-30
+
+Deployed to Dalen `main` in commit `787b030` (`fix: include Gunbad wing aliases`). GitHub Actions Build and Deploy run [46347123045](https://github.com/dalen/killboard/actions/runs/46347123045) succeeded.
+
+- Added populated Gunbad Nursery (instance 63) and Gunbad Lab (instance 64) to the Gunbad family. Live production records include completed six-player runs for both; Squig Boss (65) and Gunbad Barracks (66) remain grouped with Gunbad.
+- The grouping algorithm has no seven-hour run-duration cutoff. Its one-hour interval is only used to decide whether consecutive segments join; any run that does not join remains listed as its own group.
+- The exact candidate passed TypeScript, Vite build, Oxlint, and `git diff --check`; existing repository Sass/Oxlint/chunk-size warnings remain. The production custom-date filter returned records for IDs 60, 63, 64, 65 and 66, including the populated Nursery and Lab examples. Ten grouped rows rendered at desktop/tablet/phone widths (1440/768/390px), with no horizontal overflow, page errors or failed requests.
+- Older dates outside the default first 25 records were used to verify the Nursery/Lab examples. No screenshots required for this data-filter correction.
+
+---
 # Deployed release — Instance Directory Warhammer panels — 2026-11-30
 
 Deployed to Dalen `main` in commit `394f3eb673a8ab49dd982ec443a0537ece430b3e` (`style: frame instance directory panels`). GitHub Actions Build and Deploy run [46340641990](https://github.com/dalen/killboard/actions/runs/46340641990) succeeded.
@@ -6,6 +63,8 @@ Deployed to Dalen `main` in commit `394f3eb673a8ab49dd982ec443a0537ece430b3e` (`
 - The exact candidate passed `npm test` (TypeScript, Vite build and Oxlint; existing Sass/Oxlint/chunk-size warnings only) and `git diff --check`. Local desktop/tablet/phone verification showed 12 populated entries, no page overflow, page errors or failed requests. Gunbad search returned one row; Reset Filters restored 12 rows, cleared the URL and disabled itself.
 - Production cache-busted desktop/phone verification showed both framed panels and 12 populated entries. Gunbad filtering and immediate reset passed; no page overflow, browser errors or failed requests.
 - Screenshots: `%TEMP%\kc032-instance-directory-desktop-final.png`, `kc032-instance-directory-tablet-final.png`, `kc032-instance-directory-phone-final.png`, and production desktop/phone counterparts.
+
+Recovery records for this release were pushed in docs-only commit `4868de6d83b87bd9003f01b44ce5ce422d634b1b`. Build and Deploy run [46341427288](https://github.com/dalen/killboard/actions/runs/46341427288) succeeded and redeployed the unchanged Instance Directory application code. The complete recovery checkpoint and replacement-session prompt are in `KILLBOARD_CORE_CHECKPOINT.md`. The current handoff refresh of the five recovery documents remains local and uncommitted at the user's requested stop point.
 
 ---
 
@@ -580,3 +639,27 @@ Status: deployed to Dalen's `main` at `cc6f3b8f92a1e91288ace70aae4819162df829ed`
 - Local populated verification on Goblin Workers Union (#3936) vs Kingsmen (#16) confirmed 25 rows, exact inclusive date selection (Nov 20–27), matching GraphQL bounds, pagination reset, URL state and reset behavior. Desktop/tablet/phone custom-range layouts passed with no overflow, browser errors or failed requests. `npm test` and `git diff --check` passed. Existing Sass deprecation, bundle-size and repository lint warnings remain nonblocking.
 - Deployed in `a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b`; GitHub Actions Build and Deploy run [46335196418](https://github.com/dalen/killboard/actions/runs/46335196418) succeeded. Production #3936 vs #16 for Nov 20–27 rendered 25 rows and directional totals 483 and 332 (difference 151). Reset restored Last 30 days. Production desktop/phone checks had no page errors or failed requests.
 - Resume KC-047, advanced PvP heatmap filters.
+
+
+# KC-073 Keep Instance Run summaries accurate under filters and grouping — 2026-11-29
+
+Released as `ef21ee1db600fd20d30235aab40744801b11df67`; GitHub Actions Build and Deploy run `46350217163` succeeded. The Instance Runs list now labels completed encounters as “on this page.” The grouped detail query names its 50-record candidate limit, reads `totalCount`, and displays a note when the fetched family candidate set is truncated.
+
+Local populated Gunbad checks for 2025-10-21 showed 10 filtered groups and the explicit page label at desktop/tablet/phone (1440/768/390px). A simulated response with more than 50 candidates displayed the truncation note at all three sizes. Production cache-disabled checks used bundle `index-EZMGw26E.js`; all viewports showed the page label and 10 groups without overflow, page errors or failed requests. The selected group had 16 total nearby family candidates and fetched all 16, so no truncation note was expected for that production sample. Filter criteria are applied by the server to the list page; grouping and completed-encounter counts are page-scoped, while detail attempt/status grouping is derived from selected runs and the bounded related-run lookup.
+
+
+# KC-056 Pie Finder opportunity assessment — 2026-11-29
+
+Assessment complete; no duplicate Killboard feature was warranted. The exact player task is finding Pie Week recipes by pie/effect search and the two ingredients a player has. The existing [Pie Finder](https://maartenson.net/ror_pie_finder.html) is populated with 45 recipes and supports effects, ingredient selection, sorting and copied filter links. Live page inspection confirmed it obtains current product information from the production WarEmu GraphQL API using bounded requests: `PieFinderOvens` fetches at most 50 oven records and one vendor sample each; `PieFinderProducts` fetches at most 50 products by their discovered IDs (45 returned) with abilities and buffs. Vendor `requiredItems` supplies ingredient pairs. The [RoR Wiki Pie Week guide](https://wiki.returnofreckoning.com/Pie_Week) documents the two-ingredient recipes and effects. This task is distinct from general Items/Equipment browsing and already has a dedicated working tool; adding another route would duplicate it.
+
+
+## KC-046 Guild Feud custom-date query regression — fixed 2026-11-29
+
+Guild Feud is discoverable from a guild profile's Overview → Rival Watch → Compare head-to-head. It is contextual rather than a main-navigation page. A production recheck exposed that the custom date range affected the directional summary counts, while the generic KillsList URL parser replaced the list query's explicit `time` variable with an empty filter.
+
+`KillsList` now has an opt-in `preserveQueryTime` behavior used only by Guild Feud, so this page's list query retains the same custom bounds as the directional totals and other Kills pages keep their current filtering. Commit `e9895ce926257a70205d40ba24cf3599f687998f`; Build and Deploy run `46353730736` succeeded. Local `npm test` and `git diff --check` passed. Production Goblin Workers Union (#3936) vs Kingsmen (#16), Nov 20–27, sent identical bounds (`gte 2026-11-20T05:00:00.000Z`, `lt 2026-11-28T05:00:00.000Z`) to both queries and showed 25 in-range rows with directional counts 483/332 (difference 151). Desktop/tablet/phone (1440/768/390px) had no overflow, page errors, or failed requests.
+
+
+## Queue reconciliation — 2026-11-29
+
+The current workload has no standalone feature that can be responsibly implemented from existing requirements. KC-059 remains opportunity-gated until a concrete unmet player need is verified. KC-064–069, KC-072 and KC-075 are ongoing acceptance and release standards applied when actual work ships. The dependency report in `DALEN_API_REQUESTS.md` maps all 21 API / External Dependency requirements for Dalen; KC-060/061 depend on KC-043 aggregates and KC-074 depends on KC-039 source filtering.
