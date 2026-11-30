@@ -9,9 +9,6 @@
     "@graphql-typed-document-node/core": "^3.2.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
-    "@testing-library/jest-dom": "^8.0.0",
-    "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.13",
     "@tippyjs/react": "^4.2.6",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
@@ -31,8 +28,11 @@
     "@graphql-codegen/client-preset": "^7.0.1",
     "@graphql-codegen/typescript": "^7.0.1",
     "@parcel/watcher": "^2.5.6",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
     "@types/eslint-config-prettier": "^6.11.3",
-    "@types/jest": "^30.0.0",
     "@types/lodash": "^4.17.27",
     "@types/node": "^25.9.1",
     "@types/react": "^19.3.3",
@@ -40,20 +40,23 @@
     "@types/simpleheat": "^0.4.3",
     "@vitejs/plugin-react": "^6.0.2",
     "bulma": "^1.0.4",
+    "jsdom": "^31.0.1",
     "oxlint": "^1.68.0",
     "oxlint-tsgolint": "^0.23.0",
     "prettier": "^3.9.10",
     "typescript": "^6.0.3",
-    "vite": "^8.0.16"
+    "vite": "^8.0.16",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "test": "tsc -p . && vite build && oxlint --type-aware src",
+    "test": "tsc -p . && vitest run && vite build && oxlint --type-aware src",
     "lint": "oxlint --type-aware src",
     "lint:fix": "oxlint --type-aware --fix src",
     "codegen": "graphql-codegen",
-    "codegen-watch": "graphql-codegen -w"
+    "codegen-watch": "graphql-codegen -w",
+    "test:unit": "vitest"
   },
   "browserslist": {
     "production": [
