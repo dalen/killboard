@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-30",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "098a182",
+    "deployedMain": "8252647",
     "primaryWorktreeHead": "331828d",
-    "primaryWorktreeState": "Guild heraldry alignment fix merged/deployed in 098a182 (Build and Deploy 46444305750). Primary worktree C:\\Users\\Trevor\\.codex\\worktrees\\phase3-item-chapters-reset remains on codex/killboard-core-primary at 331828d, based on the older 829bfac checkpoint; origin/main advanced and the worktree preserves modified retired src/pages/RankedLeaderboard.tsx. Do not reset, stash or overwrite it. Recovery docs are being updated in C:\\Users\\Trevor\\.codex\\worktrees\\kc081-guild-heraldry on codex/kc082-guild-opponent-api, based on 098a182."
+    "primaryWorktreeState": "Production main is 8252647 (recovery documentation/KC-081 test PR #1097; Build and Deploy 46450984039 passed). The primary worktree C:\\Users\\Trevor\\.codex\\worktrees\\phase3-item-chapters-reset remains on codex/killboard-core-primary at 331828d, based on the older 829bfac checkpoint, and preserves modified retired src/pages/RankedLeaderboard.tsx; do not reset, stash or overwrite it. Current DEV-02 assignment documentation is in C:\\Users\\Trevor\\.codex\\worktrees\\kc081-guild-heraldry on codex/dev02-issue16-verify, based on 7ab55e9f0133b279f058ee5db67a9198617f6871; it also preserves uncommitted Kill Activity helper/test changes. Do not conflate this assignment branch with the primary worktree or deployed main."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",

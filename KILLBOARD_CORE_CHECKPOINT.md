@@ -1,11 +1,19 @@
 # Killboard Core checkpoint — 2026-11-30
 
+## DEV-02 queue assignments #15 and #16
+
+- **#15 — Refine recorded Scenario group-size filters:** reconciled against completed KC-076; no duplicate implementation. Deployed `b6c51405d59c4a89a0b9217425346e90323a69ce`, workflow `46314566729`, and existing all-route, URL, responsive, populated-data evidence satisfy the assignment. Result receipt submitted.
+- **#16 — Verify November 30 Dalen integration baseline:** exact merge commits #1088 `4dff1bd9380aa7f484583b78c21e801536935715`, #1089 `b6fa211cd3a89dc1ab2a659f8081e4a28dce642e`, #1090 `c765dacfd2009336da9497dfb8ad7feac14f22f2`, #1091 `de994288b279d5b84b10cbaf77416b0f5a0996c8`, #1092 `e5de01112b4addbf93b039c44f24b12e0bd88181` are upstream. Package baseline React/React DOM 19.3.1, React Router 8.5.3; Node 24.19 meets Router >=22.22, CI uses Node 22.x and `npm ci`. Full local suite passed 50 tests across 9 files with TypeScript, Vite production build and type-aware Oxlint. Normal production browser checks rendered six tab families at 1440/768/390px without page overflow, asset/request errors or console errors. Deep-route document requests return the established HTTP 404 SPA fallback while populated routes render. This assignment prohibits integration, merge/rebase and deployment. DEV-03 was notified; Gear Preview was not touched.
+- A separate local chart helper/test candidate remains uncommitted on `C:\Users\Trevor\.codex\worktrees\kc081-guild-heraldry`, branch `codex/dev02-issue16-verify`, based on `7ab55e9f0133b279f058ee5db67a9198617f6871`. Files: `src/components/kill/KillActivity.tsx`, `src/components/kill/KillActivity.test.tsx`, `src/components/kill/killActivityData.ts`, and `src/components/kill/killActivityData.test.ts`. It is not part of the deployed baseline or #16 result; preserve it for review and do not deploy under this assignment.
+- OPS-01's housekeeping procedure was reviewed and does not conflict with DEV-02. Preserve the modified retired `RankedLeaderboard.tsx`, DEV-03's Gear Preview worktree and cited verification evidence. No cleanup was requested or performed.
+
 ## Permanent execution rules
 
 - Do not revisit completed or owner-approved functionality without a demonstrated regression. Check verification records first; repeat a documented blocker investigation or production check only when new evidence warrants it.
 - Avoid repeated workload reconciliation without a substantive status change. Close actionable requirements first; skip blocked items and continue.
 - Identify the requirement ID, title, objective and acceptance criteria at task start. Keep the Command Center synchronized with real progress, without interrupting implementation.
 - Preserve Gear Preview and unrelated worktree changes; do not overwrite or discard them.
+- Keep cumulative lessons LL-001–LL-020 in `AGENTS.md`; record verification provenance, API state and coordination delivery in repository documentation.
 
 ## Current release and primary
 
@@ -32,13 +40,13 @@
 ## Copyable replacement-session startup prompt
 
 ```text
-Resume DEV-02 Killboard Core. Deployed app/main is 8252647; standards PR #1097 Build and Deploy 46450984039 passed. KC-081 app fix is in 098a182; it was verified in ordinary production browser sessions at 1440/768/390 with the stylesheet returning HTTP 200 and no response interception. Primary worktree C:/Users/Trevor/.codex/worktrees/phase3-item-chapters-reset remains on codex/killboard-core-primary at 331828d with unrelated modified retired src/pages/RankedLeaderboard.tsx; preserve it without reset/stash/overwrite. Recovery-document PR #1097 is merged.
+Resume DEV-02 Killboard Core from assignment checkpoint #16. Production main is 8252647; standards PR #1097 Build and Deploy 46450984039 passed. Active assignment branch is `codex/dev02-issue16-verify` at `7ab55e9f0133b279f058ee5db67a9198617f6871` in `C:/Users/Trevor/.codex/worktrees/kc081-guild-heraldry`. Keep the uncommitted chart helper/refactor/tests in `KillActivity.tsx`, `KillActivity.test.tsx`, `killActivityData.ts` and `killActivityData.test.ts` intact; do not deploy them as part of #16. Primary worktree `C:/Users/Trevor/.codex/worktrees/phase3-item-chapters-reset` remains on `codex/killboard-core-primary` at `331828d` with unrelated modified retired `src/pages/RankedLeaderboard.tsx`; preserve without reset/stash/overwrite. Recovery-document PR #1097 is merged.
 
 Canonical workload: 82 requirements; 81 actionable; 50 verified complete (62%); 9 ongoing standards/opportunity-gated; 22 API/external including KC-082; 1 retired. No standalone actionable feature remains. KC-059 is opportunity-gated. KC-082 waits on complete time-bounded grouped opposing-guild kill aggregates.
 
 Dalen’s seven Server WebAPI additions are separately recorded as merged upstream/awaiting verified deployment. Production lacks those fields. The configured Waremu Development REST tool cannot verify development WebAPI GraphQL. Do not repeat checks until a successful Server deployment or a dev GraphQL endpoint appears. DEV-03 received appearance findings; DEV-01 received findings after two failed sends from malformed IDs were corrected.
 
-The existing Kills Activity chart precompute contract is documented in DALEN_API_REQUESTS.md under KC-043. No chart code/UI changed. Preserve Gear Preview and continue only if a new actionable feature need or relevant API deployment arrives.
+The existing Kills Activity chart API contract is documented in DALEN_API_REQUESTS.md under KC-043. The local chart refactor/regression-test candidate is not committed or deployed. Issue #16's result receipt is recorded; DEV-02 queue poll is empty and the other open assignment belongs to DEV-03. Preserve Gear Preview. Do not invent work: await a new actionable DEV-02 assignment or a verified API dependency change.
 ```
 
 ## Verification and resume point

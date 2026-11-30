@@ -118,3 +118,28 @@
 - Preserve backward compatibility for shared components. Before rollback, inspect current references and retain every component or asset used outside the preview. Keep existing character Armory, tooltip, Warhammer navigation, controls, frames and chain scrollbar functionality intact.
 - Roll back with selective `git revert` commits in a new branch/worktree. Never use `git reset --hard` or force-push. Validate rollback feasibility in an isolated worktree; never test rollback by modifying `main`.
 - Keep a documented route-level access-disable procedure available for urgent removal of preview access; do not disable the currently authorized preview without a request.
+
+## Lessons Learned
+
+Keep this cumulative record after associated work is complete. Add significant recurring failures and discoveries here, with an enforceable rule or regression test where appropriate. Consolidate only when no meaning is lost.
+
+- **LL-001 — Infinite loading:** Unstable query variables can repeatedly trigger API requests. Stabilize rolling date boundaries and verify actual loading behavior.
+- **LL-002 — Responsive verification:** Responsive CSS does not prove a page works on mobile or tablet. Test rendered layouts at representative viewport sizes.
+- **LL-003 — Production asset delivery:** A deployment can succeed while a published stylesheet fails to load. Normal production browser verification must confirm successful asset delivery.
+- **LL-004 — Artificial verification:** Injecting stylesheets or intercepting network responses cannot establish that normal production behavior works.
+- **LL-005 — API authority:** Schema availability, merged server code and deployed API functionality are different states. Verify the actual endpoint.
+- **LL-006 — DateTime coercion:** GraphQL date arguments must use the required ISO DateTime format rather than unsupported numeric timestamps.
+- **LL-007 — Statistical accuracy:** Unique character participation, total kill events and peak-hour activity are different metrics and must not be represented interchangeably.
+- **LL-008 — Historical data limitations:** Unknown scenario group sizes must remain unknown. Never invent classifications to populate filters or statistics.
+- **LL-009 — Shared component consistency:** Changes to shared filters, pagination and navigation require verification of affected consumers.
+- **LL-010 — Regression protection:** Reproducible defects should receive permanent automated regression coverage whenever feasible.
+- **LL-011 — Upstream preservation:** Dalen's dependency, testing and interface improvements must be preserved during integration.
+- **LL-012 — Context compaction:** Essential knowledge must remain in repository documentation rather than exclusively in conversation history.
+- **LL-013 — Screenshot integrity:** Historical screenshots cannot establish current functionality. Current evidence requires verified provenance.
+- **LL-014 — Worktree confusion:** Confirm the authorized worktree, branch and current source before making changes.
+- **LL-015 — Completion accuracy:** Time spent developing or investigating a requirement does not establish completion. Completion requires appropriate verification.
+- **LL-016 — Unnecessary investigations:** Do not repeatedly audit previously completed functionality without a meaningful reason or demonstrated regression.
+- **LL-017 — Automated testing limitations:** Successful builds and passing unit tests complement browser verification but do not replace it.
+- **LL-018 — Storage management:** Unmanaged temporary artifacts and abandoned worktrees create storage, recovery and verification problems.
+- **LL-019 — Coordination failures:** Confirm that coordination messages reach the correct active session. Failed messages must not be reported as delivered.
+- **LL-020 — Standing authorization:** Routine authorized work should continue without unnecessary approval requests while explicitly gated operations retain their restrictions.

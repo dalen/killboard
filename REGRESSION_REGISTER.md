@@ -15,3 +15,9 @@ This register records reproducible defects and their corrective evidence. It is 
 - **Observed defect:** Selecting custom dates sent inconsistent bounds to directional totals and result rows.
 - **Correction:** Both queries use the same selected date bounds.
 - **Verification:** Regression evidence and the deployed correction are recorded in `RELEASE_SUMMARY.md`; retain this behavior when changing Guild Feud date handling.
+
+## Upstream compatibility and verification baseline — 2026-11-30
+
+- PRs #1088–#1092 remain present in the baseline: React Router 8, regenerated GraphQL types, Vitest/Testing Library, daily peak-hour activity chart data and gap-free Warhammer tabs. Preserve these changes during future releases.
+- Full `npm test` is the release gate; on the #16 local candidate it passed TypeScript, 50 Vitest tests across 9 files, Vite production build and type-aware Oxlint (exit 0). Do not count the local candidate as deployed functionality.
+- Normal production browser evidence for Character, Guild, Scenario, Instance, Equipment and Kills tab families at desktop/tablet/phone is recorded in `RELEASE_SUMMARY.md`. Static deep-route documents returned HTTP 404 from the established SPA fallback while populated client routes rendered; stylesheet and tab assets loaded successfully.
