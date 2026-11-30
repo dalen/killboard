@@ -32,6 +32,7 @@ export const KillsList = ({
   paginationId = 'main',
   paginationTargetId,
   paginationClassName,
+  preserveQueryTime = false,
 }: {
   query: DocumentNode;
   queryOptions?: useQuery.Options<Query>;
@@ -52,6 +53,7 @@ export const KillsList = ({
   paginationId?: string;
   paginationTargetId?: string;
   paginationClassName?: string;
+  preserveQueryTime?: boolean;
 }): React.ReactElement | null => {
   const [localPerPage, setLocalPerPage] = React.useState(perPage >= 50 ? 50 : 25);
   const currentPerPage = onPerPageChange
@@ -76,6 +78,7 @@ export const KillsList = ({
       ...queryOptions?.variables,
       first: currentPerPage,
       ...currentFilters,
+      ...(preserveQueryTime ? { time: queryOptions?.variables?.time } : {}),
     },
   });
 
