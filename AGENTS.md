@@ -96,6 +96,10 @@
 - Maintain exactly one authoritative `KILLBOARD_CORE_MASTER_WORKLOAD.json` and one concise `KILLBOARD_CORE_CHECKPOINT.md` in the primary worktree. Keep durable requirement IDs, priorities, status, acceptance criteria, API dependencies, evidence and next action in the workload; use the checkpoint only for current branch/worktree state and the immediate resume point. Integrate only allowlisted workload summaries into the Command Center, and never infer completion without evidence.
 - Command Center reporting must not interrupt feature implementation. Let synchronization run automatically; do not repeatedly inspect, modify, test or visually verify the dashboard. Record synchronization or infrastructure failures for DEV-01 and continue feature work. Keep routine reporting and checkpoint administration to 60 seconds per milestone.
 - Follow the user's standing release authorization: routine small, independently verified batches in the agreed Killboard queue may be committed, pushed and deployed without asking again. Do not deploy when the current task explicitly withholds deployment authorization, when scope changes materially, or when a safety blocker appears.
+- Do not revisit completed or owner-approved functionality without a demonstrated regression. Do not repeat a documented blocker investigation unless new evidence appears; consult existing verification records before investigating, and do not repeat production checks that already establish the required behavior.
+- Do not repeatedly reconcile workload records without a substantive status change. Prioritize closing actionable requirements; skip blocked requirements and continue to the next actionable item.
+- At the start of each requirement, state its ID, title, objective and acceptance criteria. Keep the authoritative workload and Command Center synchronized with actual development progress without letting reporting interrupt implementation.
+- Preserve Gear Preview and unrelated changes in other worktrees. Do not overwrite, discard or clean them up while completing an active requirement.
 
 ## Gear Preview release isolation and rollback
 

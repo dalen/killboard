@@ -324,7 +324,7 @@ export const InstanceRunsList = ({
             <th>{t('pages:instanceRuns.startTime')}</th>
             <th>{t('pages:instanceRuns.instance')}</th>
             <th>{t('pages:instanceRuns.duration')}</th>
-            <th>{t('pages:instanceRuns.bossesRecorded')}</th>
+            <th>{t('pages:instanceRuns.bossesKilled')}</th>
             <th className="is-hidden-mobile">
               {t('pages:instanceRuns.itemRatingMin')}
             </th>
@@ -529,12 +529,12 @@ export const InstanceRunsList = ({
                 </td>
                 <td
                   className="instance-run-bosses-cell"
-                  data-label={t('pages:instanceRuns.bossesRecorded')}
-                  aria-label={t('pages:instanceRuns.bossesRecorded')}
+                  data-label={t('pages:instanceRuns.bossesKilled')}
+                  aria-label={t('pages:instanceRuns.bossesKilled')}
                   title={
                     lostValeComplete
                       ? t('pages:instanceRuns.lostValeCompletionTitle')
-                      : t('pages:instanceRuns.bossesRecorded')
+                      : t('pages:instanceRuns.bossesKilled')
                   }
                 >
                   {lostValeComplete

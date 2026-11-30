@@ -1,8 +1,15 @@
-# Killboard Core checkpoint — 2026-11-29
+# Killboard Core checkpoint — 2026-11-30
+
+## Permanent execution rules
+
+- Do not revisit completed or owner-approved functionality without a demonstrated regression. Check verification records first; repeat a documented blocker investigation or production check only when new evidence warrants it.
+- Avoid repeated workload reconciliation without a substantive status change. Close actionable requirements first; skip blocked items and continue.
+- Identify the requirement ID, title, objective and acceptance criteria at task start. Keep the Command Center synchronized with real progress, without interrupting implementation.
+- Preserve Gear Preview and unrelated worktree changes; do not overwrite or discard them.
 
 ## Current release and primary
 
-- Primary worktree: `C:\Users\Trevor\.codex\worktrees\phase3-item-chapters-reset`; branch `codex/killboard-core-primary`, fast-forwarded to deployed Equipment commit `da706c1094d9e66b0296c900cddd36b2a6bf60ec`. Its only local change is the excluded KC-028 Ranked recovery edit, which remains preserved and unstaged.
+- Primary worktree: `C:\Users\Trevor\.codex\worktrees\phase3-item-chapters-reset`; branch `codex/killboard-core-primary`, based on latest deployed `origin/main` (`789f24d8b10fee408eb24917c62652ea33d8f37e`). The active KC-032 candidate frames the populated Instance Encounter detail page and clarifies the Instance Runs list count as “Bosses killed.” The unrelated KC-028 Ranked recovery edit remains preserved and unstaged.
 - Latest release: Equipment career selector and set catalogue reconciliation deployed in `da706c1094d9e66b0296c900cddd36b2a6bf60ec`; GitHub Actions Build and Deploy run `46327919023` succeeded. The current-main candidate passed populated local and production set comparisons and desktop/tablet/phone checks; see `RELEASE_SUMMARY.md`. The prior KC-077 pagination release remains recorded below.
 - Deployed KC-026/027 feature commit: `705fe94104cb237a07c6eb3af36bf374ac87c4ce`; GitHub Actions Build and Deploy run `46302371944` succeeded. Workload/release-record commit `74197d7ad7c056e3b48d6060df81884fc8db8361`; workflow `46302795322` succeeded. Production verification is complete.
 - Current workload: 77 recorded requirements; 76 actionable, 35 verified complete (46.1%), 23 outstanding, 1 in development, 17 API/external, and 1 retired. Retired work is separately counted and excluded from completion.
@@ -11,6 +18,8 @@
 - Release policy: routine verified Killboard batches in the active queue are authorized for commit, push and deployment without another approval prompt. Keep release scopes separate and preserve all unrelated local work, the inactive KC-028 edit, Gear Preview, its rollback procedure and untracked textures.
 
 ## Verification and resume point
+
+- KC-032 Instance Encounter detail + Instance Runs count label is locally verified and ready for release: populated Bastion Stair group detail still shows the accepted 11/20 killed summary and displays only killed or attempted bosses (including two recorded wipes); no unattempted-boss list is present. Populated encounter detail was checked at desktop/tablet/phone (1440/768/390px), as was the runs list, with no overflow, page errors or failed requests. `npm test` and `git diff --check` passed. Screenshots: `%TEMP%\instance-encounter-panel-desktop-final.png`, `instance-encounter-panel-tablet-final.png`, `instance-encounter-panel-phone-final.png`, `instance-runs-label-desktop.png`, `instance-runs-label-tablet.png`, `instance-runs-label-phone.png`. Resume KC-032 with the next related route family after production verification.
 
 - KC-038 is complete and production-verified in `da706c1094d9e66b0296c900cddd36b2a6bf60ec`. All 24 careers appear alphabetically in one shared dropdown; URL selection survives refresh. Archmage Triumphant/Victorious comparison disclosed each incomplete source set, labelled the unmatched piece, and counted only confirmed item-set memberships. Production desktop/tablet/phone checks passed with no document overflow or failed data requests. Resume KC-032 with the next approved WarhammerPanel route family.
 

@@ -2,8 +2,16 @@
 
 The authoritative backlog is [`KILLBOARD_CORE_MASTER_WORKLOAD.json`](KILLBOARD_CORE_MASTER_WORKLOAD.json). Do not maintain another active feature queue here. The concise current-state and recovery inventory is [`KILLBOARD_CORE_CHECKPOINT.md`](KILLBOARD_CORE_CHECKPOINT.md).
 
+## Permanent execution rules
+
+- Do not revisit completed or owner-approved functionality without a demonstrated regression. Consult existing verification records first; do not repeat a documented blocker investigation or production check unless new evidence appears.
+- Do not reconcile the same workload records repeatedly without a substantive status change. Prioritize closing actionable requirements, skip blocked requirements, and move to the next actionable item.
+- State the requirement ID, title, objective and acceptance criteria when starting each task. Keep the Command Center synchronized with actual progress through its existing automatic workflow; reporting must not interrupt feature work.
+- Preserve Gear Preview and unrelated worktree changes. Never overwrite or discard them while advancing the active queue.
+
 - Deployed application commit: `da706c1094d9e66b0296c900cddd36b2a6bf60ec`; GitHub Actions Build and Deploy run `46327919023` succeeded. Equipment now uses a compact alphabetical career dropdown and reconciles set pieces against current item-set membership. Production checks passed; see `RELEASE_SUMMARY.md`.
-- Primary worktree: `C:\Users\Trevor\.codex\worktrees\phase3-item-chapters-reset`; branch `codex/killboard-core-primary`; fast-forwarded to `da706c1094d9e66b0296c900cddd36b2a6bf60ec`. Its only local change is the excluded Ranked recovery edit.
+- KC-032 Instance Encounter detail and Instance Runs count label are the current locally verified candidate. Populated detail pages use the shared Warhammer panel; the instance list now labels its completed-boss count “Bosses killed.” Bastion Stair still shows 11/20 killed, includes the two wipe attempts, and omits unattempted bosses. Desktop/tablet/phone checks and the project test pipeline passed; pending commit, deployment and production verification.
+- Primary worktree: `C:\Users\Trevor\.codex\worktrees\phase3-item-chapters-reset`; branch `codex/killboard-core-primary`; based on latest deployed `origin/main` (`789f24d8b10fee408eb24917c62652ea33d8f37e`). The Instance Encounter/Instance Runs candidate is recorded above; KC-028's unrelated Ranked recovery edit remains untouched and excluded.
 - One lead developer, one active feature at a time, no subagents without explicit user approval. Other worktrees remain inactive recovery copies; no cleanup or destructive consolidation.
 - The Command Center reads the canonical workload from this primary. It must show all requirements and evidence-based completion counts.
 - KC-026 Guild Register and KC-027 Storyline Reset Filters were deployed in `705fe94104cb237a07c6eb3af36bf374ac87c4ce`. KC-029's remaining Storylines catalogue reset and route audit are deployed in `e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f`; production verified. EXEC-00 #13 permanently retires KC-028 Ranked Leaderboard; the existing production route stays untouched and its local edit remains inactive recovery, excluded from the completion denominator. Ordinary Scenario leaderboards remain in scope.

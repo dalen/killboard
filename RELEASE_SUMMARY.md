@@ -533,3 +533,10 @@ Status: deployed to Dalen's `main` at `cc6f3b8f92a1e91288ace70aae4819162df829ed`
 ## KC-032 Guild Feud results panel
 
 - Deployed in `71b1c293a52b74c62d1788e1abbd31e51ba90599`; GitHub Actions Build and Deploy run [46315971484](https://github.com/dalen/killboard/actions/runs/46315971484) succeeded. The Guild Feud recent-kill list now uses the shared WarhammerPanel frame and heading. Goblin Workers Union (#3936) versus Kingsmen (#16) rendered 10 populated rows on desktop and 10 mobile cards. Production desktop/tablet/phone checks showed no page errors, failed requests or horizontal overflow; local period URL filtering, immediate Reset Filters, preserved query context, totals, links and pagination passed. `npm test` passed. Screenshots: `%TEMP%\guild-feud-panel-desktop.png`, `%TEMP%\guild-feud-panel-prod-desktop.png`, `%TEMP%\guild-feud-panel-prod-tablet.png`, `%TEMP%\guild-feud-panel-prod-phone-panel.png`.
+
+## KC-032 Instance Encounter detail and count label — local candidate
+
+- Reused the shared WarhammerPanel for the populated encounter title/summary and scoreboard; arranged summary metrics responsively and kept the existing scoreboard data and links intact.
+- Changed the Instance Runs list count label to “Bosses killed,” matching its completed-kill count. The grouped detail page retains the accepted “Bosses recorded” 11/20 summary and continues to show recorded wipes while omitting bosses with no kill or attempt.
+- Local populated browser checks passed at desktop/tablet/phone widths (1440/768/390px) on the Instance Encounter detail and Instance Runs list. No document overflow, page errors or failed requests. `npm test` and `git diff --check` passed. Screenshots are listed in `KILLBOARD_CORE_CHECKPOINT.md`.
+- Release and production verification are pending.
