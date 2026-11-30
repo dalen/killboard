@@ -7,36 +7,74 @@ import { GuildLink } from '@/components/global/GuildLink';
 import { SearchBox } from '@/components/global/SearchBox';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
-import type { Career, PageInfo } from '../__generated__/schema-types';
+import { ItemPopupTrigger } from '@/components/item/ItemPopupTrigger';
+import { itemNameClass } from '@/itemUtils';
+import type { SearchQuery } from '@/__generated__/graphql';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { type ReactElement, useState } from 'react';
+import { type ReactElement, type ReactNode, useState } from 'react';
 import clsx from 'clsx';
 
-const PLAYER_SEARCH = gql`
-  query PlayerSearch(
+// Every result has its type, id and name; a result of a type without a
+// fragment here (one the API adds later) still shows by those.
+const SEARCH = gql`
+  query Search(
     $query: String!
     $first: Int
     $last: Int
     $before: String
     $after: String
   ) {
-    characters(
-      where: { name: { contains: $query } }
+    search(
+      query: $query
       first: $first
       last: $last
       before: $before
       after: $after
     ) {
       nodes {
+        __typename
         id
         name
-        level
-        career
-        renownRank
-        guildMembership {
-          guild {
+        ... on Character {
+          level
+          career
+          renownRank
+          guildMembership {
+            guild {
+              id
+              name
+            }
+          }
+        }
+        ... on Item {
+          iconUrl
+          rarity
+          itemSet {
             id
-            name
+          }
+        }
+        ... on Keep {
+          position {
+            zone {
+              id
+              name
+            }
+          }
+        }
+        ... on BattlefieldObjective {
+          position {
+            zone {
+              id
+              name
+            }
+          }
+        }
+        ... on PublicQuest {
+          position {
+            zone {
+              id
+              name
+            }
           }
         }
       }
@@ -51,36 +89,128 @@ const PLAYER_SEARCH = gql`
   }
 `;
 
-interface PlayerSearchData {
-  characters?: {
-    nodes?:
-      | {
-          id: string;
-          name: string;
-          level: number;
-          career: Career;
-          renownRank: number;
-          guildMembership?: { guild: { id: string; name: string } } | null;
-        }[]
-      | null;
-    pageInfo: PageInfo;
-    totalCount: number;
-  } | null;
-}
+type SearchResult = NonNullable<
+  NonNullable<SearchQuery['search']>['nodes']
+>[number];
+
+type ResultZone = { id: string; name: string } | null | undefined;
+
+// The zone a keep, battlefield objective or public quest is in.
+const resultZone = (result: SearchResult): ResultZone => {
+  switch (result.__typename) {
+    case 'Keep':
+    case 'BattlefieldObjective':
+    case 'PublicQuest':
+      return result.position.zone;
+    default:
+      return null;
+  }
+};
+
+// The page a result leads to; item sets and chapters have none.
+const resultLink = (result: SearchResult): string | null => {
+  switch (result.__typename) {
+    case 'Character':
+      return `/character/${result.id}`;
+    case 'Guild':
+      return `/guild/${result.id}`;
+    case 'Item':
+      return `/item/${result.id}`;
+    case 'Quest':
+      return `/quest/${result.id}`;
+    case 'Creature':
+      return `/creature/${result.id}`;
+    case 'Zone':
+      return `/zone/${result.id}`;
+    case 'Keep':
+    case 'BattlefieldObjective':
+    case 'PublicQuest': {
+      const zone = resultZone(result);
+      return zone ? `/zone/${zone.id}` : null;
+    }
+    default:
+      // A game object is search content only in newer APIs, so it has no
+      // fragment above.
+      return (result.__typename as string) === 'GameObject'
+        ? `/gameobject/${result.id}`
+        : null;
+  }
+};
+
+const ResultIcon = ({
+  result,
+}: {
+  result: SearchResult;
+}): ReactElement | null => {
+  if (result.__typename === 'Character') {
+    return <CareerIcon career={result.career} />;
+  }
+  if (result.__typename === 'Item') {
+    return (
+      <ItemPopupTrigger itemId={result.id}>
+        <Link to={`/item/${result.id}`}>
+          <figure className="image is-32x32 m-0">
+            <img src={result.iconUrl} alt={result.name} />
+          </figure>
+        </Link>
+      </ItemPopupTrigger>
+    );
+  }
+  return null;
+};
+
+const ResultName = ({ result }: { result: SearchResult }): ReactElement => {
+  const link = resultLink(result);
+  const name: ReactNode = (
+    <strong
+      className={
+        result.__typename === 'Item' ? itemNameClass(result) : undefined
+      }
+    >
+      {result.name}
+    </strong>
+  );
+  return link ? <Link to={link}>{name}</Link> : <>{name}</>;
+};
+
+const ResultInfo = ({
+  result,
+}: {
+  result: SearchResult;
+}): ReactElement | null => {
+  const { t } = useTranslation('pages');
+  if (result.__typename === 'Character') {
+    return (
+      <small>
+        {t('searchPage.levelShort', { level: result.level })}
+        <br />
+        {t('searchPage.renownRankShort', { rank: result.renownRank })}
+      </small>
+    );
+  }
+  const zone = resultZone(result);
+  if (zone) {
+    return (
+      <small>
+        <Link to={`/zone/${zone.id}`}>{zone.name}</Link>
+      </small>
+    );
+  }
+  return null;
+};
 
 export const Search = (): ReactElement => {
   const [perPage, setPerPage] = useState(25);
   const { t } = useTranslation(['common', 'pages']);
   const { query = '' } = useParams();
-  const { loading, error, data, refetch } = useQuery<PlayerSearchData>(
-    PLAYER_SEARCH,
-    { variables: { first: perPage, query } },
-  );
+  const { loading, error, data, refetch } = useQuery<SearchQuery>(SEARCH, {
+    variables: { first: perPage, query },
+  });
   const { width } = useWindowDimensions();
   const isMobile = width <= 768;
 
-  const characters = data?.characters;
-  const players = characters?.nodes ?? [];
+  const search = data?.search;
+  const results = search?.nodes ?? [];
 
   return (
     <div className="container is-max-desktop mt-2">
@@ -99,12 +229,12 @@ export const Search = (): ReactElement => {
         <progress className="progress" aria-label={t('common:loading')} />
       ) : error ? (
         <ErrorMessage name={error.name} message={error.message} />
-      ) : characters == null ? (
+      ) : search == null ? (
         <ErrorMessage customText={t('common:notFound')} />
       ) : (
         <>
           <p className="help search-result-count">
-            {t('pages:searchPage.matchCount', { count: characters.totalCount })}
+            {t('pages:searchPage.matchCount', { count: search.totalCount })}
           </p>
           <div className="table-container">
             <table
@@ -118,38 +248,40 @@ export const Search = (): ReactElement => {
               <thead>
                 <tr>
                   <th></th>
-                  <th>Name</th>
-                  <th>Info</th>
-                  <th align="right">Type</th>
+                  <th>{t('pages:searchPage.name')}</th>
+                  <th>{t('pages:searchPage.info')}</th>
+                  <th align="right">{t('pages:searchPage.type')}</th>
                 </tr>
               </thead>
               <tbody>
-                {players.length === 0 ? (
+                {results.length === 0 ? (
                   <tr>
                     <td colSpan={4}>{t('common:notFound')}</td>
                   </tr>
                 ) : (
-                  players.map((player) => (
-                    <tr key={player.id}>
+                  results.map((result) => (
+                    <tr key={`${result.__typename}-${result.id}`}>
                       <td>
-                        <CareerIcon career={player.career} />
+                        <ResultIcon result={result} />
                       </td>
                       <td>
-                        <Link to={`/character/${player.id}`}>
-                          <strong>{player.name}</strong>
-                        </Link>
-                        <br />
-                        <GuildLink guild={player.guildMembership?.guild} />
+                        <ResultName result={result} />
+                        {result.__typename === 'Character' && (
+                          <>
+                            <br />
+                            <GuildLink guild={result.guildMembership?.guild} />
+                          </>
+                        )}
                       </td>
                       <td>
-                        <small>
-                          Lvl {player.level}
-                          <br />
-                          RR {player.renownRank}
-                        </small>
+                        <ResultInfo result={result} />
                       </td>
                       <td align="right">
-                        <span className="tag is-primary">Character</span>
+                        <span className="tag is-primary">
+                          {t(`pages:searchPage.types.${result.__typename}`, {
+                            defaultValue: result.__typename,
+                          })}
+                        </span>
                       </td>
                     </tr>
                   ))
@@ -159,7 +291,7 @@ export const Search = (): ReactElement => {
           </div>
           <QueryPagination
             layout="footer"
-            pageInfo={characters.pageInfo}
+            pageInfo={search.pageInfo}
             perPage={perPage}
             onPerPageChange={setPerPage}
             refetch={refetch}
