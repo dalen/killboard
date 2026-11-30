@@ -74,7 +74,6 @@ export const SkirmishMap = ({
         heatmapShown
         heatmapLabel={t('zonePage.layers.kills')}
         layers={SKIRMISH_LAYERS}
-        scrollWheelZoom={false}
       />
     </div>
   );

@@ -116,15 +116,12 @@ export const ZoneLeafletMap = ({
   zoneId,
   children,
   className,
-  scrollWheelZoom = false,
   label,
   mapRef,
 }: {
   zoneId: string | number;
   children?: ReactNode;
   className?: string;
-  /** Off by default so embedded maps don't capture page scrolling. */
-  scrollWheelZoom?: boolean;
   label?: string;
   mapRef?: Ref<L.Map>;
 }): ReactElement => {
@@ -145,7 +142,6 @@ export const ZoneLeafletMap = ({
         zoomSnap={0}
         zoomDelta={0.5}
         wheelPxPerZoomLevel={120}
-        scrollWheelZoom={scrollWheelZoom}
         attributionControl={false}
         className={clsx('zone-leaflet-map', className)}
         aria-label={label}

@@ -117,7 +117,6 @@ export const ZoneOverviewMap = ({
   layers: shownLayers,
   heatmapShown = false,
   heatmapLabel,
-  scrollWheelZoom = true,
   ref,
 }: {
   zoneId: string;
@@ -131,7 +130,6 @@ export const ZoneOverviewMap = ({
   heatmapShown?: boolean;
   /** The heatmap layer's name; the zone page's last 7 days of kills by default. */
   heatmapLabel?: string;
-  scrollWheelZoom?: boolean;
   ref?: Ref<ZoneOverviewMapHandle>;
 }): ReactElement => {
   const { t } = useTranslation(['common', 'pages']);
@@ -400,7 +398,6 @@ export const ZoneOverviewMap = ({
   return (
     <ZoneLeafletMap
       zoneId={zoneId}
-      scrollWheelZoom={scrollWheelZoom}
       mapRef={mapRef}
       className="zone-overview-map"
     >
