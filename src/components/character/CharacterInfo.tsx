@@ -1,5 +1,6 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Query } from '@/__generated__/graphql';
 import { careerIcon } from '@/utils';
@@ -10,6 +11,7 @@ import type { ReactElement } from 'react';
 const CHARACTER_INFO = gql`
   query GetCharacterInfo($id: ID!) {
     character(id: $id) {
+      id
       name
       career
       level
@@ -26,13 +28,21 @@ const CHARACTER_INFO = gql`
 
 export const CharacterIdentityHeader = ({
   id,
+  onLoaded,
 }: {
   id: number;
+  onLoaded?: (character: { id: string; name: string }) => void;
 }): ReactElement => {
   const { t } = useTranslation(['common', 'components', 'enums', 'pages']);
   const { loading, error, data } = useQuery<Query>(CHARACTER_INFO, {
     variables: { id },
   });
+
+  useEffect(() => {
+    if (data?.character != null) {
+      onLoaded?.({ id: data.character.id, name: data.character.name });
+    }
+  }, [data?.character, onLoaded]);
 
   if (loading) {
     return <progress className="progress" />;
@@ -74,3 +84,7 @@ export const CharacterIdentityHeader = ({
     </section>
   );
 };
+
+// Retain the existing multi-character review card API while sharing the
+// current Killboard identity header implementation.
+export const CharacterInfo = CharacterIdentityHeader;

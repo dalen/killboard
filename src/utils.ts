@@ -7,6 +7,9 @@ import {
 import { CreatureTitle } from '@/__generated__/schema-types';
 import { formatDuration as formatDateDuration, intervalToDuration } from 'date-fns';
 
+export const assetUrl = (path: string): string =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+
 const SECONDS_PER_MINUTE = 60;
 const SECONDS_PER_HOUR = SECONDS_PER_MINUTE * 60;
 const SECONDS_PER_DAY = SECONDS_PER_HOUR * 24;

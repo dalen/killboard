@@ -100,6 +100,13 @@ const getValidDate = (value: string | null): string | undefined => {
     : value;
 };
 
+// The Instance Hub shares the custom date-window semantics used by the
+// kill/scenario filters: date-only `through` values include the whole day.
+export const parseFilterDate = (value: string, endOfDay: boolean): Date =>
+  value.includes('T')
+    ? new Date(value)
+    : new Date(`${value}T${endOfDay ? '23:59:59.999' : '00:00:00'}`);
+
 type ScenarioDatePreset = '7d' | '30d' | '90d' | '6m' | '1y' | 'custom';
 type ScenarioDateRange = { from: string; through: string };
 

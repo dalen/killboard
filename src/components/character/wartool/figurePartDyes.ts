@@ -1,0 +1,516 @@
+import type {
+  ArtSwitch,
+  FigString,
+  FigurePart,
+  FigurePartDecal,
+} from "./types";
+import { useQuery } from "@tanstack/react-query";
+import { useWartoolDataProvider, type WartoolRecordProvider, type WartoolTintSet } from "./sourceData";
+import { clientAssetsUrl } from "./npcAssets";
+import type { DyeBytes, PartDyes } from "./dyes";
+import { dyePalette, dyePixels, hasStrength, overDecalDyes, packedBytes, paintOver } from "./dyes";
+import { figurePartAllowsVariants, resolveFigureVariantMask } from "./figurePartVariants";
+
+/** A figleaf race and gender, as an art switch's values are indexed: race × 3 + gender */
+export type FigureBody = { race: number; gender: number };
+
+/** An art switch's values in the order of race × 3 + gender (gender 0 other, 1 male, 2 female) */
+const switchSlots = [
+  "other",
+  "male",
+  "female",
+  ...[
+    "dwarf",
+    "human",
+    "chaosHuman",
+    "elf",
+    "darkElf",
+    "orc",
+    "goblin",
+    "beastman",
+    "skaven",
+    "ogre",
+    "chaosWarrior",
+  ].flatMap((race) => [`${race}Other`, `${race}Male`, `${race}Female`]),
+] as const;
+
+const switchValue = (
+  values: Partial<Record<string, number | null>> | null | undefined,
+  body: FigureBody,
+) => values?.[switchSlots[body.race * 3 + body.gender] ?? ""] ?? null;
+
+/** A decal's source for the body: its art switch's, else the male or female one */
+const resolveSource = (
+  male: number | null | undefined,
+  female: number | null | undefined,
+  artSwitch: number | null | undefined,
+  switches: Map<number, ArtSwitch>,
+  body: FigureBody,
+) => {
+  if (artSwitch != null) {
+    return switchValue(switches.get(artSwitch)?.decalValues, body);
+  }
+  return (body.gender === 2 ? female : male) ?? null;
+};
+
+/** A decal's own dye: its colour switch's for the body, else its value (-1 when unset, as in figleaf.db) */
+const decalDye = (
+  value: number | null | undefined,
+  artSwitch: number | null | undefined,
+  switches: Map<number, ArtSwitch>,
+  body: FigureBody,
+) =>
+  packedBytes(
+    artSwitch == null ? (value ?? -1) : (switchValue(switches.get(artSwitch)?.colors, body) ?? -1),
+  );
+
+/**
+ * The variants the figure's parts ask for, a nibble a group: each group's first, or the highest
+ * the last part asking for it requests (a helm asks for the hair's "helm")
+ */
+type ResolvedDecal = {
+  atlas: number;
+  mask: number | null;
+  diffuse: number | null;
+  specular: number | null;
+  diffuseTint: number | null;
+  specularTint: number | null;
+  diffuseDyes: number[];
+  specularDyes: number[];
+};
+
+const resolveDecal = (
+  decal: FigurePartDecal,
+  switches: Map<number, ArtSwitch>,
+  body: FigureBody,
+  dyes: PartDyes,
+): ResolvedDecal => ({
+  atlas: decal.textureAtlasId,
+  mask: resolveSource(decal.maskMale, decal.maskFemale, decal.maskArtSwitch, switches, body),
+  diffuse: resolveSource(
+    decal.diffuseMale,
+    decal.diffuseFemale,
+    decal.diffuseArtSwitch,
+    switches,
+    body,
+  ),
+  specular: resolveSource(
+    decal.specularMale,
+    decal.specularFemale,
+    decal.specularArtSwitch,
+    switches,
+    body,
+  ),
+  diffuseTint: resolveSource(
+    decal.diffuseTintMale,
+    decal.diffuseTintFemale,
+    decal.diffuseTintArtSwitch,
+    switches,
+    body,
+  ),
+  specularTint: resolveSource(
+    decal.specularTintMale,
+    decal.specularTintFemale,
+    decal.specularTintSwitch,
+    switches,
+    body,
+  ),
+  diffuseDyes: overDecalDyes(
+    [
+      ...decalDye(decal.diffuseDyeA, decal.diffuseDyeAArtSwitch, switches, body),
+      ...decalDye(decal.diffuseDyeB, decal.diffuseDyeBArtSwitch, switches, body),
+    ],
+    dyes.diffuse,
+  ),
+  specularDyes: overDecalDyes(
+    [
+      ...decalDye(decal.specularDyeA, decal.specularDyeAArtSwitch, switches, body),
+      ...decalDye(decal.specularDyeB, decal.specularDyeBArtSwitch, switches, body),
+    ],
+    dyes.specular,
+  ),
+});
+
+/** A decal layer's file: its mask's folder, the layer, the image's name (all without ".png") */
+const decalUrl = (mask: string, layer: "diffuse" | "specular" | "tint", image: string) =>
+  `${clientAssetsUrl}/art/figures/decals/${mask}/${layer}/${image}.png`;
+
+type Pixels = { data: Uint8ClampedArray; width: number; height: number };
+
+/** An image's RGBA pixels; undefined when there is no such file (a decal over an empty mask) */
+const loadPixels = async (url: string): Promise<Pixels | undefined> => {
+  const response = await fetch(url);
+  if (!response.ok) {
+    return undefined;
+  }
+  const bitmap = await createImageBitmap(await response.blob(), {
+    premultiplyAlpha: "none",
+    colorSpaceConversion: "none",
+  });
+  const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+  const context = canvas.getContext("2d");
+  if (context == null) {
+    return undefined;
+  }
+  context.drawImage(bitmap, 0, 0);
+  bitmap.close();
+  const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+  return { data, width: canvas.width, height: canvas.height };
+};
+
+type TextureFigurePart = Pick<FigurePart, "requestedVariants" | "decals">;
+
+/** A figure part's record, by its name (the figleaf source file without ".figpart") */
+const loadFigurePart = async (dataProvider: WartoolRecordProvider, part: string) => {
+  const { data: names } = await dataProvider.getList<FigString & { id: number }>("figleafstrings", {
+    filter: { value: `${part}.figpart` },
+    pagination: { page: 1, perPage: 1 },
+    sort: { field: "id", order: "ASC" },
+  });
+  const [name] = names;
+  if (name == null) {
+    const resolved = dataProvider.getFigurePartByName?.(part);
+    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).has("gpInspectWartoolMaterials")) {
+      const target = window as Window & { __gearPreviewFigurePartLookups?: Record<string, unknown> };
+      target.__gearPreviewFigurePartLookups ??= {};
+      target.__gearPreviewFigurePartLookups[part] = { nameMatched: false, fallbackResolved: resolved != null, decalCount: resolved?.decals.length ?? 0 };
+    }
+    return resolved;
+  }
+  const { data: parts } = await dataProvider.getList<FigurePart & { id: number }>(
+    "figleaffigureparts",
+    {
+      filter: { sourceIndex: name.id },
+      pagination: { page: 1, perPage: 1 },
+      sort: { field: "id", order: "ASC" },
+    },
+  );
+  const [figurePart] = parts;
+  const resolved = figurePart ?? dataProvider.getFigurePartByName?.(part);
+  if (typeof window !== "undefined" && new URLSearchParams(window.location.search).has("gpInspectWartoolMaterials")) {
+    const target = window as Window & { __gearPreviewFigurePartLookups?: Record<string, unknown> };
+    target.__gearPreviewFigurePartLookups ??= {};
+    target.__gearPreviewFigurePartLookups[part] = { nameMatched: true, sourceId: name.id, rowResolved: figurePart != null, fallbackResolved: figurePart == null && resolved != null, decalCount: resolved?.decals.length ?? 0 };
+  }
+  return resolved;
+};
+
+/** Each figure decal mask's size (width, height): the atlas its layers were made for */
+type DecalSizes = Partial<Record<string, readonly number[]>>;
+
+const isDecalSizes = (value: unknown): value is DecalSizes =>
+  typeof value === "object" && value != null && !Array.isArray(value);
+
+/** decal-sizes.json, which older client asset exports do not have */
+const fetchDecalSizes = async (): Promise<DecalSizes> => {
+  try {
+    const response = await fetch(`${clientAssetsUrl}/art/figures/decal-sizes.json`);
+    const sizes: unknown = response.ok ? await response.json() : {};
+    return isDecalSizes(sizes) ? sizes : {};
+  } catch {
+    return {};
+  }
+};
+
+const decalSizesCache: { sizes?: Promise<DecalSizes> } = {};
+
+/** The masks' sizes, fetched once */
+const loadDecalSizes = () => (decalSizesCache.sizes ??= fetchDecalSizes());
+
+/**
+ * The size of the atlas a decal was made for: its mask's. Its layers are published cut to what
+ * they paint, so without the mask's size it is the power of two they fit in, and at least 512, as
+ * every mask of the client is
+ */
+const nominalSize = (sizes: DecalSizes, mask: string, images: Pixels[]) => {
+  const largest = Math.max(...images.flatMap((image) => [image.width, image.height]));
+  return sizes[mask]?.[0] ?? Math.max(512, 2 ** Math.ceil(Math.log2(largest)));
+};
+
+type Layer = {
+  atlas: number;
+  /** The size of the atlas the decal was made for */
+  nominal: number;
+  pixels: Pixels;
+};
+
+/** One layer of a decal, dyed by its tint when it has dyes with strength and a tint set */
+const decalLayer = async (
+  kind: "diffuse" | "specular",
+  decal: ResolvedDecal,
+  names: Map<number, string>,
+  tintSets: WartoolTintSet[],
+  sizes: DecalSizes,
+): Promise<Layer | undefined> => {
+  const source = kind === "diffuse" ? decal.diffuse : decal.specular;
+  const mask = decal.mask == null ? undefined : names.get(decal.mask);
+  const image = source == null ? undefined : names.get(source);
+  if (mask == null || image == null || decal.atlas < 0) {
+    return undefined;
+  }
+  const tintSource = kind === "diffuse" ? decal.diffuseTint : decal.specularTint;
+  const tintName = tintSource == null ? undefined : names.get(tintSource);
+  const dyes: DyeBytes = kind === "diffuse" ? decal.diffuseDyes : decal.specularDyes;
+  const [pixels, tint] = await Promise.all([
+    loadPixels(decalUrl(mask, kind, image)),
+    tintName == null ? undefined : loadPixels(decalUrl(mask, "tint", tintName)),
+  ]);
+  if (pixels == null) {
+    return undefined;
+  }
+  // The diffuse's tint set has the diffuse as its mask and colour, the specular's the specular as
+  // its colour; the first of the table where several match
+  const set = tintSets.find(
+    (candidate) =>
+      candidate.maskSourceIndex === decal.diffuse &&
+      candidate.colorSourceIndex === source &&
+      candidate.tintSourceIndex === tintSource,
+  );
+  const palette =
+    set == null
+      ? null
+      : dyePalette(
+          dyes,
+          [set.dye1Red, set.dye1Green, set.dye1Blue, set.dye2Red, set.dye2Green, set.dye2Blue],
+          [
+            set.maxDye1Red,
+            set.maxDye1Green,
+            set.maxDye1Blue,
+            set.maxDye2Red,
+            set.maxDye2Green,
+            set.maxDye2Blue,
+          ],
+        );
+  if (palette != null && tint != null) {
+    dyePixels(pixels.data, pixels.width, tint.data, tint.width, palette);
+  }
+  return {
+    atlas: decal.atlas,
+    nominal: nominalSize(sizes, mask, tint == null ? [pixels] : [pixels, tint]),
+    pixels,
+  };
+};
+
+/** The layers painted in order onto one canvas per atlas, as large as the largest decal's */
+const compositeLayers = (layers: Layer[], opaque: boolean) => {
+  const sizes = new Map<number, number>();
+  for (const layer of layers) {
+    sizes.set(layer.atlas, Math.max(sizes.get(layer.atlas) ?? 0, layer.nominal));
+  }
+  const atlases = new Map<number, HTMLCanvasElement>();
+  for (const [atlas, size] of sizes) {
+    const pixels = new Uint8ClampedArray(size * size * 4);
+    // The specular is black and opaque where no layer is painted: no shine
+    if (opaque) {
+      for (let alpha = 3; alpha < pixels.length; alpha += 4) {
+        pixels[alpha] = 255;
+      }
+    }
+    for (const layer of layers) {
+      if (layer.atlas === atlas) {
+        paintOver(pixels, size, layer.pixels.data, layer.pixels.width, size / layer.nominal);
+      }
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    canvas.getContext("2d")?.putImageData(new ImageData(pixels, size, size), 0, 0);
+    atlases.set(atlas, canvas);
+  }
+  return atlases;
+};
+
+/** A figure part's textures dyed: per texture location (0 body, 1 head...), its diffuse and specular */
+export type DyedTextures = Map<
+  number,
+  { diffuse?: HTMLCanvasElement; specular?: HTMLCanvasElement }
+>;
+
+/** A figure part drawn with the figure's dyes of it (an item's, a look's colours, the art part's own) */
+type PartUse = { part: TextureFigurePart; dyes: PartDyes };
+
+/** The figure's textures: its parts' decals in order, in the variants the parts ask for */
+const loadFigureTextures = async (
+  dataProvider: WartoolRecordProvider,
+  uses: PartUse[],
+  body: FigureBody,
+): Promise<DyedTextures> => {
+  const variants = resolveFigureVariantMask(uses.map((use) => use.part.requestedVariants));
+  const decals = uses.flatMap((use) =>
+    use.part.decals
+      .filter((decal) => figurePartAllowsVariants(decal.variants, variants))
+      .map((decal) => ({ decal, dyes: use.dyes })),
+  );
+  const switchIds = [
+    ...new Set(
+      decals.flatMap(({ decal }) =>
+        [
+          decal.maskArtSwitch,
+          decal.diffuseArtSwitch,
+          decal.specularArtSwitch,
+          decal.diffuseTintArtSwitch,
+          decal.specularTintSwitch,
+          decal.diffuseDyeAArtSwitch,
+          decal.diffuseDyeBArtSwitch,
+          decal.specularDyeAArtSwitch,
+          decal.specularDyeBArtSwitch,
+        ].filter((id) => id != null),
+      ),
+    ),
+  ];
+  const { data: switchRows } =
+    switchIds.length === 0
+      ? { data: [] }
+      : await dataProvider.getMany<ArtSwitch & { id: number }>("figleafartswitches", {
+          ids: switchIds,
+        });
+  const switches = new Map(switchRows.map((row) => [row.id, row]));
+  const resolved = decals.map(({ decal, dyes }) => resolveDecal(decal, switches, body, dyes));
+  const nameIds = [
+    ...new Set(
+      resolved.flatMap((decal) =>
+        [decal.mask, decal.diffuse, decal.specular, decal.diffuseTint, decal.specularTint].filter(
+          (id) => id != null,
+        ),
+      ),
+    ),
+  ];
+  const { data: nameRows } =
+    nameIds.length === 0
+      ? { data: [] }
+      : await dataProvider.getMany<FigString & { id: number }>("figleafstrings", { ids: nameIds });
+  const names = new Map(
+    nameRows.map((row) => [row.id, row.value.toLowerCase().replace(/\.png$/, "")]),
+  );
+  const dyedMasks = [
+    ...new Set(
+      resolved.flatMap((decal) =>
+        decal.diffuse != null && (hasStrength(decal.diffuseDyes) || hasStrength(decal.specularDyes))
+          ? [decal.diffuse]
+          : [],
+      ),
+    ),
+  ];
+  const { data: tintSets } =
+    dyedMasks.length === 0
+      ? { data: [] }
+      : await dataProvider.getList<WartoolTintSet>("figleaftintsets", {
+          filter: {
+            "@raw": dyedMasks.map((id) => `maskSourceIndex=${id}`).join("|"),
+          },
+          pagination: { page: 1, perPage: 1000 },
+          sort: { field: "id", order: "ASC" },
+        });
+  const sizes = await loadDecalSizes();
+  const layers = async (kind: "diffuse" | "specular") => {
+    const found = await Promise.all(
+      resolved.map((decal) => decalLayer(kind, decal, names, tintSets, sizes)),
+    );
+    return found.filter((layer) => layer != null);
+  };
+  const [diffuse, specular] = await Promise.all([
+    layers("diffuse").then((found) => compositeLayers(found, false)),
+    layers("specular").then((found) => compositeLayers(found, true)),
+  ]);
+  const textures: DyedTextures = new Map();
+  for (const atlas of new Set([...diffuse.keys(), ...specular.keys()])) {
+    textures.set(atlas, {
+      diffuse: diffuse.get(atlas),
+      specular: specular.get(atlas),
+    });
+  }
+  return textures;
+};
+
+/**
+ * A figure part's textures on a body, dyed as the client dyes them: undefined while they load,
+ * and when the dyes have no strength (the part's published textures have its own dyes)
+ */
+export const useDyedTextures = (
+  part: string,
+  body: FigureBody | undefined,
+  dyes: PartDyes | undefined,
+) => {
+  const dataProvider = useWartoolDataProvider();
+  const enabled =
+    body != null && dyes != null && (hasStrength(dyes.diffuse) || hasStrength(dyes.specular));
+  const { data } = useQuery({
+    queryKey: ["figurePartDyes", part, body, dyes],
+    queryFn: async () => {
+      const figurePart = await loadFigurePart(dataProvider, part);
+      return figurePart == null
+        ? new Map()
+        : loadFigureTextures(dataProvider, [{ part: figurePart, dyes: dyes! }], body!);
+    },
+    enabled,
+    staleTime: Infinity,
+  });
+  return enabled ? data : undefined;
+};
+
+/** No dyes: each decal keeps its own */
+const ownDyes: PartDyes = { diffuse: [0, 0, 0, 0, 0, 0, 0, 0], specular: [0, 0, 0, 0, 0, 0, 0, 0] };
+
+/**
+ * The textures the figure parts named in `uses` (their figleaf names, in the order the client
+ * paints them) make on a body, each with its dyes: undefined while they load
+ */
+export const usePartTextures = (
+  uses: { part: string; dyes?: PartDyes }[] | undefined,
+  body: FigureBody | undefined,
+) => {
+  const dataProvider = useWartoolDataProvider();
+  const enabled = uses != null && body != null && uses.length > 0;
+  const { data } = useQuery({
+    queryKey: ["partTextures", uses, body],
+    queryFn: async () => {
+      const parts = await Promise.all(uses!.map((use) => loadFigurePart(dataProvider, use.part)));
+      return loadFigureTextures(
+        dataProvider,
+        uses!.flatMap((use, i) => {
+          const part = parts[i];
+          return part == null ? [] : [{ part, dyes: use.dyes ?? ownDyes }];
+        }),
+        body!,
+      );
+    },
+    enabled,
+    staleTime: Infinity,
+  });
+  return enabled ? data : undefined;
+};
+
+/**
+ * The textures of a whole figure on a body (`uses` its figleaf figure part ids, in order, with
+ * their dyes), as the client composites a character's skin: undefined while they load
+ */
+export const useFigureTextures = (
+  uses: { figurePart: number; dyes: PartDyes }[] | undefined,
+  body: FigureBody | undefined,
+) => {
+  const dataProvider = useWartoolDataProvider();
+  const enabled = uses != null && body != null && uses.length > 0;
+  const { data } = useQuery({
+    queryKey: ["figureTextures", uses, body],
+    queryFn: async () => {
+      const { data: parts } = await dataProvider.getMany<FigurePart & { id: number }>(
+        "figleaffigureparts",
+        {
+          ids: [...new Set(uses!.map((use) => use.figurePart))],
+        },
+      );
+      const byId = new Map(parts.map((part) => [part.id, part]));
+      return loadFigureTextures(
+        dataProvider,
+        uses!.flatMap((use) => {
+          const part = byId.get(use.figurePart);
+          return part == null ? [] : [{ part, dyes: use.dyes }];
+        }),
+        body!,
+      );
+    },
+    enabled,
+    staleTime: Infinity,
+  });
+  return enabled ? data : undefined;
+};

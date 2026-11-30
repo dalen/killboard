@@ -9,7 +9,9 @@
     "@graphql-typed-document-node/core": "^3.2.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@tanstack/react-query": "^5.108.4",
     "@tippyjs/react": "^4.2.6",
+    "chart.js": "^4.5.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "graphql": "^16.14.1",
@@ -18,6 +20,7 @@
     "lodash": "^4.18.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-error-boundary": "^6.1.6",
     "react-i18next": "^17.0.16",
     "react-leaflet": "^5.0.0",
     "react-router": "^8.5.3",
@@ -59,7 +62,9 @@
     "lint:fix": "oxlint --type-aware --fix src",
     "codegen": "graphql-codegen",
     "codegen-watch": "graphql-codegen -w",
-    "test:unit": "vitest"
+    "test:unit": "vitest",
+    "dev": "vite",
+    "codegen:check": "npm run codegen && git diff --exit-code -- src/__generated__"
   },
   "browserslist": {
     "production": [
