@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-30",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "0f69d2952f55719b29b7321a5da6b437a68d9d27",
-    "primaryWorktreeHead": "0f69d2952f55719b29b7321a5da6b437a68d9d27",
-    "primaryWorktreeState": "KC-032 Instance Encounter detail and Instance Runs count-label release 0f69d2952f55719b29b7321a5da6b437a68d9d27 is deployed on main; Build and Deploy run 46333201524 succeeded. Primary development resumes with KC-046. KC-028 Ranked recovery remains excluded and untouched; Gear Preview and unrelated worktrees remain preserved."
+    "deployedMain": "a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b",
+    "primaryWorktreeHead": "a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b",
+    "primaryWorktreeState": "KC-046 custom Guild Feud date ranges are deployed in a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b; Build and Deploy run 46335196418 succeeded. Production verification passed with populated records. Resume with KC-047. KC-028 Ranked recovery remains excluded and untouched; Gear Preview and unrelated worktrees remain preserved."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -729,15 +729,15 @@
       "id": "KC-046",
       "category": "Guild analytics",
       "priority": "P2",
-      "status": "In Development",
+      "status": "Verified and Complete",
       "title": "Expand bounded Guild head-to-head views",
       "dependencies": [],
       "acceptanceCriteria": [
         "Use the supported guild-pair filter with explicit date bounds and accurate totals.",
         "Player-facing copy describes recorded kills, not campaign wins."
       ],
-      "evidence": "Production supports guild1Id/guild2Id kill filtering; existing Guild Feud groundwork is deployed.",
-      "nextAction": "Inspect the existing Guild Feud implementation and production-backed pair/date filtering; choose one focused player-facing improvement with bounded dates and accurate recorded-kill totals."
+      "evidence": "Custom local-date bounds are URL-backed and shared by summary counts and Guild Feud rows. Local populated Playwright verified the inclusive 2026-11-20 through 2026-11-27 range as gte 2026-11-20T05:00:00.000Z and lt 2026-11-28T05:00:00.000Z; reset removed filter/cursor parameters while retaining unrelated query context. Desktop/tablet/phone layouts passed without overflow, page errors or failed requests. Deployed in a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b; Build and Deploy run 46335196418 succeeded. Production #3936 vs #16 returned 25 rows and 483/332 directional kills (difference 151) for the selected range; reset restored Last 30 days. Production desktop/phone checks had no errors or failed requests.",
+      "nextAction": "Preserve URL-backed custom date bounds and keep both directional counts and rows on the same interval."
     },
     {
       "id": "KC-047",
@@ -1215,8 +1215,8 @@
   "workloadTotals": {
     "requirements": 77,
     "actionable": 76,
-    "verifiedComplete": 35,
-    "completionPercent": 46.1,
+    "verifiedComplete": 36,
+    "completionPercent": 47.4,
     "retiredOutOfScope": 1
   }
 }
