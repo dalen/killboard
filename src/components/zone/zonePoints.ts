@@ -1,9 +1,85 @@
+import { gql } from '@apollo/client';
 import type { LatLngTuple } from 'leaflet';
-import type { GetZoneQuery } from '@/__generated__/graphql';
+import type { GetZoneQuery, ZoneMapPointsFragment } from '@/__generated__/graphql';
 import { MAP_SIZE } from '@/components/map/coordinates';
 
+/**
+ * What a zone's map shows of each of its points (ZoneOverviewMap). On Zone
+ * rather than MapPoint, an interface, which Apollo's cache can't match a
+ * fragment on without being told its types.
+ */
+export const ZONE_MAP_POINTS = gql`
+  fragment ZoneMapPoints on Zone {
+    mapPoints {
+      __typename
+      index
+      name
+      position {
+        x
+        y
+      }
+      ... on ChapterMapPoint {
+        chapterNumber
+        realm
+        rankMin
+        rankMax
+        mapIcon
+      }
+      ... on WarcampMapPoint {
+        realm
+        mapIcon
+      }
+      ... on PublicQuestMapPoint {
+        id
+        realm
+        difficulty
+        rankMin
+        rankMax
+        playersMin
+        playersMax
+        liveEvent {
+          name
+          startTime
+          endTime
+        }
+      }
+      ... on BattlefieldObjectiveMapPoint {
+        mapIcon
+        objective {
+          id
+          name
+        }
+      }
+      ... on KeepMapPoint {
+        mapIcon
+        keep {
+          id
+          name
+          realm
+          currentRealm
+        }
+      }
+      ... on LandmarkMapPoint {
+        importance
+        mapIcon
+        liveEvent {
+          name
+          startTime
+          endTime
+        }
+      }
+      ... on ZoneTransitionMapPoint {
+        toZone {
+          id
+          name
+        }
+      }
+    }
+  }
+`;
+
 export type ZoneData = NonNullable<GetZoneQuery['zone']>;
-export type ZoneMapPoint = ZoneData['mapPoints'][number];
+export type ZoneMapPoint = ZoneMapPointsFragment['mapPoints'][number];
 export type ZoneJournalEntry = ZoneData['warJournalEntries'][number];
 
 export type ChapterPoint = Extract<ZoneMapPoint, { __typename: 'ChapterMapPoint' }>;

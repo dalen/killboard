@@ -13,7 +13,7 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { Realm } from '@/__generated__/graphql';
 import { SkirmishScoreboard } from '@/components/skirmish/SkirmishScoreboard';
 import { SkirmishTopPlayer } from '@/components/skirmish/SkirmishTopPlayer';
-import { ZoneHeatmap } from '@/components/ZoneHeatmap';
+import { SkirmishMap } from '@/components/skirmish/SkirmishMap';
 import { SkirmishKills } from '@/components/skirmish/SkirmishKills';
 import { GuildHeraldry } from '@/components/guild/GuildHeraldry';
 import { SkirmishDamage } from '@/components/skirmish/SkirmishDamage';
@@ -333,9 +333,9 @@ export const Skirmish = ({
         <div className="column is-4">
           <div className="mx-4">
             <WarhammerPanel as="div" className="skirmish-heatmap-panel">
-              <ZoneHeatmap
+              <SkirmishMap
                 zoneId={skirmish.primaryZone?.id ?? ''}
-                points={data.skirmish.heatmap}
+                heatmap={data.skirmish.heatmap}
                 size={mapSize}
               />
             </WarhammerPanel>

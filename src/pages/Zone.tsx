@@ -15,6 +15,7 @@ import {
   pointKey,
   splitObjectiveName,
   warcampJournalLink,
+  ZONE_MAP_POINTS,
 } from '@/components/zone/zonePoints';
 import type { JournalLink, ZoneMapPoint } from '@/components/zone/zonePoints';
 import { findZoneInCampaign } from '@/components/zone/zoneList';
@@ -53,73 +54,10 @@ const ZONE = gql`
           activityType
         }
       }
-      mapPoints {
-        __typename
-        index
-        name
-        position {
-          x
-          y
-        }
-        ... on ChapterMapPoint {
-          chapterNumber
-          realm
-          rankMin
-          rankMax
-          mapIcon
-        }
-        ... on WarcampMapPoint {
-          realm
-          mapIcon
-        }
-        ... on PublicQuestMapPoint {
-          id
-          realm
-          difficulty
-          rankMin
-          rankMax
-          playersMin
-          playersMax
-          liveEvent {
-            name
-            startTime
-            endTime
-          }
-        }
-        ... on BattlefieldObjectiveMapPoint {
-          mapIcon
-          objective {
-            id
-            name
-          }
-        }
-        ... on KeepMapPoint {
-          mapIcon
-          keep {
-            id
-            name
-            realm
-            currentRealm
-          }
-        }
-        ... on LandmarkMapPoint {
-          importance
-          mapIcon
-          liveEvent {
-            name
-            startTime
-            endTime
-          }
-        }
-        ... on ZoneTransitionMapPoint {
-          toZone {
-            id
-            name
-          }
-        }
-      }
+      ...ZoneMapPoints
     }
   }
+  ${ZONE_MAP_POINTS}
 `;
 
 const ZONE_HEATMAP_OVERLAY = gql`

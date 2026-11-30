@@ -765,7 +765,8 @@
       "keeps": "Keeps",
       "landmarks": "Landmarks",
       "zoneExits": "Zone exits",
-      "heatmap": "Kills (last 7 days)"
+      "heatmap": "Kills (last 7 days)",
+      "kills": "Kills"
     },
     "chaptersAndWarcamps": "Chapters & warcamps",
     "rankLabel": "Rank {{range}}"

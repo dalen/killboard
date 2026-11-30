@@ -1,11 +1,9 @@
-.zone-leaflet-map {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  background: #0b0b0b;
-  border-radius: 4px;
-  // Keep Leaflet's panes and controls below Bulma's navbar dropdowns and modals.
-  isolation: isolate;
-  z-index: 0;
+// The map and, beside it, the layer for tooltips and popups that may reach
+// past the map's edges (OUTSIDE_TOOLTIP_PANE, OUTSIDE_POPUP_PANE).
+.zone-leaflet-map-frame {
+  position: relative;
+  // Over the page around the map, below Bulma's navbar dropdowns and modals.
+  z-index: 1;
 
   .leaflet-popup-content {
     margin: 0.6rem 0.8rem;
@@ -20,6 +18,52 @@
     box-shadow: 0 3px 14px rgb(0 0 0 / 60%);
   }
 
+  a.leaflet-popup-close-button {
+    color: #bbb;
+  }
+}
+
+.zone-leaflet-map-outside {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+
+  .leaflet-popup {
+    pointer-events: auto;
+  }
+
+  .leaflet-tooltip {
+    max-width: 20rem;
+    padding: 0.4rem 0.6rem;
+    background: #1b1b1b;
+    border-color: #1b1b1b;
+    color: #e8e1d0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: normal;
+    width: max-content;
+    box-shadow: 0 3px 14px rgb(0 0 0 / 60%);
+  }
+
+  .leaflet-tooltip-top::before {
+    border-top-color: #1b1b1b;
+  }
+
+  .leaflet-tooltip-bottom::before {
+    border-bottom-color: #1b1b1b;
+  }
+}
+
+.zone-leaflet-map {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #0b0b0b;
+  border-radius: 4px;
+  // Keep Leaflet's panes and controls below Bulma's navbar dropdowns and modals.
+  isolation: isolate;
+  z-index: 0;
+
   .leaflet-control-layers {
     background: #1b1b1b;
     color: #e8e1d0;
@@ -30,11 +74,6 @@
     align-items: center;
     gap: 0.35rem;
     cursor: pointer;
-  }
-
-  .leaflet-container a.leaflet-popup-close-button,
-  a.leaflet-popup-close-button {
-    color: #bbb;
   }
 
   .zone-map-label {

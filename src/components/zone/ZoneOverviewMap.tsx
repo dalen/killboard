@@ -1,10 +1,15 @@
 import { useCallback, useImperativeHandle, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { LayerGroup, LayersControl, Marker, Popup } from 'react-leaflet';
+import { LayerGroup, LayersControl, Marker, Popup, Tooltip } from 'react-leaflet';
 import type L from 'leaflet';
 import type { ReactElement, ReactNode, Ref } from 'react';
-import { ZoneLeafletMap } from '@/components/map/ZoneLeafletMap';
+import {
+  OUTSIDE_POPUP_PANE,
+  OUTSIDE_TOOLTIP_PANE,
+  placeMarkerTooltip,
+  ZoneLeafletMap,
+} from '@/components/map/ZoneLeafletMap';
 import { HeatmapLayer } from '@/components/map/HeatmapLayer';
 import type { HeatmapPoint } from '@/components/map/HeatmapLayer';
 import { worldToLatLng } from '@/components/map/coordinates';
@@ -103,15 +108,26 @@ export const ZoneOverviewMap = ({
   zoneId,
   mapSetup,
   points,
-  journalEntries,
+  journalEntries = [],
   heatmap,
+  layers: shownLayers,
+  heatmapShown = false,
+  heatmapLabel,
+  scrollWheelZoom = true,
   ref,
 }: {
   zoneId: string;
   mapSetup: MapSetupBounds;
   points: GroupedZonePoints;
-  journalEntries: readonly ZoneJournalEntry[];
+  journalEntries?: readonly ZoneJournalEntry[];
   heatmap?: readonly HeatmapPoint[];
+  /** The point layers to offer; all of them when left out. */
+  layers?: readonly ZoneLayerKey[];
+  /** Whether the heatmap layer starts on. */
+  heatmapShown?: boolean;
+  /** The heatmap layer's name; the zone page's last 7 days of kills by default. */
+  heatmapLabel?: string;
+  scrollWheelZoom?: boolean;
   ref?: Ref<ZoneOverviewMapHandle>;
 }): ReactElement => {
   const { t } = useTranslation(['common', 'pages']);
@@ -148,10 +164,12 @@ export const ZoneOverviewMap = ({
     [mapSetup],
   );
 
+  // A point's details show on hover; a click keeps them open (a popup), so
+  // their links can be followed. Both may reach past the map's edges.
   const pointMarker = (
     point: ZoneMapPoint,
     icon: number | L.Icon,
-    popup: ReactNode,
+    details: ReactNode,
     zIndexOffset = 0,
   ): ReactElement => (
     <Marker
@@ -159,10 +177,26 @@ export const ZoneOverviewMap = ({
       ref={registerMarker(pointKey(point))}
       position={position(point)}
       icon={typeof icon === 'number' ? leafletIcon(icon) : icon}
-      title={point.name}
+      alt={point.name}
       zIndexOffset={zIndexOffset}
+      eventHandlers={{
+        tooltipopen: (event) => {
+          const marker = event.target as L.Marker;
+          if (marker.isPopupOpen()) {
+            marker.closeTooltip();
+          } else {
+            placeMarkerTooltip(marker, event.tooltip);
+          }
+        },
+        popupopen: (event) => (event.target as L.Marker).closeTooltip(),
+      }}
     >
-      <Popup>{popup}</Popup>
+      <Tooltip pane={OUTSIDE_TOOLTIP_PANE} direction="top">
+        {details}
+      </Tooltip>
+      <Popup pane={OUTSIDE_POPUP_PANE} autoPan={false}>
+        {details}
+      </Popup>
     </Marker>
   );
 
@@ -317,13 +351,17 @@ export const ZoneOverviewMap = ({
   return (
     <ZoneLeafletMap
       zoneId={zoneId}
-      scrollWheelZoom
+      scrollWheelZoom={scrollWheelZoom}
       mapRef={mapRef}
       className="zone-overview-map"
     >
       <LayersControl position="topright">
         {layers
-          .filter((layer) => layer.markers.length > 0)
+          .filter(
+            (layer) =>
+              layer.markers.length > 0 &&
+              (shownLayers == null || shownLayers.includes(layer.key)),
+          )
           .map((layer) => (
             <LayersControl.Overlay
               key={layer.key}
@@ -334,7 +372,10 @@ export const ZoneOverviewMap = ({
             </LayersControl.Overlay>
           ))}
         {heatmap && heatmap.length > 0 && (
-          <LayersControl.Overlay name={t('pages:zonePage.layers.heatmap')}>
+          <LayersControl.Overlay
+            name={heatmapLabel ?? t('pages:zonePage.layers.heatmap')}
+            checked={heatmapShown}
+          >
             <HeatmapLayer points={heatmap} />
           </LayersControl.Overlay>
         )}
