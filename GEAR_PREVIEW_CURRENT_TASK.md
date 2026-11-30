@@ -1,3 +1,7 @@
+## Next renderer consolidation gate — FigurePart masks and ownership — 2026-11-30
+
+Wholdar's first-hand ScryTome client research is preserved verbatim in `WARTOOL_TECHNICAL_HANDOFF.md`; permanent lesson LL-013 records the 32-bit geometry/decal mask contract. During Phase 2 consolidation, compare the extracted asset decoder and WarLib correction before changing renderer behavior: region `+0x08`, geometry state mask `+0x0c`, decal state mask `+0x5c`, eligibility `(mask & state) == state`, independent per-nibble overrides, four hair states plus matching decals, direct region-23 helm geometry, full figure reconstruction after equipment removal, canvases 0/1 composition, and submesh-based body ownership. Add targeted automated tests using source-backed fixtures. Determine whether assets contain complete masks or require regeneration. The 6009 explanation is explicitly a hypothesis; do not reopen accepted visuals or infer that their corrections failed.
+
 ## Recovery and #30 progress — 2026-11-30
 
 One local recovery bundle is prepared at .codex/recovery/gear-preview-recovery-dfc4e3be3219-2026-11-30.zip (14 approved screenshots and 14 necessary backdrop images; ZIP/hash manifest verified; current/archive screenshots, caches and generated output excluded). Proposed commit/push to Emissaryx/killboard:codex/gear-preview is in .codex/recovery/GEAR_PREVIEW_RECOVERY_PROPOSAL.md and awaits owner approval; no Git write was performed.

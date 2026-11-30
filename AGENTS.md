@@ -85,4 +85,6 @@ Avoid repeating completed audits, rebuilding working behavior or chasing specula
 
 **LL-012 — Accurate progress:** Investigation time is not a completed deliverable. Report progress from verified outcomes.
 
+**LL-013 — Preserve FigurePart state masks:** Geometry and decal entries carry independent 32-bit state masks. Keep the raw mask, decode geometry region at `+0x08`, geometry mask at `+0x0c`, and decal mask at `+0x5c`; apply `(mask & state) == state` without flattening nibble overrides. Rebuild the complete figure after equipment transitions and transfer body-region ownership only for an actual equipment submesh. Verify these rules with targeted tests against source-backed extracted assets before consolidation; a plausible 6009 cause remains a hypothesis until reproduced and traced.
+
 For each significant recurring failure or important discovery, record a new lesson and add an enforceable procedure or regression test when appropriate. Never remove lessons just because the associated task is complete. Coordinate adoption with DEV-01 and provide relevant storage-maintenance standards to OPS-01.

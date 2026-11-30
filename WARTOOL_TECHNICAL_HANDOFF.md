@@ -135,3 +135,36 @@ The first standalone prototype used only `base_body_01/{body}.glb` as its rig/sk
 Authorized `/live/art/figures/base_hair_a_01/dwm.glb` (171,408 bytes) uses material `skin_1`, `alphaMode=MASK`, `alphaCutoff=0.5019608`, diffuse map0 and KHR specular map1. Its UV bounds are U .72782–.97240 / V .09401–.36608; actual mesh geometry has location23 (165 vertices), although aggregate location ownership lists `[23,25]`. Extracted diffuse is 512×512 RGBA with alpha extrema 0–255, 87.83% pixels below alpha128 and 11.39% at alpha≥250; specular alpha is opaque. Wartool `NpcViewer.tsx:211–225` composes a FigurePart diffuse into the skin atlas with `overSkin(map, skin)`; `WornModel` applies this composition to parts before coverage (`NpcViewer.tsx:397`). `gameMaterial.ts` preserves alpha test/map and specular map. Preserve this ordering and source maps when adapting the renderer.
 
 The user rejected the prototype's close-up hairline: hair visibly bleeds into the scalp at the top center, forehead and temples. The specialist is checking atlas alpha/UV/material ordering and native mesh source/layer tag initialization. Close-up front/side/rear and same-input Wartool/ScryTome evidence are required; no hairline fix or visual parity is established yet.
+
+### Wholdar's first-hand client research — preserve verbatim (2026-11-30)
+
+The following explanation is first-hand research from the developer of ScryTome's Gear Preview. Preserve its exact text and distinguish its directly observed findings from the explicitly stated Knight 6009 hypothesis:
+
+```text
+The four hair variants are the geometry entries in the hair figpart. 16 bytes each, region at +0x08, and at +0x0c a 32-bit mask of the states the entry is allowed in: 0xfffffff1 full, ...f2 hat, ...f4 helm, ...f8 none (those have no mesh). An entry is used when (mask & state) == state. The decal records have the same kind of mask at +0x5c, so the hair paint swaps along with the mesh.
+
+
+And yes on extraction - had to redo it. Had +0x0c down as a -1/0 flag at first, which flattens the variants. One gotcha came up - some helms leave the nibble at 0 and instead bring their own mesh for the hair region (23), so you need both paths.
+
+
+Helm coming off - as far as I can tell the client doesn't restore anything. It rebuilds the whole figure from the base and just leaves the helm's figpart out, so hair is back at full by itself.
+
+
+Which is probably also your Braggart problem. Haven't seen exactly that one, here I rebuild on every change right now\.. Had the opposite though: bare legs under a Witch Hunter coat, because the coat paints its trousers onto the base body's legs. Body works like the head: armour only takes over a body region if its geom really has a submesh for it, and base body + armour all sample one body texture (canvas 0) made from skin, underwear and the decals of everything worn. Messed up underwear sounds like that second nibble not getting reset, but that part is a guess.
+```
+
+#### Consolidation and helmet/hair verification gate
+
+Before changing mask decoding, model conversion, state reconstruction or geometry ownership, compare current code and extracted assets with this source contract and Dalen's WarLib correction. First identify its exact repository/commit and asset rebuild status; do not implement a speculative workaround for the Knight 6009 hypothesis.
+
+Verify with targeted automated coverage and source-backed fixtures:
+
+1. Preserve the full 32-bit FigurePart state field; geometry region is read from `+0x08`, geometry state eligibility from `+0x0c`, and decal state masks from `+0x5c`.
+2. Evaluate mask eligibility as `(mask & state) == state`, preserving independent state overrides for each nibble.
+3. Cover all four hair geometry states (`full`, `hat`, `helm`, `none`) and the matching hair decal state changes.
+4. Cover helms that set no hair-state nibble but provide their own region-23 geometry.
+5. Reconstruct the figure after each equipment transition so removal returns hair and underwear state to the base-plus-current-parts composition.
+6. Confirm the renderer composes one shared canvas-0 body texture from skin, underwear and worn decals; one shared canvas-1 head texture; and transfers body-region ownership only when an equipment submesh actually exists.
+7. Inspect the actual extracted assets to establish whether these complete masks are present or whether a source-accurate asset rebuild is required. Keep approved screenshots and appearance decisions intact; verify new behavior without repeating accepted cases.
+
+The mask, reconstruction and geometry-ownership checks are required automated regressions. They supplement focused browser/rendered verification. Record observed facts, hypotheses and source gaps separately; do not mark Knight 6009's original cause confirmed from this research alone.
