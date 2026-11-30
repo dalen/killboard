@@ -1,3 +1,13 @@
+# Deployed release — Equipment career selector and set catalogue reconciliation — 2026-11-29
+
+Deployed to Dalen `main` in commit `da706c1094d9e66b0296c900cddd36b2a6bf60ec` (`Simplify equipment career selection and reconcile sets`). GitHub Actions Build and Deploy run [46327919023](https://github.com/dalen/killboard/actions/runs/46327919023) completed successfully. The candidate was based directly on the latest `origin/main` commit `cd07bede24bc0ea1345394f8df74c0eb364aacf0` and contained only the four reviewed Equipment files.
+
+- Replaced the 24-career button grid with one alphabetized shared Warhammer dropdown containing all 24 careers and the All careers default. Selection stays in the URL, survives refresh, and All careers removes only the career filter.
+- Bounded per-career item queries now confirm set membership by stable item-set IDs. Entirely unmatched sets are excluded; mismatched pieces and incomplete set records are labelled and excluded from confirmed totals. No full item database request or dependency change was added.
+- The exact candidate passed `npm test` and `git diff --check`. Local populated comparison of Archmage Triumphant and Victorious showed 7/8 listed pieces confirmed for each; the unconfirmed jewellery pieces were labelled and not counted as confirmed membership. The rendered comparison retained combined statistics, differences and set-bonus thresholds.
+- Production verification opened the populated Equipment route and confirmed all 25 selector entries (All careers plus 24 alphabetized careers), URL selection and refresh persistence, two populated set comparisons, and the mismatch disclosures. Desktop, tablet and phone viewports (1440, 768 and 390px) had no horizontal document overflow or failed data requests. A browser console 404 was the existing static-host response for a client-side route; the app and populated data rendered normally.
+- Production screenshots: `%TEMP%\killboard-equipment-production-desktop.png` and `%TEMP%\killboard-equipment-production-phone.png`. The shared candidate branch is `codex/equipment-catalogue-reconciliation`. Gear Preview, the inactive Ranked recovery edit, other worktree changes and untracked textures were not part of this release.
+
 # Deployed release — full-width character pagination — 2026-11-29
 
 Deployed to Dalen `main` in commit `b8ee1300fd9e9a578316a3df71656bc416fa8b3c` (`fix: unify character pagination footer`). GitHub Actions Build and Deploy run [46324140757](https://github.com/dalen/killboard/actions/runs/46324140757) succeeded. Based on deployed character pagination correction `6955bedacad871aed842864f9bb6369a25d643fe`.

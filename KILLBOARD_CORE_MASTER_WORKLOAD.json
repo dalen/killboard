@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-29",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "b8ee1300fd9e9a578316a3df71656bc416fa8b3c",
-    "primaryWorktreeHead": "b8ee1300fd9e9a578316a3df71656bc416fa8b3c",
-    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is based on deployed KC-077 full-width character pagination commit b8ee1300fd9e9a578316a3df71656bc416fa8b3c. The character Kills and Deaths use one page-size selector in a shared full-width footer with independent page navigation; footer-style pagers no longer float over Warhammer panel frames. KC-032 Scenario list, Skirmish detail, Instance Hub and Guild Feud panel families are production verified; KC-076 Scenario group-size filters and KC-077 shared pagination are deployed. KC-028 Ranked changes remain local and preserved as inactive recovery material, excluded from release scope."
+    "deployedMain": "da706c1094d9e66b0296c900cddd36b2a6bf60ec",
+    "primaryWorktreeHead": "da706c1094d9e66b0296c900cddd36b2a6bf60ec",
+    "primaryWorktreeState": "Primary branch codex/killboard-core-primary is fast-forwarded to the deployed Equipment career selector and set catalogue reconciliation commit da706c1094d9e66b0296c900cddd36b2a6bf60ec. Its only local change is the excluded KC-028 RankedLeaderboard recovery edit, preserved and not released. Earlier KC-032 panel families, KC-076 Scenario group-size filters and KC-077 shared pagination remain deployed and production verified. Gear Preview remains authorized and untouched."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -614,15 +614,15 @@
       "id": "KC-038",
       "category": "Equipment data",
       "priority": "P1",
-      "status": "Outstanding",
+      "status": "Verified and Complete",
       "title": "Reconcile Equipment set catalogue with current item records",
       "dependencies": [],
       "acceptanceCriteria": [
         "Every catalogue set/piece is matched by stable identifiers where possible.",
         "Missing, renamed and stale source-index entries are labelled and excluded from definitive totals."
       ],
-      "evidence": "Existing MYP set catalogue and API membership differ for some records; mismatch caveat is already documented.",
-      "nextAction": "Maintain bounded reconciliation against item-set relationships; do not pull the full item database."
+      "evidence": "Released in da706c1094d9e66b0296c900cddd36b2a6bf60ec and deployed successfully in GitHub Actions run 46327919023. Career selection uses one alphabetized 24-career Warhammer dropdown with URL persistence. Bounded per-career API records are matched by stable item-set IDs; unmatched sets are omitted, stale pieces are labelled and excluded from confirmed totals, and confirmed current records remain available for comparison. npm test, git diff --check, populated local and production comparisons, and desktop/tablet/phone checks passed.",
+      "nextAction": "Keep the bounded membership check and mismatch disclosures when the catalogue is updated; do not retrieve the full item database."
     },
     {
       "id": "KC-039",
@@ -1215,8 +1215,8 @@
   "workloadTotals": {
     "requirements": 77,
     "actionable": 76,
-    "verifiedComplete": 34,
-    "completionPercent": 44.7,
+    "verifiedComplete": 35,
+    "completionPercent": 46.1,
     "retiredOutOfScope": 1
   }
 }
