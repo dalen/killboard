@@ -3,11 +3,10 @@ import { sum } from 'lodash';
 import { CareerIcon } from '@/components/CareerIcon';
 import { GuildLink } from '@/components/global/GuildLink';
 import { GuildHeraldry } from '@/components/guild/GuildHeraldry';
-import { killDamageText } from '@/utils';
 import type { ReactElement } from 'react';
 import type {
+  AbilityKillDamageFragment,
   AttackerFragment,
-  KillDamageFragment,
 } from '@/__generated__/graphql';
 import { gql } from '@apollo/client';
 
@@ -26,23 +25,27 @@ export const KILL_ATTACKER_FRAGMENT = gql`
       name
       realm
       heraldry {
-        emblem
-        pattern
-        color1
-        color2
+        emblemDetails {
+          id
+        }
+        patternDetails {
+          id
+        }
+        primaryColor {
+          id
+        }
+        secondaryColor {
+          id
+        }
         shape
       }
     }
   }
 `;
 
-export const KILL_DAMAGE_FRAGMENT = gql`
-  fragment KillDamage on KillDamage {
-    attackerType
-    damageType
-    attacker {
-      id
-    }
+// An attacker's damage with one ability; no ability is auto attack damage.
+export const ABILITY_KILL_DAMAGE_FRAGMENT = gql`
+  fragment AbilityKillDamage on AbilityKillDamage {
     ability {
       id
       name
@@ -51,6 +54,9 @@ export const KILL_DAMAGE_FRAGMENT = gql`
     damageAmount
   }
 `;
+
+const abilityDamageText = (damage: AbilityKillDamageFragment): string =>
+  damage.ability ? damage.ability.name || 'Unknown' : 'Auto Attack';
 
 export const Attacker = ({
   title,
@@ -61,16 +67,16 @@ export const Attacker = ({
 }: {
   title: string;
   attacker: AttackerFragment;
-  killDamage: KillDamageFragment[];
+  killDamage: AbilityKillDamageFragment[];
   showKillDamage: boolean;
   deathblow: boolean;
 }): ReactElement => {
-  // Group killdamage by ability.name and ability.iconUrl
-  const killDamageGrouped = killDamage.reduce<KillDamageFragment[]>(
+  // Group killdamage by ability name and icon
+  const killDamageGrouped = killDamage.reduce<AbilityKillDamageFragment[]>(
     (acc, curr) => {
       const existing = acc.find(
         (e) =>
-          killDamageText(e) === killDamageText(curr) &&
+          abilityDamageText(e) === abilityDamageText(curr) &&
           e.ability?.iconUrl === curr.ability?.iconUrl,
       );
       if (existing) {
@@ -147,9 +153,7 @@ export const Attacker = ({
               {killDamageGrouped
                 .toSorted((e1, e2) => e2.damageAmount - e1.damageAmount)
                 .map((damage, index) => (
-                  <tr
-                    key={`${damage.attackerType}-${damage.damageType}-${damage.ability?.id ?? 'none'}-${index}`}
-                  >
+                  <tr key={`${damage.ability?.id ?? 'auto'}-${index}`}>
                     <td style={{ verticalAlign: 'middle' }}>
                       {damage.ability && (
                         <figure className="image is-24x24">
@@ -157,7 +161,7 @@ export const Attacker = ({
                         </figure>
                       )}
                     </td>
-                    <td>{killDamageText(damage)}</td>
+                    <td>{abilityDamageText(damage)}</td>
                     <td align="right">{damage.damageAmount}</td>
                     <td align="right">
                       {((damage.damageAmount / killDamageSum) * 100).toFixed(1)}

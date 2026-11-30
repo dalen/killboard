@@ -28,10 +28,18 @@ export const SCENARIO_SCOREBOARD_FRAGMENT = gql`
       name
       realm
       heraldry {
-        emblem
-        pattern
-        color1
-        color2
+        emblemDetails {
+          id
+        }
+        patternDetails {
+          id
+        }
+        primaryColor {
+          id
+        }
+        secondaryColor {
+          id
+        }
         shape
       }
     }

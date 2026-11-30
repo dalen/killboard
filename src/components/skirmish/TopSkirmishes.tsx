@@ -31,10 +31,18 @@ const TOP_SKIRMISHES = gql`
           name
           realm
           heraldry {
-            emblem
-            pattern
-            color1
-            color2
+            emblemDetails {
+              id
+            }
+            patternDetails {
+              id
+            }
+            primaryColor {
+              id
+            }
+            secondaryColor {
+              id
+            }
             shape
           }
         }

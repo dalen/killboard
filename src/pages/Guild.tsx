@@ -26,10 +26,18 @@ const GUILD_INFO = gql`
       level
       realm
       heraldry {
-        emblem
-        pattern
-        color1
-        color2
+        emblemDetails {
+          id
+        }
+        patternDetails {
+          id
+        }
+        primaryColor {
+          id
+        }
+        secondaryColor {
+          id
+        }
         shape
       }
       leader {

@@ -5,9 +5,9 @@ import sortBy from 'lodash/sortBy';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import {
+  ABILITY_KILL_DAMAGE_FRAGMENT,
   Attacker,
   KILL_ATTACKER_FRAGMENT,
-  KILL_DAMAGE_FRAGMENT,
 } from '@/components/kill/Attacker';
 import { CareerIcon } from '@/components/CareerIcon';
 import { GuildLink } from '@/components/global/GuildLink';
@@ -59,10 +59,18 @@ const KILL_DETAILS = gql`
           name
           realm
           heraldry {
-            emblem
-            pattern
-            color1
-            color2
+            emblemDetails {
+              id
+            }
+            patternDetails {
+              id
+            }
+            primaryColor {
+              id
+            }
+            secondaryColor {
+              id
+            }
             shape
           }
         }
@@ -70,8 +78,16 @@ const KILL_DETAILS = gql`
       attackers {
         ...Attacker
       }
-      damage {
-        ...KillDamage
+      damageSources {
+        __typename
+        ... on PlayerKillDamage {
+          attacker {
+            id
+          }
+          abilities {
+            ...AbilityKillDamage
+          }
+        }
       }
       deathblow {
         id
@@ -79,7 +95,7 @@ const KILL_DETAILS = gql`
     }
   }
 
-  ${KILL_DAMAGE_FRAGMENT}
+  ${ABILITY_KILL_DAMAGE_FRAGMENT}
   ${KILL_ATTACKER_FRAGMENT}
 `;
 
@@ -100,6 +116,15 @@ export const Kill = (): ReactElement => {
   }
 
   const date = new Date(kill.time);
+
+  // A player attacker's damage, by ability.
+  const damageBy = (characterId: string) =>
+    kill.damageSources.flatMap((source) =>
+      source.__typename === 'PlayerKillDamage' &&
+      source.attacker?.id === characterId
+        ? source.abilities
+        : [],
+    );
 
   return (
     <div className="container is-max-widescreen mt-2">
@@ -168,9 +193,7 @@ export const Kill = (): ReactElement => {
           <Attacker
             title={t('pages:killPage.killer')}
             attacker={kill.attackers[0]}
-            killDamage={kill.damage.filter(
-              (e) => e.attacker?.id === kill.attackers[0].character.id,
-            )}
+            killDamage={damageBy(kill.attackers[0].character.id)}
             showKillDamage
             deathblow={kill.deathblow?.id === kill.attackers[0].character.id}
           />
@@ -179,9 +202,7 @@ export const Kill = (): ReactElement => {
               <Attacker
                 title="Assist"
                 attacker={attacker}
-                killDamage={kill.damage.filter(
-                  (e) => e.attacker?.id === attacker.character.id,
-                )}
+                killDamage={damageBy(attacker.character.id)}
                 showKillDamage
                 key={`assisting_attacker_${attacker.character.id}`}
                 deathblow={kill.deathblow?.id === attacker.character.id}
