@@ -4,9 +4,10 @@ import { useQuery } from '@apollo/client/react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
-import { Realm } from '@/__generated__/graphql';
+import { Realm, SortEnumType } from '@/__generated__/graphql';
 import type {
   GuildFilterInput,
+  GuildInfoSortInput,
   Query,
 } from '@/__generated__/graphql';
 import { GuildHeraldry } from '@/components/guild/GuildHeraldry';
@@ -25,6 +26,7 @@ const GUILD_REGISTER = gql`
     $before: String
     $last: Int
     $where: GuildFilterInput
+    $order: [GuildInfoSortInput!]
   ) {
     guilds(
       first: $first
@@ -32,6 +34,7 @@ const GUILD_REGISTER = gql`
       before: $before
       last: $last
       where: $where
+      order: $order
     ) {
       nodes {
         id
@@ -105,6 +108,25 @@ const getFilters = (search: URLSearchParams): GuildFilterInput => {
   return where;
 };
 
+// How the API orders the guilds for each sort option; ties go by name.
+const getOrder = (sort: string | null): GuildInfoSortInput[] => {
+  const byName = { name: SortEnumType.Asc };
+  switch (sort) {
+    case 'name-desc':
+      return [{ name: SortEnumType.Desc }];
+    case 'level-desc':
+      return [{ level: SortEnumType.Desc }, byName];
+    case 'level-asc':
+      return [{ level: SortEnumType.Asc }, byName];
+    case 'members-desc':
+      return [{ memberCount: SortEnumType.Desc }, byName];
+    case 'members-asc':
+      return [{ memberCount: SortEnumType.Asc }, byName];
+    default:
+      return [byName];
+  }
+};
+
 export const GuildRegister = (): ReactElement => {
   const { t } = useTranslation(['common', 'pages']);
   const [search, setSearch] = useSearchParams();
@@ -140,6 +162,7 @@ export const GuildRegister = (): ReactElement => {
   const variables = useMemo(
     () => ({
       where: getFilters(search),
+      order: getOrder(search.get('sort')),
       after: search.get('guildAfter') ?? undefined,
       before: search.get('guildBefore') ?? undefined,
     }),
@@ -220,15 +243,7 @@ export const GuildRegister = (): ReactElement => {
 
   if (error) return <ErrorMessage name={error.name} message={error.message} />;
 
-  const guilds = [...(data?.guilds?.nodes ?? [])].toSorted((left, right) => {
-    const sort = search.get('sort') ?? 'name-asc';
-    if (sort.startsWith('level')) {
-      const levelDelta = left.level - right.level;
-      if (levelDelta !== 0) return sort === 'level-desc' ? -levelDelta : levelDelta;
-    }
-    const nameDelta = left.name.localeCompare(right.name);
-    return sort === 'name-desc' ? -nameDelta : nameDelta;
-  });
+  const guilds = data?.guilds?.nodes ?? [];
   const pageInfo = data?.guilds?.pageInfo;
 
   return (
@@ -300,7 +315,7 @@ export const GuildRegister = (): ReactElement => {
                 />
               </div>
               <div className="column is-3">
-                <label className="label" htmlFor="guild-register-sort">{t('pages:guildRegister.sortCurrentPage')}</label>
+                <label className="label" htmlFor="guild-register-sort">{t('pages:guildRegister.sortBy')}</label>
                 <div className="select is-fullwidth">
                   <select
                     id="guild-register-sort"
@@ -311,6 +326,8 @@ export const GuildRegister = (): ReactElement => {
                     <option value="name-desc">{t('pages:guildRegister.nameDesc')}</option>
                     <option value="level-desc">{t('pages:guildRegister.levelDesc')}</option>
                     <option value="level-asc">{t('pages:guildRegister.levelAsc')}</option>
+                    <option value="members-desc">{t('pages:guildRegister.membersDesc')}</option>
+                    <option value="members-asc">{t('pages:guildRegister.membersAsc')}</option>
                   </select>
                 </div>
               </div>
