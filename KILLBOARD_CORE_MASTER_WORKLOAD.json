@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-30",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "e9895ce",
-    "primaryWorktreeHead": "efc3ac9",
-    "primaryWorktreeState": "KC-078 Guild Feud discoverability and KC-079 expanded guild About card readability are in development in the primary worktree; local functional and responsive verification passed, production verification pending. Preserve unrelated modified src/pages/RankedLeaderboard.tsx as retired KC-028 recovery."
+    "deployedMain": "023465b",
+    "primaryWorktreeHead": "023465b",
+    "primaryWorktreeState": "KC-078 and KC-079 are deployed and production-verified in 023465b (Build and Deploy 46358443451); the current application matches that deployment. Preserve modified retired src/pages/RankedLeaderboard.tsx and do not stage it."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -1215,7 +1215,7 @@
       "id": "KC-078",
       "category": "Guild Feud",
       "priority": "P1",
-      "status": "In Development",
+      "status": "Verified and Complete",
       "title": "Make Guild Feud easy to find and start",
       "dependencies": [],
       "acceptanceCriteria": [
@@ -1223,29 +1223,29 @@
         "Players can search and select two distinct guilds using bounded name lookups, then open the existing comparison route.",
         "The launcher and its controls render and work at desktop, tablet and phone widths without horizontal page overflow."
       ],
-      "evidence": "Verified local interaction selects Goblin Workers Union (#3936) and Kingsmen (#16) and produces /guild/3936/feud/16. Populated local rendering at 1440/768/390px has no horizontal overflow, page errors or failed requests. Production verification pending.",
-      "nextAction": "Release under routine authorization, verify the top-level link and populated pair flow in production, then record workflow and commit."
+      "evidence": "Deployed to origin/main in 023465bf580f60e38a3cb782f6086c4648f27d32; GitHub Actions Build and Deploy run 46358443451 succeeded. Production navigation from /guilds opened Guild Feud; live searches selected Goblin Workers Union (#3936) and Kingsmen (#16), and Compare head-to-head generated /guild/3936/feud/16. Six GraphQL requests returned HTTP 200. Expanded About remained open with grid layout at 1440/768/390px; emblem widths were 56/56/42px and the phone name region was 299px. No document overflow or page errors. The static host returned its established 404 document status for the client-routed /guilds URL while rendering the populated SPA normally. Production screenshots: %TEMP%\\guild-feud-discoverability-prod-desktop.png and %TEMP%\\guild-feud-discoverability-prod-phone.png.",
+      "nextAction": "Preserve the top-level entry and reuse the existing comparison route; avoid duplicate Guild Feud shortcuts."
     },
     {
       "id": "KC-079",
       "category": "Guild Feud",
       "priority": "P1",
-      "status": "In Development",
+      "status": "Verified and Complete",
       "title": "Keep guild About details readable on comparison cards",
       "dependencies": [],
       "acceptanceCriteria": [
         "Opening About on either Guild Feud identity card does not collapse the guild emblem or name into a narrow column.",
         "Guild identity and expanded description remain legible at desktop, tablet and phone widths."
       ],
-      "evidence": "Local populated regression reproduction on /guild/3936/feud/16 confirmed the shared identity-frame display:flex override and showed the fix retaining grid layout with a 42px emblem and approximately 299px name region at phone width. All three viewports pass overflow and browser-error checks. Production verification pending.",
-      "nextAction": "Release with KC-078 and verify the expanded About state in production at desktop/tablet/phone widths."
+      "evidence": "Deployed to origin/main in 023465bf580f60e38a3cb782f6086c4648f27d32; GitHub Actions Build and Deploy run 46358443451 succeeded. Production navigation from /guilds opened Guild Feud; live searches selected Goblin Workers Union (#3936) and Kingsmen (#16), and Compare head-to-head generated /guild/3936/feud/16. Six GraphQL requests returned HTTP 200. Expanded About remained open with grid layout at 1440/768/390px; emblem widths were 56/56/42px and the phone name region was 299px. No document overflow or page errors. The static host returned its established 404 document status for the client-routed /guilds URL while rendering the populated SPA normally. Production screenshots: %TEMP%\\guild-feud-discoverability-prod-desktop.png and %TEMP%\\guild-feud-discoverability-prod-phone.png.",
+      "nextAction": "Preserve the grid override and check expanded About when changing shared guild identity-card styling."
     }
   ],
   "workloadTotals": {
     "requirements": 79,
     "actionable": 78,
-    "verifiedComplete": 46,
-    "completionPercent": 59,
+    "verifiedComplete": 48,
+    "completionPercent": 62,
     "retiredOutOfScope": 1
   }
 }
