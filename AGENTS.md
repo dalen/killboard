@@ -51,6 +51,12 @@
 - Distinguish implemented and production-verified fields, partial existing contracts, merged upstream changes awaiting deployment, development-only fields and unfulfilled requests. A merge or schema field alone does not complete a workload requirement; verify production behavior before integrating or updating status.
 - Proposed label vocabulary: use existing `enhancement`/`bug` where appropriate; add `api-request` for API contract requests, `server-dependency` for upstream work, `awaiting-deployment` only after a linked server change is merged, and optional `gear-preview`/`campaign` domain labels. Do not repurpose the existing `dependencies` label, which is used for dependency-update work.
 
+## Cross-agent communication
+
+- DEV-03 independently owns Gear Preview. Do not interrupt, supervise, audit or routinely update that work. Contact DEV-03 only when newly verified API functionality directly unblocks a Gear Preview requirement, a genuine shared-code conflict needs resolution, a breaking API/dependency change affects Gear Preview, or DEV-03 requests help.
+- Send routine coordination and status directly to DEV-01. Do not send DEV-03 routine updates about upstream commits, documentation, checkpoints, PR status, CI or unrelated Killboard releases. Do not investigate DEV-03's authorization, release decisions, workload or progress.
+- Keep development responsibilities separate and communicate only on a material dependency or explicit request. Do not initiate periodic synchronization or integration cycles without a concrete shared change.
+
 ## Small, frequent releases
 
 - Prepare a release after one substantial feature or two to three related smaller improvements.

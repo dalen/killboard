@@ -11,12 +11,18 @@ import { ItemPopupTrigger } from '@/components/item/ItemPopupTrigger';
 import { itemNameClass } from '@/itemUtils';
 import type { SearchQuery } from '@/__generated__/graphql';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import {
+  getSearchResultIcon,
+  getSearchResultLink,
+  getSearchResultZone,
+  type SearchResult,
+} from '@/pages/searchResults';
 import { type ReactElement, type ReactNode, useState } from 'react';
 import clsx from 'clsx';
 
-// Every result has its type, id and name; a result of a type without a
-// fragment here (one the API adds later) still shows by those.
-const SEARCH = gql`
+// LiveEvent.id currently fails in the production API resolver. Fetch IDs only
+// for result types whose existing routes need them so other results still load.
+export const SEARCH = gql`
   query Search(
     $query: String!
     $first: Int
@@ -33,9 +39,9 @@ const SEARCH = gql`
     ) {
       nodes {
         __typename
-        id
         name
         ... on Character {
+          id
           level
           career
           renownRank
@@ -46,14 +52,44 @@ const SEARCH = gql`
             }
           }
         }
+        ... on Guild {
+          id
+        }
         ... on Item {
+          id
           iconUrl
           rarity
           itemSet {
             id
           }
         }
+        ... on Quest {
+          id
+        }
+        ... on Creature {
+          id
+        }
+        ... on Instance {
+          id
+        }
+        ... on WarJournalStoryline {
+          id
+        }
+        ... on WarJournalEntry {
+          id
+          storyline {
+            id
+            name
+          }
+        }
+        ... on Zone {
+          id
+        }
+        ... on GameObject {
+          id
+        }
         ... on Keep {
+          id
           position {
             zone {
               id
@@ -62,6 +98,7 @@ const SEARCH = gql`
           }
         }
         ... on BattlefieldObjective {
+          id
           position {
             zone {
               id
@@ -70,6 +107,7 @@ const SEARCH = gql`
           }
         }
         ... on PublicQuest {
+          id
           position {
             zone {
               id
@@ -78,6 +116,7 @@ const SEARCH = gql`
           }
         }
         ... on LandmarkMapPoint {
+          id
           position {
             zone {
               id
@@ -86,6 +125,7 @@ const SEARCH = gql`
           }
         }
         ... on WarcampMapPoint {
+          id
           position {
             zone {
               id
@@ -117,66 +157,6 @@ const SEARCH = gql`
   }
 `;
 
-type SearchResult = NonNullable<
-  NonNullable<SearchQuery['search']>['nodes']
->[number];
-
-type ResultZone = { id: string; name: string } | null | undefined;
-
-// The zone a place is in.
-const resultZone = (result: SearchResult): ResultZone => {
-  switch (result.__typename) {
-    case 'Keep':
-    case 'BattlefieldObjective':
-    case 'PublicQuest':
-    case 'LandmarkMapPoint':
-    case 'WarcampMapPoint':
-      return result.position.zone;
-    case 'Instance':
-      return result.zone;
-    default:
-      return null;
-  }
-};
-
-// The page a result leads to; item sets, chapters and some others have none.
-const resultLink = (result: SearchResult): string | null => {
-  switch (result.__typename) {
-    case 'Character':
-      return `/character/${result.id}`;
-    case 'Guild':
-      return `/guild/${result.id}`;
-    case 'Item':
-      return `/item/${result.id}`;
-    case 'Quest':
-      return `/quest/${result.id}`;
-    case 'Creature':
-      return `/creature/${result.id}`;
-    case 'Zone':
-      return `/zone/${result.id}`;
-    case 'GameObject':
-      return `/gameobject/${result.id}`;
-    case 'Instance':
-      return `/instance/${result.id}`;
-    case 'WarJournalStoryline':
-      return `/storylines/${result.id}`;
-    case 'WarJournalEntry':
-      return `/storylines/${result.storyline.id}/${result.id}`;
-    case 'LiveEvent':
-      return '/events';
-    case 'Keep':
-    case 'BattlefieldObjective':
-    case 'PublicQuest':
-    case 'LandmarkMapPoint':
-    case 'WarcampMapPoint': {
-      const zone = resultZone(result);
-      return zone ? `/zone/${zone.id}` : null;
-    }
-    default:
-      return null;
-  }
-};
-
 const ResultIcon = ({
   result,
 }: {
@@ -196,11 +176,19 @@ const ResultIcon = ({
       </ItemPopupTrigger>
     );
   }
+  const icon = getSearchResultIcon(result);
+  if (icon) {
+    return (
+      <span className="icon" aria-hidden="true">
+        <i className={icon} />
+      </span>
+    );
+  }
   return null;
 };
 
 const ResultName = ({ result }: { result: SearchResult }): ReactElement => {
-  const link = resultLink(result);
+  const link = getSearchResultLink(result);
   const name: ReactNode = (
     <strong
       className={
@@ -237,7 +225,7 @@ const ResultInfo = ({
       </small>
     );
   }
-  const zone = resultZone(result);
+  const zone = getSearchResultZone(result);
   if (zone) {
     return (
       <small>
@@ -309,7 +297,9 @@ export const Search = (): ReactElement => {
                   </tr>
                 ) : (
                   results.map((result) => (
-                    <tr key={`${result.__typename}-${result.id}`}>
+                    <tr
+                      key={`${result.__typename}-${'id' in result ? result.id : result.name}`}
+                    >
                       <td>
                         <ResultIcon result={result} />
                       </td>
