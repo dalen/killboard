@@ -72,15 +72,17 @@ const ZONE_HEATMAP_OVERLAY = gql`
 
 const HEATMAP_DAYS = 7;
 
-const RealmTag = ({ realm }: { realm: Realm | null | undefined }): ReactElement | null => {
+// The realm's icon, as the scenario pages show a winner.
+const RealmIcon = ({ realm }: { realm: Realm | null | undefined }): ReactElement | null => {
   const { t } = useTranslation('common');
-  if (realm === Realm.Order) {
-    return <span className="tag is-info is-light">{t('realmOrder')}</span>;
-  }
-  if (realm === Realm.Destruction) {
-    return <span className="tag is-danger is-light">{t('realmDestruction')}</span>;
-  }
-  return null;
+  const icon =
+    realm === Realm.Order
+      ? { src: '/images/icons/scenario/order.png', name: t('realmOrder') }
+      : realm === Realm.Destruction
+        ? { src: '/images/icons/scenario/destruction.png', name: t('realmDestruction') }
+        : null;
+  if (icon == null) return null;
+  return <img src={icon.src} width={24} height={24} alt={icon.name} title={icon.name} />;
 };
 
 const JournalLinkList = ({ links }: { links: (JournalLink | undefined)[] }): ReactElement => {
@@ -270,7 +272,7 @@ export const Zone = (): ReactElement => {
                         )}
                       </td>
                       <td>
-                        <RealmTag realm={point.realm} />
+                        <RealmIcon realm={point.realm} />
                       </td>
                       <td>{formatRankRange(point.rankMin, point.rankMax)}</td>
                       <td>
@@ -292,7 +294,7 @@ export const Zone = (): ReactElement => {
                         )}
                       </td>
                       <td>
-                        <RealmTag realm={point.realm} />
+                        <RealmIcon realm={point.realm} />
                       </td>
                       <td />
                       <td>
@@ -408,7 +410,7 @@ export const Zone = (): ReactElement => {
                     )}
                   </td>
                   <td>
-                    <RealmTag realm={point.realm} />
+                    <RealmIcon realm={point.realm} />
                   </td>
                   <td>{t(`pages:zonePage.difficulty.${point.difficulty}`)}</td>
                   <td>{formatRankRange(point.rankMin, point.rankMax)}</td>
