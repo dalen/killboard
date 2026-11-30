@@ -27,6 +27,7 @@ export const NpcModelView = ({
   onCanvasReady,
   fitRef,
   fitKey,
+  onAppearancePartError,
   appearance,
   dyes,
   strings,
@@ -47,6 +48,7 @@ export const NpcModelView = ({
   onCanvasReady?: (canvas: HTMLCanvasElement) => void;
   fitRef?: MutableRefObject<(() => void) | null>;
   fitKey?: string;
+  onAppearancePartError?: (part: string, body: string) => void;
   appearance: WartoolAppearanceSnapshot;
   dyes: WartoolDyeSnapshot;
   strings: Record<string, string>;
@@ -54,7 +56,7 @@ export const NpcModelView = ({
   <QueryClientProvider client={queryClient}>
     <WartoolSourceDataProvider appearance={appearance} dyes={dyes} strings={strings}>
       <Suspense fallback={<div style={{ height }}>Loading the Wartool model viewer…</div>}>
-        <NpcViewer creatureModelId={creatureModelId} playerBaseBody={playerBaseBody} playerBaseAnimationSet={playerBaseAnimationSet} careerId={careerId} heldItems={heldItems} heldMotionRows={heldMotionRows} wornModels={wornModels} look={look} height={height} weaponScale={weaponScale} motion={motion} speed={speed} rotate={rotate} onCanvasReady={onCanvasReady} fitRef={fitRef} fitKey={fitKey} />
+        <NpcViewer creatureModelId={creatureModelId} playerBaseBody={playerBaseBody} playerBaseAnimationSet={playerBaseAnimationSet} careerId={careerId} heldItems={heldItems} heldMotionRows={heldMotionRows} wornModels={wornModels} look={look} height={height} weaponScale={weaponScale} motion={motion} speed={speed} rotate={rotate} onCanvasReady={onCanvasReady} fitRef={fitRef} fitKey={fitKey} onAppearancePartError={onAppearancePartError} />
       </Suspense>
     </WartoolSourceDataProvider>
   </QueryClientProvider>

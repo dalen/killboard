@@ -132,6 +132,10 @@ export type TraitLook = {
   parts: LookPart[];
   figure: FigureUse[];
   body: FigureBody;
+  /** All visible equipment state requests, ordered so the last nonzero nibble wins. */
+  variantRequests?: number[];
+  /** Restored per-atlas material tint for skin-only player base textures. */
+  skinPaletteTints?: Record<string, readonly [number, number, number] | undefined>;
   /** Selected source parts that contribute atlas decals but have no published GLB on any body. */
   decalOnlyParts?: string[];
 };

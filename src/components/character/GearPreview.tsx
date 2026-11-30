@@ -17,12 +17,14 @@ import { itemFigureClass, itemNameClass } from '@/itemUtils';
 import { resolveWeaponPose, weaponIsStowed } from './gearPreviewWeaponPose';
 import type { MiscHeldMotionRow } from './gearPreviewHeldMotion';
 import { loadoutSpecs } from './gearPreviewWeaponLoadouts';
+import { availableAppearanceOptions } from './gearPreviewAppearanceOptions';
+import { resolveSkinPaletteTint } from './gearPreviewSkinPalette';
 import { getDefinedWeaponStance, heldItemMatchesWeaponKind } from './gearPreviewWeaponMetadata';
 import type { HeldItemMetadata } from './gearPreviewWeaponMetadata';
 import { resolveTraitComposition } from './gearPreviewTraits';
 import { NpcModelView as WartoolNpcModelView } from './wartool/NpcModelView';
 import type { TraitLook as WartoolTraitLook } from './wartool/characterArt';
-import { resolveGearPreviewHairGeometry, resolveGearPreviewHairState } from './wartool/figureStates';
+import { resolveGearPreviewHairGeometry, resolveGearPreviewHairState, resolveVisibleFigureStateRequests } from './wartool/figureStates';
 import type { VisibleFigurePart } from './wartool/figureStates';
 import './GearPreview.scss';
 
@@ -723,6 +725,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [canvas, setCanvas] = useState<HTMLCanvasElement>();
   const [selectedHead, setSelectedHead] = useState(() => initialHash.get('head') ?? '');
   const [selectedHair, setSelectedHair] = useState(() => initialHash.get('hair') ?? '');
+  const [unavailableAppearancePartKeys, setUnavailableAppearancePartKeys] = useState<Set<string>>(() => new Set());
   const [selectedFacialDetail, setSelectedFacialDetail] = useState(() => initialHash.get('detail') ?? '');
   const [selectedBeard, setSelectedBeard] = useState(() => initialHash.get('beard') ?? '');
   const [selectedHairColor, setSelectedHairColor] = useState(() => Number(initialHash.get('hairColor')) || 0);
@@ -823,11 +826,12 @@ export const GearPreview = ({ id }: { id: number }) => {
   // appearance feature to the CharacterArt choice group at the same trait index,
   // as Wartool's traitChoices and ScryTome's baseFeatures resolver do.
   const hasFigurePartKind = (part: string, kind: string) => new RegExp(`_${kind}_`).test(`_${part}_`);
+  const isAppearanceOptionAvailable = (option: AppearanceOption) => option.parts.every((part) => !unavailableAppearancePartKeys.has(`${part}@${lookBody}`));
   const groupForFeature = (feature: CreatorFeature | undefined): AppearanceGroup | undefined => {
     if (!feature) return undefined;
     const source = appearanceArt?.groups.find((group) => group.index === feature.index);
     if (!source) return undefined;
-    const options = source.options.filter((option) => {
+    const options = availableAppearanceOptions(source.options, unavailableAppearancePartKeys, lookBody).filter((option) => {
       const name = feature.optionNames[option.value]?.trim();
       if (!name) return false;
       if (name.toLowerCase() === 'none') return option.parts.length === 0;
@@ -853,15 +857,19 @@ export const GearPreview = ({ id }: { id: number }) => {
     .filter((feature) => !/colou?r/i.test(feature.label) && !coreAppearanceGroups.has(feature.index))
     .map(groupForFeature)
     .filter((group): group is AppearanceGroup => Boolean(group?.options.length));
-  const selectedOption = (group: AppearanceGroup | undefined) => group?.options.find((option) => option.value === appearanceSelections[group.index]) ?? group?.options[0];
+  const selectedOption = (group: AppearanceGroup | undefined) => group?.options.find((option) => option.value === appearanceSelections[group.index] && isAppearanceOptionAvailable(option))
+    ?? group?.options.find(isAppearanceOptionAvailable);
   const headOptions = figures && lookBody ? Object.keys(figures.parts).filter((part) => part.startsWith('base_head_') && figures.parts[part]?.includes(lookBody)) : [];
   const hairOptions = figures && lookBody ? Object.keys(figures.parts).filter((part) => part.startsWith('base_hair_') && figures.parts[part]?.includes(lookBody)) : [];
-  const faceChoice = faceGroup?.options.find((option) => option.parts.includes(selectedHead)) ?? faceGroup?.options[0];
+  const faceChoice = faceGroup?.options.find((option) => option.parts.includes(selectedHead) && isAppearanceOptionAvailable(option))
+    ?? faceGroup?.options.find(isAppearanceOptionAvailable);
   const hairChoice = selectedHair === 'none' ? hairGroup?.options.find((option) => option.parts.length === 0)
-    : hairGroup?.options.find((option) => option.parts.includes(selectedHair)) ?? hairGroup?.options[0];
+    : hairGroup?.options.find((option) => option.parts.includes(selectedHair) && isAppearanceOptionAvailable(option))
+      ?? hairGroup?.options.find(isAppearanceOptionAvailable);
   const headPart = faceChoice?.parts.find((part) => hasFigurePartKind(part, 'head')) ?? (headOptions.includes(selectedHead) ? selectedHead : headOptions[0] ?? '');
   const hairPart = selectedHair === 'none' || (hairChoice != null && hairChoice.parts.length === 0) ? '' : hairChoice?.parts.find((part) => hasFigurePartKind(part, 'hair')) ?? (hairOptions.includes(selectedHair) ? selectedHair : hairOptions[0] ?? '');
-  const beardChoice = beardGroup?.options.find((option) => String(option.value) === selectedBeard) ?? beardGroup?.options[0];
+  const beardChoice = beardGroup?.options.find((option) => String(option.value) === selectedBeard && isAppearanceOptionAvailable(option))
+    ?? beardGroup?.options.find(isAppearanceOptionAvailable);
   const traitLocationsByPart = useMemo(() => Object.fromEntries(Object.values(figurePartLocationsCatalog?.parts ?? {}).map((entry) => [
     entry.name.replace(/\.figpart$/i, ''), entry.locations,
   ])), [figurePartLocationsCatalog]);
@@ -874,7 +882,7 @@ export const GearPreview = ({ id }: { id: number }) => {
         : group.index === beardGroup?.index ? beardChoice
           : selectedOption(group);
     return [group.index, choice?.value];
-  })), [appearanceArt, appearanceSelections, faceGroup, faceChoice, hairGroup, hairChoice, beardGroup, beardChoice]);
+  })), [appearanceArt, appearanceSelections, unavailableAppearancePartKeys, faceGroup, faceChoice, hairGroup, hairChoice, beardGroup, beardChoice]);
   const traitComposition = useMemo(() => appearanceArt && figurePartLocationsCatalog
     ? resolveTraitComposition(appearanceArt.groups, selectedTraitValues, traitLocationsByPart)
     : { decided: [] as number[], parts: [] as Array<{ part: string; locations: number[] }> },
@@ -897,6 +905,18 @@ export const GearPreview = ({ id }: { id: number }) => {
   const beardPalettePart = beardChoice?.parts.find((part) => hasFigurePartKind(part, 'beard'));
   const beardPalette = paletteForPart(beardPalettePart, sourcedPalettes?.beardPaletteIndex) ?? hairPalette;
   const skinPalette = creatorColorPanel('Skin colour')?.palette ?? paletteForPart('base_body_01', sourcedPalettes?.skinPaletteIndex);
+  const colorOptionFor = (palette: AppearancePalette | undefined, value: number) =>
+    palette?.options.find((option) => option.value === value) ?? palette?.options[0];
+  const skinPaletteTints = useMemo(() => {
+    const tintForPart = (part: string) => {
+      const palette = paletteForPart(part, sourcedPalettes?.skinPaletteIndex) ?? skinPalette;
+      return resolveSkinPaletteTint(
+        colorOptionFor(palette, selectedSkinColor)?.color,
+        colorOptionFor(palette, 0)?.color,
+      );
+    };
+    return { skin_0: tintForPart('base_body_01'), skin_1: headPart ? tintForPart(headPart) : undefined };
+  }, [appearancePalettes, appearanceArt, selectedSkinColor, skinPalette, sourcedPalettes, headPart]);
   const eyePalette = creatorColorPanel('Eye colour')?.palette ?? paletteForPart(headPart, null, 'secondary');
   const creatorColorValue = (feature: CreatorFeature) => {
     const label = feature.label.toLowerCase();
@@ -914,8 +934,6 @@ export const GearPreview = ({ id }: { id: number }) => {
     else if (label === 'beard colour') setSelectedBeardColor(value);
     else setCreatorColorSelections((current) => ({ ...current, [feature.index]: value }));
   };
-  const colorOptionFor = (palette: AppearancePalette | undefined, value: number) =>
-    palette?.options.find((option) => option.value === value) ?? palette?.options[0];
   const dyesForPalette = (palette: AppearancePalette | undefined, value: number) => {
     const option = colorOptionFor(palette, value);
     return option?.diffuse && option.specular
@@ -1175,6 +1193,10 @@ export const GearPreview = ({ id }: { id: number }) => {
     else if (hairPart && selectedHair !== hairPart) setSelectedHair(hairPart);
     if (beardChoice && String(beardChoice.value) !== selectedBeard) setSelectedBeard(String(beardChoice.value));
   }, [beardChoice, hairChoice, hairPart, headPart, selectedBeard, selectedHair, selectedHead]);
+  const markAppearancePartUnavailable = (part: string, body: string) => {
+    const key = `${part}@${body}`;
+    setUnavailableAppearancePartKeys((current) => current.has(key) ? current : new Set(current).add(key));
+  };
   useEffect(() => {
     // Keep a shared animation selection intact while the stance catalogue is still loading.
     // Before `animSet` resolves, the computed animation falls back to `__model__`; persisting
@@ -1906,10 +1928,18 @@ export const GearPreview = ({ id }: { id: number }) => {
     // the legacy renderer. The adapter previously sent raw trait parts directly,
     // bypassing the selected body's FigurePart variant resolution.
     const visibleFigureParts = resolveVisibleFigureParts(worn, figures, body, previewCareer);
-    const hairState = resolveGearPreviewHairState(visibleFigureParts, (part) =>
+    const requestedVariantsForPart = (part: string) =>
       completeAppearanceData.parts[`${part}.figpart`]?.requestedVariants
-        ?? figurePartVariantCatalog?.parts[`${part}.figpart`] ?? 0);
+        ?? figurePartVariantCatalog?.parts[`${part}.figpart`] ?? 0;
+    const hairState = resolveGearPreviewHairState(visibleFigureParts, requestedVariantsForPart);
     const hairGeometry = resolveGearPreviewHairGeometry(facialParts, hairState, body, figures.parts);
+    // Preserve the pre-consolidation shared FigurePart request list so selected creator
+    // atlases and each worn part use the full, currently equipped state.
+    const variantRequests = [...new Set([
+      ...facialParts.map(requestedVariantsForPart),
+      ...hairGeometry.parts.map(requestedVariantsForPart),
+      ...resolveVisibleFigureStateRequests(visibleFigureParts, requestedVariantsForPart),
+    ].map((request) => request >>> 0).filter((request) => request !== 0))];
     const traitParts = traitComposition.parts.flatMap(({ part, locations }) => {
       if (hairGeometry.suppressHair && /(?:^|_)hair_/.test(part)) return [];
       const resolvedPart = hairGeometry.partOverrides[part] ?? part;
@@ -1938,7 +1968,7 @@ export const GearPreview = ({ id }: { id: number }) => {
         ? [part]
         : [];
     });
-    return { decided, parts: traitParts, figure, body: bodyIdentity, decalOnlyParts };
+    return { decided, parts: traitParts, figure, body: bodyIdentity, variantRequests, skinPaletteTints, decalOnlyParts };
   })();
   const wartoolHeldItems = worn.flatMap((item) => {
     if (!heldSlots.includes(item.equipSlot)) return [];
@@ -2114,7 +2144,7 @@ export const GearPreview = ({ id }: { id: number }) => {
               {slots.filter(({ equipSlot }) => paperDollLeftSlots.includes(equipSlot)).map(({ equipSlot, item }) => renderGearSlot(equipSlot, item))}
             </div>
             <div className="gear-preview__center">
-              {(modelId || wartoolPlayerBaseBody) && body ? <div className="gear-preview__stage" style={{ background: backdrops[backdrop] ?? backdrops.dark }}><div className="gear-preview__scene-viewport" data-renderer="wartool">{completeAppearanceData && completeDyeData && completeFigleafStrings ? <WartoolNpcModelView creatureModelId={modelId ? Number(modelId) : undefined} playerBaseBody={wartoolPlayerBaseBody} playerBaseAnimationSet={wartoolPlayerBaseBody ? animationSetId : undefined} careerId={careerAssetId[previewCareer]} heldItems={wartoolHeldItems} heldMotionRows={heldMotionIndex?.schema === 'emissaryx/gear-preview/held-motion-events/1' ? heldMotionIndex.rows : noHeldMotionRows} wornModels={wartoolWornModels} look={wartoolLook} height="100%" weaponScale={heldWeaponScale} motion={motionAsset.motion ?? null} speed={animate ? speed : 0} appearance={completeAppearanceData} dyes={completeDyeData} strings={completeFigleafStrings} rotate={rotate} onCanvasReady={setCanvas} fitRef={fitRef} fitKey={`${id}:${previewCareer}:${lookGender}:${cameraFitVersion}`} /> : <div role="status" className="gear-preview__loading">Loading source-backed Wartool appearance data…</div>}</div><div className="gear-preview__hint">{rotate ? 'Auto-rotate on · ' : ''}Drag to rotate · scroll to zoom · zoom is limited</div></div> : <div className="notification is-warning is-light">No character body model is available for this race and body.</div>}
+              {(modelId || wartoolPlayerBaseBody) && body ? <div className="gear-preview__stage" style={{ background: backdrops[backdrop] ?? backdrops.dark }}><div className="gear-preview__scene-viewport" data-renderer="wartool">{completeAppearanceData && completeDyeData && completeFigleafStrings ? <WartoolNpcModelView creatureModelId={modelId ? Number(modelId) : undefined} playerBaseBody={wartoolPlayerBaseBody} playerBaseAnimationSet={wartoolPlayerBaseBody ? animationSetId : undefined} careerId={careerAssetId[previewCareer]} heldItems={wartoolHeldItems} heldMotionRows={heldMotionIndex?.schema === 'emissaryx/gear-preview/held-motion-events/1' ? heldMotionIndex.rows : noHeldMotionRows} wornModels={wartoolWornModels} look={wartoolLook} height="100%" weaponScale={heldWeaponScale} motion={motionAsset.motion ?? null} speed={animate ? speed : 0} appearance={completeAppearanceData} dyes={completeDyeData} strings={completeFigleafStrings} onAppearancePartError={markAppearancePartUnavailable} rotate={rotate} onCanvasReady={setCanvas} fitRef={fitRef} fitKey={`${id}:${previewCareer}:${lookGender}:${cameraFitVersion}`} /> : <div role="status" className="gear-preview__loading">Loading source-backed Wartool appearance data…</div>}</div><div className="gear-preview__hint">{rotate ? 'Auto-rotate on · ' : ''}Drag to rotate · scroll to zoom · zoom is limited</div></div> : <div className="notification is-warning is-light">No character body model is available for this race and body.</div>}
               <div className="gear-preview__slots gear-preview__slots--bottom" aria-label="Pocket and weapon slots">
                 {slots.filter(({ equipSlot }) => paperDollBottomSlots.includes(equipSlot)).map(({ equipSlot, item }) => renderGearSlot(equipSlot, item))}
               </div>
@@ -2145,6 +2175,7 @@ export const GearPreview = ({ id }: { id: number }) => {
       {rightPanelOpen && activeTab === 'looks' && <aside className="gear-preview__looks-panel" role="tabpanel" aria-label="Looks settings" data-career={previewCareer} data-gender={lookGender} data-art-id={appearanceArt?.artId ?? ''}>
         <header><strong>Looks</strong><div><button type="button" onClick={randomizeAppearance} disabled={!appearanceArt}>Randomize</button><button type="button" onClick={() => setRightPanelOpen(false)}>Close</button></div></header>
         {appearanceArt ? <>
+          {unavailableAppearancePartKeys.size > 0 && <small className="gear-preview__looks-note" role="status">An unavailable appearance model was skipped; a compatible available option is selected.</small>}
           {faceGroup && <section className="gear-preview__look-group"><strong>{faceFeature?.label}</strong><div className="gear-preview__look-options">{faceGroup.options.map((option) => <button type="button" key={option.value} aria-pressed={faceChoice?.value === option.value} onClick={() => { setSelectedHead(option.parts.find((part) => hasFigurePartKind(part, 'head')) ?? ''); setSelectedFacialDetail(''); }} title={option.parts.join(', ') || 'Default face'}>{optionName('Face', option.value, `Face ${option.value + 1}`)}</button>)}</div></section>}
           {hairGroup && <section className="gear-preview__look-group"><strong>{hairFeature?.label}</strong><div className="gear-preview__look-options">{hairGroup.options.map((option) => <button type="button" key={option.value} aria-pressed={hairChoice?.value === option.value} onClick={() => setSelectedHair(option.parts.find((part) => hasFigurePartKind(part, 'hair')) ?? 'none')} title={option.parts.join(', ') || 'No hair'}>{optionName('Hair', option.value, `Hair ${option.value + 1}`)}</button>)}</div></section>}
           {beardGroup && <section className="gear-preview__look-group"><strong>{beardFeature?.label}</strong><div className="gear-preview__look-options">{beardGroup.options.map((option) => <button type="button" key={option.value} aria-pressed={beardChoice?.value === option.value} onClick={() => setSelectedBeard(String(option.value))} title={option.parts[0] ?? 'No beard'}>{optionName('Beard', option.value, option.parts.length ? `Beard ${option.value + 1}` : 'None')}</button>)}</div></section>}

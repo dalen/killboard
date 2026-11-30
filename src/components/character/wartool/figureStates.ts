@@ -22,14 +22,28 @@ const hairStateSlotPriority: EquipSlot[] = [
   EquipSlot.Helm,
 ];
 
+/** Equipment request order used when rebuilding all eight FigurePart state nibbles. */
+export const orderVisibleFigureParts = (visibleParts: VisibleFigurePart[]): VisibleFigurePart[] => {
+  const priority = new Map(hairStateSlotPriority.map((slot, index) => [slot, index]));
+  return [...visibleParts].sort((a, b) =>
+    (priority.get(a[1].equipSlot) ?? 99) - (priority.get(b[1].equipSlot) ?? 99));
+};
+
+/** Preserve each currently worn FigurePart's complete 32-bit request in source order. */
+export const resolveVisibleFigureStateRequests = (
+  visibleParts: VisibleFigurePart[],
+  requestedVariantsForPart: (part: string) => number,
+): number[] => orderVisibleFigureParts(visibleParts)
+  .map(([part]) => requestedVariantsForPart(part) >>> 0)
+  .filter((request) => request !== 0);
+
 /** Resolve visible equipment overrides in the source-defined order; the last nonzero request wins. */
 export const resolveGearPreviewHairState = (
   visibleParts: VisibleFigurePart[],
   requestedVariantsForPart: (part: string) => number,
 ): GearPreviewHairState => {
   let state: GearPreviewHairState = 'full';
-  const priority = new Map(hairStateSlotPriority.map((slot, index) => [slot, index]));
-  for (const [part] of [...visibleParts].sort((a, b) => (priority.get(a[1].equipSlot) ?? 99) - (priority.get(b[1].equipSlot) ?? 99))) {
+  for (const [part] of orderVisibleFigureParts(visibleParts)) {
     const override = hairStateForVariantMask(requestedVariantsForPart(part));
     if (override) state = override;
   }
