@@ -4,6 +4,10 @@ const os = require('node:os');
 const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
 const root = path.join(__dirname, '..');
+const origin = process.env.GEAR_PREVIEW_ORIGIN ?? 'http://127.0.0.1:4176';
+const renderer = process.env.GEAR_PREVIEW_RENDERER ?? 'legacy';
+if (!['legacy', 'wartool'].includes(renderer)) throw new Error(`Unsupported renderer: ${renderer}`);
+const rendererQuery = renderer === 'wartool' ? '?gpViewer=wartool' : '';
 const scaleIndex = JSON.parse(fs.readFileSync(path.join(root, 'public/gear-preview/weapon-scales.v1.json'), 'utf8'));
 const heldModelIndex = JSON.parse(fs.readFileSync(path.join(root, 'public/gear-preview/held-models.json'), 'utf8'));
 const modelToAttachment = (model, slot) => {
@@ -30,7 +34,7 @@ withGearPreviewBrowser(async (browser) => {
       for (const operationResult of (Array.isArray(payload) ? payload : [payload])) details.push(...(operationResult.data?.items?.nodes ?? []));
     } catch { /* Ignore unrelated or non-JSON responses. */ }
   });
-  await page.goto('http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0', { waitUntil: 'domcontentloaded', timeout: 45_000 });
+  await page.goto(`${origin}/character/645193/gear-preview${rendererQuery}#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
   await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60_000 });
   await page.locator('#gear-career').selectOption('IRON_BREAKER');
   const weaponSelect = page.locator('#gear-weapon-set-choice');
@@ -65,7 +69,27 @@ withGearPreviewBrowser(async (browser) => {
     const model = item?.modelId == null ? undefined : heldModelIndex.models[item.modelId];
     return { slot, label, item: item && { id: item.id, name: item.name, modelId: item.modelId }, attachmentNode: model && modelToAttachment(model, slot === 'Off Hand' ? 'OFF_HAND' : 'MAIN_HAND'), model: model && { nifName: model.nifName, skeletonHeld: model.skeletonHeld, skeletonStowed: model.skeletonStowed, shield: model.shield } };
   }));
-  await page.locator('.gear-preview__scene-viewport canvas').screenshot({ path: path.join(os.tmpdir(), 'gear-preview-ironbreaker-axe-shield-front.png') });
+  const canvas = page.locator('.gear-preview__scene-viewport canvas');
+  const captureViews = async (name) => {
+    // A successful GLB response can precede GLTFLoader decode and React attachment.
+    // Settle the actual selected model before recording a renderer comparison.
+    await page.waitForTimeout(2500);
+    const front = path.join(os.tmpdir(), `gear-preview-ironbreaker-${renderer}-${name}-front.png`);
+    const rear = path.join(os.tmpdir(), `gear-preview-ironbreaker-${renderer}-${name}-rear.png`);
+    await canvas.screenshot({ path: front });
+    const bounds = await canvas.boundingBox();
+    const x = bounds.x + bounds.width / 2;
+    const y = bounds.y + bounds.height / 2;
+    await page.mouse.move(x, y); await page.mouse.down();
+    await page.mouse.move(x + bounds.height / 2, y, { steps: 24 }); await page.mouse.up();
+    await page.waitForTimeout(1200);
+    await canvas.screenshot({ path: rear });
+    await page.mouse.move(x, y); await page.mouse.down();
+    await page.mouse.move(x - bounds.height / 2, y, { steps: 24 }); await page.mouse.up();
+    await page.waitForTimeout(900);
+    return { front, rear };
+  };
+  const oneHandCaptures = await captureViews('axe-shield');
   const twoHandValue = await weaponSelect.locator('option').evaluateAll((options) => options.find((option) => /^2h ·/.test(option.textContent ?? '') && option.value.endsWith(':none'))?.value);
   if (!twoHandValue) throw new Error('Ironbreaker has no standalone two-handed configuration');
   await weaponSelect.selectOption(twoHandValue);
@@ -78,8 +102,7 @@ withGearPreviewBrowser(async (browser) => {
   const twoHandName = twoHandMainLabel.match(/^Main Hand: (.*?)\. /)?.[1];
   const twoHandItem = details.find((entry) => entry.name === twoHandName);
   const twoHandModel = twoHandItem?.modelId == null ? undefined : heldModelIndex.models[twoHandItem.modelId];
-  await page.waitForTimeout(700);
-  await page.locator('.gear-preview__scene-viewport canvas').screenshot({ path: path.join(os.tmpdir(), 'gear-preview-ironbreaker-twohand.png') });
+  const twoHandCaptures = await captureViews('twohand');
   const canvasScene = await page.locator('canvas').evaluate((canvas) => {
     const internal = canvas.__r3f;
     const state = internal?.root?.getState?.();
@@ -88,6 +111,8 @@ withGearPreviewBrowser(async (browser) => {
     return { available: true, bones: boneNames.map((name) => { const bone = state.scene.getObjectByName(name); return { name, found: Boolean(bone), children: bone?.children.map((child) => ({ name: child.name, type: child.type, scale: child.scale.toArray() })) ?? [] }; }) };
   });
   const result = {
+    renderer,
+    route: page.url(),
     career: await page.locator('#gear-career').inputValue(),
     weaponChoice: (await weaponSelect.locator('option:checked').textContent())?.trim(),
     sourceData,
@@ -96,6 +121,7 @@ withGearPreviewBrowser(async (browser) => {
     twoHandConfiguration: { label: (await weaponSelect.locator('option:checked').textContent())?.trim(), mainHandLabel: twoHandMainLabel, mainHandItem: twoHandItem && { id: twoHandItem.id, modelId: twoHandItem.modelId }, mainHandNif: twoHandModel?.nifName, offHandCleared: (await page.getByRole('button', { name: /^Off Hand:/ }).getAttribute('aria-label'))?.includes('Empty') },
     glbResponses: assetResponses,
     canvasScene,
+    screenshots: { oneHand: oneHandCaptures, twoHand: twoHandCaptures },
     pageErrors,
   };
   console.log(JSON.stringify(result, null, 2));

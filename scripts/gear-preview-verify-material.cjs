@@ -1,11 +1,19 @@
 const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
+const origin = process.env.GEAR_PREVIEW_ORIGIN ?? 'http://127.0.0.1:4176';
+const renderer = process.env.GEAR_PREVIEW_RENDERER ?? 'legacy';
+if (!['legacy', 'wartool'].includes(renderer)) throw new Error(`Unsupported renderer: ${renderer}`);
+const rendererQuery = renderer === 'wartool' ? '?gpViewer=wartool' : '';
+const screenshotRoot = process.env.GEAR_PREVIEW_CAPTURE_DIR ?? 'C:/Users/Trevor/AppData/Local/Temp';
+const captureTag = process.env.GEAR_PREVIEW_CAPTURE_TAG ?? 'current';
+
 withGearPreviewBrowser(async (browser) => {
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
   const errors = [];
   const runtimeErrors = [];
   const failedModels = [];
   const failedResponses = [];
+  const modelResponses = [];
   page.on('pageerror', (error) => { runtimeErrors.push({ message: error.message, stack: error.stack }); errors.push(error.message); });
   page.on('console', async (message) => {
     if (message.type() === 'error') {
@@ -22,9 +30,10 @@ withGearPreviewBrowser(async (browser) => {
   });
   page.on('response', (response) => {
     if (response.status() >= 400) failedResponses.push({ status: response.status(), url: response.url() });
+    if (/assets\.warol\.net\/live\/(?:art\/figures|npcs)\/.*\.glb/i.test(response.url())) modelResponses.push({ status: response.status(), url: response.url() });
   });
 
-  await page.goto('http://127.0.0.1:4176/character/645193/gear-preview#gearpreview=animate=0', {
+  await page.goto(`${origin}/character/645193/gear-preview${rendererQuery}#gearpreview=animate=0`, {
     waitUntil: 'domcontentloaded',
     timeout: 45_000,
   });
@@ -33,13 +42,20 @@ withGearPreviewBrowser(async (browser) => {
   await page.getByLabel('Animate').uncheck().catch(() => {});
   await page.waitForTimeout(6_000);
 
-  const rendered = await canvas.evaluate((element) => {
-    const gl = element.getContext('webgl2') || element.getContext('webgl');
+  const canvasPng = await canvas.screenshot();
+  const rendered = await page.evaluate(async (dataUrl) => {
+    const element = document.querySelector('.gear-preview__scene-viewport canvas');
+    const gl = element?.getContext('webgl2') || element?.getContext('webgl');
     if (!gl) return { context: false };
     const debug = gl.getExtension('WEBGL_debug_renderer_info');
-    const pixels = new Uint8Array(element.width * element.height * 4);
-    gl.finish();
-    gl.readPixels(0, 0, element.width, element.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+    const image = new Image();
+    image.src = dataUrl;
+    await image.decode();
+    const sample = document.createElement('canvas');
+    sample.width = image.width; sample.height = image.height;
+    const context = sample.getContext('2d');
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(0, 0, sample.width, sample.height).data;
     let hash = 2166136261;
     let visiblePixels = 0;
     for (let i = 0; i < pixels.length; i += 4) {
@@ -50,24 +66,33 @@ withGearPreviewBrowser(async (browser) => {
     }
     return {
       context: true,
+      readback: true,
       renderer: debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
       vendor: debug ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR),
-      width: element.width,
-      height: element.height,
+      width: image.width,
+      height: image.height,
       visiblePixels,
       hash: hash >>> 0,
     };
-  });
-  const screenshot = 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-material-fidelity.png';
+  }, `data:image/png;base64,${canvasPng.toString('base64')}`);
+  const screenshot = `${screenshotRoot}/gear-preview-material-fidelity-${renderer}-${captureTag}-front.png`;
   await page.screenshot({ path: screenshot, fullPage: true });
-  const modelRequests = await page.evaluate(() => performance.getEntriesByType('resource')
-    .map((entry) => entry.name)
-    .filter((url) => /assets\.warol\.net\/live\/(?:art\/figures|npcs)\/.*\.glb/i.test(url)));
+  const bounds = await canvas.boundingBox();
+  const x = bounds.x + bounds.width / 2;
+  const y = bounds.y + bounds.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + bounds.height / 2, y, { steps: 24 });
+  await page.mouse.up();
+  await page.waitForTimeout(1400);
+  const rearScreenshot = `${screenshotRoot}/gear-preview-material-fidelity-${renderer}-${captureTag}-rear.png`;
+  await page.screenshot({ path: rearScreenshot, fullPage: true });
+  const modelRequests = [...new Set(modelResponses.filter((response) => response.status === 200).map((response) => response.url))];
   const armourModels = modelRequests.filter((url) => /\/art\/figures\/(?!base_(?:body|head|hair))/.test(url));
   const shaderErrors = errors.filter((message) => /shader|program|webgl.*error|failed to compile/i.test(typeof message === 'string' ? message : message.text));
   const updateDepthErrors = errors.filter((message) => /Maximum update depth exceeded/i.test(typeof message === 'string' ? message : message.text));
 
-  const result = { route: page.url(), rendered, screenshot, modelRequests, armourModels, errors, runtimeErrors, failedResponses, failedModels, shaderErrors, updateDepthErrors };
+  const result = { route: page.url(), renderer, rendered, screenshots: { front: screenshot, rear: rearScreenshot }, modelRequests, modelResponses, armourModels, errors, runtimeErrors, failedResponses, failedModels, shaderErrors, updateDepthErrors };
   console.log(JSON.stringify(result, null, 2));
   if (!rendered.context || rendered.visiblePixels < 1000 || !armourModels.length || shaderErrors.length || updateDepthErrors.length || failedModels.length) process.exitCode = 2;
 }).catch((error) => {

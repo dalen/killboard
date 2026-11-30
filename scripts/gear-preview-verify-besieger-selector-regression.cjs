@@ -48,16 +48,31 @@ async function verify(browser) {
   const requestFailures = [];
   const badResponses = [];
   const gql = [];
+  const gqlCalls = [];
+  const sourceFiles = [];
+  const requestStarted = new WeakMap();
+  page.on('request', (request) => {
+    requestStarted.set(request, Date.now());
+    if (!request.url().includes('/graphql')) return;
+    try {
+      const payload = request.postDataJSON();
+      const operations = Array.isArray(payload) ? payload : [payload];
+      for (const operation of operations) gqlCalls.push({ operationName: operation?.operationName ?? null, career: operation?.variables?.career ?? null, startedAt: Date.now(), status: null, elapsedMs: null });
+    } catch { /* Not all GraphQL requests use JSON bodies. */ }
+  });
   page.on('pageerror', (error) => pageErrors.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   page.on('requestfailed', (request) => requestFailures.push({ url: request.url(), error: request.failure()?.errorText }));
   page.on('response', async (response) => {
     if (response.status() >= 400) badResponses.push({ url: response.url(), status: response.status() });
+    if (/\/gear-preview\/(?:catalogues\/v1\/[^/]+\.json|old-world-armour-index\.v1\.json|held-item-metadata\.v1\.json)/i.test(response.url())) sourceFiles.push({ url: response.url(), status: response.status(), elapsedMs: Date.now() - (requestStarted.get(response.request()) ?? Date.now()) });
     if (!response.url().includes('/graphql')) return;
     let request;
     try { request = response.request().postDataJSON(); } catch { return; }
     const operations = Array.isArray(request) ? request : [request];
     for (const op of operations) {
+      const call = [...gqlCalls].reverse().find((entry) => entry.operationName === op?.operationName && entry.career === (op?.variables?.career ?? null) && entry.status == null);
+      if (call) { call.status = response.status(); call.elapsedMs = Date.now() - call.startedAt; }
       if (op?.operationName !== 'SearchGearPreviewBesiegerWeapons') continue;
       try {
         const payload = await response.json();
@@ -116,6 +131,20 @@ async function verify(browser) {
     const states = [];
     const interactions = [];
     const screenshots = [];
+    const initialCareer = await page.locator('#gear-career').inputValue();
+    states.push({ career: initialCareer, phase: 'initial-route-before-switch', ...(await snapshot(initialCareer)) });
+    let initialCatalogueReady = false;
+    try {
+      await page.waitForFunction(() => {
+        const select = document.querySelector('#gear-weapon-set-choice');
+        return select instanceof HTMLSelectElement && !select.disabled && select.options.length > 3;
+      }, undefined, { timeout: 45_000 });
+      initialCatalogueReady = true;
+    } catch { /* Preserve before/after evidence even if the initial catalogue is already stalled. */ }
+    states.push({ career: initialCareer, phase: 'initial-route-catalogue-wait-result', initialCatalogueReady, ...(await snapshot(initialCareer)) });
+    const initialShot = path.join(os.tmpdir(), 'gear-preview-besieger-selector-knight-before-switch.png');
+    const initialPng = await page.screenshot({ path: initialShot, fullPage: true });
+    screenshots.push({ career: initialCareer, phase: 'before-switch', file: initialShot, sha256: crypto.createHash('sha256').update(initialPng).digest('hex') });
 
     for (const [index, config] of careers.entries()) {
       await page.locator('#gear-career').selectOption(config.id);
@@ -148,7 +177,7 @@ async function verify(browser) {
     const relevantBad = badResponses.filter((entry) => /graphql|gear-preview\/held-item-metadata|assets\.warol\.net\/live\/art\/equipment/i.test(entry.url));
     console.log(JSON.stringify({
       head: require('node:child_process').execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
-      testedCareers: careers.map((entry) => entry.id), gpu: gl, states, interactions, gql, screenshots,
+      testedCareers: careers.map((entry) => entry.id), gpu: gl, states: states.map(({ career, phase, disabled, value, optionCount, status, shareItems }) => ({ career, phase, disabled, value, optionCount, status, shareItems })), interactions: interactions.map(({ career, startingDisabled, attempted, succeeded, error, resultingState, restore }) => ({ career, startingDisabled, attempted, succeeded, error: error?.split("`n")[0], restore, resultingState: resultingState && { disabled: resultingState.disabled, value: resultingState.value, status: resultingState.status, shareItems: resultingState.shareItems } })), gql, gqlCalls, sourceFiles, screenshots,
       pageErrors, consoleErrors: browserErrors, requestFailures, badResponses, relevantBad,
     }, null, 2));
   } finally {

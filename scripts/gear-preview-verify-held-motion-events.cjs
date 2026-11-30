@@ -75,4 +75,13 @@ assert.equal(data.schema, 'emissaryx/gear-preview/held-motion-events/1');
 assert.equal(data.rows.length, 12);
 assert.ok(data.rows.some(row => row.action === 'draw_ranged' && row.type === 4 && row.target === 3));
 assert.ok(data.rows.every(row => [1, 2, 3, 4].includes(row.type) && row.target >= 0 && row.target <= 5));
-console.log(`Wartool held-motion event regression passed: source hide/show, stow/retrieve Root parenting, action-end undo, clip extras and ${data.rows.length} authorized client mappings.`);
+
+const readSource = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const gearPreview = readSource('src/components/character/GearPreview.tsx');
+const modelView = readSource('src/components/character/wartool/NpcModelView.tsx');
+const wartoolViewer = readSource('src/components/character/wartool/NpcViewer.tsx');
+assert.ok(gearPreview.includes('heldMotionRows={heldMotionIndex?.schema ==='), 'Gear Preview does not pass the authorized event rows to the Wartool viewer');
+assert.ok(modelView.includes('heldMotionRows={heldMotionRows}'), 'NpcModelView drops held-motion rows before they reach NpcViewer');
+assert.ok(wartoolViewer.includes('clipHeldMotionOrders(clip, heldMotionRows)'), 'Wartool viewer does not decode action-specific clip events');
+assert.ok(wartoolViewer.includes('poseHeldMotionItems(scene, active.orders, active.action.time)'), 'Wartool viewer does not apply held-item transitions at the active clip time');
+console.log(`Wartool held-motion event regression passed: source hide/show, stow/retrieve Root parenting, action-end undo, clip extras, ${data.rows.length} authorized client mappings and legacy/extracted viewer wiring.`);

@@ -351,6 +351,7 @@ export type FigleafArtSwitch = {
 };
 export type FigleafPartDecal = Record<string, number | null> & {
   textureAtlasId: number;
+  alphaBits: number;
   variants: number;
 };
 export type FigleafDyeSnapshot = {

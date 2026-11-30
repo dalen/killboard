@@ -5,7 +5,11 @@ const path = require('node:path');
 const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
 const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4176';
+const renderer = process.env.GEAR_PREVIEW_RENDERER ?? 'legacy';
+if (!['legacy', 'wartool'].includes(renderer)) throw new Error(`Unsupported renderer mode: ${renderer}`);
+const viewerQuery = renderer === 'wartool' ? '?gpViewer=wartool' : '?gpViewer=legacy';
 const expectedOptionalAsset404s = new Set([
+  '/live/art/figures/decal-sizes.json',
   '/live/art/figures/decals/emm_base_hacc_02/tint/emm_base_hacc_02_tint_01.png',
   '/live/art/figures/decals/emm_base_hacc_eyepatch_01/tint/emm_base_hacc_eyepatch_01_tint_01.png',
   '/live/art/figures/decals/emm_base_hacc_eyepatch_01/specular/emm_base_hacc_eyepatch_01_spec_01.png',
@@ -37,7 +41,7 @@ withGearPreviewBrowser(async (browser) => {
       if (response.status() === 404 && url.hostname === 'assets.warol.net') asset404s.push(url.pathname);
     });
 
-    await page.goto(`${baseUrl}/character/645193/gear-preview#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    await page.goto(`${baseUrl}/character/645193/gear-preview${viewerQuery}#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
     await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60_000 });
     await page.waitForFunction(() => document.querySelectorAll('.gear-preview__slot-select').length > 0, undefined, { timeout: 60_000 });
     await page.locator('summary').filter({ hasText: 'Backdrop and view' }).click();
@@ -51,7 +55,7 @@ withGearPreviewBrowser(async (browser) => {
     const capture = async (label) => {
       await page.waitForTimeout(900);
       const bytes = await page.screenshot({
-        path: path.join(os.tmpdir(), `gear-preview-pose-${label}.png`),
+        path: path.join(os.tmpdir(), `gear-preview-pose-${renderer}-${label}.png`),
         clip: canvasBounds,
       });
       return crypto.createHash('sha256').update(bytes).digest('hex');
@@ -72,6 +76,11 @@ withGearPreviewBrowser(async (browser) => {
       const query = new URLSearchParams(location.hash.slice('#gearpreview='.length));
       return query.get('animation') === 'cor_walk' && query.get('speed') === '0.5' && !query.has('animate');
     }, undefined, { timeout: 10_000 });
+    const movingFrames = {
+      first: await capture('walk-moving-first'),
+      second: await capture('walk-moving-second'),
+    };
+    assert.notEqual(movingFrames.first, movingFrames.second, 'Animate did not advance the rendered cor_walk pose at 50% speed');
     const beforeRefresh = {
       animation: await page.locator('#gear-animation').inputValue(),
       speed: await page.locator('#gear-speed').inputValue(),
@@ -101,7 +110,7 @@ withGearPreviewBrowser(async (browser) => {
     });
 
     const unexpectedAsset404s = [...new Set(asset404s)].filter((asset) => !expectedOptionalAsset404s.has(asset));
-    const output = { initialAnimation, selectedAnimation: 'cor_walk', readyFrame, walkFrame, walkReloadFrame,
+    const output = { renderer, initialAnimation, selectedAnimation: 'cor_walk', readyFrame, walkFrame, movingFrames, walkReloadFrame,
       animationResponses, expectedOptionalAsset404s: [...new Set(asset404s)], unexpectedAsset404s,
       beforeRefresh, afterRefresh, gpu, pageErrors, consoleErrors, requestFailures };
     console.log(JSON.stringify(output, null, 2));
