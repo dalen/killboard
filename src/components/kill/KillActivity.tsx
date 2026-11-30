@@ -16,6 +16,7 @@ import { WarhammerSelect } from '@/components/global/WarhammerFormControls';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { useSearchParams } from 'react-router';
 import { type KillTimeZoneMode, formatKillTime } from './killTime';
+import { getActivityChartPoints, isDailyPeakRange } from './killActivityData';
 
 const ACTIVE_CHARACTERS_SERIES = gql`
   query GetActiveCharactersSeries(
@@ -154,22 +155,13 @@ export const KillActivity = ({
   const activityPoints = data?.activeCharactersSeries ?? [];
   const rangeMilliseconds =
     Date.parse(variables.to) - Date.parse(variables.from);
-  const dailyPeak = rangeMilliseconds > 24 * 60 * 60 * 1000;
+  const dailyPeak = isDailyPeakRange(rangeMilliseconds);
   const points: ActivityPoint[] = React.useMemo(() => {
-    if (!dailyPeak) {
-      return activityPoints;
-    }
-
-    const dailyPoints = new Map<string, ActivityPoint[]>();
-    for (const point of activityPoints) {
-      const day = formatKillTime(new Date(point.hour), timeZoneMode, 'date');
-      dailyPoints.set(day, [...(dailyPoints.get(day) ?? []), point]);
-    }
-
-    return [...dailyPoints.values()].map((dayPoints) =>
-      dayPoints.reduce((peak, point) =>
-        point.total > peak.total ? point : peak,
-      ),
+    return getActivityChartPoints(
+      activityPoints,
+      dailyPeak,
+      (point) =>
+        formatKillTime(new Date(point.hour), timeZoneMode, 'date'),
     );
   }, [activityPoints, dailyPeak, timeZoneMode]);
   const periodLabel =
