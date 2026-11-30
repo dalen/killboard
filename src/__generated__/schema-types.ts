@@ -1202,6 +1202,7 @@ export type GuildHeraldry = {
 
 export type GuildInfoSortInput = {
   level?: InputMaybe<SortEnumType>;
+  memberCount?: InputMaybe<SortEnumType>;
   name?: InputMaybe<SortEnumType>;
 };
 
