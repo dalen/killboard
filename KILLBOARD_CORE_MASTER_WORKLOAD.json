@@ -4,9 +4,9 @@
   "updatedAt": "2026-11-30",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
-    "deployedMain": "023465b",
-    "primaryWorktreeHead": "023465b",
-    "primaryWorktreeState": "KC-078 and KC-079 are deployed and production-verified in 023465b (Build and Deploy 46358443451); the current application matches that deployment. Preserve modified retired src/pages/RankedLeaderboard.tsx and do not stage it."
+    "deployedMain": "9e59de9",
+    "primaryWorktreeHead": "9e59de9",
+    "primaryWorktreeState": "KC-078 navigation placement and KC-080 guild replacement flow are in development in the primary worktree after the verified release. Preserve modified retired src/pages/RankedLeaderboard.tsx and do not stage it."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
@@ -1215,16 +1215,16 @@
       "id": "KC-078",
       "category": "Guild Feud",
       "priority": "P1",
-      "status": "Verified and Complete",
+      "status": "In Development",
       "title": "Make Guild Feud easy to find and start",
       "dependencies": [],
       "acceptanceCriteria": [
-        "A top-level Guild Feud navigation item opens a player-friendly guild-pair launcher; Guilds also offers the same entry point.",
-        "Players can search and select two distinct guilds using bounded name lookups, then open the existing comparison route.",
-        "The launcher and its controls render and work at desktop, tablet and phone widths without horizontal page overflow."
+        "Guild Feud is reached from a clear button or tab within Guilds, not as a separate item in the top header.",
+        "The Guilds entry opens the paired-guild launcher and existing comparison links continue to work.",
+        "Guild Feud remains usable at desktop, tablet and phone widths without horizontal page overflow."
       ],
-      "evidence": "Deployed to origin/main in 023465bf580f60e38a3cb782f6086c4648f27d32; GitHub Actions Build and Deploy run 46358443451 succeeded. Production navigation from /guilds opened Guild Feud; live searches selected Goblin Workers Union (#3936) and Kingsmen (#16), and Compare head-to-head generated /guild/3936/feud/16. Six GraphQL requests returned HTTP 200. Expanded About remained open with grid layout at 1440/768/390px; emblem widths were 56/56/42px and the phone name region was 299px. No document overflow or page errors. The static host returned its established 404 document status for the client-routed /guilds URL while rendering the populated SPA normally. Production screenshots: %TEMP%\\guild-feud-discoverability-prod-desktop.png and %TEMP%\\guild-feud-discoverability-prod-phone.png.",
-      "nextAction": "Preserve the top-level entry and reuse the existing comparison route; avoid duplicate Guild Feud shortcuts."
+      "evidence": "The user requested that Guild Feud be placed under Guilds instead of the global header. Local code moves the entry to the Guilds page button and removes the top-level header item; final release verification pending.",
+      "nextAction": "Release together with KC-080 and verify Guilds-page navigation and direct pair links in production."
     },
     {
       "id": "KC-079",
@@ -1239,13 +1239,29 @@
       ],
       "evidence": "Deployed to origin/main in 023465bf580f60e38a3cb782f6086c4648f27d32; GitHub Actions Build and Deploy run 46358443451 succeeded. Production navigation from /guilds opened Guild Feud; live searches selected Goblin Workers Union (#3936) and Kingsmen (#16), and Compare head-to-head generated /guild/3936/feud/16. Six GraphQL requests returned HTTP 200. Expanded About remained open with grid layout at 1440/768/390px; emblem widths were 56/56/42px and the phone name region was 299px. No document overflow or page errors. The static host returned its established 404 document status for the client-routed /guilds URL while rendering the populated SPA normally. Production screenshots: %TEMP%\\guild-feud-discoverability-prod-desktop.png and %TEMP%\\guild-feud-discoverability-prod-phone.png.",
       "nextAction": "Preserve the grid override and check expanded About when changing shared guild identity-card styling."
+    },
+    {
+      "id": "KC-080",
+      "category": "Guild Feud",
+      "priority": "P1",
+      "status": "In Development",
+      "title": "Replace one guild from a Guild Feud comparison",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "The populated Guild Feud page has a Change guilds action that opens the launcher with the current pair preselected.",
+        "A player can remove either selected guild and search/select a replacement while the other guild stays selected.",
+        "The selected IDs stay in the launcher URL across refresh, and Compare head-to-head is shown only for two distinct selected guilds.",
+        "The change flow works at desktop, tablet and phone widths without horizontal page overflow."
+      ],
+      "evidence": "Local interaction checks started at /guild/16/feud/4542, reopened the launcher with both names selected, removed Guild 16 while retaining 4542, selected Guild 3936, and generated /guild/3936/feud/4542. Refresh restored the selected pair. Desktop/tablet/phone had no document overflow or page errors. Production verification pending.",
+      "nextAction": "Release with KC-078; verify the change and one-side removal flow on production at desktop/tablet/phone."
     }
   ],
   "workloadTotals": {
-    "requirements": 79,
-    "actionable": 78,
-    "verifiedComplete": 48,
-    "completionPercent": 62,
+    "requirements": 80,
+    "actionable": 79,
+    "verifiedComplete": 47,
+    "completionPercent": 59,
     "retiredOutOfScope": 1
   }
 }

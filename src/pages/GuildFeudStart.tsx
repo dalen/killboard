@@ -2,7 +2,7 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useEffect, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { Realm, type Query } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { WarhammerPanel } from '@/components/global/WarhammerPanel';
@@ -22,12 +22,37 @@ const GUILDS_FOR_FEUD = gql`
   }
 `;
 
+const GUILD_FEUD_PREFILL = gql`
+  query GuildFeudPrefill($guildId1: ID!, $guildId2: ID!) {
+    guild1: guild(id: $guildId1) {
+      id
+      name
+      realm
+    }
+    guild2: guild(id: $guildId2) {
+      id
+      name
+      realm
+    }
+  }
+`;
+
 const GUILD_SEARCH_LIMIT = 8;
 
 interface SelectedGuild {
   id: string;
   name: string;
   realm: Realm;
+}
+
+interface GuildFeudPrefillData {
+  guild1: SelectedGuild | null;
+  guild2: SelectedGuild | null;
+}
+
+interface GuildFeudPrefillVariables {
+  guildId1: string;
+  guildId2: string;
 }
 
 const GuildPicker = ({
@@ -138,8 +163,49 @@ const GuildPicker = ({
 
 export const GuildFeudStart = (): ReactElement => {
   const { t } = useTranslation(['common', 'pages']);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const guildId1 = searchParams.get('guild1') ?? '';
+  const guildId2 = searchParams.get('guild2') ?? '';
   const [guild1, setGuild1] = useState<SelectedGuild>();
   const [guild2, setGuild2] = useState<SelectedGuild>();
+  const prefillId1 = guildId1 || guildId2;
+  const prefillId2 = guildId2 || guildId1;
+  const {
+    data: prefillData,
+    loading: prefillLoading,
+    variables: prefillVariables,
+  } = useQuery<
+    GuildFeudPrefillData,
+    GuildFeudPrefillVariables
+  >(GUILD_FEUD_PREFILL, {
+    variables: { guildId1: prefillId1, guildId2: prefillId2 },
+    skip: (!guildId1 && !guildId2) || guildId1 === guildId2,
+  });
+
+  useEffect(() => {
+    if (
+      prefillData &&
+      !prefillLoading &&
+      prefillVariables.guildId1 === prefillId1 &&
+      prefillVariables.guildId2 === prefillId2
+    ) {
+      setGuild1(guildId1 ? prefillData.guild1 ?? undefined : undefined);
+      setGuild2(guildId2 ? prefillData.guild2 ?? undefined : undefined);
+    }
+  }, [guildId1, guildId2, prefillData, prefillId1, prefillId2, prefillLoading, prefillVariables]);
+
+  const updateSelection = (
+    side: 'first' | 'second',
+    selectedGuild?: SelectedGuild,
+  ): void => {
+    const param = side === 'first' ? 'guild1' : 'guild2';
+    const next = new URLSearchParams(searchParams);
+    if (selectedGuild) next.set(param, selectedGuild.id);
+    else next.delete(param);
+    setSearchParams(next, { replace: true });
+    if (side === 'first') setGuild1(selectedGuild);
+    else setGuild2(selectedGuild);
+  };
 
   return (
     <div className="container is-max-desktop mt-2 guild-feud-start">
@@ -164,8 +230,8 @@ export const GuildFeudStart = (): ReactElement => {
               side="first"
               selectedGuild={guild1}
               excludedGuildId={guild2?.id}
-              onSelect={setGuild1}
-              onClear={() => setGuild1(undefined)}
+              onSelect={(guild) => updateSelection('first', guild)}
+              onClear={() => updateSelection('first')}
             />
           </div>
           <div className="column">
@@ -173,8 +239,8 @@ export const GuildFeudStart = (): ReactElement => {
               side="second"
               selectedGuild={guild2}
               excludedGuildId={guild1?.id}
-              onSelect={setGuild2}
-              onClear={() => setGuild2(undefined)}
+              onSelect={(guild) => updateSelection('second', guild)}
+              onClear={() => updateSelection('second')}
             />
           </div>
         </div>

@@ -46,7 +46,7 @@ export const Home = ({
           <SearchBox isPlayer={false} />
           <div className="is-flex is-justify-content-flex-end is-flex-wrap-wrap mb-4" style={{ gap: '0.5rem' }}>
             <Link className="button is-outlined" to="/guild-feud">
-              {t('pages:guildFeud.startTitle')}
+              {t('pages:guildFeud.navButton')}
             </Link>
             <Link className="button is-outlined" to="/guild-register">
               {t('pages:guildRegister.browse')}

@@ -195,6 +195,11 @@ export const GuildFeudPage = (): ReactElement => {
     setSearch(next);
   };
 
+  const changeGuildsUrl = `/guild-feud?${new URLSearchParams({
+    guild1: guildId1 ?? '',
+    guild2: guildId2 ?? '',
+  }).toString()}`;
+
   const resetFilters = (): void => {
     const next = new URLSearchParams(search);
     ['period', 'from', 'through', ...PAGINATION_KEYS].forEach((key) => next.delete(key));
@@ -218,6 +223,14 @@ export const GuildFeudPage = (): ReactElement => {
           </li>
         </ul>
       </nav>
+      <div className="has-text-right mb-2">
+        <Link
+          className="button is-outlined guild-feud-change-action"
+          to={changeGuildsUrl}
+        >
+          {t('pages:guildFeud.changeGuilds')}
+        </Link>
+      </div>
       <div className="columns is-desktop guild-feud-comparison">
         <div className="column is-5">
           <GuildInfo guild={data.guild1} />
