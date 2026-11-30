@@ -1,5 +1,5 @@
 export const INSTANCE_RUN_FAMILIES = [
-  { key: 'gunbad', name: 'Gunbad', ids: ['60', '65', '66'] },
+  { key: 'gunbad', name: 'Gunbad', ids: ['60', '63', '64', '65', '66'] },
   { key: 'altdorf-sewers', name: 'Altdorf Sewers', ids: ['152', '153', '169'] },
   { key: 'sacellum', name: 'Sacellum', ids: ['155', '156', '173'] },
   {
