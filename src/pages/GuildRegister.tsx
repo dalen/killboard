@@ -13,6 +13,7 @@ import { GuildHeraldry } from '@/components/guild/GuildHeraldry';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
 import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import clsx from 'clsx';
 import type { ReactElement } from 'react';
@@ -232,9 +233,11 @@ export const GuildRegister = (): ReactElement => {
         </ul>
       </nav>
 
-      <section className="card mb-5">
-        <div className="card-content">
-          <h1 className="title is-3">{t('pages:guildRegister.title')}</h1>
+      <WarhammerPanel
+        heading={t('pages:guildRegister.title')}
+        headingLevel="h1"
+        className="guild-register-filters-panel mb-4"
+      >
           <p className="has-text-grey mb-2">{t('pages:guildRegister.description')}</p>
           <p className="has-text-grey is-size-7 mb-4">{t('pages:guildRegister.sortNote')}</p>
           <form onSubmit={applyFilters}>
@@ -316,9 +319,9 @@ export const GuildRegister = (): ReactElement => {
               </div>
             </div>
           </form>
-        </div>
-      </section>
+      </WarhammerPanel>
 
+      <WarhammerPanel className="guild-register-results-panel">
       {loading && <progress className="progress" />}
       {!loading && guilds.length === 0 && (
         <p className="notification">{t('pages:guildRegister.noResults')}</p>
@@ -373,6 +376,7 @@ export const GuildRegister = (): ReactElement => {
           refetch={changePage}
         />
       )}
+      </WarhammerPanel>
     </div>
   );
 };
