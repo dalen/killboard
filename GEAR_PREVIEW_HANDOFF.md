@@ -1,5 +1,11 @@
 # Gear Preview Technical Handoff
 
+## Current authoritative integration state — 2026-11-30
+
+Use the current state below in place of older handoff instructions that predate recovery, renderer consolidation, and owner approval. The active worktree is `C:\Users\Trevor\.codex\worktrees\gear-preview-tattoo-colour-2026-11-29\killboard-emissaryx`. Recovery remains secured at `origin/codex/gear-preview` SHA `5a0804974d74d624846f94ecdc69f18564324ba4`. The consolidation branch merges Dalen `main` through `cc2f14ee04acbb2d80c3213175635d3fd9e9b526`, including PR #1118 API field migrations and #1121 documentation; draft PR #1119 targets `dalen/killboard:main`. Full `npm test`, `npm run codegen:check`, and the focused post-merge item-list browser verifier pass. No appearance verification was repeated.
+
+Keep PR #1119 draft and do not merge or deploy without owner approval. Dalen's existing `.github/workflows/pages.yml` deploys on pushes to `main`, so merging the PR will trigger that existing deployment. The consolidation excludes the separate Cloudflare Pages workflow and machine-specific `.codex` continuity files; the recovery branch retains those files. The route is unlinked and `noindex`, but has no application-level authentication gate. Class Activity remains a separate Killboard feature from #1091's KillActivity daily-peak chart. Requirement #30 remains In Development; continue it after the consolidated preview is approved/merged. Preserve the accepted appearance evidence and do not repeat those checks.
+
 ## DEV-03 recovery checkpoint — 2026-11-30
 
 Owner approved the female Dwarf Ironbreaker light/medium/dark front+rear screenshots; do not repeat them. The source-backed Dwarf skin correction is intact: ArtSwitch 0 resolves Dwarf body diffuse IDs 8555/8561; TintSets 1, 2, 57, 58, 176, 177 remain present. Male Dwarf same-tone front/rear rendering remains unverified.

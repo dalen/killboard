@@ -100,6 +100,7 @@ yarn-error.log*
 
 /.serena
 /.claude
+/.codex/
 
 # Local Gear Preview verification evidence; curate only owner-approved images for Git.
 /verification/current/
