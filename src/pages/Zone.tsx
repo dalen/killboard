@@ -361,23 +361,6 @@ export const Zone = (): ReactElement => {
               </table>
             </div>
           </Section>
-
-          <Section
-            id="zone-exits"
-            title={t('pages:zonePage.layers.zoneExits')}
-            count={points.zoneExits.length}
-          >
-            <ul>
-              {points.zoneExits.map(
-                (point) =>
-                  point.toZone && (
-                    <li key={pointKey(point)}>
-                      <Link to={`/zone/${point.toZone.id}`}>{point.toZone.name}</Link>
-                    </li>
-                  ),
-              )}
-            </ul>
-          </Section>
         </div>
       </div>
 

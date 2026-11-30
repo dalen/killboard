@@ -7,8 +7,8 @@ import type { ReactElement, ReactNode, Ref } from 'react';
 import {
   OUTSIDE_POPUP_PANE,
   OUTSIDE_TOOLTIP_PANE,
-  placeMarkerTooltip,
   ZoneLeafletMap,
+  placeMarkerTooltip,
 } from '@/components/map/ZoneLeafletMap';
 import { HeatmapLayer } from '@/components/map/HeatmapLayer';
 import type { HeatmapPoint } from '@/components/map/HeatmapLayer';

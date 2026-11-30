@@ -199,8 +199,8 @@ describe('groupZonePoints', () => {
     expect(grouped.landmarks).toEqual([]);
   });
 
-  it('lists each destination zone once', () => {
-    expect(groupZonePoints(points, '208', now).zoneExits).toHaveLength(1);
+  it('keeps every exit, as the game draws an arrow for each', () => {
+    expect(groupZonePoints(points, '208', now).zoneExits).toHaveLength(2);
   });
 
   it("leaves out the pair zone's points, which lie in that zone", () => {

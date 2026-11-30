@@ -197,16 +197,6 @@ export const groupZonePoints = (
       // Major landmarks first
       a.importance.localeCompare(b.importance) || a.name.localeCompare(b.name),
   );
-  // Several exits can lead to the same zone; list each destination once.
-  const seenExits = new Set<string>();
-  grouped.zoneExits = grouped.zoneExits
-    .filter((point) => {
-      const id = point.toZone?.id;
-      if (id == null || seenExits.has(id)) return false;
-      seenExits.add(id);
-      return true;
-    })
-    .sort((a, b) => (a.toZone?.name ?? '').localeCompare(b.toZone?.name ?? ''));
   return grouped;
 };
 
