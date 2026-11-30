@@ -663,3 +663,11 @@ Guild Feud is discoverable from a guild profile's Overview → Rival Watch → C
 ## Queue reconciliation — 2026-11-29
 
 The current workload has no standalone feature that can be responsibly implemented from existing requirements. KC-059 remains opportunity-gated until a concrete unmet player need is verified. KC-064–069, KC-072 and KC-075 are ongoing acceptance and release standards applied when actual work ships. The dependency report in `DALEN_API_REQUESTS.md` maps all 21 API / External Dependency requirements for Dalen; KC-060/061 depend on KC-043 aggregates and KC-074 depends on KC-039 source filtering.
+
+
+## KC-078 Guild Feud discoverability and KC-079 guild About layout — in progress (2026-11-30)
+
+- Added a top-level Guild Feud navigation entry, Guilds-page shortcut and a paired-guild search launcher that opens the existing feud URL. No new comparison or data feature is introduced.
+- Fixed the guild identity card selector conflict that squeezed the emblem/name when About expanded.
+- Local populated browser verification selected Goblin Workers Union (#3936) and Kingsmen (#16) and generated /guild/3936/feud/16. Launcher and comparison route passed at desktop/tablet/phone (1440/768/390px) with no document overflow, page errors or failed requests. Expanded About stayed open with grid layout, 42px emblem and approximately 299px name area at 390px width.
+- Local npm test and git diff --check passed. Existing Sass deprecations, bundle-size notice and repository lint warnings remain. Production verification and deployment evidence pending.

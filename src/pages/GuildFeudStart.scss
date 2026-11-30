@@ -1,0 +1,40 @@
+.guild-feud-start {
+  .guild-feud-picker-columns {
+    margin-top: 0;
+  }
+
+  .guild-feud-picker {
+    height: 100%;
+  }
+}
+
+.guild-feud-selected {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  > div > span {
+    color: #d5d0c4;
+    font-size: 0.75rem;
+  }
+}
+
+.guild-feud-search-results {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+
+@media screen and (max-width: 768px) {
+  .guild-feud-start .guild-feud-picker-columns {
+    margin-inline: 0;
+  }
+}

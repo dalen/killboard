@@ -44,7 +44,10 @@ export const Home = ({
       {tab === 'guilds' && (
         <>
           <SearchBox isPlayer={false} />
-          <div className="has-text-right mb-4">
+          <div className="is-flex is-justify-content-flex-end is-flex-wrap-wrap mb-4" style={{ gap: '0.5rem' }}>
+            <Link className="button is-outlined" to="/guild-feud">
+              {t('pages:guildFeud.startTitle')}
+            </Link>
             <Link className="button is-outlined" to="/guild-register">
               {t('pages:guildRegister.browse')}
             </Link>

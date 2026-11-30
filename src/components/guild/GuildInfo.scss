@@ -8,6 +8,13 @@
   gap: 0.35rem 0.75rem;
   margin: 0 0 0.45rem !important;
   min-height: 80px;
+}
+
+.guild-profile-card.warhammer-identity-frame {
+  display: grid;
+}
+
+.guild-profile-card {
 
   > .image {
     height: 56px;

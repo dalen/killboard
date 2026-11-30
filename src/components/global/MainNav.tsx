@@ -20,6 +20,8 @@ export const MainNav = (): ReactElement => {
     pathname.startsWith('/item-compare') ||
     pathname.startsWith('/quest') ||
     pathname.startsWith('/storylines');
+  const isGuildFeudActive =
+    pathname === '/guild-feud' || /^\/guild\/[^/]+\/feud\/[^/]+$/.test(pathname);
 
   useEffect(() => {
     const details = databaseRef.current;
@@ -89,6 +91,9 @@ export const MainNav = (): ReactElement => {
         </li>
         <li className={clsx({ 'is-active': pathname === '/guilds' })}>
           <Link to="/guilds">{t('pages:home.showGuildLeaderboard')}</Link>
+        </li>
+        <li className={clsx({ 'is-active': isGuildFeudActive })}>
+          <Link to="/guild-feud">{t('components:guildFeud.title')}</Link>
         </li>
         <li className={clsx({ 'is-active': pathname === '/scenarios' })}>
           <Link to="/scenarios">{t('pages:home.showScenarios')}</Link>

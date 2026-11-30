@@ -11,6 +11,7 @@ import { Search } from '@/pages/Search';
 import { SearchGuild } from '@/pages/SearchGuild';
 import { PlayerFeudPage } from '@/pages/PlayerFeudPage';
 import { GuildFeudPage } from '@/pages/GuildFeudPage';
+import { GuildFeudStart } from '@/pages/GuildFeudStart';
 import { Kills } from '@/pages/Kills';
 import { ZoneComparison } from '@/pages/ZoneComparison';
 import { Activity } from '@/pages/Activity';
@@ -72,6 +73,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home tab="players" />} />
         <Route path="/guilds" element={<Home tab="guilds" />} />
+        <Route path="/guild-feud" element={<GuildFeudStart />} />
         <Route path="/guild-register" element={<GuildRegister />} />
         <Route path="/scenarios" element={<Home tab="scenarios" />} />
         <Route path="/kill/:id" element={<Kill />} />

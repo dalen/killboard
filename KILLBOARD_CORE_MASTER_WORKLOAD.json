@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "project": "Killboard Core",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "completionRule": "Only evidence-backed Verified and Complete requirements count as complete; retired requirements are excluded from the actionable denominator and reported separately.",
   "baseline": {
     "deployedMain": "e9895ce",
-    "primaryWorktreeHead": "e9895ce",
-    "primaryWorktreeState": "Guild Feud custom date-filter regression is fixed and production-verified in e9895ce; run 46353730736 succeeded. No standalone feature is presently actionable: KC-059 is gated on a verified player need; 8 remaining items are ongoing acceptance/release standards; 21 requirements depend on Dalen/API capabilities. Recovery documentation is committed separately from application changes; retired RankedLeaderboard.tsx remains modified and unstaged."
+    "primaryWorktreeHead": "efc3ac9",
+    "primaryWorktreeState": "KC-078 Guild Feud discoverability and KC-079 expanded guild About card readability are in development in the primary worktree; local functional and responsive verification passed, production verification pending. Preserve unrelated modified src/pages/RankedLeaderboard.tsx as retired KC-028 recovery."
   },
   "statusDefinitions": {
     "Verified and Complete": "Released and verified against the stated acceptance evidence.",
     "Outstanding": "Actionable work not yet implemented or verified.",
     "In Development": "A preserved local candidate is actively being integrated.",
-    "Implemented \u2014 Awaiting Verification": "Implementation exists; required final evidence is missing.",
+    "Implemented — Awaiting Verification": "Implementation exists; required final evidence is missing.",
     "API / External Dependency": "Requires a documented upstream data contract or service change before accurate implementation.",
-    "Retired \u2014 Out of Scope": "Permanently excluded from the actionable workload and completion denominator; reported separately and not treated as complete or blocked."
+    "Retired — Out of Scope": "Permanently excluded from the actionable workload and completion denominator; reported separately and not treated as complete or blocked."
   },
   "requirements": [
     {
@@ -407,7 +407,7 @@
       "id": "KC-028",
       "category": "Reset Filters",
       "priority": "P2",
-      "status": "Retired \u2014 Out of Scope",
+      "status": "Retired — Out of Scope",
       "title": "Audit Ranked Leaderboard selectors for reset behavior",
       "dependencies": [
         "KC-006"
@@ -433,7 +433,7 @@
         "Every new filterable route includes the shared Reset Filters action.",
         "Retired Ranked work is excluded from this route audit and from the actionable completion denominator."
       ],
-      "evidence": "Completed the non-Ranked route audit. Added the shared immediate Reset Filters action to the Storylines catalogue search. Local populated Playwright: 9 storyline cards by default, Greenskin search returned 2, reset restored 9 and disabled again at desktop (1440), tablet (768) and phone (390); no browser errors, failed requests or horizontal overflow. npm test and git diff --check passed. Deployed separately in e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f; GitHub Actions Build and Deploy run 46308467502 succeeded. Production Playwright confirmed the same 9 \u2192 2 \u2192 9 search/reset behavior and responsive layouts with no browser errors or failed requests.",
+      "evidence": "Completed the non-Ranked route audit. Added the shared immediate Reset Filters action to the Storylines catalogue search. Local populated Playwright: 9 storyline cards by default, Greenskin search returned 2, reset restored 9 and disabled again at desktop (1440), tablet (768) and phone (390); no browser errors, failed requests or horizontal overflow. npm test and git diff --check passed. Deployed separately in e373e3b5487de50d0f0fad50ced5d3e4c7a2c03f; GitHub Actions Build and Deploy run 46308467502 succeeded. Production Playwright confirmed the same 9 → 2 → 9 search/reset behavior and responsive layouts with no browser errors or failed requests.",
       "nextAction": "Continue with the KC-030/KC-031 Scenario visual reference and reusable Warhammer panel candidate.",
       "routeAudit": [
         {
@@ -736,7 +736,7 @@
         "Use the supported guild-pair filter with explicit date bounds and accurate totals.",
         "Player-facing copy describes recorded kills, not campaign wins."
       ],
-      "evidence": "Custom local-date bounds are URL-backed and shared by summary counts and Guild Feud rows. Local populated Playwright verified the inclusive 2026-11-20 through 2026-11-27 range as gte 2026-11-20T05:00:00.000Z and lt 2026-11-28T05:00:00.000Z; reset removed filter/cursor parameters while retaining unrelated query context. Desktop/tablet/phone layouts passed without overflow, page errors or failed requests. Deployed in a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b; Build and Deploy run 46335196418 succeeded. Production #3936 vs #16 returned 25 rows and 483/332 directional kills (difference 151) for the selected range; reset restored Last 30 days. Production desktop/phone checks had no errors or failed requests. A production recheck later found GetGuildFeud rows were receiving time: {} while the directional totals used the custom range. Fixed in e9895ce926257a70205d40ba24cf3599f687998f (Build and Deploy 46353730736); the Guild Feud kill list now preserves the caller-provided time bound. Production Goblin Workers Union (#3936) vs Kingsmen (#16), Nov 20\u201327, returned identical gte 2026-11-20T05:00:00.000Z / lt 2026-11-28T05:00:00.000Z variables to both queries, 25 filtered rows and counts 483/332 (difference 151) at 1440/768/390px. No overflow, page errors or failed requests.",
+      "evidence": "Custom local-date bounds are URL-backed and shared by summary counts and Guild Feud rows. Local populated Playwright verified the inclusive 2026-11-20 through 2026-11-27 range as gte 2026-11-20T05:00:00.000Z and lt 2026-11-28T05:00:00.000Z; reset removed filter/cursor parameters while retaining unrelated query context. Desktop/tablet/phone layouts passed without overflow, page errors or failed requests. Deployed in a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b; Build and Deploy run 46335196418 succeeded. Production #3936 vs #16 returned 25 rows and 483/332 directional kills (difference 151) for the selected range; reset restored Last 30 days. Production desktop/phone checks had no errors or failed requests. A production recheck later found GetGuildFeud rows were receiving time: {} while the directional totals used the custom range. Fixed in e9895ce926257a70205d40ba24cf3599f687998f (Build and Deploy 46353730736); the Guild Feud kill list now preserves the caller-provided time bound. Production Goblin Workers Union (#3936) vs Kingsmen (#16), Nov 20–27, returned identical gte 2026-11-20T05:00:00.000Z / lt 2026-11-28T05:00:00.000Z variables to both queries, 25 filtered rows and counts 483/332 (difference 151) at 1440/768/390px. No overflow, page errors or failed requests.",
       "nextAction": "Preserve URL-backed custom date bounds and keep both directional counts and rows on the same interval."
     },
     {
@@ -1179,14 +1179,14 @@
         "KC-012"
       ],
       "acceptanceCriteria": [
-        "Public, character and guild Scenario pages offer All groups, Solo (1), Duo (2), Small group (3\u20135), Full group (6), and Warband (7+) options.",
+        "Public, character and guild Scenario pages offer All groups, Solo (1), Duo (2), Small group (3–5), Full group (6), and Warband (7+) options.",
         "Each selection applies the matching recorded premadeSize bounds server-side and persists through URL navigation, refresh, browser back/forward and Reset Filters.",
         "Exactly six recorded participants match Full group; Warband starts at seven.",
         "Legacy Scenario records with missing group-size data remain included in All groups and are excluded from size-specific filters without being mislabeled.",
         "Character Scenario summary counts remain coherent for every selection.",
         "Previously shared groupSize=large URLs retain their former 6+ meaning until Reset Filters is used."
       ],
-      "evidence": "DEV-02 Instruction #15 shipped in b6c51405d59c4a89a0b9217425346e90323a69ce; GitHub Actions Build and Deploy run 46314566729 succeeded. Production public, character and guild Scenario routes all expose All groups, Solo (1), Duo (2), Small group (3\u20135), Full group (6) and Warband (7+); selecting Warband synchronizes the control and URL on all three routes. No page errors, failed requests or horizontal overflow at desktop/tablet/phone widths. Local populated checks verified exact server-side ranges, browser history, immediate reset and unrelated query preservation. Legacy groupSize=large links preserve their previous >=6 meaning. City Siege currently has no records showing 7+; this is a data observation, not a statement that larger groups cannot occur. Older missing-size records remain included in All groups and excluded from size-specific filters.",
+      "evidence": "DEV-02 Instruction #15 shipped in b6c51405d59c4a89a0b9217425346e90323a69ce; GitHub Actions Build and Deploy run 46314566729 succeeded. Production public, character and guild Scenario routes all expose All groups, Solo (1), Duo (2), Small group (3–5), Full group (6) and Warband (7+); selecting Warband synchronizes the control and URL on all three routes. No page errors, failed requests or horizontal overflow at desktop/tablet/phone widths. Local populated checks verified exact server-side ranges, browser history, immediate reset and unrelated query preservation. Legacy groupSize=large links preserve their previous >=6 meaning. City Siege currently has no records showing 7+; this is a data observation, not a statement that larger groups cannot occur. Older missing-size records remain included in All groups and excluded from size-specific filters.",
       "nextAction": "Preserve the shared filter across all Scenario routes; continue KC-032 with the next related page family."
     },
     {
@@ -1210,13 +1210,42 @@
       ],
       "evidence": "Shared footers deployed in 0993c08830bd445afc0d21296a0b12b0521347eb (Build and Deploy 46320525973); character Kills and Deaths shared selector and viewport-aware menu deployed in 6955bedacad871aed842864f9bb6369a25d643fe (Build and Deploy 46322423350); full-width footer and Warhammer frame clearance deployed in b8ee1300fd9e9a578316a3df71656bc416fa8b3c (Build and Deploy 46324140757). Production populated Playwright verified Scenarios (25 rows, Page 1 of 30), Guild Members (25 rows, Page 1 of 3), Guild Feud at 25/50 rows, and character #2986096 at 25/50 rows per column. The character selector appears once in a shared full-width footer, the dropdown stays on-screen at the bottom edge, and independent navigation was verified locally. Scenario panels keep 24px between table and footer and 18px from footer to the panel edge. Desktop/tablet/phone layouts passed without page errors, failed application requests or document overflow. Local `npm test` and `git diff --check` passed. Screenshots are recorded in KILLBOARD_CORE_CHECKPOINT.md and RELEASE_SUMMARY.md.",
       "nextAction": "Continue KC-032 with the next related page family."
+    },
+    {
+      "id": "KC-078",
+      "category": "Guild Feud",
+      "priority": "P1",
+      "status": "In Development",
+      "title": "Make Guild Feud easy to find and start",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "A top-level Guild Feud navigation item opens a player-friendly guild-pair launcher; Guilds also offers the same entry point.",
+        "Players can search and select two distinct guilds using bounded name lookups, then open the existing comparison route.",
+        "The launcher and its controls render and work at desktop, tablet and phone widths without horizontal page overflow."
+      ],
+      "evidence": "Verified local interaction selects Goblin Workers Union (#3936) and Kingsmen (#16) and produces /guild/3936/feud/16. Populated local rendering at 1440/768/390px has no horizontal overflow, page errors or failed requests. Production verification pending.",
+      "nextAction": "Release under routine authorization, verify the top-level link and populated pair flow in production, then record workflow and commit."
+    },
+    {
+      "id": "KC-079",
+      "category": "Guild Feud",
+      "priority": "P1",
+      "status": "In Development",
+      "title": "Keep guild About details readable on comparison cards",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Opening About on either Guild Feud identity card does not collapse the guild emblem or name into a narrow column.",
+        "Guild identity and expanded description remain legible at desktop, tablet and phone widths."
+      ],
+      "evidence": "Local populated regression reproduction on /guild/3936/feud/16 confirmed the shared identity-frame display:flex override and showed the fix retaining grid layout with a 42px emblem and approximately 299px name region at phone width. All three viewports pass overflow and browser-error checks. Production verification pending.",
+      "nextAction": "Release with KC-078 and verify the expanded About state in production at desktop/tablet/phone widths."
     }
   ],
   "workloadTotals": {
-    "requirements": 77,
-    "actionable": 76,
-    "verifiedComplete": 44,
-    "completionPercent": 58,
+    "requirements": 79,
+    "actionable": 78,
+    "verifiedComplete": 46,
+    "completionPercent": 59,
     "retiredOutOfScope": 1
   }
 }
