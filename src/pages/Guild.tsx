@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router';
 import { GuildRecentDeaths } from '@/components/guild/GuildRecentDeaths';
 import { GuildRecentKills } from '@/components/guild/GuildRecentKills';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import { GuildMemberList } from '@/components/guild/GuildMemberList';
 import { GUILD_INFO_FRAGMENT, GuildInfo } from '@/components/guild/GuildInfo';
 import { KillsFilters } from '@/components/kill/KillsFilters';
@@ -135,8 +136,12 @@ export const Guild = ({
       {tab === 'kills' && (
         <div>
           <KillsFilters />
-          <GuildRecentKills id={Number(id)} />
-          <GuildRecentDeaths id={Number(id)} />
+          <WarhammerPanel as="div" className="guild-kills-results-panel mb-4">
+            <GuildRecentKills id={Number(id)} />
+          </WarhammerPanel>
+          <WarhammerPanel as="div" className="guild-deaths-results-panel mb-4">
+            <GuildRecentDeaths id={Number(id)} />
+          </WarhammerPanel>
         </div>
       )}
       {tab === 'members' && <GuildMemberList id={id} />}
