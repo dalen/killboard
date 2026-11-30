@@ -9,7 +9,7 @@ import { HeatmapLayer } from '@/components/map/HeatmapLayer';
 import type { HeatmapPoint } from '@/components/map/HeatmapLayer';
 import { worldToLatLng } from '@/components/map/coordinates';
 import type { MapSetupBounds } from '@/components/map/coordinates';
-import { leafletIcon } from '@/components/map/mapIcons';
+import { leafletIcon, neutralKeepIcon } from '@/components/map/mapIcons';
 import {
   activityJournalLinks,
   chapterJournalLink,
@@ -22,6 +22,7 @@ import {
 import type {
   GroupedZonePoints,
   JournalLink,
+  KeepPoint,
   ZoneJournalEntry,
   ZoneLayerKey,
   ZoneMapPoint,
@@ -37,7 +38,12 @@ export type ZoneOverviewMapHandle = {
 const ICON = {
   publicQuest: 1313,
   objective: 90,
-  keep: 1500,
+  // A keep is drawn with its holder's icon (map_keepicons.csv's safe icons).
+  keepOrder: 103,
+  keepDestruction: 104,
+  // A keep pin's default: only the keep's outline, drawn in game over the
+  // holder's icon. Without a holder, keeps use neutralKeepIcon instead.
+  keepOutline: 1500,
   warcampOrder: 1051,
   warcampDestruction: 1050,
   exit: { left: 1090, right: 1091, down: 1092, up: 1093 },
@@ -66,6 +72,31 @@ const realmName = (
   if (realm === Realm.Order) return t('common:realmOrder');
   if (realm === Realm.Destruction) return t('common:realmDestruction');
   return null;
+};
+
+const keepIcon = (point: KeepPoint): number | L.Icon => {
+  if (point.keep?.currentRealm === Realm.Order) return ICON.keepOrder;
+  if (point.keep?.currentRealm === Realm.Destruction) return ICON.keepDestruction;
+  return point.mapIcon != null && point.mapIcon !== ICON.keepOutline
+    ? point.mapIcon
+    : neutralKeepIcon;
+};
+
+// "Order keep", or "Order keep · Held by Destruction" once the other realm has taken it.
+const keepRealms = (
+  point: KeepPoint,
+  t: (key: string, options?: Record<string, unknown>) => string,
+): string => {
+  const own = realmName(point.keep?.realm, t);
+  const holder = realmName(point.keep?.currentRealm, t);
+  return [
+    own ? t('pages:zonePage.realmKeep', { realm: own }) : t('pages:zonePage.keep'),
+    holder && point.keep?.currentRealm !== point.keep?.realm
+      ? t('pages:zonePage.heldBy', { realm: holder })
+      : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 };
 
 export const ZoneOverviewMap = ({
@@ -119,7 +150,7 @@ export const ZoneOverviewMap = ({
 
   const pointMarker = (
     point: ZoneMapPoint,
-    icon: number,
+    icon: number | L.Icon,
     popup: ReactNode,
     zIndexOffset = 0,
   ): ReactElement => (
@@ -127,7 +158,7 @@ export const ZoneOverviewMap = ({
       key={pointKey(point)}
       ref={registerMarker(pointKey(point))}
       position={position(point)}
-      icon={leafletIcon(icon)}
+      icon={typeof icon === 'number' ? leafletIcon(icon) : icon}
       title={point.name}
       zIndexOffset={zIndexOffset}
     >
@@ -216,13 +247,12 @@ export const ZoneOverviewMap = ({
         {
           key: 'objectives',
           markers: points.objectives.map((point) => {
-            const { name, bonus } = splitObjectiveName(point);
+            const { name } = splitObjectiveName(point);
             return pointMarker(
               point,
               point.mapIcon ?? ICON.objective,
               <>
                 <strong>{name}</strong>
-                {bonus && <div>{bonus}</div>}
                 <JournalLinks
                   links={activityJournalLinks(journalEntries, 'Objective', name)}
                 />
@@ -236,9 +266,10 @@ export const ZoneOverviewMap = ({
           markers: points.keeps.map((point) =>
             pointMarker(
               point,
-              point.mapIcon ?? ICON.keep,
+              keepIcon(point),
               <>
                 <strong>{point.keep?.name ?? point.name}</strong>
+                <div>{keepRealms(point, t)}</div>
                 <JournalLinks
                   links={activityJournalLinks(
                     journalEntries,

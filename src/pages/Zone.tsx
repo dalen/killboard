@@ -98,6 +98,8 @@ const ZONE = gql`
           keep {
             id
             name
+            realm
+            currentRealm
           }
         }
         ... on LandmarkMapPoint {
@@ -375,7 +377,6 @@ export const Zone = (): ReactElement => {
                 <thead>
                   <tr>
                     <th>{t('pages:zonePage.name')}</th>
-                    <th>{t('pages:zonePage.bonus')}</th>
                     <th>{t('pages:zonePage.journal')}</th>
                   </tr>
                 </thead>
@@ -395,7 +396,6 @@ export const Zone = (): ReactElement => {
                             </>,
                           )}
                         </td>
-                        <td />
                         <td>
                           <JournalLinkList
                             links={activityJournalLinks(entries, 'Objective', name)}
@@ -405,11 +405,10 @@ export const Zone = (): ReactElement => {
                     );
                   })}
                   {points.objectives.map((point) => {
-                    const { name, bonus } = splitObjectiveName(point);
+                    const { name } = splitObjectiveName(point);
                     return (
                       <tr key={pointKey(point)}>
                         <td>{focusButton(point, name)}</td>
-                        <td>{bonus}</td>
                         <td>
                           <JournalLinkList
                             links={activityJournalLinks(entries, 'Objective', name)}

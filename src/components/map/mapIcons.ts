@@ -975,12 +975,23 @@ export const mapIconDetails = (
   };
 };
 
-export const leafletIcon = memoize((iconId: number): L.Icon => {
-  const details = mapIconDetails(iconId);
-  return L.icon({
+const toLeafletIcon = (details: ReturnType<typeof mapIconDetails>): L.Icon =>
+  L.icon({
     iconUrl: details.url,
     iconSize: [details.width, details.height],
     iconAnchor: [details.pointX, details.pointY],
     popupAnchor: [0, -details.pointY],
   });
-});
+
+export const leafletIcon = memoize((iconId: number): L.Icon =>
+  toLeafletIcon(mapIconDetails(iconId)),
+);
+
+/**
+ * A keep whose owner isn't known: the keep's own shape in grey. The game has no
+ * map icon number for it (its keeps take 103/104 by their owner from the live
+ * keep status, and the pin's default 1500 is only the outline).
+ */
+export const neutralKeepIcon = toLeafletIcon(
+  buildMapIconDetails('Keep-Grayed', 20, 21),
+);

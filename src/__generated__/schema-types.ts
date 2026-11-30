@@ -1843,11 +1843,15 @@ export type ItemsEdge = {
 
 export type Keep = Location & SearchContent & {
   __typename?: 'Keep';
+  /** The realm that holds the keep now. */
+  currentRealm: Realm;
   /** The unique identifier of the keep. */
   id: Scalars['ID']['output'];
   /** The name of the keep. */
   name: Scalars['String']['output'];
   position: Position;
+  /** The realm the keep belongs to when its campaign starts. */
+  realm: Realm;
 };
 
 /** A keep's pin on a zone's map */
