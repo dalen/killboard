@@ -4,6 +4,10 @@ The authoritative backlog is [`KILLBOARD_CORE_MASTER_WORKLOAD.json`](KILLBOARD_C
 
 ## Permanent execution rules
 
+- Automated testing uses Dalen's established Vitest and Testing Library framework. Add focused unit tests and reproducible-defect regression tests, retain associated coverage, and never weaken or bypass tests to pass a build. Run the full `npm test` release gate (TypeScript, Vitest, Vite build, type-aware Oxlint) and record results in each release record. Prioritize filters/reset, dates/time, pagination/sorting, Guild Feud logic, equipment/set bonuses, dungeon classification, API/missing-data handling, and navigation/URL persistence.
+- Browser verification remains mandatory alongside tests: inspect populated rendered behavior at desktop, tablet and phone widths. For KC-081 production verification, use a normal browser request path without supplied CSS or intercepted responses; a production stylesheet 404 must be fixed and then rechecked before claiming unconditional verification.
+- Preserve merged upstream PRs #1084–#1092, including zero-gap Warhammer tabs, daily peak-hour chart information, Vitest/Testing Library, refreshed generated GraphQL types, React Router 8 and dependency updates. Do not restore superseded styles, versions or generated types.
+
 - Do not revisit completed or owner-approved functionality without a demonstrated regression. Consult existing verification records first; do not repeat a documented blocker investigation or production check unless new evidence appears.
 - Do not reconcile the same workload records repeatedly without a substantive status change. Prioritize closing actionable requirements, skip blocked requirements, and move to the next actionable item.
 - State the requirement ID, title, objective and acceptance criteria when starting each task. Keep the Command Center synchronized with actual progress through its existing automatic workflow; reporting must not interrupt feature work.

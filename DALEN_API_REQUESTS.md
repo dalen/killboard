@@ -1,10 +1,28 @@
 # Killboard API requests and data limits
 
-Updated: 2026-11-29
+Updated: 2026-11-30
 
-## Current workload dependency map for Dalen (2026-11-29)
+## Separately tracked Server WebAPI additions reported merged — 2026-11-30
 
-This is a status mapping to the existing documented requests, not a new schema audit. Production limitations below remain based on the dated evidence in this file; recheck only when deployed-schema or API-release evidence changes. The 21 API / External Dependency requirements map to these server capabilities:
+These are Dalen’s additions from the user-pasted GitLab notifications, kept separate from the 21 pre-existing API / External Dependency workload requirements listed below. The notifications report merge commits and corresponding commits on release/2026-11-27; the latest pasted release pipeline (#25438) failed. Production schema comparison on 2026-11-30 found none of these additions in the live WebAPI. The configured mcp__waremu_devapi exposes WarEmu world-database REST resources, not the development WebAPI GraphQL schema. Killboard Apollo/codegen configuration points only to production, so development-only availability and representative dev GraphQL results could not be verified. Do not label any addition production or development-only, and do not mark dependent product work complete until schema and runtime behavior are verified.
+
+| Enhancement (merge request) | Reported merge/release commits | Current production schema | Classification |
+| --- | --- | --- | --- |
+| Alternate appearance of equipped items (!626) | ae4dd61f, 48adb25f / release c9a605da, 35231575 | CharacterItem has equipSlot, item, talismans; no alternate appearance field. | Merged upstream; awaiting verified deployment. |
+| Chapter reward choices and career filter (!627) | 3dd8f294 / release 8acb049e | ChapterInfluenceReward has tier: UnsignedByte, realm: Realm, item: Item, count: UnsignedShort; no choice or career fields. | Merged upstream; awaiting verified deployment. |
+| Whether a character can use an item and filter items by character (!628) | a9ce99f6, 3f8c90e2 / release 4bd31c17, 6ed6b299 | Query.items accepts usableByCareer: Career, not usableByCharacter; Item has no character-eligibility field. | Merged upstream; awaiting verified deployment. |
+| Character appearance with detailed heraldry (!629) | 9a0a2b99; heraldry commits 0edce602, ad1ea0b2, 9db0a8ba / release fd8d5e7c, 7fab6b4d, e9c0636a, 1d0b4c84 | Character has id: ID, name: String, level: UnsignedByte, renownRank: UnsignedByte, career: Career, guildMembership, items, ratings, with no appearance fields. GuildHeraldry has emblem: Int, pattern: Int, color1: Int, color2: Int, shape: Int; no emblemDetails/patternDetails. | Merged upstream; awaiting verified deployment. |
+| Keep-pin objective relation (!630) | ca14cd72 / release d3f76d0b | Keep and BattlefieldObjective each expose id: ID, name: String, position: Position; no keep-pin objective relation. | Merged upstream; awaiting verified deployment. |
+| Use gender for character sex in the WebAPI (!631) | 5947d18e / release 22f30479 | Production Character exposes neither sex nor gender. | Merged upstream; awaiting verified deployment. |
+| Keep realm and holder (!633) | 4e050b20 / release 0198d173 | Keep exposes id, name, position; no realm or holder fields. | Merged upstream; awaiting verified deployment. |
+
+The item eligibility change may eventually provide useful evidence for KC-037, but KC-037 remains an API dependency until the development/production schema and representative character-item query results are confirmed. Gear Preview stays in its dedicated worktree; DEV-03 was notified of the appearance and heraldry additions and the verification boundary.
+
+The Guild Feud top-three opponents request is separately tracked as KC-082 and is not one of these reported WebAPI additions.
+
+## Current workload dependency map for Dalen (2026-11-30)
+
+This is a status mapping to the existing documented requests, not a new schema audit. Production limitations below remain based on the dated evidence in this file; recheck only when deployed-schema or API-release evidence changes. The 22 API / External Dependency requirements map to these server capabilities:
 
 | Workload IDs | Dalen capability requested | Current product boundary |
 | --- | --- | --- |
@@ -25,7 +43,7 @@ This is a status mapping to the existing documented requests, not a new schema a
 | KC-051 | Live queue membership, groups, solo state and wait timestamps. | Historical completed-match premade data is not queue telemetry. |
 | KC-054 | Bounded encounter duration/death distributions or percentiles with sample counts. | Do not reconstruct histograms from paginated rows. |
 
-KC-060 and KC-061 are downstream uses of KC-043; KC-074 is downstream of KC-039. They do not add distinct server contracts. KC-072 was removed from the API dependency count because it is an ongoing release acceptance standard: confirm new fields in production before use. Current totals: 21 API / External Dependency, 9 Outstanding items (8 ongoing standards and 1 opportunity-gated feature), 46 Verified and Complete, and 1 Retired.
+KC-060 and KC-061 are downstream uses of KC-043; KC-074 is downstream of KC-039. They do not add distinct server contracts. KC-072 was removed from the API dependency count because it is an ongoing release acceptance standard: confirm new fields in production before use. Current totals: 22 API / External Dependency, 9 Outstanding items (8 ongoing standards and 1 opportunity-gated feature), 46 Verified and Complete, and 1 Retired.
 
 This file consolidates the API contract and remaining requests. On 2026-11-29, new upstream commit reports prompted a focused live production introspection. The named Server commit source could not be fetched from the configured project access, and no authorized development GraphQL endpoint is configured in the Killboard or Emissary checkouts. Production introspection is current evidence of what is deployed and accessible; it does not prove which commit introduced a field. The baseline checked-in types lacked three newly visible scenario scoreboard fields (`premadeGroup`, `premadeSize`, `premadeWarband`); the generated types and scenario scoreboard integration have since been deployed in `6fac4c1a5458fe9fcd56b0817d6e484b642a0e07`.
 
@@ -79,6 +97,29 @@ The source catalogue is dated and may be incomplete or stale. Before shipping Ph
 
 The Data commit `002ca94d95797fb09aa14e59a7a4bb2b4f2e60a0` changed ability/component exports and English ability text, not item or armor-set data. It does not refresh this catalogue. Do not modify the separate, heavily changed Data checkout as part of this work.
 
+## Newly requested capability — separate from the upstream additions
+
+10. Guild Feud opponent aggregates (KC-082): for a selected source guild and bounded time window, return complete grouped kills by opposing guild in both directions (source killed opponent; opponent killed source), with opponent ID/name/realm, exact counts and coverage. Apply the Guild Feud page’s inclusive start/exclusive end semantics. The UI can then show the top three in each direction. Do not rank a paginated or sampled set of kill rows.
+## Kills Activity chart contract — existing feature, not a new requirement
+
+The existing Kills page chart is an hourly unique-participant activity chart, not a raw kill-event count chart. This is a concrete consumer of KC-043, not a new workload requirement. The schema description for activeCharactersSeries says it counts characters participating in one or more kills per hour; its period is expanded to whole hours, max 31 days, and recent hours appear after processing shortly after the hour ends.
+
+| Concern | Required for the current chart |
+| --- | --- |
+| Time range and retention | Required `from`/`to` DateTime bounds. Rolling choices are last 30 minutes, 1, 2, 4 or 24 hours, and last 7 or 30 days; each starts at current time minus that duration and ends at the current instant. Calendar choices are this week (Monday 00:00 through now), last week (previous Monday 00:00 inclusive to this Monday 00:00 exclusive), this month (browser-local calendar month start through now), and last month (previous browser-local month start inclusive to this month start exclusive). Calendar boundaries are computed in the browser's calendar timezone and serialized as UTC ISO timestamps. “All time” is implemented as the latest 30 days, not full retention. The longest selectable window is 30 days; the resolver supports up to 31 days. Preserve whole-hour bin expansion and report gaps/coverage if retention is incomplete. |
+| Aggregation | Hourly buckets keyed by `hour: DateTime` (UTC start of hour). Per bucket: `order: Int`, `destruction: Int`, `total: Int` — each counts unique characters participating in one or more recorded kill events during that hour. A character is counted once per bucket even when present in multiple events. These are participant counts, not kill-event counts. |
+| Daily view | For ranges longer than 24h, client groups hourly points into dates using the selected display timezone and plots the hour with the highest total for each date. It is a daily peak-hour participant value, not a daily sum or daily kill count. There is no requirement for a separate daily aggregate; retaining hourly buckets preserves current behavior under both timezones. |
+| Realm | Required. Chart sends optional realm: Realm and provides All, Order, Destruction and Neutral selections. The response retains order/destruction/total series. |
+| Career | Required. Chart sends optional career: Career and provides All careers plus individual careers. |
+| Solo-only | Not a filter on the activity chart. soloOnly belongs to the Kills result-list query only; do not require a solo-filtered activity precompute for the current chart. |
+| Participant count versus event count | Keep these distinct: `activeCharactersSeries.total` is the number of unique characters participating in at least one recorded kill during that hourly bucket (with `order` and `destruction` realm counts). It is not the number of kill events, and summing hourly participant counts can count the same character again in another hour. Raw total kill events are a separate `kills.totalCount` result-list metric where enabled; the activity chart does not request or display that event total. |
+| Zone, scenario, open world | Not required by the activity chart: its query does not send zoneId, scenarioId or instanceId. The Kills page’s zoneId filter and soloOnly checkbox affect the kill result list, not this chart. Scenario and open-world filters are not exposed here. The separate open-world instanceId=null API request is known to time out; do not infer it as a chart requirement. |
+| Timezone | The chart's Altdorf/server versus computer-local preference is display-only and is not sent to GraphQL. It formats UTC hour labels and determines date grouping for daily peaks. Keep buckets in UTC and let the client format/group them. Separately, the current calendar week/month presets calculate their boundary instants in the browser's local calendar before sending UTC ISO timestamps. |
+| Other API arguments | activeCharactersSeries schema also has minLevel/maxLevel: Byte, but they are not active chart controls and production runtime conversion has failed; do not include them as supported filters until fixed and explicitly surfaced. |
+
+Current request shape: activeCharactersSeries(from: DateTime!, to: DateTime!, career: Career, realm: Realm) { hour order destruction total }.
+
+This chart does not represent live online population, playtime, or player retention. KC-045 remains a separate request for authoritative presence/session measures with explicit coverage and retention. KC-061’s future same-range career/realm/zone/scenario comparisons and KC-060 guild summaries are broader use cases under KC-043; they do not add zone/scenario/open-world filters to the existing Kills chart.
 ## Requested API capabilities
 
 These requests are for future server/data improvements, not blockers to the Equipment Phase 1 release.
