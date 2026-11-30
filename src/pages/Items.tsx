@@ -91,6 +91,51 @@ const ITEM_LIST_SOURCES = gql`
   }
 `;
 
+const EQUIPMENT_VENDOR_SOURCES = gql`
+  query GetEquipmentVendorCosts($itemIds: [ID!]!, $first: Int!) {
+    items(where: { id: { in: $itemIds } }, first: $first) {
+      nodes {
+        id
+        soldByVendors(first: 3) {
+          totalCount
+          nodes {
+            price
+            requiredItems {
+              count
+              item {
+                id
+                name
+              }
+            }
+            creatures {
+              id
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+type EquipmentVendorCost = {
+  price: number;
+  requiredItems: Array<{ count: number; item: { id: string; name: string } }>;
+  creatures: Array<{ id: string; name: string }>;
+};
+
+type EquipmentVendorSourcesQuery = {
+  items?: {
+    nodes?: Array<{
+      id: string;
+      soldByVendors?: {
+        totalCount: number;
+        nodes: EquipmentVendorCost[];
+      };
+    }> | null;
+  } | null;
+};
+
 const numericRange = (
   search: URLSearchParams,
   minKey: string,
@@ -317,6 +362,16 @@ export const Items = ({
       skip: isSetView || sourceItemIds.length === 0,
     },
   );
+  const { data: equipmentVendorData } = useQuery<EquipmentVendorSourcesQuery>(
+    EQUIPMENT_VENDOR_SOURCES,
+    {
+      variables: {
+        itemIds: sourceItemIds,
+        first: sourceItemIds.length,
+      },
+      skip: !equipmentMode || isSetView || sourceItemIds.length === 0,
+    },
+  );
   const { width } = useWindowDimensions();
   const isMobile = width <= 768;
   const careers = Object.values(Career).toSorted((left, right) =>
@@ -376,6 +431,12 @@ export const Items = ({
   const pageInfo = data?.items?.pageInfo;
   const sourceByItemId = new Map(
     (sourceData?.items?.nodes ?? []).map((item) => [item.id, item]),
+  );
+  const vendorSourcesByItemId = new Map(
+    (equipmentVendorData?.items?.nodes ?? []).map((item) => [
+      item.id,
+      item.soldByVendors,
+    ]),
   );
   const currentSort = search.get('sort') ?? 'name';
   const direction = search.get('direction') === 'desc' ? 'desc' : 'asc';
@@ -800,6 +861,7 @@ export const Items = ({
                 key={entry.id}
                 item={entry}
                 sources={sourceByItemId.get(entry.id)}
+                vendorSources={vendorSourcesByItemId.get(entry.id)}
               />
             ))}
           </tbody>

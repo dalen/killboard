@@ -2,6 +2,7 @@ import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { ItemIconWithPopup } from '@/components/item/ItemIconWithPopup';
+import { GoldPrice } from '@/components/GoldPrice';
 import { itemNameClass } from '@/itemUtils';
 import type {
   GetItemListSourcesQuery,
@@ -12,12 +13,22 @@ type ItemSources = NonNullable<
   NonNullable<GetItemListSourcesQuery['items']>['nodes']
 >[number];
 
+type VendorCost = {
+  price: number;
+  requiredItems: Array<{ count: number; item: { id: string; name: string } }>;
+  creatures: Array<{ id: string; name: string }>;
+};
+
+type VendorSources = { totalCount: number; nodes: VendorCost[] } | null | undefined;
+
 export const ItemListEntry = ({
   item,
   sources,
+  vendorSources,
 }: {
   item: ItemListEntryFragment;
   sources?: ItemSources | null;
+  vendorSources?: VendorSources;
 }): ReactElement => {
   const { t } = useTranslation(['enums', 'pages']);
   const allStats = item.stats
@@ -111,6 +122,46 @@ export const ItemListEntry = ({
                 )}
               </span>
             ) : null}
+          </div>
+        )}
+        {vendorSources && vendorSources.totalCount > 0 && (
+          <div className="item-list-vendor-costs">
+            <span className="item-list-source-label">
+              {t('pages:equipment.recordedVendorCosts')}:
+            </span>{' '}
+            {vendorSources.nodes.slice(0, 2).map((vendor, index) => (
+              <span key={`${item.id}-vendor-cost-${index}`}>
+                {index > 0 && ' · '}
+                {vendor.price > 0 ? (
+                  <GoldPrice price={vendor.price} />
+                ) : null}
+                {vendor.requiredItems.map(({ count, item: currency }, costIndex) => (
+                  <span key={currency.id}>
+                    {(vendor.price > 0 || costIndex > 0) && ' + '}
+                    <Link to={`/item/${currency.id}`}>
+                      {currency.name} ×{count.toLocaleString()}
+                    </Link>
+                  </span>
+                ))}
+                {vendor.price === 0 && vendor.requiredItems.length === 0
+                  ? t('pages:equipment.costNotListed')
+                  : null}
+                {' · '}
+                {vendor.creatures[0] ? (
+                  <Link to={`/creature/${vendor.creatures[0].id}`}>
+                    {vendor.creatures[0].name}
+                  </Link>
+                ) : (
+                  <Link to={`/item/${item.id}`}>
+                    {t('pages:equipment.vendorListing')}
+                  </Link>
+                )}
+              </span>
+            ))}
+            {' · '}
+            <Link to={`/item/${item.id}`}>
+              {t('pages:equipment.viewSellers')}
+            </Link>
           </div>
         )}
       </td>
