@@ -12,6 +12,19 @@
     flex: 0 1 18rem;
   }
 
+  .guild-feud-date-controls {
+    align-items: end;
+    display: flex;
+    flex: 1 1 24rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    .warhammer-form-field {
+      flex: 1 1 10rem;
+      min-width: 9rem;
+    }
+  }
+
   .button {
     margin-bottom: 0.1rem;
   }
@@ -69,6 +82,16 @@
     .warhammer-form-field {
       flex-basis: auto;
       width: 100%;
+    }
+
+    .guild-feud-date-controls {
+      flex-basis: auto;
+      flex-direction: column;
+      width: 100%;
+
+      .warhammer-form-field {
+        width: 100%;
+      }
     }
 
     .button {

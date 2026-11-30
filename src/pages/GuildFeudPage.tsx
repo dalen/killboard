@@ -7,6 +7,7 @@ import { GUILD_INFO_FRAGMENT, GuildInfo } from '@/components/guild/GuildInfo';
 import { GuildFeud } from '@/components/guild/GuildFeud';
 import {
   WarhammerFilterPanel,
+  WarhammerDateInput,
   WarhammerResetFilters,
   WarhammerSelect,
 } from '@/components/global/WarhammerFormControls';
@@ -30,6 +31,30 @@ interface GuildFeudInfoVariables {
 }
 
 const PERIODS = ['7', '30', '90', 'all'] as const;
+
+const getLocalDate = (date: Date): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+const getValidDate = (value: string | null): string => {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+    ? value
+    : '';
+};
+
+const getDateBoundary = (value: string, nextDay = false): string => {
+  const [year, month, day] = value.split('-').map(Number);
+  const boundary = new Date(year, month - 1, day);
+  if (nextDay) boundary.setDate(boundary.getDate() + 1);
+  return boundary.toISOString();
+};
+
+const PAGINATION_KEYS = ['after', 'before', 'cursor', 'page', 'perPage'];
 
 const GUILD_FEUD_INFO = gql`
   query GetGuildFeudInfo(
@@ -77,13 +102,29 @@ export const GuildFeudPage = (): ReactElement => {
   const { guildId1, guildId2 } = useParams();
   const [search, setSearch] = useSearchParams();
   const requestedPeriod = search.get('period') ?? '30';
-  const period = PERIODS.includes(requestedPeriod as (typeof PERIODS)[number])
-    ? requestedPeriod
-    : '30';
+  const hasCustomRange =
+    search.get('period') === 'custom' ||
+    search.has('from') ||
+    search.has('through');
+  let period = '30';
+  if (hasCustomRange) {
+    period = 'custom';
+  } else if (
+    PERIODS.includes(requestedPeriod as (typeof PERIODS)[number])
+  ) {
+    period = requestedPeriod;
+  }
+  const from = getValidDate(search.get('from'));
+  const through = getValidDate(search.get('through'));
   const hasChangedPeriod =
-    period !== '30' ||
-    (search.get('period') !== null && search.get('period') !== '30');
+    period !== '30' || (search.get('period') !== null && search.get('period') !== '30');
   const time = useMemo(() => {
+    if (period === 'custom') {
+      const range: DateTimeOperationFilterInput = {};
+      if (from) range.gte = getDateBoundary(from);
+      if (through) range.lt = getDateBoundary(through, true);
+      return Object.keys(range).length ? range : undefined;
+    }
     if (period === 'all') {
       return undefined;
     }
@@ -92,7 +133,7 @@ export const GuildFeudPage = (): ReactElement => {
         Date.now() - Number(period) * 24 * 60 * 60 * 1000,
       ).toISOString(),
     };
-  }, [period]);
+  }, [from, period, through]);
 
   const { loading, error, data } = useQuery<
     GuildFeudInfoData,
@@ -124,17 +165,39 @@ export const GuildFeudPage = (): ReactElement => {
     { value: '30', label: t('pages:guildFeud.lastDays', { count: 30 }) },
     { value: '90', label: t('pages:guildFeud.lastDays', { count: 90 }) },
     { value: 'all', label: t('pages:guildFeud.allTime') },
+    { value: 'custom', label: t('pages:guildFeud.customRange') },
   ];
 
   const updatePeriod = (nextPeriod: string): void => {
     const next = new URLSearchParams(search);
-    next.set('period', nextPeriod);
+    PAGINATION_KEYS.forEach((key) => next.delete(key));
+    if (nextPeriod === 'custom') {
+      const today = new Date();
+      const start = new Date(today);
+      start.setDate(start.getDate() - 29);
+      next.set('period', 'custom');
+      next.set('from', getLocalDate(start));
+      next.set('through', getLocalDate(today));
+    } else {
+      next.set('period', nextPeriod);
+      next.delete('from');
+      next.delete('through');
+    }
+    setSearch(next);
+  };
+
+  const updateDate = (key: 'from' | 'through', value: string): void => {
+    const next = new URLSearchParams(search);
+    PAGINATION_KEYS.forEach((param) => next.delete(param));
+    next.set('period', 'custom');
+    if (value) next.set(key, value);
+    else next.delete(key);
     setSearch(next);
   };
 
   const resetFilters = (): void => {
     const next = new URLSearchParams(search);
-    next.delete('period');
+    ['period', 'from', 'through', ...PAGINATION_KEYS].forEach((key) => next.delete(key));
     setSearch(next);
   };
 
@@ -182,6 +245,25 @@ export const GuildFeudPage = (): ReactElement => {
             options={periodOptions}
             onChange={updatePeriod}
           />
+          {period === 'custom' && (
+            <div className="guild-feud-date-controls">
+              <WarhammerDateInput
+                id="guild-feud-start-date"
+                label={t('pages:guildFeud.startDate')}
+                value={from}
+                max={through || undefined}
+                onChange={(value) => updateDate('from', value)}
+              />
+              <WarhammerDateInput
+                id="guild-feud-end-date"
+                label={t('pages:guildFeud.endDate')}
+                value={through}
+                min={from || undefined}
+                max={getLocalDate(new Date())}
+                onChange={(value) => updateDate('through', value)}
+              />
+            </div>
+          )}
           <WarhammerResetFilters
             disabled={!hasChangedPeriod}
             onClick={resetFilters}

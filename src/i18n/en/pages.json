@@ -32,6 +32,9 @@
     "lastDays_one": "Last {{count}} day",
     "lastDays_other": "Last {{count}} days",
     "allTime": "All time",
+    "customRange": "Custom date range",
+    "startDate": "Start date",
+    "endDate": "End date",
     "recordedKills": "Recorded kills in this head-to-head",
     "directionCount": "{{guild1}} kills against {{guild2}}",
     "killDifference": "Kill difference"
