@@ -16,6 +16,10 @@ Before publishing, reconciliation found four closed issues and no open requests.
 | [#230 — Pickup/duo scenario map results](https://github.com/dalen/killboard/issues/230) | Closed historical queue/map issue; unrelated to remaining API requests. |
 | [#1100 — Search every kind of content, not only characters](https://github.com/dalen/killboard/pull/1100) | Merged into main at `2c75a69`. Unified search is global, not zone-filtered discovery; its Zone/GameObject support depends on WarEmu MR !635. It does not duplicate [#1111](https://github.com/dalen/killboard/issues/1111). No production API deployment was verified by this application merge. |
 
+### Upstream API field migration — [PR #1118](https://github.com/dalen/killboard/pull/1118)
+
+PR #1118 merged on 2026-11-30 and updates Killboard operations away from deprecated production-schema fields. Dalen's PR reports validating every generated operation with `NoDeprecatedCustomRule`, sampling 2,000 guilds for heraldry equivalence, and comparing damage on 45 attackers across three recent kills. It replaces `GuildHeraldry.emblem`, `pattern`, `color1`, and `color2` with `emblemDetails.id`, `patternDetails.id`, `primaryColor`, and `secondaryColor`; it replaces `Kill.damage` with `damageSources` and separates fall damage from player attacks. These are compatibility replacements for existing client behavior, not new API requests or completion of any outstanding workload requirement. DEV-02 has not repeated the production endpoint checks; the reported field behavior is attributed to Dalen's PR verification.
+
 **Labels now in use:** new `api-request`, `server-dependency`, `awaiting-deployment`, `gear-preview` and `campaign`; existing `enhancement` is applied where useful. Retain `bug` for defects and do not repurpose `dependencies`. `awaiting-deployment` applies only after a related server change merges and before production verification. KC-051 remains held for public queue-data discussion. KC-048's exact scoreboard-entry filter list and KC-060's guild-summary metric still lack a concrete existing/planned UI use and have not been requested.
 
 ### Capability state against the DEV-02 request set
