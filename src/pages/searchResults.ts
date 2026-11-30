@@ -15,6 +15,8 @@ export const getSearchResultZone = (result: SearchResult): ResultZone => {
     case 'LandmarkMapPoint':
     case 'WarcampMapPoint':
       return result.position.zone;
+    case 'Instance':
+      return result.zone;
     default:
       return null;
   }

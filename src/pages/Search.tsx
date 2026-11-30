@@ -21,7 +21,7 @@ import { type ReactElement, type ReactNode, useState } from 'react';
 import clsx from 'clsx';
 
 // LiveEvent.id currently fails in the production API resolver. Fetch IDs only
-// for result types whose existing pages need them so other search results load.
+// for result types whose existing routes need them so other results still load.
 export const SEARCH = gql`
   query Search(
     $query: String!
@@ -79,6 +79,7 @@ export const SEARCH = gql`
           id
           storyline {
             id
+            name
           }
         }
         ... on Zone {
@@ -130,6 +131,18 @@ export const SEARCH = gql`
               id
               name
             }
+          }
+        }
+        ... on Instance {
+          zone {
+            id
+            name
+          }
+        }
+        ... on WarJournalEntry {
+          storyline {
+            id
+            name
           }
         }
       }
@@ -200,6 +213,15 @@ const ResultInfo = ({
         {t('searchPage.levelShort', { level: result.level })}
         <br />
         {t('searchPage.renownRankShort', { rank: result.renownRank })}
+      </small>
+    );
+  }
+  if (result.__typename === 'WarJournalEntry') {
+    return (
+      <small>
+        <Link to={`/storylines/${result.storyline.id}`}>
+          {result.storyline.name}
+        </Link>
       </small>
     );
   }

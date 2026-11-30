@@ -306,13 +306,13 @@
       "Zone": "Zone",
       "Keep": "Keep",
       "BattlefieldObjective": "Battlefield objective",
-        "PublicQuest": "Public quest",
-        "Instance": "Instance",
-        "LandmarkMapPoint": "Landmark",
-        "LiveEvent": "Live event",
-        "WarJournalEntry": "War Journal entry",
-        "WarJournalStoryline": "War Journal storyline",
-        "WarcampMapPoint": "War camp"
+      "PublicQuest": "Public quest",
+      "LandmarkMapPoint": "Landmark",
+      "WarcampMapPoint": "War camp",
+      "Instance": "Instance",
+      "WarJournalStoryline": "Storyline",
+      "WarJournalEntry": "War Journal entry",
+      "LiveEvent": "Live event"
     },
     "prevPage": "Prev",
     "nextPage": "Next"

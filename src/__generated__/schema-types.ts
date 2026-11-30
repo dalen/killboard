@@ -2288,7 +2288,6 @@ export type ListIdOperationFilterInput = {
 export type LiveEvent = Event & SearchContent & {
   __typename?: 'LiveEvent';
   endTime: Scalars['DateTime']['output'];
-  /** Id of the content */
   id: Scalars['ID']['output'];
   name: Scalars['String']['output'];
   startTime: Scalars['DateTime']['output'];
