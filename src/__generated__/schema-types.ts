@@ -1056,7 +1056,7 @@ export type FloatOperationFilterInput = {
   nlte?: InputMaybe<Scalars['Float']['input']>;
 };
 
-export type GameObject = {
+export type GameObject = SearchContent & {
   __typename?: 'GameObject';
   id: Scalars['ID']['output'];
   modelName?: Maybe<Scalars['String']['output']>;
@@ -1342,7 +1342,7 @@ export type InfluenceEntrySortInput = {
   name?: InputMaybe<SortEnumType>;
 };
 
-export type Instance = {
+export type Instance = SearchContent & {
   __typename?: 'Instance';
   /** Encounters */
   encounters?: Maybe<Array<Maybe<InstanceEncounter>>>;
@@ -2223,7 +2223,7 @@ export enum LandmarkImportance {
 }
 
 /** A landmark's pin on a zone's map */
-export type LandmarkMapPoint = Location & MapPoint & {
+export type LandmarkMapPoint = Location & MapPoint & SearchContent & {
   __typename?: 'LandmarkMapPoint';
   /** If false, the pin stays where it falls on a round map, cut to the circle, instead of being moved to its edge */
   allowGutter: Scalars['Boolean']['output'];
@@ -4293,7 +4293,7 @@ export type WarJournalActivityTask = {
 };
 
 /** Entries in the War Journal */
-export type WarJournalEntry = {
+export type WarJournalEntry = SearchContent & {
   __typename?: 'WarJournalEntry';
   activities: Array<WarJournalActivity>;
   area?: Maybe<ZoneArea>;
@@ -4329,7 +4329,7 @@ export type WarJournalEntryFilterInput = {
 };
 
 /** Storylines in the War Journal */
-export type WarJournalStoryline = {
+export type WarJournalStoryline = SearchContent & {
   __typename?: 'WarJournalStoryline';
   entries: Array<WarJournalEntry>;
   id: Scalars['ID']['output'];
@@ -4346,7 +4346,7 @@ export type WarJournalStorylineFilterInput = {
 };
 
 /** A war camp's pin on a zone's map */
-export type WarcampMapPoint = Location & MapPoint & {
+export type WarcampMapPoint = Location & MapPoint & SearchContent & {
   __typename?: 'WarcampMapPoint';
   /** If false, the pin stays where it falls on a round map, cut to the circle, instead of being moved to its edge */
   allowGutter: Scalars['Boolean']['output'];

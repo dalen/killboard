@@ -77,6 +77,34 @@ const SEARCH = gql`
             }
           }
         }
+        ... on LandmarkMapPoint {
+          position {
+            zone {
+              id
+              name
+            }
+          }
+        }
+        ... on WarcampMapPoint {
+          position {
+            zone {
+              id
+              name
+            }
+          }
+        }
+        ... on Instance {
+          zone {
+            id
+            name
+          }
+        }
+        ... on WarJournalEntry {
+          storyline {
+            id
+            name
+          }
+        }
       }
       pageInfo {
         hasNextPage
@@ -95,19 +123,23 @@ type SearchResult = NonNullable<
 
 type ResultZone = { id: string; name: string } | null | undefined;
 
-// The zone a keep, battlefield objective or public quest is in.
+// The zone a place is in.
 const resultZone = (result: SearchResult): ResultZone => {
   switch (result.__typename) {
     case 'Keep':
     case 'BattlefieldObjective':
     case 'PublicQuest':
+    case 'LandmarkMapPoint':
+    case 'WarcampMapPoint':
       return result.position.zone;
+    case 'Instance':
+      return result.zone;
     default:
       return null;
   }
 };
 
-// The page a result leads to; item sets and chapters have none.
+// The page a result leads to; item sets, chapters and some others have none.
 const resultLink = (result: SearchResult): string | null => {
   switch (result.__typename) {
     case 'Character':
@@ -122,18 +154,26 @@ const resultLink = (result: SearchResult): string | null => {
       return `/creature/${result.id}`;
     case 'Zone':
       return `/zone/${result.id}`;
+    case 'GameObject':
+      return `/gameobject/${result.id}`;
+    case 'Instance':
+      return `/instance/${result.id}`;
+    case 'WarJournalStoryline':
+      return `/storylines/${result.id}`;
+    case 'WarJournalEntry':
+      return `/storylines/${result.storyline.id}/${result.id}`;
+    case 'LiveEvent':
+      return '/events';
     case 'Keep':
     case 'BattlefieldObjective':
-    case 'PublicQuest': {
+    case 'PublicQuest':
+    case 'LandmarkMapPoint':
+    case 'WarcampMapPoint': {
       const zone = resultZone(result);
       return zone ? `/zone/${zone.id}` : null;
     }
     default:
-      // A game object is search content only in newer APIs, so it has no
-      // fragment above.
-      return (result.__typename as string) === 'GameObject'
-        ? `/gameobject/${result.id}`
-        : null;
+      return null;
   }
 };
 
@@ -185,6 +225,15 @@ const ResultInfo = ({
         {t('searchPage.levelShort', { level: result.level })}
         <br />
         {t('searchPage.renownRankShort', { rank: result.renownRank })}
+      </small>
+    );
+  }
+  if (result.__typename === 'WarJournalEntry') {
+    return (
+      <small>
+        <Link to={`/storylines/${result.storyline.id}`}>
+          {result.storyline.name}
+        </Link>
       </small>
     );
   }
