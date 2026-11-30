@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import type { Query, Realm } from '@/__generated__/graphql';
 import type { ReactElement } from 'react';
 import './GuildOverview.scss';
@@ -129,8 +130,7 @@ export const GuildOverview = ({
 
   return (
     <div className="guild-overview">
-      <section className="card mb-5">
-        <div className="card-content">
+      <WarhammerPanel className="guild-overview-panel mb-5">
           <div className="level is-mobile mb-4">
             <div className="level-left">
               <div>
@@ -204,13 +204,11 @@ export const GuildOverview = ({
           <p className="is-size-7 has-text-grey mt-3">
             {t('components:guildOverview.recordNote')}
           </p>
-        </div>
-      </section>
+      </WarhammerPanel>
 
       <div className="columns is-variable is-5">
         <div className="column is-two-thirds">
-          <section className="card h-100">
-            <div className="card-content">
+          <WarhammerPanel className="guild-overview-panel guild-overview-battles h-100">
               <div className="level is-mobile mb-4">
                 <div className="level-left">
                   <div>
@@ -281,13 +279,11 @@ export const GuildOverview = ({
                   ))}
                 </div>
               )}
-            </div>
-          </section>
+          </WarhammerPanel>
         </div>
 
         <div className="column">
-          <section className="card h-100">
-            <div className="card-content">
+          <WarhammerPanel className="guild-overview-panel guild-overview-rivals h-100">
               <p className="heading mb-1">
                 {t('components:guildOverview.rivalWatch')}
               </p>
@@ -329,8 +325,7 @@ export const GuildOverview = ({
                   count: skirmishes.length,
                 })}
               </p>
-            </div>
-          </section>
+          </WarhammerPanel>
         </div>
       </div>
     </div>
