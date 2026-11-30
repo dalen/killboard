@@ -1,26 +1,42 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
+import { type FormEvent, type ReactElement, useEffect, useState } from 'react';
+import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
-import { SearchBox } from '@/components/global/SearchBox';
-import type {
-  ItemFilterInput,
+import {
+  Career,
+  EquipSlot,
+  type GetItemListSourcesQuery,
+  type ItemFilterInput,
+  ItemRarity,
+  type ItemSortInput,
   ItemType,
-  SearchItemsQuery,
+  type SearchItemsQuery,
+  SortEnumType,
+  Stat,
 } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
-import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { ItemListEntry } from '@/components/item/ItemListEntry';
 import { QueryPagination } from '@/components/global/QueryPagination';
-import type { ReactElement } from 'react';
-import clsx from 'clsx';
-import { ITEM_FRAGMENT } from '@/components/item/ItemIconWithPopup';
+import {
+  WarhammerFilterPanel,
+  WarhammerResetFilters,
+  WarhammerSelect,
+  WarhammerTextInput,
+} from '@/components/global/WarhammerFormControls';
+import { ItemListEntry } from '@/components/item/ItemListEntry';
+import { ITEM_FRAGMENT } from '@/components/item/ItemListEntryFragment';
+import { itemNameClass } from '@/itemUtils';
+import useWindowDimensions from '@/hooks/useWindowDimensions';
+import { EquipmentSets } from '@/components/item/EquipmentSets';
+import './Equipment.scss';
 
 const SEARCH_ITEMS = gql`
   query SearchItems(
     $query: ItemFilterInput
     $usableByCareer: Career
     $hasStats: [Stat!]
+    $order: [ItemSortInput!]
     $first: Int
     $last: Int
     $before: String
@@ -30,6 +46,7 @@ const SEARCH_ITEMS = gql`
       where: $query
       usableByCareer: $usableByCareer
       hasStats: $hasStats
+      order: $order
       first: $first
       last: $last
       before: $before
@@ -50,383 +67,814 @@ const SEARCH_ITEMS = gql`
   ${ITEM_FRAGMENT}
 `;
 
-const getSearchFilter = (search: URLSearchParams): ItemFilterInput => {
-  const query = search.get('query');
-
-  if (!query) {
-    return {};
+const ITEM_LIST_SOURCES = gql`
+  query GetItemListSources($itemIds: [ID!]!, $first: Int!) {
+    items(where: { id: { in: $itemIds } }, first: $first) {
+      nodes {
+        id
+        rewardedFromQuests(first: 2) {
+          totalCount
+          nodes {
+            id
+            name
+          }
+        }
+        rewardedFromChapters(first: 2) {
+          totalCount
+          nodes {
+            id
+            name
+          }
+        }
+      }
+    }
   }
+`;
 
-  return { name: { contains: query } };
+const EQUIPMENT_VENDOR_SOURCES = gql`
+  query GetEquipmentVendorCosts($itemIds: [ID!]!, $first: Int!) {
+    items(where: { id: { in: $itemIds } }, first: $first) {
+      nodes {
+        id
+        soldByVendors(first: 3) {
+          totalCount
+          nodes {
+            price
+            requiredItems {
+              count
+              item {
+                id
+                name
+              }
+            }
+            creatures {
+              id
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+type EquipmentVendorCost = {
+  price: number;
+  requiredItems: Array<{ count: number; item: { id: string; name: string } }>;
+  creatures: Array<{ id: string; name: string }>;
 };
 
-const getItemTypeFilter = (search: URLSearchParams): ItemFilterInput => {
+type EquipmentVendorSourcesQuery = {
+  items?: {
+    nodes?: Array<{
+      id: string;
+      soldByVendors?: {
+        totalCount: number;
+        nodes: EquipmentVendorCost[];
+      };
+    }> | null;
+  } | null;
+};
+
+const numericRange = (
+  search: URLSearchParams,
+  minKey: string,
+  maxKey: string,
+) => {
+  const min = Number(search.get(minKey));
+  const max = Number(search.get(maxKey));
+  return {
+    ...(search.get(minKey) && Number.isFinite(min) ? { gte: min } : {}),
+    ...(search.get(maxKey) && Number.isFinite(max) ? { lte: max } : {}),
+  };
+};
+
+const getItemsFilters = (search: URLSearchParams): ItemFilterInput => {
+  const query = search.get('query')?.trim();
   const type = search.get('type');
+  const slot = search.get('slot');
+  const rarity = search.get('rarity');
+  const unique = search.get('unique');
 
-  if (!type || type === 'all') {
-    return {};
-  }
-
-  return { type: { eq: type as ItemType } };
+  return {
+    ...(query ? { name: { contains: query } } : {}),
+    ...(type && type !== 'all' ? { type: { eq: type as ItemType } } : {}),
+    ...(slot && slot !== 'all' ? { slot: { eq: slot as EquipSlot } } : {}),
+    ...(rarity && rarity !== 'all'
+      ? { rarity: { eq: rarity as ItemRarity } }
+      : {}),
+    ...(unique === 'yes' ? { uniqueEquipped: { eq: true } } : {}),
+    ...(Object.keys(numericRange(search, 'levelMin', 'levelMax')).length
+      ? { levelRequirement: numericRange(search, 'levelMin', 'levelMax') }
+      : {}),
+    ...(Object.keys(numericRange(search, 'renownMin', 'renownMax')).length
+      ? {
+          renownRankRequirement: numericRange(search, 'renownMin', 'renownMax'),
+        }
+      : {}),
+    ...(Object.keys(numericRange(search, 'itemLevelMin', 'itemLevelMax')).length
+      ? { itemLevel: numericRange(search, 'itemLevelMin', 'itemLevelMax') }
+      : {}),
+  };
 };
 
-const getItemsFilters = (search: URLSearchParams): ItemFilterInput => ({
-  ...getSearchFilter(search),
-  ...getItemTypeFilter(search),
-});
-
-const usableByCareerFilter = (search: URLSearchParams) => {
+const getCareer = (search: URLSearchParams): Career | undefined => {
   const career = search.get('career');
-
-  if (career === 'all') {
-    return {};
-  }
-
-  return { usableByCareer: career };
+  return career && Object.values(Career).includes(career as Career)
+    ? (career as Career)
+    : undefined;
 };
 
-const hasStatsFilter = (search: URLSearchParams) => {
+const getStat = (search: URLSearchParams): Stat[] | undefined => {
   const stat = search.get('stat');
-
-  if (stat === 'any' || !stat) {
-    return {};
-  }
-
-  return { hasStats: [stat] };
+  return stat && stat !== 'any' ? [stat as Stat] : undefined;
 };
 
-export const Items = (): ReactElement => {
-  const perPage = 15;
+const SORT_FIELDS = [
+  'name',
+  'type',
+  'slot',
+  'rarity',
+  'levelRequirement',
+  'renownRankRequirement',
+  'itemLevel',
+  'armor',
+  'dps',
+  'speed',
+] as const;
+
+const ITEM_FILTER_PARAMS = [
+  'query',
+  'type',
+  'slot',
+  'rarity',
+  'career',
+  'stat',
+  'unique',
+  'levelMin',
+  'levelMax',
+  'renownMin',
+  'renownMax',
+  'itemLevelMin',
+  'itemLevelMax',
+] as const;
+
+const ITEM_PAGINATION_PARAMS = ['after', 'before'] as const;
+
+const hasItemFilter = (
+  search: URLSearchParams,
+  equipmentMode: boolean,
+): boolean => {
+  const params = equipmentMode
+    ? ITEM_FILTER_PARAMS.filter((key) => key !== 'career')
+    : ITEM_FILTER_PARAMS;
+
+  return params.some((key) => {
+    const value = search.get(key);
+    if (value == null) return false;
+    if (key === 'query') return value.trim().length > 0;
+    if (key === 'type' || key === 'slot' || key === 'rarity' || key === 'unique') {
+      return value !== 'all' && value !== '';
+    }
+    if (key === 'stat') return value !== 'any' && value !== '';
+    return value.trim().length > 0;
+  });
+};
+
+const getSort = (search: URLSearchParams): ItemSortInput[] => {
+  const field =
+    SORT_FIELDS.find((value) => value === search.get('sort')) ?? 'name';
+  const direction =
+    search.get('direction') === 'desc' ? SortEnumType.Desc : SortEnumType.Asc;
+  return [{ [field]: direction } as ItemSortInput, { id: SortEnumType.Asc }];
+};
+
+const setFilter = ({
+  search,
+  setSearch,
+  key,
+  value,
+}: {
+  search: URLSearchParams;
+  setSearch: (next: URLSearchParams) => void;
+  key: string;
+  value: string;
+}) => {
+  const next = new URLSearchParams(search);
+  if (!value || value === 'all' || value === 'any') {
+    next.delete(key);
+  } else {
+    next.set(key, value);
+  }
+  setSearch(next);
+};
+
+const NumericFilter = ({
+  label,
+  minKey,
+  maxKey,
+  search,
+  setSearch,
+  warhammer = false,
+}: {
+  label: string;
+  minKey: string;
+  maxKey: string;
+  search: URLSearchParams;
+  setSearch: (next: URLSearchParams) => void;
+  warhammer?: boolean;
+}): ReactElement => {
+  const update = (key: string, value: string) => {
+    const next = new URLSearchParams(search);
+    if (value.trim()) {
+      next.set(key, value);
+    } else {
+      next.delete(key);
+    }
+    setSearch(next);
+  };
+
+  return (
+    <div className="field">
+      <label className={warhammer ? 'warhammer-form-label' : 'label'}>
+        {label}
+      </label>
+      <div className="field is-grouped">
+        {[
+          { key: minKey, name: 'Min' },
+          { key: maxKey, name: 'Max' },
+        ].map(({ key, name }) => (
+          <div className="control is-expanded" key={key}>
+            <input
+              className={warhammer ? 'input warhammer-text-entry' : 'input'}
+              type="number"
+              min="0"
+              inputMode="numeric"
+              aria-label={`${name} ${label}`}
+              placeholder={name}
+              value={search.get(key) ?? ''}
+              onChange={(event) => update(key, event.currentTarget.value)}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export const Items = ({
+  equipmentMode = false,
+}: {
+  equipmentMode?: boolean;
+}): ReactElement => {
+  const [perPage, setPerPage] = useState(25);
   const [search, setSearch] = useSearchParams();
-  const { t } = useTranslation(['common', 'pages']);
+  const selectedCareer = getCareer(search);
+  const isSetView = equipmentMode && search.get('view') === 'sets';
+  const [draftSearch, setDraftSearch] = useState(
+    () => new URLSearchParams(search),
+  );
+  useEffect(() => {
+    setDraftSearch(new URLSearchParams(search));
+  }, [search]);
+  const { t } = useTranslation(['common', 'enums', 'pages']);
   const { loading, error, data, refetch } = useQuery<SearchItemsQuery>(
     SEARCH_ITEMS,
     {
       variables: {
         query: getItemsFilters(search),
-        ...usableByCareerFilter(search),
-        ...hasStatsFilter(search),
+        usableByCareer: getCareer(search),
+        hasStats: getStat(search),
+        order: getSort(search),
         first: perPage,
       },
+      skip: isSetView,
+    },
+  );
+  const sourceItemIds = (data?.items?.nodes ?? []).map(({ id }) => id);
+  const { data: sourceData } = useQuery<GetItemListSourcesQuery>(
+    ITEM_LIST_SOURCES,
+    {
+      variables: {
+        itemIds: sourceItemIds,
+        first: sourceItemIds.length,
+      },
+      skip: isSetView || sourceItemIds.length === 0,
+    },
+  );
+  const { data: equipmentVendorData } = useQuery<EquipmentVendorSourcesQuery>(
+    EQUIPMENT_VENDOR_SOURCES,
+    {
+      variables: {
+        itemIds: sourceItemIds,
+        first: sourceItemIds.length,
+      },
+      skip: !equipmentMode || isSetView || sourceItemIds.length === 0,
     },
   );
   const { width } = useWindowDimensions();
   const isMobile = width <= 768;
+  const careers = Object.values(Career).toSorted((left, right) =>
+    t(`enums:career.${left}`).localeCompare(t(`enums:career.${right}`)),
+  );
+  const careerOptions = [
+    { value: 'all', label: t('pages:equipment.allCareers') },
+    ...careers.map((career) => ({
+      value: career,
+      label: t(`enums:career.${career}`),
+    })),
+  ];
+  const updateCareer = (career?: Career) => {
+    const next = new URLSearchParams(search);
+    if (career) {
+      next.set('career', career);
+    } else {
+      next.delete('career');
+    }
+    next.delete('after');
+    next.delete('before');
+    setSearch(next, { replace: true });
+  };
+  const resetFilters = () => {
+    const next = new URLSearchParams(search);
+    ITEM_FILTER_PARAMS.forEach((key) => {
+      // Career selection is the browsing context on Equipment, not a filter.
+      if (equipmentMode && key === 'career') return;
+      next.delete(key);
+    });
+    ITEM_PAGINATION_PARAMS.forEach((key) => next.delete(key));
+    setDraftSearch(new URLSearchParams(next));
+    setSearch(next);
+    setPerPage(25);
+    void refetch({
+      after: undefined,
+      before: undefined,
+      first: 25,
+      last: undefined,
+    });
+  };
+  const filtersChanged =
+    hasItemFilter(search, equipmentMode) ||
+    hasItemFilter(draftSearch, equipmentMode);
 
-  const entries = data?.items?.nodes;
-  const { pageInfo } = data?.items ?? {};
+  if (loading) {
+    if (!isSetView) return <progress className="progress" />;
+  }
+  if (error && !isSetView) {
+    return <ErrorMessage name={error.name} message={error.message} />;
+  }
+  if ((data?.items?.nodes == null || data.items.pageInfo == null) && !isSetView) {
+    return <ErrorMessage customText={t('common:notFound')} />;
+  }
+
+  const entries = data?.items?.nodes ?? [];
+  const pageInfo = data?.items?.pageInfo;
+  const sourceByItemId = new Map(
+    (sourceData?.items?.nodes ?? []).map((item) => [item.id, item]),
+  );
+  const vendorSourcesByItemId = new Map(
+    (equipmentVendorData?.items?.nodes ?? []).map((item) => [
+      item.id,
+      item.soldByVendors,
+    ]),
+  );
+  const currentSort = search.get('sort') ?? 'name';
+  const direction = search.get('direction') === 'desc' ? 'desc' : 'asc';
+  const toggleSort = (field: (typeof SORT_FIELDS)[number]) => {
+    const next = new URLSearchParams(search);
+    if (next.get('sort') === field) {
+      next.set('direction', direction === 'asc' ? 'desc' : 'asc');
+    } else {
+      next.set('sort', field);
+      next.set('direction', 'asc');
+    }
+    setSearch(next);
+  };
+  const sortHeader = (field: (typeof SORT_FIELDS)[number], label: string) => (
+    <button
+      className="button is-ghost is-small p-0 has-text-weight-bold"
+      onClick={() => toggleSort(field)}
+      aria-label={`${label}, ${currentSort === field ? direction : 'not sorted'}`}
+    >
+      {label}
+      {currentSort === field && (
+        <span className="ml-1" aria-hidden="true">
+          {direction === 'asc' ? '↑' : '↓'}
+        </span>
+      )}
+    </button>
+  );
+  const enumOptions = (values: string[], translationKey: string) =>
+    values.flatMap((value) => {
+      const label = t(`${translationKey}.${value}`);
+      const missingLabel = `${translationKey.split(':')[1]}.${value}`;
+      return label === missingLabel
+        ? []
+        : [
+            <option key={value} value={value}>
+              {label}
+            </option>,
+          ];
+    });
+  const rarityOptions = [
+    ItemRarity.Utility,
+    ItemRarity.Common,
+    ItemRarity.Uncommon,
+    ItemRarity.Rare,
+    ItemRarity.VeryRare,
+    ItemRarity.Mythic,
+  ].map((rarity) => (
+    <option key={rarity} value={rarity} className={itemNameClass({ rarity })}>
+      {t(`enums:itemRarity.${rarity}`)}
+    </option>
+  ));
+  const renderCareerPicker = () => (
+    <WarhammerFilterPanel className="equipment-career-panel">
+      <div className="equipment-career-picker">
+        <WarhammerSelect
+          id="equipment-career-select"
+          label={t('pages:equipment.chooseCareer')}
+          value={selectedCareer ?? 'all'}
+          options={careerOptions}
+          onChange={(career) =>
+            updateCareer(career === 'all' ? undefined : (career as Career))
+          }
+        />
+      </div>
+    </WarhammerFilterPanel>
+  );
+  const equipmentModeUrl = (view?: 'browse' | 'sets'): string => {
+    const next = new URLSearchParams(search);
+    if (view === 'sets') next.set('view', 'sets');
+    else next.delete('view');
+    return `/equipment${next.size ? `?${next.toString()}` : ''}`;
+  };
+  const renderEquipmentModeTabs = () => (
+    <div className="tabs is-boxed warhammer-profile-tabs equipment-mode-tabs">
+      <ul>
+        <li className={!isSetView ? 'is-active' : undefined}>
+          <Link to={equipmentModeUrl('browse')} aria-current={!isSetView ? 'page' : undefined}>
+            {t('pages:equipment.browseEquipment')}
+          </Link>
+        </li>
+        <li className={isSetView ? 'is-active' : undefined}>
+          <Link to={equipmentModeUrl('sets')} aria-current={isSetView ? 'page' : undefined}>
+            {t('pages:equipment.compareSets')}
+          </Link>
+        </li>
+      </ul>
+    </div>
+  );
+
+  if (isSetView) {
+    return (
+      <div className="container is-max-widescreen equipment-page mt-2">
+        <nav className="breadcrumb" aria-label="breadcrumbs">
+          <ul>
+            <li><Link to="/">{t('common:home')}</Link></li>
+            <li className="is-active"><Link to="/equipment">{t('pages:equipment.title')}</Link></li>
+          </ul>
+        </nav>
+        <header className="equipment-page-heading">
+          <h1 className="title is-3">{t('pages:equipment.title')}</h1>
+          <Link className="button" to="/item-compare">{t('pages:equipment.compareItems')}</Link>
+        </header>
+        {renderCareerPicker()}
+        {renderEquipmentModeTabs()}
+        <EquipmentSets career={selectedCareer} search={search} setSearch={setSearch} />
+      </div>
+    );
+  }
+  const selectFilter = ({
+    id,
+    label,
+    key,
+    options,
+    allLabel = t('pages:items.all'),
+  }: {
+    id: string;
+    label: string;
+    key: string;
+    options: ReactElement[];
+    allLabel?: string;
+  }) => (
+    <div className="field">
+      {!equipmentMode && (
+        <label className="label" htmlFor={id}>
+          {label}
+        </label>
+      )}
+      {equipmentMode ? (
+        <WarhammerSelect
+          id={id}
+          label={label}
+          value={draftSearch.get(key) ?? 'all'}
+          options={[
+            { value: 'all', label: allLabel },
+            ...options.map((option) => {
+              const optionProps = option.props as {
+                value: string;
+                children: string;
+              };
+              return {
+                value: optionProps.value,
+                label: optionProps.children,
+              };
+            }),
+          ]}
+          onChange={(value) =>
+            setFilter({
+              search: draftSearch,
+              setSearch: setDraftSearch,
+              key,
+              value,
+            })
+          }
+        />
+      ) : (
+        <div className="select is-fullwidth">
+          <select
+            id={id}
+            className={
+              key === 'rarity' && draftSearch.get(key)
+                ? itemNameClass({ rarity: draftSearch.get(key) as ItemRarity })
+                : undefined
+            }
+            value={draftSearch.get(key) ?? 'all'}
+            onChange={(event) =>
+              setFilter({
+                search: draftSearch,
+                setSearch: setDraftSearch,
+                key,
+                value: event.target.value,
+              })
+            }
+          >
+            <option value="all">{allLabel}</option>
+            {options}
+          </select>
+        </div>
+      )}
+    </div>
+  );
 
   return (
-    <div className="container is-max-widescreen mt-2">
+    <div
+      className={`container ${equipmentMode ? 'is-max-widescreen equipment-page' : 'is-max-desktop'} mt-2`}
+    >
       <nav className="breadcrumb" aria-label="breadcrumbs">
         <ul>
           <li>
             <Link to="/">{t('common:home')}</Link>
           </li>
           <li className="is-active">
-            <Link to="/items">{t('pages:items.title')}</Link>
+            <Link to={equipmentMode ? '/equipment' : '/items'}>
+              {equipmentMode
+                ? t('pages:equipment.title')
+                : t('pages:items.title')}
+            </Link>
           </li>
         </ul>
       </nav>
-      <div className="filter-grid">
-        <label>
-          <span>{t('pages:items.search')}</span>
-          <SearchBox
-            initialQuery={search.get('query') || ''}
-            onSubmit={(event) => {
-              search.set('query', event);
-              setSearch(search);
-            }}
-          />
-        </label>
-        <label htmlFor="type">
-          <span>{t('pages:items.itemType')}</span>
-          <div className="select">
-            <select
-              id="type"
-              value={search.get('type') ?? undefined}
-              onChange={(event) => {
-                search.set('type', event.target.value);
-                setSearch(search);
-              }}
-            >
-              <option value="all">{t('pages:items.all')}</option>
-              <option value="SWORD">{t('enums:itemType.SWORD')}</option>
-              <option value="AXE">{t('enums:itemType.AXE')}</option>
-              <option value="HAMMER">{t('enums:itemType.HAMMER')}</option>
-              <option value="BASIC_SHIELD">
-                {t('enums:itemType.BASIC_SHIELD')}
-              </option>
-              <option value="SHIELD">{t('enums:itemType.SHIELD')}</option>
-              <option value="ROBE">{t('enums:itemType.ROBE')}</option>
-              <option value="BOW">{t('enums:itemType.BOW')}</option>
-              <option value="CROSSBOW">{t('enums:itemType.CROSSBOW')}</option>
-              <option value="GUN">{t('enums:itemType.GUN')}</option>
-              <option value="EXPERT_SHIELD">
-                {t('enums:itemType.EXPERT_SHIELD')}
-              </option>
-              <option value="STAFF">{t('enums:itemType.STAFF')}</option>
-              <option value="DAGGER">{t('enums:itemType.DAGGER')}</option>
-              <option value="SPEAR">{t('enums:itemType.SPEAR')}</option>
-              <option value="PISTOL">{t('enums:itemType.PISTOL')}</option>
-              <option value="LANCE">{t('enums:itemType.LANCE')}</option>
-              <option value="REPEATING_CROSSBOW">
-                {t('enums:itemType.REPEATING_CROSSBOW')}
-              </option>
-              <option value="LIGHT_ARMOR">
-                {t('enums:itemType.LIGHT_ARMOR')}
-              </option>
-              <option value="MEDIUM_ARMOR">
-                {t('enums:itemType.MEDIUM_ARMOR')}
-              </option>
-              <option value="HEAVY_ARMOR">
-                {t('enums:itemType.HEAVY_ARMOR')}
-              </option>
-              <option value="QUEST">{t('enums:itemType.QUEST')}</option>
-              <option value="MEDIUM_ROBE">
-                {t('enums:itemType.MEDIUM_ROBE')}
-              </option>
-              <option value="ENHANCEMENT">
-                {t('enums:itemType.ENHANCEMENT')}
-              </option>
-              <option value="TROPHY">{t('enums:itemType.TROPHY')}</option>
-              <option value="CHARM">{t('enums:itemType.CHARM')}</option>
-              <option value="DYE">{t('enums:itemType.DYE')}</option>
-              <option value="BASIC_MOUNT">
-                {t('enums:itemType.BASIC_MOUNT')}
-              </option>
-              <option value="ADVANCED_MOUNT">
-                {t('enums:itemType.ADVANCED_MOUNT')}
-              </option>
-              <option value="POTION">{t('enums:itemType.POTION')}</option>
-              <option value="SALVAGING">{t('enums:itemType.SALVAGING')}</option>
-              <option value="MARKETING">{t('enums:itemType.MARKETING')}</option>
-              <option value="CRAFTING">{t('enums:itemType.CRAFTING')}</option>
-              <option value="ACCESSORY">{t('enums:itemType.ACCESSORY')}</option>
-              <option value="CURRENCY">{t('enums:itemType.CURRENCY')}</option>
-              <option value="TELEPORT">{t('enums:itemType.TELEPORT')}</option>
-              <option value="TELEPORT_GROUP">
-                {t('enums:itemType.TELEPORT_GROUP')}
-              </option>
-              <option value="SIEGE">{t('enums:itemType.SIEGE')}</option>
-              <option value="TREASURE_CHEST">
-                {t('enums:itemType.TREASURE_CHEST')}
-              </option>
-              <option value="TREASURE_KEY">
-                {t('enums:itemType.TREASURE_KEY')}
-              </option>
-              <option value="REFINER_TOOL">
-                {t('enums:itemType.REFINER_TOOL')}
-              </option>
-            </select>
-          </div>
-        </label>
-        <label htmlFor="stat">
-          <span>{t('pages:items.stat')}</span>
-          <div className="select">
-            <select
-              id="stat"
-              value={search.get('stat') ?? undefined}
-              onChange={(event) => {
-                search.set('stat', event.target.value);
-                setSearch(search);
-              }}
-            >
-              <option value="any">{t('pages:items.any')}</option>
-              <option value="WOUNDS">{t('enums:stat.WOUNDS')}</option>
-              <option value="WEAPON_SKILL">
-                {t('enums:stat.WEAPON_SKILL')}
-              </option>
-              <option value="WILLPOWER">{t('enums:stat.WILLPOWER')}</option>
-              <option value="BALLISTIC_SKILL">
-                {t('enums:stat.BALLISTIC_SKILL')}
-              </option>
-              <option value="TOUGHNESS">{t('enums:stat.TOUGHNESS')}</option>
-              <option value="INITIATIVE">{t('enums:stat.INITIATIVE')}</option>
-              <option value="STRENGTH">{t('enums:stat.STRENGTH')}</option>
-              <option value="INTELLIGENCE">
-                {t('enums:stat.INTELLIGENCE')}
-              </option>
-              <option value="BLOCK">{t('enums:stat.BLOCK')}</option>
-              <option value="PARRY">{t('enums:stat.PARRY')}</option>
-              <option value="DISRUPT">{t('enums:stat.DISRUPT')}</option>
-              <option value="EVADE">{t('enums:stat.EVADE')}</option>
-              <option value="ELEMENTAL_RESISTANCE">
-                {t('enums:stat.ELEMENTAL_RESISTANCE')}
-              </option>
-              <option value="SPIRIT_RESISTANCE">
-                {t('enums:stat.SPIRIT_RESISTANCE')}
-              </option>
-              <option value="CORPOREAL_RESISTANCE">
-                {t('enums:stat.CORPOREAL_RESISTANCE')}
-              </option>
-              <option value="HEAL_CRIT_RATE">
-                {t('enums:stat.HEAL_CRIT_RATE')}
-              </option>
-              <option value="RANGED_CRIT_RATE">
-                {t('enums:stat.RANGED_CRIT_RATE')}
-              </option>
-              <option value="MELEE_CRIT_RATE">
-                {t('enums:stat.MELEE_CRIT_RATE')}
-              </option>
-              <option value="MAGIC_CRIT_RATE">
-                {t('enums:stat.MAGIC_CRIT_RATE')}
-              </option>
-              <option value="ACTION_POINT_REGEN">
-                {t('enums:stat.ACTION_POINT_REGEN')}
-              </option>
-              <option value="MORALE_REGEN">
-                {t('enums:stat.MORALE_REGEN')}
-              </option>
-              <option value="HEALTH_REGEN">
-                {t('enums:stat.HEALTH_REGEN')}
-              </option>
-              <option value="CRITICAL_HIT_RATE_REDUCTION">
-                {t('enums:stat.CRITICAL_HIT_RATE_REDUCTION')}
-              </option>
-              <option value="BLOCK_STRIKETHROUGH">
-                {t('enums:stat.BLOCK_STRIKETHROUGH')}
-              </option>
-              <option value="PARRY_STRIKETHROUGH">
-                {t('enums:stat.PARRY_STRIKETHROUGH')}
-              </option>
-              <option value="DISRUPT_STRIKETHROUGH">
-                {t('enums:stat.DISRUPT_STRIKETHROUGH')}
-              </option>
-              <option value="EVADE_STRIKETHROUGH">
-                {t('enums:stat.EVADE_STRIKETHROUGH')}
-              </option>
-              <option value="HEALING_POWER">
-                {t('enums:stat.HEALING_POWER')}
-              </option>
-              <option value="MAGIC_POWER">{t('enums:stat.MAGIC_POWER')}</option>
-              <option value="RANGED_POWER">
-                {t('enums:stat.RANGED_POWER')}
-              </option>
-              <option value="MELEE_POWER">{t('enums:stat.MELEE_POWER')}</option>
-              <option value="FORTITUDE">{t('enums:stat.FORTITUDE')}</option>
-              <option value="AUTO_ATTACK_SPEED">
-                {t('enums:stat.AUTO_ATTACK_SPEED')}
-              </option>
-              <option value="AUTO_ATTACK_DAMAGE">
-                {t('enums:stat.AUTO_ATTACK_DAMAGE')}
-              </option>
-              <option value="ARMOR_PENETRATION">
-                {t('enums:stat.ARMOR_PENETRATION')}
-              </option>
-              <option value="ARMOR_PENETRATION_REDUCTION">
-                {t('enums:stat.ARMOR_PENETRATION_REDUCTION')}
-              </option>
-              <option value="HATE_CAUSED">{t('enums:stat.HATE_CAUSED')}</option>
-              <option value="HATE_RECEIVED">
-                {t('enums:stat.HATE_RECEIVED')}
-              </option>
-            </select>
-          </div>
-        </label>
-        <label htmlFor="career">
-          <span>{t('pages:items.usableByCareer')}</span>
-          <div className="select">
-            <select
-              id="career"
-              value={search.get('career') ?? undefined}
-              onChange={(event) => {
-                search.set('career', event.target.value);
-                setSearch(search);
-              }}
-            >
-              <option value="all">{t('pages:items.all')}</option>
-              <option value="ARCHMAGE">{t('enums:career.ARCHMAGE')}</option>
-              <option value="BLACKGUARD">{t('enums:career.BLACKGUARD')}</option>
-              <option value="BLACK_ORC">{t('enums:career.BLACK_ORC')}</option>
-              <option value="BRIGHT_WIZARD">
-                {t('enums:career.BRIGHT_WIZARD')}
-              </option>
-              <option value="CHOPPA">{t('enums:career.CHOPPA')}</option>
-              <option value="CHOSEN">{t('enums:career.CHOSEN')}</option>
-              <option value="DISCIPLE_OF_KHAINE">
-                {t('enums:career.DISCIPLE_OF_KHAINE')}
-              </option>
-              <option value="ENGINEER">{t('enums:career.ENGINEER')}</option>
-              <option value="IRON_BREAKER">
-                {t('enums:career.IRON_BREAKER')}
-              </option>
-              <option value="KNIGHT_OF_THE_BLAZING_SUN">
-                {t('enums:career.KNIGHT_OF_THE_BLAZING_SUN')}
-              </option>
-              <option value="MAGUS">{t('enums:career.MAGUS')}</option>
-              <option value="MARAUDER">{t('enums:career.MARAUDER')}</option>
-              <option value="RUNE_PRIEST">
-                {t('enums:career.RUNE_PRIEST')}
-              </option>
-              <option value="SHADOW_WARRIOR">
-                {t('enums:career.SHADOW_WARRIOR')}
-              </option>
-              <option value="SHAMAN">{t('enums:career.SHAMAN')}</option>
-              <option value="SLAYER">{t('enums:career.SLAYER')}</option>
-              <option value="SORCERER">{t('enums:career.SORCERER')}</option>
-              <option value="SQUIG_HERDER">
-                {t('enums:career.SQUIG_HERDER')}
-              </option>
-              <option value="SWORD_MASTER">
-                {t('enums:career.SWORD_MASTER')}
-              </option>
-              <option value="WARRIOR_PRIEST">
-                {t('enums:career.WARRIOR_PRIEST')}
-              </option>
-              <option value="WHITE_LION">{t('enums:career.WHITE_LION')}</option>
-              <option value="WITCH_ELF">{t('enums:career.WITCH_ELF')}</option>
-              <option value="WITCH_HUNTER">
-                {t('enums:career.WITCH_HUNTER')}
-              </option>
-              <option value="ZEALOT">{t('enums:career.ZEALOT')}</option>
-            </select>
-          </div>
-        </label>
-      </div>
-
-      {loading && entries == null && <progress className="progress" />}
-      {!loading && error && (
-        <ErrorMessage name={error.name} message={error.message} />
-      )}
-      {!loading && !error && entries == null && (
-        <ErrorMessage customText={t('common:notFound')} />
-      )}
-      {entries != null && (
+      {equipmentMode ? (
         <>
-          <div className="table-container">
-            <table
-              className={clsx(
-                'table',
-                'is-striped',
-                'is-hoverable',
-                isMobile ? 'is-narrow' : 'is-fullwidth',
-              )}
-            >
-              <thead>
-                <tr>
-                  <th aria-label="empty header" />
-                  <th>{t('pages:items.name')}</th>
-                  <th>{t('pages:items.itemType')}</th>
-                  <th>{t('pages:items.slot')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {entries.map((entry) => (
-                  <ItemListEntry key={entry.id} item={entry} />
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {pageInfo && (
-            <QueryPagination
-              pageInfo={pageInfo}
-              perPage={perPage}
-              refetch={refetch}
-            />
-          )}
+          <header className="equipment-page-heading">
+            <h1 className="title is-3">{t('pages:equipment.title')}</h1>
+            <Link className="button" to="/item-compare">
+              {t('pages:equipment.compareItems')}
+            </Link>
+          </header>
+          {renderCareerPicker()}
+          {renderEquipmentModeTabs()}
         </>
+      ) : null}
+      {!equipmentMode && (
+        <div className="has-text-right mb-4">
+          <Link className="button is-outlined" to="/item-compare">
+            {t('pages:itemCompare.title')}
+          </Link>
+        </div>
       )}
+      <form
+        className={
+          equipmentMode
+            ? 'warhammer-filter-panel equipment-item-filters'
+            : 'card mb-5'
+        }
+        onSubmit={(event: FormEvent<HTMLFormElement>) => {
+          event.preventDefault();
+          setSearch(new URLSearchParams(draftSearch));
+        }}
+      >
+        <div
+          className={
+            equipmentMode
+              ? 'card-content equipment-filter-content'
+              : 'card-content'
+          }
+        >
+          {equipmentMode ? (
+            <WarhammerTextInput
+              id="item-search"
+              label={t('pages:items.search')}
+              type="search"
+              placeholder={t('components:searchBox.placeholder')}
+              value={draftSearch.get('query') ?? ''}
+              onChange={(value) =>
+                setFilter({
+                  search: draftSearch,
+                  setSearch: setDraftSearch,
+                  key: 'query',
+                  value,
+                })
+              }
+            />
+          ) : (
+            <div className="field">
+              <label className="label" htmlFor="item-search">
+                {t('pages:items.search')}
+              </label>
+              <p className="control has-icons-left">
+                <input
+                  id="item-search"
+                  className="input"
+                  type="search"
+                  placeholder={t('components:searchBox.placeholder')}
+                  value={draftSearch.get('query') ?? ''}
+                  onChange={(event) =>
+                    setFilter({
+                      search: draftSearch,
+                      setSearch: setDraftSearch,
+                      key: 'query',
+                      value: event.currentTarget.value,
+                    })
+                  }
+                />
+                <span className="icon is-small is-left">
+                  <i className="fas fa-search" />
+                </span>
+              </p>
+            </div>
+          )}
+          <div className="columns is-multiline">
+            <div className="column is-one-third-tablet">
+              {selectFilter({
+                id: 'type',
+                label: t('pages:items.itemType'),
+                key: 'type',
+                options: enumOptions(
+                  Object.values(ItemType).filter(
+                    (value) => value !== ItemType.None,
+                  ),
+                  'enums:itemType',
+                ),
+              })}
+            </div>
+            <div className="column is-one-third-tablet">
+              {selectFilter({
+                id: 'slot',
+                label: t('pages:items.slot'),
+                key: 'slot',
+                options: enumOptions(
+                  Object.values(EquipSlot).filter(
+                    (value) => value !== EquipSlot.None,
+                  ),
+                  'enums:itemSlot',
+                ),
+              })}
+            </div>
+            <div className="column is-one-third-tablet">
+              {selectFilter({
+                id: 'rarity',
+                label: t('pages:items.rarity'),
+                key: 'rarity',
+                options: rarityOptions,
+              })}
+            </div>
+            {!equipmentMode && (
+              <div className="column is-one-third-tablet">
+                {selectFilter({
+                  id: 'career',
+                  label: t('pages:items.usableByCareer'),
+                  key: 'career',
+                  options: enumOptions(Object.values(Career), 'enums:career'),
+                })}
+              </div>
+            )}
+            <div className="column is-one-third-tablet">
+              {selectFilter({
+                id: 'stat',
+                label: t('pages:items.stat'),
+                key: 'stat',
+                options: enumOptions(Object.values(Stat), 'enums:stat'),
+                allLabel: t('pages:items.any'),
+              })}
+            </div>
+            <div className="column is-one-third-tablet">
+              {selectFilter({
+                id: 'unique',
+                label: t('pages:items.uniqueEquipped'),
+                key: 'unique',
+                options: [
+                  <option key="yes" value="yes">
+                    {t('pages:items.yes')}
+                  </option>,
+                ],
+              })}
+            </div>
+            <div className="column is-one-third-tablet">
+              <NumericFilter
+                label={t('pages:items.levelRequirement')}
+                minKey="levelMin"
+                maxKey="levelMax"
+                search={draftSearch}
+                setSearch={setDraftSearch}
+                warhammer={equipmentMode}
+              />
+            </div>
+            <div className="column is-one-third-tablet">
+              <NumericFilter
+                label={t('pages:items.renownRequirement')}
+                minKey="renownMin"
+                maxKey="renownMax"
+                search={draftSearch}
+                setSearch={setDraftSearch}
+                warhammer={equipmentMode}
+              />
+            </div>
+            <div className="column is-one-third-tablet">
+              <NumericFilter
+                label={t('pages:items.itemLevel')}
+                minKey="itemLevelMin"
+                maxKey="itemLevelMax"
+                search={draftSearch}
+                setSearch={setDraftSearch}
+                warhammer={equipmentMode}
+              />
+            </div>
+          </div>
+          <div className="is-flex is-justify-content-flex-end is-align-items-center is-flex-wrap-wrap gap-2">
+            <WarhammerResetFilters
+              disabled={!filtersChanged}
+              onClick={resetFilters}
+            />
+            <button className="button is-primary" type="submit">
+              {t('pages:items.applyFilters')}
+            </button>
+          </div>
+        </div>
+      </form>
+      <div className="table-container">
+        <table
+          className={clsx(
+            'table',
+            'is-striped',
+            'is-hoverable',
+            isMobile ? 'is-narrow' : 'is-fullwidth',
+          )}
+        >
+          <thead>
+            <tr>
+              <th className="is-hidden-touch" aria-label="Item icon" />
+              <th>{sortHeader('name', t('pages:items.name'))}</th>
+              <th className="is-hidden-touch">
+                {sortHeader('type', t('pages:items.itemType'))}
+              </th>
+              <th className="is-hidden-touch">
+                {sortHeader('slot', t('pages:items.slot'))}
+              </th>
+              <th>{sortHeader('rarity', t('pages:items.rarity'))}</th>
+              <th>{sortHeader('levelRequirement', t('pages:items.level'))}</th>
+              <th>
+                {sortHeader(
+                  'renownRankRequirement',
+                  t('pages:items.renownRank'),
+                )}
+              </th>
+              <th>{sortHeader('itemLevel', t('pages:items.itemLevel'))}</th>
+              <th className="is-hidden-touch">{t('pages:items.stats')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {entries.map((entry) => (
+              <ItemListEntry
+                key={entry.id}
+                item={entry}
+                sources={sourceByItemId.get(entry.id)}
+                vendorSources={vendorSourcesByItemId.get(entry.id)}
+              />
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <QueryPagination
+        layout="footer"
+        // items/pageInfo exists on the Browse Equipment route, which owns pagination.
+        pageInfo={pageInfo!}
+        perPage={perPage}
+        onPerPageChange={setPerPage}
+        refetch={refetch}
+      />
     </div>
   );
 };

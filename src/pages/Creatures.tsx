@@ -1,143 +1,273 @@
 import { Link, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { useEffect, useMemo, useState } from 'react';
-import type { ReactElement } from 'react';
-import clsx from 'clsx';
+import { gql } from '@apollo/client';
+import { useQuery } from '@apollo/client/react';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
-import { useCatalogData } from '@/hooks/useCatalogData';
-import { SortConfigDirection, useSortableData } from '@/hooks/useSortableData';
+import {
+  type CreatureFilterInput,
+  type CreatureTitle,
+  type Query,
+  Realm,
+} from '@/__generated__/graphql';
+import {
+  creatureLocationOptions,
+  creatureRoleOptions,
+} from '@/data/creatureFilterOptions';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
-import { SearchBox } from '@/components/global/SearchBox';
-import { ClientPagination } from '@/components/global/ClientPagination';
-import type { CreatureTitle } from '@/__generated__/graphql';
-import { creatureTitleIcon, creatureTitleLabel } from '../utils';
+import { QueryPagination } from '@/components/global/QueryPagination';
+import {
+  WarhammerFilterPanel,
+  WarhammerResetFilters,
+  WarhammerSelect,
+  WarhammerTextInput,
+  type WarhammerOption,
+} from '@/components/global/WarhammerFormControls';
+import { type ReactElement, useCallback, useEffect, useState } from 'react';
+import clsx from 'clsx';
+import {
+  creatureTitleIcon,
+  creatureTitleLabel,
+  isPlayerFacingZone,
+} from '../utils';
 
-const PER_PAGE = 25;
-
-interface CatalogCreature {
-  id: string;
-  locations: string[];
-  name: string;
-  realm: 'DESTRUCTION' | 'ORDER' | null;
-  title: string;
-}
-
-interface CreatureRow {
-  id: string;
-  idNum: number;
-  location: string;
-  locationCount: number;
-  name: string;
-  realm: 'DESTRUCTION' | 'ORDER' | null;
-  realmSort: string;
-  role: string;
-  title: string;
-}
-
-const matchesFilters = (
-  row: CreatureRow,
-  { name, realm, role, location }: Record<string, string>,
-): boolean => {
-  if (name && !row.name.toLowerCase().includes(name.toLowerCase())) {
-    return false;
-  }
-  if (realm && realm !== 'all') {
-    const rowRealm = row.realm ?? 'NEUTRAL';
-    if (rowRealm !== realm) {
-      return false;
+const CREATURES = gql`
+  query GetCreatures(
+    $first: Int
+    $last: Int
+    $before: String
+    $after: String
+    $where: CreatureFilterInput
+  ) {
+    creatures(
+      first: $first
+      last: $last
+      before: $before
+      after: $after
+      where: $where
+    ) {
+      nodes {
+        id
+        name
+        realm
+        title
+        spawns {
+          zone {
+            id
+            name
+          }
+        }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+        hasPreviousPage
+        startCursor
+      }
     }
   }
-  if (role && role !== 'all' && row.role !== role) {
-    return false;
+`;
+
+const CREATURES_IN_LOCATION = gql`
+  query GetCreaturesInLocation(
+    $first: Int
+    $last: Int
+    $before: String
+    $after: String
+    $where: CreatureFilterInput!
+    $locationId: ID!
+  ) {
+    creatures(
+      first: $first
+      last: $last
+      before: $before
+      after: $after
+      where: { and: [$where, { zones: { some: { eq: $locationId } } }] }
+    ) {
+      nodes {
+        id
+        name
+        realm
+        title
+        spawns {
+          zone {
+            id
+            name
+          }
+        }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+        hasPreviousPage
+        startCursor
+      }
+    }
   }
-  if (location && location !== 'all' && row.location !== location) {
-    return false;
+`;
+
+const getCreatureNameFilter = (
+  search: URLSearchParams,
+): CreatureFilterInput => {
+  const name = search.get('name');
+
+  if (!name) {
+    return {};
   }
-  return true;
+
+  return { name: { contains: name } };
 };
 
+const creatureRoleValues = new Set<string>(creatureRoleOptions);
+const playerFacingLocationOptions = creatureLocationOptions.filter((zone) =>
+  isPlayerFacingZone(zone.name),
+);
+
+const isCreatureRole = (value: string | null): value is CreatureTitle =>
+  value != null && creatureRoleValues.has(value);
+
+const isCreatureLocation = (value: string | null): value is string =>
+  value != null &&
+  playerFacingLocationOptions.some((zone) => zone.id === value);
+
+const getCreatureLocation = (search: URLSearchParams): string | undefined => {
+  const location = search.get('location');
+  return isCreatureLocation(location) ? location : undefined;
+};
+
+const getFilters = (search: URLSearchParams): CreatureFilterInput => {
+  const realm = search.get('realm');
+  const role = search.get('role');
+
+  return {
+    ...getCreatureNameFilter(search),
+    ...(Object.values(Realm).includes(realm as Realm)
+      ? { realm: { eq: realm as Realm } }
+      : {}),
+    ...(isCreatureRole(role) ? { title: { eq: role } } : {}),
+  };
+};
+
+const duplicatedLocationNames = new Set(
+  playerFacingLocationOptions
+    .filter(
+      (zone, index, zones) =>
+        zones.findIndex((candidate) => candidate.name === zone.name) !== index,
+    )
+    .map((zone) => zone.name),
+);
+
 export const Creatures = (): ReactElement => {
+  const [perPage, setPerPage] = useState(50);
   const [search, setSearch] = useSearchParams();
+  const [draftName, setDraftName] = useState(search.get('name') ?? '');
   const { t } = useTranslation(['common', 'pages', 'enums']);
-  const { items, loading, error, updatedAt } =
-    useCatalogData<CatalogCreature>('/creatures');
+  const locationId = getCreatureLocation(search);
+  const query = locationId ? CREATURES_IN_LOCATION : CREATURES;
+  const { loading, error, data, refetch } = useQuery<Query>(query, {
+    variables: {
+      first: perPage,
+      where: getFilters(search),
+      ...(locationId ? { locationId } : {}),
+    },
+  });
   const { width } = useWindowDimensions();
   const isMobile = width <= 768;
-  const [page, setPage] = useState(0);
 
-  const nameFilter = search.get('name') ?? '';
-  const realmFilter = search.get('realm') ?? 'all';
-  const roleFilter = search.get('role') ?? 'all';
-  const locationFilter = search.get('location') ?? 'all';
-
-  const rows = useMemo<CreatureRow[]>(
-    () =>
-      (items ?? []).map((creature) => ({
-        id: creature.id,
-        idNum: Number(creature.id),
-        location: creature.locations[0] ?? '',
-        locationCount: creature.locations.length,
-        name: creature.name,
-        realm: creature.realm,
-        realmSort: creature.realm ?? 'NEUTRAL',
-        role: creatureTitleLabel(creature.title as CreatureTitle),
-        title: creature.title,
-      })),
-    [items],
-  );
-
-  const roleOptions = useMemo(
-    () =>
-      [...new Set(rows.map((row) => row.role).filter(Boolean))].toSorted(
-        (a, b) => a.localeCompare(b),
-      ),
-    [rows],
-  );
-
-  const locationOptions = useMemo(
-    () =>
-      [...new Set(rows.map((row) => row.location).filter(Boolean))].toSorted(
-        (a, b) => a.localeCompare(b),
-      ),
-    [rows],
-  );
-
-  const filteredRows = useMemo(
-    () =>
-      rows.filter((row) =>
-        matchesFilters(row, {
-          location: locationFilter,
-          name: nameFilter,
-          realm: realmFilter,
-          role: roleFilter,
-        }),
-      ),
-    [rows, nameFilter, realmFilter, roleFilter, locationFilter],
-  );
-
-  const {
-    items: sortedRows,
-    requestSort,
-    sortConfig,
-  } = useSortableData(filteredRows, {
-    direction: SortConfigDirection.ascending,
-    key: 'idNum',
-  });
-
-  const filterKey = `${nameFilter}|${realmFilter}|${roleFilter}|${locationFilter}`;
   useEffect(() => {
-    setPage(0);
-  }, [filterKey]);
+    setDraftName(search.get('name') ?? '');
+  }, [search]);
 
-  const totalPages = Math.max(1, Math.ceil(sortedRows.length / PER_PAGE));
-  const pageRows = sortedRows.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
+  const updateFilter = useCallback(
+    (key: string, value: string) => {
+      const nextSearch = new URLSearchParams(search);
+      if (value === 'all' || value === '') {
+        nextSearch.delete(key);
+      } else {
+        nextSearch.set(key, value);
+      }
+      const nextLocationId = getCreatureLocation(nextSearch);
+      setSearch(nextSearch);
 
-  const getSortClass = (key: string): string => {
-    if (!sortConfig || sortConfig.key !== key) {
-      return '';
-    }
-    return sortConfig.direction;
+      // Switching between the two query documents resets pagination naturally.
+      // Within one document, explicitly clear the cursor when filters change.
+      if (Boolean(locationId) !== Boolean(nextLocationId)) {
+        return;
+      }
+
+      void refetch({
+        after: undefined,
+        before: undefined,
+        first: perPage,
+        last: undefined,
+        where: getFilters(nextSearch),
+        ...(nextLocationId ? { locationId: nextLocationId } : {}),
+      });
+    },
+    [locationId, perPage, refetch, search, setSearch],
+  );
+
+  const hasFilters =
+    Boolean(search.get('name')) ||
+    Boolean(search.get('realm')) ||
+    Boolean(search.get('role')) ||
+    Boolean(search.get('location')) ||
+    perPage !== 50;
+
+  const resetFilters = (): void => {
+    const nextSearch = new URLSearchParams(search);
+    ['name', 'realm', 'role', 'location', 'after', 'before'].forEach((key) =>
+      nextSearch.delete(key),
+    );
+    setDraftName('');
+    setPerPage(50);
+    setSearch(nextSearch);
+
+    // Changing the location query switches the document and starts a new request.
+    if (locationId) return;
+
+    void refetch({
+      after: undefined,
+      before: undefined,
+      first: 50,
+      last: undefined,
+      where: {},
+    });
   };
+
+  useEffect(() => {
+    const normalized = draftName.trim();
+    if (normalized === (search.get('name') ?? '')) return undefined;
+    const timeout = window.setTimeout(
+      () => updateFilter('name', normalized),
+      300,
+    );
+    return () => window.clearTimeout(timeout);
+  }, [draftName, search, updateFilter]);
+
+  const entries = data?.creatures?.nodes ?? [];
+  const pageInfo = data?.creatures?.pageInfo;
+  const realmOptions: WarhammerOption[] = [
+    { value: 'all', label: t('pages:creatures.allRealms') },
+    { value: Realm.Order, label: t('common:realmOrder') },
+    { value: Realm.Destruction, label: t('common:realmDestruction') },
+    { value: Realm.Neutral, label: t('common:realmNeutral') },
+  ];
+  const roleOptions: WarhammerOption[] = [
+    { value: 'all', label: t('pages:creatures.allRoles') },
+    ...creatureRoleOptions.map((role) => ({
+      value: role,
+      label: creatureTitleLabel(role),
+    })),
+  ];
+  const locationOptions: WarhammerOption[] = [
+    { value: 'all', label: t('pages:creatures.allLocations') },
+    ...playerFacingLocationOptions.map((zone) => ({
+      value: zone.id,
+      label: duplicatedLocationNames.has(zone.name)
+        ? `${zone.name} (#${zone.id})`
+        : zone.name,
+    })),
+  ];
 
   return (
     <div className="container is-max-widescreen mt-2">
@@ -152,239 +282,181 @@ export const Creatures = (): ReactElement => {
         </ul>
       </nav>
 
-      <div className="filter-grid">
-        <label>
-          <span>{t('pages:creatures.search')}</span>
-          <SearchBox
-            initialQuery={nameFilter}
+      <WarhammerFilterPanel className="creature-filter-shell">
+        <div className="creature-filter-grid">
+          <form
+            className="creature-name-filter"
             onSubmit={(event) => {
-              search.set('name', event);
-              setSearch(search);
+              event.preventDefault();
+              updateFilter('name', draftName);
             }}
+          >
+            <WarhammerTextInput
+              id="creature-name"
+              label={t('pages:creatures.search')}
+              value={draftName}
+              onChange={setDraftName}
+              placeholder={t('pages:creatures.search')}
+              type="search"
+            />
+          </form>
+          <WarhammerSelect
+            id="creature-realm"
+            label={t('pages:creatures.realm')}
+            value={search.get('realm') ?? 'all'}
+            options={realmOptions}
+            onChange={(value) => updateFilter('realm', value)}
           />
-        </label>
-        <label>
-          <span>{t('pages:creatures.realm')}</span>
-          <div className="select">
-            <select
-              value={realmFilter}
-              onChange={(event) => {
-                search.set('realm', event.target.value);
-                setSearch(search);
-              }}
-            >
-              <option value="all">{t('pages:creatures.filterAll')}</option>
-              <option value="ORDER">{t('common:realmOrder')}</option>
-              <option value="DESTRUCTION">
-                {t('common:realmDestruction')}
-              </option>
-              <option value="NEUTRAL">{t('common:realmNeutral')}</option>
-            </select>
+          <WarhammerSelect
+            id="creature-role"
+            label={t('pages:creatures.role')}
+            value={search.get('role') ?? 'all'}
+            options={roleOptions}
+            onChange={(value) => updateFilter('role', value)}
+          />
+          <WarhammerSelect
+            id="creature-location"
+            label={t('pages:creatures.location')}
+            value={search.get('location') ?? 'all'}
+            options={locationOptions}
+            onChange={(value) => updateFilter('location', value)}
+          />
+          <div className="warhammer-filter-actions">
+            <WarhammerResetFilters
+              disabled={!hasFilters}
+              onClick={resetFilters}
+            />
           </div>
-        </label>
-        <label>
-          <span>{t('pages:creatures.role')}</span>
-          <div className="select">
-            <select
-              value={roleFilter}
-              onChange={(event) => {
-                search.set('role', event.target.value);
-                setSearch(search);
-              }}
-            >
-              <option value="all">{t('pages:creatures.filterAll')}</option>
-              {roleOptions.map((role) => (
-                <option key={role} value={role}>
-                  {role}
-                </option>
-              ))}
-            </select>
-          </div>
-        </label>
-        <label>
-          <span>{t('pages:creatures.location')}</span>
-          <div className="select">
-            <select
-              value={locationFilter}
-              onChange={(event) => {
-                search.set('location', event.target.value);
-                setSearch(search);
-              }}
-            >
-              <option value="all">{t('pages:creatures.filterAll')}</option>
-              {locationOptions.map((location) => (
-                <option key={location} value={location}>
-                  {location}
-                </option>
-              ))}
-            </select>
-          </div>
-        </label>
-      </div>
+        </div>
+      </WarhammerFilterPanel>
 
-      {loading && <progress className="progress" />}
-      {!loading && error && (
+      {loading && (
+        <progress
+          className="progress"
+          aria-label={t('pages:creatures.loading')}
+        />
+      )}
+      {error && !data && (
         <ErrorMessage name={error.name} message={error.message} />
       )}
-      {!loading && !error && (
-        <>
-          <p className="is-size-7 has-text-grey mb-2">
-            {sortedRows.length.toLocaleString()} /{' '}
-            {rows.length.toLocaleString()}
-            {updatedAt && (
-              <>
-                {' · '}
-                {t('pages:creatures.dataSyncedAt')}{' '}
-                {new Date(updatedAt).toLocaleString()}
-              </>
-            )}
-          </p>
-          {sortedRows.length === 0 ? (
-            <ErrorMessage customText={t('common:noResults')} />
-          ) : (
-            <div className="table-container">
-              <table
-                className={clsx(
-                  'table',
-                  'is-striped',
-                  'is-hoverable',
-                  isMobile ? 'is-narrow' : 'is-fullwidth',
-                )}
-              >
-                <thead className="is-relative">
-                  <tr>
-                    <th
-                      className={clsx(
-                        'is-clickable',
-                        'has-text-link',
-                        getSortClass('idNum'),
-                      )}
-                      onClick={() => requestSort('idNum')}
-                    >
-                      {t('pages:creatures.id')}
-                    </th>
-                    <th
-                      className={clsx(
-                        'is-clickable',
-                        'has-text-link',
-                        getSortClass('name'),
-                      )}
-                      onClick={() => requestSort('name')}
-                    >
-                      {t('pages:creatures.name')}
-                    </th>
-                    <th
-                      className={clsx(
-                        'is-clickable',
-                        'has-text-link',
-                        getSortClass('realmSort'),
-                      )}
-                      onClick={() => requestSort('realmSort')}
-                    >
-                      {t('pages:creatures.realm')}
-                    </th>
-                    <th
-                      className={clsx(
-                        'is-clickable',
-                        'has-text-link',
-                        getSortClass('role'),
-                      )}
-                      onClick={() => requestSort('role')}
-                    >
-                      {t('pages:creatures.role')}
-                    </th>
-                    <th
-                      className={clsx(
-                        'is-clickable',
-                        'has-text-link',
-                        getSortClass('location'),
-                      )}
-                      onClick={() => requestSort('location')}
-                    >
-                      {t('pages:creatures.location')}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {pageRows.map((row) => {
-                    const icon = creatureTitleIcon(row.title as CreatureTitle);
+      {!loading && !error && data?.creatures?.nodes == null && (
+        <ErrorMessage customText={t('common:notFound')} />
+      )}
 
-                    return (
-                      <tr key={row.id}>
-                        <td>{row.id}</td>
-                        <td>
-                          <Link to={`/creature/${row.id}`}>{row.name}</Link>
-                        </td>
-                        <td>
-                          {row.realm === 'ORDER' && (
-                            <span className="icon-text">
-                              <figure className="image is-24x24 m-0 mr-1">
-                                <img
-                                  src="/images/icons/scenario/order.png"
-                                  width={24}
-                                  height={24}
-                                  alt={t('common:realmOrder')}
-                                />
-                              </figure>
-                              {t('common:realmOrder')}
-                            </span>
+      {!loading && data?.creatures?.nodes != null && (
+        <div className="table-container">
+          <table
+            className={clsx(
+              'table',
+              'is-striped',
+              'is-hoverable',
+              isMobile ? 'is-narrow' : 'is-fullwidth',
+            )}
+          >
+            <thead>
+              <tr>
+                <th>{t('pages:creatures.id')}</th>
+                <th>{t('pages:creatures.name')}</th>
+                <th>{t('pages:creatures.realm')}</th>
+                <th>{t('pages:creatures.role')}</th>
+                <th>{t('pages:creatures.location')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {entries.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="has-text-centered py-4">
+                    {t('common:noResults')}
+                  </td>
+                </tr>
+              )}
+              {entries.map((creature) => {
+                const zoneNames = [
+                  ...new Set(
+                    creature.spawns
+                      .map((spawn) => spawn.zone?.name)
+                      .filter(
+                        (name): name is string =>
+                          Boolean(name) && isPlayerFacingZone(name),
+                      ),
+                  ),
+                ];
+                const icon = creatureTitleIcon(creature.title);
+                const label = creatureTitleLabel(creature.title);
+
+                return (
+                  <tr key={creature.id}>
+                    <td>{creature.id}</td>
+                    <td>
+                      <Link to={`/creature/${creature.id}`}>
+                        {creature.name}
+                      </Link>
+                    </td>
+                    <td>
+                      {creature.realm === Realm.Order && (
+                        <span className="icon-text">
+                          <figure className="image is-24x24 m-0 mr-1">
+                            <img
+                              src="/images/icons/scenario/order.png"
+                              width={24}
+                              height={24}
+                              alt={t('common:realmOrder')}
+                            />
+                          </figure>
+                          {t('common:realmOrder')}
+                        </span>
+                      )}
+                      {creature.realm === Realm.Destruction && (
+                        <span className="icon-text">
+                          <figure className="image is-24x24 m-0 mr-1">
+                            <img
+                              src="/images/icons/scenario/destruction.png"
+                              width={24}
+                              height={24}
+                              alt={t('common:realmDestruction')}
+                            />
+                          </figure>
+                          {t('common:realmDestruction')}
+                        </span>
+                      )}
+                      {creature.realm == null && t('common:realmNeutral')}
+                    </td>
+                    <td>
+                      {label && (
+                        <span className="icon-text">
+                          {icon && (
+                            <figure className="image is-24x24 m-0 mr-1">
+                              <img src={icon} width={24} height={24} alt="" />
+                            </figure>
                           )}
-                          {row.realm === 'DESTRUCTION' && (
-                            <span className="icon-text">
-                              <figure className="image is-24x24 m-0 mr-1">
-                                <img
-                                  src="/images/icons/scenario/destruction.png"
-                                  width={24}
-                                  height={24}
-                                  alt={t('common:realmDestruction')}
-                                />
-                              </figure>
-                              {t('common:realmDestruction')}
-                            </span>
-                          )}
-                          {row.realm == null && (
-                            <span>{t('common:realmNeutral')}</span>
-                          )}
-                        </td>
-                        <td>
-                          {row.role && (
-                            <span className="icon-text">
-                              {icon && (
-                                <figure className="image is-24x24 m-0 mr-1">
-                                  <img
-                                    src={icon}
-                                    width={24}
-                                    height={24}
-                                    alt=""
-                                  />
-                                </figure>
-                              )}
-                              {row.role}
-                            </span>
-                          )}
-                        </td>
-                        <td>
-                          {row.location && (
-                            <span>
-                              {row.location}
-                              {row.locationCount > 1 &&
-                                ` (+${row.locationCount - 1})`}
-                            </span>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
-          <ClientPagination
-            page={page}
-            totalPages={totalPages}
-            onPageChange={setPage}
-          />
-        </>
+                          {label}
+                        </span>
+                      )}
+                    </td>
+                    <td>
+                      {zoneNames.length > 0 && (
+                        <span>
+                          {zoneNames[0]}
+                          {zoneNames.length > 1 &&
+                            ` (+${zoneNames.length - 1})`}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {!loading && pageInfo && (
+        <QueryPagination
+          layout="footer"
+          pageInfo={pageInfo}
+          perPage={perPage}
+          onPerPageChange={setPerPage}
+          refetch={refetch}
+        />
       )}
     </div>
   );

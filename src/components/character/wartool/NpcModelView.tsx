@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Suspense, lazy } from "react";
+import type { MutableRefObject } from "react";
 import type { TraitLook } from "./characterArt";
 import type { HeldItem, WornItem } from "./npcAssets";
 import type { MiscHeldMotionRow } from "../gearPreviewHeldMotion";
@@ -22,6 +23,10 @@ export const NpcModelView = ({
   weaponScale = 1,
   motion,
   speed = 1,
+  rotate = false,
+  onCanvasReady,
+  fitRef,
+  fitKey,
   appearance,
   dyes,
   strings,
@@ -38,6 +43,10 @@ export const NpcModelView = ({
   weaponScale?: number;
   motion?: string | null;
   speed?: number;
+  rotate?: boolean;
+  onCanvasReady?: (canvas: HTMLCanvasElement) => void;
+  fitRef?: MutableRefObject<(() => void) | null>;
+  fitKey?: string;
   appearance: WartoolAppearanceSnapshot;
   dyes: WartoolDyeSnapshot;
   strings: Record<string, string>;
@@ -45,7 +54,7 @@ export const NpcModelView = ({
   <QueryClientProvider client={queryClient}>
     <WartoolSourceDataProvider appearance={appearance} dyes={dyes} strings={strings}>
       <Suspense fallback={<div style={{ height }}>Loading the Wartool model viewer…</div>}>
-        <NpcViewer creatureModelId={creatureModelId} playerBaseBody={playerBaseBody} playerBaseAnimationSet={playerBaseAnimationSet} careerId={careerId} heldItems={heldItems} heldMotionRows={heldMotionRows} wornModels={wornModels} look={look} height={height} weaponScale={weaponScale} motion={motion} speed={speed} />
+        <NpcViewer creatureModelId={creatureModelId} playerBaseBody={playerBaseBody} playerBaseAnimationSet={playerBaseAnimationSet} careerId={careerId} heldItems={heldItems} heldMotionRows={heldMotionRows} wornModels={wornModels} look={look} height={height} weaponScale={weaponScale} motion={motion} speed={speed} rotate={rotate} onCanvasReady={onCanvasReady} fitRef={fitRef} fitKey={fitKey} />
       </Suspense>
     </WartoolSourceDataProvider>
   </QueryClientProvider>

@@ -5,9 +5,7 @@ const path = require('node:path');
 const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
 const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4176';
-const renderer = process.env.GEAR_PREVIEW_RENDERER ?? 'legacy';
-if (!['legacy', 'wartool'].includes(renderer)) throw new Error(`Unsupported renderer mode: ${renderer}`);
-const viewerQuery = renderer === 'wartool' ? '?gpViewer=wartool' : '?gpViewer=legacy';
+const renderer = 'wartool';
 const expectedOptionalAsset404s = new Set([
   '/live/art/figures/decal-sizes.json',
   '/live/art/figures/decals/emm_base_hacc_02/tint/emm_base_hacc_02_tint_01.png',
@@ -41,7 +39,7 @@ withGearPreviewBrowser(async (browser) => {
       if (response.status() === 404 && url.hostname === 'assets.warol.net') asset404s.push(url.pathname);
     });
 
-    await page.goto(`${baseUrl}/character/645193/gear-preview${viewerQuery}#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    await page.goto(`${baseUrl}/character/645193/gear-preview#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
     await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60_000 });
     await page.waitForFunction(() => document.querySelectorAll('.gear-preview__slot-select').length > 0, undefined, { timeout: 60_000 });
     await page.locator('summary').filter({ hasText: 'Backdrop and view' }).click();

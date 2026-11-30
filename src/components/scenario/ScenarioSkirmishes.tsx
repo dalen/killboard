@@ -67,7 +67,7 @@ const SKIRMISHES = gql`
 
 export const ScenarioSkirmishes = ({
   id,
-  perPage = 15,
+  perPage = 25,
 }: {
   id: string;
   perPage?: number;

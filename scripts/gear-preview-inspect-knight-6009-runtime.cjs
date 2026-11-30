@@ -29,10 +29,10 @@ withGearPreviewBrowser(async browser => {
     }
   });
 
-  await page.goto(`${baseUrl}/character/645193/gear-preview?gpViewer=wartool&gpInspectWartoolMaterials=1#gearpreview=animate=0`, {
+  await page.goto(`${baseUrl}/character/645193/gear-preview?gpInspectWartoolMaterials=1#gearpreview=animate=0`, {
     waitUntil: 'domcontentloaded', timeout: 45_000,
   });
-  assert.equal(await page.evaluate(() => new URLSearchParams(location.search).get('gpViewer')), 'wartool');
+  await page.locator('.gear-preview__scene-viewport [data-renderer="wartool"][data-renderer-model]').waitFor({ state: 'visible', timeout: 60000 });
   const canvas = page.locator('.gear-preview__scene-viewport canvas').last();
   await canvas.waitFor({ state: 'visible', timeout: 60_000 });
 
@@ -48,11 +48,14 @@ withGearPreviewBrowser(async browser => {
     }
     const models = Object.values(window.__gearPreviewWartoolMaterials ?? {});
     return {
-      query: new URLSearchParams(location.search).get('gpViewer'),
+      renderer: document.querySelector('.gear-preview__scene-viewport [data-renderer-model]')?.getAttribute('data-renderer'),
+      rendererModel: document.querySelector('.gear-preview__scene-viewport [data-renderer-model]')?.getAttribute('data-renderer-model'),
       components: names,
       baseModel: models.find(model => model.modelUrl?.includes('/base_body_01/emm.glb'))?.modelUrl ?? null,
     };
   });
+  assert.equal(activeRenderer.renderer, 'wartool');
+  assert(activeRenderer.rendererModel, 'The active renderer model marker is missing');
   assert(activeRenderer.components.includes('NpcModelView'), `Extracted Wartool is not mounted: ${JSON.stringify(activeRenderer)}`);
   assert.match(activeRenderer.baseModel ?? '', /base_body_01\/emm\.glb$/);
   assert(localSourceResponses.some(response => response.status === 200),

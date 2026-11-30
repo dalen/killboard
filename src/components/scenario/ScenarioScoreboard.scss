@@ -1,0 +1,135 @@
+.scenario-team-composition__side {
+  height: 100%;
+  padding: 0.65rem;
+}
+
+.scenario-team-composition__side--0 {
+  box-shadow: inset 2px 0 #3298dc;
+}
+
+.scenario-team-composition__side--1 {
+  box-shadow: inset -2px 0 #f14668;
+}
+
+.scenario-team-composition__careers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scenario-team-composition__roles {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scenario-team-composition__role {
+  min-width: 0;
+}
+
+@media screen and (max-width: 480px) {
+  .scenario-team-composition__roles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.scenario-team-composition__careers li {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0.25rem;
+  display: inline-flex;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.25rem 0.45rem;
+}
+
+.scenario-team-composition__careers .image {
+  flex: 0 0 24px;
+  height: 24px;
+  width: 24px;
+}
+
+.scenario-team-composition__careers img {
+  height: 24px;
+  width: 24px;
+}
+
+.scenario-team-composition__careers li > span:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+.scenario-match-leaders__card {
+  height: 100%;
+  padding: 0.65rem;
+}
+
+.scenario-match-leaders__card--order {
+  box-shadow: inset 2px 0 rgba(50, 152, 220, 0.9);
+}
+
+.scenario-match-leaders__card--destruction {
+  box-shadow: inset 2px 0 rgba(241, 70, 104, 0.9);
+}
+
+.scenario-match-leaders__card--mixed {
+  box-shadow: inset 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.scenario-match-leaders__names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.scenario-match-leaders__name {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.scenario-match-leaders__name--order {
+  background: rgba(50, 152, 220, 0.1);
+  border-color: rgba(50, 152, 220, 0.75);
+}
+
+.scenario-match-leaders__name--destruction {
+  background: rgba(241, 70, 104, 0.1);
+  border-color: rgba(241, 70, 104, 0.75);
+}
+
+.scenario-scoreboard__queue-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-top: 0.25rem;
+}
+
+.scenario-scoreboard__queue-label {
+  border: 1px solid rgba(196, 151, 67, 0.55);
+  border-radius: 0.15rem;
+  color: #e6c782;
+  display: inline-block;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  padding: 0.08rem 0.3rem;
+}
+
+.scenario-scoreboard__queue-label--solo {
+  border-color: rgba(150, 150, 150, 0.45);
+  color: #bec4cc;
+}
+
+.scenario-scoreboard__queue-label--unknown {
+  border-color: rgba(150, 150, 150, 0.3);
+  color: #969ba2;
+  font-style: italic;
+}
+
+.scenario-scoreboard__queue-label--warband {
+  border-color: rgba(96, 150, 193, 0.6);
+  color: #9ed4ff;
+}

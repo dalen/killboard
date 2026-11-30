@@ -32,7 +32,7 @@ withGearPreviewBrowser(async (browser) => {
     if (/orm_base_(?:bacc|hacc)_wp_02/i.test(response.url())) choppaDecalResponses.push({ url: response.url(), status: response.status() });
   });
   try {
-    await page.goto(`${origin}/character/645193/gear-preview?gpViewer=wartool&gpInspectWartoolMaterials=1#gearpreview=animate=0`, {
+    await page.goto(`${origin}/character/645193/gear-preview?gpInspectWartoolMaterials=1#gearpreview=animate=0`, {
       waitUntil: 'domcontentloaded', timeout: 45_000,
     });
     const canvas = page.locator('.gear-preview__scene-viewport canvas').last();
@@ -50,12 +50,14 @@ withGearPreviewBrowser(async (browser) => {
         if (name) components.push(name);
       }
       return {
-        rendererParam: new URLSearchParams(location.search).get('gpViewer'),
+        renderer: document.querySelector('.gear-preview__scene-viewport [data-renderer-model]')?.getAttribute('data-renderer'),
+        rendererModel: document.querySelector('.gear-preview__scene-viewport [data-renderer-model]')?.getAttribute('data-renderer-model'),
         components,
         modelUrls: Object.values(window.__gearPreviewWartoolMaterials ?? {}).map((model) => model.modelUrl).filter(Boolean),
       };
     });
-    assert.equal(activeRenderer.rendererParam, 'wartool');
+    assert.equal(activeRenderer.renderer, 'wartool');
+    assert(activeRenderer.rendererModel, `Active renderer model marker is missing: ${JSON.stringify(activeRenderer)}`);
     assert(activeRenderer.components.includes('NpcModelView'), `Extracted Wartool is not mounted: ${JSON.stringify(activeRenderer)}`);
     assert(activeRenderer.modelUrls.some((url) => url.includes('/base_body_01/')),
       `No active Wartool player model marker: ${JSON.stringify(activeRenderer)}`);
@@ -434,7 +436,7 @@ withGearPreviewBrowser(async (browser) => {
     const unexpectedErrors = errors.filter((error) => !error.includes(expectedSlayerHairError));
     assert.equal(unexpectedErrors.length, 0, `Unexpected browser exceptions: ${JSON.stringify(unexpectedErrors)}`);
     assert.equal(failed.length, 0, `Failed requests: ${JSON.stringify(failed)}`);
-    console.log(JSON.stringify({ renderer: 'extracted Wartool (?gpViewer=wartool)', activeRenderer, cacheDisabled: true, worktree: process.cwd(), localSourceResponses, captureDirectory: output, playerBodies, slayerHairAssets, choppaDecalResponses, results, expectedOptionalErrors: errors.filter((error) => error.includes(expectedSlayerHairError)), failedRequests: failed }, null, 2));
+    console.log(JSON.stringify({ renderer: 'extracted Wartool', activeRenderer, cacheDisabled: true, worktree: process.cwd(), localSourceResponses, captureDirectory: output, playerBodies, slayerHairAssets, choppaDecalResponses, results, expectedOptionalErrors: errors.filter((error) => error.includes(expectedSlayerHairError)), failedRequests: failed }, null, 2));
   } finally {
     await context.close();
   }

@@ -11,15 +11,17 @@
   "notFound": "Not found",
   "prevPage": "Previous",
   "nextPage": "Next",
+  "itemsPerPage": "Items per page",
+  "pageNumber": "Page {{page}}",
+  "pageNumberOf": "Page {{page}} of {{total}}",
   "realmOrder": "Order",
   "realmDestruction": "Destruction",
   "realmNeutral": "Neutral",
   "details": "Details",
   "storylines": "Storylines",
   "instances": "Instances",
-  "events": "Events",
   "scenarios": "Scenarios",
   "tier": "Tier",
   "noResults": "No results found",
-  "all": "All"
+  "resetFilters": "Reset Filters"
 }

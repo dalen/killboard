@@ -22,6 +22,7 @@ export const SkirmishList = ({
   title?: string | null;
   showZone?: boolean;
 }): React.ReactElement | null => {
+  const [currentPerPage, setPerPage] = React.useState(perPage >= 50 ? 50 : 25);
   const { t } = useTranslation(['common', 'components']);
   const [search] = useSearchParams();
 
@@ -29,7 +30,7 @@ export const SkirmishList = ({
     ...queryOptions,
     variables: {
       ...queryOptions?.variables,
-      first: perPage,
+      first: currentPerPage,
       ...getCurrentFilters(search),
     },
   });
@@ -48,7 +49,7 @@ export const SkirmishList = ({
   }
 
   if (skirmishes.nodes.length === 0) {
-    return null;
+    return <p>{t('common:noResults')}</p>;
   }
 
   const { pageInfo } = skirmishes;
@@ -62,8 +63,11 @@ export const SkirmishList = ({
       )}
       <SkirmishListTable data={skirmishes.nodes} showZone={showZone} />
       <QueryPagination
+        layout="footer"
         pageInfo={pageInfo}
-        perPage={perPage}
+        totalCount={skirmishes.totalCount ?? undefined}
+        perPage={currentPerPage}
+        onPerPageChange={setPerPage}
         refetch={refetch}
       />
     </div>

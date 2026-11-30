@@ -1,0 +1,54 @@
+.equipment-page-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0.3rem 0 0.65rem;
+
+  .title {
+    margin: 0;
+  }
+}
+
+.equipment-career-panel {
+  margin-bottom: 0.75rem;
+  padding: 0.55rem 0.7rem;
+}
+
+.equipment-career-picker {
+  max-width: 24rem;
+}
+
+.equipment-item-filters {
+  margin-bottom: 0.75rem;
+
+  .equipment-filter-content {
+    padding: 0.65rem 0.75rem;
+  }
+}
+
+.equipment-page .columns {
+  margin-bottom: 0.25rem;
+}
+
+.equipment-page .item-list-vendor-costs {
+  color: var(--text-color-muted, #9ba6bd);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  margin-top: 0.15rem;
+
+  .item-list-source-label {
+    color: #c5a85c;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 540px) {
+  .equipment-page-heading {
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .equipment-career-picker {
+    max-width: none;
+  }
+}

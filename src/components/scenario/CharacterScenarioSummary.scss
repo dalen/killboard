@@ -1,0 +1,69 @@
+.character-scenario-summary {
+  margin-bottom: 0.55rem;
+  padding: 0.55rem 0.7rem;
+}
+
+.character-scenario-summary-title {
+  color: #e8d5a7;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.45rem;
+  text-transform: uppercase;
+}
+
+.character-scenario-summary-grid {
+  display: grid;
+  gap: 0.45rem 0.8rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.character-scenario-summary-stat {
+  border-left: 2px solid #bd8213;
+  display: grid;
+  gap: 0.05rem;
+  min-width: 0;
+  padding: 0.1rem 0.5rem;
+
+  > span {
+    color: #d5d0c4;
+    font-size: 0.78rem;
+  }
+
+  > strong {
+    color: #f1e9d5;
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+}
+
+.character-scenario-summary-queue {
+  align-self: center;
+  color: #e8e3d6;
+  display: grid;
+  font-size: 0.82rem;
+  gap: 0.1rem;
+  grid-column: 1 / -1;
+  min-width: 0;
+
+  small {
+    color: #91a6c2;
+    font-size: 0.7rem;
+  }
+}
+
+.character-scenario-summary-note {
+  color: #91a6c2;
+  font-size: 0.7rem;
+  margin: 0.35rem 0 0;
+}
+
+@media screen and (max-width: 600px) {
+  .character-scenario-summary-grid {
+    gap: 0.4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .character-scenario-summary-queue {
+    grid-column: 1 / -1;
+  }
+}

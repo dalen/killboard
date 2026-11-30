@@ -1,26 +1,124 @@
-import { format, formatISO } from 'date-fns';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import type { Kill } from '@/__generated__/graphql';
+import { type Kill } from '@/__generated__/graphql';
 import { CareerIcon } from '@/components/CareerIcon';
+import { GuildLink } from '@/components/global/GuildLink';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import clsx from 'clsx';
+import { type KillTimeZoneMode, formatKillTime } from './killTime';
+import './KillsListTable.scss';
 
 export const KillsListTable = ({
   data,
   showTime = true,
   showVictim = true,
   showKiller = true,
+  mobileCards = false,
+  feudPlayerId,
+  timeZoneMode = 'local',
 }: {
   data: Kill[];
   showTime?: boolean;
   showVictim?: boolean;
   showKiller?: boolean;
+  mobileCards?: boolean;
+  feudPlayerId?: number;
+  timeZoneMode?: KillTimeZoneMode;
 }): React.ReactElement | null => {
   const { t } = useTranslation(['common', 'components']);
   const { width } = useWindowDimensions();
   const isMobile = width <= 768;
+
+  if (mobileCards && isMobile) {
+    return (
+      <div className="kill-mobile-cards">
+        {data.map((kill) => {
+          const attacker = kill.attackers[0];
+          const victim = kill.victim;
+          const date = new Date(kill.time);
+          const opponentId = showVictim
+            ? victim.character.id
+            : attacker?.character.id;
+          const feudUrl =
+            feudPlayerId != null && opponentId != null
+              ? `/character/${feudPlayerId}/feud/${opponentId}`
+              : null;
+
+          return (
+            <article className="kill-mobile-card" key={kill.id}>
+              {showTime && (
+                <time className="kill-mobile-time" dateTime={kill.time}>
+                  {formatKillTime(date, timeZoneMode, 'full')}
+                </time>
+              )}
+              <div className="kill-mobile-parties">
+                {showKiller && (
+                  <div className="kill-mobile-party">
+                    <CareerIcon career={attacker.character.career} />
+                    <div className="kill-mobile-party-details">
+                      <span className="kill-mobile-party-label">
+                        {t('components:killsList.killer')}
+                      </span>
+                      <Link to={`/character/${attacker.character.id}`}>
+                        <strong>{attacker.character.name}</strong>
+                      </Link>
+                      <GuildLink guild={attacker.guild} />
+                      <small>
+                        Lvl {attacker.level} · RR {attacker.renownRank}
+                      </small>
+                    </div>
+                  </div>
+                )}
+                {showKiller && showVictim && (
+                  <span className="kill-mobile-versus" aria-hidden="true">
+                    vs
+                  </span>
+                )}
+                {showVictim && (
+                  <div className="kill-mobile-party kill-mobile-party-victim">
+                    <CareerIcon career={victim.character.career} />
+                    <div className="kill-mobile-party-details">
+                      <span className="kill-mobile-party-label">
+                        {t('components:killsList.victim')}
+                      </span>
+                      <Link to={`/character/${victim.character.id}`}>
+                        <strong>{victim.character.name}</strong>
+                      </Link>
+                      <GuildLink guild={victim.guild} />
+                      <small>
+                        Lvl {victim.level} · RR {victim.renownRank}
+                      </small>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <footer className="kill-mobile-footer">
+                <span>
+                  {kill.scenario?.name ??
+                    kill.position.zone?.name ??
+                    (kill.scenario ? 'Scenario' : 'RvR')}
+                </span>
+                <div className="kill-mobile-actions">
+                  {feudUrl && (
+                    <Link to={feudUrl} className="button is-light is-small">
+                      {t('components:playerFeud.viewFeud')}
+                    </Link>
+                  )}
+                  <Link
+                    to={`/kill/${kill.id}`}
+                    className="button is-primary is-small"
+                  >
+                    {t('components:killsList.details')}
+                  </Link>
+                </div>
+              </footer>
+            </article>
+          );
+        })}
+      </div>
+    );
+  }
 
   return (
     <div className="table-container">
@@ -30,34 +128,50 @@ export const KillsListTable = ({
           'is-striped',
           'is-hoverable',
           'is-marginless',
+          'warhammer-kills-table',
           isMobile ? 'is-narrow' : 'is-fullwidth',
         )}
       >
         <thead>
           <tr>
-            {showTime && <th id="th-time">{t('components:killsList.time')}</th>}
+            {showTime && (
+              <th id="th-time" scope="col">
+                {t('components:killsList.time')}
+              </th>
+            )}
             {showKiller && (
-              <th id="th-killer">{t('components:killsList.killer')}</th>
+              <th id="th-killer" scope="col">
+                {t('components:killsList.killer')}
+              </th>
             )}
             {showVictim && (
-              <th id="th-victim">{t('components:killsList.victim')}</th>
+              <th id="th-victim" scope="col">
+                {t('components:killsList.victim')}
+              </th>
             )}
-            <th>{t('components:killsList.type')}</th>
-            <th aria-label="empty header" />
+            <th scope="col">{t('components:killsList.type')}</th>
+            <th aria-label={t('components:killsList.actions')} scope="col" />
           </tr>
         </thead>
         <tbody>
           {data.map((kill) => {
             const date = new Date(kill.time);
+            const opponentId = showVictim
+              ? kill.victim.character.id
+              : kill.attackers[0]?.character.id;
+            const feudUrl =
+              feudPlayerId != null && opponentId != null
+                ? `/character/${feudPlayerId}/feud/${opponentId}`
+                : null;
 
             return (
               <tr key={kill.id}>
                 {showTime && (
                   <td>
                     <small>
-                      {formatISO(date, { representation: 'date' })}
+                      {formatKillTime(date, timeZoneMode, 'date')}
                       <br />
-                      {format(date, 'HH:mm:ss')}
+                      {formatKillTime(date, timeZoneMode, 'time')}
                     </small>
                   </td>
                 )}
@@ -77,9 +191,7 @@ export const KillsListTable = ({
                             <strong>{kill.attackers[0].character.name}</strong>
                           </Link>
                           <br />
-                          <Link to={`/guild/${kill.attackers[0].guild?.id}`}>
-                            {kill.attackers[0].guild?.name}
-                          </Link>
+                          <GuildLink guild={kill.attackers[0].guild} />
                         </div>
                       </div>
                       <div className="media-right">
@@ -104,9 +216,7 @@ export const KillsListTable = ({
                             <strong>{kill.victim.character.name}</strong>
                           </Link>
                           <br />
-                          <Link to={`/guild/${kill.victim.guild?.id}`}>
-                            {kill.victim.guild?.name}
-                          </Link>
+                          <GuildLink guild={kill.victim.guild} />
                         </div>
                       </div>
                       <div className="media-right">
@@ -176,13 +286,20 @@ export const KillsListTable = ({
                     </article>
                   )}
                 </td>
-                <td>
-                  <Link
-                    to={`/kill/${kill.id}`}
-                    className="button is-primary p-2 is-pulled-right"
-                  >
-                    {t('components:killsList.details')}
-                  </Link>
+                <td className="kill-row-actions-cell">
+                  <div className="kill-row-actions">
+                    {feudUrl && (
+                      <Link to={feudUrl} className="button is-light is-small">
+                        {t('components:playerFeud.viewFeud')}
+                      </Link>
+                    )}
+                    <Link
+                      to={`/kill/${kill.id}`}
+                      className="button is-primary is-small"
+                    >
+                      {t('components:killsList.details')}
+                    </Link>
+                  </div>
                 </td>
               </tr>
             );

@@ -59,7 +59,15 @@ const RECENT_DEATHS = gql`
   }
 `;
 
-export const CharacterRecentDeaths = ({ id }: { id: number }): ReactElement => {
+export const CharacterRecentDeaths = ({
+  id,
+  perPage,
+  onPerPageChange,
+}: {
+  id: number;
+  perPage: number;
+  onPerPageChange: (perPage: number) => void;
+}): ReactElement => {
   const { t } = useTranslation('components');
 
   return (
@@ -69,9 +77,16 @@ export const CharacterRecentDeaths = ({ id }: { id: number }): ReactElement => {
       queryOptions={{
         variables: { id, time: {} },
       }}
-      perPage={10}
-      showTime
+      perPage={perPage}
+      onPerPageChange={onPerPageChange}
+      showPageSize={false}
+      paginationId="character-deaths"
+      paginationTargetId="character-deaths-pagination-slot"
+      paginationClassName="character-kill-pagination-item"
+      showTime={false}
       showVictim={false}
+      mobileCards
+      feudPlayerId={id}
     />
   );
 };

@@ -78,7 +78,7 @@ export const ScenarioKills = ({ id }: { id: string }): ReactElement => {
           filter: { instanceId: { eq: id } },
         },
       }}
-      perPage={10}
+      perPage={25}
     />
   );
 }

@@ -8,8 +8,18 @@ import {
 } from '@/__generated__/graphql';
 import { isPercentage } from '@/utils';
 import { itemNameClass, statMultiplier } from '@/itemUtils';
-import type { ReactElement } from 'react';
+import type { ReactElement, Ref } from 'react';
 import type { ItemListEntryFragment } from '@/__generated__/graphql';
+import { GoldPrice } from '@/components/GoldPrice';
+import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
+
+type ItemVendorCost = {
+  price: number;
+  requiredItems: Array<{
+    count: number;
+    item: { id: string; name: string; iconUrl: string };
+  }>;
+};
 
 const numEquippedInSet = (
   itemSet: ItemListEntryFragment['itemSet'],
@@ -38,33 +48,128 @@ export const CharacterItemPopup = ({
   item,
   talismans,
   itemsEquipped,
-  className = 'popup',
+  popupClassName = 'popup',
+  popupRef,
+  popupPosition,
+  vendorCosts = [],
+  onMouseEnter,
+  onMouseLeave,
 }: {
   item: ItemListEntryFragment;
   talismans: TalismanFragment[];
   itemsEquipped: EquippedCharacterItemFragment[];
-  className?: string;
+  popupClassName?: string;
+  popupRef?: Ref<HTMLDivElement>;
+  popupPosition?: { left: number; top: number; width: number; maxHeight: number };
+  vendorCosts?: ItemVendorCost[];
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
 }): ReactElement => {
-  const { t } = useTranslation(['enums']);
+  const { t } = useTranslation(['enums', 'pages']);
+
+  const uniqueVendorCosts = Array.from(
+    new Map(
+      vendorCosts.map((vendorCost) => {
+        const requiredItems = [...vendorCost.requiredItems].sort((a, b) =>
+          a.item.id.localeCompare(b.item.id),
+        );
+        const costKey = JSON.stringify({
+          price: vendorCost.price,
+          requiredItems: requiredItems.map(({ count, item: requiredItem }) => [
+            requiredItem.id,
+            count,
+          ]),
+        });
+        return [costKey, { ...vendorCost, requiredItems }] as const;
+      }),
+    ).values(),
+  );
 
   const numEquipped = item.itemSet
     ? numEquippedInSet(item.itemSet, itemsEquipped)
     : 0;
 
   return (
-    <div className={className}>
-      <div className="is-flex mb-4">
-        <figure className="image is-32x32 m-0">
-          <img
-            src={item.iconUrl}
-            alt="Character"
-            className={`character-item-icon ite-${item.rarity}`}
-          />
-        </figure>
-
-        <div className="ml-2 is-size-6">
-          <div className={itemNameClass(item)}>{item.name}</div>
+    <WarhammerScrollPane
+      outerRef={popupRef}
+      className={clsx(popupClassName, 'warhammer-equipment-tooltip')}
+      ariaLabel={t('pages:itemPopup.scrollPaneLabel', { name: item.name })}
+      scrollUpLabel={t('pages:characterPage.scrollUp')}
+      scrollDownLabel={t('pages:characterPage.scrollDown')}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      style={popupPosition ? {
+        boxSizing: 'border-box',
+        left: popupPosition.left,
+        top: popupPosition.top,
+        width: popupPosition.width,
+        minWidth: 0,
+        maxHeight: popupPosition.maxHeight,
+        position: 'fixed',
+      } : undefined}
+    >
+      <div className="item-popup-header mb-4">
+        <div className="is-flex item-popup-title">
+          <figure className="image is-32x32 m-0">
+            <img
+              src={item.iconUrl}
+              alt="Character"
+              className={`character-item-icon ite-${item.rarity}`}
+            />
+          </figure>
+          <div className="ml-2 is-size-6">
+            <div className={itemNameClass(item)}>{item.name}</div>
+          </div>
         </div>
+        {uniqueVendorCosts.length > 0 && (
+          <div
+            className="item-popup-costs"
+            aria-label={t('pages:itemPopup.vendorCosts')}
+          >
+            {uniqueVendorCosts.slice(0, 3).map((vendorCost, index) => (
+              <div
+                key={`${index}-${vendorCost.price}`}
+                className="item-popup-cost-option"
+              >
+                {vendorCost.price > 0 && (
+                  <span className="item-popup-gold-cost">
+                    <GoldPrice price={vendorCost.price} />
+                  </span>
+                )}
+                {vendorCost.requiredItems.length > 0 && (
+                  <div className="item-popup-currency-list">
+                    {vendorCost.requiredItems.map((requiredItem) => (
+                      <span
+                        key={`${requiredItem.item.id}-${requiredItem.count}`}
+                        className="item-popup-currency-cost"
+                        title={requiredItem.item.name}
+                      >
+                        <span className="item-popup-currency-detail">
+                          <span className="item-popup-currency-icon-count">
+                            <figure className="image is-16x16 m-0">
+                              <img src={requiredItem.item.iconUrl} alt="" />
+                            </figure>
+                            <span>{requiredItem.count.toLocaleString()}</span>
+                          </span>
+                          <span className="item-popup-currency-name">
+                            {requiredItem.item.name}
+                          </span>
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+            {uniqueVendorCosts.length > 3 && (
+              <div className="item-popup-more-costs">
+                {t('pages:itemPopup.moreOptions', {
+                  count: uniqueVendorCosts.length - 3,
+                })}
+              </div>
+            )}
+          </div>
+        )}
       </div>
       <div className="is-size-7">{t(`enums:itemSlot.${item.slot}`)}</div>
       {item.type !== ItemType.None && (
@@ -99,11 +204,6 @@ export const CharacterItemPopup = ({
           </div>
         ))}
       </div>
-      {item.description && (
-        <div className="is-size-7 has-text-grey-light my-2">
-          {item.description}
-        </div>
-      )}
       {talismans.map((talisman) => (
         <div key={talisman.id} className="is-flex is-flex-direction-row my-2">
           <figure className="image is-32x32 m-0 mr-1">
@@ -113,8 +213,8 @@ export const CharacterItemPopup = ({
             <div className="is-size-7 stats-text-highlight">
               {talisman.name}
             </div>
-            {talisman.stats.map((stat) => (
-              <div className="is-size-7 stats-text-highlight">
+            {talisman.stats.map((stat, index) => (
+              <div key={`${stat.stat}-${index}`} className="is-size-7 stats-text-highlight">
                 + {stat.value * statMultiplier(stat.stat)}
                 {isPercentage(stat.stat)} {t(`enums:stat.${stat.stat}`)}
               </div>
@@ -136,7 +236,7 @@ export const CharacterItemPopup = ({
           {item.itemSet.name}
           {item.itemSet.bonuses.map((bonus) => (
             <div
-              key={`${bonus.itemsRequired}-${bonus.bonus.__typename}`}
+              key={bonus.itemsRequired}
               className={clsx('ml-2', {
                 'item-text-set-bonus-disabled':
                   numEquipped < bonus.itemsRequired,
@@ -162,15 +262,9 @@ export const CharacterItemPopup = ({
             + {buff.description}
           </div>
         ))}
-      {item.abilities.length > 0 &&
-        item.abilities.map((ability) => (
-          <div key={ability.id} className="is-size-7 item-text-buff">
-            {ability.description}
-          </div>
-        ))}
       {item.levelRequirement > 0 && (
         <div className="is-size-7 has-text-white">
-          Minimum Rank: {item.levelRequirement}
+          Minumum Rank: {item.levelRequirement}
         </div>
       )}
       {item.renownRankRequirement > 0 && (
@@ -192,20 +286,6 @@ export const CharacterItemPopup = ({
           })}
         </div>
       )}
-      {item.raceRestriction.length > 0 && (
-        <div className="is-size-7 has-text-white">
-          Race:{' '}
-          {item.raceRestriction.map((race, i) => {
-            const separator = i === 0 ? '' : ', ';
-            return (
-              <span key={race}>
-                {separator}
-                {t(`enums:race.${race}`)}
-              </span>
-            );
-          })}
-        </div>
-      )}
-    </div>
+    </WarhammerScrollPane>
   );
 };

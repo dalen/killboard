@@ -24,7 +24,7 @@ withGearPreviewBrowser(async (browser) => {
   });
 
   try {
-    await page.goto(`${origin}/character/645193/gear-preview?gpViewer=wartool#gearpreview=animate=0`, {
+    await page.goto(`${origin}/character/645193/gear-preview#gearpreview=animate=0`, {
       waitUntil: 'domcontentloaded', timeout: 45_000,
     });
     const canvas = page.locator('.gear-preview__scene-viewport canvas');

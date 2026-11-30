@@ -15,7 +15,7 @@ withGearPreviewBrowser(async (browser) => {
     if (/assets\.warol\.net\/live\/(?:art\/figures|npcs)\/.*\.glb/i.test(response.url())) modelResponses.push({ status: response.status(), url: response.url() });
   });
   try {
-    await page.goto(`${origin}/character/645193/gear-preview?gpViewer=wartool#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    await page.goto(`${origin}/character/645193/gear-preview#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
     const canvas = page.locator('.gear-preview__scene-viewport canvas');
     await canvas.waitFor({ state: 'visible', timeout: 60_000 });
     const career = page.locator('#gear-career');

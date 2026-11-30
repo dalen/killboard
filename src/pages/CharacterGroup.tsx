@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import type { ReactElement } from 'react';
 import { CharacterInfo } from '@/components/character/CharacterInfo';
@@ -102,6 +102,15 @@ export const CharacterGroup = (): ReactElement => {
   const [characterNames, setCharacterNames] = useState<Record<string, string>>(
     {},
   );
+  const handleCharacterLoaded = useCallback(
+    (character: { id: string; name: string }) => {
+      setCharacterNames((prev) => ({
+        ...prev,
+        [character.id]: character.name,
+      }));
+    },
+    [],
+  );
 
   // Every unique pair in the group - for a 2-character trading flag
   // that's just the one pair; for a larger farming clique it's every
@@ -148,12 +157,7 @@ export const CharacterGroup = (): ReactElement => {
             </Link>
             <CharacterInfo
               id={Number(id)}
-              onLoaded={(character) =>
-                setCharacterNames((prev) => ({
-                  ...prev,
-                  [String(character.id)]: character.name,
-                }))
-              }
+              onLoaded={handleCharacterLoaded}
             />
           </div>
         ))}

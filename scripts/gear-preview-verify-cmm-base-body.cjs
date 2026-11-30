@@ -28,9 +28,8 @@ withGearPreviewBrowser(async (browser) => {
       if (response.status() >= 400) httpErrors.push(`${response.status()} ${url}`);
     });
 
-    for (const renderer of ['legacy', 'wartool']) {
-      const query = renderer === 'wartool' ? '?gpViewer=wartool' : '';
-      await page.goto(`${origin}/character/645193/gear-preview${query}#gearpreview=animate=0`, {
+    for (const renderer of ['wartool']) {
+      await page.goto(`${origin}/character/645193/gear-preview#gearpreview=animate=0`, {
         waitUntil: 'domcontentloaded', timeout: 45_000,
       });
       await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60_000 });
@@ -101,10 +100,10 @@ withGearPreviewBrowser(async (browser) => {
     }
 
     for (const { id } of careers) {
-      const legacy = results.find((entry) => entry.renderer === 'legacy' && entry.career === id);
       const wartool = results.find((entry) => entry.renderer === 'wartool' && entry.career === id);
-      assert.deepEqual(wartool.equipped, legacy.equipped, `${id} equipped state differs between renderers`);
-      assert.deepEqual(wartool.bare, legacy.bare, `${id} cleared state differs between renderers`);
+      assert(wartool, `${id} was not checked with the extracted WarTool renderer`);
+      assert(wartool.equipped.some((label) => label && !label.includes('Empty')), `${id} initial equipment was not populated`);
+      assert(wartool.bare.length > 0 && wartool.bare.every((label) => label?.includes('Empty')), `${id} did not clear to an unarmored state`);
     }
     assert(figureRequests.some(({ part, body, status }) => part === 'base_body_01' && body === 'cmm' && status === 200),
       `CMM base FigurePart did not load: ${JSON.stringify(figureRequests)}`);

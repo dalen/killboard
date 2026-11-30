@@ -1,6 +1,7 @@
 import { gql } from '@apollo/client';
 import { useSearchParams } from 'react-router';
 import { SkirmishList } from '@/components/skirmish/SkirmishList';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import {
   SkirmishFilters,
   getskirmishFilters,
@@ -74,7 +75,7 @@ const LATEST_SKIRMISHES = gql`
 
 export const GuildLatestSkirmishes = ({
   guildId,
-  perPage = 15,
+  perPage = 25,
 }: {
   guildId?: string;
   perPage?: number;
@@ -84,13 +85,15 @@ export const GuildLatestSkirmishes = ({
   return (
     <>
       <SkirmishFilters />
-      <SkirmishList
-        query={LATEST_SKIRMISHES}
-        queryOptions={{
-          variables: { guildId, where: getskirmishFilters(search) },
-        }}
-        perPage={perPage}
-      />
+      <WarhammerPanel as="div" className="guild-skirmishes-results-panel">
+        <SkirmishList
+          query={LATEST_SKIRMISHES}
+          queryOptions={{
+            variables: { guildId, where: getskirmishFilters(search) },
+          }}
+          perPage={perPage}
+        />
+      </WarhammerPanel>
     </>
   );
 };

@@ -1,0 +1,67 @@
+.zone-heatmap-heading {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.zone-heatmap-heading .title,
+.zone-heatmap-heading p {
+  margin-bottom: 0.4rem;
+}
+
+.zone-heatmap-controls {
+  margin-bottom: 0.75rem;
+}
+
+.zone-heatmap-filter-grid {
+  align-items: end;
+  display: grid;
+  gap: 0.6rem 0.75rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.zone-heatmap-filter-help {
+  margin: 0.45rem 0 0.7rem;
+}
+
+.zone-heatmap-filter-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+@media screen and (max-width: 1023px) {
+  .zone-heatmap-filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .zone-heatmap-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .zone-heatmap-heading .select,
+  .zone-heatmap-heading select {
+    width: 100%;
+  }
+
+  .zone-heatmap-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zone-heatmap-filter-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .zone-heatmap-filter-actions .buttons,
+  .zone-heatmap-filter-actions .button {
+    width: 100%;
+  }
+}

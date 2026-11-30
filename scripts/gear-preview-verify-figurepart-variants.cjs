@@ -19,7 +19,7 @@ withGearPreviewBrowser(async (browser) => {
     if (/\/art\/figures\/(hat_pirate_22_01\/hem|base_hair_h_01\/hem)\.glb/i.test(response.url())) responses.push({ status: response.status(), url: response.url() });
   });
   try {
-    await page.goto(`${origin}/character/645193/gear-preview?gpViewer=wartool#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    await page.goto(`${origin}/character/645193/gear-preview#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
     await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60_000 });
     const mounted = await page.evaluate(async ({ output, outputDir }) => {
       const [reactModule, reactDomModule, { NpcModelView }, appearanceResponse, dyeResponse, stringResponse, variantResponse, { resolveGearPreviewHairGeometry, resolveGearPreviewHairState }] = await Promise.all([

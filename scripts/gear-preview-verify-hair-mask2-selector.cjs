@@ -18,7 +18,7 @@ withGearPreviewBrowser(async (browser) => {
     if (/\/art\/figures\/(hat_light_02_b|base_hair_f_01)\/hem\.glb/i.test(response.url())) assetResponses.push({ status: response.status(), url: response.url() });
   });
   try {
-    await page.goto(`${origin}/character/645193/gear-preview?gpViewer=wartool#gearpreview=career=SHADOW_WARRIOR&gender=1&animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    await page.goto(`${origin}/character/645193/gear-preview#gearpreview=career=SHADOW_WARRIOR&gender=1&animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
     const canvas = page.locator('.gear-preview__scene-viewport canvas');
     await canvas.waitFor({ state: 'visible', timeout: 60_000 });
     await page.waitForFunction(() => /Shadow Warrior: armour catalogue loaded/.test(document.body.innerText), null, { timeout: 45_000 });

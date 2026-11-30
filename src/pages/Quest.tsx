@@ -1,14 +1,16 @@
 import { useTranslation } from 'react-i18next';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import Tippy from '@tippyjs/react';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { GoldPrice } from '@/components/GoldPrice';
-import { ItemPopup } from '@/components/item/ItemPopup';
+import { ItemPopupTrigger } from '@/components/item/ItemPopupTrigger';
+import { QuestGiverLocation } from '@/components/quest/QuestGiverLocation';
 import { WarIcon } from '@/components/WarIcon';
 import type { ReactElement } from 'react';
-import { type GetQuestInfoQuery, Realm } from '@/__generated__/graphql';
+import { Career, type GetQuestInfoQuery } from '@/__generated__/graphql';
+import { canUseItem } from '@/itemUtils';
 
 const QUEST_INFO = gql`
   query GetQuestInfo($id: ID!) {
@@ -32,6 +34,9 @@ const QUEST_INFO = gql`
           id
           iconUrl
           name
+          careerRestriction
+          raceRestriction
+          type
         }
       }
       rewardsGiven {
@@ -40,6 +45,9 @@ const QUEST_INFO = gql`
           id
           iconUrl
           name
+          careerRestriction
+          raceRestriction
+          type
         }
       }
       description
@@ -58,14 +66,32 @@ const QUEST_INFO = gql`
         id
         name
         realm
+        spawns {
+          id
+          position {
+            x
+            y
+            zone {
+              id
+              name
+            }
+            mapSetup {
+              nwCornerX
+              nwCornerY
+              seCornerX
+              seCornerY
+            }
+          }
+        }
       }
     }
   }
 `;
 
 export const Quest = (): ReactElement => {
-  const { t } = useTranslation(['common', 'pages']);
+  const { t } = useTranslation(['common', 'pages', 'enums']);
   const { id } = useParams();
+  const [search, setSearch] = useSearchParams();
   const { loading, error, data } = useQuery<GetQuestInfoQuery>(QUEST_INFO, {
     variables: {
       id,
@@ -84,6 +110,20 @@ export const Quest = (): ReactElement => {
   }
 
   const { quest } = data;
+  const selectedCareer = search.get('career');
+  const career = Object.values(Career).includes(selectedCareer as Career)
+    ? (selectedCareer as Career)
+    : null;
+  const visibleGivenRewards = quest.rewardsGiven.filter(
+    (reward) => career === null || canUseItem(reward.item, career),
+  );
+  const visibleChoiceRewards = quest.rewardsChoice.filter(
+    (reward) => career === null || canUseItem(reward.item, career),
+  );
+  const hasCareerRestrictedRewards = [
+    ...quest.rewardsGiven,
+    ...quest.rewardsChoice,
+  ].some((reward) => reward.item.careerRestriction.length > 0);
 
   return (
     <div className="container is-max-widescreen mt-2">
@@ -97,7 +137,7 @@ export const Quest = (): ReactElement => {
           </li>
           <li className="is-active">
             <div className="ml-2">
-              {t('pages:quest.questId', { questId: id })}
+              {quest.name || t('pages:quest.questId', { questId: id })}
             </div>
           </li>
         </ul>
@@ -156,6 +196,38 @@ export const Quest = (): ReactElement => {
             {t('pages:quest.rewards')}
           </div>
 
+          {hasCareerRestrictedRewards && (
+            <div className="field mb-3">
+              <label className="label" htmlFor="quest-career-select">
+                {t('pages:quest.careerFilter')}
+              </label>
+              <div className="control">
+                <div className="select">
+                  <select
+                    id="quest-career-select"
+                    value={career ?? 'all'}
+                    onChange={(event) => {
+                      const nextSearch = new URLSearchParams(search);
+                      if (event.target.value === 'all') {
+                        nextSearch.delete('career');
+                      } else {
+                        nextSearch.set('career', event.target.value);
+                      }
+                      setSearch(nextSearch);
+                    }}
+                  >
+                    <option value="all">{t('pages:quest.allCareers')}</option>
+                    {Object.values(Career).map((careerOption) => (
+                      <option key={careerOption} value={careerOption}>
+                        {t(`enums:career.${careerOption}`)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+          )}
+
           <div className="mb-2 is-flex">
             {quest.xp > 0 && (
               <div>
@@ -199,13 +271,9 @@ export const Quest = (): ReactElement => {
                 </Tippy>
               </div>
             )}
-            {quest.rewardsGiven.map((reward) => (
+            {visibleGivenRewards.map((reward) => (
               <div key={`${quest.id}-${reward.item.id}`}>
-                <Tippy
-                  duration={0}
-                  placement="top"
-                  content={<ItemPopup itemId={reward.item.id} />}
-                >
+                <ItemPopupTrigger itemId={reward.item.id} placement="top">
                   <div>
                     <Link to={`/item/${reward.item.id}`}>
                       <figure className="image is-48x48">
@@ -235,25 +303,23 @@ export const Quest = (): ReactElement => {
                       </figure>
                     </Link>
                   </div>
-                </Tippy>
+                </ItemPopupTrigger>
               </div>
             ))}
           </div>
 
-          {quest.choiceCount > 0 && quest.rewardsChoice.length > 0 && (
+          {quest.choiceCount > 0 && visibleChoiceRewards.length > 0 && (
             <>
-              <div className="is-size-4 is-family-secondary has-text-info">
-                {t('pages:quest.choiceCount', { count: quest.choiceCount })}
+              <div className="is-size-4 is-family-secondary has-text-info mb-1">
+                {t('pages:quest.choiceCount', {
+                  count: quest.choiceCount,
+                })}
               </div>
 
-              <div className="mb-2 is-flex">
-                {quest.rewardsChoice.map((reward) => (
+              <div className="mb-2 is-flex is-flex-wrap-wrap">
+                {visibleChoiceRewards.map((reward) => (
                   <div key={`${quest.id}-${reward.item.id}`}>
-                    <Tippy
-                      duration={0}
-                      placement="top"
-                      content={<ItemPopup itemId={reward.item.id} />}
-                    >
+                    <ItemPopupTrigger itemId={reward.item.id} placement="top">
                       <div>
                         <Link to={`/item/${reward.item.id}`}>
                           <figure className="image is-48x48">
@@ -283,7 +349,7 @@ export const Quest = (): ReactElement => {
                           </figure>
                         </Link>
                       </div>
-                    </Tippy>
+                    </ItemPopupTrigger>
                   </div>
                 ))}
               </div>
@@ -295,37 +361,7 @@ export const Quest = (): ReactElement => {
           </div>
           <div>
             {quest.starterCreatures.map((creature) => (
-              <div className="icon-text">
-                <span className="icon has-text-info">
-                  {creature.realm === Realm.Order && (
-                    <img
-                      src="/images/icons/scenario/order.png"
-                      width={24}
-                      height={24}
-                      alt={t('comon:realmOrder')}
-                    />
-                  )}
-                  {creature.realm === Realm.Destruction && (
-                    <img
-                      src="/images/icons/scenario/destruction.png"
-                      width={24}
-                      height={24}
-                      alt={t('components:realmDestruction')}
-                    />
-                  )}
-                  {creature.realm === Realm.Neutral && (
-                    <img
-                      src="/images/icons/quest_green.png"
-                      width={24}
-                      height={24}
-                      alt={t('components:realmNeutral')}
-                    />
-                  )}
-                </span>
-                <span>
-                  <Link to={`/creature/${creature.id}`}>{creature.name}</Link>
-                </span>
-              </div>
+              <QuestGiverLocation key={creature.id} creature={creature} />
             ))}
           </div>
         </div>

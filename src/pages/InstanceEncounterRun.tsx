@@ -9,6 +9,7 @@ import {
 } from 'date-fns';
 import { Link, useParams } from 'react-router';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import {
   INSTANCE_ENCOUNTER_RUN_SCOREBOARD_FRAGMENT,
   InstanceRunScoreboard,
@@ -119,58 +120,57 @@ export const InstanceEncounterRun = (): ReactElement => {
         </ul>
       </nav>
 
-      <p className="is-size-4">
-        <strong>{instanceEncounterRun.encounter?.name}</strong>
-      </p>
-      <div className="card mb-5">
-        <div className="card-content">
-          <article className="media">
-            <div className="media-content">
-              <p>
-                <strong>{t('pages:instanceEncounterRun.startTime')}</strong>{' '}
-                {formatISO(startDate, { representation: 'date' })}
-                {format(startDate, 'HH:mm')}
-              </p>
-              <p>
-                <strong>{t('pages:instanceEncounterRun.duration')}</strong>{' '}
-                {duration}
-              </p>
-            </div>
-            <div className="media-content">
-              <p>
-                <strong>{t('pages:instanceEncounterRun.itemRatingMin')}</strong>{' '}
-                {itemRatingMin}
-              </p>
-              <p>
-                <strong>
-                  {t('pages:instanceEncounterRun.itemRatingAverage')}
-                </strong>{' '}
-                {itemRatingAverage.toFixed(0)}
-              </p>
-              <p>
-                <strong>{t('pages:instanceEncounterRun.itemRatingMax')}</strong>{' '}
-                {itemRatingMax}
-              </p>
-            </div>
-            <div className="media-content">
-              <p>
-                <strong>{t('pages:instanceEncounterRun.numTanks')}</strong>{' '}
-                {numTanks}
-              </p>
-              <p>
-                <strong>{t('pages:instanceEncounterRun.numHealers')}</strong>{' '}
-                {numHealers}
-              </p>
-              <p>
-                <strong>{t('pages:instanceEncounterRun.numDps')}</strong>{' '}
-                {numDPS}
-              </p>
-            </div>
-          </article>
+      <WarhammerPanel
+        heading={instanceEncounterRun.encounter?.name}
+        headingLevel="h1"
+        className="instance-encounter-run-overview mb-4"
+      >
+        <div className="columns is-mobile is-multiline mb-0">
+          <div className="column is-4-desktop is-6-tablet is-12-mobile">
+            <p>
+              <strong>{t('pages:instanceEncounterRun.startTime')}</strong>{' '}
+              {formatISO(startDate, { representation: 'date' })}{' '}
+              {format(startDate, 'HH:mm')}
+            </p>
+            <p>
+              <strong>{t('pages:instanceEncounterRun.duration')}</strong>{' '}
+              {duration}
+            </p>
+          </div>
+          <div className="column is-4-desktop is-6-tablet is-12-mobile">
+            <p>
+              <strong>{t('pages:instanceEncounterRun.itemRatingMin')}</strong>{' '}
+              {itemRatingMin}
+            </p>
+            <p>
+              <strong>{t('pages:instanceEncounterRun.itemRatingAverage')}</strong>{' '}
+              {itemRatingAverage.toFixed(0)}
+            </p>
+            <p>
+              <strong>{t('pages:instanceEncounterRun.itemRatingMax')}</strong>{' '}
+              {itemRatingMax}
+            </p>
+          </div>
+          <div className="column is-4-desktop is-6-tablet is-12-mobile">
+            <p>
+              <strong>{t('pages:instanceEncounterRun.numTanks')}</strong>{' '}
+              {numTanks}
+            </p>
+            <p>
+              <strong>{t('pages:instanceEncounterRun.numHealers')}</strong>{' '}
+              {numHealers}
+            </p>
+            <p>
+              <strong>{t('pages:instanceEncounterRun.numDps')}</strong>{' '}
+              {numDPS}
+            </p>
+          </div>
         </div>
-      </div>
+      </WarhammerPanel>
 
-      <InstanceRunScoreboard entries={instanceEncounterRun.scoreboardEntries} />
+      <WarhammerPanel className="instance-encounter-run-scoreboard">
+        <InstanceRunScoreboard entries={instanceEncounterRun.scoreboardEntries} />
+      </WarhammerPanel>
     </div>
   );
 };

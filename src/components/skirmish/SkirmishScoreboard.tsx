@@ -12,6 +12,7 @@ import type { SortConfig } from '@/hooks/useSortableData';
 import { SortConfigDirection } from '@/hooks/useSortableData';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 
 const SKIRMISH_SCOREBOARD = gql`
   query GetSkirmishScoreboard(
@@ -81,7 +82,7 @@ const SKIRMISH_SCOREBOARD = gql`
 `;
 
 export const SkirmishScoreboard = ({ id }: { id: string }): ReactElement => {
-  const perPage = 25;
+  const [perPage, setPerPage] = React.useState(25);
 
   const { t } = useTranslation(['components']);
   const { loading, error, data, refetch } = useQuery<Query>(
@@ -133,6 +134,7 @@ export const SkirmishScoreboard = ({ id }: { id: string }): ReactElement => {
   const { pageInfo } = data.skirmish.scoreboardEntries;
 
   return (
+    <WarhammerPanel className="skirmish-scoreboard-panel">
     <div className="table-container">
       <table className="table is-fullwidth">
         <thead className="is-relative">
@@ -317,10 +319,13 @@ export const SkirmishScoreboard = ({ id }: { id: string }): ReactElement => {
         </tbody>
       </table>
       <QueryPagination
+        layout="footer"
         pageInfo={pageInfo}
         perPage={perPage}
+        onPerPageChange={setPerPage}
         refetch={refetch}
       />
     </div>
+    </WarhammerPanel>
   );
 };

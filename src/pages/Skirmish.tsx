@@ -19,6 +19,8 @@ import { SkirmishKills } from '@/components/skirmish/SkirmishKills';
 import { GuildHeraldry } from '@/components/guild/GuildHeraldry';
 import { SkirmishDamage } from '@/components/skirmish/SkirmishDamage';
 import { SkirmishDamageByCharacter } from '@/components/skirmish/SkirmishDamageByCharacter';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
+import './Skirmish.scss';
 import type { ReactElement } from 'react';
 import type { GetSkirmishInfoQuery } from '@/__generated__/graphql';
 
@@ -135,7 +137,7 @@ export const Skirmish = ({
   const [, , max] = _.maxBy(heatmapData, (d) => d[2]) || [0, 0, 1];
 
   return (
-    <div className="container is-max-widescreen mt-2">
+    <div className="container is-max-widescreen mt-2 skirmish-page">
       <nav className="breadcrumb" aria-label="breadcrumbs">
         <ul>
           <li>
@@ -153,8 +155,11 @@ export const Skirmish = ({
       </nav>
       <div className="columns is-desktop">
         <div className="column" style={{ height: '200px' }}>
-          <div className="card" style={{ height: '100%' }}>
-            <div className="card-content" style={{ height: '100%' }}>
+          <WarhammerPanel
+            as="section"
+            className="skirmish-summary-panel"
+            style={{ height: '100%' }}
+          >
               <p className="is-size-5">
                 <strong>
                   {skirmish.instance == null ? (
@@ -221,12 +226,14 @@ export const Skirmish = ({
                   </span>
                 </div>
               </div>
-            </div>
-          </div>
+          </WarhammerPanel>
         </div>
         <div className="column" style={{ height: '200px' }}>
-          <div className="card" style={{ height: '100%' }}>
-            <div className="card-content" style={{ height: '100%' }}>
+          <WarhammerPanel
+            as="section"
+            className="skirmish-summary-panel"
+            style={{ height: '100%' }}
+          >
               <p className="is-size-5">
                 <strong>Most Players</strong>
               </p>
@@ -258,12 +265,14 @@ export const Skirmish = ({
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
+          </WarhammerPanel>
         </div>
         <div className="column" style={{ height: '200px' }}>
-          <div className="card" style={{ height: '100%' }}>
-            <div className="card-content" style={{ height: '100%' }}>
+          <WarhammerPanel
+            as="section"
+            className="skirmish-summary-panel"
+            style={{ height: '100%' }}
+          >
               <p className="is-size-5">
                 <strong>Most Kills</strong>
               </p>
@@ -295,8 +304,7 @@ export const Skirmish = ({
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
+          </WarhammerPanel>
         </div>
       </div>
       <div className="columns is-desktop">
@@ -330,12 +338,14 @@ export const Skirmish = ({
         </div>
         <div className="column is-4">
           <div className="mx-4">
-            <ZoneHeatmap
-              zoneId={skirmish.primaryZone?.id ?? ''}
-              max={max}
-              data={heatmapData}
-              size={mapSize}
-            />
+            <WarhammerPanel as="div" className="skirmish-heatmap-panel">
+              <ZoneHeatmap
+                zoneId={skirmish.primaryZone?.id ?? ''}
+                max={max}
+                data={heatmapData}
+                size={mapSize}
+              />
+            </WarhammerPanel>
           </div>
         </div>
       </div>

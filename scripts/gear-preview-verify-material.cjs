@@ -1,9 +1,7 @@
 const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
 const origin = process.env.GEAR_PREVIEW_ORIGIN ?? 'http://127.0.0.1:4176';
-const renderer = process.env.GEAR_PREVIEW_RENDERER ?? 'legacy';
-if (!['legacy', 'wartool'].includes(renderer)) throw new Error(`Unsupported renderer: ${renderer}`);
-const rendererQuery = renderer === 'wartool' ? '?gpViewer=wartool' : '';
+const renderer = 'wartool';
 const screenshotRoot = process.env.GEAR_PREVIEW_CAPTURE_DIR ?? 'C:/Users/Trevor/AppData/Local/Temp';
 const captureTag = process.env.GEAR_PREVIEW_CAPTURE_TAG ?? 'current';
 
@@ -33,7 +31,7 @@ withGearPreviewBrowser(async (browser) => {
     if (/assets\.warol\.net\/live\/(?:art\/figures|npcs)\/.*\.glb/i.test(response.url())) modelResponses.push({ status: response.status(), url: response.url() });
   });
 
-  await page.goto(`${origin}/character/645193/gear-preview${rendererQuery}#gearpreview=animate=0`, {
+  await page.goto(`${origin}/character/645193/gear-preview#gearpreview=animate=0`, {
     waitUntil: 'domcontentloaded',
     timeout: 45_000,
   });

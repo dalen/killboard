@@ -7,7 +7,7 @@ withGearPreviewBrowser(async (browser) => {
   page.on('response', (response) => {
     if (/assets\.warol\.net\/live\/(?:art\/figures|npcs)\//i.test(response.url())) responses.push({ status: response.status(), url: response.url() });
   });
-  await page.goto(`${origin}/character/645193/gear-preview?gpViewer=wartool#gearpreview=animate=0`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${origin}/character/645193/gear-preview#gearpreview=animate=0`, { waitUntil: 'domcontentloaded' });
   await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60_000 });
   await page.locator('#gear-career').selectOption('ZEALOT');
   await page.locator('input[name="gear-body"]').nth(1).check();

@@ -9,12 +9,10 @@ import { isPercentage } from '../utils';
 import { ItemQuests } from '@/components/item/ItemQuests';
 import { ItemVendorsPurchase } from '@/components/item/ItemVendorsPurchase';
 import { ItemVendorsSell } from '@/components/item/ItemVendorsSell';
+import { ItemPopupTrigger } from '@/components/item/ItemPopupTrigger';
+import { ItemDrops, type ItemDropSource } from '@/components/item/ItemDrops';
 import type { ReactElement } from 'react';
-import {
-  EquipSlot,
-  type GetItemInfoQuery,
-  ItemType,
-} from '@/__generated__/graphql';
+import { EquipSlot, type Query, ItemType } from '@/__generated__/graphql';
 
 const ITEM_INFO = gql`
   query GetItemInfo($id: ID!) {
@@ -47,6 +45,18 @@ const ITEM_INFO = gql`
           id
           name
           iconUrl
+          soldByVendors(first: 20) {
+            nodes {
+              requiredItems {
+                count
+                item {
+                  id
+                  name
+                  iconUrl
+                }
+              }
+            }
+          }
         }
         bonuses {
           itemsRequired
@@ -68,13 +78,32 @@ const ITEM_INFO = gql`
         id
         description
       }
-      soldByVendors {
+      soldByVendors(first: 25) {
         totalCount
+        nodes {
+          creatures {
+            id
+            spawns {
+              zone {
+                name
+              }
+            }
+          }
+        }
       }
       usedToPurchase {
         totalCount
       }
       rewardedFromQuests {
+        totalCount
+      }
+      dropsFromCreatures {
+        totalCount
+      }
+      dropsFromGameObjects {
+        totalCount
+      }
+      rewardedFromChapters {
         totalCount
       }
     }
@@ -84,11 +113,11 @@ const ITEM_INFO = gql`
 export const Item = ({
   tab,
 }: {
-  tab: 'vendors' | 'quests' | 'purchase';
+  tab: 'vendors' | 'quests' | 'purchase' | ItemDropSource;
 }): ReactElement => {
   const { t } = useTranslation(['common', 'pages']);
   const { id } = useParams();
-  const { loading, error, data } = useQuery<GetItemInfoQuery>(ITEM_INFO, {
+  const { loading, error, data } = useQuery<Query>(ITEM_INFO, {
     variables: {
       id,
     },
@@ -106,6 +135,41 @@ export const Item = ({
   }
 
   const { item } = data;
+  const sellerCount = new Set(
+    item.soldByVendors?.nodes
+      ?.flatMap(({ creatures }) =>
+        creatures
+          .filter((creature) => creature.spawns.length > 0)
+          .map(({ id }) => id),
+      ) ?? [],
+  ).size;
+
+  const setItemCosts = item.itemSet?.items.map((setItem) => {
+    const crestRequirements =
+      setItem.soldByVendors?.nodes?.flatMap((vendorItem) =>
+        vendorItem.requiredItems.filter(
+          ({ item: requiredItem }) =>
+            requiredItem.name.trim().toLowerCase() === 'war crest',
+        ),
+      ) ?? [];
+    const distinctCosts = [
+      ...new Set(crestRequirements.map(({ count }) => count)),
+    ].sort((a, b) => a - b);
+    const cost = distinctCosts[0];
+
+    return {
+      item: setItem,
+      cost,
+      costOptions: distinctCosts.length,
+      crestIcon: crestRequirements.find(({ count }) => count === cost)?.item
+        .iconUrl,
+    };
+  });
+  const pricedSetItems = setItemCosts?.filter(({ cost }) => cost != null) ?? [];
+  const setWarCrestTotal = pricedSetItems.reduce(
+    (total, { cost }) => total + (cost ?? 0),
+    0,
+  );
 
   const activeTabs: string[] = [];
 
@@ -117,6 +181,15 @@ export const Item = ({
   }
   if (item.rewardedFromQuests?.totalCount) {
     activeTabs.push('quests');
+  }
+  if (item.dropsFromCreatures?.totalCount) {
+    activeTabs.push('creatures');
+  }
+  if (item.dropsFromGameObjects?.totalCount) {
+    activeTabs.push('gameObjects');
+  }
+  if (item.rewardedFromChapters?.totalCount) {
+    activeTabs.push('chapters');
   }
   const activeTab = activeTabs.includes(tab) ? tab : activeTabs[0];
 
@@ -131,9 +204,7 @@ export const Item = ({
             <Link to="/items">{t('common:items')}</Link>
           </li>
           <li className="is-active">
-            <div className="ml-2">
-              {t('pages:itemPage.itemId', { itemId: id })}
-            </div>
+            <div className="ml-2">{item.name}</div>
           </li>
         </ul>
       </nav>
@@ -146,15 +217,23 @@ export const Item = ({
                 <img src={item.iconUrl} alt="Item Icon" />
               </figure>
             </figure>
-            <div className="media-content">
+            <div className="media-content item-detail-media-content">
               <div className="columns">
                 <div className="column">
-                  <div className="is-flex mb-4">
-                    <div className="is-size-3  is-family-secondary">
+                  <div className="is-flex mb-4 item-detail-title-row">
+                    <div className="is-size-3 is-family-secondary item-detail-name">
                       <div className={itemNameClass(item)}>{item.name}</div>
                     </div>
                   </div>
                   <div className="mb-1">{item.description}</div>
+                  {item.slot !== EquipSlot.None && item.slot !== EquipSlot.Event && (
+                    <Link
+                      className="button is-small is-outlined mt-2"
+                      to={`/item-compare?left=${encodeURIComponent(item.id)}`}
+                    >
+                      {t('pages:itemCompare.compareThisItem')}
+                    </Link>
+                  )}
                   {item.slot !== EquipSlot.None && (
                     <div>{t(`enums:itemSlot.${item.slot}`)}</div>
                   )}
@@ -266,36 +345,81 @@ export const Item = ({
                     <div className="is-size-5 is-family-secondary">
                       {item.itemSet.name}
                     </div>
-                    {item.itemSet.items.map((itemSetItem) => (
-                      <div className="mb-1">
-                        <span key={itemSetItem.id} className="icon-text">
-                          {itemSetItem.id === item.id && (
-                            <>
+                    {setItemCosts?.map((setItemCost) => (
+                      <div
+                        key={setItemCost.item.id}
+                        className="set-piece-row mb-1"
+                      >
+                        <span className="set-piece-name">
+                          <ItemPopupTrigger
+                            itemId={setItemCost.item.id}
+                            placement="right-start"
+                            offset={[0, 6]}
+                          >
+                            <span className="icon-text">
                               <figure className="image is-24x24 m-0 mr-1">
+                                <img src={setItemCost.item.iconUrl} alt="" />
+                              </figure>
+                              {setItemCost.item.id === item.id ? (
+                                <span>{setItemCost.item.name}</span>
+                              ) : (
+                                <Link to={`/item/${setItemCost.item.id}`}>
+                                  {setItemCost.item.name}
+                                </Link>
+                              )}
+                            </span>
+                          </ItemPopupTrigger>
+                        </span>
+                        <span className="set-piece-cost">
+                          {setItemCost.cost != null ? (
+                            <span className="icon-text">
+                              {setItemCost.costOptions > 1 && (
+                                <span>{t('pages:itemPage.from')} </span>
+                              )}
+                              <span>{setItemCost.cost.toLocaleString()}</span>
+                              <figure className="image is-16x16 ml-1">
                                 <img
-                                  src={itemSetItem.iconUrl}
-                                  alt="Item Icon"
+                                  src={setItemCost.crestIcon}
+                                  alt={t('pages:itemPage.warCrests')}
                                 />
                               </figure>
-                              {itemSetItem.name}
-                            </>
-                          )}
-                          {itemSetItem.id !== item.id && (
-                            <>
-                              <figure className="image is-24x24 m-0 mr-1">
-                                <img
-                                  src={itemSetItem.iconUrl}
-                                  alt="Item Icon"
-                                />
-                              </figure>
-                              <Link to={`/item/${itemSetItem.id}`}>
-                                {itemSetItem.name}
-                              </Link>
-                            </>
+                            </span>
+                          ) : (
+                            <span className="has-text-grey">
+                              {t('pages:itemPage.costNotListed')}
+                            </span>
                           )}
                         </span>
                       </div>
                     ))}
+                    {pricedSetItems.length > 0 && (
+                      <div className="set-piece-total mt-3 pt-3">
+                        {pricedSetItems.length === item.itemSet.items.length ? (
+                          <>
+                            <strong>{t('pages:itemPage.fullSetTotal')}</strong>
+                            <span className="icon-text ml-2">
+                              <strong>
+                                {setWarCrestTotal.toLocaleString()}
+                              </strong>
+                              <figure className="image is-16x16 ml-1">
+                                <img
+                                  src={pricedSetItems[0].crestIcon}
+                                  alt={t('pages:itemPage.warCrests')}
+                                />
+                              </figure>
+                            </span>
+                          </>
+                        ) : (
+                          <div>
+                            {t('pages:itemPage.partialSetTotal', {
+                              priced: pricedSetItems.length,
+                              total: item.itemSet.items.length,
+                              count: setWarCrestTotal.toLocaleString(),
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -307,7 +431,7 @@ export const Item = ({
         {activeTabs.includes('vendors') && (
           <li className={activeTab === 'vendors' ? 'is-active' : ''}>
             <Link to={`/item/${id}`}>
-              {t('pages:itemPage.vendors')} ({item.soldByVendors?.totalCount})
+              {t('pages:itemPage.vendors')} ({sellerCount})
             </Link>
           </li>
         )}
@@ -326,10 +450,39 @@ export const Item = ({
             </Link>
           </li>
         )}
+        {activeTabs.includes('creatures') && (
+          <li className={activeTab === 'creatures' ? 'is-active' : ''}>
+            <Link to={`/item/${id}/drops/creatures`}>
+              {t('pages:itemSources.droppedByCreatures')} (
+              {item.dropsFromCreatures?.totalCount})
+            </Link>
+          </li>
+        )}
+        {activeTabs.includes('gameObjects') && (
+          <li className={activeTab === 'gameObjects' ? 'is-active' : ''}>
+            <Link to={`/item/${id}/drops/objects`}>
+              {t('pages:itemSources.droppedByGameObjects')} (
+              {item.dropsFromGameObjects?.totalCount})
+            </Link>
+          </li>
+        )}
+        {activeTabs.includes('chapters') && (
+          <li className={activeTab === 'chapters' ? 'is-active' : ''}>
+            <Link to={`/item/${id}/chapters`}>
+              {t('pages:itemSources.chapters')} (
+              {item.rewardedFromChapters?.totalCount})
+            </Link>
+          </li>
+        )}
       </div>
       {activeTab === 'vendors' && <ItemVendorsSell itemId={id} />}
       {activeTab === 'purchase' && <ItemVendorsPurchase itemId={id} />}
       {activeTab === 'quests' && <ItemQuests itemId={id} />}
+      {(activeTab === 'creatures' ||
+        activeTab === 'gameObjects' ||
+        activeTab === 'chapters') && (
+        <ItemDrops itemId={id} source={activeTab} />
+      )}
     </div>
   );
 };

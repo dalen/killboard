@@ -69,7 +69,7 @@ withGearPreviewBrowser(async (browser) => {
     }
   });
 
-  await page.goto(`${baseUrl}/character/645193/gear-preview?gpViewer=wartool#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+  await page.goto(`${baseUrl}/character/645193/gear-preview#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
   const canvas = page.locator('.gear-preview__scene-viewport canvas');
   await canvas.waitFor({ state: 'visible', timeout: 60_000 });
   const careerSelect = page.locator('#gear-career');
@@ -203,7 +203,7 @@ withGearPreviewBrowser(async (browser) => {
     },
     runtime: {
       career: await careerSelect.inputValue(),
-      renderer: new URL(page.url()).searchParams.get('gpViewer'),
+      renderer: document.querySelector('.gear-preview__scene-viewport [data-renderer-model]')?.getAttribute('data-renderer'),
       gender: await page.locator('input[name="gear-body"]').nth(1).isChecked(),
       artId: await page.locator('.gear-preview__looks-panel').getAttribute('data-art-id'),
       tattooSelected: await tattooChoice.getAttribute('aria-pressed'),

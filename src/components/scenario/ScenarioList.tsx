@@ -1,23 +1,21 @@
+import { useState } from 'react';
 import { gql } from '@apollo/client';
-import { useApolloClient, useQuery } from '@apollo/client/react';
+import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
-import { format } from 'date-fns';
-import { useEffect, useRef, useState } from 'react';
-import type { Query, ScenarioRecord } from '@/__generated__/graphql';
+import type { Query } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import {
+  getScenarioDateRange,
   getScenarioFilters,
-  parseFilterDate,
 } from '@/components/scenario/ScenarioFilters';
 import { ScenarioListTable } from '@/components/scenario/ScenarioListTable';
 import { QueryPagination } from '@/components/global/QueryPagination';
-import { ScenarioStandouts } from '@/components/scenario/ScenarioStandouts';
-import { CharacterScenarioConnections } from '@/components/scenario/CharacterScenarioConnections';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 
 const SCENARIO_LIST = gql`
   query GetScenarioList(
-    $where: ScenarioRecordFilterInput
+    $where: ScenarioRecordFilterInput!
     $first: Int
     $last: Int
     $before: String
@@ -43,31 +41,6 @@ const SCENARIO_LIST = gql`
         points
         wasSurrender
         tier
-        queueType
-        numPlayers
-        numDeaths
-        scoreboardEntries {
-          character {
-            id
-            name
-            career
-          }
-          guild {
-            id
-            name
-          }
-          team
-          level
-          renownRank
-          kills
-          deathBlows
-          deaths
-          damage
-          killDamage
-          healing
-          protection
-          objectiveScore
-        }
       }
       pageInfo {
         hasNextPage
@@ -76,488 +49,300 @@ const SCENARIO_LIST = gql`
         startCursor
       }
     }
+    orderWins: scenarios(
+      where: { and: [$where, { winner: { eq: 0 } }] }
+      first: 0
+    ) {
+      totalCount
+    }
+    destructionWins: scenarios(
+      where: { and: [$where, { winner: { eq: 1 } }] }
+      first: 0
+    ) {
+      totalCount
+    }
   }
 `;
+
+const SCENARIO_AVERAGES = gql`
+  query GetScenarioAverages($where: ScenarioRecordFilterInput!) {
+    scenarios(where: $where, first: 0) {
+      averageDuration
+      averageKills
+      averagePlayers
+    }
+  }
+`;
+
+type ScenarioListQuery = Query & {
+  orderWins: { totalCount: number } | null;
+  destructionWins: { totalCount: number } | null;
+};
+
+const formatOutcomeCount = (count: number): string =>
+  new Intl.NumberFormat().format(count);
+
+const getAverageDurationParts = (
+  value: string,
+): { hours: number; minutes: number; seconds: number } | null => {
+  const match = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$/.exec(value);
+  if (!match) {
+    return null;
+  }
+
+  const totalSeconds = Math.round(
+    Number(match[1] ?? 0) * 3600 +
+      Number(match[2] ?? 0) * 60 +
+      Number(match[3] ?? 0),
+  );
+  const totalMinutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return {
+    hours: Math.floor(totalMinutes / 60),
+    minutes: totalMinutes % 60,
+    seconds,
+  };
+};
+
+const hasBoundedDateRange = (
+  search: URLSearchParams,
+  defaultLast30Days: boolean,
+): boolean => {
+  const { from, through } = getScenarioDateRange(search, defaultLast30Days);
+  if (!from || !through) {
+    return false;
+  }
+
+  const start = new Date(`${from}T00:00:00.000Z`);
+  const end = new Date(`${through}T00:00:00.000Z`);
+  if (
+    Number.isNaN(start.getTime()) ||
+    Number.isNaN(end.getTime()) ||
+    start.toISOString().slice(0, 10) !== from ||
+    end.toISOString().slice(0, 10) !== through
+  ) {
+    return false;
+  }
+
+  const rangeDays = (end.getTime() - start.getTime()) / 86_400_000 + 1;
+  return rangeDays > 0 && rangeDays <= 31;
+};
 
 export const ScenarioList = ({
   characterId,
   guildId,
-  loadMore = false,
-  perPage = 15,
+  perPage: initialPerPage = 25,
+  defaultLast30Days = true,
 }: {
   characterId?: string;
   guildId?: string;
-  loadMore?: boolean;
   perPage?: number;
+  defaultLast30Days?: boolean;
 }): React.ReactElement | null => {
+  const [perPage, setPerPage] = useState(initialPerPage);
   const { t } = useTranslation(['common', 'components']);
   const [search] = useSearchParams();
-  const isProfileHistory = Boolean(characterId || guildId);
-  const range = search.get('range') ?? (isProfileHistory ? 'recent' : '1h');
-  const isFullWindow = range !== 'recent';
-  const [resultLimit, setResultLimit] = useState(perPage);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [windowScenarios, setWindowScenarios] = useState<ScenarioRecord[]>([]);
-  const [windowTotal, setWindowTotal] = useState(0);
-  const [windowLoading, setWindowLoading] = useState(false);
-  const [windowError, setWindowError] = useState<Error>();
-  const [windowHasDataIssue, setWindowHasDataIssue] = useState(false);
-  const [reloadToken, setReloadToken] = useState(0);
-  // Leaving this page (e.g. clicking into a character) unmounts ScenarioList,
-  // so windowScenarios is lost and the batch-load below runs again on
-  // remount. Apollo's InMemoryCache survives that unmount (it lives on the
-  // client, not the component), so defaulting to 'cache-first' lets a
-  // return visit reuse what was already fetched instead of redownloading
-  // the whole window. The explicit Refresh button sets this ref to force a
-  // real network fetch for that one pass.
-  const forceNetworkRefresh = useRef(false);
-  const dataFilterKey = ['queue_type', 'tier', 'range', 'from', 'to']
-    .map((key) => `${key}=${search.get(key) ?? ''}`)
-    .concat([`character=${characterId ?? ''}`, `guild=${guildId ?? ''}`])
-    .join('&');
-  const client = useApolloClient();
-  const where = getScenarioFilters(search, { characterId, guildId });
+  const scenarioFilters = getScenarioFilters(search, {
+    characterId,
+    defaultLast30Days,
+    guildId,
+  });
+  const shouldLoadAverages = hasBoundedDateRange(search, defaultLast30Days);
 
-  useEffect(() => {
-    setResultLimit(perPage);
-  }, [dataFilterKey, perPage]);
-
-  const {
-    loading: recentLoading,
-    error: recentError,
-    data,
-    refetch,
-  } = useQuery<Query>(SCENARIO_LIST, {
-    skip: isFullWindow,
-    variables: {
-      first: perPage,
-      where,
+  const { loading, error, data, refetch } = useQuery<ScenarioListQuery>(
+    SCENARIO_LIST,
+    {
+      variables: {
+        first: perPage,
+        where: scenarioFilters,
+      },
     },
+  );
+  const {
+    data: averagesData,
+    loading: averagesLoading,
+    error: averagesError,
+  } = useQuery<Query>(SCENARIO_AVERAGES, {
+    variables: { where: scenarioFilters },
+    skip: !shouldLoadAverages,
   });
 
-  useEffect(() => {
-    if (!isFullWindow) {
-      setWindowScenarios([]);
-      setWindowTotal(0);
-      setWindowLoading(false);
-      setWindowError(undefined);
-      return;
-    }
-
-    let cancelled = false;
-    let windowTotalCount: number | undefined;
-    const controller = new AbortController();
-
-    // Cursors from this API are base64-encoded zero-based offsets, so an
-    // arbitrary [start, start + count) window can be requested directly.
-    const encodeOffset = (offset: number): string | undefined =>
-      offset > 0 ? btoa(String(offset - 1)) : undefined;
-
-    // A single malformed row nulls out the whole array it's in under
-    // GraphQL's non-null propagation rules. Rather than losing an entire
-    // 50-item page (or failing the whole window) when that happens, split
-    // the failing range in half and retry each half until the bad row(s)
-    // are isolated.
-    const fetchRange = async (
-      useNetworkOnly: boolean,
-      start: number,
-      count: number,
-    ): Promise<ScenarioRecord[]> => {
-      if (count <= 0) {
-        return [];
-      }
-      const result = await client.query<Query>({
-        context: { fetchOptions: { signal: controller.signal } },
-        errorPolicy: 'all',
-        fetchPolicy: useNetworkOnly ? 'network-only' : 'cache-first',
-        query: SCENARIO_LIST,
-        variables: { after: encodeOffset(start), first: count, where },
-      });
-      const connection = result.data?.scenarios;
-      if (!connection) {
-        return [];
-      }
-      if (windowTotalCount === undefined) {
-        windowTotalCount = connection.totalCount;
-        if (!cancelled) {
-          setWindowTotal(connection.totalCount);
-        }
-      }
-      if (connection.nodes) {
-        return connection.nodes;
-      }
-      if (count === 1) {
-        if (!cancelled) {
-          setWindowHasDataIssue(true);
-        }
-        return [];
-      }
-      const half = Math.ceil(count / 2);
-      const left = await fetchRange(useNetworkOnly, start, half);
-      const right = await fetchRange(
-        useNetworkOnly,
-        start + half,
-        count - half,
-      );
-      return [...left, ...right];
-    };
-
-    const loadWindow = async (): Promise<void> => {
-      // Only a real click on Refresh forces the network; capture and
-      // consume that intent once per load so later reloads (e.g. a plain
-      // remount) go back to preferring the cache.
-      const useNetworkOnly = forceNetworkRefresh.current;
-      forceNetworkRefresh.current = false;
-      setWindowScenarios([]);
-      setWindowTotal(0);
-      setWindowError(undefined);
-      setWindowHasDataIssue(false);
-      setWindowLoading(true);
-      let offset = 0;
-      const accumulated: ScenarioRecord[] = [];
-
-      try {
-        do {
-          const nodes = await fetchRange(useNetworkOnly, offset, 50);
-          accumulated.push(...nodes);
-          offset += 50;
-          if (!cancelled) {
-            setWindowScenarios([...accumulated]);
-          }
-          if (windowTotalCount === undefined || offset >= windowTotalCount) {
-            break;
-          }
-        } while (!cancelled);
-      } catch (caughtError) {
-        if (!cancelled && !controller.signal.aborted) {
-          setWindowError(
-            caughtError instanceof Error
-              ? caughtError
-              : new Error('Unable to load the selected time window.'),
-          );
-        }
-      } finally {
-        if (!cancelled) {
-          setWindowLoading(false);
-        }
-      }
-    };
-
-    void loadWindow();
-    return () => {
-      cancelled = true;
-      controller.abort();
-    };
-  }, [client, dataFilterKey, isFullWindow, reloadToken]);
-
-  const loading = isFullWindow ? windowLoading : recentLoading;
-  const error = isFullWindow ? windowError : recentError;
-  const scenarios = isFullWindow
-    ? windowScenarios
-    : (data?.scenarios?.nodes ?? []);
-  const pageInfo = data?.scenarios?.pageInfo;
-
-  if (loading && scenarios.length === 0) {
-    return (
-      <>
-        {characterId ? (
-          <CharacterScenarioConnections
-            characterId={characterId}
-            scenarios={[]}
-          />
-        ) : (
-          <ScenarioStandouts
-            defaultRange={isProfileHistory ? 'recent' : '1h'}
-            scenarios={[]}
-          />
-        )}
-        <div className="scenario-window-loading">
-          <progress className="progress is-small is-primary" />
-          <strong>Gathering the complete selected time window…</strong>
-          <span>
-            Player scoreboards are loaded in batches so the final leaderboard is
-            exact.
-          </span>
-        </div>
-      </>
-    );
-  }
-  if (recentLoading) {
+  if (loading) {
     return <progress className="progress" />;
   }
   if (error) {
     return <ErrorMessage name={error.name} message={error.message} />;
   }
-  if (!isFullWindow && data?.scenarios?.nodes == null) {
+  const scenarioResults = data?.scenarios;
+  if (scenarioResults?.nodes == null) {
     return <ErrorMessage customText={t('common:notFound')} />;
   }
 
-  if (scenarios.length === 0) {
-    // Zero scenarios matched the selected window - a real, expected state
-    // (e.g. the default "Last hour" filter during a quiet stretch of the
-    // server's day), not a failure. It used to render the same
-    // ErrorMessage/"Not found" notification used for genuine query
-    // errors above, which reads as something being broken when nothing
-    // actually is. ScenarioStandouts already has its own matching empty
-    // state ("No matching characters in this scenario window.") for the
-    // same reason - this mirrors that instead of alarming the user.
-    return (
-      <>
-        {characterId ? (
-          <CharacterScenarioConnections
-            characterId={characterId}
-            scenarios={[]}
-          />
-        ) : (
-          <ScenarioStandouts
-            defaultRange={isProfileHistory ? 'recent' : '1h'}
-            scenarios={[]}
-          />
-        )}
-        <p className="has-text-centered p-4">
-          No scenarios in this time window.
-        </p>
-      </>
-    );
-  }
-  const scenarioDates = scenarios.flatMap((scenario) => [
-    new Date(scenario.startTime),
-    new Date(scenario.endTime),
-  ]);
-  const earliestScenarioDate = new Date(
-    Math.min(...scenarioDates.map((date) => date.getTime())),
-  );
-  const latestScenarioDate = new Date(
-    Math.max(...scenarioDates.map((date) => date.getTime())),
-  );
-  const orderWins = scenarios.filter(
-    (scenario) => scenario.winner === 0,
-  ).length;
-  const destructionWins = scenarios.filter(
-    (scenario) => scenario.winner === 1,
-  ).length;
-  const decidedScenarios = orderWins + destructionWins;
-  const orderWinPercentage =
-    decidedScenarios === 0 ? 50 : (orderWins / decidedScenarios) * 100;
+  const { nodes: scenarios, pageInfo, totalCount } = scenarioResults;
+  const orderWins = data?.orderWins?.totalCount ?? 0;
+  const destructionWins = data?.destructionWins?.totalCount ?? 0;
+  const recordedWinnerCount = orderWins + destructionWins;
+  const noRecordedWinnerCount = Math.max(0, totalCount - recordedWinnerCount);
+  const averageResults = averagesData?.scenarios;
+  const averageDurationParts =
+    averageResults == null
+      ? null
+      : getAverageDurationParts(String(averageResults.averageDuration));
+  const averageDuration =
+    totalCount === 0 || averageResults == null
+      ? '—'
+      : averageDurationParts == null
+        ? String(averageResults.averageDuration)
+        : t(
+            averageDurationParts.hours > 0
+              ? 'components:scenarioList.scenarioDurationHour'
+              : 'components:scenarioList.scenarioDuration',
+            averageDurationParts,
+          );
+  const averageKills =
+    totalCount === 0 || averageResults == null
+      ? '—'
+      : averageResults.averageKills.toFixed(1);
   const averagePlayers =
-    scenarios.reduce((total, scenario) => total + scenario.numPlayers, 0) /
-    scenarios.length;
-  const averageDurationSeconds =
-    scenarios.reduce(
-      (total, scenario) =>
-        total +
-        (new Date(scenario.endTime).getTime() -
-          new Date(scenario.startTime).getTime()) /
-          1000,
-      0,
-    ) / scenarios.length;
-  const rangeLabels: Record<string, string> = {
-    recent: 'most recent matches',
-    '1h': 'matches · complete last hour',
-    '24h': 'matches · complete last 24 hours',
-    '7d': 'matches · complete last 7 days',
-    '30d': 'matches · complete last 30 days',
-    '90d': 'matches · complete last 90 days',
-    ytd: 'matches · complete year to date',
-    custom: 'matches · complete custom dates',
-  };
-  const selectedWindowLabel = (() => {
-    if (!isFullWindow) {
-      return undefined;
-    }
-    const now = new Date();
-    now.setSeconds(0, 0);
-    let start: Date | undefined;
-    let end = now;
-    switch (range) {
-      case '1h':
-        start = new Date(now.getTime() - 60 * 60 * 1000);
-        break;
-      case '24h':
-        start = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-        break;
-      case '7d':
-        start = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-        break;
-      case '30d':
-        start = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-        break;
-      case '90d':
-        start = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
-        break;
-      case 'ytd':
-        start = new Date(now.getFullYear(), 0, 1);
-        break;
-      case 'custom': {
-        const from = search.get('from');
-        const to = search.get('to');
-        start = from ? parseFilterDate(from, false) : undefined;
-        end = to ? parseFilterDate(to, true) : now;
-        break;
-      }
-    }
-    if (
-      !start ||
-      Number.isNaN(start.getTime()) ||
-      Number.isNaN(end.getTime())
-    ) {
-      return undefined;
-    }
-    return `${format(start, 'MMM d, h:mm a')} – ${format(
-      end,
-      'MMM d, h:mm a',
-    )}`;
-  })();
-  const visibleScenarios =
-    loadMore && isFullWindow ? scenarios.slice(0, resultLimit) : scenarios;
-
+    totalCount === 0 || averageResults == null
+      ? '—'
+      : averageResults.averagePlayers.toFixed(1);
   return (
     <>
-      <div className="scenario-feed-toolbar mb-3">
-        <div>
-          <strong>
-            {selectedWindowLabel
-              ? 'Selected scenario window'
-              : t('components:scenarioList.recentActivity')}
-          </strong>
-          <span>
-            {selectedWindowLabel && `${selectedWindowLabel} · match activity `}
-            {format(earliestScenarioDate, 'MMM d, h:mm a')} –{' '}
-            {format(latestScenarioDate, 'MMM d, h:mm a')}
-            {loading &&
-              ` · gathering ${scenarios.length} of ${windowTotal || '…'}`}
-          </span>
-        </div>
-        <button
-          type="button"
-          className="button is-small"
-          onClick={() => {
-            if (isFullWindow) {
-              forceNetworkRefresh.current = true;
-              setReloadToken((current) => current + 1);
-            } else {
-              void refetch();
-            }
-          }}
-        >
-          <span className="icon is-small">
-            <i className="fas fa-rotate-right" aria-hidden="true" />
-          </span>
-          <span>{t('components:scenarioList.refresh')}</span>
-        </button>
-      </div>
-      <div className="scenario-list-summary">
-        <div>
-          <strong>{scenarios.length}</strong>
-          <span>
-            {loading
-              ? `gathering ${scenarios.length} of ${windowTotal || '…'}`
-              : (rangeLabels[range] ?? 'matches')}
-          </span>
-        </div>
-        <div>
-          <strong>{averagePlayers.toFixed(1)}</strong>
-          <span>{t('components:scenarioList.averagePlayers')}</span>
-        </div>
-        <div>
-          <strong>
-            {Math.floor(averageDurationSeconds / 60)}m{' '}
-            {Math.round(averageDurationSeconds % 60)}s
-          </strong>
-          <span>{t('components:scenarioList.averageDuration')}</span>
-        </div>
-      </div>
-      <div className="scenario-win-balance mb-4">
-        <div className="scenario-win-balance-totals">
-          <span>
-            <strong>{orderWins.toLocaleString()}</strong> Order wins
-          </span>
-          <span>
-            <strong>{destructionWins.toLocaleString()}</strong> Destruction wins
-          </span>
-        </div>
-        <div className="scenario-win-balance-bar">
-          <span style={{ width: `${orderWinPercentage}%` }} />
-          <div
-            className="scenario-win-balance-junction"
-            style={{ left: `${orderWinPercentage}%` }}
-          >
-            <strong className="scenario-win-rate-order">
-              {orderWinPercentage.toFixed(1)}%
-            </strong>
-            <strong className="scenario-win-rate-destruction">
-              {(100 - orderWinPercentage).toFixed(1)}%
-            </strong>
-          </div>
-        </div>
-      </div>
-      {loading && (
-        <div className="scenario-window-progress mb-3">
-          <progress
-            className="progress is-small is-primary"
-            value={scenarios.length}
-            max={windowTotal || undefined}
-          />
-          Calculating the full {range === 'ytd' ? 'year-to-date' : range}{' '}
-          leaderboard: {scenarios.length}
-          {windowTotal ? ` of ${windowTotal}` : ''} matches gathered.
-        </div>
-      )}
-      {isFullWindow && windowHasDataIssue && (
-        <p className="mb-3 has-text-warning">
-          Some matches could not be loaded due to a data issue and are missing
-          from these results.
+      <div className="mb-2">
+        <p className="has-text-grey mb-0">
+          {t('components:scenarioList.matchesFound', {
+            count: totalCount,
+          })}
         </p>
-      )}
-      {characterId ? (
-        <CharacterScenarioConnections
-          characterId={characterId}
-          scenarios={scenarios}
-        />
-      ) : (
-        <ScenarioStandouts
-          defaultRange={isProfileHistory ? 'recent' : '1h'}
-          scenarios={scenarios}
-        />
-      )}
-      <ScenarioListTable data={visibleScenarios} />
-      {loadMore ? (
-        ((isFullWindow && resultLimit < scenarios.length) ||
-          (!isFullWindow && pageInfo?.hasNextPage)) && (
-          <div className="has-text-centered mt-4">
-            <button
-              type="button"
-              className={`button is-primary ${loadingMore ? 'is-loading' : ''}`}
-              disabled={loadingMore}
-              onClick={async () => {
-                const nextLimit = resultLimit + perPage;
-                if (isFullWindow) {
-                  setResultLimit(nextLimit);
-                  return;
-                }
-                setLoadingMore(true);
-                try {
-                  await refetch({
-                    first: nextLimit,
-                    where: getScenarioFilters(search, { characterId, guildId }),
-                  });
-                  setResultLimit(nextLimit);
-                } finally {
-                  setLoadingMore(false);
-                }
-              }}
-            >
-              {t('components:scenarioList.showMore')}
-            </button>
+      </div>
+      <WarhammerPanel
+        as="section"
+        className="scenario-outcome-summary mb-4"
+        aria-labelledby="scenario-outcome-summary-title"
+      >
+        <div className="scenario-outcome-summary__content">
+          <div
+            className="is-flex is-flex-wrap-wrap is-justify-content-space-between is-align-items-baseline mb-3"
+            style={{ gap: '0.25rem 1rem' }}
+          >
+            <h2 className="title is-6 mb-0" id="scenario-outcome-summary-title">
+              {t('components:scenarioList.recordedOutcomes')}
+            </h2>
+            <p className="is-size-7 has-text-grey mb-0">
+              {t('components:scenarioList.recordedOutcomeSample', {
+                count: formatOutcomeCount(recordedWinnerCount),
+              })}
+            </p>
           </div>
-        )
-      ) : !isFullWindow && pageInfo ? (
+          <div className="columns is-mobile is-variable is-2 mb-0">
+            <div className="column">
+              <div className="scenario-outcome-summary__realm scenario-outcome-summary__realm--order">
+                <p className="is-size-7 mb-1">
+                  {t('components:scenarioList.orderWins')}
+                </p>
+                <p className="title is-4 mb-1">
+                  {recordedWinnerCount > 0
+                    ? `${(
+                        (orderWins / recordedWinnerCount) *
+                        100
+                      ).toFixed(1)}%`
+                    : '—'}
+                </p>
+                <p className="is-size-7 mb-0">
+                  {t('components:scenarioList.winsCount', {
+                    count: formatOutcomeCount(orderWins),
+                  })}
+                </p>
+              </div>
+            </div>
+            <div className="column">
+              <div className="scenario-outcome-summary__realm scenario-outcome-summary__realm--destruction">
+                <p className="is-size-7 mb-1">
+                  {t('components:scenarioList.destructionWins')}
+                </p>
+                <p className="title is-4 mb-1">
+                  {recordedWinnerCount > 0
+                    ? `${(
+                        (destructionWins / recordedWinnerCount) *
+                        100
+                      ).toFixed(1)}%`
+                    : '—'}
+                </p>
+                <p className="is-size-7 mb-0">
+                  {t('components:scenarioList.winsCount', {
+                    count: formatOutcomeCount(destructionWins),
+                  })}
+                </p>
+              </div>
+            </div>
+          </div>
+          {noRecordedWinnerCount > 0 && (
+            <p className="is-size-7 has-text-grey mt-2 mb-0">
+              {t('components:scenarioList.matchesWithoutRecordedWinner', {
+                count: formatOutcomeCount(noRecordedWinnerCount),
+              })}
+            </p>
+          )}
+          <div className="scenario-outcome-summary__averages mt-4">
+            <p className="is-size-7 has-text-grey mb-2">
+              {t('components:scenarioList.matchAverages')}
+            </p>
+            {!shouldLoadAverages ? (
+              <p className="is-size-7 has-text-grey mb-0">
+                {t('components:scenarioList.averageDateRangeRequired')}
+              </p>
+            ) : averagesLoading ? (
+              <progress
+                className="progress is-small"
+                aria-label={t('components:scenarioList.loadingAverages')}
+              />
+            ) : averagesError ? (
+              <p className="is-size-7 has-text-grey mb-0">
+                {t('components:scenarioList.averagesUnavailable')}
+              </p>
+            ) : (
+              <div className="columns is-mobile is-variable is-2 mb-0">
+                <div className="column">
+                  <div className="scenario-outcome-summary__metric">
+                    <p className="is-size-7 mb-1">
+                      {t('components:scenarioList.averageDuration')}
+                    </p>
+                    <p className="has-text-weight-bold mb-0">{averageDuration}</p>
+                  </div>
+                </div>
+                <div className="column">
+                  <div className="scenario-outcome-summary__metric">
+                    <p className="is-size-7 mb-1">
+                      {t('components:scenarioList.averageKills')}
+                    </p>
+                    <p className="has-text-weight-bold mb-0">{averageKills}</p>
+                  </div>
+                </div>
+                <div className="column">
+                  <div className="scenario-outcome-summary__metric">
+                    <p className="is-size-7 mb-1">
+                      {t('components:scenarioList.averagePlayers')}
+                    </p>
+                    <p className="has-text-weight-bold mb-0">{averagePlayers}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </WarhammerPanel>
+      <WarhammerPanel className="scenario-list-results mb-4">
+        <ScenarioListTable data={scenarios} />
         <QueryPagination
+          layout="footer"
           pageInfo={pageInfo}
+          totalCount={totalCount}
           perPage={perPage}
+          onPerPageChange={setPerPage}
           refetch={refetch}
         />
-      ) : null}
+      </WarhammerPanel>
     </>
   );
 };

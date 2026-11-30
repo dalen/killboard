@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { Query, SkirmishScoreboardEntry } from '@/__generated__/graphql';
 import { GuildHeraldry } from '@/components/guild/GuildHeraldry';
+import { GuildLink } from '@/components/global/GuildLink';
 import { careerIcon } from '@/utils';
+import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import type { ReactElement } from 'react';
 import clsx from 'clsx';
 
@@ -65,11 +67,13 @@ export const SkirmishTopPlayer = ({
 
   if (loading) {
     return (
-      <div className="card">
-        <div className={clsx('card-content', className)}>
-          <progress className="progress" />
-        </div>
-      </div>
+      <WarhammerPanel
+        heading={t(title)}
+        headingLevel="h3"
+        className={clsx('skirmish-top-player', className)}
+      >
+        <progress className="progress" />
+      </WarhammerPanel>
     );
   }
 
@@ -80,75 +84,68 @@ export const SkirmishTopPlayer = ({
     data?.skirmish.scoreboardEntries.nodes[0][attribute] === 0
   ) {
     return (
-      <div className={clsx('card-content', className)}>
-        <header className="card-header">
-          <p className="card-header-title">{t(title)}</p>
-          <p className="card-header-title is-justify-content-right has-text-grey">
-            -
-          </p>
-        </header>
-        <div className="card-content">
-          <article className="media">
-            <figure className="media-left">
-              <div />
-              <small>
-                Lvl -
-                <br />
-                RR -
-              </small>
-            </figure>
-          </article>
-        </div>
-      </div>
+      <WarhammerPanel
+        heading={t(title)}
+        headingLevel="h3"
+        headingContent={<span className="has-text-grey">-</span>}
+        className={clsx('skirmish-top-player', className)}
+      >
+        <small>
+          Lvl -
+          <br />
+          RR -
+        </small>
+      </WarhammerPanel>
     );
   }
 
   const [player] = data.skirmish.scoreboardEntries.nodes;
 
   return (
-    <div className={clsx('card-content', 'mb-1', className)}>
-      <header className="card-header">
-        <p className="card-header-title">{t(title)}</p>
-        <p className="card-header-title is-justify-content-right has-text-grey">
+    <WarhammerPanel
+      heading={t(title)}
+      headingLevel="h3"
+      headingContent={
+        <span className="has-text-grey">
           {Number(player[attribute]).toLocaleString()}
-        </p>
-      </header>
-      <div className="card-content p-1">
-        <div>
-          <span className="icon-text">
-            <span className="icon">
-              <img
-                src={careerIcon(player.character.career)}
-                alt={t(`enums:career.${player.character.career}`) ?? ''}
-              />
-            </span>
+        </span>
+      }
+      className={clsx('skirmish-top-player', className)}
+    >
+      <div>
+        <span className="icon-text">
+          <span className="icon">
+            <img
+              src={careerIcon(player.character.career)}
+              alt={t(`enums:career.${player.character.career}`) ?? ''}
+            />
+          </span>
+          <div>
             <div>
-              <div>
-                <Link to={`/character/${player.character.id}`}>
-                  {player.character.name}
-                </Link>
-              </div>
-              <small>
-                Lvl <strong>{player.level}</strong> / RR{' '}
-                <strong>{player.renownRank}</strong>
-              </small>
+              <Link to={`/character/${player.character.id}`}>
+                {player.character.name}
+              </Link>
             </div>
-          </span>
-        </div>
-
-        {player.guild && (
-          <span className="icon-text">
-            <span className="icon">
-              <GuildHeraldry
-                size="24"
-                heraldry={player.guild.heraldry}
-                realm={player.guild.realm}
-              />
-            </span>
-            <Link to={`/guild/${player.guild?.id}`}>{player.guild?.name}</Link>
-          </span>
-        )}
+            <small>
+              Lvl <strong>{player.level}</strong> / RR{' '}
+              <strong>{player.renownRank}</strong>
+            </small>
+          </div>
+        </span>
       </div>
-    </div>
+
+      {player.guild?.id != null && player.guild.name && (
+        <span className="icon-text">
+          <span className="icon">
+            <GuildHeraldry
+              size="24"
+              heraldry={player.guild.heraldry}
+              realm={player.guild.realm}
+            />
+          </span>
+          <GuildLink guild={player.guild} />
+        </span>
+      )}
+    </WarhammerPanel>
   );
 };

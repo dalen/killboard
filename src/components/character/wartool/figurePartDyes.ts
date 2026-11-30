@@ -9,6 +9,7 @@ import { useWartoolDataProvider, type WartoolRecordProvider, type WartoolTintSet
 import { clientAssetsUrl } from "./npcAssets";
 import type { DyeBytes, PartDyes } from "./dyes";
 import { dyePalette, dyePixels, hasStrength, overDecalDyes, packedBytes, paintOver } from "./dyes";
+import { figurePartAllowsVariants, resolveFigureVariantMask } from "./figurePartVariants";
 
 /** A figleaf race and gender, as an art switch's values are indexed: race × 3 + gender */
 export type FigureBody = { race: number; gender: number };
@@ -67,19 +68,6 @@ const decalDye = (
  * The variants the figure's parts ask for, a nibble a group: each group's first, or the highest
  * the last part asking for it requests (a helm asks for the hair's "helm")
  */
-const variantMask = (requests: number[]) => {
-  let mask = 0x11_11_11_11;
-  for (const requested of requests) {
-    for (let group = 0; group < 8; group++) {
-      const nibble = (requested >>> (group * 4)) & 0xf;
-      if (nibble !== 0) {
-        mask = (mask & ~(0xf << (group * 4))) | ((1 << (31 - Math.clz32(nibble))) << (group * 4));
-      }
-    }
-  }
-  return mask >>> 0;
-};
-
 type ResolvedDecal = {
   atlas: number;
   mask: number | null;
@@ -347,10 +335,10 @@ const loadFigureTextures = async (
   uses: PartUse[],
   body: FigureBody,
 ): Promise<DyedTextures> => {
-  const variants = variantMask(uses.map((use) => use.part.requestedVariants));
+  const variants = resolveFigureVariantMask(uses.map((use) => use.part.requestedVariants));
   const decals = uses.flatMap((use) =>
     use.part.decals
-      .filter((decal) => ((decal.variants >>> 0) & variants) >>> 0 === variants)
+      .filter((decal) => figurePartAllowsVariants(decal.variants, variants))
       .map((decal) => ({ decal, dyes: use.dyes })),
   );
   const switchIds = [

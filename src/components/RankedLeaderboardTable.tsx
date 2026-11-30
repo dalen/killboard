@@ -6,9 +6,10 @@ import useWindowDimensions from '@/hooks/useWindowDimensions';
 import type { Query } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { GuildHeraldry } from '@/components/guild/GuildHeraldry';
+import { GuildLink } from '@/components/global/GuildLink';
 import { CareerIcon } from '@/components/CareerIcon';
 import { QueryPagination } from '@/components/global/QueryPagination';
-import type { ReactElement } from 'react';
+import { type ReactElement, useState } from 'react';
 import clsx from 'clsx';
 
 const RANKED_LEADERBOARD = gql`
@@ -79,7 +80,7 @@ export const RankedLeaderboardTable = ({
   const { t } = useTranslation(['components', 'common']);
   const { width } = useWindowDimensions();
   const isMobile = width <= 768;
-  const perPage = 20;
+  const [perPage, setPerPage] = useState(20);
 
   const { loading, error, data, refetch } = useQuery<Query>(
     RANKED_LEADERBOARD,
@@ -163,9 +164,7 @@ export const RankedLeaderboardTable = ({
                             <strong>{entry.character.name}</strong>
                           </Link>
                           <br />
-                          <Link to={`/guild/${entry.guild?.id}`}>
-                            {entry.guild?.name}
-                          </Link>
+                          <GuildLink guild={entry.guild} />
                           <br />
                           <small>
                             {t('components:rankedLeaderboard.renownRank')}&nbsp;
@@ -202,7 +201,7 @@ export const RankedLeaderboardTable = ({
                     </Link>
                   </td>
                   <td>
-                    {entry.guild && (
+                    {entry.guild?.id != null && (
                       <Link to={`/guild/${entry.guild.id}`}>
                         <GuildHeraldry
                           size="32"
@@ -213,11 +212,7 @@ export const RankedLeaderboardTable = ({
                     )}
                   </td>
                   <td>
-                    {entry.guild && (
-                      <Link to={`/guild/${entry.guild.id}`}>
-                        {entry.guild.name}
-                      </Link>
-                    )}
+                    <GuildLink guild={entry.guild} />
                   </td>
                   <td align="right">{entry.renownRank}</td>
                   <td align="right">{entry.wins}</td>
@@ -234,6 +229,7 @@ export const RankedLeaderboardTable = ({
       <QueryPagination
         pageInfo={pageInfo}
         perPage={perPage}
+        onPerPageChange={setPerPage}
         refetch={refetch}
       />
     </div>

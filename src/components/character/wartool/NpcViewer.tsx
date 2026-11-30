@@ -1,5 +1,5 @@
-import { Bounds, OrbitControls, useGLTF } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Bounds, OrbitControls, useBounds, useGLTF } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type { MutableRefObject } from "react";
 import type { FallbackProps } from "react-error-boundary";
@@ -682,6 +682,37 @@ const noHeldItems: HeldItem[] = [];
 const noHeldMotionRows: MiscHeldMotionRow[] = [];
 const noWornModels: WornItem[] = [];
 
+const FitCurrentCharacter = ({ fitRef, fitKey }: {
+  fitRef?: MutableRefObject<(() => void) | null>;
+  fitKey?: string;
+}) => {
+  const bounds = useBounds();
+  const controls = useThree((state) => state.controls) as { reset?: () => void; update?: () => void } | undefined;
+  const previousFitKey = useRef(fitKey);
+  useEffect(() => {
+    if (fitRef == null) return;
+    const fit = () => {
+      controls?.reset?.();
+      bounds.refresh().fit().clip();
+      controls?.update?.();
+    };
+    fitRef.current = fit;
+    if (previousFitKey.current !== fitKey) {
+      const frame = requestAnimationFrame(fit);
+      previousFitKey.current = fitKey;
+      return () => {
+        cancelAnimationFrame(frame);
+        if (fitRef.current === fit) fitRef.current = null;
+      };
+    }
+    previousFitKey.current = fitKey;
+    return () => {
+      if (fitRef.current === fit) fitRef.current = null;
+    };
+  }, [bounds, controls, fitKey, fitRef]);
+  return null;
+};
+
 const NpcViewer = ({
   creatureModelId,
   playerBaseBody,
@@ -695,6 +726,10 @@ const NpcViewer = ({
   weaponScale = 1,
   motion: requestedMotion = null,
   speed: viewerSpeed = 1,
+  rotate = false,
+  onCanvasReady,
+  fitRef,
+  fitKey,
 }: {
   creatureModelId?: number;
   /** A source-mapped player base FigurePart; bypasses NPC body geometry. */
@@ -716,6 +751,10 @@ const NpcViewer = ({
   weaponScale?: number;
   motion?: string | null;
   speed?: number;
+  rotate?: boolean;
+  onCanvasReady?: (canvas: HTMLCanvasElement) => void;
+  fitRef?: MutableRefObject<(() => void) | null>;
+  fitKey?: string;
 }) => {
   const index = useNpcIndex();
   const figures = useFiguresIndex();
@@ -798,23 +837,24 @@ const NpcViewer = ({
   if (entry == null || modelUrl == null) return <div role="status">The client assets have no 3D model for creature model {creatureModelId}</div>;
 
   return (
-    <div style={{ width: "100%" }}>
+    <div style={{ width: "100%" }} data-renderer="wartool" data-renderer-model={modelUrl}>
       {worn.missing.length > 0 && <small>Not in client assets for this body: {worn.missing.join(", ")}</small>}
       {traits.noParts && <small>The model has no published figure parts for {entry.skeleton}; its own parts remain visible.</small>}
       {traits.missing.length > 0 && <small>Trait parts not in client assets for this body: {traits.missing.join(", ")}</small>}
       {motionError != null && <div role="status">Could not load {requestedMotion}: {motionError}</div>}
       <ErrorBoundary resetKeys={[creatureModelId, playerBaseBody]} FallbackComponent={ModelError}>
         <div style={{ height }}>
-          <Canvas camera={{ fov: 35 }}>
+          <Canvas camera={{ fov: 35 }} gl={{ preserveDrawingBuffer: true }} onCreated={({ gl }) => onCanvasReady?.(gl.domElement)}>
             <hemisphereLight args={["#ffffff", "#666666", 3]} />
             <directionalLight position={[5, 10, 7]} intensity={3} />
             <directionalLight position={[-5, 4, -6]} intensity={1.5} />
             <Suspense fallback={null}>
       <Bounds fit clip observe margin={1.2}>
                 <NpcModel modelUrl={modelUrl} motion={requestedMotion} heldItems={heldItems} heldMotionRows={heldMotionRows} weaponScale={weaponScale} worn={worn.pieces} traitParts={traits.pieces} traitLocations={traits.locations} figure={traits.figure} wornFigure={worn.figure} playerBaseHost={playerBaseBody != null} speed={viewerSpeed} onMotionError={(error) => setMotionError(String(error))} />
+                <FitCurrentCharacter fitRef={fitRef} fitKey={fitKey} />
               </Bounds>
             </Suspense>
-            <OrbitControls makeDefault />
+            <OrbitControls makeDefault autoRotate={rotate} autoRotateSpeed={1.2} enableDamping dampingFactor={0.1} />
           </Canvas>
         </div>
       </ErrorBoundary>

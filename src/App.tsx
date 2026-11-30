@@ -4,18 +4,23 @@ import './i18n/config';
 import React from 'react';
 import { Character } from '@/pages/Character';
 import { Home } from '@/pages/Home';
-import { MainNav } from '@/components/global/MainNav';
 import { Kill } from '@/pages/Kill';
 import { Guild } from '@/pages/Guild';
+import { GuildRegister } from '@/pages/GuildRegister';
 import { Search } from '@/pages/Search';
 import { SearchGuild } from '@/pages/SearchGuild';
 import { PlayerFeudPage } from '@/pages/PlayerFeudPage';
 import { GuildFeudPage } from '@/pages/GuildFeudPage';
+import { GuildFeudStart } from '@/pages/GuildFeudStart';
 import { Kills } from '@/pages/Kills';
+import { ZoneComparison } from '@/pages/ZoneComparison';
+import { Activity } from '@/pages/Activity';
 import { Scenario } from '@/pages/Scenario';
 import { ZoneMap } from '@/pages/ZoneMap';
 import { Skirmish } from '@/pages/Skirmish';
 import { Item } from '@/pages/Item';
+import { ItemCompare } from '@/pages/ItemCompare';
+import { GameObjects } from '@/pages/GameObjects';
 import { RankedLeaderboard } from '@/pages/RankedLeaderboard';
 import { Items } from '@/pages/Items';
 import { Creatures } from '@/pages/Creatures';
@@ -32,10 +37,14 @@ import { Storyline } from '@/pages/Storyline';
 import { StorylineEntry } from '@/pages/StorylineEntry';
 import { StorylineActivity } from '@/pages/StorylineActivity';
 import { InstanceStatistics } from '@/pages/InstanceStatistics';
-import { InstanceHub } from '@/pages/InstanceHub';
-import { KillTrading } from '@/pages/KillTrading';
-import { CharacterGroup } from '@/pages/CharacterGroup';
+import { Instance } from '@/pages/Instance';
 import { Events } from '@/pages/Events';
+import { MainNav } from '@/components/global/MainNav';
+const GearPreviewPage = React.lazy(() =>
+  import('@/pages/GearPreviewPage').then((module) => ({
+    default: module.GearPreviewPage,
+  })),
+);
 
 // Extend the Window interface to include gtag
 declare global {
@@ -64,11 +73,13 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home tab="players" />} />
         <Route path="/guilds" element={<Home tab="guilds" />} />
+        <Route path="/guild-feud" element={<GuildFeudStart />} />
+        <Route path="/guild-register" element={<GuildRegister />} />
         <Route path="/scenarios" element={<Home tab="scenarios" />} />
-        <Route path="/events" element={<Events />} />
-        <Route path="/class-activity" element={<Home tab="classActivity" />} />
         <Route path="/kill/:id" element={<Kill />} />
         <Route path="/kills" element={<Kills />} />
+        <Route path="/zone-comparison" element={<ZoneComparison />} />
+        <Route path="/activity" element={<Activity />} />
         <Route path="/character/:id" element={<Character tab="kills" />} />
         <Route
           path="/character/:id/scenarios"
@@ -82,14 +93,19 @@ const App = () => {
           path="/character/:id/armory"
           element={<Character tab="armory" />}
         />
-      <Route
-        path="/character/:id/gear-preview"
-        element={<Character tab="gear" />}
-      />
+        <Route
+          path="/character/:id/gear-preview"
+          element={
+            <React.Suspense fallback={<progress className="progress" />}>
+              <GearPreviewPage />
+            </React.Suspense>
+          }
+        />
         <Route
           path="/character/:playerId1/feud/:playerId2"
           element={<PlayerFeudPage />}
         />
+
         <Route path="/creatures" element={<Creatures />} />
         <Route path="/creature/:id" element={<Creature />} />
         <Route
@@ -103,10 +119,11 @@ const App = () => {
         <Route path="/creature/:id/zone/:zoneId" element={<Creature />} />
 
         <Route path="/gameobject/:id" element={<GameObject />} />
-        <Route path="/creature/:id/quests" element={<GameObject />} />
-        <Route path="/creature/:id/zone/:zoneId" element={<GameObject />} />
+        <Route path="/gameobject/:id/quests" element={<GameObject />} />
+        <Route path="/gameobject/:id/zone/:zoneId" element={<GameObject />} />
 
-        <Route path="/guild/:id" element={<Guild tab="kills" />} />
+        <Route path="/guild/:id" element={<Guild tab="overview" />} />
+        <Route path="/guild/:id/kills" element={<Guild tab="kills" />} />
         <Route path="/guild/:id/members" element={<Guild tab="members" />} />
         <Route
           path="/guild/:id/scenarios"
@@ -148,9 +165,21 @@ const App = () => {
         <Route path="/zone_heatmap/:id" element={<ZoneMap />} />
 
         <Route path="/items" element={<Items />} />
+        <Route path="/equipment" element={<Items equipmentMode />} />
+        <Route path="/item-compare" element={<ItemCompare />} />
+        <Route path="/gameobjects" element={<GameObjects />} />
         <Route path="/item/:id" element={<Item tab="vendors" />} />
         <Route path="/item/:id/purchase" element={<Item tab="purchase" />} />
         <Route path="/item/:id/quests" element={<Item tab="quests" />} />
+        <Route
+          path="/item/:id/drops/creatures"
+          element={<Item tab="creatures" />}
+        />
+        <Route
+          path="/item/:id/drops/objects"
+          element={<Item tab="gameObjects" />}
+        />
+        <Route path="/item/:id/chapters" element={<Item tab="chapters" />} />
 
         <Route path="/instance-runs" element={<InstanceRuns />} />
         <Route path="/instance-run/:id" element={<InstanceRun />} />
@@ -160,15 +189,8 @@ const App = () => {
         />
 
         <Route path="/instances" element={<Instances />} />
-        <Route path="/instance/:id" element={<InstanceHub tab="runs" />} />
-        <Route
-          path="/instance/:id/characters"
-          element={<InstanceHub tab="characters" />}
-        />
-        <Route
-          path="/instance/:id/leaderboards"
-          element={<InstanceHub tab="leaderboards" />}
-        />
+        <Route path="/events" element={<Events />} />
+        <Route path="/instance/:id" element={<Instance />} />
         <Route
           path="/instance-statistics/:id"
           element={<InstanceStatistics />}
@@ -186,8 +208,6 @@ const App = () => {
         />
 
         <Route path="/ranked-leaderboard" element={<RankedLeaderboard />} />
-        <Route path="/kill-trading" element={<KillTrading />} />
-        <Route path="/character-group/:ids" element={<CharacterGroup />} />
       </Routes>
     </>
   );

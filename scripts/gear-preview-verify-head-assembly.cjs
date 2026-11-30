@@ -3,9 +3,7 @@ const fs = require('node:fs');
 
 const origin = process.env.GEAR_PREVIEW_ORIGIN ?? 'http://127.0.0.1:4184';
 const output = process.env.GEAR_PREVIEW_CAPTURE_DIR ?? 'C:/Users/Trevor/AppData/Local/Temp';
-const rendererMode = process.env.GEAR_PREVIEW_RENDERER ?? 'legacy';
-if (!['legacy', 'wartool'].includes(rendererMode)) throw new Error(`Unsupported renderer: ${rendererMode}`);
-const rendererQuery = rendererMode === 'wartool' ? '?gpViewer=wartool' : '';
+const rendererMode = 'wartool';
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const variantCatalog = JSON.parse(fs.readFileSync('public/gear-preview/figure-part-variants.v1.json', 'utf8'));
 
@@ -35,7 +33,7 @@ withGearPreviewBrowser(async (browser) => {
   });
   page.on('request', (request) => { if (/gear-preview|graphql/i.test(request.url())) jsonRequests.push(request.url()); });
   try {
-    await page.goto(`${origin}/character/645193/gear-preview${rendererQuery}#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.goto(`${origin}/character/645193/gear-preview#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45000 });
     const canvas = page.locator('.gear-preview__scene-viewport canvas');
     await canvas.waitFor({ state: 'visible', timeout: 60000 });
     const resolverChecks = await page.evaluate(async (masks) => {

@@ -1,0 +1,90 @@
+// EA_Button_DefaultResizeable from defaultbutton.xml. Each complete state image
+// is the contiguous 130x39 atlas row. Nine-slice only its 27px end caps so the
+// shared art cannot develop seams where separately composited slices meet.
+.button:not(.is-ghost):not(.is-text):not(.is-static),
+.pagination-link,
+.pagination-previous,
+.pagination-next {
+  --warhammer-button-image: url('/images/warhammer/controls/action-normal.png');
+  --warhammer-button-height: 39px;
+
+  appearance: none;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  border-image-source: var(--warhammer-button-image) !important;
+  border-image-slice: 0 27 fill !important;
+  border-image-width: 0 27px !important;
+  border-image-outset: 0 !important;
+  border-image-repeat: stretch !important;
+  border-style: solid !important;
+  border-width: 0 27px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: rgb(226, 216, 45) !important;
+  box-sizing: border-box;
+  height: var(--warhammer-button-height);
+  min-height: var(--warhammer-button-height);
+  min-width: 110px;
+  padding-inline: 0;
+  position: relative;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover:not(:disabled):not([aria-disabled='true']) {
+    --warhammer-button-image: url('/images/warhammer/controls/action-hover.png');
+  }
+
+  &:active:not(:disabled):not([aria-disabled='true']) {
+    --warhammer-button-image: url('/images/warhammer/controls/action-pressed.png');
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    --warhammer-button-image: url('/images/warhammer/controls/action-disabled.png');
+    color: #777 !important;
+    cursor: not-allowed;
+  }
+
+  &.is-small {
+    padding-inline: 0;
+  }
+
+  &.is-danger {
+    color: #ffc0b8 !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #f1d888;
+    outline-offset: 2px;
+  }
+}
+
+.button:not(.is-ghost):not(.is-text):not(.is-static):disabled,
+.button:not(.is-ghost):not(.is-text):not(.is-static)[aria-disabled='true'] {
+  color: #777 !important;
+}
+
+.pagination-link.is-current {
+  --warhammer-button-image: url('/images/warhammer/controls/action-pressed.png');
+  color: #fff0a7 !important;
+}
+
+.pagination-link,
+.pagination-previous,
+.pagination-next {
+  min-width: 72px;
+}
+
+@media (max-width: 480px) {
+  .button:not(.is-ghost):not(.is-text):not(.is-static),
+  .pagination-link,
+  .pagination-previous,
+  .pagination-next {
+    min-width: 72px;
+  }
+
+  .button:not(.is-ghost):not(.is-text):not(.is-static) {
+    min-width: 104px;
+  }
+}

@@ -156,3 +156,7 @@ public/gear-preview/weapon-scales.v1.json
 - Source-history and reference inventory: completed 2026-11-28.
 - Isolated rollback simulation: passed 2026-11-28 in `gear-preview-rollback-validation`, a detached worktree at `ea49b36993b04bad1df97655a1ebbefe3f28e2ad`. `git revert -m 1 --no-commit ea49b36993b04bad1df97655a1ebbefe3f28e2ad` cleanly removed the preview route, preview source/data, and renderer-only dependencies while retaining every shared UI image referenced by Armory/profile/scroll components. `git diff --check` and the full `npm test` (TypeScript, production build, type-aware Oxlint) passed; existing Sass deprecation, large-chunk, and repository lint warnings remain. This was a disposable worktree only; `main` and the Gear Preview checkout were not modified by the simulation. No preview was actually disabled or removed.
 - Actual removal or access disable: not requested and not performed.
+
+## Upstream release verification retained during integration
+
+The previously verified deployed baseline was Gear Preview PR #1083 (5d7b9e84dc56f96575b21e26f033199832b7b43e) with successful Build and Deploy run 46233629776. Its live route carried `noindex,nofollow,noarchive` and was checked in hardware-WebGL Chrome. Those facts describe the prior preview; they do not establish that this consolidation candidate is deployed.

@@ -2,7 +2,6 @@ const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
 const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4192';
 const renderer = 'wartool';
-const rendererQuery = '?gpViewer=wartool';
 const pageErrors = [];
 const missingEquipmentModels = [];
 
@@ -38,9 +37,10 @@ withGearPreviewBrowser(async (browser) => {
   page.on('response', (response) => {
     if (response.status() >= 400 && /\/art\/(?:figures|equipment)\//i.test(response.url())) missingEquipmentModels.push({ status: response.status(), url: response.url() });
   });
-  await page.goto(`${baseUrl}/character/645193/gear-preview${rendererQuery}#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45000 });
-  const activeRenderer = await page.evaluate(() => new URLSearchParams(location.search).get('gpViewer'));
-  if (activeRenderer !== renderer) throw new Error(`Expected extracted Wartool renderer, got ${activeRenderer ?? 'legacy default'}`);
+  await page.goto(`${baseUrl}/character/645193/gear-preview#gearpreview=animate=0`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.locator('.gear-preview__scene-viewport [data-renderer="wartool"][data-renderer-model]').waitFor({ state: 'visible', timeout: 60000 });
+  const activeRenderer = await page.locator('.gear-preview__scene-viewport [data-renderer-model]').getAttribute('data-renderer');
+  if (activeRenderer !== renderer) throw new Error(`Expected active WarTool renderer, got ${activeRenderer ?? 'unmounted renderer'}`);
   await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60000 });
   await page.locator('#gear-career').selectOption('KNIGHT_OF_THE_BLAZING_SUN');
 
