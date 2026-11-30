@@ -1,7 +1,8 @@
 import L from 'leaflet';
 import memoize from 'lodash/memoize';
 
-const MAP_ICON_BASE_URL = 'https://armory.returnofreckoning.com/map_icon';
+// The slices of the game's mapicons.xml, cut by scripts/extract_map_icons.py.
+const MAP_ICON_BASE_URL = '/images/maps/icons/map';
 
 const MAP_ICON_SIZES: Record<string, { width: number; height: number }> = {
   AltdorfBrightWizCollege: { width: 74, height: 102 },
@@ -182,7 +183,7 @@ const MAP_ICON_SIZES: Record<string, { width: number; height: number }> = {
   Oval1: { width: 53, height: 84 },
   Oval2: { width: 119, height: 72 },
   Oval3: { width: 141, height: 97 },
-  Oval4: { width: 185, height: 107 },
+  Oval4: { width: 185, height: 127 },
   Oval5: { width: 157, height: 258 },
   PeasantHouse: { width: 43, height: 34 },
   PlayerArrow: { width: 30, height: 36 },
@@ -306,7 +307,7 @@ const buildMapIconDetails = (slice: string, pointX: number, pointY: number) => {
   const size = MAP_ICON_SIZES[slice];
 
   return {
-    url: `${MAP_ICON_BASE_URL}/${slice}`,
+    url: `${MAP_ICON_BASE_URL}/${slice}.webp`,
     width: size?.width ?? pointX * 2,
     height: size?.height ?? pointY * 2,
     pointX,
@@ -838,42 +839,8 @@ export const mapIconDetails = (
       return buildMapIconDetails('KeepDifficulty-4-star', 22, 4);
     case 1511:
       return buildMapIconDetails('KeepDifficulty-5-star', 22, 4);
-    case 1700:
-      return buildMapIconDetails('OrderNumberedCircle01', 15, 15);
-    case 1701:
-      return buildMapIconDetails('OrderNumberedCircle02', 15, 15);
-    case 1702:
-      return buildMapIconDetails('OrderNumberedCircle03', 15, 15);
-    case 1703:
-      return buildMapIconDetails('OrderNumberedCircle04', 15, 15);
-    case 1704:
-      return buildMapIconDetails('OrderNumberedCircle05', 15, 15);
-    case 1705:
-      return buildMapIconDetails('OrderNumberedCircle06', 15, 15);
-    case 1706:
-      return buildMapIconDetails('OrderNumberedCircle07', 15, 15);
-    case 1707:
-      return buildMapIconDetails('OrderNumberedCircle08', 15, 15);
-    case 1708:
-      return buildMapIconDetails('OrderNumberedCircle09', 15, 15);
-    case 1709:
-      return buildMapIconDetails('DestructionNumberedCircle01', 15, 15);
-    case 1710:
-      return buildMapIconDetails('DestructionNumberedCircle02', 15, 15);
-    case 1711:
-      return buildMapIconDetails('DestructionNumberedCircle03', 15, 15);
-    case 1712:
-      return buildMapIconDetails('DestructionNumberedCircle04', 15, 15);
-    case 1713:
-      return buildMapIconDetails('DestructionNumberedCircle05', 15, 15);
-    case 1714:
-      return buildMapIconDetails('DestructionNumberedCircle06', 15, 15);
-    case 1715:
-      return buildMapIconDetails('DestructionNumberedCircle07', 15, 15);
-    case 1716:
-      return buildMapIconDetails('DestructionNumberedCircle08', 15, 15);
-    case 1717:
-      return buildMapIconDetails('DestructionNumberedCircle09', 15, 15);
+    // 1700-1717, the numbered circles, name slices mapicons.xml doesn't
+    // have, so they have no image and fall through to the default.
     case 1800:
       return buildMapIconDetails('RamOrder', 19, 17);
     case 1801:
