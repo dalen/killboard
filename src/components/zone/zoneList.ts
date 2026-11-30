@@ -9,6 +9,8 @@ export type ZonePairing = {
   key: 'greenskinDwarf' | 'chaosEmpire' | 'darkElfHighElf';
   /** Zones per tier; tier 4 lists the order, middle and destruction zones. */
   tiers: { tier: 1 | 2 | 3 | 4; zones: ZoneListEntry[] }[];
+  /** The pairing's other tier 4 zones, outside its campaign's front. */
+  otherTier4: ZoneListEntry[];
   fortresses: ZoneListEntry[];
 };
 
@@ -45,6 +47,10 @@ export const ZONE_PAIRINGS: ZonePairing[] = [
           { id: '3', name: 'Black Crag' },
         ],
       },
+    ],
+    otherTier4: [
+      { id: '26', name: 'Cinderfall' },
+      { id: '27', name: 'Death Peak' },
     ],
     fortresses: [
       { id: '10', name: 'Stonewatch' },
@@ -84,6 +90,7 @@ export const ZONE_PAIRINGS: ZonePairing[] = [
         ],
       },
     ],
+    otherTier4: [{ id: '120', name: 'West Praag' }],
     fortresses: [
       { id: '110', name: 'Reikwald' },
       { id: '104', name: 'The Maw' },
@@ -122,6 +129,7 @@ export const ZONE_PAIRINGS: ZonePairing[] = [
         ],
       },
     ],
+    otherTier4: [{ id: '220', name: 'Isle of the Dead' }],
     fortresses: [
       { id: '210', name: 'Shining Way' },
       { id: '204', name: 'Fell Landing' },
@@ -130,25 +138,20 @@ export const ZONE_PAIRINGS: ZonePairing[] = [
 ];
 
 export const CAPITAL_CITIES: ZoneListEntry[] = [
+  { id: '62', name: 'Karaz-a-Karak' },
+  { id: '61', name: 'Karak Eight Peaks' },
   { id: '162', name: 'Altdorf' },
   { id: '161', name: 'The Inevitable City' },
-];
-
-export const OTHER_ZONES: ZoneListEntry[] = [
-  { id: '120', name: 'West Praag' },
-  { id: '26', name: 'Cinderfall' },
-  { id: '27', name: 'Death Peak' },
-  { id: '220', name: 'Isle of the Dead' },
 ];
 
 const LISTED_ZONE_IDS = new Set(
   [
     ...ZONE_PAIRINGS.flatMap((pairing) => [
       ...pairing.tiers.flatMap(({ zones }) => zones),
+      ...pairing.otherTier4,
       ...pairing.fortresses,
     ]),
     ...CAPITAL_CITIES,
-    ...OTHER_ZONES,
   ].map((zone) => zone.id),
 );
 
@@ -169,6 +172,9 @@ export const findZoneInCampaign = (id: string): ZoneLocation | undefined => {
       if (zones.some((zone) => zone.id === id)) {
         return { pairing: pairing.key, tier };
       }
+    }
+    if (pairing.otherTier4.some((zone) => zone.id === id)) {
+      return { pairing: pairing.key, tier: 4 };
     }
     if (pairing.fortresses.some((zone) => zone.id === id)) {
       return { pairing: pairing.key, tier: 4, fortress: true };

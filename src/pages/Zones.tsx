@@ -1,11 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { ReactElement } from 'react';
-import {
-  CAPITAL_CITIES,
-  OTHER_ZONES,
-  ZONE_PAIRINGS,
-} from '@/components/zone/zoneList';
+import { CAPITAL_CITIES, ZONE_PAIRINGS } from '@/components/zone/zoneList';
 import type { ZoneListEntry } from '@/components/zone/zoneList';
 import './Zones.scss';
 
@@ -62,6 +58,13 @@ export const Zones = (): ReactElement => {
                         <ZoneLink key={zone.id} zone={zone} />
                       ))}
                     </div>
+                    {tier === 4 && pairing.otherTier4.length > 0 && (
+                      <div className="zones-zone-grid mt-2">
+                        {pairing.otherTier4.map((zone) => (
+                          <ZoneLink key={zone.id} zone={zone} />
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
                 <h3 className="heading has-text-grey">{t('pages:zonesPage.fortresses')}</h3>
@@ -88,20 +91,6 @@ export const Zones = (): ReactElement => {
               </h2>
               <div className="zones-zone-grid">
                 {CAPITAL_CITIES.map((zone) => (
-                  <ZoneLink key={zone.id} zone={zone} />
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="column" aria-labelledby="zones-other">
-          <div className="card">
-            <div className="card-content">
-              <h2 id="zones-other" className="title is-5 is-family-secondary has-text-info">
-                {t('pages:zonesPage.other')}
-              </h2>
-              <div className="zones-zone-grid">
-                {OTHER_ZONES.map((zone) => (
                   <ZoneLink key={zone.id} zone={zone} />
                 ))}
               </div>
