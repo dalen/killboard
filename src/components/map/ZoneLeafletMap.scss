@@ -1,47 +1,9 @@
-// The map and, beside it, the layer for tooltips and popups that may reach
-// past the map's edges (OUTSIDE_TOOLTIP_PANE, OUTSIDE_POPUP_PANE).
+// The map and, beside it, the layer for tooltips that may reach past the
+// map's edges (OUTSIDE_TOOLTIP_PANE).
 .zone-leaflet-map-frame {
   position: relative;
   // Over the page around the map, below Bulma's navbar dropdowns and modals.
   z-index: 1;
-
-  .leaflet-popup-content {
-    // The right margin leaves room for the close button.
-    margin: 0.6rem 1.5rem 0.6rem 0.8rem;
-    font-size: 0.85rem;
-    line-height: 1.4;
-  }
-
-  .leaflet-popup-content-wrapper,
-  .leaflet-popup-tip {
-    background: #1b1b1b;
-    color: #e8e1d0;
-    box-shadow: 0 3px 14px rgb(0 0 0 / 60%);
-  }
-
-  // Leaflet places the close button in a popup's top right corner only inside
-  // .leaflet-container; popups in OUTSIDE_POPUP_PANE are outside it.
-  a.leaflet-popup-close-button {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 24px;
-    height: 24px;
-    border: none;
-    background: transparent;
-    color: #bbb;
-    font:
-      16px/24px Tahoma,
-      Verdana,
-      sans-serif;
-    text-align: center;
-    text-decoration: none;
-
-    &:hover,
-    &:focus {
-      color: #fff;
-    }
-  }
 }
 
 .zone-leaflet-map-outside {
@@ -49,10 +11,6 @@
   width: 0;
   height: 0;
   pointer-events: none;
-
-  .leaflet-popup {
-    pointer-events: auto;
-  }
 
   .leaflet-tooltip {
     max-width: 20rem;
@@ -65,6 +23,12 @@
     white-space: normal;
     width: max-content;
     box-shadow: 0 3px 14px rgb(0 0 0 / 60%);
+
+    // Pinned by a click: its links can be followed.
+    &.is-pinned {
+      pointer-events: auto;
+      cursor: auto;
+    }
   }
 
   .leaflet-tooltip-top::before {
@@ -73,6 +37,31 @@
 
   .leaflet-tooltip-bottom::before {
     border-bottom-color: #1b1b1b;
+  }
+
+  // The pinned tooltip's close button, at the end of its first line; an
+  // empty place for it while hovering.
+  .zone-map-tooltip-close {
+    float: right;
+    width: 1rem;
+    height: 1.2rem;
+    margin: -0.15rem -0.25rem 0 0.4rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #bbb;
+    font-size: 1rem;
+    line-height: 1.2rem;
+    text-align: center;
+  }
+
+  button.zone-map-tooltip-close {
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+    }
   }
 }
 

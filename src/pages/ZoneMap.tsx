@@ -287,7 +287,6 @@ export const ZoneMap = (): ReactElement => {
           zoneId={Number(id).toString()}
           points={heatmapData}
           size={size}
-          scrollWheelZoom
         />
       )}
     </div>

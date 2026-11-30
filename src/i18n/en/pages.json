@@ -733,6 +733,7 @@
   "zonePage": {
     "killHeatmap": "Kill heatmap",
     "recentKills": "Recent kills",
+    "closeDetails": "Close",
     "mapHelp": "Scroll or pinch to zoom. Use the layer menu in the corner to show or hide markers. Click a name in the lists to find it on the map.",
     "mapUnavailable": "A map isn't available for this zone yet.",
     "showOnMap": "Show on map",
