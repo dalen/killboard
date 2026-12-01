@@ -1,23 +1,23 @@
 import {
+  type ChangeEvent,
+  type KeyboardEvent,
+  type ReactElement,
+  type ReactNode,
   useCallback,
   useEffect,
   useId,
   useLayoutEffect,
   useRef,
   useState,
-  type ChangeEvent,
-  type KeyboardEvent,
-  type ReactElement,
-  type ReactNode,
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import './WarhammerFormControls.scss';
 
-export interface WarhammerOption {
+export type WarhammerOption = {
   value: string;
   label: string;
-}
+};
 
 export const WarhammerFilterPanel = ({
   children,
@@ -196,7 +196,7 @@ export const WarhammerSelect = ({
       const match = options.findIndex((option) =>
         option.label.toLocaleLowerCase().startsWith(typeahead.current),
       );
-      if (match >= 0) {
+      if (match !== -1) {
         setActiveIndex(match);
         setOpen(true);
       }

@@ -13,9 +13,9 @@ import {
 } from '@/components/global/WarhammerFormControls';
 import { itemNameClass } from '@/itemUtils';
 import {
-  aggregateEquipmentStats,
-  type EquipmentStatsItem,
   type EquipmentStatTotal,
+  type EquipmentStatsItem,
+  aggregateEquipmentStats,
 } from './equipmentStats';
 import catalogue from '@/data/armorSetCatalogue.json';
 import './EquipmentSets.scss';
@@ -184,7 +184,7 @@ type Candidate = {
 };
 
 const compactSetName = (name: string): string => {
-  const suffix = name.match(/\bof\s+(?:the\s+)?(.+)$/i)?.[1]?.trim();
+  const suffix = /\bof\s+(?:the\s+)?(.+)$/i.exec(name)?.[1]?.trim();
   if (suffix) return suffix;
 
   const armorPattern =
@@ -234,6 +234,23 @@ const statText = (total: EquipmentStatTotal | undefined): string => {
     ? `${total.percent > 0 ? '+' : ''}${total.percent}%`
     : '';
   return [flat, percent].filter(Boolean).join(' · ') || '—';
+};
+
+const getDifference = (
+  left: EquipmentStatTotal | undefined,
+  right: EquipmentStatTotal | undefined,
+): EquipmentStatTotal => ({
+  flat: (right?.flat ?? 0) - (left?.flat ?? 0),
+  percent: (right?.percent ?? 0) - (left?.percent ?? 0),
+});
+
+const formatDifference = (
+  left: EquipmentStatTotal | undefined,
+  right: EquipmentStatTotal | undefined,
+): string => {
+  const difference = getDifference(left, right);
+  const text = statText(difference);
+  return text === '—' ? '0' : text;
 };
 
 export const EquipmentSets = ({
@@ -508,8 +525,8 @@ export const EquipmentSets = ({
     });
   const loadoutA = getLoadout('A', firstPieces);
   const loadoutB = getLoadout('B', secondPieces);
-  const firstStats = aggregateEquipmentStats(loadoutA as EquipmentStatsItem[]);
-  const secondStats = aggregateEquipmentStats(loadoutB as EquipmentStatsItem[]);
+  const firstStats = aggregateEquipmentStats(loadoutA);
+  const secondStats = aggregateEquipmentStats(loadoutB);
   for (const [items, totals] of [
     [loadoutA, firstStats],
     [loadoutB, secondStats],
@@ -528,21 +545,6 @@ export const EquipmentSets = ({
   ].sort((left, right) =>
     t(`enums:stat.${left}`).localeCompare(t(`enums:stat.${right}`)),
   );
-  const getDifference = (
-    left: EquipmentStatTotal | undefined,
-    right: EquipmentStatTotal | undefined,
-  ): EquipmentStatTotal => ({
-    flat: (right?.flat ?? 0) - (left?.flat ?? 0),
-    percent: (right?.percent ?? 0) - (left?.percent ?? 0),
-  });
-  const formatDifference = (
-    left: EquipmentStatTotal | undefined,
-    right: EquipmentStatTotal | undefined,
-  ): string => {
-    const difference = getDifference(left, right);
-    const text = statText(difference);
-    return text === '—' ? '0' : text;
-  };
   const getLoadoutSets = (items: SetItem[]) => [
     ...new Map(
       items.flatMap((item) =>

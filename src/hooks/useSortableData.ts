@@ -6,10 +6,10 @@ export enum SortConfigDirection {
   descending = 'descending',
 }
 
-export interface SortConfig {
+export type SortConfig = {
   key: number | string;
   direction: SortConfigDirection;
-}
+};
 
 export const useSortableData = <T>(
   items: T[],

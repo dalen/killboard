@@ -2,10 +2,10 @@ import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { SortConfigDirection, useSortableData } from './useSortableData';
 
-interface Row {
+type Row = {
   name: string;
   stats: { kills: number };
-}
+};
 
 const rows: Row[] = [
   { name: 'bravo', stats: { kills: 5 } },

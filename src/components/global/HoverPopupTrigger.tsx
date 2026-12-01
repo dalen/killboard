@@ -1,4 +1,4 @@
-import { useRef, type ReactElement, type ReactNode } from 'react';
+import { type ReactElement, type ReactNode, useRef } from 'react';
 import Tippy from '@tippyjs/react';
 import type { Placement } from 'tippy.js';
 

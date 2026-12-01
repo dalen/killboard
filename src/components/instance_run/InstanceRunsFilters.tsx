@@ -6,8 +6,8 @@ import type { InstanceRunFilterInput } from '@/__generated__/graphql';
 import type { ReactElement } from 'react';
 import { WarhammerResetFilters } from '@/components/global/WarhammerFormControls';
 import {
-  getInstanceRunFamily,
   INSTANCE_RUN_FAMILIES,
+  getInstanceRunFamily,
 } from '@/components/instance_run/instanceRunFamilies';
 
 const getInstanceFilters = (

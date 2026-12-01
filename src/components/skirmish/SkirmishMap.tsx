@@ -7,7 +7,7 @@ import type { GetSkirmishZoneMapQuery } from '@/__generated__/graphql';
 import type { HeatmapPoint } from '@/components/map/HeatmapLayer';
 import { ZoneHeatmap } from '@/components/ZoneHeatmap';
 import { ZoneOverviewMap } from '@/components/zone/ZoneOverviewMap';
-import { groupZonePoints, ZONE_MAP_POINTS } from '@/components/zone/zonePoints';
+import { ZONE_MAP_POINTS, groupZonePoints } from '@/components/zone/zonePoints';
 import type { ZoneLayerKey } from '@/components/zone/zonePoints';
 
 const SKIRMISH_ZONE_MAP = gql`

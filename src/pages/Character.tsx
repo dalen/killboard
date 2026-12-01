@@ -9,7 +9,7 @@ import { CharacterScenarioSummary } from '@/components/scenario/CharacterScenari
 import { ScenarioFilters } from '@/components/scenario/ScenarioFilters';
 import { CharacterArmory } from '@/components/character/CharacterArmory';
 import { CharacterLatestSkirmishes } from '@/components/character/CharacterLatestSkirmishes';
-import { useState, type ReactElement } from 'react';
+import { type ReactElement, useState } from 'react';
 import './Character.scss';
 
 export const Character = ({

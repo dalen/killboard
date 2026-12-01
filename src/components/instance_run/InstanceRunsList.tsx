@@ -12,10 +12,10 @@ import { getInstanceRunsFilters } from '@/components/instance_run/InstanceRunsFi
 import { QueryPagination } from '@/components/global/QueryPagination';
 import clsx from 'clsx';
 import { formatApiDuration } from '@/utils';
+import type { INSTANCE_RUN_FAMILIES } from '@/components/instance_run/instanceRunFamilies';
 import {
   getInstanceRunFamily,
   isLostValeComplete,
-  INSTANCE_RUN_FAMILIES,
 } from '@/components/instance_run/instanceRunFamilies';
 
 const INSTANCE_RUNS = gql`

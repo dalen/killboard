@@ -10,16 +10,16 @@ import type {
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { ZoneOverviewMap } from '@/components/zone/ZoneOverviewMap';
 import {
+  ZONE_MAP_POINTS,
   groupZonePoints,
   hasZonePoints,
   journalEntryPoints,
-  ZONE_MAP_POINTS,
 } from '@/components/zone/zonePoints';
 import type { ZoneJournalEntry } from '@/components/zone/zonePoints';
 import {
+  SERVICE_TITLES,
   creatureSpawnsInZone,
   hubNpcs,
-  SERVICE_TITLES,
 } from '@/components/zone/hubServices';
 
 const STORYLINE_ENTRY_ZONE_MAP = gql`

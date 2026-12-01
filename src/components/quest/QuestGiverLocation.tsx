@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Realm, type GetQuestInfoQuery } from '@/__generated__/graphql';
+import { type GetQuestInfoQuery, Realm } from '@/__generated__/graphql';
 import { MapFallback } from '@/components/MapFallback';
 import { MapPositions } from '@/components/MapPositions';
 import { isPlayerFacingZone } from '@/utils';

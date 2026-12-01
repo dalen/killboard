@@ -25,8 +25,34 @@
         "memberSyntaxSortOrder": ["none", "all", "multiple", "single"]
       }
     ],
-    "eslint/sort-keys": "off"
+    "eslint/sort-keys": "off",
+    "one-var": "off",
+    "curly": "off",
+    "capitalized-comments": "off",
+    "no-nested-ternary": "off",
+    "no-continue": "off",
+    "max-params": "off",
+    "init-declarations": "off",
+    "prefer-destructuring": "off",
+    "prefer-named-capture-group": "off",
+    "no-underscore-dangle": "off",
+    "no-await-in-loop": "off",
+    "typescript/consistent-type-definitions": ["warn", "type"],
+    "typescript/array-type": "off",
+    "typescript/no-unsafe-enum-assignment": "off",
+    "typescript/consistent-return": "off",
+    "unicorn/switch-case-braces": "off",
+    "unicorn/no-nested-ternary": "off",
+    "unicorn/numeric-separators-style": "off",
+    "unicorn/no-array-sort": "off",
+    "unicorn/no-array-reverse": "off",
+    "unicorn/prefer-global-this": "off",
+    "unicorn/max-nested-calls": "off",
+    "unicorn/catch-error-name": "off",
+    "unicorn/prefer-set-has": "off",
+    "oxc/no-map-spread": "off"
   },
+  "ignorePatterns": ["src/__generated__/**"],
   "env": {
     "builtin": true
   }
