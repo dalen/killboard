@@ -38,10 +38,15 @@ const createProvider = (
     id: Number(id),
     value,
   }));
-  const partRows = Object.entries(appearance.parts).map(([name, part]) => {
-    const source = stringRows.find((row) => row.value.toLowerCase() === name.toLowerCase());
-    return { ...part, sourceIndex: source?.id ?? -1 } as FigurePart;
-  });
+  const sourceIndexByFigurePart = new Map<string, number>();
+  for (const row of stringRows) {
+    const key = row.value.toLowerCase();
+    if (!sourceIndexByFigurePart.has(key)) sourceIndexByFigurePart.set(key, row.id);
+  }
+  const partRows = Object.entries(appearance.parts).map(([name, part]) => ({
+    ...part,
+    sourceIndex: sourceIndexByFigurePart.get(name.toLowerCase()) ?? -1,
+  } as FigurePart));
   const partsByName = new Map(Object.entries(appearance.parts).map(([name, part]) => [
     name.replace(/\.figpart$/i, "").toLowerCase(),
     part,

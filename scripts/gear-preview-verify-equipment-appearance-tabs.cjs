@@ -4,6 +4,7 @@ const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
 const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4195';
 const characterId = process.env.GEAR_PREVIEW_CHARACTER_ID ?? '645193';
+const route = process.env.GEAR_PREVIEW_URL ?? `${baseUrl}/character/${characterId}/gear-preview#gearpreview=animate=0`;
 const captures = path.join(os.tmpdir(), 'gear-preview-equipment-appearance');
 const fs = require('node:fs');
 fs.mkdirSync(captures, { recursive: true });
@@ -40,7 +41,7 @@ withGearPreviewBrowser(async (browser) => {
   page.on('request', (request) => { if (/figleaf-item-(?:appearance|switches|tint-sets|source-strings)\.json/.test(request.url())) dyeAssetRequests.push(request.url()); });
   page.on('response', (response) => { if (/figleaf-item-(?:appearance|switches|tint-sets|source-strings)\.json/.test(response.url())) dyeAssetResponses.push({ url: response.url(), status: response.status() }); });
 
-  await page.goto(`${baseUrl}/character/${characterId}/gear-preview#gearpreview=animate=0`, {
+  await page.goto(route, {
     waitUntil: 'domcontentloaded', timeout: 45000,
   });
   await page.locator('.gear-preview__scene-viewport [data-renderer="wartool"][data-renderer-model]')
@@ -76,6 +77,10 @@ withGearPreviewBrowser(async (browser) => {
 
   const items = profile.items.filter(({ item }) => item?.id);
   if (!items.length) throw new Error(`Character ${characterId} has no equipped items in the production API`);
+  const paperdollTabs = await page.locator('.gear-preview__paperdoll-tabs [role="tab"]').allTextContents();
+  if (!paperdollTabs.some((label) => label.trim() === 'Equipment') || !paperdollTabs.some((label) => label.trim() === 'Appearance')) {
+    throw new Error(`Production page is missing the new paperdoll tabs: ${JSON.stringify(paperdollTabs)}`);
+  }
   const looksPanel = page.getByRole('tabpanel', { name: 'Looks settings' });
   const desktopLayout = await page.evaluate(() => {
     const rect = (selector) => {
@@ -234,6 +239,8 @@ withGearPreviewBrowser(async (browser) => {
   }
 
   const result = {
+    route: page.url(),
+    paperdollTabs: paperdollTabs.map((label) => label.trim()),
     character: profile.name,
     equipmentCount: items.length,
     desktopLayout,
