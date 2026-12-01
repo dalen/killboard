@@ -7,7 +7,7 @@ import {
   type TalismanFragment,
 } from '@/__generated__/graphql';
 import { isPercentage } from '@/utils';
-import { itemNameClass, statMultiplier } from '@/itemUtils';
+import { itemFigureClass, itemNameClass, statMultiplier } from '@/itemUtils';
 import type { ReactElement, Ref } from 'react';
 import type { ItemListEntryFragment } from '@/__generated__/graphql';
 import { GoldPrice } from '@/components/GoldPrice';
@@ -48,6 +48,9 @@ export const CharacterItemPopup = ({
   item,
   talismans,
   itemsEquipped,
+  appliedDyeNames = [],
+  alternateAppearance,
+  appearanceOnly = false,
   popupClassName = 'popup',
   popupRef,
   popupPosition,
@@ -58,6 +61,9 @@ export const CharacterItemPopup = ({
   item: ItemListEntryFragment;
   talismans: TalismanFragment[];
   itemsEquipped: EquippedCharacterItemFragment[];
+  appliedDyeNames?: string[];
+  alternateAppearance?: { name: string } | null;
+  appearanceOnly?: boolean;
   popupClassName?: string;
   popupRef?: Ref<HTMLDivElement>;
   popupPosition?: { left: number; top: number; width: number; maxHeight: number };
@@ -88,6 +94,18 @@ export const CharacterItemPopup = ({
   const numEquipped = item.itemSet
     ? numEquippedInSet(item.itemSet, itemsEquipped)
     : 0;
+
+  if (appearanceOnly) {
+    return (
+      <div className={clsx(popupClassName, 'gear-preview__appearance-tooltip')}>
+        <strong>Appearance</strong>
+        <span className={`gear-preview__appearance-tooltip-icon item-figure ${itemFigureClass(item)}`}>
+          <img src={item.iconUrl} alt="" />
+        </span>
+        <span className={itemNameClass(item)}>{item.name}</span>
+      </div>
+    );
+  }
 
   return (
     <WarhammerScrollPane
@@ -178,6 +196,11 @@ export const CharacterItemPopup = ({
       {item.itemLevel > 0 && (
         <div className="is-size-7">Item Level {item.itemLevel}</div>
       )}
+      {appliedDyeNames.length > 0 && (
+        <div className="gear-preview__tooltip-dyes">
+          The item has been dyed {appliedDyeNames.join(' and ')}
+        </div>
+      )}
       {item.armor > 0 && item.type !== ItemType.Shield && (
         <div className="is-size-7 stats-text-highlight">{item.armor} Armor</div>
       )}
@@ -231,31 +254,6 @@ export const CharacterItemPopup = ({
       {item.talismanSlots > talismans.length && (
         <div className="is-size-7">Empty Talisman Slot</div>
       )}
-      {item.itemSet && (
-        <div className="is-size-7 mb-3 item-text-set-bonus-enabled">
-          {item.itemSet.name}
-          {item.itemSet.bonuses.map((bonus) => (
-            <div
-              key={bonus.itemsRequired}
-              className={clsx('ml-2', {
-                'item-text-set-bonus-disabled':
-                  numEquipped < bonus.itemsRequired,
-                'item-text-set-bonus-enabled':
-                  numEquipped >= bonus.itemsRequired,
-              })}
-            >
-              ({bonus.itemsRequired} piece bonus):{' '}
-              {bonus.bonus.__typename === 'Ability' && bonus.bonus.description}
-              {bonus.bonus.__typename === 'ItemStat' &&
-                `+ ${
-                  bonus.bonus.value * statMultiplier(bonus.bonus.stat)
-                } ${isPercentage(bonus.bonus.stat)} ${t(
-                  `enums:stat.${bonus.bonus.stat}`,
-                )}`}
-            </div>
-          ))}
-        </div>
-      )}
       {item.buffs.length > 0 &&
         item.buffs.map((buff) => (
           <div key={buff.id} className="is-size-7 item-text-buff">
@@ -284,6 +282,31 @@ export const CharacterItemPopup = ({
               </span>
             );
           })}
+        </div>
+      )}
+      {alternateAppearance && (
+        <div className="gear-preview__tooltip-appearance-applied">
+          <div>Alternate appearance applied</div>
+          <div>{alternateAppearance.name}</div>
+        </div>
+      )}
+      {item.itemSet && (
+        <div className="is-size-7 mb-3 item-text-set-bonus-enabled">
+          {item.itemSet.name}
+          {item.itemSet.bonuses.map((bonus) => (
+            <div
+              key={bonus.itemsRequired}
+              className={clsx('ml-2', {
+                'item-text-set-bonus-disabled': numEquipped < bonus.itemsRequired,
+                'item-text-set-bonus-enabled': numEquipped >= bonus.itemsRequired,
+              })}
+            >
+              ({bonus.itemsRequired} piece bonus):{' '}
+              {bonus.bonus.__typename === 'Ability' && bonus.bonus.description}
+              {bonus.bonus.__typename === 'ItemStat' &&
+                `+ ${bonus.bonus.value * statMultiplier(bonus.bonus.stat)} ${isPercentage(bonus.bonus.stat)} ${t(`enums:stat.${bonus.bonus.stat}`)}`}
+            </div>
+          ))}
         </div>
       )}
     </WarhammerScrollPane>

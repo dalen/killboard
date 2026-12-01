@@ -1073,3 +1073,183 @@
   .gear-preview__same-look-list { max-height: calc(90vh - 9rem); }
   .gear-preview__same-look-list li { grid-template-columns: 1fr; gap: 0.25rem; }
 }
+
+/* Desktop character-window refinement and Equipment / Appearance mode. */
+@media screen and (min-width: 1301px) {
+  .gear-preview,
+  .gear-preview--dyes,
+  .gear-preview--panel-closed {
+    grid-template-columns: minmax(285px, 300px) minmax(0, 1fr) minmax(315px, 335px);
+    max-width: none;
+    gap: 0.4rem;
+  }
+
+  .gear-preview__room-layout {
+    grid-template-columns: 74px minmax(0, 640px) 78px;
+    justify-content: center;
+    gap: 0.2rem;
+  }
+
+  .gear-preview__stage {
+    width: 100%;
+    height: min(690px, calc(100dvh - 320px));
+    min-height: 560px;
+  }
+}
+
+.gear-preview__dresser,
+.gear-preview__looks-panel,
+.gear-preview__dye-panel {
+  background: linear-gradient(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.14)),
+    #181715 url('/gear-preview/ui/warhammer-window-fill.png') repeat;
+  background-size: auto, 78px 25px;
+  box-shadow: none;
+}
+
+.gear-preview__dresser > header,
+.gear-preview__looks-panel > header,
+.gear-preview__dye-panel > header {
+  box-sizing: border-box;
+  min-height: 34px;
+  margin: -0.38rem -0.38rem 0.45rem;
+  padding: 0.32rem 0.45rem;
+  border: 0;
+  border-bottom: 1px solid #514735;
+  background-color: #161512;
+  background-image: url('/gear-preview/ui/warhammer-section-rule.png');
+  background-position: left bottom;
+  background-repeat: repeat-x;
+  background-size: auto 25px;
+  color: #e5d8b7;
+}
+
+.gear-preview__dresser > header strong,
+.gear-preview__looks-panel > header strong,
+.gear-preview__dye-panel > header strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+.gear-preview__room-layout { gap: 0.2rem; }
+.gear-preview__slots--left,
+.gear-preview__slots--right { gap: 0.08rem; }
+.gear-preview__slots--bottom { margin-top: 0.2rem; }
+
+.gear-preview__paperdoll-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  min-height: 29px;
+  margin: 0.12rem auto 0;
+  border-top: 1px solid #554731;
+}
+
+.gear-preview__paperdoll-tabs button {
+  min-width: 102px;
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #c0b393;
+  background: transparent;
+  font: 0.74rem 'Age of Reckoning UI', Arial, sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gear-preview__paperdoll-tabs button:hover,
+.gear-preview__paperdoll-tabs button.is-active {
+  border-bottom-color: #c6a259;
+  color: #eee0b7;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.gear-preview__slot.is-appearance-muted { opacity: 0.42; filter: grayscale(0.72); }
+.gear-preview__slot.is-appearance-muted .gear-preview__slot-icon { border-color: rgba(155, 155, 155, 0.46); }
+
+.gear-preview__tooltip-dyes {
+  color: #ffff00;
+  font-size: 0.84em;
+  line-height: 1.18;
+}
+
+.gear-preview__tooltip-appearance-applied {
+  margin-top: 0.16rem;
+  color: #fff;
+  line-height: 1.18;
+}
+
+.gear-preview__tooltip-appearance-applied > div + div {
+  padding-left: 20px;
+  color: #b0c4de;
+}
+
+.gear-preview__appearance-tooltip {
+  display: grid;
+  grid-template-columns: 42px minmax(130px, 1fr);
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 24px));
+  min-width: 220px;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #83765e;
+  color: #b0c4de;
+  background: rgba(14, 14, 14, 0.98);
+  box-shadow: 0 2px 10px #000b;
+  font: 0.82rem 'Age of Reckoning UI', Arial, sans-serif;
+}
+
+.gear-preview__appearance-tooltip > strong { grid-column: 1 / -1; font-weight: 400; }
+.gear-preview__appearance-tooltip-icon { grid-row: span 1; display: block; width: 40px; height: 40px; }
+.gear-preview__appearance-tooltip-icon img { width: 100%; height: 100%; object-fit: contain; }
+.gear-preview__appearance-tooltip > span:last-child { overflow-wrap: anywhere; }
+
+.gear-preview .button:not(.is-ghost):not(.is-text):not(.is-static) {
+  --warhammer-button-height: 27px;
+  height: 27px;
+  min-height: 27px;
+  min-width: 68px;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid #655943 !important;
+  border-image: none !important;
+  border-radius: 1px !important;
+  color: #d8cdb1 !important;
+  background: #211f1b !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  font: 0.64rem 'Age of Reckoning UI', Arial, sans-serif;
+}
+
+.gear-preview .button:not(.is-ghost):not(.is-text):not(.is-static):hover:not(:disabled) {
+  border-color: #95805c !important;
+  color: #f0dfb1 !important;
+  background: #2a2721 !important;
+}
+
+.gear-preview__window-actions { gap: 0.18rem; }
+.gear-preview__window-actions .button { min-width: 56px; font-size: 0.58rem; }
+.gear-preview__dresser-fields > .button,
+.gear-preview__view-controls .button { justify-self: start; }
+.gear-preview__dyes-note,
+.gear-preview__looks-note:not([role='status']) { display: none; }
+.gear-preview__dye-panel .gear-preview__dye-apply-all,
+.gear-preview__dye-panel .gear-preview__dye-reset {
+  min-height: 27px;
+  height: auto;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid #655943;
+  color: #d8cdb1;
+  background: #211f1b;
+  background-image: none;
+  box-shadow: none;
+  font: 0.62rem 'Age of Reckoning UI', Arial, sans-serif;
+}
+.gear-preview__dye-panel .gear-preview__dye-apply-all:disabled {
+  color: #858178;
+  border-color: #45423b;
+  background: #1b1a18;
+}
+.gear-preview__set-cycle-buttons { display: none; }
+.gear-preview__set-cycle-control { grid-template-columns: minmax(0, 1fr); }
+
+@media screen and (max-width: 1300px) {
+  .gear-preview__paperdoll-tabs { margin-top: 0.12rem; }
+  .gear-preview__stage { height: min(690px, calc(100dvh - 320px)); }
+}
