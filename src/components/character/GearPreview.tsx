@@ -1175,8 +1175,15 @@ export const GearPreview = ({ id }: { id: number }) => {
     const next: Record<string, GearItem> = {};
     for (const slot of previewSlots) {
       const itemId = initialHash.get(`item_${slot}`);
+      if (itemId === '0') {
+        next[slot] = {
+          id: '0', name: 'Empty', iconUrl: emptySlotIcon(slot), rarity: '', description: '',
+          modelId: null, slot, careerRestriction: [], raceRestriction: [],
+        };
+        continue;
+      }
       const item = restoredItems.data.items.nodes.find((candidate) => candidate.id === itemId);
-      if (item && isGearItemCompatible(item, slot, previewCareer, lookRace, lookBody, figures, heldModels)) next[slot] = item;
+      if (item && isGearItemCompatible(item, slot, previewCareer, lookRace, lookBody, figures, heldModels, true)) next[slot] = item;
     }
     setOverrides(next);
     const appearances: Record<string, GearItem> = {};

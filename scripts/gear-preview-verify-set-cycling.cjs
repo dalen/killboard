@@ -12,12 +12,14 @@ const waitForSelectedValue = async (page, selector, value) => page.waitForFuncti
 );
 const waitForSetLoad = async (page, previousStatus) => page.waitForFunction(
   (previous) => {
-    const status = document.querySelector('.gear-preview__dresser-fields small[role="status"]');
+    const statuses = [...document.querySelectorAll('.gear-preview__dresser-fields small[role="status"]')];
+    const status = statuses.at(-1);
     return Boolean(status && status.textContent !== previous && status.textContent.startsWith('Loaded '));
   },
   previousStatus,
   { timeout: 60000 },
 );
+const readSetStatus = async (page) => page.locator('.gear-preview__dresser-fields small[role="status"]').last().textContent().catch(() => '');
 const rotateHalfTurn = async (page) => {
   const canvas = page.locator('.gear-preview__scene-viewport canvas');
   const box = await canvas.boundingBox();
@@ -29,6 +31,13 @@ const rotateHalfTurn = async (page) => {
   await page.mouse.move(x + box.height / 2, y, { steps: 18 });
   await page.mouse.up();
   await page.waitForTimeout(700);
+};
+const capturePair = async (page, label) => {
+  const prefix = `C:/Users/Trevor/AppData/Local/Temp/gear-preview-set-cycle-${label}`;
+  await page.locator('.gear-preview__stage').screenshot({ path: `${prefix}-front.png` });
+  await rotateHalfTurn(page);
+  await page.locator('.gear-preview__stage').screenshot({ path: `${prefix}-back.png` });
+  await rotateHalfTurn(page);
 };
 
 withGearPreviewBrowser(async (browser) => {
@@ -43,6 +52,8 @@ withGearPreviewBrowser(async (browser) => {
   if (activeRenderer !== renderer) throw new Error(`Expected active WarTool renderer, got ${activeRenderer ?? 'unmounted renderer'}`);
   await page.locator('.gear-preview__scene-viewport canvas').waitFor({ state: 'visible', timeout: 60000 });
   await page.locator('#gear-career').selectOption('KNIGHT_OF_THE_BLAZING_SUN');
+  await page.waitForFunction(() => [...document.querySelectorAll('[role="status"]')]
+    .some((status) => status.textContent?.startsWith('Loaded the compatible Sovereign armour and Besieger weapon configuration.')), undefined, { timeout: 60000 });
 
   const armor = page.locator('#gear-armor-set-choice');
   await page.waitForFunction(() => {
@@ -53,14 +64,20 @@ withGearPreviewBrowser(async (browser) => {
   let armorBefore = await armor.inputValue();
   if (!armorBefore) {
     armorBefore = armorOptions[0]?.value ?? '';
-    const previousStatus = await page.locator('.gear-preview__dresser-fields small[role="status"]').textContent().catch(() => '');
-    if (armorBefore) await armor.selectOption(armorBefore);
+  }
+  const initialArmorStatus = await readSetStatus(page);
+  if (!armorBefore) {
+    await armor.selectOption(armorOptions[0]?.value ?? '');
+    armorBefore = await armor.inputValue();
     await waitForSelectedValue(page, '#gear-armor-set-choice', armorBefore);
-    await waitForSetLoad(page, previousStatus);
+    await waitForSetLoad(page, initialArmorStatus);
   }
   await page.waitForTimeout(350);
   const armorSlotsBefore = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
-  const armorStatusBeforeNext = await page.locator('.gear-preview__dresser-fields small[role="status"]').textContent();
+  if (!armorSlotsBefore.some((slot) => slot?.startsWith('Body: ') && !slot.includes('Empty.'))) {
+    throw new Error('Initial armour set ' + armorBefore + ' did not hydrate before cycling: ' + JSON.stringify(armorSlotsBefore));
+  }
+  const armorStatusBeforeNext = await readSetStatus(page);
   await page.locator('#gear-armor-set-next').click();
   await page.waitForFunction((previous) => document.querySelector('#gear-armor-set-choice')?.value !== previous, armorBefore, { timeout: 60000 });
   const armorNext = await armor.inputValue();
@@ -68,17 +85,32 @@ withGearPreviewBrowser(async (browser) => {
   await waitForSetLoad(page, armorStatusBeforeNext);
   await page.waitForTimeout(1800);
   const armorSlotsNext = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
-  await page.locator('.gear-preview__stage').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-set-cycle-wartool-armor-next-front.png' });
-  await rotateHalfTurn(page);
-  await page.locator('.gear-preview__stage').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-set-cycle-wartool-armor-next-rear.png' });
-  await rotateHalfTurn(page);
-  const armorStatusBeforePrevious = await page.locator('.gear-preview__dresser-fields small[role="status"]').textContent();
+  await capturePair(page, 'armored-front-cycle');
+  const armorShareUrl = page.url();
+  const armorStatusBeforePrevious = await readSetStatus(page);
   await page.locator('#gear-armor-set-previous').click();
   await waitForSelectedValue(page, '#gear-armor-set-choice', armorBefore);
   await waitForSetLoad(page, armorStatusBeforePrevious);
   const armorPrevious = await armor.inputValue();
   await page.waitForTimeout(1800);
-  await page.locator('.gear-preview__stage').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-set-cycle-wartool-armor-previous-front.png' });
+  await capturePair(page, 'armored-returned');
+  await page.goto(armorShareUrl, { waitUntil: 'domcontentloaded' });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.locator('.gear-preview__scene-viewport [data-renderer="wartool"][data-renderer-model]').waitFor({ state: 'visible', timeout: 60000 });
+  await page.waitForFunction(() => [...document.querySelectorAll('.gear-preview__slot-select')]
+    .some((button) => button.getAttribute('aria-label')?.startsWith('Body: Corslet of the Braggart.')), undefined, { timeout: 60000 });
+  const armorSlotsRestored = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
+  const normalizedShareState = (value) => [...new URL(value).hash.slice('#gearpreview='.length).split('&')].sort().join('&');
+  const expectedArmorSlots = armorSlotsNext.slice(1, 8);
+  const restoredArmorSlots = armorSlotsRestored.slice(1, 8);
+  const armorShareStateRestored = JSON.stringify(restoredArmorSlots) === JSON.stringify(expectedArmorSlots)
+    && normalizedShareState(page.url()) === normalizedShareState(armorShareUrl);
+  if (!armorShareStateRestored) throw new Error(JSON.stringify({ message: 'Braggart equipment slot state did not survive shared-link reload', shareHashMatches: normalizedShareState(page.url()) === normalizedShareState(armorShareUrl), slotDifferences: expectedArmorSlots.map((expected, index) => ({ expected, restored: restoredArmorSlots[index] })).filter(({ expected, restored }) => expected !== restored) }));
+  await page.waitForTimeout(1800);
+  await page.getByRole('button', { name: 'Clear equipment', exact: true }).click();
+  await page.waitForFunction(() => [...document.querySelectorAll('.gear-preview__slot-select')].every((button) => button.getAttribute('aria-label')?.includes(': Empty.')), undefined, { timeout: 30000 });
+  await page.waitForTimeout(1800);
+  await capturePair(page, 'unarmored-base');
 
   const weapon = page.locator('#gear-weapon-set-choice');
   await page.waitForFunction(() => {
@@ -89,14 +121,14 @@ withGearPreviewBrowser(async (browser) => {
   if (!weaponBefore) {
     const firstWeaponOption = await weapon.locator('option').evaluateAll((options) => options.find((option) => option.value)?.value ?? '');
     weaponBefore = firstWeaponOption;
-    const previousStatus = await page.locator('.gear-preview__dresser-fields small[role="status"]').textContent().catch(() => '');
-    if (weaponBefore) await weapon.selectOption(weaponBefore);
-    await waitForSelectedValue(page, '#gear-weapon-set-choice', weaponBefore);
-    await waitForSetLoad(page, previousStatus);
   }
+  const initialWeaponStatus = await readSetStatus(page);
+  await weapon.selectOption(weaponBefore);
+  await waitForSelectedValue(page, '#gear-weapon-set-choice', weaponBefore);
+  await waitForSetLoad(page, initialWeaponStatus);
   await page.waitForTimeout(350);
   const weaponSlotsBefore = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
-  const weaponStatusBeforeNext = await page.locator('.gear-preview__dresser-fields small[role="status"]').textContent();
+  const weaponStatusBeforeNext = await readSetStatus(page);
   await page.locator('#gear-weapon-set-next').click();
   await page.waitForFunction((previous) => document.querySelector('#gear-weapon-set-choice')?.value !== previous, weaponBefore, { timeout: 60000 });
   const weaponNext = await weapon.inputValue();
@@ -104,21 +136,18 @@ withGearPreviewBrowser(async (browser) => {
   await waitForSetLoad(page, weaponStatusBeforeNext);
   await page.waitForTimeout(1800);
   const weaponSlotsNext = await page.locator('.gear-preview__slot-select').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
-  await page.locator('.gear-preview__stage').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-set-cycle-wartool-weapon-next-front.png' });
-  await rotateHalfTurn(page);
-  await page.locator('.gear-preview__stage').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-set-cycle-wartool-weapon-next-rear.png' });
-  await rotateHalfTurn(page);
-  const weaponStatusBeforePrevious = await page.locator('.gear-preview__dresser-fields small[role="status"]').textContent();
+  await capturePair(page, 'weapon-set-armored');
+  const weaponStatusBeforePrevious = await readSetStatus(page);
   await page.locator('#gear-weapon-set-previous').click();
   await waitForSelectedValue(page, '#gear-weapon-set-choice', weaponBefore);
   await waitForSetLoad(page, weaponStatusBeforePrevious);
   const weaponPrevious = await weapon.inputValue();
   await page.waitForTimeout(1800);
-  await page.locator('.gear-preview__stage').screenshot({ path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-set-cycle-wartool-weapon-previous-front.png' });
+  await capturePair(page, 'weapon-set-returned');
 
   const result = {
     renderer: activeRenderer, career: await page.locator('#gear-career').inputValue(), armorOptions: armorOptions.length,
-    armorBefore, armorBeforeLabel: armorOptions.find((option) => option.value === armorBefore)?.label, armorSlotsBefore, armorNext, armorNextLabel: armorOptions.find((option) => option.value === armorNext)?.label, armorSlotsNext, armorPrevious, armorSelectionChangesSlots: JSON.stringify(armorSlotsBefore) !== JSON.stringify(armorSlotsNext),
+    armorBefore, armorBeforeLabel: armorOptions.find((option) => option.value === armorBefore)?.label, armorSlotsBefore, armorNext, armorNextLabel: armorOptions.find((option) => option.value === armorNext)?.label, armorSlotsNext, armorSlotsRestored, armorShareStateRestored, armorPrevious, armorSelectionChangesSlots: JSON.stringify(armorSlotsBefore) !== JSON.stringify(armorSlotsNext),
     weaponOptions: await weapon.locator('option').count() - 1, weaponBefore, weaponNext, weaponPrevious,
     weaponSelectionChangesSlots: JSON.stringify(weaponSlotsBefore) !== JSON.stringify(weaponSlotsNext), pageErrors, missingEquipmentModels,
   };

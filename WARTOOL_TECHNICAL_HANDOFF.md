@@ -1,5 +1,13 @@
 # Wartool character preview technical handoff
 
+## Permanent Gear Preview browser verification
+
+Match verification to the change's scope and risk. For simple filters, selectors, buttons, state persistence, sorting, navigation, exports and minor fixes, run a focused headless browser check for expected behavior and errors. Screenshots are optional unless they help demonstrate the behavior. Significant layout changes need relevant captures and desktop/tablet/mobile checks as applicable.
+
+Reuse `scripts/gear-preview-browser.cjs` and its cached Playwright module at `C:/Users/Trevor/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright-core`. The verified Chromium executable is `C:/Users/Trevor/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe`, launched headless with `--enable-gpu` and `--use-gl=angle`. Prefer hardware WebGL when relevant, use 1440×900 by default, disable animation for static captures, keep one browser instance, bound runs to 120 seconds, and close it in `finally`. Confirm and reuse the existing local Vite port, commonly 4176 or 4192. Never control the user's desktop browser or reinstall this tooling for routine work.
+
+When changing rendering, geometry, textures, equipment appearance, hairstyles, dyes, skin colour, tattoos or other model appearance, capture four current, clearly labeled images per character/configuration: armored front/back and unarmored front/back. The unarmored state is the normal base model with default underwear and appearance, without equipped armor. Keep character, career, gender, appearance, camera, lighting and zoom consistent; wait for model/texture loading and frame head to toe. Display the four views when requesting visual approval. Helmet changes additionally need equipped and removed front/back captures with remaining equipment unchanged. Do not generate appearance screenshots for unrelated functionality or repeat unrelated completed checks. Reuse the listed `scripts/gear-preview-verify-*.cjs` checks and `gear-preview-browser.cjs`; extend them only when the current acceptance case needs it. For WebGL pixel-readback issues use browser-composited screenshots.
+
 Updated: 2026-11-29
 
 ## Scope and audit status

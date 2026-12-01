@@ -12,6 +12,9 @@
 - Never commit browser authentication state to the repository.
 - If authentication blocks one task, continue other independent tasks where practical. Treat authentication as a project-wide blocker only when it prevents all remaining work.
 - Known working headless Playwright setup for this Windows checkout (verified 2026-11-27): from a `.cjs` script, load `chromium` with `require('C:/Users/Trevor/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright-core')`; launch with `headless: true`, `executablePath: 'C:/Users/Trevor/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe'`, and `args: ['--enable-gpu', '--use-gl=angle']`. Reuse this exact setup instead of importing `playwright` from the project or searching other package directories. If the recorded path is no longer present, inspect recent successful Killboard scripts for the updated path before changing the setup.
+- Match verification to change scope and risk. For routine filters, dropdowns, buttons, persistence, sorting, navigation, exports and minor fixes, use focused headless browser checks of expected behavior and errors. Screenshots are optional unless they demonstrate the behavior. Significant layout/UI changes need relevant screenshots and desktop/tablet/mobile checks where applicable.
+- Reuse `scripts/gear-preview-browser.cjs`, cached `playwright-core` and the Chromium executable above. Use a 1440×900 default viewport, hardware WebGL when relevant, animation disabled for deterministic static captures, one browser instance, a 120-second maximum run and `finally` cleanup. Confirm and reuse the current local preview server. Do not reinstall browser tooling or use the personal desktop browser.
+- When changing character rendering, geometry, textures, equipment appearance, hairstyles, dyes, skin, tattoos or other model appearance, capture four current views per character/configuration: armored front/back and unarmored front/back. Keep character, career, gender and appearance identical, wait for assets to load, use consistent camera/lighting/zoom, and frame head to toe. Clearly label and display these views when requesting visual approval. Helmet changes additionally need equipped and removed front/back views with other equipment unchanged. Do not generate appearance screenshots for unrelated functional changes or repeat unrelated completed checks.
 
 ## Player-facing feature review
 
@@ -33,6 +36,15 @@
 - Verify the rendered route and populated behavior; a passing build alone does not establish that a UI change works.
 - Include phone and tablet viewport checks in the implementation task for responsive UI work.
 - Follow the user's standing release authorization for routine small batches. A current instruction that explicitly withholds deployment authorization, a material scope change, or a safety blocker takes precedence.
+
+## Gear Preview incremental releases
+
+- Treat each fully verified numbered requirement as its own release milestone. When one requirement has independently verified substantial slices, prepare a bounded candidate for approval without counting the row complete until all its acceptance criteria pass.
+- Before presenting a candidate, run focused automated and headless-browser checks and verify prior completed behavior relevant to the change. Keep unrelated work, experimental candidates, and other projects' files out of its release scope.
+- The owner has standing authorization for routine verified work within the existing Gear Preview workload, including functional improvements, fixes, equipment selection/cycling, persistence/share links, filters/search/navigation, galleries/discovery, exports/downloads, routine UI improvements, tests and documentation. Once such a bounded change passes its release checks, commit and push it, merge it into Dalen's `main`, synchronize Emissaryx's GitHub `main`, and verify both repository tips, deployment success and production behavior. No per-release approval is needed for this authorized scope.
+- Explicit owner approval is still required for major UI redesigns/layout concepts, significant renderer-pipeline or character-appearance changes, destructive/irreversible actions, work outside the numbered workload, and the separately preserved NPC loading candidate.
+- Do not accumulate completed milestones behind unrelated unfinished work. Synchronize to the latest verified shared `main` at safe release boundaries. Preserve all approved functionality and unreleased candidates.
+- After each verification or release boundary, update the Development Command Center, workload, regression record, handoff and verified completion count. Keep `Verified and Complete` status separate from implemented, awaiting approval, released and externally blocked states.
 
 ## Automated testing and upstream baseline
 
