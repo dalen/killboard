@@ -1,4 +1,16 @@
-# Killboard Core checkpoint — 2026-11-30
+# Killboard Core checkpoint — 2026-12-01
+
+## Permanent release procedure — effective 2026-12-01
+
+Dalen's upstream [commit `84a6f6f`](https://github.com/dalen/killboard/commit/84a6f6f2876c7233832d91bd9ac09e1229c18e4a) changes repository policy: all development changes go through pull requests against Dalen `main`. This is recorded here as DEV-02 handoff policy; do not modify Dalen's upstream instructions to preserve a conflicting local procedure.
+
+1. At a safe development boundary, fetch and compare with current Dalen `main`; preserve upstream code, generated types and repository instructions. Keep each task on a separate `codex/` development branch.
+2. Complete appropriate automated tests, headless browser checks and formatting/lint checks for the exact candidate. Follow current upstream tooling, including Oxfmt. Keep informational/non-blocking CI and deployment checks non-blocking; never bypass a required check, review or branch rule.
+3. Push the development branch to the Emissaryx fork and open a PR against Dalen `main`. Confirm all required CI checks pass. Do not commit or push directly to Dalen `main`, rewrite its history, overwrite upstream changes, or bypass review.
+4. Merge once all required CI checks and repository-required reviews/branch protections pass, under the standing release authorization. Do not add a separate personal-approval gate unless Dalen or repository policy explicitly requires his review. Never bypass a required check or review. After merge, synchronize Emissaryx `main` from Dalen `main`, verify deployment and affected production behavior, then notify DEV-01.
+5. Preserve completed functionality and unrelated in-progress work through each branch/PR boundary. A branch push is not a production release; record merge, deployment and production verification as separate states.
+
+This procedure does not change standing authorization for routine development or release preparation. Dalen's repository protection and merge requirements take precedence. Keep informational/non-blocking CI and deployment signals non-blocking; required CI failures and required reviews still gate merge. The previous DEV-02 branch `codex/dev02-global-search` and local checkpoint commit remain preserved; this policy note is being prepared on a fresh branch based on current Dalen `main` `425081daf4349a4063cb27730de96c408b4fe427`.
 
 ## Current DEV-02 goal checkpoint — 2026-11-30
 
