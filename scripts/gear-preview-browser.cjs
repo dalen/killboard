@@ -1,11 +1,17 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { chromium } = require('C:/Users/Trevor/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright-core');
+const {
+  chromium,
+} = require('C:/Users/Trevor/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright-core');
 
-const lockPaths = [path.join(os.tmpdir(), 'emissaryx-gear-preview-browser.lock')];
-const chromePath = 'C:/Users/Trevor/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
-const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+const lockPaths = [
+  path.join(os.tmpdir(), 'emissaryx-gear-preview-browser.lock'),
+];
+const chromePath =
+  'C:/Users/Trevor/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
+const wait = (milliseconds) =>
+  new Promise((resolve) => setTimeout(resolve, milliseconds));
 const maxBrowserRunMs = 120_000;
 
 async function acquireLock() {
@@ -13,7 +19,10 @@ async function acquireLock() {
     for (const lockPath of lockPaths) {
       try {
         const descriptor = fs.openSync(lockPath, 'wx');
-        fs.writeFileSync(descriptor, JSON.stringify({ pid: process.pid, started: Date.now() }));
+        fs.writeFileSync(
+          descriptor,
+          JSON.stringify({ pid: process.pid, started: Date.now() }),
+        );
         fs.closeSync(descriptor);
         return lockPath;
       } catch (error) {
@@ -21,10 +30,15 @@ async function acquireLock() {
         try {
           const { pid } = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
           if (Number.isInteger(pid)) process.kill(pid, 0);
-          else if (Date.now() - fs.statSync(lockPath).mtimeMs > 60_000) fs.unlinkSync(lockPath);
+          else if (Date.now() - fs.statSync(lockPath).mtimeMs > 60_000)
+            fs.unlinkSync(lockPath);
         } catch (lockError) {
           if (lockError.code === 'EPERM') continue;
-          try { fs.unlinkSync(lockPath); } catch { /* Another waiting run may have already removed it. */ }
+          try {
+            fs.unlinkSync(lockPath);
+          } catch {
+            /* Another waiting run may have already removed it. */
+          }
         }
       }
     }
@@ -46,7 +60,13 @@ async function withGearPreviewBrowser(run) {
       timeout: 20_000,
     });
     const timedRun = new Promise((_, reject) => {
-      runTimeout = setTimeout(() => reject(new Error(`Gear Preview browser run exceeded ${maxBrowserRunMs}ms`)), maxBrowserRunMs);
+      runTimeout = setTimeout(
+        () =>
+          reject(
+            new Error(`Gear Preview browser run exceeded ${maxBrowserRunMs}ms`),
+          ),
+        maxBrowserRunMs,
+      );
     });
     return await Promise.race([run(browser), timedRun]);
   } finally {
@@ -55,7 +75,9 @@ async function withGearPreviewBrowser(run) {
     try {
       const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
       if (lock.pid === process.pid) fs.unlinkSync(lockPath);
-    } catch { /* A failed launch should not leave a persistent lock behind. */ }
+    } catch {
+      /* A failed launch should not leave a persistent lock behind. */
+    }
   }
 }
 

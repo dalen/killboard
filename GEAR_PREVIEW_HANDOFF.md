@@ -47,6 +47,7 @@ A bounded completeness audit was started and stopped at owner direction. Local C
 Next sequence: complete the bounded source-data closure and restore only exact authoritative records; verify male Dwarf light/medium/dark with identical front/rear settings; then return to Choppa ORM Tattoo1. Choppa remains unresolved: selected FigurePart 5917 and diffuse atlases 0/1 are reported, but warpaint is not clearly visible. Compare its composition/application only with approved Slayer DWM and Marauder CWM paths, then capture armored+warpaint, unarmored+warpaint, unarmored+None front/rear with extracted WarTool.
 
 Workload remains 35/65 (53.8%), requirement #30 In Development. Preserve all current changes/assets/captures. No renderer edits beyond the already recorded work, reset, clean, revert, commit, push, deploy, renderer consolidation or legacy removal is authorized.
+
 ## Replacement DEV-03 recovery — 2026-11-30
 
 Stop at the active #30 regression; no fix has been isolated or applied. Extracted Wartool renders a correct bare male KotBS before and after gear removal, and set 4104 appears correct. Set 6009 renders bare torso/underwear with skin-coloured shoulder/sleeve-like shapes while the selector reports its three expected pieces. It occurs both on direct selection and after cycling, so stale geometry left only by cycling is not established. The corresponding model GLBs return 200 and no page exceptions occurred. Legacy's matched 6009 render is visually correct. See `GEAR_PREVIEW_REGRESSIONS.md` and `.codex/recovery/GEAR_PREVIEW_RECOVERY_CHECKPOINT.md` for captures and exact source/diff inventory.
@@ -80,6 +81,7 @@ This repository copy is the committed technical continuity source; `C:\EmissaryD
 Authoritative checklist: `GEAR_PREVIEW_WORKLOAD.md`; #4 remains In Development. The extracted Wartool material shader now includes the existing Killboard specular sRGB decode, verified by same-profile before/after hardware-WebGL renders and a matched extracted-Wartool/ScryTome City-Watch front/rear comparison. The conversion changes rendered output without shader/runtime errors; the broader material gap remains because ScryTome appears brighter/more metallic and screenshot framing does not isolate a safe light adjustment. Preserve all local edits and prior Knight, CMM, decal and hair corrections. Resume with one source-backed material-channel comparison, not a global lighting/camera change. Recovery evidence: `.codex/recovery/GEAR_PREVIEW_RECOVERY_CHECKPOINT.md` and workload row #4. This is local development only; no production deployment, commit or push.
 
 ## Active milestone / exact next action
+
 ## Current priority regression — 2026-11-29
 
 Matched legacy and extracted Wartool hardware-WebGL verification passes hair selection, City-Watch helm hide/show/remove, Sovereign Show Plain Helm, and restoration/shared-state refresh. FigurePart 7260 `hat_pirate_22_01` request mask 8 is now verified end to end through the normal selector: Hair 1 remains selected, is suppressed while equipped, and its body-specific GLB returns visible after removal; front/back captures and runtime mesh/material evidence are in `GEAR_PREVIEW_REGRESSIONS.md`. The separate City-Watch mask-4 leak remains: `helm_hvy_02_b` covers location19 while Hair1 is location23, and the authorized per-style `base_hair_e_01__helm.glb` is unavailable (403). Do not substitute generic helm hair or repeat asset research absent changed evidence. Keep this separate visual-parity case open and move to the next actionable workload item.
@@ -253,10 +255,7 @@ Run from an isolated Gear Preview worktree/process. Each implementation subagent
 - Initial checkpoint context: the other worktree owns the local `codex/gear-preview` branch; it remains untouched. This worktree remains detached; push subsequent commits with an explicit origin refspec and never move the other worktree branch pointer.
 - User design preference: compact Warhammer character equipment window; clickable paper doll and native Armory tooltip; controlled close zoom; primary/secondary dye behavior per game. **Keep golden backdrop and stone platform the permanent default**, with manual optional environments only.
 
-
-
 Checkpoint note (2026-11-27): documentation checkpoint `6852417` is pushed to `origin/codex/gear-preview`; another worktree owns the local `codex/gear-preview` branch. Preserve that worktree; push with an explicit origin refspec and do not move its branch pointer. Current uncommitted catalogue, Wartool loadout, weapon pose, and verification changes belong to this Gear Preview worktree only.
-
 
 ## Independent ChatGPT catalogue review (read-only, 2026-11-27)
 
@@ -279,7 +278,6 @@ Checkpoint note (2026-11-27): documentation checkpoint `6852417` is pushed to `o
 - Selectively integrated, without merging the review branch, commits `056c184313efb65ac24ef366c5ba155db9a3476f`, `3f1661463aad7c22324af70467952978fba9bbc7`, and `853a7f7f80df9fc66892f347410401433eb1181d`: reusable pose/stow policy, GearPreview ranged-held/stowed wiring, and synthetic cases. Local adaptation lives in `gearPreviewWeaponPose.ts`; career weapon eligibility additionally adapts Wartool `cast/castLoadouts.ts` into `gearPreviewWeaponLoadouts.ts` using Killboard item enums.
 - Source reference: `C:\Users\Trevor\Documents\Codex\wartool2-tome-subtype-filter\wartool2\src\admin\preview\cast\castLoadouts.ts`. Career skill flags determine allowed item types and hand combinations; name-family matching is only a preference among eligible items. Shadow Warrior rendered check: `hw` sword melee -> `ar` archery; bow changes from back-stowed to drawn while equipment slot records remain unchanged. Unit cases: 18 pass. `npx tsc --noEmit` passed. Overall remains 18/64 (28.1%); broader weapon pairs, grip, scale, attachment and motion remain incomplete.
 
-
 ## 2026-11-27 stopping checkpoint (historical; superseded)
 
 - Targeted verification command: `node scripts/gear-preview-verify-appearance-helm-beard.cjs`; shared headless Chrome runner closes in `finally`. The latest run had no page errors/relevant request failures. Beard 1/None changes render and screenshot inspection shows face skin under the beard; Hair 3 is restored after hiding the Ruin helm; Clear Equipment leaves armour and weapon set indicators empty; selector displays short `Ruin`.
@@ -295,7 +293,6 @@ Checkpoint note (2026-11-27): documentation checkpoint `6852417` is pushed to `o
 - Selective renderer contribution from review `fec28bf` is integrated as reversible `legacy`, `studio` and `studio-pbr` modes. The rendered comparison found a City-Watch equipment composition mismatch with ScryTome; lighting remains diagnostic and `legacy` remains default. See current task for matched-selection caveats and screenshots.
 - Weapon handedness implementation now consumes the generated authorized 20,414-row held-item map. It filters career mask, slot and `twoHanded`, and excludes undefined/unarmed stance-matrix pairs. Focused browser check: metadata HTTP 200; live career switches exposed Knight 224, Ironbreaker 387, Witch Hunter 325 and Shadow Warrior 70 weapon options. Knight/Ironbreaker expose 1H/off-hand and standalone 2H, Witch Hunter dual-wield, Shadow Warrior ranged; no 2H/off-hand pair or page errors. Applying a Knight Longsword + Shield populated both slots; 2H cleared Off Hand. Shadow Warrior ranged set applied; Archery showed the bow in hand and melee stowed it while the Ranged slot stayed populated. Rendered captures were inspected. Local held-root, node fallback and weapon scale match Wartool's `HeldModel`, `heldNode` and `useWeaponScale`; broader weapon model/animation parity remains open. Restore Original Character after career and equipment changes returned the original Knight and every original slot label and cleared career/item/appearance share overrides. Next: verify exact-name import and independent preview state, then continue career coverage.
 - Latest focused checks: `npx tsc --noEmit`, `git diff --check`, 11 metadata/matrix cases, 18 existing weapon pose cases, and `node scripts/gear-preview-verify-weapon-catalog.cjs` passed. Workload count remains 18/65 because none of the broader rows are complete from this focused evidence.
-
 
 ## 2026-11-28 compact catalogue and set regression
 
@@ -390,6 +387,7 @@ Checkpoint note (2026-11-27): documentation checkpoint `6852417` is pushed to `o
 - Final Sorcerer snapshot `SORCERER.json`: 3,826 armour, 751 weapons, 59 armour set IDs; 1,025,046 bytes; SHA-256 `823727cca8e465480549628b7318a91580cccf98e0530ccc99a500af2e060810`. Its 27 armour / 37 weapon choices and equipped identities matched live, using 0 snapshot pages versus 22 live, with no page errors.
 - `node scripts/generate-gear-preview-catalogue.cjs --self-test` passes 16 checks. Existing fallback-matrix evidence covers malformed JSON, invalid schema, incomplete snapshots and unavailable files. Tracker #60 is now Verified and Complete; overall verified completion is 22/65 (33.8%).
 - Return to existing milestone #61: verify successful armour-set replacement in a second career and with a sparse set, preserving current gear on failed hydration; then continue to #62 equipment icon synchronization. Do not repeat source investigations. Belt model 2630 remains explicitly unavailable because there is no authorized public FigurePart/GLB mapping.
+
 ## 2026-11-28 Developer Preview priority
 
 The user's latest steering makes a reviewable limited preview candidate the immediate objective while preserving the 65-row master workload. Max's focused UI feedback is a pre-candidate gate: reuse original game character creation/equipment/customisation window textures and layout definitions to make the Dressing Room and Looks/Dyes side panels feel native; remove horizontal overflow; preserve interactions, the centre viewport, golden background and stone platform. The next worktree should be isolated from the existing feature checkout, and the upstream PR must contain only reviewed Gear Preview assets/code/docs, no private reference archive, credentials or development hooks. The user explicitly authorizes preparing a PR for review; merge and deploy remain prohibited. The sparse-set replacement experiment was interrupted before its updated baseline/sparse-set scenario completed; its untracked script remains local and unvalidated.
@@ -401,33 +399,27 @@ The user's latest steering makes a reviewable limited preview candidate the imme
 - No centre viewport, paper-doll equipment-slot art, golden backdrop or stone platform styling changed. Looks and Dyes tabs preserve their controls; Face 2 changed to pressed and the Show Plain Cloak checkbox toggled as expected.
 - Hardware-WebGL browser at 1600×1000, 900×900 and 390×844: document width matched viewport; Dressing Room, Looks and Dyes panel `scrollWidth` matched `clientWidth` at each tested width. The Dyes apply button fits its 42px control height. Requested custom UI textures and both fonts returned HTTP 200; no page errors. Desktop/mobile captures: `%TEMP%\\gear-preview-ui-looks-final.png`, `%TEMP%\\gear-preview-ui-dyes-height-check.png`, `%TEMP%\\gear-preview-ui-mobile-final.png`; dye capture from the interaction run: `%TEMP%\\gear-preview-ui-dyes-final.png`.
 
-
 ### 2026-11-28 targeted appearance and Marauder follow-up
 
 Witch Elf female eye-colour endpoint selection changed the frozen-frame eye ROI; magnified before/after captures were inspected and show a purple iris shifting to dark blue/black. Captures: `%TEMP%\gear-preview-witch-elf-eye-before.png`, `%TEMP%\gear-preview-witch-elf-eye-after.png` and corresponding `-zoom.png` crops. This supplements the female hair 0→9 and Dwarf male beard/skin tests; it does not establish all race/gender appearance parity.
 
 Marauder's 1,094-row authorized weapon catalogue includes 117 metadata-backed two-handed items. Wartool `wartool2/src/admin/preview/cast/castLoadouts.ts` grants Marauder Axe, Hammer and DualWield but not GreatWeapons, so the UI correctly exposes 266 valid configurations without those two-handed catalogue records. Hardware-WebGL checks selected an authoritative 1H dual-wield pair and solo 1H; both report `twoHanded:false`, Off Hand clears for the solo selection, and the inspected screenshots show the expected loadouts. There were no page or GraphQL errors. This source-backed distinction prevents treating valid career filtering as missing catalogue data. #17 remains In Development.
 
-
 ### 2026-11-28 White Lion weapon compatibility
 
 The authorized White Lion snapshot has 849 weapons: 724 metadata-backed two-handed and 125 one-handed. Hardware-WebGL verification through `scripts/gear-preview-verify-white-lion-loadouts.cjs` found 41 UI configurations, 32 two-handed choices, no weapon offhand pair, and two named Besieger preset great axes. The selected Greataxe of the Dead (item 129838649/model 9937) matched `twoHanded:true`; solo Obsidian Khopesh of Nagash (item 2000038/model 7284) matched `false`. Both left Off Hand Empty. Front great-axe and front/rotated one-hand captures were inspected; the axe was visibly held in hand at the rotated view. No page or GraphQL errors. Captures: `%TEMP%\gear-preview-white-lion-twohand-axe.png`, `gear-preview-white-lion-onehand-solo.png`, `gear-preview-white-lion-onehand-rotated.png`. #17 remains In Development.
-
 
 ### 2026-11-28 Zealot dagger and charm compatibility
 
 Hardware-WebGL run `scripts/gear-preview-verify-zealot-loadouts.cjs` found 153 Zealot options, including 110 dagger+charm pair configurations and solo daggers; there were no invalid two-handed pairs or browser/API errors. Notched Skinflayer of Triumph (item 2015490/model 3249) matched held metadata type 12, Main Hand slot ID 10 and `twoHanded:false`. 1h fetish for zealot 2 (item 690007/model 9974) matched type 25, Off Hand slot ID 11 and `false`. Solo Obsidian Kris of Nagash (item 2000050/model 7516) matched dagger type 12, Either Hand slot ID 13 and `false`; applying it cleared Off Hand. Front/rotated captures were inspected; the rotated view shows both the dagger and charm held. Captures: `%TEMP%\gear-preview-zealot-dagger-charm-front.png`, `gear-preview-zealot-dagger-charm-rotated.png`, `gear-preview-zealot-dagger-solo.png`. #17 remains In Development.
 
-
 ### 2026-11-28 Black Orc shield and great-weapon compatibility
 
 On hardware WebGL, `scripts/gear-preview-verify-black-orc-loadouts.cjs` populated 380 Black Orc weapon options from the complete career snapshot. Ka Acaena, Tormentor of Souls (item 2000106/model 7286) is an axe with Either Hand slot ID 13 and `twoHanded:false`; paired with Dwarf Beer Shield (129838764/model 4868, Off Hand slot ID 11, false), the pair rendered on the Black Orc body. Great Sledge of the Dead (129838911/model 10884) uses Main Hand slot ID 10 and `twoHanded:true`; choosing it cleared Off Hand. All 364 two-handed catalogue records are source-backed, no invalid 2H/off-hand configs were exposed, and there were no page or GraphQL errors. Inspected screenshots: `%TEMP%\gear-preview-black-orc-axe-shield.png` and `gear-preview-black-orc-twohand.png`. #17 remains In Development.
 
-
 ### 2026-11-29 Engineer career weapon compatibility
 
 Hardware-WebGL run `scripts/gear-preview-verify-engineer-loadouts.cjs` exposed 103 Engineer configurations and no unsupported off-hand or great-weapon configurations, matching Wartool `castLoadouts.ts` career flags (Gun | Hammer). Me Ancestor's Ol' Spanner (item 322/model 4957) matches held metadata `[8,4,3,10,false]` and equipped Main Hand; Me Ancestor's Ol' Rifle (item 321/model 1273) matches `[8,256,9,12,false]` and equipped Ranged. Both source identities and GLBs were checked, no page or GraphQL errors occurred, and front captures were visually inspected: `%TEMP%\gear-preview-engineer-main-hand.png`, `%TEMP%\gear-preview-engineer-ranged.png`. This verifies Engineer's career filtering and slot identity. Ranged draw/stow attachment behavior was already verified separately under #16; no camera/attachment investigation was repeated.
-
 
 ### 2026-11-29 CharacterArt A/B palette correction
 
@@ -441,11 +433,9 @@ Wartool `NpcViewer` composes every selected `look.figure` decal onto the host sk
 
 Hardware-WebGL `scripts/gear-preview-verify-choppa-loadouts.cjs` populated 454 choices, including valid source-defined Axe/Hammer/Sword great-weapon and dual-wield loadouts. Dis Ol' Choppa (item 303/model 1004; one-handed) + Ka Acaena, Tormentor of Souls (item 2000106/model 7286; one-handed) occupied Main and Off Hand. Great Sledge of the Dead (item 129838911/model 10884; `twoHanded:true`) replaced the pair and cleared Off Hand. No invalid two-handed pair, page error or GraphQL error occurred; inspected captures: `%TEMP%\gear-preview-choppa-dual-wield.png`, `...-twohand.png`. #17 remains in development.
 
-
 ### 2026-11-29 Shaman career weapon compatibility
 
 Hardware-WebGL `scripts/gear-preview-verify-shaman-staff.cjs` populated 46 Shaman choices. Source-restricted Me Ol' Stick (item 307/model 1094, `GS_Staff_2H_T1_01`) matches held metadata `[64,1024,11,10,true]`, equips Main Hand and leaves Off Hand empty; no two-handed pair was exposed. Its GLB returned HTTP 200, and the capture was visually inspected: `%TEMP%\gear-preview-shaman-staff.png`. There were no page or GraphQL errors. Workload #17 remains in development.
-
 
 ### 2026-11-29 Sorcerer and Archmage weapon compatibility
 

@@ -82,11 +82,15 @@ describe('isPlayerFacingZone', () => {
 describe('careerIcon', () => {
   it('maps careers to their icon paths', () => {
     expect(careerIcon(Career.WitchElf)).toBe('/images/icons/witch-elf.png');
-    expect(careerIcon(Career.IronBreaker)).toBe('/images/icons/ironbreaker.png');
+    expect(careerIcon(Career.IronBreaker)).toBe(
+      '/images/icons/ironbreaker.png',
+    );
   });
 
   it('falls back to the hidden icon for unknown careers', () => {
-    expect(careerIcon('NOT_A_CAREER' as Career)).toBe('/images/icons/hidden.png');
+    expect(careerIcon('NOT_A_CAREER' as Career)).toBe(
+      '/images/icons/hidden.png',
+    );
   });
 });
 
@@ -120,9 +124,9 @@ describe('isPercentage', () => {
 
 describe('killDamageText', () => {
   it('names fall damage and auto attacks', () => {
-    expect(killDamageText({ damageType: KillDamageSourceType.FallDamage })).toBe(
-      'Fall Damage',
-    );
+    expect(
+      killDamageText({ damageType: KillDamageSourceType.FallDamage }),
+    ).toBe('Fall Damage');
     expect(killDamageText({ damageType: KillDamageSourceType.Other })).toBe(
       'Auto Attack',
     );
@@ -136,7 +140,10 @@ describe('killDamageText', () => {
       }),
     ).toBe('Fireball');
     expect(
-      killDamageText({ ability: null, damageType: KillDamageSourceType.Ability }),
+      killDamageText({
+        ability: null,
+        damageType: KillDamageSourceType.Ability,
+      }),
     ).toBe('Unknown');
     expect(
       killDamageText({
@@ -164,31 +171,40 @@ describe('questTypeIcon', () => {
       ),
     ).toBe('quest_rvr.png');
     expect(
-      questTypeIcon({ ...flags, isGroup: true, isRvR: true }, QuestRepeatableType.None),
+      questTypeIcon(
+        { ...flags, isGroup: true, isRvR: true },
+        QuestRepeatableType.None,
+      ),
     ).toBe('quest_rvr3.png');
-    expect(questTypeIcon({ ...flags, isRvR: true }, QuestRepeatableType.None)).toBe(
-      'quest_rvr2.png',
-    );
+    expect(
+      questTypeIcon({ ...flags, isRvR: true }, QuestRepeatableType.None),
+    ).toBe('quest_rvr2.png');
   });
 
   it('uses travel and tome icons', () => {
-    expect(questTypeIcon({ ...flags, isTravel: true }, QuestRepeatableType.None)).toBe(
-      'quest_travel.png',
-    );
-    expect(questTypeIcon({ ...flags, isTome: true }, QuestRepeatableType.None)).toBe(
-      'quest_tome.png',
-    );
+    expect(
+      questTypeIcon({ ...flags, isTravel: true }, QuestRepeatableType.None),
+    ).toBe('quest_travel.png');
+    expect(
+      questTypeIcon({ ...flags, isTome: true }, QuestRepeatableType.None),
+    ).toBe('quest_tome.png');
   });
 
   it('marks repeatable quests blue and others green', () => {
-    expect(questTypeIcon(flags, QuestRepeatableType.Weekly)).toBe('quest_blue.png');
-    expect(questTypeIcon(flags, QuestRepeatableType.None)).toBe('quest_green.png');
+    expect(questTypeIcon(flags, QuestRepeatableType.Weekly)).toBe(
+      'quest_blue.png',
+    );
+    expect(questTypeIcon(flags, QuestRepeatableType.None)).toBe(
+      'quest_green.png',
+    );
   });
 });
 
 describe('creatureTitleIcon', () => {
   it('maps service titles to corner icons', () => {
-    expect(creatureTitleIcon(CreatureTitle.Healer)).toBe('/images/icons/healing.png');
+    expect(creatureTitleIcon(CreatureTitle.Healer)).toBe(
+      '/images/icons/healing.png',
+    );
     expect(creatureTitleIcon(CreatureTitle.ArmorMerchant)).toBe(
       '/images/corner_icons/ea_icon_corner_merchant.png',
     );
@@ -212,7 +228,9 @@ describe('creatureTitleIcon', () => {
 
 describe('creatureTitleLabel', () => {
   it('turns enum values into title case', () => {
-    expect(creatureTitleLabel(CreatureTitle.ArmorMerchant)).toBe('Armor Merchant');
+    expect(creatureTitleLabel(CreatureTitle.ArmorMerchant)).toBe(
+      'Armor Merchant',
+    );
   });
 
   it('splits words the enum glued to "OF"', () => {

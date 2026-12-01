@@ -14,9 +14,7 @@ const config: CodegenConfig = {
     },
     './src/__generated__/': {
       preset: 'client',
-      plugins: [
-        { add: { content: `export * from './schema-types';` } },
-      ],
+      plugins: [{ add: { content: `export * from './schema-types';` } }],
       presetConfig: {
         gqlTagName: 'gql',
         fragmentMasking: false,

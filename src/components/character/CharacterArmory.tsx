@@ -1,7 +1,13 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
-import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
+import {
+  type ReactElement,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { Link } from 'react-router';
 import type { GetCharacterArmoryQuery } from '@/__generated__/graphql';
 import { EquipSlot, Stat } from '@/__generated__/graphql';
@@ -13,7 +19,9 @@ import { itemNameClass } from '@/itemUtils';
 import { aggregateEquipmentStats } from '@/components/item/equipmentStats';
 import './CharacterArmory.scss';
 
-type EquippedRecord = NonNullable<GetCharacterArmoryQuery['character']>['items'][number];
+type EquippedRecord = NonNullable<
+  GetCharacterArmoryQuery['character']
+>['items'][number];
 
 const CORE_STAT_ROWS: [Stat, Stat][] = [
   [Stat.Strength, Stat.WeaponSkill],
@@ -137,7 +145,8 @@ const ArmorySlot = ({
   const popupRef = useRef<HTMLDivElement>(null);
   const itemName = entry?.item.name;
   const slotName = itemName ? `${label}: ${itemName}` : `${label} (empty)`;
-  const icon = entry?.item.iconUrl ?? `/gear-preview/ui/empty/${definition.emptyIcon}.png`;
+  const icon =
+    entry?.item.iconUrl ?? `/gear-preview/ui/empty/${definition.emptyIcon}.png`;
   const showPopup = (): void => {
     if (popupCloseTimer.current) clearTimeout(popupCloseTimer.current);
     popupCloseTimer.current = null;
@@ -151,9 +160,12 @@ const ArmorySlot = ({
     }, 180);
   };
 
-  useEffect(() => () => {
-    if (popupCloseTimer.current) clearTimeout(popupCloseTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (popupCloseTimer.current) clearTimeout(popupCloseTimer.current);
+    },
+    [],
+  );
 
   useLayoutEffect(() => {
     if (!popupOpen || !iconRef.current || !popupRef.current) return;
@@ -203,18 +215,40 @@ const ArmorySlot = ({
       onBlur={hidePopupSoon}
     >
       {entry ? (
-        <Link className="character-armory-slot-frame is-equipped" to={`/item/${entry.item.id}`} aria-label={slotName}>
-          <img ref={iconRef} src={icon} alt={slotName} loading="lazy" decoding="async" />
+        <Link
+          className="character-armory-slot-frame is-equipped"
+          to={`/item/${entry.item.id}`}
+          aria-label={slotName}
+        >
+          <img
+            ref={iconRef}
+            src={icon}
+            alt={slotName}
+            loading="lazy"
+            decoding="async"
+          />
         </Link>
       ) : (
-        <div className="character-armory-slot-frame is-empty" aria-label={slotName}>
-          <img ref={iconRef} src={icon} alt={slotName} loading="lazy" decoding="async" />
+        <div
+          className="character-armory-slot-frame is-empty"
+          aria-label={slotName}
+        >
+          <img
+            ref={iconRef}
+            src={icon}
+            alt={slotName}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       )}
       <div className="character-armory-slot-copy">
         <span className="character-armory-slot-label">{label}</span>
         {entry && (
-          <Link className={`character-armory-slot-name ${itemNameClass(entry.item)}`} to={`/item/${entry.item.id}`}>
+          <Link
+            className={`character-armory-slot-name ${itemNameClass(entry.item)}`}
+            to={`/item/${entry.item.id}`}
+          >
             {entry.item.name}
           </Link>
         )}
@@ -271,12 +305,18 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
 
   const character = data && data.character;
   const items = character ? character.items : [];
-  const gearStats = aggregateEquipmentStats(items.map(({ item, talismans }) => ({
-    ...item,
-    talismans,
-  })));
-  const sortedGearStats = [...gearStats.entries()].sort(([a], [b]) => a.localeCompare(b));
-  const otherGearStats = sortedGearStats.filter(([stat]) => !CORE_STATS.has(stat));
+  const gearStats = aggregateEquipmentStats(
+    items.map(({ item, talismans }) => ({
+      ...item,
+      talismans,
+    })),
+  );
+  const sortedGearStats = [...gearStats.entries()].sort(([a], [b]) =>
+    a.localeCompare(b),
+  );
+  const otherGearStats = sortedGearStats.filter(
+    ([stat]) => !CORE_STATS.has(stat),
+  );
   const equippedBySlot = new Map(items.map((item) => [item.equipSlot, item]));
 
   return (
@@ -292,9 +332,11 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
                     key={definition.slot}
                     definition={definition}
                     entry={equippedBySlot.get(definition.slot)}
-                    label={definition.slot === EquipSlot.Event
-                      ? t('pages:characterPage.armorySlot.event')
-                      : t(`enums:itemSlot.${definition.slot}`)}
+                    label={
+                      definition.slot === EquipSlot.Event
+                        ? t('pages:characterPage.armorySlot.event')
+                        : t(`enums:itemSlot.${definition.slot}`)
+                    }
                     items={items}
                     side="left"
                   />
@@ -318,11 +360,18 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
             </p>
             <div className="character-armory-primary-gear-stats">
               {CORE_STAT_ROWS.map(([left, right]) => (
-                <div className="character-armory-primary-stat-row" key={`${left}-${right}`}>
+                <div
+                  className="character-armory-primary-stat-row"
+                  key={`${left}-${right}`}
+                >
                   {[left, right].map((stat) => (
                     <div className="character-armory-gear-stat" key={stat}>
                       <span>{t(`enums:stat.${stat}`)}</span>
-                      <span>{formatGearStat(gearStats.get(stat) ?? { flat: 0, percent: 0 }) || '—'}</span>
+                      <span>
+                        {formatGearStat(
+                          gearStats.get(stat) ?? { flat: 0, percent: 0 },
+                        ) || '—'}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -330,7 +379,11 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
             </div>
             {otherGearStats.length > 0 && (
               <div className="character-armory-other-gear-stats">
-                <h3>{t('pages:characterPage.otherGearBonuses', { count: otherGearStats.length })}</h3>
+                <h3>
+                  {t('pages:characterPage.otherGearBonuses', {
+                    count: otherGearStats.length,
+                  })}
+                </h3>
                 <div className="character-armory-gear-stat-list">
                   {otherGearStats.map(([stat, total]) => (
                     <div className="character-armory-gear-stat" key={stat}>

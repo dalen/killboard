@@ -101,7 +101,10 @@
   align-items: end;
   display: grid;
   gap: 0.65rem 0.85rem;
-  grid-template-columns: minmax(12rem, 0.9fr) minmax(12rem, 0.9fr) minmax(15rem, 1.3fr);
+  grid-template-columns: minmax(12rem, 0.9fr) minmax(12rem, 0.9fr) minmax(
+      15rem,
+      1.3fr
+    );
 }
 
 .guild-member-filter-summary {

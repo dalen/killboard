@@ -43,7 +43,11 @@ export const Storylines = (): ReactElement => {
   const storylines = data.warJournalStorylines;
   const normalizedSearch = search.trim().toLocaleLowerCase();
   const filteredStorylines = storylines.filter((storyline) =>
-    [storyline.name, storyline.summary, ...storyline.entries.map(({ name }) => name)]
+    [
+      storyline.name,
+      storyline.summary,
+      ...storyline.entries.map(({ name }) => name),
+    ]
       .join(' ')
       .toLocaleLowerCase()
       .includes(normalizedSearch),
@@ -57,7 +61,9 @@ export const Storylines = (): ReactElement => {
             <Link to="/">{t('common:home')}</Link>
           </li>
           <li className="is-active">
-            <Link to="/storylines">{t('pages:warJournalStorylines.title')}</Link>
+            <Link to="/storylines">
+              {t('pages:warJournalStorylines.title')}
+            </Link>
           </li>
         </ul>
       </nav>
@@ -66,7 +72,10 @@ export const Storylines = (): ReactElement => {
         <div className="card-content">
           <div className="columns is-vcentered">
             <div className="column is-two-fifths">
-              <h1 id="storylines-title" className="title is-3 is-family-secondary has-text-info">
+              <h1
+                id="storylines-title"
+                className="title is-3 is-family-secondary has-text-info"
+              >
                 {t('pages:warJournalStorylines.title')}
               </h1>
               <p>{t('pages:warJournalStorylines.intro')}</p>
@@ -75,13 +84,18 @@ export const Storylines = (): ReactElement => {
               <label className="label" htmlFor="storyline-search">
                 {t('pages:warJournalStorylines.search')}
               </label>
-              <div className="is-flex is-align-items-center is-flex-wrap-wrap" style={{ gap: '0.5rem' }}>
+              <div
+                className="is-flex is-align-items-center is-flex-wrap-wrap"
+                style={{ gap: '0.5rem' }}
+              >
                 <input
                   id="storyline-search"
                   className="input"
                   type="search"
                   value={search}
-                  placeholder={t('pages:warJournalStorylines.searchPlaceholder')}
+                  placeholder={t(
+                    'pages:warJournalStorylines.searchPlaceholder',
+                  )}
                   onChange={(event) => setSearch(event.currentTarget.value)}
                   style={{ flex: '1 1 16rem' }}
                 />
@@ -124,11 +138,19 @@ export const Storylines = (): ReactElement => {
                 : [];
 
             return (
-              <div className="column is-12-tablet is-6-desktop" key={storyline.id}>
-                <article className="card is-flex is-flex-direction-column" style={{ height: '100%' }}>
+              <div
+                className="column is-12-tablet is-6-desktop"
+                key={storyline.id}
+              >
+                <article
+                  className="card is-flex is-flex-direction-column"
+                  style={{ height: '100%' }}
+                >
                   <div className="card-content is-flex-grow-1">
                     <h2 className="title is-4 is-family-secondary">
-                      <Link to={`/storylines/${storyline.id}`}>{storyline.name}</Link>
+                      <Link to={`/storylines/${storyline.id}`}>
+                        {storyline.name}
+                      </Link>
                     </h2>
                     <p>{storyline.summary}</p>
                     {distinguishingEntries.length > 0 && (

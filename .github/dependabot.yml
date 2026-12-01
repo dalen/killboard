@@ -7,20 +7,20 @@ updates:
     groups:
       typescript-eslint:
         patterns:
-        - "@typescript-eslint/*"
-        - "typescript-eslint"
+          - '@typescript-eslint/*'
+          - 'typescript-eslint'
       testing-library:
         patterns:
-        - "@testing-library/*"
+          - '@testing-library/*'
       graphql-codegen:
         patterns:
-        - "@graphql-codegen/*"
+          - '@graphql-codegen/*'
       react:
         patterns:
-        - "@types/react"
-        - "@types/react-dom"
-        - react
-        - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+          - react
+          - react-dom
   - package-ecosystem: github-actions
     directory: /
     schedule:

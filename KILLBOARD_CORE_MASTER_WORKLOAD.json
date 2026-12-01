@@ -178,9 +178,7 @@
       "priority": "P1",
       "status": "Verified and Complete",
       "title": "Filter Scenario results by recorded group size",
-      "dependencies": [
-        "KC-011"
-      ],
+      "dependencies": ["KC-011"],
       "acceptanceCriteria": [
         "Solo, small-group and large-group selections persist in the URL and reset correctly.",
         "The filter applies server-side to bounded scenario results."
@@ -377,9 +375,7 @@
       "priority": "P1",
       "status": "Verified and Complete",
       "title": "Add Reset Filters to Guild Register",
-      "dependencies": [
-        "KC-006"
-      ],
+      "dependencies": ["KC-006"],
       "acceptanceCriteria": [
         "Reset clears name, realm and level filters, restores default sort/page, updates URL and results immediately.",
         "Kingsmen remains the populated verification route at desktop, tablet and phone widths."
@@ -393,9 +389,7 @@
       "priority": "P1",
       "status": "Verified and Complete",
       "title": "Add Reset Filters to Storyline browsing",
-      "dependencies": [
-        "KC-006"
-      ],
+      "dependencies": ["KC-006"],
       "acceptanceCriteria": [
         "Reset clears supported search, zone, area and RvR filters and restores first-page results.",
         "Direct URL, refresh and browser back/forward remain synchronized."
@@ -409,9 +403,7 @@
       "priority": "P2",
       "status": "Retired — Out of Scope",
       "title": "Audit Ranked Leaderboard selectors for reset behavior",
-      "dependencies": [
-        "KC-006"
-      ],
+      "dependencies": ["KC-006"],
       "acceptanceCriteria": [
         "Document whether season/type selectors constitute filters and whether default season/solo state warrants an immediate reset action.",
         "If applicable, reset returns latest season and solo defaults without losing unrelated context."
@@ -425,9 +417,7 @@
       "priority": "P1",
       "status": "Verified and Complete",
       "title": "Close the site-wide Reset Filters audit",
-      "dependencies": [
-        "KC-006"
-      ],
+      "dependencies": ["KC-006"],
       "acceptanceCriteria": [
         "Every non-retired filterable Killboard route is inventoried and has a verified Reset Filters action or a documented reason reset is inappropriate.",
         "Every new filterable route includes the shared Reset Filters action.",
@@ -492,10 +482,7 @@
       "priority": "P1",
       "status": "Verified and Complete",
       "title": "Prepare the approved Scenario detail visual reference",
-      "dependencies": [
-        "KC-003",
-        "KC-004"
-      ],
+      "dependencies": ["KC-003", "KC-004"],
       "acceptanceCriteria": [
         "A populated match detail uses authentic compact match framing, aligned Order/Destruction panels and a cohesive scoreboard.",
         "Current calculations, character links and responsive behavior are preserved.",
@@ -510,9 +497,7 @@
       "priority": "P1",
       "status": "Verified and Complete",
       "title": "Define the reusable Warhammer panel frame",
-      "dependencies": [
-        "KC-030"
-      ],
+      "dependencies": ["KC-030"],
       "acceptanceCriteria": [
         "One shared panel component supports authentic frame art, compact heading hierarchy and responsive content.",
         "The frame has no seams, clipping or incorrect stretching at supported zoom levels."
@@ -526,9 +511,7 @@
       "priority": "P2",
       "status": "Verified and Complete",
       "title": "Roll approved panel styling across related Killboard routes",
-      "dependencies": [
-        "KC-031"
-      ],
+      "dependencies": ["KC-031"],
       "acceptanceCriteria": [
         "Adopt the shared panel in small page-family releases.",
         "Existing data tables, links, filters, navigation and item art remain unchanged."
@@ -586,9 +569,7 @@
       "priority": "P2",
       "status": "API / External Dependency",
       "title": "Expose canonical RvR pairing information",
-      "dependencies": [
-        "KC-035"
-      ],
+      "dependencies": ["KC-035"],
       "acceptanceCriteria": [
         "Server supplies authoritative zone pairings and their effective dates.",
         "Historical views use the pairing active at the selected time."
@@ -715,10 +696,7 @@
       "priority": "P2",
       "status": "API / External Dependency",
       "title": "Provide population and retention analytics",
-      "dependencies": [
-        "KC-043",
-        "KC-044"
-      ],
+      "dependencies": ["KC-043", "KC-044"],
       "acceptanceCriteria": [
         "Server defines active/population measures, unique-player semantics, sample coverage and retention windows.",
         "The UI does not equate kill activity with players online or retained."
@@ -816,9 +794,7 @@
       "priority": "P2",
       "status": "Verified and Complete",
       "title": "Show Equipment acquisition costs where records support them",
-      "dependencies": [
-        "KC-039"
-      ],
+      "dependencies": ["KC-039"],
       "acceptanceCriteria": [
         "Costs show currency, amount and source with a link to the supported source record.",
         "Unknown costs are not treated as zero or unavailable everywhere."
@@ -902,10 +878,7 @@
       "priority": "P2",
       "status": "Verified and Complete",
       "title": "Complete Quest page Warhammer styling",
-      "dependencies": [
-        "KC-005",
-        "KC-006"
-      ],
+      "dependencies": ["KC-005", "KC-006"],
       "acceptanceCriteria": [
         "Search, numeric fields and selects use shared controls; Apply and Reset sit together where practical.",
         "Quest icons, reward tooltips, pagination and number formatting remain accurate."
@@ -919,10 +892,7 @@
       "priority": "P2",
       "status": "Outstanding",
       "title": "Improve Creature and vendor catalogue usability",
-      "dependencies": [
-        "KC-005",
-        "KC-006"
-      ],
+      "dependencies": ["KC-005", "KC-006"],
       "acceptanceCriteria": [
         "Career eligibility, name filters and item source context remain bounded and URL-backed.",
         "Creature location maps never imply PvP activity."
@@ -936,9 +906,7 @@
       "priority": "P2",
       "status": "API / External Dependency",
       "title": "Add useful guild activity summaries",
-      "dependencies": [
-        "KC-043"
-      ],
+      "dependencies": ["KC-043"],
       "acceptanceCriteria": [
         "Guild summaries use complete bounded aggregates and show sample/time coverage.",
         "Do not imply campaign outcomes or member online status from kills."
@@ -952,9 +920,7 @@
       "priority": "P2",
       "status": "API / External Dependency",
       "title": "Extend character activity views with bounded comparisons",
-      "dependencies": [
-        "KC-043"
-      ],
+      "dependencies": ["KC-043"],
       "acceptanceCriteria": [
         "Career, realm, zone and scenario slices use same-range server-complete totals.",
         "Time-zone and date boundaries remain consistent."
@@ -968,10 +934,7 @@
       "priority": "P2",
       "status": "Verified and Complete",
       "title": "Improve Scenario detail scoreboard clarity",
-      "dependencies": [
-        "KC-030",
-        "KC-031"
-      ],
+      "dependencies": ["KC-030", "KC-031"],
       "acceptanceCriteria": [
         "Players can identify teams, leaders, career composition and relevant outcomes without inflated headings or excess panel space.",
         "All shown values match the selected scenario record."
@@ -985,9 +948,7 @@
       "priority": "P2",
       "status": "API / External Dependency",
       "title": "Show complete Scenario server-wide leaderboards by career or role",
-      "dependencies": [
-        "KC-033"
-      ],
+      "dependencies": ["KC-033"],
       "acceptanceCriteria": [
         "Ranking population and tie-breaking are defined server-side.",
         "Filters do not create rankings from the current page or partial dataset."
@@ -1100,9 +1061,7 @@
       "priority": "P1",
       "status": "Verified and Complete",
       "title": "Record one concise Killboard recovery checkpoint",
-      "dependencies": [
-        "KC-070"
-      ],
+      "dependencies": ["KC-070"],
       "acceptanceCriteria": [
         "Checkpoint identifies the designated worktree, baseline, dirty state, deployed head, verified queue status and exact next task.",
         "No duplicate master workload or repeated audit is created."
@@ -1144,9 +1103,7 @@
       "priority": "P2",
       "status": "API / External Dependency",
       "title": "Improve item purchase and vendor provenance where records exist",
-      "dependencies": [
-        "KC-039"
-      ],
+      "dependencies": ["KC-039"],
       "acceptanceCriteria": [
         "Vendor, currency and price appear only for a confirmed item/source relationship.",
         "Missing vendor spawns remain a data gap rather than a zero-price result."
@@ -1175,10 +1132,7 @@
       "priority": "P1",
       "status": "Verified and Complete",
       "title": "Refine Scenario recorded group-size filters",
-      "dependencies": [
-        "KC-011",
-        "KC-012"
-      ],
+      "dependencies": ["KC-011", "KC-012"],
       "acceptanceCriteria": [
         "Public, character and guild Scenario pages offer All groups, Solo (1), Duo (2), Small group (3–5), Full group (6), and Warband (7+) options.",
         "Each selection applies the matching recorded premadeSize bounds server-side and persists through URL navigation, refresh, browser back/forward and Reset Filters.",
@@ -1196,10 +1150,7 @@
       "priority": "P1",
       "status": "Verified and Complete",
       "title": "Standardize page sizes and pagination footers across active Killboard pages",
-      "dependencies": [
-        "KC-005",
-        "KC-006"
-      ],
+      "dependencies": ["KC-005", "KC-006"],
       "acceptanceCriteria": [
         "Active paginated routes default to at least 25 records and offer no page-size option below 25.",
         "Cursor and page-index controls sit in a consistent footer within their result area, with stable Previous and Next positions, clear disabled states and a current page indicator.",
@@ -1277,9 +1228,7 @@
       "priority": "P2",
       "status": "API / External Dependency",
       "title": "Show the top three guild opponents for the selected period",
-      "dependencies": [
-        "KC-043"
-      ],
+      "dependencies": ["KC-043"],
       "acceptanceCriteria": [
         "For each compared guild, show its three guilds with the most recorded kills by it and the three guilds responsible for the most recorded kills against it within the selected Guild Feud period.",
         "Ranking uses complete server-side grouped results for the exact selected time bounds and a documented killer/victim guild attribution rule.",

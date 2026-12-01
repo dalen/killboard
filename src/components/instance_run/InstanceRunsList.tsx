@@ -12,10 +12,10 @@ import { getInstanceRunsFilters } from '@/components/instance_run/InstanceRunsFi
 import { QueryPagination } from '@/components/global/QueryPagination';
 import clsx from 'clsx';
 import { formatApiDuration } from '@/utils';
+import type { INSTANCE_RUN_FAMILIES } from '@/components/instance_run/instanceRunFamilies';
 import {
   getInstanceRunFamily,
   isLostValeComplete,
-  INSTANCE_RUN_FAMILIES,
 } from '@/components/instance_run/instanceRunFamilies';
 
 const INSTANCE_RUNS = gql`
@@ -642,14 +642,22 @@ export const InstanceRunsList = ({
                                   </span>
                                 </td>
                                 <td
-                                  data-label={t('pages:instanceRuns.sectionDuration')}
-                                  aria-label={t('pages:instanceRuns.sectionDuration')}
+                                  data-label={t(
+                                    'pages:instanceRuns.sectionDuration',
+                                  )}
+                                  aria-label={t(
+                                    'pages:instanceRuns.sectionDuration',
+                                  )}
                                 >
                                   {formatCompactDuration(segmentDuration)}
                                 </td>
                                 <td
-                                  data-label={t('pages:instanceRuns.encounters')}
-                                  aria-label={t('pages:instanceRuns.encounters')}
+                                  data-label={t(
+                                    'pages:instanceRuns.encounters',
+                                  )}
+                                  aria-label={t(
+                                    'pages:instanceRuns.encounters',
+                                  )}
                                 >
                                   {segmentKills.length} /{' '}
                                   {Math.max(
@@ -658,8 +666,12 @@ export const InstanceRunsList = ({
                                   )}
                                 </td>
                                 <td
-                                  data-label={t('pages:instanceRuns.bossesKilled')}
-                                  aria-label={t('pages:instanceRuns.bossesKilled')}
+                                  data-label={t(
+                                    'pages:instanceRuns.bossesKilled',
+                                  )}
+                                  aria-label={t(
+                                    'pages:instanceRuns.bossesKilled',
+                                  )}
                                 >
                                   {segmentKills.length ? (
                                     <ol className="instance-run-boss-list">
@@ -687,8 +699,12 @@ export const InstanceRunsList = ({
                                   )}
                                 </td>
                                 <td
-                                  data-label={t('pages:instanceRuns.firstBossKill')}
-                                  aria-label={t('pages:instanceRuns.firstBossKill')}
+                                  data-label={t(
+                                    'pages:instanceRuns.firstBossKill',
+                                  )}
+                                  aria-label={t(
+                                    'pages:instanceRuns.firstBossKill',
+                                  )}
                                 >
                                   {firstKill
                                     ? format(
@@ -698,8 +714,12 @@ export const InstanceRunsList = ({
                                     : '—'}
                                 </td>
                                 <td
-                                  data-label={t('pages:instanceRuns.lastBossKill')}
-                                  aria-label={t('pages:instanceRuns.lastBossKill')}
+                                  data-label={t(
+                                    'pages:instanceRuns.lastBossKill',
+                                  )}
+                                  aria-label={t(
+                                    'pages:instanceRuns.lastBossKill',
+                                  )}
                                 >
                                   {lastKill
                                     ? format(

@@ -1,6 +1,10 @@
 import type { Object3D } from 'three';
 
-export type MiscHeldMotionRow = { action: string; type: number; target: number };
+export type MiscHeldMotionRow = {
+  action: string;
+  type: number;
+  target: number;
+};
 export type HeldMotionEvent = { time: number; type: string; parameter: string };
 export type HeldMotionOrder = { time: number; type: number; target: number };
 export type HeldMotionState = { hidden: boolean; stowed: boolean };
@@ -34,61 +38,90 @@ export const heldMotionOrders = (
       continue;
     }
     if (type !== 'misc_on' && type !== 'misc') continue;
-    const played = rows.filter(row => row.action.toLowerCase() === name);
+    const played = rows.filter((row) => row.action.toLowerCase() === name);
     for (const row of played) {
-      if (row.type >= 1 && row.type <= 4) orders.push({ time: event.time, type: row.type, target: row.target });
+      if (row.type >= 1 && row.type <= 4)
+        orders.push({ time: event.time, type: row.type, target: row.target });
     }
     active.set(name, played);
   }
-  if (actionEnd != null) for (const name of active.keys()) undo(name, actionEnd);
+  if (actionEnd != null)
+    for (const name of active.keys()) undo(name, actionEnd);
   return orders;
 };
 
 /** Returns Wartool's held-slot state at an animation time. Target 0 addresses every slot. */
-export const heldMotionStateAt = (orders: HeldMotionOrder[], time: number): Map<number, HeldMotionState> => {
-  const state = new Map(heldSlots.map(slot => [slot, { hidden: false, stowed: false }]));
+export const heldMotionStateAt = (
+  orders: HeldMotionOrder[],
+  time: number,
+): Map<number, HeldMotionState> => {
+  const state = new Map(
+    heldSlots.map((slot) => [slot, { hidden: false, stowed: false }]),
+  );
   for (const order of orders) {
     if (order.time > time) continue;
     for (const slot of order.target === 0 ? heldSlots : [order.target - 1]) {
       const held = state.get(slot);
       if (!held) continue;
       if (order.type === 1 || order.type === 2) held.hidden = order.type === 1;
-      else if (order.type === 3 || order.type === 4) held.stowed = order.type === 3;
+      else if (order.type === 3 || order.type === 4)
+        held.stowed = order.type === 3;
     }
   }
   return state;
 };
 
 /** Mirrors Wartool CastScene.poseHeld: hide models or move their Root to a stow/held bone. */
-export const poseHeldMotionItems = (body: Object3D, orders: HeldMotionOrder[], time: number) => {
+export const poseHeldMotionItems = (
+  body: Object3D,
+  orders: HeldMotionOrder[],
+  time: number,
+) => {
   if (orders.length === 0) return;
   const states = heldMotionStateAt(orders, time);
   const items: Object3D[] = [];
-  body.traverse(object => {
+  body.traverse((object) => {
     if (typeof object.userData.heldSlot === 'number') items.push(object);
   });
   for (const item of items) {
     const state = states.get(Number(item.userData.heldSlot));
     item.visible = state?.hidden !== true;
-    const wanted = state?.stowed === true && typeof item.userData.stowBone === 'string'
-      ? item.userData.stowBone
-      : item.userData.heldBone;
-    if (typeof wanted === 'string' && item.parent?.name !== wanted) body.getObjectByName(wanted)?.add(item);
+    const wanted =
+      state?.stowed === true && typeof item.userData.stowBone === 'string'
+        ? item.userData.stowBone
+        : item.userData.heldBone;
+    if (typeof wanted === 'string' && item.parent?.name !== wanted)
+      body.getObjectByName(wanted)?.add(item);
   }
   body.updateMatrixWorld(true);
 };
 
-export const clipHeldMotionOrders = (clip: { userData?: Record<string, unknown>; duration: number }, rows: MiscHeldMotionRow[]) => {
+export const clipHeldMotionOrders = (
+  clip: { userData?: Record<string, unknown>; duration: number },
+  rows: MiscHeldMotionRow[],
+) => {
   const extras = clip.userData ?? {};
-  const events = Array.isArray(extras.war_events) ? extras.war_events.flatMap((entry): HeldMotionEvent[] => {
-    if (entry == null || typeof entry !== 'object') return [];
-    const value = entry as Record<string, unknown>;
-    return typeof value.start === 'number' && typeof value.type === 'string' && typeof value.parameter === 'string'
-      ? [{ time: value.start, type: value.type, parameter: value.parameter }]
-      : [];
-  }) : [];
-  const actionEnd = typeof extras.war_duration === 'number' && Number.isFinite(extras.war_duration)
-    ? extras.war_duration
-    : null;
+  const events = Array.isArray(extras.war_events)
+    ? extras.war_events.flatMap((entry): HeldMotionEvent[] => {
+        if (entry == null || typeof entry !== 'object') return [];
+        const value = entry as Record<string, unknown>;
+        return typeof value.start === 'number' &&
+          typeof value.type === 'string' &&
+          typeof value.parameter === 'string'
+          ? [
+              {
+                time: value.start,
+                type: value.type,
+                parameter: value.parameter,
+              },
+            ]
+          : [];
+      })
+    : [];
+  const actionEnd =
+    typeof extras.war_duration === 'number' &&
+    Number.isFinite(extras.war_duration)
+      ? extras.war_duration
+      : null;
   return heldMotionOrders(events, rows, actionEnd);
 };

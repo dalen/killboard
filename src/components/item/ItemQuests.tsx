@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
-import type { Query } from '@/__generated__/graphql';
+import { type Query, QuestRepeatableType } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { GoldPrice } from '@/components/GoldPrice';
 import { HoverPopupTrigger } from '@/components/global/HoverPopupTrigger';
@@ -146,9 +146,9 @@ export const ItemQuests = ({ itemId }: { itemId: string | undefined }) => {
                           <GoldPrice price={quest.gold} />
                         </div>
                         <div>
-                          {quest.repeatableType === 'WEEKLY'
+                          {quest.repeatableType === QuestRepeatableType.Weekly
                             ? t('pages:quests.repeatabilityOptions.weekly')
-                            : quest.repeatableType === 'DONE'
+                            : quest.repeatableType === QuestRepeatableType.Done
                               ? t('pages:quests.repeatabilityOptions.done')
                               : t('pages:quests.repeatabilityOptions.none')}
                         </div>

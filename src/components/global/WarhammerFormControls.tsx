@@ -1,23 +1,23 @@
 import {
+  type ChangeEvent,
+  type KeyboardEvent,
+  type ReactElement,
+  type ReactNode,
   useCallback,
   useEffect,
   useId,
   useLayoutEffect,
   useRef,
   useState,
-  type ChangeEvent,
-  type KeyboardEvent,
-  type ReactElement,
-  type ReactNode,
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import './WarhammerFormControls.scss';
 
-export interface WarhammerOption {
+export type WarhammerOption = {
   value: string;
   label: string;
-}
+};
 
 export const WarhammerFilterPanel = ({
   children,
@@ -72,7 +72,9 @@ export const WarhammerSelect = ({
   const listboxId = `${id}-${generatedId}-listbox`;
   const rootRef = useRef<HTMLDivElement>(null);
   const typeahead = useRef('');
-  const typeaheadTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const typeaheadTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
   const menuFrameRef = useRef<HTMLDivElement>(null);
   const selectedIndex = Math.max(
     0,
@@ -91,13 +93,20 @@ export const WarhammerSelect = ({
     const rootRect = root.getBoundingClientRect();
     const menuRect = menu.getBoundingClientRect();
     const edgeSpace = 8;
-    const availableBelow = Math.max(0, window.innerHeight - rootRect.bottom - edgeSpace);
+    const availableBelow = Math.max(
+      0,
+      window.innerHeight - rootRect.bottom - edgeSpace,
+    );
     const availableAbove = Math.max(0, rootRect.top - edgeSpace);
-    const openUp = menuRect.height > availableBelow && availableAbove > availableBelow;
+    const openUp =
+      menuRect.height > availableBelow && availableAbove > availableBelow;
     const availableSpace = openUp ? availableAbove : availableBelow;
     const maxHeight = Math.min(280, window.innerHeight * 0.52, availableSpace);
 
-    menu.style.setProperty('--warhammer-select-menu-max-height', `${maxHeight}px`);
+    menu.style.setProperty(
+      '--warhammer-select-menu-max-height',
+      `${maxHeight}px`,
+    );
     setOpensUpward(openUp);
   }, []);
 
@@ -161,7 +170,9 @@ export const WarhammerSelect = ({
     }
     if (event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
-      setActiveIndex(event.key === 'Home' ? 0 : Math.max(0, options.length - 1));
+      setActiveIndex(
+        event.key === 'Home' ? 0 : Math.max(0, options.length - 1),
+      );
       setOpen(true);
       return;
     }
@@ -174,13 +185,18 @@ export const WarhammerSelect = ({
       }
       return;
     }
-    if (event.key.length === 1 && !event.altKey && !event.ctrlKey && !event.metaKey) {
+    if (
+      event.key.length === 1 &&
+      !event.altKey &&
+      !event.ctrlKey &&
+      !event.metaKey
+    ) {
       event.preventDefault();
       typeahead.current += event.key.toLocaleLowerCase();
       const match = options.findIndex((option) =>
         option.label.toLocaleLowerCase().startsWith(typeahead.current),
       );
-      if (match >= 0) {
+      if (match !== -1) {
         setActiveIndex(match);
         setOpen(true);
       }
@@ -192,7 +208,9 @@ export const WarhammerSelect = ({
   };
 
   return (
-    <div className={`warhammer-form-field${layout === 'inline' ? ' is-inline' : ''}`}>
+    <div
+      className={`warhammer-form-field${layout === 'inline' ? ' is-inline' : ''}`}
+    >
       <label className="warhammer-form-label" id={`${id}-label`}>
         {label}
       </label>
@@ -206,7 +224,9 @@ export const WarhammerSelect = ({
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={listboxId}
-          aria-activedescendant={open ? `${listboxId}-option-${activeIndex}` : undefined}
+          aria-activedescendant={
+            open ? `${listboxId}-option-${activeIndex}` : undefined
+          }
           disabled={disabled}
           onClick={() => {
             setActiveIndex(selectedIndex);
@@ -214,7 +234,9 @@ export const WarhammerSelect = ({
           }}
           onKeyDown={handleKeyDown}
         >
-          <span className="warhammer-select-value">{selected?.label ?? ''}</span>
+          <span className="warhammer-select-value">
+            {selected?.label ?? ''}
+          </span>
           <span className="warhammer-select-arrow" aria-hidden="true" />
         </button>
         {open && (

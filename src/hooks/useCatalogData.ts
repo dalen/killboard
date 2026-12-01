@@ -9,18 +9,18 @@ import { useEffect, useState } from 'react';
 // worker.js for the crawl/cache side of this.
 const CATALOG_BASE_URL = 'https://theemissary.dev/api/catalog';
 
-interface CatalogResponse<T> {
+type CatalogResponse<T> = {
   count: number;
   items: T[];
   updatedAt: string | null;
-}
+};
 
-export interface CatalogState<T> {
+export type CatalogState<T> = {
   error: Error | null;
   items: T[] | null;
   loading: boolean;
   updatedAt: string | null;
-}
+};
 
 export const useCatalogData = <T>(path: string): CatalogState<T> => {
   const [items, setItems] = useState<T[] | null>(null);

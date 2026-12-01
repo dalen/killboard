@@ -37,17 +37,17 @@ const CHARACTER_SCENARIO_SUMMARY = gql`
   }
 `;
 
-interface ScenarioCount {
+type ScenarioCount = {
   totalCount: number;
-}
+};
 
-interface CharacterScenarioSummaryQuery {
+type CharacterScenarioSummaryQuery = {
   played: ScenarioCount | null;
   wins: ScenarioCount | null;
   losses: ScenarioCount | null;
   solo: ScenarioCount | null;
   grouped: ScenarioCount | null;
-}
+};
 
 const withEntryFilter = (
   where: ScenarioRecordFilterInput,
@@ -124,7 +124,9 @@ export const CharacterScenarioSummary = ({
     groupSizeIsSelected && groupSize !== 'solo' ? 0 : data.solo.totalCount;
   const grouped = groupSize === 'solo' ? 0 : data.grouped.totalCount;
   const knownOutcomes = wins + losses;
-  const winRate = knownOutcomes ? Math.round((wins / knownOutcomes) * 100) : null;
+  const winRate = knownOutcomes
+    ? Math.round((wins / knownOutcomes) * 100)
+    : null;
   const groupDataUnavailable = Math.max(0, played - solo - grouped);
 
   return (

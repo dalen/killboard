@@ -440,7 +440,10 @@ $tooltip-item-bonus: rgb(255, 255, 0);
   align-items: end;
   display: grid;
   gap: 0.65rem 0.8rem;
-  grid-template-columns: minmax(13rem, 1.5fr) repeat(2, minmax(6rem, 0.6fr)) repeat(3, minmax(9rem, 1fr));
+  grid-template-columns: minmax(13rem, 1.5fr) repeat(
+      2,
+      minmax(6rem, 0.6fr)
+    ) repeat(3, minmax(9rem, 1fr));
 }
 
 .quest-results-table th,

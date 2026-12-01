@@ -143,7 +143,9 @@ export const InstanceEncounterRun = (): ReactElement => {
               {itemRatingMin}
             </p>
             <p>
-              <strong>{t('pages:instanceEncounterRun.itemRatingAverage')}</strong>{' '}
+              <strong>
+                {t('pages:instanceEncounterRun.itemRatingAverage')}
+              </strong>{' '}
               {itemRatingAverage.toFixed(0)}
             </p>
             <p>
@@ -161,15 +163,16 @@ export const InstanceEncounterRun = (): ReactElement => {
               {numHealers}
             </p>
             <p>
-              <strong>{t('pages:instanceEncounterRun.numDps')}</strong>{' '}
-              {numDPS}
+              <strong>{t('pages:instanceEncounterRun.numDps')}</strong> {numDPS}
             </p>
           </div>
         </div>
       </WarhammerPanel>
 
       <WarhammerPanel className="instance-encounter-run-scoreboard">
-        <InstanceRunScoreboard entries={instanceEncounterRun.scoreboardEntries} />
+        <InstanceRunScoreboard
+          entries={instanceEncounterRun.scoreboardEntries}
+        />
       </WarhammerPanel>
     </div>
   );

@@ -67,7 +67,9 @@ export const Zones = (): ReactElement => {
                     )}
                   </div>
                 ))}
-                <h3 className="heading has-text-grey">{t('pages:zonesPage.fortresses')}</h3>
+                <h3 className="heading has-text-grey">
+                  {t('pages:zonesPage.fortresses')}
+                </h3>
                 <div className="zones-zone-grid">
                   {pairing.fortresses.map((zone) => (
                     <ZoneLink key={zone.id} zone={zone} />

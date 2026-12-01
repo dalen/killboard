@@ -215,18 +215,17 @@ export const GameObject = (): ReactElement => {
               {t('pages:gameobject.noSpawnLocations')}
             </div>
           )}
-          {entry.spawns.length > 0 &&
-            (zone == null || mapSetup == null) && (
-              <MapFallback
-                key={zone?.id ?? 'unmapped'}
-                zoneId={zone?.id}
-                zoneName={zone?.name}
-                mapUnavailableText={t('pages:gameobject.mapUnavailable')}
-                markersUnavailableText={t(
-                  'pages:gameobject.mapMarkersUnavailable',
-                )}
-              />
-            )}
+          {entry.spawns.length > 0 && (zone == null || mapSetup == null) && (
+            <MapFallback
+              key={zone?.id ?? 'unmapped'}
+              zoneId={zone?.id}
+              zoneName={zone?.name}
+              mapUnavailableText={t('pages:gameobject.mapUnavailable')}
+              markersUnavailableText={t(
+                'pages:gameobject.mapMarkersUnavailable',
+              )}
+            />
+          )}
         </div>
       </div>
     </div>

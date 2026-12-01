@@ -2,6 +2,8 @@
 // map's edges (OUTSIDE_TOOLTIP_PANE).
 .zone-leaflet-map-frame {
   position: relative;
+  // Lets the map's height follow its width (cqw), plus the control strip.
+  container-type: inline-size;
   // Over the page around the map, below Bulma's navbar dropdowns and modals.
   z-index: 1;
 }
@@ -67,12 +69,46 @@
 
 .zone-leaflet-map {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  // The square zone image, below a strip for the controls (CONTROL_STRIP).
+  height: calc(100cqw + var(--map-control-strip, 0px));
   background: #0b0b0b;
   border-radius: 4px;
   // Keep Leaflet's panes and controls below Bulma's navbar dropdowns and modals.
   isolation: isolate;
   z-index: 0;
+
+  // The controls share one row in the strip above the image.
+  .leaflet-top .leaflet-control {
+    margin-top: 10px;
+  }
+
+  .leaflet-control-zoom {
+    display: flex;
+
+    a {
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+    }
+
+    .leaflet-control-zoom-in {
+      border-bottom: none;
+      border-top-right-radius: 0;
+      border-bottom-left-radius: 2px;
+    }
+
+    .leaflet-control-zoom-out {
+      border-left: 1px solid #ccc;
+      border-top-right-radius: 2px;
+      border-bottom-left-radius: 0;
+    }
+  }
+
+  .leaflet-control-layers-toggle {
+    width: 30px;
+    height: 30px;
+    background-size: 20px 20px;
+  }
 
   .leaflet-control-layers {
     background: #1b1b1b;

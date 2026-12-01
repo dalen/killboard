@@ -74,7 +74,12 @@ describe('aggregateEquipmentStats', () => {
       bonuses: [
         { bonus: { __typename: 'Ability' }, itemsRequired: 1 },
         {
-          bonus: { __typename: 'ItemStat', percentage: true, stat: Stat.Block, value: 1 },
+          bonus: {
+            __typename: 'ItemStat',
+            percentage: true,
+            stat: Stat.Block,
+            value: 1,
+          },
           itemsRequired: 1,
         },
       ],

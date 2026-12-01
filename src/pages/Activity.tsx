@@ -12,13 +12,16 @@ import {
 } from '@/components/global/WarhammerFormControls';
 import { CareerIcon } from '@/components/CareerIcon';
 import { getCareerRealm } from '@/components/kill/careerRealm';
-import type { Career } from '@/__generated__/graphql';
 import { INSTANCE_RUN_FAMILIES } from '@/components/instance_run/instanceRunFamilies';
 import {
-  formatKillTime,
   type KillTimeZoneMode,
+  formatKillTime,
 } from '@/components/kill/killTime';
-import type { InstanceRunFilterInput, Query } from '@/__generated__/graphql';
+import type {
+  Career,
+  InstanceRunFilterInput,
+  Query,
+} from '@/__generated__/graphql';
 import type { ReactElement, ReactNode } from 'react';
 import './Activity.scss';
 

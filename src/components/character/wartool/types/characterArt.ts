@@ -4,12 +4,12 @@
  * WarEmu Dev API
  * OpenAPI spec version: v1
  */
-import type { CharacterArtColorChoice } from "./characterArtColorChoice";
-import type { CharacterArtColorEntry } from "./characterArtColorEntry";
-import type { CharacterArtData } from "./characterArtData";
-import type { CharacterArtPartChoice } from "./characterArtPartChoice";
-import type { FigLeafGender } from "./figLeafGender";
-import type { FigLeafRace } from "./figLeafRace";
+import type { CharacterArtColorChoice } from './characterArtColorChoice';
+import type { CharacterArtColorEntry } from './characterArtColorEntry';
+import type { CharacterArtData } from './characterArtData';
+import type { CharacterArtPartChoice } from './characterArtPartChoice';
+import type { FigLeafGender } from './figLeafGender';
+import type { FigLeafRace } from './figLeafRace';
 
 export type CharacterArt = {
   /** Record index in the figleaf.db character art table */

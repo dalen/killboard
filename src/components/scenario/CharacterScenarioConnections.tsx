@@ -33,14 +33,14 @@ const CHARACTER_SCENARIO_DEATHS = gql`
   }
 `;
 
-interface ConnectionPlayer {
+type ConnectionPlayer = {
   career: Career;
   id: string;
   losses: number;
   matches: number;
   name: string;
   wins: number;
-}
+};
 
 const dateInputValue = (date: Date): string => {
   const offsetDate = new Date(
@@ -184,6 +184,7 @@ export const CharacterScenarioConnections = ({
             if (!connection?.pageInfo.hasNextPage || !after) {
               break;
             }
+            // oxlint-disable-next-line no-unmodified-loop-condition -- set by the effect cleanup
           } while (!cancelled);
           if (cancelled) {
             break;

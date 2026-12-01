@@ -65,7 +65,12 @@ const BLANK_ZONE_VALUE = '__blank_zone__';
 export const ItemVendorsSell = ({ itemId }: { itemId: string | undefined }) => {
   const [perPage, setPerPage] = useState(25);
   const [search, setSearch] = useSearchParams();
-  const realmFilter = search.get('vendorRealm') ?? 'all';
+  const realmParam = search.get('vendorRealm');
+  const realmFilter: Realm | 'all' = Object.values(Realm).includes(
+    realmParam as Realm,
+  )
+    ? (realmParam as Realm)
+    : 'all';
   const zoneFilter = search.get('vendorZone') ?? 'all';
   const { t } = useTranslation(['common', 'components']);
   const { loading, error, data, refetch } = useQuery<Query>(ITEM_INFO, {
@@ -114,15 +119,15 @@ export const ItemVendorsSell = ({ itemId }: { itemId: string | undefined }) => {
       .filter((creature) => creature.spawns.length > 0)
       .map((creature) => ({ vendorItem, creature })),
   );
-  const realmOptions = Array.from(
-    new Set(
+  const realmOptions = [
+    ...new Set(
       allCreatures
         .map(({ creature }) => creature.realm)
         .filter((realm): realm is Realm => realm != null),
     ),
-  ).sort();
-  const availableZones = Array.from(
-    new Set(
+  ].sort();
+  const availableZones = [
+    ...new Set(
       allCreatures
         .filter(
           ({ creature }) =>
@@ -134,7 +139,7 @@ export const ItemVendorsSell = ({ itemId }: { itemId: string | undefined }) => {
             .filter((zone) => zone.length > 0),
         ),
     ),
-  ).sort((a, b) => a.localeCompare(b));
+  ].sort((a, b) => a.localeCompare(b));
   const hasBlankZone = allCreatures.some(
     ({ creature }) =>
       (realmFilter === 'all' || creature.realm === realmFilter) &&
@@ -304,9 +309,7 @@ export const ItemVendorsSell = ({ itemId }: { itemId: string | undefined }) => {
               {creatures.map((creature) => (
                 <tr key={`${vendorIndex}-${creature.id}`}>
                   <td>
-                    <Link to={`/creature/${creature.id}`}>
-                      {creature.name}
-                    </Link>
+                    <Link to={`/creature/${creature.id}`}>{creature.name}</Link>
                   </td>
                   <td>
                     {creature.realm === Realm.Order && (

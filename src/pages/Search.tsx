@@ -12,10 +12,10 @@ import { itemNameClass } from '@/itemUtils';
 import type { SearchQuery } from '@/__generated__/graphql';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import {
+  type SearchResult,
   getSearchResultIcon,
   getSearchResultLink,
   getSearchResultZone,
-  type SearchResult,
 } from '@/pages/searchResults';
 import { type ReactElement, type ReactNode, useState } from 'react';
 import clsx from 'clsx';

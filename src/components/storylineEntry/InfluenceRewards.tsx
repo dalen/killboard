@@ -36,10 +36,7 @@ export const InfluenceRewards = ({
       .filter((item) => career === null || canUseItem(item.item, career))
       .map((reward) => (
         <div key={reward.item.id}>
-          <ItemPopupTrigger
-            itemId={reward.item.id}
-            placement="top"
-          >
+          <ItemPopupTrigger itemId={reward.item.id} placement="top">
             <div>
               <Link to={`/item/${reward.item.id}`}>
                 <figure className="image is-48x48">

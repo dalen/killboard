@@ -233,7 +233,12 @@ const hasItemFilter = (
     const value = search.get(key);
     if (value == null) return false;
     if (key === 'query') return value.trim().length > 0;
-    if (key === 'type' || key === 'slot' || key === 'rarity' || key === 'unique') {
+    if (
+      key === 'type' ||
+      key === 'slot' ||
+      key === 'rarity' ||
+      key === 'unique'
+    ) {
       return value !== 'all' && value !== '';
     }
     if (key === 'stat') return value !== 'any' && value !== '';
@@ -246,7 +251,7 @@ const getSort = (search: URLSearchParams): ItemSortInput[] => {
     SORT_FIELDS.find((value) => value === search.get('sort')) ?? 'name';
   const direction =
     search.get('direction') === 'desc' ? SortEnumType.Desc : SortEnumType.Asc;
-  return [{ [field]: direction } as ItemSortInput, { id: SortEnumType.Asc }];
+  return [{ [field]: direction }, { id: SortEnumType.Asc }];
 };
 
 const setFilter = ({
@@ -423,7 +428,10 @@ export const Items = ({
   if (error && !isSetView) {
     return <ErrorMessage name={error.name} message={error.message} />;
   }
-  if ((data?.items?.nodes == null || data.items.pageInfo == null) && !isSetView) {
+  if (
+    (data?.items?.nodes == null || data.items.pageInfo == null) &&
+    !isSetView
+  ) {
     return <ErrorMessage customText={t('common:notFound')} />;
   }
 
@@ -513,12 +521,18 @@ export const Items = ({
     <div className="tabs is-boxed warhammer-profile-tabs equipment-mode-tabs">
       <ul>
         <li className={!isSetView ? 'is-active' : undefined}>
-          <Link to={equipmentModeUrl('browse')} aria-current={!isSetView ? 'page' : undefined}>
+          <Link
+            to={equipmentModeUrl('browse')}
+            aria-current={!isSetView ? 'page' : undefined}
+          >
             {t('pages:equipment.browseEquipment')}
           </Link>
         </li>
         <li className={isSetView ? 'is-active' : undefined}>
-          <Link to={equipmentModeUrl('sets')} aria-current={isSetView ? 'page' : undefined}>
+          <Link
+            to={equipmentModeUrl('sets')}
+            aria-current={isSetView ? 'page' : undefined}
+          >
             {t('pages:equipment.compareSets')}
           </Link>
         </li>
@@ -531,17 +545,27 @@ export const Items = ({
       <div className="container is-max-widescreen equipment-page mt-2">
         <nav className="breadcrumb" aria-label="breadcrumbs">
           <ul>
-            <li><Link to="/">{t('common:home')}</Link></li>
-            <li className="is-active"><Link to="/equipment">{t('pages:equipment.title')}</Link></li>
+            <li>
+              <Link to="/">{t('common:home')}</Link>
+            </li>
+            <li className="is-active">
+              <Link to="/equipment">{t('pages:equipment.title')}</Link>
+            </li>
           </ul>
         </nav>
         <header className="equipment-page-heading">
           <h1 className="title is-3">{t('pages:equipment.title')}</h1>
-          <Link className="button" to="/item-compare">{t('pages:equipment.compareItems')}</Link>
+          <Link className="button" to="/item-compare">
+            {t('pages:equipment.compareItems')}
+          </Link>
         </header>
         {renderCareerPicker()}
         {renderEquipmentModeTabs()}
-        <EquipmentSets career={selectedCareer} search={search} setSearch={setSearch} />
+        <EquipmentSets
+          career={selectedCareer}
+          search={search}
+          setSearch={setSearch}
+        />
       </div>
     );
   }

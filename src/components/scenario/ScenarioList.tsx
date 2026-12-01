@@ -243,10 +243,7 @@ export const ScenarioList = ({
                 </p>
                 <p className="title is-4 mb-1">
                   {recordedWinnerCount > 0
-                    ? `${(
-                        (orderWins / recordedWinnerCount) *
-                        100
-                      ).toFixed(1)}%`
+                    ? `${((orderWins / recordedWinnerCount) * 100).toFixed(1)}%`
                     : '—'}
                 </p>
                 <p className="is-size-7 mb-0">
@@ -308,7 +305,9 @@ export const ScenarioList = ({
                     <p className="is-size-7 mb-1">
                       {t('components:scenarioList.averageDuration')}
                     </p>
-                    <p className="has-text-weight-bold mb-0">{averageDuration}</p>
+                    <p className="has-text-weight-bold mb-0">
+                      {averageDuration}
+                    </p>
                   </div>
                 </div>
                 <div className="column">
@@ -324,7 +323,9 @@ export const ScenarioList = ({
                     <p className="is-size-7 mb-1">
                       {t('components:scenarioList.averagePlayers')}
                     </p>
-                    <p className="has-text-weight-bold mb-0">{averagePlayers}</p>
+                    <p className="has-text-weight-bold mb-0">
+                      {averagePlayers}
+                    </p>
                   </div>
                 </div>
               </div>

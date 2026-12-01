@@ -6,8 +6,8 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { GUILD_INFO_FRAGMENT, GuildInfo } from '@/components/guild/GuildInfo';
 import { GuildFeud } from '@/components/guild/GuildFeud';
 import {
-  WarhammerFilterPanel,
   WarhammerDateInput,
+  WarhammerFilterPanel,
   WarhammerResetFilters,
   WarhammerSelect,
 } from '@/components/global/WarhammerFormControls';
@@ -24,11 +24,11 @@ type GuildFeudInfoData = Pick<
   'guild1' | 'guild2' | 'guild1kills' | 'guild2kills'
 >;
 
-interface GuildFeudInfoVariables {
+type GuildFeudInfoVariables = {
   guildId1: string;
   guildId2: string;
   time?: DateTimeOperationFilterInput;
-}
+};
 
 const PERIODS = ['7', '30', '90', 'all'] as const;
 
@@ -42,7 +42,8 @@ const getLocalDate = (date: Date): string => {
 const getValidDate = (value: string | null): string => {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
   const date = new Date(`${value}T00:00:00.000Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  return !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
     ? value
     : '';
 };
@@ -109,15 +110,14 @@ export const GuildFeudPage = (): ReactElement => {
   let period = '30';
   if (hasCustomRange) {
     period = 'custom';
-  } else if (
-    PERIODS.includes(requestedPeriod as (typeof PERIODS)[number])
-  ) {
+  } else if (PERIODS.includes(requestedPeriod as (typeof PERIODS)[number])) {
     period = requestedPeriod;
   }
   const from = getValidDate(search.get('from'));
   const through = getValidDate(search.get('through'));
   const hasChangedPeriod =
-    period !== '30' || (search.get('period') !== null && search.get('period') !== '30');
+    period !== '30' ||
+    (search.get('period') !== null && search.get('period') !== '30');
   const time = useMemo(() => {
     if (period === 'custom') {
       const range: DateTimeOperationFilterInput = {};
@@ -202,7 +202,9 @@ export const GuildFeudPage = (): ReactElement => {
 
   const resetFilters = (): void => {
     const next = new URLSearchParams(search);
-    ['period', 'from', 'through', ...PAGINATION_KEYS].forEach((key) => next.delete(key));
+    ['period', 'from', 'through', ...PAGINATION_KEYS].forEach((key) =>
+      next.delete(key),
+    );
     setSearch(next);
   };
 

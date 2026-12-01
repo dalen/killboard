@@ -106,7 +106,9 @@ export const StorylineActivity = (): ReactElement => {
             {entry.name}
           </h1>
           <div className="tags mb-3">
-            <span className="tag is-warning is-light">{entry.activityType}</span>
+            <span className="tag is-warning is-light">
+              {entry.activityType}
+            </span>
             {entry.zone?.name && (
               <ZoneLink
                 id={entry.zone.id}
@@ -116,12 +118,15 @@ export const StorylineActivity = (): ReactElement => {
             )}
           </div>
           {entry.text && (
-            <div className="content" dangerouslySetInnerHTML={{ __html: entry.text }} />
+            <div
+              className="content"
+              dangerouslySetInnerHTML={{ __html: entry.text }}
+            />
           )}
         </div>
       </div>
 
-      {entry.tasks.length > 0 ? (
+      {entry.tasks.length > 0 && (
         <div className="table-container">
           <table
             className={clsx(
@@ -154,10 +159,6 @@ export const StorylineActivity = (): ReactElement => {
               ))}
             </tbody>
           </table>
-        </div>
-      ) : (
-        <div className="notification is-dark">
-          {t('pages:warJournalStorylineActivity.noTasks')}
         </div>
       )}
     </div>

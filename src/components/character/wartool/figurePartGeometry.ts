@@ -1,9 +1,12 @@
-import { Bone, SkinnedMesh, type Object3D } from "three";
+import { Bone, type Object3D, SkinnedMesh } from 'three';
 
 /** Resolve a WAR mesh location from converter metadata, or the region suffix used by WAR GLBs. */
-export const warMeshId = (mesh: Pick<SkinnedMesh, "name" | "userData">): number | undefined => {
+export const warMeshId = (
+  mesh: Pick<SkinnedMesh, 'name' | 'userData'>,
+): number | undefined => {
   const metadata = mesh.userData.war_mesh_id;
-  if (typeof metadata === "number" && Number.isInteger(metadata)) return metadata;
+  if (typeof metadata === 'number' && Number.isInteger(metadata))
+    return metadata;
   const suffix = /_(\d+)$/.exec(mesh.name)?.[1];
   return suffix == null ? undefined : Number(suffix);
 };
@@ -35,7 +38,8 @@ export const selectFigurePartGeometry = (
 
   const removed: Object3D[] = [];
   for (const [original, copy] of pairs) {
-    if (!(original instanceof SkinnedMesh) || !(copy instanceof SkinnedMesh)) continue;
+    if (!(original instanceof SkinnedMesh) || !(copy instanceof SkinnedMesh))
+      continue;
     const location = warMeshId(original);
     if (location == null || !selectedLocations.has(location)) {
       removed.push(copy);
@@ -43,9 +47,13 @@ export const selectFigurePartGeometry = (
     }
 
     copy.userData.war_mesh_id = location;
-    const bones = original.skeleton.bones.map((bone) => sourceToClone.get(bone));
+    const bones = original.skeleton.bones.map((bone) =>
+      sourceToClone.get(bone),
+    );
     if (bones.some((bone) => !(bone instanceof Bone))) {
-      throw new Error(`Selected FigurePart mesh ${original.name} references a bone outside its GLB scene.`);
+      throw new Error(
+        `Selected FigurePart mesh ${original.name} references a bone outside its GLB scene.`,
+      );
     }
     copy.skeleton = original.skeleton.clone();
     copy.skeleton.bones = bones as Bone[];

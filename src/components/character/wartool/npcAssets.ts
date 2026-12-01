@@ -1,7 +1,7 @@
-import { useQuery } from "@tanstack/react-query";
-import type { PartDyes } from "./dyes";
+import { useQuery } from '@tanstack/react-query';
+import type { PartDyes } from './dyes';
 
-export const clientAssetsUrl = "https://assets.warol.net/live";
+export const clientAssetsUrl = 'https://assets.warol.net/live';
 
 /** A creature model's entry in the NPC index: the skeleton it is rigged to and its animation set */
 export type NpcIndexEntry = { skeleton: string; set: number };
@@ -64,23 +64,37 @@ export const figurePartUrl = (part: string, body: string) =>
 
 /** The player body rigged to `skeleton`, if it is one */
 export const figureBody = (index: FiguresIndex, skeleton: string) =>
-  Object.entries(index.bodies).find(([, entry]) => entry.skeleton === skeleton)?.[0];
+  Object.entries(index.bodies).find(
+    ([, entry]) => entry.skeleton === skeleton,
+  )?.[0];
 
 /** Whether the figure part is published on the body */
-export const hasFigurePart = (index: FiguresIndex, part: string, body: string) =>
-  index.parts[part]?.includes(body) === true;
+export const hasFigurePart = (
+  index: FiguresIndex,
+  part: string,
+  body: string,
+) => Object.hasOwn(index.parts, part) && index.parts[part].includes(body);
 
 /** The figure part a worn item model shows on an NPC rigged to `skeleton`, if one is published */
 const itemPart = (index: FiguresIndex, modelId: number, careerId?: string) => {
   const item = index.items[modelId];
-  return (careerId == null ? undefined : item?.careers?.[careerId]) ?? item?.part;
+  return (
+    (careerId == null ? undefined : item?.careers?.[careerId]) ?? item?.part
+  );
 };
 
 /** A worn item's FigurePart for the selected career, falling back to its generic mapping. */
-export const wornPart = (index: FiguresIndex, modelId: number, skeleton: string, careerId?: string) => {
+export const wornPart = (
+  index: FiguresIndex,
+  modelId: number,
+  skeleton: string,
+  careerId?: string,
+) => {
   const body = figureBody(index, skeleton);
   const part = itemPart(index, modelId, careerId);
-  return body != null && part != null && hasFigurePart(index, part, body) ? { part, body } : null;
+  return body != null && part != null && hasFigurePart(index, part, body)
+    ? { part, body }
+    : null;
 };
 
 /**
@@ -88,14 +102,22 @@ export const wornPart = (index: FiguresIndex, modelId: number, skeleton: string,
  * client paints on the skin the other parts' meshes show (an Empire guard's pants): null when the
  * item shows no part, or one with meshes
  */
-export const paintedPart = (index: FiguresIndex, modelId: number, skeleton: string, careerId?: string) => {
+export const paintedPart = (
+  index: FiguresIndex,
+  modelId: number,
+  skeleton: string,
+  careerId?: string,
+) => {
   const body = figureBody(index, skeleton);
   const part = itemPart(index, modelId, careerId);
-  return body != null && part != null && !hasFigurePart(index, part, body) ? { part, body } : null;
+  return body != null && part != null && !hasFigurePart(index, part, body)
+    ? { part, body }
+    : null;
 };
 
 /** A motion: the skeleton with one animation, which plays on any NPC rigged to it */
-export const motionUrl = (motion: string) => `${clientAssetsUrl}/art/anims/${motion}.glb`;
+export const motionUrl = (motion: string) =>
+  `${clientAssetsUrl}/art/anims/${motion}.glb`;
 
 /**
  * How much bigger the creature model's held items are drawn: its monnifs.csv row's Weapon Scale
@@ -112,24 +134,29 @@ const fetchJson = async <T>(url: string): Promise<T> => {
 /** The NPC index, by creature model id; it only changes with the client, so it is fetched once */
 export const useNpcIndex = (initialData?: Record<string, NpcIndexEntry>) =>
   useQuery({
-    queryKey: ["client-assets", "npcs"],
-    queryFn: () => fetchJson<Record<string, NpcIndexEntry>>(`${clientAssetsUrl}/npcs/index.json`),
+    queryKey: ['client-assets', 'npcs'],
+    queryFn: () =>
+      fetchJson<Record<string, NpcIndexEntry>>(
+        `${clientAssetsUrl}/npcs/index.json`,
+      ),
     initialData,
     staleTime: Infinity,
   });
 
 export const useFiguresIndex = (initialData?: FiguresIndex) =>
   useQuery({
-    queryKey: ["client-assets", "figures"],
-    queryFn: () => fetchJson<FiguresIndex>(`${clientAssetsUrl}/art/figures/index.json`),
+    queryKey: ['client-assets', 'figures'],
+    queryFn: () =>
+      fetchJson<FiguresIndex>(`${clientAssetsUrl}/art/figures/index.json`),
     initialData,
     staleTime: Infinity,
   });
 
 export const useAnimSet = (set: number | undefined) =>
   useQuery({
-    queryKey: ["client-assets", "animsets", set],
-    queryFn: () => fetchJson<AnimSet>(`${clientAssetsUrl}/animsets/${set}.json`),
+    queryKey: ['client-assets', 'animsets', set],
+    queryFn: () =>
+      fetchJson<AnimSet>(`${clientAssetsUrl}/animsets/${set}.json`),
     enabled: set != null,
     staleTime: Infinity,
   });
@@ -139,26 +166,26 @@ export const useAnimSet = (set: number | undefined) =>
  * the anim list of the wield's ready state in the client's anim_statedef_lookup.xml
  */
 const wieldStances: Record<number, string> = {
-  1: "un",
-  2: "hw",
-  3: "sp",
-  4: "ar",
-  5: "hws",
-  6: "sp",
-  7: "ri",
-  8: "ga",
-  9: "st",
-  10: "gs",
-  11: "po",
-  13: "dw",
-  14: "dg",
-  15: "dd",
-  16: "dg",
-  21: "th",
-  22: "ar",
-  23: "ri",
-  24: "pi",
-  31: "hwf",
+  1: 'un',
+  2: 'hw',
+  3: 'sp',
+  4: 'ar',
+  5: 'hws',
+  6: 'sp',
+  7: 'ri',
+  8: 'ga',
+  9: 'st',
+  10: 'gs',
+  11: 'po',
+  13: 'dw',
+  14: 'dg',
+  15: 'dd',
+  16: 'dg',
+  21: 'th',
+  22: 'ar',
+  23: 'ri',
+  24: 'pi',
+  31: 'hwf',
 };
 
 /**
@@ -168,7 +195,7 @@ const wieldStances: Record<number, string> = {
 export const parseAnimMatrix = (text: string) => {
   const matrix = new Map<number, number[]>();
   for (const line of text.split(/\r?\n/)) {
-    const [, mainHand, ...wields] = line.split(",");
+    const [, mainHand, ...wields] = line.split(',');
     if (mainHand != null && /^\d+$/.test(mainHand)) {
       matrix.set(Number(mainHand), wields.map(Number));
     }
@@ -177,18 +204,20 @@ export const parseAnimMatrix = (text: string) => {
 };
 
 /** The stance (anim list tag) of a wield, if it has its own */
-export const stanceOfWield = (wield: number): string | undefined => wieldStances[wield];
+export const stanceOfWield = (wield: number): string | undefined =>
+  wieldStances[wield];
 
 /** The stance a creature holding objects of these matrix kinds stands in, if it has its own */
 export const wieldStance = (
   matrix: Map<number, number[]>,
   mainHandKind: number,
   offHandKind: number,
-): string | undefined => stanceOfWield(matrix.get(mainHandKind)?.[offHandKind] ?? 0);
+): string | undefined =>
+  stanceOfWield(matrix.get(mainHandKind)?.[offHandKind] ?? 0);
 
 export const useAnimMatrix = () =>
   useQuery({
-    queryKey: ["client-assets", "anim_matrix"],
+    queryKey: ['client-assets', 'anim_matrix'],
     queryFn: async () => {
       const url = `${clientAssetsUrl}/data/gamedata/anim_matrix.csv`;
       const response = await fetch(url);
@@ -200,7 +229,7 @@ export const useAnimMatrix = () =>
     staleTime: Infinity,
   });
 
-const stanceOrder = (stance: string) => (stance === "un" ? 0 : 1);
+const stanceOrder = (stance: string) => (stance === 'un' ? 0 : 1);
 
 /** The unarmed list first, then the rest by name */
 export const sortedStances = (animSet: AnimSet) =>

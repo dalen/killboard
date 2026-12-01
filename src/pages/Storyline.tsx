@@ -20,6 +20,7 @@ const WAR_JOURNAL_STORYLINE_DETAILS = gql`
       entries {
         id
         name
+        shortTitle
         isRvR
         zone {
           id
@@ -34,12 +35,12 @@ const WAR_JOURNAL_STORYLINE_DETAILS = gql`
   }
 `;
 
-interface EntryFilters {
+type EntryFilters = {
   query: string;
   zone: string;
   area: string;
   rvr: string;
-}
+};
 
 const readFilters = (search: URLSearchParams): EntryFilters => ({
   query: search.get('q') ?? '',
@@ -93,14 +94,14 @@ export const Storyline = (): ReactElement => {
         .filter((entry) => entry.zone != null)
         .map((entry) => [entry.zone!.id, entry.zone!.name] as const),
     ),
-    ].toSorted((a, b) => a[1].localeCompare(b[1]));
+  ].toSorted((a, b) => a[1].localeCompare(b[1]));
   const areas = [
     ...new Map(
       storyline.entries
         .filter((entry) => entry.area?.name)
         .map((entry) => [entry.area!.id, entry.area!.name!] as const),
     ),
-    ].toSorted((a, b) => a[1].localeCompare(b[1]));
+  ].toSorted((a, b) => a[1].localeCompare(b[1]));
   const appliedFilters = readFilters(search);
   const normalizedQuery = appliedFilters.query.trim().toLocaleLowerCase();
   const filteredEntries = storyline.entries
@@ -109,10 +110,13 @@ export const Storyline = (): ReactElement => {
       const matchesQuery =
         !normalizedQuery ||
         entry.name.toLocaleLowerCase().includes(normalizedQuery) ||
+        entry.shortTitle?.toLocaleLowerCase().includes(normalizedQuery) ||
         entry.zone?.name.toLocaleLowerCase().includes(normalizedQuery) ||
         entry.area?.name?.toLocaleLowerCase().includes(normalizedQuery);
-      const matchesZone = !appliedFilters.zone || entry.zone?.id === appliedFilters.zone;
-      const matchesArea = !appliedFilters.area || entry.area?.id === appliedFilters.area;
+      const matchesZone =
+        !appliedFilters.zone || entry.zone?.id === appliedFilters.zone;
+      const matchesArea =
+        !appliedFilters.area || entry.area?.id === appliedFilters.area;
       const matchesRvR =
         appliedFilters.rvr === 'all' ||
         (appliedFilters.rvr === 'rvr' ? entry.isRvR : !entry.isRvR);
@@ -203,7 +207,10 @@ export const Storyline = (): ReactElement => {
                 value={draftFilters.query}
                 placeholder={t('pages:warJournalStoryline.searchPlaceholder')}
                 onChange={(event) =>
-                  setDraftFilters({ ...draftFilters, query: event.currentTarget.value })
+                  setDraftFilters({
+                    ...draftFilters,
+                    query: event.currentTarget.value,
+                  })
                 }
               />
             </div>
@@ -216,10 +223,15 @@ export const Storyline = (): ReactElement => {
                   id="storyline-zone-filter"
                   value={draftFilters.zone}
                   onChange={(event) =>
-                    setDraftFilters({ ...draftFilters, zone: event.currentTarget.value })
+                    setDraftFilters({
+                      ...draftFilters,
+                      zone: event.currentTarget.value,
+                    })
                   }
                 >
-                  <option value="">{t('pages:warJournalStoryline.allZones')}</option>
+                  <option value="">
+                    {t('pages:warJournalStoryline.allZones')}
+                  </option>
                   {zones.map(([zoneId, zoneName]) => (
                     <option key={zoneId} value={zoneId}>
                       {zoneName}
@@ -237,10 +249,15 @@ export const Storyline = (): ReactElement => {
                   id="storyline-area-filter"
                   value={draftFilters.area}
                   onChange={(event) =>
-                    setDraftFilters({ ...draftFilters, area: event.currentTarget.value })
+                    setDraftFilters({
+                      ...draftFilters,
+                      area: event.currentTarget.value,
+                    })
                   }
                 >
-                  <option value="">{t('pages:warJournalStoryline.allAreas')}</option>
+                  <option value="">
+                    {t('pages:warJournalStoryline.allAreas')}
+                  </option>
                   {areas.map(([areaId, areaName]) => (
                     <option key={areaId} value={areaId}>
                       {areaName}
@@ -258,12 +275,21 @@ export const Storyline = (): ReactElement => {
                   id="storyline-rvr-filter"
                   value={draftFilters.rvr}
                   onChange={(event) =>
-                    setDraftFilters({ ...draftFilters, rvr: event.currentTarget.value })
+                    setDraftFilters({
+                      ...draftFilters,
+                      rvr: event.currentTarget.value,
+                    })
                   }
                 >
-                  <option value="all">{t('pages:warJournalStoryline.allEntries')}</option>
-                  <option value="rvr">{t('pages:warJournalStoryline.rvrEntries')}</option>
-                  <option value="pve">{t('pages:warJournalStoryline.pveEntries')}</option>
+                  <option value="all">
+                    {t('pages:warJournalStoryline.allEntries')}
+                  </option>
+                  <option value="rvr">
+                    {t('pages:warJournalStoryline.rvrEntries')}
+                  </option>
+                  <option value="pve">
+                    {t('pages:warJournalStoryline.pveEntries')}
+                  </option>
                 </select>
               </div>
             </div>
@@ -310,7 +336,7 @@ export const Storyline = (): ReactElement => {
             <tbody>
               {filteredEntries.map(({ entry, number }) => (
                 <tr key={entry.id}>
-                  <td>{number}</td>
+                  <td>{entry.shortTitle || number}</td>
                   <td>
                     <Link to={`/storylines/${storyline.id}/${entry.id}`}>
                       {entry.name}
@@ -324,9 +350,13 @@ export const Storyline = (): ReactElement => {
                   </td>
                   <td>
                     {entry.isRvR ? (
-                      <span className="tag is-warning is-light">{t('pages:warJournalStoryline.rvr')}</span>
+                      <span className="tag is-warning is-light">
+                        {t('pages:warJournalStoryline.rvr')}
+                      </span>
                     ) : (
-                      <span className="has-text-grey">{t('pages:warJournalStoryline.pve')}</span>
+                      <span className="has-text-grey">
+                        {t('pages:warJournalStoryline.pve')}
+                      </span>
                     )}
                   </td>
                 </tr>

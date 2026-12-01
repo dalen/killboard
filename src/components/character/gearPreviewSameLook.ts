@@ -19,16 +19,32 @@ export const findSameLookMatch = (
 ): SameLookMatch => {
   const slots = Array.isArray(searchSlots) ? searchSlots : [searchSlots];
   const id = Number(itemId);
-  const sameGroup = groups.find((group) => slots.includes(group.slot) && group.itemIds.includes(id));
+  const sameGroup = groups.find(
+    (group) => slots.includes(group.slot) && group.itemIds.includes(id),
+  );
   if (sameGroup) {
-    const itemIds = [...new Set(groups
-      .filter((group) => slots.includes(group.slot) && group.lookGroup === sameGroup.lookGroup)
-      .flatMap((group) => group.itemIds))];
+    const itemIds = [
+      ...new Set(
+        groups
+          .filter(
+            (group) =>
+              slots.includes(group.slot) &&
+              group.lookGroup === sameGroup.lookGroup,
+          )
+          .flatMap((group) => group.itemIds),
+      ),
+    ];
     return { kind: 'lookGroup', value: sameGroup.lookGroup, itemIds };
   }
 
-  const sameModel = [...new Set(groups
-    .filter((group) => slots.includes(group.slot) && group.modelId === modelId)
-    .flatMap((group) => group.itemIds))];
+  const sameModel = [
+    ...new Set(
+      groups
+        .filter(
+          (group) => slots.includes(group.slot) && group.modelId === modelId,
+        )
+        .flatMap((group) => group.itemIds),
+    ),
+  ];
   return { kind: 'modelId', value: modelId, itemIds: sameModel };
 };

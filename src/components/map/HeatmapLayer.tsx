@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { ImageOverlay } from 'react-leaflet';
-import simpleheat from 'simpleheat';
+import SimpleHeat from 'simpleheat';
 import type { ReactElement } from 'react';
 import { HEATMAP_GRID_SIZE, MAP_BOUNDS } from '@/components/map/coordinates';
 
@@ -24,7 +24,7 @@ const renderHeatmap = (
 
   const cell = resolution / HEATMAP_GRID_SIZE;
   const max = points.reduce((acc, point) => Math.max(acc, point.count), 0) || 1;
-  simpleheat(canvas)
+  new SimpleHeat(canvas)
     .data(
       points.map((point): [number, number, number] => [
         point.x * cell + cell / 2,

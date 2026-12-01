@@ -46,7 +46,7 @@ type ContributionMetric =
   | 'protection'
   | 'objectiveScore';
 
-interface Standout {
+type Standout = {
   career: Career;
   characterId: string;
   damage: number;
@@ -61,7 +61,7 @@ interface Standout {
   scenarios: number;
   winRate: number;
   wins: number;
-}
+};
 
 const metricLabels: Record<RankingMetric, string> = {
   wins: 'Wins',
@@ -213,25 +213,23 @@ const getStandouts = ({
     }
     return value[key];
   };
+  const metricValue = (standout: Standout): number => {
+    if (contributionMetrics.includes(metric as ContributionMetric)) {
+      return contributionValue(standout, metric as ContributionMetric);
+    }
+    return standout[metric];
+  };
   return values
-    .toSorted((left, right) => {
-      const metricValue = (standout: Standout): number => {
-        if (contributionMetrics.includes(metric as ContributionMetric)) {
-          return contributionValue(standout, metric as ContributionMetric);
-        }
-        return standout[metric];
-      };
-
-      return (
+    .toSorted(
+      (left, right) =>
         metricValue(right) - metricValue(left) ||
         right.scenarios - left.scenarios ||
-        right.kills - left.kills
-      );
-    })
+        right.kills - left.kills,
+    )
     .slice(0, limit);
 };
 
-interface ScenarioBreakdownEntry {
+type ScenarioBreakdownEntry = {
   averageDurationSeconds: number;
   averagePlayers: number;
   destructionWins: number;
@@ -240,7 +238,7 @@ interface ScenarioBreakdownEntry {
   name: string;
   orderWins: number;
   topPlayer?: Standout;
-}
+};
 
 type ScenarioBreakdownSortKey =
   | 'name'
@@ -436,8 +434,8 @@ const ScenarioBreakdown = ({
           <p>
             Activity and realm balance for the selected time window. Balanced
             means a 45-55% completed-match win rate, Watch means 40-60%, and
-            Lopsided falls outside that range. Top killer is the player with
-            the most total kills for that map in this window.
+            Lopsided falls outside that range. Top killer is the player with the
+            most total kills for that map in this window.
           </p>
         </div>
         <div className="scenario-breakdown-controls">

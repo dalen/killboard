@@ -24,17 +24,17 @@ git push --set-upstream origin contrib/<feature>
 
 The website tools are also maintained as independently pullable repositories. This is the simplest route when only one feature is wanted.
 
-| Feature | Standalone repository | Primary killboard paths |
-| --- | --- | --- |
-| Class Activity | `Emissaryx/ror-class-activity` | `src/components/classActivity`, `src/pages/ClassActivity.tsx` |
-| Creatures | `Emissaryx/ror-creatures` | `src/components/creature`, `src/pages/Creatures.tsx`, `src/pages/Creature.tsx` |
-| Instances | `Emissaryx/ror-instances` | `src/components/instance_run`, `src/components/instance_statistics`, instance pages |
-| Items | `Emissaryx/ror-items` | `src/components/item`, item pages |
-| Loadout | `Emissaryx/ror-loadout` | standalone planner implementation |
-| Quests | `Emissaryx/ror-quests` | quest pages and related catalogue components |
-| Realm Rank | `Emissaryx/ror-realmrank` | realm-rank pages and components |
-| Scenarios | `Emissaryx/ror-scenarios` | `src/components/scenario`, scenario pages |
-| Skirmishes | `Emissaryx/ror-skirmishes` | `src/components/skirmish`, skirmish pages |
+| Feature        | Standalone repository          | Primary killboard paths                                                             |
+| -------------- | ------------------------------ | ----------------------------------------------------------------------------------- |
+| Class Activity | `Emissaryx/ror-class-activity` | `src/components/classActivity`, `src/pages/ClassActivity.tsx`                       |
+| Creatures      | `Emissaryx/ror-creatures`      | `src/components/creature`, `src/pages/Creatures.tsx`, `src/pages/Creature.tsx`      |
+| Instances      | `Emissaryx/ror-instances`      | `src/components/instance_run`, `src/components/instance_statistics`, instance pages |
+| Items          | `Emissaryx/ror-items`          | `src/components/item`, item pages                                                   |
+| Loadout        | `Emissaryx/ror-loadout`        | standalone planner implementation                                                   |
+| Quests         | `Emissaryx/ror-quests`         | quest pages and related catalogue components                                        |
+| Realm Rank     | `Emissaryx/ror-realmrank`      | realm-rank pages and components                                                     |
+| Scenarios      | `Emissaryx/ror-scenarios`      | `src/components/scenario`, scenario pages                                           |
+| Skirmishes     | `Emissaryx/ror-skirmishes`     | `src/components/skirmish`, skirmish pages                                           |
 
 ## Branch policy
 

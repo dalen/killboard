@@ -6,13 +6,13 @@
 // several underlying instance IDs, queried together via `instanceId: {in:
 // [...]}`. Groups with only one instanceId behave exactly like a plain
 // instance.
-export interface InstanceGroup {
+export type InstanceGroup = {
   // The canonical instance ID used in URLs (/instance/:id, /instance-statistics/:id)
   // for this group - always the "main" instance of the dungeon.
   id: number;
   instanceIds: number[];
   name: string;
-}
+};
 
 export const INSTANCE_GROUPS: InstanceGroup[] = [
   { id: 260, instanceIds: [260], name: 'Lost Vale' },
@@ -31,9 +31,7 @@ export const INSTANCE_GROUPS: InstanceGroup[] = [
   { id: 50, instanceIds: [50], name: "Hunter's Vale" },
 ];
 
-export const getInstanceGroupById = (
-  id: number,
-): InstanceGroup | undefined =>
+export const getInstanceGroupById = (id: number): InstanceGroup | undefined =>
   INSTANCE_GROUPS.find((group) => group.instanceIds.includes(id));
 
 // Falls back to a single-instance "group" for any instance ID the API

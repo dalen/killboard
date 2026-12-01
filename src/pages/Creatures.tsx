@@ -17,10 +17,10 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
 import {
   WarhammerFilterPanel,
+  type WarhammerOption,
   WarhammerResetFilters,
   WarhammerSelect,
   WarhammerTextInput,
-  type WarhammerOption,
 } from '@/components/global/WarhammerFormControls';
 import { type ReactElement, useCallback, useEffect, useState } from 'react';
 import clsx from 'clsx';

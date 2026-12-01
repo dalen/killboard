@@ -36,7 +36,7 @@ const INSTANCE_RECENT_LEADERBOARD = gql`
   }
 `;
 
-interface EncounterRecord {
+type EncounterRecord = {
   id: string;
   encounterId: string;
   name: string;
@@ -44,7 +44,7 @@ interface EncounterRecord {
   endedAt: string;
   runId: string;
   participants: { id: string; name: string }[];
-}
+};
 
 export const InstanceRecentLeaderboard = ({
   instanceId,
@@ -77,8 +77,7 @@ export const InstanceRecentLeaderboard = ({
         encounter,
         scoreboardEntries,
       } = encounterRun;
-      const durationMs =
-        new Date(end).getTime() - new Date(start).getTime();
+      const durationMs = new Date(end).getTime() - new Date(start).getTime();
       if (completed && encounter && durationMs > 0) {
         const previous = records.get(encounterId);
         if (!previous || durationMs < previous.durationMs) {
