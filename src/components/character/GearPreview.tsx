@@ -2717,6 +2717,28 @@ export const GearPreview = ({ id }: { id: number }) => {
     speed,
     stance,
   ]);
+  const preloadGearPreviewModels = (
+    members: Array<{ item: GearItem; slot: EquipSlot }>,
+  ) => {
+    const urls: string[] = [];
+    for (const { item, slot } of members) {
+      if (item.modelId == null) continue;
+      if (heldSlots.includes(slot)) {
+        const held = heldModels?.models[item.modelId];
+        if (held?.nifName) urls.push(equipmentUrl(held.nifName));
+        continue;
+      }
+      if (!figures || !lookSkeleton) continue;
+      const part = wornPart(
+        figures,
+        item.modelId,
+        lookSkeleton,
+        careerAssetId[previewCareer],
+      );
+      if (part) urls.push(figurePartUrl(part.part, part.body));
+    }
+    return modelPreloadRef.current?.([...new Set(urls)]) ?? Promise.resolve();
+  };
   useEffect(() => {
     let active = true;
     const character = data?.character;
@@ -3808,28 +3830,6 @@ export const GearPreview = ({ id }: { id: number }) => {
           startTransition(update);
       },
     );
-  };
-  const preloadGearPreviewModels = (
-    members: Array<{ item: GearItem; slot: EquipSlot }>,
-  ) => {
-    const urls: string[] = [];
-    for (const { item, slot } of members) {
-      if (item.modelId == null) continue;
-      if (heldSlots.includes(slot)) {
-        const held = heldModels?.models[item.modelId];
-        if (held?.nifName) urls.push(equipmentUrl(held.nifName));
-        continue;
-      }
-      if (!figures || !lookSkeleton) continue;
-      const part = wornPart(
-        figures,
-        item.modelId,
-        lookSkeleton,
-        careerAssetId[previewCareer],
-      );
-      if (part) urls.push(figurePartUrl(part.part, part.body));
-    }
-    return modelPreloadRef.current?.([...new Set(urls)]) ?? Promise.resolve();
   };
   const updateEquipmentOverride = (slot: EquipSlot, item?: GearItem) => {
     const ready =
