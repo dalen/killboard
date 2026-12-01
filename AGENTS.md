@@ -1,5 +1,51 @@
 # Killboard Project Instructions
 
+## Project
+
+A killboard / statistics frontend for the Return of Reckoning (Warhammer Online private server). It is a Vite + React 19 + TypeScript SPA that talks to a remote GraphQL API at `https://production-api.waremu.com/graphql` (configured in `src/index.tsx` and `codegen.ts`). There is no backend in this repo — everything is read-only queries against the production API.
+
+## Pull requests
+
+- Make every change on a branch and open a pull request against `main`. Do not commit or push directly to `main`.
+
+## Commands
+
+- `npm start` — Vite dev server on http://localhost:3000
+- `npm run build` — production build to `./build`
+- `npm run lint` / `npm run lint:fix` — oxlint with `--type-aware` over `src`
+- `npm run format` / `npm run format:check` — oxfmt (config in `.oxfmtrc.json`; Prettier is no longer used). CI runs `format:check` as its own step, separate from `npm test`. `.git-blame-ignore-revs` lists the bulk reformat commit.
+- `npm test` — full verification: `tsc -p .` (typecheck), then `vitest run` (unit tests), then `vite build`, then `oxlint --type-aware src`. CI runs this.
+- `npm run test:unit` — Vitest in watch mode. `npx vitest run src/utils.test.ts` runs one file.
+- `npm run codegen` — regenerate `src/__generated__/` from the live remote schema. Run this after editing any `gql` template in `src/**/*.{ts,tsx}`. `npm run codegen-watch` watches.
+
+Tests use Vitest (configured in the `test` block of `vite.config.ts`, jsdom environment) with Testing Library. Put them next to the code as `*.test.ts(x)`. `src/setupTests.ts` registers the jest-dom matchers, cleans up after each test and loads the i18n config, so components using `useTranslation()` render real English strings. Import `describe`/`it`/`expect` from `vitest` explicitly (no globals). Components that run queries need an Apollo `MockedProvider` from `@apollo/client/testing/react`.
+
+Path alias: `@/*` → `src/*` (see `tsconfig.json` and `vite.config.ts` `tsconfigPaths`).
+
+## Architecture
+
+**Routing.** `src/App.tsx` is the entire route table (`react-router` v7). Routes follow `/<entity>/:id[/<tab>]`; a single page component typically renders multiple tabs by accepting a `tab` prop (e.g. `<Character tab="kills" />`, `<Scenario tab="map" />`). When adding a tab, add a `<Route>` and extend the page's `tab` union — there is no nested-route layout.
+
+**Data layer.** Apollo Client 4 (`@apollo/client`) with `InMemoryCache` and an `HttpLink` to the production GraphQL endpoint, wrapped in `<ApolloProvider>` in `src/index.tsx`. Pages and components import `gql` from `@apollo/client` and `useQuery` from `@apollo/client/react` (note the subpath). Query result types come from `@/__generated__/graphql` — never hand-write these; run `npm run codegen`.
+
+**Codegen.** `codegen.ts` uses `@graphql-codegen/client-preset` with `fragmentMasking: false` and `gqlTagName: 'gql'`. It scans every `src/**/*.{ts,tsx}` for `gql` documents, so co-locating fragments next to the component that consumes them is the convention (e.g. `KILL_ATTACKER_FRAGMENT` exported from `src/components/kill/Attacker.tsx` and composed into the page query in `src/pages/Kill.tsx`). The generated `src/__generated__/` directory is committed.
+
+**Component layout.** `src/pages/` are route-level components; `src/components/<entity>/` holds per-entity widgets (kill, guild, character, scenario, skirmish, instance_run, instance_statistics, storylineEntry, item, creature). `src/components/global/` has cross-cutting widgets (`ErrorMessage`, `QueryPagination`, `SearchBox`). Map rendering uses `simpleheat` via `src/components/Map.tsx` / `MapPositions.tsx` / `ZoneHeatmap.tsx`.
+
+**Styling.** SCSS entrypoint `src/style.scss` (loaded from `src/index.tsx`), Bulma as the CSS framework, FontAwesome icons, plus per-component styles under `src/components/styles/`. `clsx` for class composition.
+
+**i18n.** `react-i18next` configured in `src/i18n/config.ts`, with English resources in `src/i18n/en/{common,components,enums,pages}.json`. Use `useTranslation()` in components rather than inline strings.
+
+**Analytics.** `src/App.tsx` declares a global `gtag` and fires `pageview` events on every `useLocation` change. The `gtag` script itself is injected elsewhere (likely `index.html`); the code is a no-op if `globalThis.gtag` is missing.
+
+## Code conventions
+
+- Always import `useQuery` / `useMutation` from `@apollo/client/react`, not `@apollo/client` directly — Apollo 4 split the React bindings into a subpath.
+- The GraphQL `defaultScalarType` is `any` (see `codegen.ts`) and enums use native TS enums. Be defensive when consuming scalar fields whose runtime shape isn't obvious from the type.
+- `lodash` is imported per-function (`import sortBy from 'lodash/sortBy'`) — keep that style so tree-shaking works.
+- `date-fns` v4 for date formatting; prefer `format` / `formatISO` over ad-hoc string math.
+- The project was migrated from Create React App to Vite (per README); if you see CRA-era artifacts, they are legacy.
+
 ## Browser verification
 
 - Use headless Chromium and Playwright for routine automated browser verification. The user does not need to watch routine testing.
@@ -36,17 +82,16 @@
 
 - Verify the rendered route and populated behavior; a passing build alone does not establish that a UI change works.
 - Include phone and tablet viewport checks in the implementation task for responsive UI work.
-- Follow the user's standing release authorization for routine small batches. A current instruction that explicitly withholds deployment authorization, a material scope change, or a safety blocker takes precedence.
 
 ## Gear Preview incremental releases
 
 - Treat each fully verified numbered requirement as its own release milestone. When one requirement has independently verified substantial slices, prepare a bounded candidate for approval without counting the row complete until all its acceptance criteria pass.
 - Before presenting a candidate, run focused automated and headless-browser checks and verify prior completed behavior relevant to the change. Keep unrelated work, experimental candidates, and other projects' files out of its release scope.
-- The owner has standing authorization for routine verified work within the existing Gear Preview workload, including functional improvements, fixes, equipment selection/cycling, persistence/share links, filters/search/navigation, galleries/discovery, exports/downloads, routine UI improvements, tests and documentation. Once such a bounded change passes its release checks, commit and push it, merge it into Dalen's `main`, synchronize Emissaryx's GitHub `main`, and verify both repository tips, deployment success and production behavior. No per-release approval is needed for this authorized scope.
+- The owner has standing authorization for routine verified work within the existing Gear Preview workload, including functional improvements, fixes, equipment selection/cycling, persistence/share links, filters/search/navigation, galleries/discovery, exports/downloads, routine UI improvements, tests and documentation. Once such a bounded change passes its release checks, open a pull request against `main` for it.
 - Explicit owner approval is still required for major UI redesigns/layout concepts, significant renderer-pipeline or character-appearance changes, destructive/irreversible actions, work outside the numbered workload, and the separately preserved NPC loading candidate.
 - Do not accumulate completed milestones behind unrelated unfinished work. Synchronize to the latest verified shared `main` at safe release boundaries. Preserve all approved functionality and unreleased candidates.
 - After each verification or release boundary, update the Development Command Center, workload, regression record, handoff and verified completion count. Keep `Verified and Complete` status separate from implemented, awaiting approval, released and externally blocked states.
-- Deployment observation is non-blocking: after pushing, record commit SHA and CI/deploy run IDs, confirm both repository tips, record `deployed-pending-verification`, and immediately continue the next independent task. At a natural checkpoint, query run status with non-blocking `gh run view` and verify production after deployment succeeds. Do not wait with `gh run watch`. If a workflow fails, correct and verify it before releasing dependent work.
+- Deployment observation is non-blocking: after a pull request is merged, record commit SHA and CI/deploy run IDs, confirm both repository tips, record `deployed-pending-verification`, and immediately continue the next independent task. At a natural checkpoint, query run status with non-blocking `gh run view` and verify production after deployment succeeds. Do not wait with `gh run watch`. If a workflow fails, correct and verify it before releasing dependent work.
 
 ## Automated testing and upstream baseline
 
@@ -79,7 +124,6 @@
 - Maintain `RELEASE_SUMMARY.md` incrementally and keep a running inventory of verified changes and outstanding defects.
 - Reuse valid verification evidence when later changes have not affected the tested behavior. Run the final required release pipeline against the exact release candidate.
 - Keep major experimental features, including the Dressing Room, isolated in separate branches and checkouts. Do not let an unfinished feature indefinitely delay independently verified improvements; preserve unfinished work safely for a later release.
-- For routine, small and verified Killboard batches within the active queue, commit, push to `main` and deploy without requesting another approval. Stop for approval if the user limits the release scope, a safety blocker appears, or the release materially expands beyond the authorized queue. After deployment, verify production and immediately resume the development queue.
 - Aim for smaller, safer and faster releases, less repeated testing, lower context use and easier rollback.
 
 ## Player-facing design preference
@@ -133,7 +177,6 @@
 - Maintain exactly one authoritative `KILLBOARD_CORE_MASTER_WORKLOAD.json` and one concise `KILLBOARD_CORE_CHECKPOINT.md` in the primary worktree. Keep durable requirement IDs, priorities, status, acceptance criteria, API dependencies, evidence and next action in the workload; use the checkpoint only for current branch/worktree state and the immediate resume point. Integrate only allowlisted workload summaries into the Command Center, and never infer completion without evidence.
 - At a recovery handoff, update that checkpoint with the exact primary path/branch/HEAD and `origin/main` comparison, deployed application commit and latest successful workflow, workload counts, completed and remaining route families, next requirement, API blockers, preserved stashes/worktrees and uncommitted changes. Include one complete copyable replacement-session prompt there; do not create parallel checkpoint ledgers.
 - Command Center reporting must not interrupt feature implementation. Let synchronization run automatically; do not repeatedly inspect, modify, test or visually verify the dashboard. Record synchronization or infrastructure failures for DEV-01 and continue feature work. Keep routine reporting and checkpoint administration to 60 seconds per milestone.
-- Follow the user's standing release authorization: routine small, independently verified batches in the agreed Killboard queue may be committed, pushed and deployed without asking again. Do not deploy when the current task explicitly withholds deployment authorization, when scope changes materially, or when a safety blocker appears.
 - Do not revisit completed or owner-approved functionality without a demonstrated regression. Do not repeat a documented blocker investigation unless new evidence appears; consult existing verification records before investigating, and do not repeat production checks that already establish the required behavior.
 - Do not repeatedly reconcile workload records without a substantive status change. Prioritize closing actionable requirements; skip blocked requirements and continue to the next actionable item.
 - At the start of each requirement, state its ID, title, objective and acceptance criteria. Keep the authoritative workload and Command Center synchronized with actual development progress without letting reporting interrupt implementation.
