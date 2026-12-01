@@ -191,11 +191,8 @@ export const KillActivity = ({
     Date.parse(variables.to) - Date.parse(variables.from);
   const dailyPeak = isDailyPeakRange(rangeMilliseconds);
   const points: ActivityPoint[] = React.useMemo(() => {
-    return getActivityChartPoints(
-      activityPoints,
-      dailyPeak,
-      (point) =>
-        formatKillTime(new Date(point.hour), timeZoneMode, 'date'),
+    return getActivityChartPoints(activityPoints, dailyPeak, (point) =>
+      formatKillTime(new Date(point.hour), timeZoneMode, 'date'),
     );
   }, [activityPoints, dailyPeak, timeZoneMode]);
   const periodLabel =

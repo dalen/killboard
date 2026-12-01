@@ -124,7 +124,9 @@ export const CharacterScenarioSummary = ({
     groupSizeIsSelected && groupSize !== 'solo' ? 0 : data.solo.totalCount;
   const grouped = groupSize === 'solo' ? 0 : data.grouped.totalCount;
   const knownOutcomes = wins + losses;
-  const winRate = knownOutcomes ? Math.round((wins / knownOutcomes) * 100) : null;
+  const winRate = knownOutcomes
+    ? Math.round((wins / knownOutcomes) * 100)
+    : null;
   const groupDataUnavailable = Math.max(0, played - solo - grouped);
 
   return (

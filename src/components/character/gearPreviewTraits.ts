@@ -27,7 +27,8 @@ export function resolveTraitComposition(
   for (const group of groups) {
     for (const option of group.options) {
       for (const part of option.parts) {
-        for (const location of locationsByPart[part] ?? []) decided.add(location);
+        for (const location of locationsByPart[part] ?? [])
+          decided.add(location);
       }
     }
   }
@@ -43,16 +44,22 @@ export function resolveTraitComposition(
     for (const location of locations) {
       if (!decided.has(location)) continue;
       const owner = owners.get(location);
-      if (!owner || locations.length <= owner.size) owners.set(location, { part, size: locations.length });
+      if (!owner || locations.length <= owner.size)
+        owners.set(location, { part, size: locations.length });
     }
   }
 
   const ownedByPart = new Map<string, number[]>();
-  for (const part of selectedParts) if (!ownedByPart.has(part)) ownedByPart.set(part, []);
-  for (const [location, owner] of owners) ownedByPart.get(owner.part)?.push(location);
+  for (const part of selectedParts)
+    if (!ownedByPart.has(part)) ownedByPart.set(part, []);
+  for (const [location, owner] of owners)
+    ownedByPart.get(owner.part)?.push(location);
 
   return {
     decided: [...decided].sort((a, b) => a - b),
-    parts: [...ownedByPart].map(([part, locations]) => ({ part, locations: locations.sort((a, b) => a - b) })),
+    parts: [...ownedByPart].map(([part, locations]) => ({
+      part,
+      locations: locations.sort((a, b) => a - b),
+    })),
   };
 }

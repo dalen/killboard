@@ -1,10 +1,10 @@
-import { Bounds, OrbitControls, useBounds, useGLTF } from "@react-three/drei";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import type { MutableRefObject } from "react";
-import type { FallbackProps } from "react-error-boundary";
-import { ErrorBoundary } from "react-error-boundary";
-import type { AnimationAction, AnimationClip, Object3D, Texture } from "three";
+import { Bounds, OrbitControls, useBounds, useGLTF } from '@react-three/drei';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import type { MutableRefObject } from 'react';
+import type { FallbackProps } from 'react-error-boundary';
+import { ErrorBoundary } from 'react-error-boundary';
+import type { AnimationAction, AnimationClip, Object3D, Texture } from 'three';
 import {
   AnimationMixer,
   Bone,
@@ -14,17 +14,32 @@ import {
   Skeleton,
   SkinnedMesh,
   Source,
-} from "three";
-import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
-import type { FigureUse, TraitLook } from "./characterArt";
-import type { PartDyes } from "./dyes";
-import type { DyedTextures, FigureBody } from "./figurePartDyes";
-import { useDyedTextures, useFigureTextures, usePartTextures } from "./figurePartDyes";
-import { withGameMaterials } from "./gameMaterial";
-import { selectFigurePartGeometry, warMeshId } from "./figurePartGeometry";
-import type { FiguresIndex, HeldItem, NpcIndexEntry, WornItem } from "./npcAssets";
-import { clipHeldMotionOrders, poseHeldMotionItems } from "../gearPreviewHeldMotion";
-import type { HeldMotionOrder, MiscHeldMotionRow } from "../gearPreviewHeldMotion";
+} from 'three';
+import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import type { FigureUse, TraitLook } from './characterArt';
+import type { PartDyes } from './dyes';
+import type { DyedTextures, FigureBody } from './figurePartDyes';
+import {
+  useDyedTextures,
+  useFigureTextures,
+  usePartTextures,
+} from './figurePartDyes';
+import { withGameMaterials } from './gameMaterial';
+import { selectFigurePartGeometry, warMeshId } from './figurePartGeometry';
+import type {
+  FiguresIndex,
+  HeldItem,
+  NpcIndexEntry,
+  WornItem,
+} from './npcAssets';
+import {
+  clipHeldMotionOrders,
+  poseHeldMotionItems,
+} from '../gearPreviewHeldMotion';
+import type {
+  HeldMotionOrder,
+  MiscHeldMotionRow,
+} from '../gearPreviewHeldMotion';
 import {
   equipmentUrl,
   figureBody,
@@ -37,18 +52,27 @@ import {
   useNpcIndex,
   wornPart,
   wornRank,
-} from "./npcAssets";
+} from './npcAssets';
 
 type ActiveHeldMotion = { action: AnimationAction; orders: HeldMotionOrder[] };
 
-const getImageDimension = (image: unknown, dimension: "width" | "height"): number | undefined => {
-  if (typeof image !== "object" || image === null || !(dimension in image)) return undefined;
+const getImageDimension = (
+  image: unknown,
+  dimension: 'width' | 'height',
+): number | undefined => {
+  if (typeof image !== 'object' || image === null || !(dimension in image))
+    return undefined;
   const value = (image as { width?: unknown; height?: unknown })[dimension];
-  return typeof value === "number" ? value : undefined;
+  return typeof value === 'number' ? value : undefined;
 };
 
 /** Plays `clip` and tracks the same action-specific held-item orders as the legacy viewer. */
-const PlayClip = ({ mixer, clip, heldMotionRows, activeHeldMotionRef }: {
+const PlayClip = ({
+  mixer,
+  clip,
+  heldMotionRows,
+  activeHeldMotionRef,
+}: {
   mixer: AnimationMixer;
   clip: AnimationClip | undefined;
   heldMotionRows: MiscHeldMotionRow[];
@@ -58,10 +82,14 @@ const PlayClip = ({ mixer, clip, heldMotionRows, activeHeldMotionRef }: {
     const action = clip == null ? null : mixer.clipAction(clip);
     action?.reset().play();
     if (action != null && clip != null) {
-      activeHeldMotionRef.current = { action, orders: clipHeldMotionOrders(clip, heldMotionRows) };
+      activeHeldMotionRef.current = {
+        action,
+        orders: clipHeldMotionOrders(clip, heldMotionRows),
+      };
     }
     return () => {
-      if (activeHeldMotionRef.current?.action === action) activeHeldMotionRef.current = null;
+      if (activeHeldMotionRef.current?.action === action)
+        activeHeldMotionRef.current = null;
       action?.stop();
       if (clip != null) {
         mixer.uncacheAction(clip);
@@ -71,14 +99,26 @@ const PlayClip = ({ mixer, clip, heldMotionRows, activeHeldMotionRef }: {
   return null;
 };
 
-const MotionClip = ({ mixer, motion, heldMotionRows, activeHeldMotionRef }: {
+const MotionClip = ({
+  mixer,
+  motion,
+  heldMotionRows,
+  activeHeldMotionRef,
+}: {
   mixer: AnimationMixer;
   motion: string;
   heldMotionRows: MiscHeldMotionRow[];
   activeHeldMotionRef: MutableRefObject<ActiveHeldMotion | null>;
 }) => {
   const { animations } = useGLTF(motionUrl(motion));
-  return <PlayClip mixer={mixer} clip={animations[0]} heldMotionRows={heldMotionRows} activeHeldMotionRef={activeHeldMotionRef} />;
+  return (
+    <PlayClip
+      mixer={mixer}
+      clip={animations[0]}
+      heldMotionRows={heldMotionRows}
+      activeHeldMotionRef={activeHeldMotionRef}
+    />
+  );
 };
 
 /**
@@ -107,7 +147,7 @@ export const HeldModel = ({
     const copy = scene.clone(true);
     // The model's Root turns WAR's z-up space into the viewer's y-up, which the NPC's bones
     // above the attach bone do already
-    const zUp = copy.getObjectByName("Root") ?? copy;
+    const zUp = copy.getObjectByName('Root') ?? copy;
     zUp.quaternion.identity();
     zUp.scale.multiplyScalar(scale);
     return withGameMaterials(zUp);
@@ -137,7 +177,10 @@ type WornPiece = {
 };
 
 /** Worn figure parts (by name, in the order the client paints them, with their dyes) on a body */
-type WornFigure = { uses: { part: string; dyes?: PartDyes }[]; body: FigureBody };
+type WornFigure = {
+  uses: { part: string; dyes?: PartDyes }[];
+  body: FigureBody;
+};
 
 /** What draws a body location: the model's own meshes, the parts its traits choose, its armour */
 const layers = { model: 0, traits: 1, armour: 2 };
@@ -171,7 +214,7 @@ class Coverage {
   private update() {
     this.npc.traverse((child) => {
       const location: unknown = child.userData.war_mesh_id;
-      if (typeof location === "number") {
+      if (typeof location === 'number') {
         const layer = Number(child.userData.warLayer ?? layers.model);
         child.visible = ![...this.covers].some(
           (cover) => cover.layer > layer && cover.locations.has(location),
@@ -182,13 +225,23 @@ class Coverage {
 }
 
 /** Covers the model's own meshes of the locations its traits decide, while mounted */
-const TraitLocations = ({ coverage, locations }: { coverage: Coverage; locations: number[] }) => {
-  useEffect(() => coverage.cover(layers.traits, locations), [coverage, locations]);
+const TraitLocations = ({
+  coverage,
+  locations,
+}: {
+  coverage: Coverage;
+  locations: number[];
+}) => {
+  useEffect(
+    () => coverage.cover(layers.traits, locations),
+    [coverage, locations],
+  );
   return null;
 };
 
 /** The texture location of a skin material's name (skin_N is N), -1 for another material */
-const skinAtlas = (name: string) => Number(/^skin_(?<atlas>\d+)$/.exec(name)?.groups?.atlas ?? -1);
+const skinAtlas = (name: string) =>
+  Number(/^skin_(?<atlas>\d+)$/.exec(name)?.groups?.atlas ?? -1);
 
 /** The NPC's skin textures by material name: skin_0 is the body's atlas, skin_1 the head's */
 const skinTextures = (npc: Object3D) => {
@@ -236,17 +289,20 @@ const overSkin = (map: Texture, skin: Texture) => {
   if (!isDrawable(image) || !isDrawable(skinImage)) {
     return map;
   }
-  const canvas = document.createElement("canvas");
+  const canvas = document.createElement('canvas');
   canvas.width = image.width;
   canvas.height = image.height;
-  const context = canvas.getContext("2d");
+  const context = canvas.getContext('2d');
   context?.drawImage(skinImage, 0, 0, canvas.width, canvas.height);
   context?.drawImage(image, 0, 0);
   return canvasTexture(map, canvas);
 };
 
 /** The material with the piece's dyed textures of its texture location (material skin_N is N) */
-const dyedMaterial = (material: MeshPhongMaterial, dyed: DyedTextures | undefined) => {
+const dyedMaterial = (
+  material: MeshPhongMaterial,
+  dyed: DyedTextures | undefined,
+) => {
   const textures = dyed?.get(skinAtlas(material.name));
   if (textures == null) {
     return material;
@@ -282,10 +338,10 @@ const paintedSkins = (skins: Map<string, Texture>, textures: DyedTextures) =>
       if (decals == null || !isDrawable(image)) {
         return [name, texture];
       }
-      const canvas = document.createElement("canvas");
+      const canvas = document.createElement('canvas');
       canvas.width = Math.max(image.width, decals.width);
       canvas.height = Math.max(image.height, decals.height);
-      const context = canvas.getContext("2d");
+      const context = canvas.getContext('2d');
       context?.drawImage(image, 0, 0, canvas.width, canvas.height);
       context?.drawImage(decals, 0, 0, canvas.width, canvas.height);
       return [name, canvasTexture(texture, canvas)];
@@ -385,7 +441,12 @@ const WornModel = ({
 }) => {
   const { scene } = useGLTF(figurePartUrl(piece.part, piece.body));
   // The painted skins have its dyes already
-  const ownTextures = useDyedTextures(piece.part, piece.figure, painted ? undefined : piece.dyes, variantRequests);
+  const ownTextures = useDyedTextures(
+    piece.part,
+    piece.figure,
+    painted ? undefined : piece.dyes,
+    variantRequests,
+  );
   const dyed = figureTextures ?? ownTextures;
   const meshes = useMemo(() => {
     const bones = new Map<string, Bone>();
@@ -395,7 +456,9 @@ const WornModel = ({
       }
     });
     const skinned: SkinnedMesh[] = [];
-    withGameMaterials(cloneSkinned(selectFigurePartGeometry(scene, piece.locations))).traverse((child) => {
+    withGameMaterials(
+      cloneSkinned(selectFigurePartGeometry(scene, piece.locations)),
+    ).traverse((child) => {
       if (child instanceof SkinnedMesh) {
         const location = warMeshId(child);
         if (location != null) child.userData.war_mesh_id = location;
@@ -410,11 +473,19 @@ const WornModel = ({
       mesh.bind(skeleton, mesh.bindMatrix);
       mesh.userData.warLayer = layer;
       if (painted && mesh.material instanceof MeshPhongMaterial) {
-        mesh.material = onPaintedSkin(mesh.material, mesh.material, skins.get(mesh.material.name));
+        mesh.material = onPaintedSkin(
+          mesh.material,
+          mesh.material,
+          skins.get(mesh.material.name),
+        );
       } else if (mesh.material instanceof MeshPhongMaterial) {
         const material = dyedMaterial(mesh.material, dyed);
         const skin = skins.get(material.name);
-        if (playerBaseHost && skin != null && /^skin_\d+$/.test(material.name)) {
+        if (
+          playerBaseHost &&
+          skin != null &&
+          /^skin_\d+$/.test(material.name)
+        ) {
           // A player FigurePart atlas is sparse: use the final clean-base composition so
           // unpainted face/body texels retain the underlying player skin.
           const copy = material === mesh.material ? material.clone() : material;
@@ -434,7 +505,18 @@ const WornModel = ({
       }
     }
     return skinned;
-  }, [npc, skins, painted, scene, piece.locations, layer, dyed, figureTextures, playerBaseHost, variantRequests]);
+  }, [
+    npc,
+    skins,
+    painted,
+    scene,
+    piece.locations,
+    layer,
+    dyed,
+    figureTextures,
+    playerBaseHost,
+    variantRequests,
+  ]);
   useEffect(() => {
     npc.add(...meshes);
     const uncover = coverage.cover(
@@ -504,7 +586,9 @@ const NpcModel = ({
       figure.traverse((child) => {
         if (!(child instanceof Mesh)) return;
         const tintMaterials = (material: MeshPhongMaterial) => {
-          const atlas = /^skin_\d+$/.test(material.name) ? material.name : undefined;
+          const atlas = /^skin_\d+$/.test(material.name)
+            ? material.name
+            : undefined;
           const tint = atlas ? skinPaletteTints[atlas] : undefined;
           if (!tint) return material;
           const copy = material.clone();
@@ -512,8 +596,14 @@ const NpcModel = ({
           return copy;
         };
         child.material = Array.isArray(child.material)
-          ? child.material.map((material) => material instanceof MeshPhongMaterial ? tintMaterials(material) : material)
-          : child.material instanceof MeshPhongMaterial ? tintMaterials(child.material) : child.material;
+          ? child.material.map((material) =>
+              material instanceof MeshPhongMaterial
+                ? tintMaterials(material)
+                : material,
+            )
+          : child.material instanceof MeshPhongMaterial
+            ? tintMaterials(child.material)
+            : child.material;
       });
     }
     return figure;
@@ -521,23 +611,41 @@ const NpcModel = ({
   const mixer = useMemo(() => new AnimationMixer(scene), [scene]);
   const activeHeldMotionRef = useRef<ActiveHeldMotion | null>(null);
   // Until the figure's textures are made the model shows its own, the art's default colours
-  const figureTextures = useFigureTextures(figure?.uses, figure?.body, variantRequests);
-  const wornTextures = usePartTextures(wornFigure?.uses, wornFigure?.body, variantRequests);
+  const figureTextures = useFigureTextures(
+    figure?.uses,
+    figure?.body,
+    variantRequests,
+  );
+  const wornTextures = usePartTextures(
+    wornFigure?.uses,
+    wornFigure?.body,
+    variantRequests,
+  );
   // Read before any of the meshes' textures are replaced
   const ownSkins = useMemo(() => skinTextures(scene), [scene]);
   const skins = useMemo(() => {
     // A player base FigurePart is the skin host; preserve it beneath creator decals as the
     // former layer-0 WornPart path did. For an NPC host, retain Wartool's composed Figure atlas.
-    const figured = figureTextures == null ? ownSkins : playerBaseHost
-      ? paintedSkins(ownSkins, figureTextures)
-      : composedSkins(ownSkins, figureTextures);
+    const figured =
+      figureTextures == null
+        ? ownSkins
+        : playerBaseHost
+          ? paintedSkins(ownSkins, figureTextures)
+          : composedSkins(ownSkins, figureTextures);
     return wornTextures == null ? figured : paintedSkins(figured, wornTextures);
   }, [ownSkins, figureTextures, wornTextures, playerBaseHost]);
   // A resolved-but-empty (or specular-only) map has no diffuse decal atlas to paint.
   // Do not let that incomplete source data replace every worn FigurePart's own map.
-  const painted = wornTextures != null && [...wornTextures.values()].some((textures) => textures.diffuse != null);
+  const painted =
+    wornTextures != null &&
+    [...wornTextures.values()].some((textures) => textures.diffuse != null);
   useEffect(() => {
-    if (!new URLSearchParams(window.location.search).has("gpInspectWartoolMaterials")) return;
+    if (
+      !new URLSearchParams(window.location.search).has(
+        'gpInspectWartoolMaterials',
+      )
+    )
+      return;
     const inspect = () => {
       const meshes: Array<Record<string, unknown>> = [];
       const baseSkinMaterials: Array<Record<string, unknown>> = [];
@@ -552,17 +660,22 @@ const NpcModel = ({
             visible: child.visible,
           });
         }
-        const materials = Array.isArray(child.material) ? child.material : [child.material];
+        const materials = Array.isArray(child.material)
+          ? child.material
+          : [child.material];
         if (child.userData.warLayer == null) {
           for (const material of materials) {
-            if (material instanceof MeshPhongMaterial && /^skin_\d+$/.test(material.name)) {
+            if (
+              material instanceof MeshPhongMaterial &&
+              /^skin_\d+$/.test(material.name)
+            ) {
               baseSkinMaterials.push({
                 mesh: child.name,
                 material: material.name,
                 mapSourceUuid: material.map?.source.uuid,
                 mapImageType: material.map?.image?.constructor?.name,
-                mapWidth: getImageDimension(material.map?.image, "width"),
-                mapHeight: getImageDimension(material.map?.image, "height"),
+                mapWidth: getImageDimension(material.map?.image, 'width'),
+                mapHeight: getImageDimension(material.map?.image, 'height'),
               });
             }
           }
@@ -578,10 +691,19 @@ const NpcModel = ({
             mapName: (material as MeshPhongMaterial).map?.name,
             mapUuid: (material as MeshPhongMaterial).map?.uuid,
             mapSourceUuid: (material as MeshPhongMaterial).map?.source.uuid,
-            sharesComposedSkinSource: (material as MeshPhongMaterial).map?.source === skins.get(material.name)?.source,
-            mapImageType: (material as MeshPhongMaterial).map?.image?.constructor?.name,
-            mapWidth: getImageDimension((material as MeshPhongMaterial).map?.image, "width"),
-            mapHeight: getImageDimension((material as MeshPhongMaterial).map?.image, "height"),
+            sharesComposedSkinSource:
+              (material as MeshPhongMaterial).map?.source ===
+              skins.get(material.name)?.source,
+            mapImageType: (material as MeshPhongMaterial).map?.image
+              ?.constructor?.name,
+            mapWidth: getImageDimension(
+              (material as MeshPhongMaterial).map?.image,
+              'width',
+            ),
+            mapHeight: getImageDimension(
+              (material as MeshPhongMaterial).map?.image,
+              'height',
+            ),
           })),
         });
       });
@@ -590,71 +712,121 @@ const NpcModel = ({
         playerBaseHost,
         figureBody: figure?.body ?? null,
         figureUses: figure?.uses.map((use) => use.figurePart) ?? [],
-        figureTextureAtlases: figureTextures == null ? null : [...figureTextures].map(([atlas, textures]) => ({
-          atlas,
-          diffuse: textures.diffuse == null ? null : [textures.diffuse.width, textures.diffuse.height],
-          specular: textures.specular == null ? null : [textures.specular.width, textures.specular.height],
-          diffusePixels: textures.diffuse == null ? null : (() => {
-            const context = textures.diffuse.getContext("2d");
-            if (context == null) return null;
-            const pixels = context.getImageData(0, 0, textures.diffuse.width, textures.diffuse.height).data;
-            let count = 0;
-            let red = 0;
-            let green = 0;
-            let blue = 0;
-            for (let i = 0; i < pixels.length; i += 4) {
-              if (pixels[i + 3] === 0) continue;
-              count += 1;
-              red += pixels[i]!;
-              green += pixels[i + 1]!;
-              blue += pixels[i + 2]!;
-            }
-            return { count, rgb: count ? [red / count, green / count, blue / count] : null };
-          })(),
-          diffuseDataUrl: textures.diffuse?.toDataURL(),
-        })),
+        figureTextureAtlases:
+          figureTextures == null
+            ? null
+            : [...figureTextures].map(([atlas, textures]) => ({
+                atlas,
+                diffuse:
+                  textures.diffuse == null
+                    ? null
+                    : [textures.diffuse.width, textures.diffuse.height],
+                specular:
+                  textures.specular == null
+                    ? null
+                    : [textures.specular.width, textures.specular.height],
+                diffusePixels:
+                  textures.diffuse == null
+                    ? null
+                    : (() => {
+                        const context = textures.diffuse.getContext('2d');
+                        if (context == null) return null;
+                        const pixels = context.getImageData(
+                          0,
+                          0,
+                          textures.diffuse.width,
+                          textures.diffuse.height,
+                        ).data;
+                        let count = 0;
+                        let red = 0;
+                        let green = 0;
+                        let blue = 0;
+                        for (let i = 0; i < pixels.length; i += 4) {
+                          if (pixels[i + 3] === 0) continue;
+                          count += 1;
+                          red += pixels[i]!;
+                          green += pixels[i + 1]!;
+                          blue += pixels[i + 2]!;
+                        }
+                        return {
+                          count,
+                          rgb: count
+                            ? [red / count, green / count, blue / count]
+                            : null,
+                        };
+                      })(),
+                diffuseDataUrl: textures.diffuse?.toDataURL(),
+              })),
         wornParts: worn.map((piece) => piece.part),
-        traitParts: traitParts.map((piece) => ({ part: piece.part, locations: piece.locations ?? null })),
+        traitParts: traitParts.map((piece) => ({
+          part: piece.part,
+          locations: piece.locations ?? null,
+        })),
         traitLocations,
         painted,
-        skinAtlases: [...skins].map(([name, texture]) => ({ name, sourceUuid: texture.source.uuid })),
-        wornTextureMap: wornTextures == null ? null : {
-          size: wornTextures.size,
-          atlases: [...wornTextures].map(([atlas, textures]) => ({
-            atlas,
-            diffuse: textures.diffuse == null ? null : [textures.diffuse.width, textures.diffuse.height],
-            specular: textures.specular == null ? null : [textures.specular.width, textures.specular.height],
-          })),
-        },
+        skinAtlases: [...skins].map(([name, texture]) => ({
+          name,
+          sourceUuid: texture.source.uuid,
+        })),
+        wornTextureMap:
+          wornTextures == null
+            ? null
+            : {
+                size: wornTextures.size,
+                atlases: [...wornTextures].map(([atlas, textures]) => ({
+                  atlas,
+                  diffuse:
+                    textures.diffuse == null
+                      ? null
+                      : [textures.diffuse.width, textures.diffuse.height],
+                  specular:
+                    textures.specular == null
+                      ? null
+                      : [textures.specular.width, textures.specular.height],
+                })),
+              },
         wornFigureUses: wornFigure?.uses.map((use) => use.part) ?? [],
         meshes,
         baseFigureMeshes,
         baseSkinMaterials,
       };
-      const target = window as Window & { __gearPreviewWartoolMaterials?: Record<string, unknown> };
+      const target = window as Window & {
+        __gearPreviewWartoolMaterials?: Record<string, unknown>;
+      };
       target.__gearPreviewWartoolMaterials ??= {};
       target.__gearPreviewWartoolMaterials[modelUrl] = inspection;
     };
     inspect();
     const interval = window.setInterval(inspect, 250);
     return () => window.clearInterval(interval);
-  }, [scene, painted, figure, figureTextures, playerBaseHost, wornFigure, wornTextures, traitParts, traitLocations]);
+  }, [
+    scene,
+    painted,
+    figure,
+    figureTextures,
+    playerBaseHost,
+    wornFigure,
+    wornTextures,
+    traitParts,
+    traitLocations,
+  ]);
   useEffect(
     () =>
       figureTextures == null && !painted
         ? undefined
         : withSkinTextures(
-          scene,
-          playerBaseHost ? undefined : figureTextures,
-          painted || playerBaseHost ? skins : undefined,
-        ),
+            scene,
+            playerBaseHost ? undefined : figureTextures,
+            painted || playerBaseHost ? skins : undefined,
+          ),
     [scene, figureTextures, painted, playerBaseHost, skins],
   );
   const coverage = useMemo(() => new Coverage(scene), [scene]);
   useFrame((_, delta) => {
     mixer.update(delta * speed);
     const active = activeHeldMotionRef.current;
-    if (active != null) poseHeldMotionItems(scene, active.orders, active.action.time);
+    if (active != null)
+      poseHeldMotionItems(scene, active.orders, active.action.time);
   });
 
   return (
@@ -662,7 +834,11 @@ const NpcModel = ({
       <primitive object={scene} />
       <TraitLocations coverage={coverage} locations={traitLocations} />
       {traitParts.map((piece) => (
-        <ErrorBoundary key={`${piece.part}:${piece.locations?.join(",")}`} fallback={null} onError={() => onAppearancePartError?.(piece.part, piece.body)}>
+        <ErrorBoundary
+          key={`${piece.part}:${piece.locations?.join(',')}`}
+          fallback={null}
+          onError={() => onAppearancePartError?.(piece.part, piece.body)}
+        >
           <Suspense fallback={null}>
             <WornModel
               npc={scene}
@@ -680,7 +856,10 @@ const NpcModel = ({
       ))}
       {worn.map((piece) => (
         // A piece that fails to load leaves the NPC's own body showing there
-        <ErrorBoundary key={`${piece.part}:${piece.dyes?.diffuse.join(",")}`} fallback={null}>
+        <ErrorBoundary
+          key={`${piece.part}:${piece.dyes?.diffuse.join(',')}`}
+          fallback={null}
+        >
           <Suspense fallback={null}>
             <WornModel
               npc={scene}
@@ -703,11 +882,34 @@ const NpcModel = ({
         </ErrorBoundary>
       ))}
       {motion == null ? (
-        <PlayClip mixer={mixer} clip={npc.animations[0]} heldMotionRows={heldMotionRows} activeHeldMotionRef={activeHeldMotionRef} />
+        <PlayClip
+          mixer={mixer}
+          clip={npc.animations[0]}
+          heldMotionRows={heldMotionRows}
+          activeHeldMotionRef={activeHeldMotionRef}
+        />
       ) : (
-        <ErrorBoundary fallback={null} onError={onMotionError} resetKeys={[motion]}>
-          <Suspense fallback={<PlayClip mixer={mixer} clip={npc.animations[0]} heldMotionRows={heldMotionRows} activeHeldMotionRef={activeHeldMotionRef} />}>
-            <MotionClip mixer={mixer} motion={motion} heldMotionRows={heldMotionRows} activeHeldMotionRef={activeHeldMotionRef} />
+        <ErrorBoundary
+          fallback={null}
+          onError={onMotionError}
+          resetKeys={[motion]}
+        >
+          <Suspense
+            fallback={
+              <PlayClip
+                mixer={mixer}
+                clip={npc.animations[0]}
+                heldMotionRows={heldMotionRows}
+                activeHeldMotionRef={activeHeldMotionRef}
+              />
+            }
+          >
+            <MotionClip
+              mixer={mixer}
+              motion={motion}
+              heldMotionRows={heldMotionRows}
+              activeHeldMotionRef={activeHeldMotionRef}
+            />
           </Suspense>
         </ErrorBoundary>
       )}
@@ -715,7 +917,9 @@ const NpcModel = ({
   );
 };
 
-const ModelError = ({ error }: FallbackProps) => <div role="alert">Failed to load the 3D model ({String(error)})</div>;
+const ModelError = ({ error }: FallbackProps) => (
+  <div role="alert">Failed to load the 3D model ({String(error)})</div>
+);
 
 /**
  * The creature model's NPC from the client assets, which can be turned and zoomed, playing its
@@ -725,12 +929,17 @@ const noHeldItems: HeldItem[] = [];
 const noHeldMotionRows: MiscHeldMotionRow[] = [];
 const noWornModels: WornItem[] = [];
 
-const FitCurrentCharacter = ({ fitRef, fitKey }: {
+const FitCurrentCharacter = ({
+  fitRef,
+  fitKey,
+}: {
   fitRef?: MutableRefObject<(() => void) | null>;
   fitKey?: string;
 }) => {
   const bounds = useBounds();
-  const controls = useThree((state) => state.controls) as { reset?: () => void; update?: () => void } | undefined;
+  const controls = useThree((state) => state.controls) as
+    | { reset?: () => void; update?: () => void }
+    | undefined;
   const previousFitKey = useRef(fitKey);
   useEffect(() => {
     if (fitRef == null) return;
@@ -803,24 +1012,31 @@ const NpcViewer = ({
   fitRef?: MutableRefObject<(() => void) | null>;
   fitKey?: string;
   onAppearancePartError?: (part: string, body: string) => void;
-  modelPreloadRef?: MutableRefObject<((urls: readonly string[]) => Promise<void>) | null>;
+  modelPreloadRef?: MutableRefObject<
+    ((urls: readonly string[]) => Promise<void>) | null
+  >;
   npcIndex?: Record<string, NpcIndexEntry>;
   figuresIndex?: FiguresIndex;
 }) => {
   useEffect(() => {
     if (!modelPreloadRef) return;
     const preload = async (urls: readonly string[]) => {
-      await Promise.all(urls.map(async (url) => {
-        try {
-          const response = await fetch(url, { cache: "force-cache", signal: AbortSignal.timeout(2500) });
-          if (!response.ok) return;
-          await response.arrayBuffer();
-          useGLTF.preload(url);
-        } catch {
-          // Leave the currently rendered appearance in place for up to 2.5 seconds;
-          // failed/unavailable choices can still proceed to the existing fallback.
-        }
-      }));
+      await Promise.all(
+        urls.map(async (url) => {
+          try {
+            const response = await fetch(url, {
+              cache: 'force-cache',
+              signal: AbortSignal.timeout(2500),
+            });
+            if (!response.ok) return;
+            await response.arrayBuffer();
+            useGLTF.preload(url);
+          } catch {
+            // Leave the currently rendered appearance in place for up to 2.5 seconds;
+            // failed/unavailable choices can still proceed to the existing fallback.
+          }
+        }),
+      );
     };
     modelPreloadRef.current = preload;
     return () => {
@@ -829,29 +1045,44 @@ const NpcViewer = ({
   }, [modelPreloadRef]);
   const index = useNpcIndex(npcIndex);
   const figures = useFiguresIndex(figuresIndex);
-  const baseSkeleton = playerBaseBody == null ? undefined : figures.data?.bodies[playerBaseBody]?.skeleton;
+  const baseSkeleton =
+    playerBaseBody == null
+      ? undefined
+      : figures.data?.bodies[playerBaseBody]?.skeleton;
   const entry = useMemo(() => {
     if (baseSkeleton != null && playerBaseAnimationSet != null) {
       return { skeleton: baseSkeleton, set: playerBaseAnimationSet };
     }
     return creatureModelId == null ? undefined : index.data?.[creatureModelId];
   }, [baseSkeleton, playerBaseAnimationSet, creatureModelId, index.data]);
-  const bodyName = playerBaseBody ?? (entry == null || figures.data == null ? undefined : figureBody(figures.data, entry.skeleton));
-  const modelUrl = playerBaseBody != null
-    ? figurePartUrl("base_body_01", playerBaseBody)
-    : creatureModelId == null ? undefined : npcModelUrl(creatureModelId);
+  const bodyName =
+    playerBaseBody ??
+    (entry == null || figures.data == null
+      ? undefined
+      : figureBody(figures.data, entry.skeleton));
+  const modelUrl =
+    playerBaseBody != null
+      ? figurePartUrl('base_body_01', playerBaseBody)
+      : creatureModelId == null
+        ? undefined
+        : npcModelUrl(creatureModelId);
   const worn = useMemo(() => {
     const pieces: WornPiece[] = [];
     const missing: number[] = [];
     // Every worn part, meshes or decals only, in the order the client paints their decals
-    const uses: WornFigure["uses"] = [];
+    const uses: WornFigure['uses'] = [];
     let decalsOnly = false;
     const body = bodyName == null ? undefined : figures.data?.bodies[bodyName];
     if (figures.data != null && entry != null) {
-      const ordered = wornModels.toSorted((a, b) => wornRank(a.slot) - wornRank(b.slot));
+      const ordered = wornModels.toSorted(
+        (a, b) => wornRank(a.slot) - wornRank(b.slot),
+      );
       for (const { modelId, dyes } of ordered) {
         const piece = wornPart(figures.data, modelId, entry.skeleton, careerId);
-        const paint = piece == null ? paintedPart(figures.data, modelId, entry.skeleton, careerId) : null;
+        const paint =
+          piece == null
+            ? paintedPart(figures.data, modelId, entry.skeleton, careerId)
+            : null;
         const drawn = piece ?? paint;
         if (drawn == null) {
           missing.push(modelId);
@@ -859,17 +1090,23 @@ const NpcViewer = ({
         }
         decalsOnly ||= paint != null;
         uses.push({ part: drawn.part, dyes });
-        if (piece != null && !pieces.some((other) => other.part === piece.part)) {
+        if (
+          piece != null &&
+          !pieces.some((other) => other.part === piece.part)
+        ) {
           pieces.push({ ...piece, figure: body, dyes });
         }
       }
     }
-    const figure: WornFigure | undefined = decalsOnly && body != null ? { uses, body } : undefined;
+    const figure: WornFigure | undefined =
+      decalsOnly && body != null ? { uses, body } : undefined;
     return { pieces, missing, figure };
   }, [figures.data, entry, bodyName, wornModels, careerId]);
   const traits = useMemo(() => {
     const body =
-      figures.data == null || entry == null ? undefined : figureBody(figures.data, entry.skeleton);
+      figures.data == null || entry == null
+        ? undefined
+        : figureBody(figures.data, entry.skeleton);
     if (look == null || figures.data == null) {
       return {
         locations: [],
@@ -891,7 +1128,11 @@ const NpcViewer = ({
         .filter((part) => hasFigurePart(figuresIndex, part.part, body))
         .map((part) => ({ part: part.part, body, locations: part.locations })),
       missing: look.parts
-        .filter((part) => !hasFigurePart(figuresIndex, part.part, body) && !look.decalOnlyParts?.includes(part.part))
+        .filter(
+          (part) =>
+            !hasFigurePart(figuresIndex, part.part, body) &&
+            !look.decalOnlyParts?.includes(part.part),
+        )
         .map((part) => part.part),
       figure,
       noParts: false,
@@ -899,33 +1140,105 @@ const NpcViewer = ({
   }, [figures.data, entry, look]);
   const [motionError, setMotionError] = useState<string | null>(null);
 
-  if (playerBaseBody != null && figures.isPending) return <div style={{ height }}>Loading character assets…</div>;
-  if (playerBaseBody != null && (baseSkeleton == null || playerBaseAnimationSet == null)) {
-    return <div role="alert">The player base FigurePart has no matching body skeleton or animation set.</div>;
+  if (playerBaseBody != null && figures.isPending)
+    return <div style={{ height }}>Loading character assets…</div>;
+  if (
+    playerBaseBody != null &&
+    (baseSkeleton == null || playerBaseAnimationSet == null)
+  ) {
+    return (
+      <div role="alert">
+        The player base FigurePart has no matching body skeleton or animation
+        set.
+      </div>
+    );
   }
-  if (index.error && playerBaseBody == null) return <div role="alert">Failed to load the NPC index ({String(index.error)})</div>;
-  if (index.isPending && playerBaseBody == null) return <div style={{ height }}>Loading character assets…</div>;
-  if (entry == null || modelUrl == null) return <div role="status">The client assets have no 3D model for creature model {creatureModelId}</div>;
+  if (index.error && playerBaseBody == null)
+    return (
+      <div role="alert">
+        Failed to load the NPC index ({String(index.error)})
+      </div>
+    );
+  if (index.isPending && playerBaseBody == null)
+    return <div style={{ height }}>Loading character assets…</div>;
+  if (entry == null || modelUrl == null)
+    return (
+      <div role="status">
+        The client assets have no 3D model for creature model {creatureModelId}
+      </div>
+    );
 
   return (
-    <div style={{ width: "100%" }} data-renderer="wartool" data-renderer-model={modelUrl}>
-      {worn.missing.length > 0 && <small>Not in client assets for this body: {worn.missing.join(", ")}</small>}
-      {traits.noParts && <small>The model has no published figure parts for {entry.skeleton}; its own parts remain visible.</small>}
-      {traits.missing.length > 0 && <small>Trait parts not in client assets for this body: {traits.missing.join(", ")}</small>}
-      {motionError != null && <div role="status">Could not load {requestedMotion}: {motionError}</div>}
-      <ErrorBoundary resetKeys={[creatureModelId, playerBaseBody]} FallbackComponent={ModelError}>
+    <div
+      style={{ width: '100%' }}
+      data-renderer="wartool"
+      data-renderer-model={modelUrl}
+    >
+      {worn.missing.length > 0 && (
+        <small>
+          Not in client assets for this body: {worn.missing.join(', ')}
+        </small>
+      )}
+      {traits.noParts && (
+        <small>
+          The model has no published figure parts for {entry.skeleton}; its own
+          parts remain visible.
+        </small>
+      )}
+      {traits.missing.length > 0 && (
+        <small>
+          Trait parts not in client assets for this body:{' '}
+          {traits.missing.join(', ')}
+        </small>
+      )}
+      {motionError != null && (
+        <div role="status">
+          Could not load {requestedMotion}: {motionError}
+        </div>
+      )}
+      <ErrorBoundary
+        resetKeys={[creatureModelId, playerBaseBody]}
+        FallbackComponent={ModelError}
+      >
         <div style={{ height }}>
-          <Canvas camera={{ fov: 35 }} gl={{ preserveDrawingBuffer: true }} onCreated={({ gl }) => onCanvasReady?.(gl.domElement)}>
-            <hemisphereLight args={["#ffffff", "#666666", 3]} />
+          <Canvas
+            camera={{ fov: 35 }}
+            gl={{ preserveDrawingBuffer: true }}
+            onCreated={({ gl }) => onCanvasReady?.(gl.domElement)}
+          >
+            <hemisphereLight args={['#ffffff', '#666666', 3]} />
             <directionalLight position={[5, 10, 7]} intensity={3} />
             <directionalLight position={[-5, 4, -6]} intensity={1.5} />
             <Suspense fallback={null}>
-      <Bounds fit clip observe margin={1.2}>
-                <NpcModel modelUrl={modelUrl} motion={requestedMotion} heldItems={heldItems} heldMotionRows={heldMotionRows} weaponScale={weaponScale} worn={worn.pieces} traitParts={traits.pieces} traitLocations={traits.locations} figure={traits.figure} wornFigure={worn.figure} variantRequests={look?.variantRequests} skinPaletteTints={look?.skinPaletteTints} playerBaseHost={playerBaseBody != null} speed={viewerSpeed} onMotionError={(error) => setMotionError(String(error))} onAppearancePartError={onAppearancePartError} />
+              <Bounds fit clip observe margin={1.2}>
+                <NpcModel
+                  modelUrl={modelUrl}
+                  motion={requestedMotion}
+                  heldItems={heldItems}
+                  heldMotionRows={heldMotionRows}
+                  weaponScale={weaponScale}
+                  worn={worn.pieces}
+                  traitParts={traits.pieces}
+                  traitLocations={traits.locations}
+                  figure={traits.figure}
+                  wornFigure={worn.figure}
+                  variantRequests={look?.variantRequests}
+                  skinPaletteTints={look?.skinPaletteTints}
+                  playerBaseHost={playerBaseBody != null}
+                  speed={viewerSpeed}
+                  onMotionError={(error) => setMotionError(String(error))}
+                  onAppearancePartError={onAppearancePartError}
+                />
                 <FitCurrentCharacter fitRef={fitRef} fitKey={fitKey} />
               </Bounds>
             </Suspense>
-            <OrbitControls makeDefault autoRotate={rotate} autoRotateSpeed={1.2} enableDamping dampingFactor={0.1} />
+            <OrbitControls
+              makeDefault
+              autoRotate={rotate}
+              autoRotateSpeed={1.2}
+              enableDamping
+              dampingFactor={0.1}
+            />
           </Canvas>
         </div>
       </ErrorBoundary>

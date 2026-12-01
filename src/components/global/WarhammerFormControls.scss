@@ -35,8 +35,7 @@
 .creature-filter-grid {
   display: grid;
   gap: 0.65rem 0.8rem;
-  grid-template-columns:
-    minmax(10rem, 1.3fr) repeat(3, minmax(9rem, 1fr)) auto;
+  grid-template-columns: minmax(10rem, 1.3fr) repeat(3, minmax(9rem, 1fr)) auto;
 }
 
 .creature-filter-grid .warhammer-filter-actions {

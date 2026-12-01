@@ -129,9 +129,7 @@ export const InstanceEncounterStatistics = ({
       </td>
       <td>{current.medianDeaths}</td>
       <td>
-        {Math.round(
-          (current.averageDeaths + Number.EPSILON) * 100,
-        ) / 100}
+        {Math.round((current.averageDeaths + Number.EPSILON) * 100) / 100}
       </td>
     </tr>
   );

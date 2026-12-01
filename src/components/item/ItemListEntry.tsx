@@ -19,7 +19,10 @@ type VendorCost = {
   creatures: Array<{ id: string; name: string }>;
 };
 
-type VendorSources = { totalCount: number; nodes: VendorCost[] } | null | undefined;
+type VendorSources =
+  | { totalCount: number; nodes: VendorCost[] }
+  | null
+  | undefined;
 
 export const ItemListEntry = ({
   item,
@@ -53,77 +56,77 @@ export const ItemListEntry = ({
         {sources != null &&
           (Boolean(sources.rewardedFromQuests?.totalCount) ||
             Boolean(sources.rewardedFromChapters?.totalCount)) && (
-          <div
-            className="item-list-sources"
-            aria-label={t('pages:items.sources')}
-          >
-            {sources.rewardedFromQuests?.totalCount ? (
-              <span>
-                <span className="item-list-source-label">
-                  {t('pages:items.questSource')}:
-                </span>{' '}
-                {sources.rewardedFromQuests.nodes?.map((quest, index) => (
-                  <span key={quest.id}>
-                    {index > 0 && ', '}
-                    <Link to={`/quest/${quest.id}`}>{quest.name}</Link>
-                  </span>
-                ))}
-                {sources.rewardedFromQuests.totalCount >
-                  (sources.rewardedFromQuests.nodes?.length ?? 0) && (
-                  <Link
-                    className="ml-1"
-                    to={`/item/${item.id}/quests`}
-                    aria-label={t('pages:items.moreQuestSources', {
-                      count:
-                        sources.rewardedFromQuests.totalCount -
-                        (sources.rewardedFromQuests.nodes?.length ?? 0),
-                    })}
-                  >
-                    +
-                    {sources.rewardedFromQuests.totalCount -
-                      (sources.rewardedFromQuests.nodes?.length ?? 0)}
-                  </Link>
-                )}
-              </span>
-            ) : null}
-            {sources.rewardedFromChapters?.totalCount ? (
-              <span>
-                <span className="item-list-source-label">
-                  {t('pages:items.influenceSource')}:
-                </span>{' '}
-                {sources.rewardedFromChapters.nodes?.map((chapter, index) => (
-                  <span key={chapter.id}>
-                    {index > 0 && ', '}
+            <div
+              className="item-list-sources"
+              aria-label={t('pages:items.sources')}
+            >
+              {sources.rewardedFromQuests?.totalCount ? (
+                <span>
+                  <span className="item-list-source-label">
+                    {t('pages:items.questSource')}:
+                  </span>{' '}
+                  {sources.rewardedFromQuests.nodes?.map((quest, index) => (
+                    <span key={quest.id}>
+                      {index > 0 && ', '}
+                      <Link to={`/quest/${quest.id}`}>{quest.name}</Link>
+                    </span>
+                  ))}
+                  {sources.rewardedFromQuests.totalCount >
+                    (sources.rewardedFromQuests.nodes?.length ?? 0) && (
                     <Link
-                      to={`/item/${item.id}/chapters#chapter-${chapter.id}`}
+                      className="ml-1"
+                      to={`/item/${item.id}/quests`}
+                      aria-label={t('pages:items.moreQuestSources', {
+                        count:
+                          sources.rewardedFromQuests.totalCount -
+                          (sources.rewardedFromQuests.nodes?.length ?? 0),
+                      })}
                     >
-                      {chapter.name ||
-                        t('pages:itemSources.chapterWithoutName', {
-                          chapterId: chapter.id,
-                        })}
+                      +
+                      {sources.rewardedFromQuests.totalCount -
+                        (sources.rewardedFromQuests.nodes?.length ?? 0)}
                     </Link>
-                  </span>
-                ))}
-                {sources.rewardedFromChapters.totalCount >
-                  (sources.rewardedFromChapters.nodes?.length ?? 0) && (
-                  <Link
-                    className="ml-1"
-                    to={`/item/${item.id}/chapters`}
-                    aria-label={t('pages:items.moreInfluenceSources', {
-                      count:
-                        sources.rewardedFromChapters.totalCount -
-                        (sources.rewardedFromChapters.nodes?.length ?? 0),
-                    })}
-                  >
-                    +
-                    {sources.rewardedFromChapters.totalCount -
-                      (sources.rewardedFromChapters.nodes?.length ?? 0)}
-                  </Link>
-                )}
-              </span>
-            ) : null}
-          </div>
-        )}
+                  )}
+                </span>
+              ) : null}
+              {sources.rewardedFromChapters?.totalCount ? (
+                <span>
+                  <span className="item-list-source-label">
+                    {t('pages:items.influenceSource')}:
+                  </span>{' '}
+                  {sources.rewardedFromChapters.nodes?.map((chapter, index) => (
+                    <span key={chapter.id}>
+                      {index > 0 && ', '}
+                      <Link
+                        to={`/item/${item.id}/chapters#chapter-${chapter.id}`}
+                      >
+                        {chapter.name ||
+                          t('pages:itemSources.chapterWithoutName', {
+                            chapterId: chapter.id,
+                          })}
+                      </Link>
+                    </span>
+                  ))}
+                  {sources.rewardedFromChapters.totalCount >
+                    (sources.rewardedFromChapters.nodes?.length ?? 0) && (
+                    <Link
+                      className="ml-1"
+                      to={`/item/${item.id}/chapters`}
+                      aria-label={t('pages:items.moreInfluenceSources', {
+                        count:
+                          sources.rewardedFromChapters.totalCount -
+                          (sources.rewardedFromChapters.nodes?.length ?? 0),
+                      })}
+                    >
+                      +
+                      {sources.rewardedFromChapters.totalCount -
+                        (sources.rewardedFromChapters.nodes?.length ?? 0)}
+                    </Link>
+                  )}
+                </span>
+              ) : null}
+            </div>
+          )}
         {vendorSources && vendorSources.totalCount > 0 && (
           <div className="item-list-vendor-costs">
             <span className="item-list-source-label">
@@ -132,17 +135,17 @@ export const ItemListEntry = ({
             {vendorSources.nodes.slice(0, 2).map((vendor, index) => (
               <span key={`${item.id}-vendor-cost-${index}`}>
                 {index > 0 && ' · '}
-                {vendor.price > 0 ? (
-                  <GoldPrice price={vendor.price} />
-                ) : null}
-                {vendor.requiredItems.map(({ count, item: currency }, costIndex) => (
-                  <span key={currency.id}>
-                    {(vendor.price > 0 || costIndex > 0) && ' + '}
-                    <Link to={`/item/${currency.id}`}>
-                      {currency.name} ×{count.toLocaleString()}
-                    </Link>
-                  </span>
-                ))}
+                {vendor.price > 0 ? <GoldPrice price={vendor.price} /> : null}
+                {vendor.requiredItems.map(
+                  ({ count, item: currency }, costIndex) => (
+                    <span key={currency.id}>
+                      {(vendor.price > 0 || costIndex > 0) && ' + '}
+                      <Link to={`/item/${currency.id}`}>
+                        {currency.name} ×{count.toLocaleString()}
+                      </Link>
+                    </span>
+                  ),
+                )}
                 {vendor.price === 0 && vendor.requiredItems.length === 0
                   ? t('pages:equipment.costNotListed')
                   : null}

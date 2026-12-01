@@ -123,9 +123,7 @@ export const ZoneComparison = (): ReactElement => {
     setSearch(next);
   };
   const filtersChanged =
-    zoneA !== DEFAULT_ZONE_A ||
-    zoneB !== DEFAULT_ZONE_B ||
-    period !== 'last7d';
+    zoneA !== DEFAULT_ZONE_A || zoneB !== DEFAULT_ZONE_B || period !== 'last7d';
 
   const nameA = getZoneName(zoneA);
   const nameB = getZoneName(zoneB);

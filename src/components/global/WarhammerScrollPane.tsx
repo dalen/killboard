@@ -68,16 +68,27 @@ export const WarhammerScrollPane = ({
     const track = trackRef.current;
     if (!viewport || !track) return;
     const trackHeight = track.clientHeight;
-    const maxScroll = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+    const maxScroll = Math.max(
+      0,
+      viewport.scrollHeight - viewport.clientHeight,
+    );
     const scrollable = maxScroll > 1;
-    const thumbHeight = scrollable && trackHeight > 0
-      ? Math.min(trackHeight, Math.max(34, viewport.clientHeight / viewport.scrollHeight * trackHeight))
-      : scrollable
-        ? 34
-        : trackHeight;
-    const thumbTop = scrollable && maxScroll > 0 && trackHeight > thumbHeight
-      ? (viewport.scrollTop / maxScroll) * (trackHeight - thumbHeight)
-      : 0;
+    const thumbHeight =
+      scrollable && trackHeight > 0
+        ? Math.min(
+            trackHeight,
+            Math.max(
+              34,
+              (viewport.clientHeight / viewport.scrollHeight) * trackHeight,
+            ),
+          )
+        : scrollable
+          ? 34
+          : trackHeight;
+    const thumbTop =
+      scrollable && maxScroll > 0 && trackHeight > thumbHeight
+        ? (viewport.scrollTop / maxScroll) * (trackHeight - thumbHeight)
+        : 0;
     setMetrics((previous) => {
       const next = {
         scrollable,
@@ -87,9 +98,13 @@ export const WarhammerScrollPane = ({
         thumbTop,
         trackHeight,
       };
-      return Object.keys(next).every((key) =>
-        next[key as keyof ScrollMetrics] === previous[key as keyof ScrollMetrics],
-      ) ? previous : next;
+      return Object.keys(next).every(
+        (key) =>
+          next[key as keyof ScrollMetrics] ===
+          previous[key as keyof ScrollMetrics],
+      )
+        ? previous
+        : next;
     });
   }, []);
 
@@ -108,32 +123,49 @@ export const WarhammerScrollPane = ({
   const setScrollTop = (value: number): void => {
     const viewport = viewportRef.current;
     if (!viewport) return;
-    viewport.scrollTop = Math.max(0, Math.min(value, viewport.scrollHeight - viewport.clientHeight));
+    viewport.scrollTop = Math.max(
+      0,
+      Math.min(value, viewport.scrollHeight - viewport.clientHeight),
+    );
   };
 
-  const handleTrackPointerDown = (event: ReactPointerEvent<HTMLDivElement>): void => {
-    if ((event.target as HTMLElement).closest('.warhammer-scroll-thumb')) return;
+  const handleTrackPointerDown = (
+    event: ReactPointerEvent<HTMLDivElement>,
+  ): void => {
+    if ((event.target as HTMLElement).closest('.warhammer-scroll-thumb'))
+      return;
     const track = trackRef.current;
     if (!track || !metrics.scrollable) return;
     const bounds = track.getBoundingClientRect();
-    const ratio = (event.clientY - bounds.top - metrics.thumbHeight / 2) /
+    const ratio =
+      (event.clientY - bounds.top - metrics.thumbHeight / 2) /
       Math.max(1, bounds.height - metrics.thumbHeight);
     setScrollTop(ratio * metrics.maxScroll);
   };
 
-  const handleThumbPointerDown = (event: ReactPointerEvent<HTMLDivElement>): void => {
+  const handleThumbPointerDown = (
+    event: ReactPointerEvent<HTMLDivElement>,
+  ): void => {
     event.preventDefault();
     event.stopPropagation();
-    dragStart.current = { y: event.clientY, scrollTop: viewportRef.current?.scrollTop ?? 0 };
+    dragStart.current = {
+      y: event.clientY,
+      scrollTop: viewportRef.current?.scrollTop ?? 0,
+    };
     setDragging(true);
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
-  const handleThumbPointerMove = (event: ReactPointerEvent<HTMLDivElement>): void => {
+  const handleThumbPointerMove = (
+    event: ReactPointerEvent<HTMLDivElement>,
+  ): void => {
     const start = dragStart.current;
     if (!start || metrics.trackHeight <= metrics.thumbHeight) return;
-    const scrollPerTrackPixel = metrics.maxScroll / (metrics.trackHeight - metrics.thumbHeight);
-    setScrollTop(start.scrollTop + (event.clientY - start.y) * scrollPerTrackPixel);
+    const scrollPerTrackPixel =
+      metrics.maxScroll / (metrics.trackHeight - metrics.thumbHeight);
+    setScrollTop(
+      start.scrollTop + (event.clientY - start.y) * scrollPerTrackPixel,
+    );
   };
 
   const stopDragging = (): void => {
@@ -141,7 +173,9 @@ export const WarhammerScrollPane = ({
     setDragging(false);
   };
 
-  const handleThumbKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>): void => {
+  const handleThumbKeyDown = (
+    event: ReactKeyboardEvent<HTMLDivElement>,
+  ): void => {
     const viewport = viewportRef.current;
     if (!viewport) return;
     const pageStep = Math.max(40, viewport.clientHeight - 40);
@@ -185,46 +219,50 @@ export const WarhammerScrollPane = ({
         aria-label={ariaLabel}
         aria-hidden={!metrics.scrollable}
       >
-          <button
-            className="warhammer-scroll-arrow is-up"
-            type="button"
-            aria-label={scrollUpLabel}
-            title={scrollUpLabel}
-            disabled={metrics.scrollTop <= 0}
-            onClick={() => setScrollTop((viewportRef.current?.scrollTop ?? 0) - 40)}
-          />
+        <button
+          className="warhammer-scroll-arrow is-up"
+          type="button"
+          aria-label={scrollUpLabel}
+          title={scrollUpLabel}
+          disabled={metrics.scrollTop <= 0}
+          onClick={() =>
+            setScrollTop((viewportRef.current?.scrollTop ?? 0) - 40)
+          }
+        />
+        <div
+          ref={trackRef}
+          className="warhammer-scroll-track"
+          onPointerDown={handleTrackPointerDown}
+        >
           <div
-            ref={trackRef}
-            className="warhammer-scroll-track"
-            onPointerDown={handleTrackPointerDown}
-          >
-            <div
-              className={`warhammer-scroll-thumb${dragging ? ' is-dragging' : ''}`}
-              role="scrollbar"
-              aria-label={ariaLabel}
-              aria-orientation="vertical"
-              aria-controls={viewportId}
-              aria-valuemin={0}
-              aria-valuemax={Math.round(metrics.maxScroll)}
-              aria-valuenow={Math.round(metrics.scrollTop)}
-              tabIndex={0}
-              style={{ height: metrics.thumbHeight, top: metrics.thumbTop }}
-              onPointerDown={handleThumbPointerDown}
-              onPointerMove={handleThumbPointerMove}
-              onPointerUp={stopDragging}
-              onPointerCancel={stopDragging}
-              onLostPointerCapture={stopDragging}
-              onKeyDown={handleThumbKeyDown}
-            />
-          </div>
-          <button
-            className="warhammer-scroll-arrow is-down"
-            type="button"
-            aria-label={scrollDownLabel}
-            title={scrollDownLabel}
-            disabled={metrics.scrollTop >= metrics.maxScroll}
-            onClick={() => setScrollTop((viewportRef.current?.scrollTop ?? 0) + 40)}
+            className={`warhammer-scroll-thumb${dragging ? ' is-dragging' : ''}`}
+            role="scrollbar"
+            aria-label={ariaLabel}
+            aria-orientation="vertical"
+            aria-controls={viewportId}
+            aria-valuemin={0}
+            aria-valuemax={Math.round(metrics.maxScroll)}
+            aria-valuenow={Math.round(metrics.scrollTop)}
+            tabIndex={0}
+            style={{ height: metrics.thumbHeight, top: metrics.thumbTop }}
+            onPointerDown={handleThumbPointerDown}
+            onPointerMove={handleThumbPointerMove}
+            onPointerUp={stopDragging}
+            onPointerCancel={stopDragging}
+            onLostPointerCapture={stopDragging}
+            onKeyDown={handleThumbKeyDown}
           />
+        </div>
+        <button
+          className="warhammer-scroll-arrow is-down"
+          type="button"
+          aria-label={scrollDownLabel}
+          title={scrollDownLabel}
+          disabled={metrics.scrollTop >= metrics.maxScroll}
+          onClick={() =>
+            setScrollTop((viewportRef.current?.scrollTop ?? 0) + 40)
+          }
+        />
       </div>
     </div>
   );

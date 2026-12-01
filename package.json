@@ -37,7 +37,6 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
-    "@types/eslint-config-prettier": "^6.11.3",
     "@types/leaflet": "^1.9.23",
     "@types/lodash": "^4.17.27",
     "@types/node": "^25.9.1",
@@ -46,9 +45,9 @@
     "@vitejs/plugin-react": "^6.3.0",
     "bulma": "^1.0.4",
     "jsdom": "^31.0.1",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.68.0",
     "oxlint-tsgolint": "^0.23.0",
-    "prettier": "^3.10.1",
     "typescript": "^6.0.3",
     "vite": "^8.0.16",
     "vitest": "^5.1.2"
@@ -63,7 +62,9 @@
     "codegen-watch": "graphql-codegen -w",
     "test:unit": "vitest",
     "dev": "vite",
-    "codegen:check": "npm run codegen && git diff --exit-code -- src/__generated__"
+    "codegen:check": "npm run codegen && git diff --exit-code -- src/__generated__",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "browserslist": {
     "production": [
@@ -76,10 +77,5 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "prettier": {
-    "singleQuote": true,
-    "semi": true,
-    "endOfLine": "auto"
   }
 }

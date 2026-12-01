@@ -23,7 +23,11 @@ export const ZoneLink = ({
     return null;
   }
   if (id == null || !isListedZone(id)) {
-    return className ? <span className={className}>{label}</span> : <>{label}</>;
+    return className ? (
+      <span className={className}>{label}</span>
+    ) : (
+      <>{label}</>
+    );
   }
   return (
     <Link to={`/zone/${id}`} className={className}>

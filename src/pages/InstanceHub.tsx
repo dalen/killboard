@@ -374,9 +374,7 @@ const buildRunsWhere = (
   window?: { end?: Date; start?: Date },
 ): InstanceRunFilterInput => ({
   instanceId:
-    instanceIds.length === 1
-      ? { eq: instanceIds[0] }
-      : { in: instanceIds },
+    instanceIds.length === 1 ? { eq: instanceIds[0] } : { in: instanceIds },
   ...(window?.start || window?.end
     ? {
         start: {
@@ -624,9 +622,7 @@ export const InstanceHub = ({
       return null;
     }
     const durationsMs = runs
-      .map(
-        (run) => new Date(run.end).getTime() - new Date(run.start).getTime(),
-      )
+      .map((run) => new Date(run.end).getTime() - new Date(run.start).getTime())
       .filter((ms) => Number.isFinite(ms) && ms >= 0);
     const saneDurationsMs = durationsMs.filter(
       (ms) => ms <= MAX_PLAUSIBLE_DURATION_MS,
@@ -1107,7 +1103,9 @@ export const InstanceHub = ({
                       <option value="protection">
                         {t('pages:instanceHub.protection')}
                       </option>
-                      <option value="runs">{t('pages:instanceHub.runs')}</option>
+                      <option value="runs">
+                        {t('pages:instanceHub.runs')}
+                      </option>
                     </select>
                   </div>
                 </label>

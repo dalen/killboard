@@ -76,8 +76,10 @@ export const creatureSpawnsInZone = (
       })),
   );
 
-const realmsMatch = (a: Realm | null | undefined, b: Realm | null | undefined): boolean =>
-  a == null || b == null || a === b;
+const realmsMatch = (
+  a: Realm | null | undefined,
+  b: Realm | null | undefined,
+): boolean => a == null || b == null || a === b;
 
 const distance = (a: Hub, b: HubNpc): number =>
   Math.hypot(a.position.x - b.position.x, a.position.y - b.position.y);
@@ -102,6 +104,8 @@ export const hubNpcs = (
     if (own > maxDistance) return false;
     return hubs.every(
       (other) =>
-        other === hub || !realmsMatch(other.realm, npc.realm) || distance(other, npc) >= own,
+        other === hub ||
+        !realmsMatch(other.realm, npc.realm) ||
+        distance(other, npc) >= own,
     );
   });

@@ -9,7 +9,12 @@ describe('appearance choices after a FigurePart asset fails', () => {
       { value: 2, parts: [] },
     ];
 
-    expect(availableAppearanceOptions(options, new Set(['dw_base_hair_sl_c_01@dwm']), 'dwm'))
-      .toEqual([options[1], options[2]]);
+    expect(
+      availableAppearanceOptions(
+        options,
+        new Set(['dw_base_hair_sl_c_01@dwm']),
+        'dwm',
+      ),
+    ).toEqual([options[1], options[2]]);
   });
 });

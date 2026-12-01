@@ -61,19 +61,22 @@ export const SkirmishDamageByCharacter = ({
   }
 
   // Group killdamage by ability.name and ability.iconUrl
-  const killDamageGrouped = killDamage.reduce<SkirmishKillDamage[]>((acc, curr) => {
-    const existing = acc.find(
-      (e) =>
-        killDamageText(e) === killDamageText(curr) &&
-        e.ability?.iconUrl === curr.ability?.iconUrl,
-    );
-    if (existing) {
-      existing.damageAmount += curr.damageAmount;
-    } else {
-      acc.push({ ...curr });
-    }
-    return acc;
-  }, []);
+  const killDamageGrouped = killDamage.reduce<SkirmishKillDamage[]>(
+    (acc, curr) => {
+      const existing = acc.find(
+        (e) =>
+          killDamageText(e) === killDamageText(curr) &&
+          e.ability?.iconUrl === curr.ability?.iconUrl,
+      );
+      if (existing) {
+        existing.damageAmount += curr.damageAmount;
+      } else {
+        acc.push({ ...curr });
+      }
+      return acc;
+    },
+    [],
+  );
 
   const totalDamage = killDamage.reduce(
     (acc, cur) => acc + cur.damageAmount,

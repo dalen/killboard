@@ -2,10 +2,13 @@ import type { MapSetup, QuestTypeFlagsFlags } from '@/__generated__/graphql';
 import {
   Career,
   KillDamageSourceType,
-  QuestRepeatableType
+  QuestRepeatableType,
 } from '@/__generated__/graphql';
 import { CreatureTitle } from '@/__generated__/schema-types';
-import { formatDuration as formatDateDuration, intervalToDuration } from 'date-fns';
+import {
+  formatDuration as formatDateDuration,
+  intervalToDuration,
+} from 'date-fns';
 
 export const assetUrl = (path: string): string =>
   `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
@@ -26,9 +29,10 @@ export const formatApiDuration = (
   if (typeof value === 'number') {
     durationMs = value;
   } else {
-    const match = /^P(?:(?<days>\d+(?:\.\d+)?)D)?(?:T(?:(?<hours>\d+(?:\.\d+)?)H)?(?:(?<minutes>\d+(?:\.\d+)?)M)?(?:(?<seconds>\d+(?:\.\d+)?)S)?)?$/.exec(
-      value,
-    );
+    const match =
+      /^P(?:(?<days>\d+(?:\.\d+)?)D)?(?:T(?:(?<hours>\d+(?:\.\d+)?)H)?(?:(?<minutes>\d+(?:\.\d+)?)M)?(?:(?<seconds>\d+(?:\.\d+)?)S)?)?$/.exec(
+        value,
+      );
     if (!match?.groups) {
       return '—';
     }
@@ -50,9 +54,7 @@ export const formatApiDuration = (
     return '—';
   }
 
-  return formatDateDuration(
-    intervalToDuration({ start: 0, end: durationMs }),
-  );
+  return formatDateDuration(intervalToDuration({ start: 0, end: durationMs }));
 };
 
 export const hasUsableMapSetup = (
@@ -160,13 +162,14 @@ export const variablesFromCursor = (
   first: number | undefined;
   last: number | undefined;
 } => {
-  if (type === 'after')
-    {return {
+  if (type === 'after') {
+    return {
       after: cursor,
       before: undefined,
       first: perPage,
       last: undefined,
-    };}
+    };
+  }
 
   return {
     after: undefined,
@@ -208,11 +211,13 @@ export const killDamageText = (killDamage: {
   damageType: KillDamageSourceType;
   ability?: { name?: string | null } | null;
 }): string => {
-  if (killDamage.damageType === KillDamageSourceType.FallDamage)
-    {return 'Fall Damage';}
+  if (killDamage.damageType === KillDamageSourceType.FallDamage) {
+    return 'Fall Damage';
+  }
 
-  if (killDamage.damageType === KillDamageSourceType.Other)
-    {return 'Auto Attack';}
+  if (killDamage.damageType === KillDamageSourceType.Other) {
+    return 'Auto Attack';
+  }
 
   return killDamage.ability?.name || 'Unknown';
 };
@@ -280,8 +285,7 @@ export const creatureTitleIcon = (
     value.includes('MERCHANT') ||
     value.includes('VENDOR') ||
     value.includes('QUARTERMASTER')
-  )
-  {
+  ) {
     return '/images/corner_icons/ea_icon_corner_merchant.png';
   }
   if (value.includes('TRAINER')) {
@@ -311,8 +315,7 @@ export const creatureTitleIcon = (
     value.includes('GENERAL') ||
     value === 'DOGOF_WAR' ||
     value === 'SERGEANT'
-  )
-  {
+  ) {
     return '/images/corner_icons/ea_icon_corner_rvr.png';
   }
 

@@ -4,9 +4,9 @@
  * WarEmu Dev API
  * OpenAPI spec version: v1
  */
-import type { FigurePartAttachment } from "./figurePartAttachment";
-import type { FigurePartDecal } from "./figurePartDecal";
-import type { FigurePartGeometry } from "./figurePartGeometry";
+import type { FigurePartAttachment } from './figurePartAttachment';
+import type { FigurePartDecal } from './figurePartDecal';
+import type { FigurePartGeometry } from './figurePartGeometry';
 
 export type FigurePart = {
   /** Row index in the figleaf figure parts table; CharacterArt part entries reference it */

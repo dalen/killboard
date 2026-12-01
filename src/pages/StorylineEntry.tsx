@@ -143,7 +143,10 @@ export const StorylineEntry = (): ReactElement => {
       {(entry.npcName || entry.locationText || entry.zone || entry.area) && (
         <div className="columns is-variable is-4 mb-2">
           <div className="column is-5">
-            <section className="card mb-5" aria-labelledby="quest-location-title">
+            <section
+              className="card mb-5"
+              aria-labelledby="quest-location-title"
+            >
               <div className="card-content">
                 <h2
                   id="quest-location-title"
@@ -168,7 +171,10 @@ export const StorylineEntry = (): ReactElement => {
           </div>
           {entry.zone && (
             <div className="column">
-              <section className="card mb-5" aria-labelledby="quest-zone-map-title">
+              <section
+                className="card mb-5"
+                aria-labelledby="quest-zone-map-title"
+              >
                 <div className="card-content">
                   <h2
                     id="quest-zone-map-title"
@@ -189,7 +195,8 @@ export const StorylineEntry = (): ReactElement => {
                       storyline: entry.storyline,
                       activities: activities.filter(
                         (activity) =>
-                          activity.zone == null || activity.zone.id === entry.zone?.id,
+                          activity.zone == null ||
+                          activity.zone.id === entry.zone?.id,
                       ),
                     }}
                   />
@@ -201,7 +208,10 @@ export const StorylineEntry = (): ReactElement => {
       )}
 
       {activities.length > 0 && (
-        <section className="card mb-5" aria-labelledby="storyline-activities-title">
+        <section
+          className="card mb-5"
+          aria-labelledby="storyline-activities-title"
+        >
           <div className="card-content">
             <div className="is-flex is-justify-content-space-between is-align-items-baseline is-flex-wrap-wrap mb-3">
               <h2
@@ -226,7 +236,9 @@ export const StorylineEntry = (): ReactElement => {
                   <span className="has-text-weight-semibold">
                     {index + 1}. {activity.name}
                   </span>
-                  <span className="tag is-dark ml-2">{activity.activityType}</span>
+                  <span className="tag is-dark ml-2">
+                    {activity.activityType}
+                  </span>
                   {activity.tasks.length > 0 && (
                     <span className="has-text-grey ml-2">
                       {t('pages:warJournalStoryline.taskCount', {
@@ -235,7 +247,9 @@ export const StorylineEntry = (): ReactElement => {
                     </span>
                   )}
                   {activity.zone?.name && (
-                    <span className="has-text-grey ml-2">{activity.zone.name}</span>
+                    <span className="has-text-grey ml-2">
+                      {activity.zone.name}
+                    </span>
                   )}
                 </summary>
                 <div className="content p-4">
@@ -246,9 +260,13 @@ export const StorylineEntry = (): ReactElement => {
                     <ol>
                       {activity.tasks.map((task, taskIndex) => (
                         <li key={`${activity.id}-${taskIndex}`}>
-                          <span className="has-text-weight-semibold">{task.name}</span>
+                          <span className="has-text-weight-semibold">
+                            {task.name}
+                          </span>
                           {task.text && (
-                            <div dangerouslySetInnerHTML={{ __html: task.text }} />
+                            <div
+                              dangerouslySetInnerHTML={{ __html: task.text }}
+                            />
                           )}
                         </li>
                       ))}
@@ -268,7 +286,10 @@ export const StorylineEntry = (): ReactElement => {
       )}
 
       {entry.influenceRewards.length > 0 && (
-        <section className="card mb-5" aria-labelledby="influence-rewards-title">
+        <section
+          className="card mb-5"
+          aria-labelledby="influence-rewards-title"
+        >
           <div className="card-content">
             <div className="columns is-vcentered">
               <div className="column">

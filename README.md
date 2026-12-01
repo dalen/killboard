@@ -16,6 +16,7 @@ Emissary-owned contributions are covered by `EMISSARY_LICENSE.md`. Existing upst
 - [react-i18next](https://react.i18next.com/) for translations
 - [simpleheat](https://github.com/mourner/simpleheat) for zone heatmaps
 - [oxlint](https://oxc.rs/docs/guide/usage/linter.html) for linting
+- [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) for formatting
 
 ## Getting started
 
@@ -26,16 +27,18 @@ npm start          # dev server on http://localhost:3000
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm start` | Vite dev server with HMR on port 3000 |
-| `npm run build` | Production build to `./build` |
-| `npm run lint` | Run oxlint with `--type-aware` over `src` |
-| `npm run lint:fix` | Same, auto-fixing where possible |
-| `npm test` | Full gate: `tsc -p .` typecheck → `vite build` → oxlint |
-| `npm run codegen` | Regenerate `src/__generated__/` from the live remote schema |
+| Command                 | What it does                                                   |
+| ----------------------- | -------------------------------------------------------------- |
+| `npm start`             | Vite dev server with HMR on port 3000                          |
+| `npm run build`         | Production build to `./build`                                  |
+| `npm run lint`          | Run oxlint with `--type-aware` over `src`                      |
+| `npm run lint:fix`      | Same, auto-fixing where possible                               |
+| `npm run format`        | Format the repo with oxfmt (config in `.oxfmtrc.json`)         |
+| `npm run format:check`  | Report files oxfmt would change, without writing               |
+| `npm test`              | Full gate: `tsc -p .` typecheck → `vite build` → oxlint        |
+| `npm run codegen`       | Regenerate `src/__generated__/` from the live remote schema    |
 | `npm run codegen:check` | Regenerate types and fail if committed GraphQL output is stale |
-| `npm run codegen-watch` | Same, in watch mode |
+| `npm run codegen-watch` | Same, in watch mode                                            |
 
 Run `npm run codegen` after adding or editing any `gql` template — generated types live under `src/__generated__/` and are committed.
 

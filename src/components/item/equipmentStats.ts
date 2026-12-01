@@ -40,7 +40,8 @@ export const aggregateEquipmentStats = (
   };
 
   for (const item of items) {
-    for (const stat of item.stats) addStat(stat.stat, stat.value, stat.percentage);
+    for (const stat of item.stats)
+      addStat(stat.stat, stat.value, stat.percentage);
     for (const talisman of item.talismans ?? []) {
       for (const stat of talisman.stats) {
         addStat(stat.stat, stat.value, stat.percentage);
@@ -48,7 +49,10 @@ export const aggregateEquipmentStats = (
     }
   }
 
-  const sets = new Map<string, { count: number; bonuses: readonly EquipmentSetBonus[] }>();
+  const sets = new Map<
+    string,
+    { count: number; bonuses: readonly EquipmentSetBonus[] }
+  >();
   for (const item of items) {
     if (!item.itemSet) continue;
     const existing = sets.get(item.itemSet.id);

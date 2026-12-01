@@ -2,7 +2,8 @@
   background: rgba(0, 0, 0, 0.9);
   border: 8px solid transparent;
   border-width: 8px 11px 19px;
-  border-image: url('/gear-preview/ui/window-frame.png') 8 11 19 11 / 8px 11px 19px 11px / 0 stretch;
+  border-image: url('/gear-preview/ui/window-frame.png') 8 11 19 11 / 8px 11px
+    19px 11px / 0 stretch;
   color: #ece5d2;
   margin: 0 0 1.25rem;
   max-width: none;
@@ -75,7 +76,8 @@
   background: rgba(0, 0, 0, 0.9);
   border: 8px solid transparent;
   border-width: 8px 11px 19px;
-  border-image: url('/gear-preview/ui/window-frame.png') 8 11 19 11 / 8px 11px 19px 11px / 0 stretch;
+  border-image: url('/gear-preview/ui/window-frame.png') 8 11 19 11 / 8px 11px
+    19px 11px / 0 stretch;
   height: clamp(480px, 56vh, 540px);
 }
 
@@ -93,7 +95,6 @@
     padding-bottom: 0.23rem;
     text-transform: uppercase;
   }
-
 }
 
 .character-armory-stats-note {
@@ -161,7 +162,8 @@
 
 .character-armory-slot-frame {
   align-items: center;
-  background: url('/gear-preview/ui/slot-frame.png') center / 100% 100% no-repeat;
+  background: url('/gear-preview/ui/slot-frame.png') center / 100% 100%
+    no-repeat;
   display: flex;
   filter: drop-shadow(0 2px 3px #000);
   height: 42px;
@@ -338,7 +340,6 @@
   .character-armory-slot-name {
     font-size: 0.67rem;
   }
-
 }
 
 @media screen and (min-width: 701px) and (max-width: 900px) {

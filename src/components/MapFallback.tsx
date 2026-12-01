@@ -12,9 +12,9 @@ export const MapFallback = ({
   mapUnavailableText: string;
   markersUnavailableText: string;
 }): ReactElement => {
-  const [imageState, setImageState] = useState<'loading' | 'loaded' | 'missing'>(
-    'loading',
-  );
+  const [imageState, setImageState] = useState<
+    'loading' | 'loaded' | 'missing'
+  >('loading');
   const canShowMap = Boolean(zoneId && zoneName?.trim());
   const mapLoaded = imageState === 'loaded';
   const mapUnavailable = imageState === 'missing' || !canShowMap;

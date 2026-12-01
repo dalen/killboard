@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "semi": true,
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "src/__generated__/**",
+    "package-lock.json",
+    "public/**",
+    "scripts/data/**/*.json",
+    "src/data/*.json"
+  ]
+}

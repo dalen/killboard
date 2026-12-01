@@ -32,7 +32,9 @@ describe('hubNpcs', () => {
   it("keeps the hub's service NPCs and leaves out other hubs'", () => {
     const npcs = [
       npc('Gimlin Wazzok', 11500, 12000),
-      npc('Karon Vigridson', 13500, 9000, { title: CreatureTitle.KillCollector }),
+      npc('Karon Vigridson', 13500, 9000, {
+        title: CreatureTitle.KillCollector,
+      }),
       npc('Molaga Barsdotr', 15200, 43100),
     ];
     expect(names(hubNpcs(kazadGromar, hubs, npcs))).toEqual([
@@ -58,13 +60,20 @@ describe('hubNpcs', () => {
   });
 
   it('keeps the quest giver wherever it is', () => {
-    const npcs = [npc('Skoragrin Drokison', 40000, 40000, { title: null, questGiver: true })];
-    expect(names(hubNpcs(kazadGromar, hubs, npcs))).toEqual(['Skoragrin Drokison']);
+    const npcs = [
+      npc('Skoragrin Drokison', 40000, 40000, {
+        title: null,
+        questGiver: true,
+      }),
+    ];
+    expect(names(hubNpcs(kazadGromar, hubs, npcs))).toEqual([
+      'Skoragrin Drokison',
+    ]);
   });
 });
 
 describe('creatureSpawnsInZone', () => {
-  it("lists each spawn in the zone and marks the quest giver", () => {
+  it('lists each spawn in the zone and marks the quest giver', () => {
     const npcs = creatureSpawnsInZone(
       [
         {
