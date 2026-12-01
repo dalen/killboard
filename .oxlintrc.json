@@ -50,6 +50,8 @@
     "unicorn/max-nested-calls": "off",
     "unicorn/catch-error-name": "off",
     "unicorn/prefer-set-has": "off",
+    "unicorn/number-literal-case": "off",
+    "typescript/no-unnecessary-type-parameters": "off",
     "oxc/no-map-spread": "off"
   },
   "ignorePatterns": ["src/__generated__/**"],
