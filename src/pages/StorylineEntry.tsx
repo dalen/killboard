@@ -10,13 +10,14 @@ import {
   INFLUENCE_REWARDS_FRAGMENT,
   InfluenceRewards,
 } from '@/components/storylineEntry/InfluenceRewards';
-import { MapFallback } from '@/components/MapFallback';
+import { StorylineEntryMap } from '@/components/storylineEntry/StorylineEntryMap';
 import { ZoneLink } from '@/components/zone/ZoneLink';
 
 const WAR_JOURNAL_ENTRY_DETAILS = gql`
   query GetWarJournalEntry($id: ID!) {
     warJournalEntry(id: $id) {
       storyline {
+        id
         name
       }
       id
@@ -177,13 +178,19 @@ export const StorylineEntry = (): ReactElement => {
                       zone: entry.zone.name,
                     })}
                   </h2>
-                  <MapFallback
+                  <StorylineEntryMap
                     zoneId={entry.zone.id}
-                    zoneName={entry.zone.name}
-                    mapUnavailableText={t('pages:warJournalStoryline.mapUnavailable')}
-                    markersUnavailableText={t(
-                      'pages:warJournalStoryline.mapHasNoQuestGiverPin',
-                    )}
+                    entry={{
+                      id: entry.id,
+                      name: entry.name,
+                      title: entry.title,
+                      area: entry.area ? { name: entry.area.name } : null,
+                      storyline: entry.storyline,
+                      activities: activities.filter(
+                        (activity) =>
+                          activity.zone == null || activity.zone.id === entry.zone?.id,
+                      ),
+                    }}
                   />
                 </div>
               </section>
