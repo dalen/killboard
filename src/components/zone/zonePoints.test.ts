@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  heatmapCellToLatLng,
   MAP_SIZE,
+  heatmapCellToLatLng,
   worldToLatLng,
 } from '@/components/map/coordinates';
 import {
@@ -141,16 +141,16 @@ describe('journal links', () => {
   });
 });
 
-describe('splitObjectiveName', () => {
-  const objective = (name: string, objectiveName?: string): ObjectivePoint => ({
-    __typename: 'BattlefieldObjectiveMapPoint',
-    index: 1,
-    name,
-    position,
-    mapIcon: null,
-    objective: objectiveName ? { id: '1', name: objectiveName } : null,
-  });
+const objective = (name: string, objectiveName?: string): ObjectivePoint => ({
+  __typename: 'BattlefieldObjectiveMapPoint',
+  index: 1,
+  name,
+  position,
+  mapIcon: null,
+  objective: objectiveName ? { id: '1', name: objectiveName } : null,
+});
 
+describe('splitObjectiveName', () => {
   it('separates the objective from its bonus', () => {
     expect(
       splitObjectiveName(
@@ -171,6 +171,20 @@ describe('splitObjectiveName', () => {
       bonus: undefined,
     });
   });
+});
+
+const keep = (index: number, name: string, zoneId: number): ZoneMapPoint => ({
+  __typename: 'KeepMapPoint',
+  index,
+  name,
+  position: { ...position, zoneId },
+  mapIcon: null,
+  keep: {
+    id: String(index),
+    name,
+    realm: Realm.Order,
+    currentRealm: Realm.Order,
+  },
 });
 
 describe('groupZonePoints', () => {
@@ -236,23 +250,6 @@ describe('groupZonePoints', () => {
   });
 
   it("leaves out the pair zone's points, which lie in that zone", () => {
-    const keep = (
-      index: number,
-      name: string,
-      zoneId: number,
-    ): ZoneMapPoint => ({
-      __typename: 'KeepMapPoint',
-      index,
-      name,
-      position: { ...position, zoneId },
-      mapIcon: null,
-      keep: {
-        id: String(index),
-        name,
-        realm: Realm.Order,
-        currentRealm: Realm.Order,
-      },
-    });
     const grouped = groupZonePoints(
       [keep(32, 'Well of Qhaysh', 208), keep(35, "Ghrond's Sacristy", 202)],
       '208',

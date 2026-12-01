@@ -1,7 +1,7 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
-import { Fragment, useState, type ReactElement } from 'react';
+import { Fragment, type ReactElement, useState } from 'react';
 import {
   format,
   formatDuration,
@@ -157,6 +157,21 @@ const INSTANCE_RUN = gql`
 
 type InstanceRunDetailsQuery = InstanceRunQuery & Pick<Query, 'instanceRuns'>;
 
+const sameParty = (left: string[], right: string[]) => {
+  const rightRoster = new Set(right);
+  const sharedCount = left.filter((characterId) =>
+    rightRoster.has(characterId),
+  ).length;
+  const smallerRosterSize = Math.min(left.length, right.length);
+  const largerRosterSize = Math.max(left.length, right.length);
+
+  return (
+    sharedCount >= 3 &&
+    sharedCount / smallerRosterSize >= 0.75 &&
+    sharedCount / largerRosterSize >= 0.5
+  );
+};
+
 export const InstanceRun = (): ReactElement => {
   const { id } = useParams();
   const [search] = useSearchParams();
@@ -229,20 +244,6 @@ export const InstanceRun = (): ReactElement => {
   }
 
   const { instanceRun } = data;
-  const sameParty = (left: string[], right: string[]) => {
-    const rightRoster = new Set(right);
-    const sharedCount = left.filter((characterId) =>
-      rightRoster.has(characterId),
-    ).length;
-    const smallerRosterSize = Math.min(left.length, right.length);
-    const largerRosterSize = Math.max(left.length, right.length);
-
-    return (
-      sharedCount >= 3 &&
-      sharedCount / smallerRosterSize >= 0.75 &&
-      sharedCount / largerRosterSize >= 0.5
-    );
-  };
   const relatedRuns = (familyRunsData?.instanceRuns?.nodes ?? []).filter(
     (candidate) => {
       const candidateRoster = candidate.scoreboardEntries.map(
@@ -336,7 +337,7 @@ export const InstanceRun = (): ReactElement => {
   const expectedEncounterIds = new Set(
     allRuns.flatMap((run) =>
       (run.instance.encounters?.map((encounter) => encounter?.id) ?? []).filter(
-        (id): id is string => Boolean(id),
+        (encounterId): encounterId is string => Boolean(encounterId),
       ),
     ),
   );

@@ -36,7 +36,7 @@ const INSTANCE_RECENT_LEADERBOARD = gql`
   }
 `;
 
-interface EncounterRecord {
+type EncounterRecord = {
   id: string;
   encounterId: string;
   name: string;
@@ -44,7 +44,7 @@ interface EncounterRecord {
   endedAt: string;
   runId: string;
   participants: { id: string; name: string }[];
-}
+};
 
 export const InstanceRecentLeaderboard = ({
   instanceId,

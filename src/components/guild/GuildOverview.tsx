@@ -10,11 +10,11 @@ import type { Query, Realm } from '@/__generated__/graphql';
 import type { ReactElement } from 'react';
 import './GuildOverview.scss';
 
-interface GuildOverviewData {
+type GuildOverviewData = {
   killsByGuild?: Query['kills'];
   deathsByGuild?: Query['kills'];
   skirmishes?: Query['skirmishes'];
-}
+};
 
 const GUILD_OVERVIEW = gql`
   query GetGuildOverview($id: ID!, $from: DateTime!) {

@@ -251,7 +251,7 @@ const getSort = (search: URLSearchParams): ItemSortInput[] => {
     SORT_FIELDS.find((value) => value === search.get('sort')) ?? 'name';
   const direction =
     search.get('direction') === 'desc' ? SortEnumType.Desc : SortEnumType.Asc;
-  return [{ [field]: direction } as ItemSortInput, { id: SortEnumType.Asc }];
+  return [{ [field]: direction }, { id: SortEnumType.Asc }];
 };
 
 const setFilter = ({

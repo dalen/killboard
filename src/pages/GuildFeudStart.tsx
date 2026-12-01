@@ -1,9 +1,9 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
-import { useEffect, useState, type ReactElement } from 'react';
+import { type ReactElement, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
-import { Realm, type Query } from '@/__generated__/graphql';
+import { type Query, Realm } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { WarhammerPanel } from '@/components/global/WarhammerPanel';
 import { WarhammerTextInput } from '@/components/global/WarhammerFormControls';
@@ -39,21 +39,21 @@ const GUILD_FEUD_PREFILL = gql`
 
 const GUILD_SEARCH_LIMIT = 8;
 
-interface SelectedGuild {
+type SelectedGuild = {
   id: string;
   name: string;
   realm: Realm;
-}
+};
 
-interface GuildFeudPrefillData {
+type GuildFeudPrefillData = {
   guild1: SelectedGuild | null;
   guild2: SelectedGuild | null;
-}
+};
 
-interface GuildFeudPrefillVariables {
+type GuildFeudPrefillVariables = {
   guildId1: string;
   guildId2: string;
-}
+};
 
 const GuildPicker = ({
   side,

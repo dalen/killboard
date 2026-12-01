@@ -45,7 +45,7 @@ const GUILD_MEMBERS = gql`
   }
 `;
 
-interface Member {
+type Member = {
   rank: { name: string; rank: number };
   character: {
     id: string;
@@ -54,19 +54,19 @@ interface Member {
     level: number;
     renownRank: number;
   };
-}
+};
 
-interface MembersConnection {
+type MembersConnection = {
   totalCount: number;
   nodes: Member[];
   pageInfo: { hasNextPage: boolean; endCursor: string | null };
-}
+};
 
-interface MembersData {
+type MembersData = {
   guild: {
     members: MembersConnection;
   } | null;
-}
+};
 
 type SortKey = 'name' | 'level' | 'renownRank' | 'rank';
 type SortDirection = 'asc' | 'desc';
@@ -186,11 +186,11 @@ export const GuildMemberList = ({
           // eslint-disable-next-line no-await-in-loop
           const result: { data: MembersData | undefined } =
             // eslint-disable-next-line no-await-in-loop
-            (await client.query<MembersData>({
+            await client.query<MembersData>({
               query: GUILD_MEMBERS,
               variables: { id, first: MEMBERS_PER_REQUEST, after },
               fetchPolicy: 'no-cache',
-            })) as { data: MembersData | undefined };
+            });
 
           const connection: MembersConnection | undefined =
             result.data?.guild?.members;

@@ -35,12 +35,12 @@ const WAR_JOURNAL_STORYLINE_DETAILS = gql`
   }
 `;
 
-interface EntryFilters {
+type EntryFilters = {
   query: string;
   zone: string;
   area: string;
   rvr: string;
-}
+};
 
 const readFilters = (search: URLSearchParams): EntryFilters => ({
   query: search.get('q') ?? '',

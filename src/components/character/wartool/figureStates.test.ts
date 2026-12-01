@@ -94,7 +94,7 @@ describe('Figure appearance state reconstruction', () => {
         expect(result.parts).toEqual(['dw_hair_01', 'dw_beard_01']);
       } else {
         expect(result.parts).toEqual([`dw_hair_01__${state}`, 'dw_beard_01']);
-        expect(result.partOverrides['dw_hair_01']).toBe(`dw_hair_01__${state}`);
+        expect(result.partOverrides.dw_hair_01).toBe(`dw_hair_01__${state}`);
       }
     },
   );

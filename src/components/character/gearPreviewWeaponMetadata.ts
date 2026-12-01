@@ -8,12 +8,12 @@ export type HeldItemMetadata = [
   twoHanded: boolean,
 ];
 
-export function getDefinedWeaponStance(
+export const getDefinedWeaponStance = (
   csv: string | undefined,
   mainKind: number,
   offKind: number,
   stanceById: Record<number, string>,
-): string | undefined {
+): string | undefined => {
   if (!csv) return undefined;
   const row = csv
     .split(/\r?\n/)
@@ -25,7 +25,7 @@ export function getDefinedWeaponStance(
   if (!Number.isInteger(wieldId)) return undefined;
   const stance = stanceById[wieldId];
   return stance && stance !== 'un' ? stance : undefined;
-}
+};
 
 const slotIdByEquipSlot: Partial<Record<EquipSlot, number>> = {
   MAIN_HAND: 10,
@@ -34,13 +34,13 @@ const slotIdByEquipSlot: Partial<Record<EquipSlot, number>> = {
   EITHER_HAND: 13,
 };
 
-export function heldItemMatchesWeaponKind(
+export const heldItemMatchesWeaponKind = (
   metadata: HeldItemMetadata | undefined,
   careerLineId: number,
   itemSlot: EquipSlot,
   allowedSlots: readonly EquipSlot[],
   expectedTwoHanded?: boolean,
-): boolean {
+): boolean => {
   if (!metadata || !allowedSlots.includes(itemSlot)) return false;
   const [careerMask, , , slotId, twoHanded] = metadata;
   const careerBit = careerLineId > 0 ? 1 << (careerLineId - 1) : 0;
@@ -49,4 +49,4 @@ export function heldItemMatchesWeaponKind(
     slotIdByEquipSlot[itemSlot] === slotId &&
     (expectedTwoHanded == null || twoHanded === expectedTwoHanded)
   );
-}
+};

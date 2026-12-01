@@ -23,9 +23,9 @@ type EventTypeName = 'LiveEvent' | 'CitySiegeEvent' | 'ZandriExpeditionEvent';
 type CalendarEvent = Pick<ApiEvent, 'name' | 'startTime' | 'endTime'> & {
   __typename: EventTypeName;
 };
-interface EventCalendarQuery {
+type EventCalendarQuery = {
   events: CalendarEvent[];
-}
+};
 
 const localDateTime = new Intl.DateTimeFormat(undefined, {
   dateStyle: 'medium',

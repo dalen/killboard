@@ -78,8 +78,8 @@ export const CharacterItemPopup = ({
 }): ReactElement => {
   const { t } = useTranslation(['enums', 'pages']);
 
-  const uniqueVendorCosts = Array.from(
-    new Map(
+  const uniqueVendorCosts = [
+    ...new Map(
       vendorCosts.map((vendorCost) => {
         const requiredItems = [...vendorCost.requiredItems].sort((a, b) =>
           a.item.id.localeCompare(b.item.id),
@@ -91,10 +91,16 @@ export const CharacterItemPopup = ({
             count,
           ]),
         });
-        return [costKey, { ...vendorCost, requiredItems }] as const;
+        return [
+          costKey,
+          {
+            ...vendorCost,
+            requiredItems,
+          },
+        ] as const;
       }),
     ).values(),
-  );
+  ];
 
   const numEquipped = item.itemSet
     ? numEquippedInSet(item.itemSet, itemsEquipped)

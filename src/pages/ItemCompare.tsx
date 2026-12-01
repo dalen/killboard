@@ -299,7 +299,7 @@ export const ItemCompare = (): ReactElement => {
     { ids: string[] }
   >(ITEM_COMPARE_QUERY, { variables: { ids }, skip: ids.length === 0 });
   const itemById = new Map(
-    (data?.items?.nodes ?? []).map((item) => [item.id, item as CompareItem]),
+    (data?.items?.nodes ?? []).map((item) => [item.id, item]),
   );
   const leftItem = itemById.get(leftId);
   const rightItem = itemById.get(rightId);
@@ -646,18 +646,14 @@ export const ItemCompare = (): ReactElement => {
                     </tr>
                   ))}
                   {statComparisons.map(
-                    ({ stat, first, second, difference, percentage }) => {
-                      return (
-                        <tr key={stat}>
-                          <th scope="row">{t(`enums:stat.${stat}`)}</th>
-                          <td>{formatStat(first?.value, first?.percentage)}</td>
-                          <td>
-                            {formatStat(second?.value, second?.percentage)}
-                          </td>
-                          <td>{formatDifference(difference, percentage)}</td>
-                        </tr>
-                      );
-                    },
+                    ({ stat, first, second, difference, percentage }) => (
+                      <tr key={stat}>
+                        <th scope="row">{t(`enums:stat.${stat}`)}</th>
+                        <td>{formatStat(first?.value, first?.percentage)}</td>
+                        <td>{formatStat(second?.value, second?.percentage)}</td>
+                        <td>{formatDifference(difference, percentage)}</td>
+                      </tr>
+                    ),
                   )}
                   {statNames.length === 0 && (
                     <tr>

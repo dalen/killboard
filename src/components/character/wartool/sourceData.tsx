@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { type ReactNode, createContext, useContext, useMemo } from 'react';
 import type { ArtSwitch, FigurePart, FigurePartDecal, TintSet } from './types';
 
 type WartoolAppearanceDecal = Omit<FigurePartDecal, 'comment'> & {
@@ -39,18 +39,18 @@ export type WartoolDyeSnapshot = { tintSets: WartoolTintSet[] };
 
 type RecordFilter = { value?: string; sourceIndex?: number; '@raw'?: string };
 export type WartoolRecordProvider = {
-  getMany<T>(
+  getMany: <T>(
     resource: string,
     params: { ids: number[] },
-  ): Promise<{ data: T[] }>;
-  getList<T>(
+  ) => Promise<{ data: T[] }>;
+  getList: <T>(
     resource: string,
     params: {
       filter?: RecordFilter;
       pagination?: { page: number; perPage: number };
       sort?: { field: string; order: 'ASC' | 'DESC' };
     },
-  ): Promise<{ data: T[] }>;
+  ) => Promise<{ data: T[] }>;
   /** Name-keyed item snapshots do not carry database IDs or a Figleaf source-string join. */
   getFigurePartByName?: (
     name: string,

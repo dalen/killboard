@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { print } from 'graphql';
 import { SEARCH } from '@/pages/Search';
 import {
+  type SearchResult,
   getSearchResultIcon,
   getSearchResultLink,
-  type SearchResult,
 } from '@/pages/searchResults';
 
 const result = (

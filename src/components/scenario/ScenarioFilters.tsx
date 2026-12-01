@@ -1,7 +1,7 @@
 import type {
   DateTimeOperationFilterInput,
-  ScenarioScoreboardEntryFilterInput,
   ScenarioRecordFilterInput,
+  ScenarioScoreboardEntryFilterInput,
 } from '@/__generated__/graphql';
 import { format, subDays, subMonths, subYears } from 'date-fns';
 import { type ReactElement, useEffect, useState } from 'react';

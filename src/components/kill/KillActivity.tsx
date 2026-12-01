@@ -10,7 +10,7 @@ import {
 } from 'date-fns';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Career, Realm, type Query } from '@/__generated__/graphql';
+import { Career, type Query, Realm } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { WarhammerSelect } from '@/components/global/WarhammerFormControls';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
@@ -190,11 +190,13 @@ export const KillActivity = ({
   const rangeMilliseconds =
     Date.parse(variables.to) - Date.parse(variables.from);
   const dailyPeak = isDailyPeakRange(rangeMilliseconds);
-  const points: ActivityPoint[] = React.useMemo(() => {
-    return getActivityChartPoints(activityPoints, dailyPeak, (point) =>
-      formatKillTime(new Date(point.hour), timeZoneMode, 'date'),
-    );
-  }, [activityPoints, dailyPeak, timeZoneMode]);
+  const points: ActivityPoint[] = React.useMemo(
+    () =>
+      getActivityChartPoints(activityPoints, dailyPeak, (point) =>
+        formatKillTime(new Date(point.hour), timeZoneMode, 'date'),
+      ),
+    [activityPoints, dailyPeak, timeZoneMode],
+  );
   const periodLabel =
     period === 'all'
       ? t('components:killActivity.allTimeRange')

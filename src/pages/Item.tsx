@@ -10,9 +10,9 @@ import { ItemQuests } from '@/components/item/ItemQuests';
 import { ItemVendorsPurchase } from '@/components/item/ItemVendorsPurchase';
 import { ItemVendorsSell } from '@/components/item/ItemVendorsSell';
 import { ItemPopupTrigger } from '@/components/item/ItemPopupTrigger';
-import { ItemDrops, type ItemDropSource } from '@/components/item/ItemDrops';
+import { type ItemDropSource, ItemDrops } from '@/components/item/ItemDrops';
 import type { ReactElement } from 'react';
-import { EquipSlot, type Query, ItemType } from '@/__generated__/graphql';
+import { EquipSlot, ItemType, type Query } from '@/__generated__/graphql';
 
 const ITEM_INFO = gql`
   query GetItemInfo($id: ID!) {
@@ -139,8 +139,8 @@ export const Item = ({
     item.soldByVendors?.nodes?.flatMap(({ creatures }) =>
       creatures
         .filter((creature) => creature.spawns.length > 0)
-        .map(({ id }) => id),
-    ) ?? [],
+        .map((creature) => creature.id),
+    ),
   ).size;
 
   const setItemCosts = item.itemSet?.items.map((setItem) => {

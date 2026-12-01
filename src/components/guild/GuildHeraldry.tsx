@@ -5,13 +5,13 @@ import clsx from 'clsx';
 type HeraldryPart = { id: string } | null | undefined;
 
 /** The heraldry fields the frame image needs. */
-export interface GuildHeraldryData {
+export type GuildHeraldryData = {
   emblemDetails?: HeraldryPart;
   patternDetails?: HeraldryPart;
   primaryColor?: HeraldryPart;
   secondaryColor?: HeraldryPart;
   shape: number;
-}
+};
 
 // A part the game data doesn't have comes as null; the armory then draws none.
 const partId = (part: HeraldryPart): string => part?.id ?? '0';

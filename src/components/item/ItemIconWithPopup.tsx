@@ -10,18 +10,14 @@ export const ItemIconWithPopup = ({
   item,
 }: {
   item: ItemListEntryFragment;
-}): ReactElement => {
-  return (
-    <ItemPopupTrigger itemId={item.id} placement="right-start" offset={[0, 6]}>
-      <Link to={`/item/${item.id}`}>
-        <figure
-          className={`${itemFigureClass(
-            item,
-          )} [item-figure] image is-64x64 m-0`} // Remove [...] from item-figure to add coloured borders
-        >
-          <img src={item.iconUrl} alt={item.name} />
-        </figure>
-      </Link>
-    </ItemPopupTrigger>
-  );
-};
+}): ReactElement => (
+  <ItemPopupTrigger itemId={item.id} placement="right-start" offset={[0, 6]}>
+    <Link to={`/item/${item.id}`}>
+      <figure
+        className={`${itemFigureClass(item)} [item-figure] image is-64x64 m-0`} // Remove [...] from item-figure to add coloured borders
+      >
+        <img src={item.iconUrl} alt={item.name} />
+      </figure>
+    </Link>
+  </ItemPopupTrigger>
+);

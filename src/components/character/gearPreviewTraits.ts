@@ -18,11 +18,11 @@ export type ResolvedTraitComposition = {
  * group, then supplied by the selected part with the fewest locations. Ties
  * follow source choice-group/part ordering, matching Wartool's <= replacement.
  */
-export function resolveTraitComposition(
+export const resolveTraitComposition = (
   groups: TraitChoiceGroup[],
   selectedValues: Record<number, number | undefined>,
   locationsByPart: TraitPartLocations,
-): ResolvedTraitComposition {
+): ResolvedTraitComposition => {
   const decided = new Set<number>();
   for (const group of groups) {
     for (const option of group.options) {
@@ -62,4 +62,4 @@ export function resolveTraitComposition(
       locations: locations.sort((a, b) => a - b),
     })),
   };
-}
+};

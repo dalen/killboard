@@ -246,7 +246,7 @@ export const dyePixels = (
       if (curves != null && (pixels[at + 3] ?? 0) > 0) {
         for (let channel = 0; channel < 3; channel++) {
           pixels[at + channel] = applyCurve(
-            curves[channel]!,
+            curves[channel],
             pixels[at + channel] ?? 0,
           );
         }

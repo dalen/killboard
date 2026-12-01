@@ -10,6 +10,9 @@ import { useSortableData } from '@/hooks/useSortableData';
 import type { ReactElement } from 'react';
 import './ScenarioScoreboard.scss';
 
+const getRealmTone = (team: number): 'order' | 'destruction' | 'unknown' =>
+  team === 0 ? 'order' : team === 1 ? 'destruction' : 'unknown';
+
 export const ScenarioScoreboard = ({
   entries,
 }: {
@@ -134,8 +137,6 @@ export const ScenarioScoreboard = ({
         Number(entry.objectiveScore),
     },
   ];
-  const getRealmTone = (team: number): 'order' | 'destruction' | 'unknown' =>
-    team === 0 ? 'order' : team === 1 ? 'destruction' : 'unknown';
   const matchLeaders = highlightMetrics.flatMap((metric) => {
     const value = Math.max(0, ...entries.map(metric.value));
     if (value === 0) return [];
