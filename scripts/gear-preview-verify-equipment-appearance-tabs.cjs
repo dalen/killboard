@@ -77,6 +77,30 @@ withGearPreviewBrowser(async (browser) => {
   const items = profile.items.filter(({ item }) => item?.id);
   if (!items.length) throw new Error(`Character ${characterId} has no equipped items in the production API`);
   const looksPanel = page.getByRole('tabpanel', { name: 'Looks settings' });
+  const desktopLayout = await page.evaluate(() => {
+    const rect = (selector) => {
+      const element = document.querySelector(selector);
+      if (!element) return null;
+      const box = element.getBoundingClientRect();
+      return { left: Math.round(box.left), right: Math.round(box.right), width: Math.round(box.width), height: Math.round(box.height) };
+    };
+    const stage = rect('.gear-preview__stage');
+    const leftSlots = rect('.gear-preview__slots--left');
+    const rightSlots = rect('.gear-preview__slots--right');
+    return {
+      viewport: innerWidth,
+      preview: rect('.gear-preview'),
+      window: rect('.gear-preview__window'),
+      stage,
+      leftToStage: stage && leftSlots ? Math.round(stage.left - leftSlots.right) : null,
+      stageToRight: stage && rightSlots ? Math.round(rightSlots.left - stage.right) : null,
+    };
+  });
+  if (desktopLayout.viewport === 1920 && (desktopLayout.preview.width > 1620
+    || desktopLayout.window.width > 880 || desktopLayout.stage.width !== 640
+    || desktopLayout.leftToStage > 10 || desktopLayout.stageToRight > 10)) {
+    throw new Error(`Desktop layout margins/slot spacing do not match the approved compact geometry: ${JSON.stringify(desktopLayout)}`);
+  }
   const appearanceSelectLabels = await looksPanel.locator('.gear-preview__look-group select').evaluateAll((selects) =>
     selects.map((select) => select.getAttribute('aria-label')));
   const appearanceColorSwatches = await looksPanel.locator('.gear-preview__look-colors button').count();
@@ -212,6 +236,7 @@ withGearPreviewBrowser(async (browser) => {
   const result = {
     character: profile.name,
     equipmentCount: items.length,
+    desktopLayout,
     dyeAssetRequestsStartedBeforeOpeningTab: dyeAssetRequestCountBeforeOpeningTab,
     dyeAssetResponses,
     dyeAssetRequestCountBeforeOpeningTab,

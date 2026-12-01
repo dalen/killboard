@@ -1077,11 +1077,26 @@
 /* Desktop character-window refinement and Equipment / Appearance mode. */
 @media screen and (min-width: 1301px) {
   .gear-preview,
-  .gear-preview--dyes,
-  .gear-preview--panel-closed {
-    grid-template-columns: minmax(285px, 300px) minmax(0, 1fr) minmax(315px, 335px);
-    max-width: none;
+  .gear-preview--dyes {
+    width: calc(100% - 2rem);
+    grid-template-columns: minmax(285px, 300px) minmax(0, 880px) minmax(315px, 335px);
+    justify-content: center;
+    max-width: 1600px;
     gap: 0.4rem;
+  }
+
+  .gear-preview--panel-closed {
+    width: calc(100% - 2rem);
+    grid-template-columns: minmax(285px, 300px) minmax(0, 880px);
+    justify-content: center;
+    max-width: 1240px;
+    gap: 0.4rem;
+  }
+
+  .gear-preview__window {
+    width: 100%;
+    max-width: 880px;
+    justify-self: center;
   }
 
   .gear-preview__room-layout {
