@@ -32,6 +32,9 @@ import type {
   ZoneMapPoint,
 } from '@/components/zone/zonePoints';
 import { Realm } from '@/__generated__/graphql';
+import { QUEST_GIVER_ICON, SERVICE_ICONS } from '@/components/zone/hubServices';
+import type { HubNpc } from '@/components/zone/hubServices';
+import { creatureTitleLabel } from '@/utils';
 
 export type ZoneOverviewMapHandle = {
   /** Pans to a point's marker and pins its tooltip open. */
@@ -102,6 +105,9 @@ const keepRealms = (
     .join(' · ');
 };
 
+/** Something other than a zone map point to put on the map. */
+type MarkerTarget = { key: string; name: string; position: { x: number; y: number } };
+
 // A click on the map, off the markers, lets go of a pinned tooltip.
 const UnpinOnMapClick = ({ unpin }: { unpin: () => void }): null => {
   useMapEvent('click', unpin);
@@ -117,6 +123,7 @@ export const ZoneOverviewMap = ({
   layers: shownLayers,
   heatmapShown = false,
   heatmapLabel,
+  npcs = [],
   ref,
 }: {
   zoneId: string;
@@ -130,6 +137,8 @@ export const ZoneOverviewMap = ({
   heatmapShown?: boolean;
   /** The heatmap layer's name; the zone page's last 7 days of kills by default. */
   heatmapLabel?: string;
+  /** Service NPCs and quest givers, shown in their own layer. */
+  npcs?: readonly HubNpc[];
   ref?: Ref<ZoneOverviewMapHandle>;
 }): ReactElement => {
   const { t } = useTranslation(['common', 'pages']);
@@ -175,7 +184,8 @@ export const ZoneOverviewMap = ({
   );
 
   const position = useCallback(
-    (point: ZoneMapPoint) => worldToLatLng(point.position.x, point.position.y, mapSetup),
+    (point: { position: { x: number; y: number } }) =>
+      worldToLatLng(point.position.x, point.position.y, mapSetup),
     [mapSetup],
   );
 
@@ -183,7 +193,7 @@ export const ZoneOverviewMap = ({
   // map's edges. A click pins it open, the same tooltip, so its links can be
   // followed; a point with onClick does that on a click instead.
   const pointMarker = (
-    point: ZoneMapPoint,
+    point: ZoneMapPoint | MarkerTarget,
     icon: number | L.Icon,
     details: ReactNode,
     {
@@ -192,7 +202,7 @@ export const ZoneOverviewMap = ({
       onClick,
     }: { zIndexOffset?: number; hoverIcon?: L.Icon; onClick?: () => void } = {},
   ): ReactElement => {
-    const key = pointKey(point);
+    const key = 'key' in point ? point.key : pointKey(point);
     const isPinned = pinned === key;
     return (
     <Marker
@@ -372,6 +382,32 @@ export const ZoneOverviewMap = ({
                 <strong>{point.name}</strong>
                 {point.liveEvent && <div>{point.liveEvent.name}</div>}
               </>,
+            ),
+          ),
+        },
+        {
+          key: 'services',
+          markers: npcs.map((npc) =>
+            pointMarker(
+              npc,
+              npc.questGiver
+                ? QUEST_GIVER_ICON
+                : (npc.title != null ? SERVICE_ICONS[npc.title] : undefined) ?? 19,
+              <>
+                <strong>
+                  <Link to={`/creature/${npc.creatureId}`}>{npc.name}</Link>
+                </strong>
+                <div>
+                  {[
+                    npc.questGiver ? t('pages:zonePage.questGiver') : null,
+                    creatureTitleLabel(npc.title) || null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </div>
+              </>,
+              // Over the hub's own icon, which they stand around.
+              { zIndexOffset: npc.questGiver ? 500 : 400 },
             ),
           ),
         },

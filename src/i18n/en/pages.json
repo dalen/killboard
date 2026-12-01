@@ -723,7 +723,6 @@
     "questLocation": "Quest giver and location",
     "zoneMap": "{{zone}} map",
     "mapUnavailable": "A map isn't available for this zone yet.",
-    "mapHasNoQuestGiverPin": "This shows the zone map; the API doesn't provide an exact quest giver marker.",
     "objectives": "Activities and objectives",
     "activityCount": "{{count}} activities",
     "taskCount": "{{count}} tasks",
@@ -733,7 +732,9 @@
     "advancedRewards": "Advanced",
     "eliteRewards": "Elite",
     "careerFilter": "Career",
-    "allCareers": "All Careers"
+    "allCareers": "All Careers",
+    "mapShowsEntry": "Shows this entry's quest giver, its chapter or warcamp with the NPCs there, its public quests and objectives, and the zone's landmarks. Hover a marker for details.",
+    "mapShowsZone": "The war journal doesn't place this entry on the map, so the whole zone is shown."
   },
   "warJournalStorylineActivity": {
     "storylineName": "{{storylineName}}",
@@ -792,11 +793,13 @@
       "objectives": "Battlefield objectives",
       "keeps": "Keeps",
       "landmarks": "Landmarks",
+      "services": "NPCs",
       "zoneExits": "Zone exits",
       "heatmap": "Kills (last 7 days)",
       "kills": "Kills"
     },
     "chaptersAndWarcamps": "Chapters & warcamps",
-    "rankLabel": "Rank {{range}}"
+    "rankLabel": "Rank {{range}}",
+    "questGiver": "Quest giver"
   }
 }

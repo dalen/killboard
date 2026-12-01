@@ -105,6 +105,7 @@ export type ZoneLayerKey =
   | 'objectives'
   | 'keeps'
   | 'landmarks'
+  | 'services'
   | 'zoneExits';
 
 export type GroupedZonePoints = {
@@ -258,6 +259,62 @@ export const activityJournalLinks = (
         storyline: entry.storyline.name,
       })),
   );
+
+/** What journalEntryPoints needs of a war journal entry. */
+export type JournalEntryForMap = {
+  name: string;
+  title?: string | null;
+  area?: { name?: string | null } | null;
+  activities: readonly { name: string; activityType: string }[];
+};
+
+/**
+ * The points on a zone's map that a war journal entry is about: its chapter
+ * hub or warcamp, and the public quests, battlefield objectives and keeps its
+ * activities name. Matched by name, as the zone page links them the other way.
+ */
+export const journalEntryPoints = (
+  points: GroupedZonePoints,
+  entry: JournalEntryForMap,
+): GroupedZonePoints => {
+  const activityNames = (type: string): Set<string> =>
+    new Set(entry.activities.filter((a) => a.activityType === type).map((a) => a.name));
+  const publicQuests = activityNames('Public Quest');
+  const objectives = activityNames('Objective');
+  const areaName = entry.area?.name;
+
+  let chapters = points.chapters.filter((point) => point.name === areaName);
+  // Chapter numbers can repeat between the realms in a zone, so the number is
+  // only used when it picks out a single hub.
+  const chapterNumber = /^Chapter (\d+)$/.exec(entry.title ?? '')?.[1];
+  if (chapters.length === 0 && chapterNumber != null) {
+    const byNumber = points.chapters.filter(
+      (point) => point.chapterNumber === Number(chapterNumber),
+    );
+    if (byNumber.length === 1) chapters = byNumber;
+  }
+
+  return {
+    chapters,
+    warcamps:
+      entry.title === 'Warcamp'
+        ? points.warcamps.filter(
+            (point) =>
+              areaName?.startsWith(point.name) || entry.name.startsWith(point.name),
+          )
+        : [],
+    publicQuests: points.publicQuests.filter((point) => publicQuests.has(point.name)),
+    objectives: points.objectives.filter((point) =>
+      objectives.has(splitObjectiveName(point).name),
+    ),
+    keeps: points.keeps.filter((point) => objectives.has(point.keep?.name ?? point.name)),
+    landmarks: [],
+    zoneExits: [],
+  };
+};
+
+export const hasZonePoints = (points: GroupedZonePoints): boolean =>
+  Object.values(points).some((layer) => layer.length > 0);
 
 /** "Hardwater Falls: Artisan's Gift" → objective "Hardwater Falls", buff "Artisan's Gift". */
 export const splitObjectiveName = (
