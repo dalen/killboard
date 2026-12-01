@@ -1,4 +1,4 @@
-import { Bone, SkinnedMesh, type Object3D } from 'three';
+import { Bone, type Object3D, SkinnedMesh } from 'three';
 
 /** Resolve a WAR mesh location from converter metadata, or the region suffix used by WAR GLBs. */
 export const warMeshId = (

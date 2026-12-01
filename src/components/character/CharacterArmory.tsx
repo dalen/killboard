@@ -2,11 +2,11 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
 import {
+  type ReactElement,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
-  type ReactElement,
 } from 'react';
 import { Link } from 'react-router';
 import type { GetCharacterArmoryQuery } from '@/__generated__/graphql';

@@ -73,7 +73,7 @@ export const hasFigurePart = (
   index: FiguresIndex,
   part: string,
   body: string,
-) => index.parts[part]?.includes(body) === true;
+) => Object.hasOwn(index.parts, part) && index.parts[part].includes(body);
 
 /** The figure part a worn item model shows on an NPC rigged to `skeleton`, if one is published */
 const itemPart = (index: FiguresIndex, modelId: number, careerId?: string) => {

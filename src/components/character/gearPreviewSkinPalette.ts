@@ -8,7 +8,7 @@ const linearChannel = (value: number) => {
 const parseHex = (hex: string) => {
   const match = /^#?([\da-f]{6})$/i.exec(hex);
   if (!match) return undefined;
-  const value = Number.parseInt(match[1]!, 16);
+  const value = Number.parseInt(match[1], 16);
   return [
     linearChannel((value >>> 16) & 255),
     linearChannel((value >>> 8) & 255),

@@ -155,7 +155,7 @@ const mt19937 = (seed: number) => {
   const state = new Uint32Array(624);
   state[0] = seed >>> 0;
   for (let i = 1; i < 624; i++) {
-    const previous = state[i - 1]!;
+    const previous = state[i - 1];
     state[i] = Math.imul(1_812_433_253, previous ^ (previous >>> 30)) + i;
   }
   let index = 624;
@@ -163,13 +163,13 @@ const mt19937 = (seed: number) => {
     if (index >= 624) {
       for (let i = 0; i < 624; i++) {
         const y =
-          (state[i]! & 0x80_00_00_00) | (state[(i + 1) % 624]! & 0x7f_ff_ff_ff);
+          (state[i] & 0x80_00_00_00) | (state[(i + 1) % 624] & 0x7f_ff_ff_ff);
         state[i] =
-          state[(i + 397) % 624]! ^ (y >>> 1) ^ (y & 1 ? 0x99_08_b0_df : 0);
+          state[(i + 397) % 624] ^ (y >>> 1) ^ (y & 1 ? 0x99_08_b0_df : 0);
       }
       index = 0;
     }
-    let y = state[index++]!;
+    let y = state[index++];
     y ^= y >>> 11;
     y ^= (y << 7) & 0x9d_2c_56_80;
     y ^= (y << 15) & 0xef_c6_00_00;

@@ -6,8 +6,8 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { GUILD_INFO_FRAGMENT, GuildInfo } from '@/components/guild/GuildInfo';
 import { GuildFeud } from '@/components/guild/GuildFeud';
 import {
-  WarhammerFilterPanel,
   WarhammerDateInput,
+  WarhammerFilterPanel,
   WarhammerResetFilters,
   WarhammerSelect,
 } from '@/components/global/WarhammerFormControls';
@@ -24,11 +24,11 @@ type GuildFeudInfoData = Pick<
   'guild1' | 'guild2' | 'guild1kills' | 'guild2kills'
 >;
 
-interface GuildFeudInfoVariables {
+type GuildFeudInfoVariables = {
   guildId1: string;
   guildId2: string;
   time?: DateTimeOperationFilterInput;
-}
+};
 
 const PERIODS = ['7', '30', '90', 'all'] as const;
 

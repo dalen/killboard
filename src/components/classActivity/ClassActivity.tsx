@@ -67,29 +67,29 @@ const CAREER_META: {
   { career: Career.Zealot, realm: REALM_DESTRUCTION },
 ];
 
-interface ClassActivityRow {
+type ClassActivityRow = {
   career: Career;
   realm: 0 | 1;
   count: number;
-}
+};
 
-interface ClassActivityRangeResponse {
+type ClassActivityRangeResponse = {
   from: string;
   to: string;
   total: number;
   byCareer: Record<string, { realm: 0 | 1; count: number }>;
   monthsWithData: string[];
   coverageSince: string | null;
-}
+};
 
-interface RangeState {
+type RangeState = {
   loading: boolean;
   error?: Error;
   rows: ClassActivityRow[];
   total: number;
   monthsWithData: string[];
   coverageSince: string | null;
-}
+};
 
 // How many "YYYY-MM" buckets an inclusive [from, to] range spans - used to
 // tell "every month in this range has data" apart from "only some do."
@@ -410,6 +410,14 @@ const deltaClassName = (change: number): string | undefined => {
 // was actually 2023). Capping here avoids ever landing in that state.
 const MAX_COMPARE_PERIODS = 3;
 
+const idleState = (): RangeState => ({
+  loading: true,
+  rows: [],
+  total: 0,
+  monthsWithData: [],
+  coverageSince: null,
+});
+
 // Same shape as useClassActivityRange above, but for a *list* of periods
 // whose length changes at runtime (the Compare tab's Add/Remove period
 // buttons). Calling useClassActivityRange once per period inside a .map()
@@ -419,13 +427,6 @@ const MAX_COMPARE_PERIODS = 3;
 // period in parallel and returns one state array instead, so the hook
 // call count never depends on how many periods are being compared.
 const useClassActivityRanges = (periods: Period[]): RangeState[] => {
-  const idleState = (): RangeState => ({
-    loading: true,
-    rows: [],
-    total: 0,
-    monthsWithData: [],
-    coverageSince: null,
-  });
   const [states, setStates] = useState<RangeState[]>(() =>
     periods.map(idleState),
   );
@@ -807,14 +808,14 @@ const useClassActivityMonths = (
   return state;
 };
 
-interface ClassActivityRoleRangeResponse {
+type ClassActivityRoleRangeResponse = {
   from: string;
   to: string;
   total: number;
   byRealmRole: Record<string, Record<string, number>>;
   monthsWithRoleData: string[];
   coverageSince: string | null;
-}
+};
 
 // Same one-request-per-month shape as useClassActivityMonths above, just
 // against /class-activity-role-range instead of /class-activity-range.
@@ -1751,29 +1752,29 @@ const ClassActivityRealmTrend = ({
 // hours, 7 days) and a raw point-per-tick line chart - no bucketing, no
 // tier split, since the Worker endpoint already caps out well before that
 // becomes necessary at these ranges.
-interface PopulationSnapshotRow {
+type PopulationSnapshotRow = {
   polled_at: string;
   realm: 0 | 1;
   count: number;
-}
+};
 
-interface PopulationSnapshotsResponse {
+type PopulationSnapshotsResponse = {
   hours: number;
   since: string;
   snapshots: PopulationSnapshotRow[];
-}
+};
 
-interface PopulationPoint {
+type PopulationPoint = {
   time: string;
   order: number;
   destruction: number;
-}
+};
 
-interface LivePopState {
+type LivePopState = {
   loading: boolean;
   error?: Error;
   points: PopulationPoint[];
-}
+};
 
 const usePopulationSnapshots = (hours: number): LivePopState => {
   const [state, setState] = useState<LivePopState>({

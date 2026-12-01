@@ -8,6 +8,7 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { ZoneOverviewMap } from '@/components/zone/ZoneOverviewMap';
 import type { ZoneOverviewMapHandle } from '@/components/zone/ZoneOverviewMap';
 import {
+  ZONE_MAP_POINTS,
   activityJournalLinks,
   chapterJournalLink,
   formatRankRange,
@@ -15,11 +16,10 @@ import {
   pointKey,
   splitObjectiveName,
   warcampJournalLink,
-  ZONE_MAP_POINTS,
 } from '@/components/zone/zonePoints';
 import type { JournalLink, ZoneMapPoint } from '@/components/zone/zonePoints';
 import { findZoneInCampaign } from '@/components/zone/zoneList';
-import { Realm } from '@/__generated__/graphql';
+import { LandmarkImportance, Realm } from '@/__generated__/graphql';
 import type {
   GetZoneHeatmapOverlayQuery,
   GetZoneQuery,
@@ -461,7 +461,7 @@ export const Zone = (): ReactElement => {
           {points.landmarks.map((point) => (
             <li key={pointKey(point)}>
               {focusButton(point, point.name)}
-              {point.importance === 'MAJOR' && (
+              {point.importance === LandmarkImportance.Major && (
                 <span className="tag is-dark ml-2">
                   {t('pages:zonePage.major')}
                 </span>

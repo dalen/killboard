@@ -25,24 +25,24 @@ const DEFAULT_DATE_FROM = formatDateInput(
   new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
 );
 
-interface KillFlagSampleEvent {
+type KillFlagSampleEvent = {
   id: string;
   time: string;
   killerId: string;
   killerName: string;
   victimId: string;
   victimName: string;
-}
+};
 
-interface KillFlagDetails {
+type KillFlagDetails = {
   distinctVictims?: number;
   repeatRatio?: number;
   medianGapMinutes?: number | null;
   rrGapKillCount?: number;
   sampleEvents?: KillFlagSampleEvent[];
-}
+};
 
-interface KillFlag {
+type KillFlag = {
   id: number;
   pattern: 'farming' | 'trading';
   characterIds: string[];
@@ -57,16 +57,16 @@ interface KillFlag {
   reviewed: boolean;
   dismissed: boolean;
   banned: boolean;
-}
+};
 
-interface BackfillStatus {
+type BackfillStatus = {
   target: string;
   oldestCovered: string | null;
   complete: boolean;
   lastRunAt: string | null;
   liveCursor: string | null;
   liveLastRunAt: string | null;
-}
+};
 
 const formatDate = (iso: string | null): string => {
   if (!iso) {

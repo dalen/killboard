@@ -45,7 +45,7 @@ export const QueryPagination = ({
       : '');
   const controlId = useId();
   const paginationContext = new URLSearchParams(window.location.search);
-  Array.from(paginationContext.keys())
+  [...paginationContext.keys()]
     .filter((key) => /after|before|cursor|page|perpage/i.test(key))
     .forEach((key) => paginationContext.delete(key));
   const paginationKey = `${window.location.pathname}?${paginationContext.toString()}:${paginationId}`;

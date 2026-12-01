@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import {
-  formatKillTime,
   type KillTimeZoneMode,
+  formatKillTime,
 } from '@/components/kill/killTime';
 import { ScenarioKills } from '@/components/scenario/ScenarioKills';
 import { ScenarioScoreboard } from '@/components/scenario/ScenarioScoreboard';

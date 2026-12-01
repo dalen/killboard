@@ -37,17 +37,17 @@ const CHARACTER_SCENARIO_SUMMARY = gql`
   }
 `;
 
-interface ScenarioCount {
+type ScenarioCount = {
   totalCount: number;
-}
+};
 
-interface CharacterScenarioSummaryQuery {
+type CharacterScenarioSummaryQuery = {
   played: ScenarioCount | null;
   wins: ScenarioCount | null;
   losses: ScenarioCount | null;
   solo: ScenarioCount | null;
   grouped: ScenarioCount | null;
-}
+};
 
 const withEntryFilter = (
   where: ScenarioRecordFilterInput,

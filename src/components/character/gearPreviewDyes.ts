@@ -246,7 +246,7 @@ export const dyePixels = (
       if (curves != null && (pixels[at + 3] ?? 0) > 0) {
         for (let channel = 0; channel < 3; channel++) {
           pixels[at + channel] = applyCurve(
-            curves[channel]!,
+            curves[channel],
             pixels[at + channel] ?? 0,
           );
         }
@@ -521,7 +521,7 @@ export const solidAppearanceDyes = (hex: string): FigleafResolvedDyes => {
       diffuse: [0, 0, 0, 0, 0, 0, 0, 0],
       specular: [0, 0, 0, 0, 0, 0, 0, 0],
     };
-  const value = Number.parseInt(match[1]!, 16);
+  const value = Number.parseInt(match[1], 16);
   const rgb = [(value >>> 16) & 255, (value >>> 8) & 255, value & 255];
   // Character-art palettes are one diffuse tint. Both channels receive the same value so
   // every painted region in the part follows that palette swatch; specular stays source-authentic.
@@ -663,6 +663,26 @@ export const resolveFigleafPartDecals = (
 };
 
 /** Create masked diffuse/specular atlases for one part, using Wartool's source and tint records. */
+const loadDyeBitmap = (url: string) => {
+  const cached = dyeImageBitmapCache.get(url);
+  if (cached) return cached;
+  const bitmap = fetch(url)
+    .then(async (response) =>
+      response.ok
+        ? createImageBitmap(await response.blob(), {
+            premultiplyAlpha: 'none',
+            colorSpaceConversion: 'none',
+          })
+        : undefined,
+    )
+    .catch((error) => {
+      dyeImageBitmapCache.delete(url);
+      throw error;
+    });
+  dyeImageBitmapCache.set(url, bitmap);
+  return bitmap;
+};
+
 export const composeFigleafPartDyes = async (
   sources: FigleafPartDyeSource[],
   snapshot: FigleafDyeSnapshot,
@@ -681,25 +701,6 @@ export const composeFigleafPartDyes = async (
       entry,
     ]),
   );
-  const load = (url: string) => {
-    const cached = dyeImageBitmapCache.get(url);
-    if (cached) return cached;
-    const bitmap = fetch(url)
-      .then(async (response) =>
-        response.ok
-          ? createImageBitmap(await response.blob(), {
-              premultiplyAlpha: 'none',
-              colorSpaceConversion: 'none',
-            })
-          : undefined,
-      )
-      .catch((error) => {
-        dyeImageBitmapCache.delete(url);
-        throw error;
-      });
-    dyeImageBitmapCache.set(url, bitmap);
-    return bitmap;
-  };
   await Promise.all(
     sources.flatMap(({ decals, dyes }) =>
       decals.map(async (decal) => {
@@ -725,11 +726,11 @@ export const composeFigleafPartDyes = async (
             kind === 'diffuse' ? dyes.diffuse : dyes.specular,
           );
           const [image, tint] = await Promise.all([
-            load(
+            loadDyeBitmap(
               `${assetRoot}/art/figures/decals/${mask}/${kind}/${sourceName}.png`,
             ),
             tintName
-              ? load(
+              ? loadDyeBitmap(
                   `${assetRoot}/art/figures/decals/${mask}/tint/${tintName}.png`,
                 )
               : Promise.resolve(undefined),

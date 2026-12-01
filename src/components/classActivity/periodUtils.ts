@@ -13,7 +13,7 @@ export type Granularity =
   | 'trailing12'
   | 'ytd';
 
-export interface Period {
+export type Period = {
   granularity: Granularity;
   // For 'month': the picked month. For 'quarter'/'halfYear'/'year': the
   // picked year. Unused for 'trailing12'. Kept around so the picker can
@@ -24,7 +24,7 @@ export interface Period {
   from: string;
   to: string;
   label: string;
-}
+};
 
 // Earliest year the picker offers - the backward-walking historical
 // backfill stops on its own once real Skirmish history runs out, but the

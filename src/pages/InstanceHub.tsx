@@ -112,14 +112,14 @@ type MetricKey = 'damage' | 'healing' | 'protection' | 'runs';
 const careerRealm = (career: Career): 'ORDER' | 'DESTRUCTION' =>
   ORDER_CAREERS.has(career) ? 'ORDER' : 'DESTRUCTION';
 
-interface HubRun {
+type HubRun = {
   completed: boolean;
   encounters: { completed: boolean; encounterId: string }[];
   end: string;
   id: string;
   scoreboardEntries: InstanceRunScoreboardEntryFragment[];
   start: string;
-}
+};
 
 // The InstanceRun's own `completed` field tracks whether the session was
 // properly closed server-side, not whether the group actually downed
@@ -142,10 +142,10 @@ const runWasCleared = (run: HubRun): boolean => {
   return [...downedByEncounterId.values()].every(Boolean);
 };
 
-interface RunCluster {
+type RunCluster = {
   primary: HubRun;
   wiped: HubRun[];
-}
+};
 
 // Separate InstanceRun rows recorded close together in time are almost
 // always the same group's session: a few short wiped attempts followed by
@@ -193,7 +193,7 @@ const clusterRuns = (runs: HubRun[]): RunCluster[] => {
     .map(({ primary, wiped }) => ({ primary, wiped }));
 };
 
-interface CharacterSummary {
+type CharacterSummary = {
   career: Career;
   id: string;
   lastRunStart: string;
@@ -203,9 +203,9 @@ interface CharacterSummary {
   totalDeaths: number;
   totalHealing: number;
   totalProtection: number;
-}
+};
 
-interface LeaderboardEntry {
+type LeaderboardEntry = {
   career: Career;
   characterId: string;
   level: number;
@@ -214,7 +214,7 @@ interface LeaderboardEntry {
   runCount: number;
   runId: string;
   value: number;
-}
+};
 
 const summarizeCharacters = (runs: HubRun[]): CharacterSummary[] => {
   const byCharacter = new Map<string, CharacterSummary>();
@@ -535,6 +535,7 @@ export const InstanceHub = ({
           if (total === undefined || offset >= total) {
             break;
           }
+          // oxlint-disable-next-line no-unmodified-loop-condition -- set by the effect cleanup
         } while (!cancelled);
       } catch (caughtError) {
         if (!cancelled && !controller.signal.aborted) {
