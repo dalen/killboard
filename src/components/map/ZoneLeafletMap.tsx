@@ -1,41 +1,67 @@
 import 'leaflet/dist/leaflet.css';
 import './ZoneLeafletMap.scss';
-import { CRS, DomUtil } from 'leaflet';
+import { CRS, DomUtil, point } from 'leaflet';
 import type L from 'leaflet';
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import { ImageOverlay, MapContainer, useMap } from 'react-leaflet';
-import type { ReactElement, ReactNode, Ref } from 'react';
-import { MAP_BOUNDS } from '@/components/map/coordinates';
+import type { CSSProperties, ReactElement, ReactNode, Ref } from 'react';
+import { MAP_BOUNDS, MAP_SIZE } from '@/components/map/coordinates';
 
 /**
- * Keeps the whole zone in view: the map can't be zoomed out past the image,
- * and it re-measures itself when its container changes size.
+ * Height in pixels of the strip above the zone image that holds the map's
+ * controls, so they never cover a marker near the image's top edge. The map
+ * is this much taller than wide; see ZoneLeafletMap.scss.
+ */
+export const CONTROL_STRIP = 56;
+
+const FIT_PADDING = { paddingTopLeft: point(0, CONTROL_STRIP), animate: false };
+
+/**
+ * Keeps the whole zone in view below the control strip: the map can't be
+ * zoomed out past the image, may be panned down to show the strip above it,
+ * and re-measures itself when its container changes size.
  */
 const FitZone = (): null => {
   const map = useMap();
 
   useEffect(() => {
     const updateMinZoom = (): void => {
-      map.setMinZoom(map.getBoundsZoom(MAP_BOUNDS, false));
+      map.setMinZoom(map.getBoundsZoom(MAP_BOUNDS, false, point(0, CONTROL_STRIP)));
     };
+    // The image may be pulled down by the strip's height, at any zoom
+    // (CRS.Simple: one map unit is 2^zoom pixels).
+    const updateMaxBounds = (zoom: number): void => {
+      map.setMaxBounds([
+        [-MAP_SIZE, 0],
+        [CONTROL_STRIP / 2 ** zoom, MAP_SIZE],
+      ]);
+    };
+    // Before Leaflet keeps the view inside the bounds, on moveend.
+    const onZoomEnd = (): void => updateMaxBounds(map.getZoom());
     updateMinZoom();
-    map.fitBounds(MAP_BOUNDS, { animate: false });
+    updateMaxBounds(map.getMinZoom());
+    map.fitBounds(MAP_BOUNDS, FIT_PADDING);
+    map.on('zoomend', onZoomEnd);
 
     const container = map.getContainer();
     if (typeof ResizeObserver === 'undefined') {
-      return undefined;
+      return () => map.off('zoomend', onZoomEnd);
     }
     const observer = new ResizeObserver(() => {
       const wasFitted = map.getZoom() <= map.getMinZoom();
       map.invalidateSize({ animate: false });
       updateMinZoom();
       if (wasFitted) {
-        map.fitBounds(MAP_BOUNDS, { animate: false });
+        updateMaxBounds(map.getMinZoom());
+        map.fitBounds(MAP_BOUNDS, FIT_PADDING);
       }
     });
     observer.observe(container);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      map.off('zoomend', onZoomEnd);
+    };
   }, [map]);
 
   return null;
@@ -144,6 +170,7 @@ export const ZoneLeafletMap = ({
         wheelPxPerZoomLevel={120}
         attributionControl={false}
         className={clsx('zone-leaflet-map', className)}
+        style={{ '--map-control-strip': `${CONTROL_STRIP}px` } as CSSProperties}
         aria-label={label}
       >
         <FitZone />
