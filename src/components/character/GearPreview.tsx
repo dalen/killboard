@@ -2,8 +2,10 @@ import { gql } from '@apollo/client';
 import { useApolloClient, useLazyQuery, useQuery } from '@apollo/client/react';
 import { startTransition, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { Career, EquipSlot, Race } from '@/__generated__/graphql';
 import type {
   EquippedCharacterItemFragment,
@@ -1482,6 +1484,7 @@ const dyesForPalette = (
 
 export const GearPreview = ({ id }: { id: number }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation(['enums']);
   useEffect(() => {
     const existing = document.head.querySelector<HTMLMetaElement>(
       'meta[name="robots"]',
@@ -2530,10 +2533,89 @@ export const GearPreview = ({ id }: { id: number }) => {
     'equipment' | 'appearance'
   >('equipment');
   const [slotActionsOpen, setSlotActionsOpen] = useState(false);
+  const [slotPopoverPosition, setSlotPopoverPosition] = useState({
+    left: 8,
+    top: 64,
+  });
+  const slotActionsPopoverRef = useRef<HTMLDivElement | null>(null);
+  const itemSearchPopoverRef = useRef<HTMLFormElement | null>(null);
+  const slotAnchorRef = useRef<HTMLButtonElement | null>(null);
   const [activeTab, setActiveTab] = useState<'looks' | 'dyes'>('looks');
   const [paperDollMode, setPaperDollMode] = useState<
     'equipment' | 'appearance'
   >('equipment');
+  const closeSlotPopover = () => {
+    setItemPickerOpen(false);
+    setSlotActionsOpen(false);
+    setSearchText('');
+    slotAnchorRef.current = null;
+  };
+  const positionSlotPopover = (anchor: HTMLButtonElement) => {
+    const bounds = anchor.getBoundingClientRect();
+    const width = Math.min(420, window.innerWidth - 16);
+    const height = Math.min(440, window.innerHeight - 64);
+    const right = bounds.right + 8;
+    const left =
+      right + width <= window.innerWidth - 8 ? right : bounds.left - width - 8;
+    setSlotPopoverPosition({
+      left: Math.max(8, Math.min(left, window.innerWidth - width - 8)),
+      top: Math.max(
+        56,
+        Math.min(bounds.top - 8, window.innerHeight - height - 8),
+      ),
+    });
+  };
+  const openSlotPopover = (
+    anchor: HTMLButtonElement,
+    equipSlot: EquipSlot,
+    item: GearItem,
+    slotAppearanceMode: boolean,
+  ) => {
+    if (slotAppearanceMode) {
+      setSelectedSlot(equipSlot);
+      return;
+    }
+    if (selectedSlot === equipSlot && (itemPickerOpen || slotActionsOpen)) {
+      closeSlotPopover();
+      return;
+    }
+    slotAnchorRef.current = anchor;
+    positionSlotPopover(anchor);
+    setSelectedSlot(equipSlot);
+    setSearchText('');
+    setItemPickerMode('equipment');
+    setItemPickerOpen(item.id === '0');
+    setSlotActionsOpen(item.id !== '0');
+  };
+  useEffect(() => {
+    const close = () => {
+      setItemPickerOpen(false);
+      setSlotActionsOpen(false);
+      setSearchText('');
+      slotAnchorRef.current = null;
+    };
+    if (!itemPickerOpen && !slotActionsOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (
+        slotActionsPopoverRef.current?.contains(target) ||
+        itemSearchPopoverRef.current?.contains(target) ||
+        slotAnchorRef.current?.contains(target)
+      )
+        return;
+      close();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close();
+    };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [itemPickerOpen, slotActionsOpen]);
   const [rightPanelOpen, setRightPanelOpen] = useState(true);
   const restoredIds = previewSlots.flatMap((slot) =>
     [
@@ -4602,6 +4684,22 @@ export const GearPreview = ({ id }: { id: number }) => {
       : character.items.find(
           (entry) => entry.equipSlot === equipSlot && entry.item.id === item.id,
         );
+  const selectedSlotName =
+    selectedSlot === EquipSlot.Body
+      ? 'Body Armour'
+      : (slotLabels[selectedSlot] ?? selectedSlot.replaceAll('_', ' '));
+  const itemSearchTitle =
+    itemPickerMode === 'appearance'
+      ? `Change ${selectedSlotName} Appearance`
+      : `Replace ${selectedSlotName}`;
+  const itemRarityLabel = (rarity: string) => {
+    const fallback = rarity
+      .toLowerCase()
+      .split('_')
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+    return t(`itemRarity.${rarity}`, { defaultValue: fallback });
+  };
   const appliedDyeNamesForSlot = (equipSlot: EquipSlot, item: GearItem) => {
     const profileItem = profileItemForSlot(equipSlot, item);
     const manual = manualDyeSelections[equipSlot];
@@ -4709,6 +4807,17 @@ export const GearPreview = ({ id }: { id: number }) => {
   const selectedSlotItem = slots.find(
     ({ equipSlot }) => equipSlot === selectedSlot,
   )?.item;
+  const selectedSlotProfileItem = selectedSlotItem
+    ? profileItemForSlot(selectedSlot, selectedSlotItem)
+    : undefined;
+  const selectedSlotAppearance = Object.hasOwn(
+    appearanceOverrides,
+    selectedSlot,
+  )
+    ? (appearanceOverrides[selectedSlot] ?? undefined)
+    : importedAppearancesCleared
+      ? undefined
+      : selectedSlotProfileItem?.alternateAppearance;
   const worn = slots.flatMap(({ equipSlot, item }) => {
     const visualItem = appearanceOverrides[equipSlot] ?? item;
     return visualItem.modelId == null ||
@@ -4947,13 +5056,14 @@ export const GearPreview = ({ id }: { id: number }) => {
           <button
             className="gear-preview__slot-select"
             type="button"
-            onClick={() => {
-              setSelectedSlot(equipSlot);
-              setSearchText('');
-              setItemPickerMode('equipment');
-              setItemPickerOpen(!slotAppearanceMode && item.id === '0');
-              setSlotActionsOpen(!slotAppearanceMode && item.id !== '0');
-            }}
+            onClick={(event) =>
+              openSlotPopover(
+                event.currentTarget,
+                equipSlot,
+                item,
+                slotAppearanceMode,
+              )
+            }
             aria-label={`${label}: ${slotAppearanceMode ? (displayItem.id === '0' ? 'No alternate appearance' : displayItem.name) : item.name}. ${!slotAppearanceMode && appearanceItem && appearanceItem.id !== item.id ? `Visual appearance: ${appearanceItem.name}. ` : ''}${item.id === '0' ? 'Click to choose an item.' : 'Click for equipment options.'}`}
             aria-pressed={active}
           >
@@ -6020,24 +6130,23 @@ export const GearPreview = ({ id }: { id: number }) => {
             </div>
             {slotActionsOpen &&
               selectedSlotItem &&
-              selectedSlotItem.id !== '0' && (
+              selectedSlotItem.id !== '0' &&
+              createPortal(
                 <div
                   className="gear-preview__slot-actions"
-                  role="group"
+                  ref={slotActionsPopoverRef}
+                  style={slotPopoverPosition}
+                  role="dialog"
                   aria-label={`${slotLabels[selectedSlot] ?? selectedSlot} item actions`}
                 >
-                  <strong>
-                    {slotLabels[selectedSlot] ??
-                      selectedSlot.replaceAll('_', ' ')}{' '}
-                    · {selectedSlotItem.name}
-                  </strong>
+                  <strong>{selectedSlotItem.name}</strong>
                   <small>
-                    Equipped item statistics · Visual appearance:{' '}
-                    {appearanceOverrides[selectedSlot]?.name ??
-                      'matches equipped item'}
+                    Appearance:{' '}
+                    {selectedSlotAppearance?.name ?? 'Matches equipped item'}
                   </small>
+                  <hr />
                   <button
-                    className="button is-small"
+                    className="gear-preview__slot-action"
                     type="button"
                     onClick={() => {
                       setItemPickerMode('equipment');
@@ -6049,7 +6158,7 @@ export const GearPreview = ({ id }: { id: number }) => {
                   </button>
                   {visibleSlots.has(selectedSlot) && (
                     <button
-                      className="button is-small"
+                      className="gear-preview__slot-action"
                       type="button"
                       onClick={() => {
                         setItemPickerMode('appearance');
@@ -6060,24 +6169,34 @@ export const GearPreview = ({ id }: { id: number }) => {
                       Change appearance
                     </button>
                   )}
-                  {appearanceOverrides[selectedSlot] && (
+                  {selectedSlotAppearance && (
                     <button
-                      className="button is-small"
+                      className="gear-preview__slot-action"
                       type="button"
-                      onClick={() =>
-                        setAppearanceOverrides((current) => {
-                          const next = { ...current };
-                          delete next[selectedSlot];
-                          return next;
-                        })
-                      }
+                      onClick={() => {
+                        const sequence = ++appearanceUpdateSequence.current;
+                        void preloadGearPreviewModels([
+                          { item: selectedSlotItem, slot: selectedSlot },
+                        ]).then(() => {
+                          if (sequence !== appearanceUpdateSequence.current)
+                            return;
+                          startTransition(() =>
+                            setAppearanceOverrides((current) => ({
+                              ...current,
+                              [selectedSlot]: null,
+                            })),
+                          );
+                        });
+                        closeSlotPopover();
+                      }}
                     >
-                      Use equipped appearance
+                      Reset appearance
                     </button>
                   )}
+                  <hr />
                   {visibleSlots.has(selectedSlot) && (
                     <button
-                      className="button is-small"
+                      className="gear-preview__slot-action"
                       type="button"
                       onClick={() =>
                         setHidden((current) =>
@@ -6087,11 +6206,13 @@ export const GearPreview = ({ id }: { id: number }) => {
                         )
                       }
                     >
-                      {hidden.includes(selectedSlot) ? 'Show' : 'Hide'}
+                      {hidden.includes(selectedSlot)
+                        ? 'Show item'
+                        : 'Hide item'}
                     </button>
                   )}
                   <button
-                    className="button is-small"
+                    className="gear-preview__slot-action is-danger"
                     type="button"
                     onClick={() => {
                       setOverrides((current) => ({
@@ -6116,150 +6237,148 @@ export const GearPreview = ({ id }: { id: number }) => {
                       setSlotActionsOpen(false);
                     }}
                   >
-                    Remove
+                    Remove item
                   </button>
-                  <button
-                    className="button is-small"
-                    type="button"
-                    onClick={() => setSlotActionsOpen(false)}
-                  >
-                    Close
-                  </button>
-                </div>
+                </div>,
+                document.body,
               )}
-            {itemPickerOpen && (
-              <form
-                className="gear-preview__item-search"
-                onSubmit={(event) => event.preventDefault()}
-              >
-                <div className="gear-preview__picker-heading">
-                  <strong>
-                    {itemPickerMode === 'appearance'
-                      ? 'Change appearance of'
-                      : 'Replace'}{' '}
-                    {selectedSlot.replaceAll('_', ' ').toLowerCase()}
-                  </strong>
-                  <button
-                    className="button is-small"
-                    type="button"
-                    onClick={() => {
-                      setItemPickerOpen(false);
-                      setSearchText('');
-                    }}
-                  >
-                    Close
-                  </button>
-                </div>
-                <div className="gear-preview__search-controls">
-                  <input
-                    id="gear-item-search"
-                    autoFocus
-                    className="input is-small"
-                    type="search"
-                    value={searchText}
-                    onChange={(event) =>
-                      setSearchText(event.currentTarget.value)
-                    }
-                    placeholder={`Search compatible ${selectedSlot.replaceAll('_', ' ').toLowerCase()} items`}
-                  />
-                </div>
-                {itemPickerMode === 'appearance' && (
-                  <small>
-                    Appearance only. Equipped item statistics and talismans stay
-                    unchanged.
-                  </small>
-                )}
-                {searchText.trim().length >= 2 && (
-                  <div className="gear-preview__results">
-                    {searchItems.loading ? (
-                      <span className="has-text-grey-light">Searching…</span>
-                    ) : careerItems.length ? (
-                      careerItems.map((item) => (
-                        <Tippy
-                          key={item.id}
-                          duration={0}
-                          placement="auto"
-                          appendTo={() => document.body}
-                          maxWidth="none"
-                          theme="gear-preview-item"
-                          arrow={false}
-                          content={
-                            <CharacterItemPopup
-                              item={item as unknown as ItemListEntryFragment}
-                              talismans={[]}
-                              itemsEquipped={itemsEquipped}
-                              popupClassName="popup gear-preview__item-tooltip"
-                            />
-                          }
-                        >
-                          <button
-                            className="gear-preview__result"
-                            type="button"
-                            onClick={() => {
-                              const applySelection = () => {
-                                startTransition(() => {
-                                  if (itemPickerMode === 'appearance')
-                                    setAppearanceOverrides((current) => ({
-                                      ...current,
-                                      [selectedSlot]: item,
-                                    }));
-                                  else {
-                                    setOverrides((current) => ({
-                                      ...current,
-                                      [selectedSlot]: item,
-                                    }));
-                                    setHidden((current) =>
-                                      current.filter(
-                                        (slot) => slot !== selectedSlot,
-                                      ),
-                                    );
-                                    if (heldSlots.includes(selectedSlot))
-                                      setSelectedStance('');
-                                  }
-                                });
-                                setSearchText('');
-                                setItemPickerOpen(false);
-                                setSlotActionsOpen(false);
-                              };
-                              void preloadGearPreviewModels([
-                                { item, slot: selectedSlot },
-                              ]).then(applySelection, applySelection);
-                            }}
-                          >
-                            <span
-                              className={`gear-preview__result-icon item-figure ${itemFigureClass(item as unknown as ItemListEntryFragment)}`}
-                            >
-                              <img src={item.iconUrl} alt="" />
-                            </span>
-                            <span>
-                              <strong
-                                className={itemNameClass(
-                                  item as unknown as ItemListEntryFragment,
-                                )}
-                              >
-                                {item.name}
-                              </strong>
-                              <small>
-                                {item.rarity} · {item.description}
-                              </small>
-                            </span>
-                            <small>
-                              {itemPickerMode === 'appearance'
-                                ? 'Use as appearance'
-                                : `Equip in ${selectedSlot.replaceAll('_', ' ')}`}
-                            </small>
-                          </button>
-                        </Tippy>
-                      ))
-                    ) : (
-                      <span className="has-text-grey-light">
-                        No matching items usable by this career.
-                      </span>
-                    )}
+            {itemPickerOpen &&
+              createPortal(
+                <form
+                  className="gear-preview__item-search"
+                  ref={itemSearchPopoverRef}
+                  style={slotPopoverPosition}
+                  role="dialog"
+                  aria-label={itemSearchTitle}
+                  onSubmit={(event) => event.preventDefault()}
+                >
+                  <div className="gear-preview__picker-heading">
+                    <strong>{itemSearchTitle}</strong>
+                    <button
+                      className="gear-preview__popover-dismiss"
+                      type="button"
+                      aria-label="Close item selection"
+                      title="Close"
+                      onClick={closeSlotPopover}
+                    >
+                      <span aria-hidden="true">×</span>
+                    </button>
                   </div>
-                )}
-              </form>
-            )}
+                  <div className="gear-preview__search-controls">
+                    <input
+                      id="gear-item-search"
+                      autoFocus
+                      className="input is-small"
+                      type="search"
+                      value={searchText}
+                      onChange={(event) =>
+                        setSearchText(event.currentTarget.value)
+                      }
+                      placeholder="Search compatible items"
+                    />
+                  </div>
+                  {itemPickerMode === 'appearance' && (
+                    <small>
+                      Appearance only. Equipped item statistics and talismans
+                      stay unchanged.
+                    </small>
+                  )}
+                  {searchText.trim().length >= 2 && (
+                    <div className="gear-preview__results">
+                      {searchItems.loading ? (
+                        <span className="has-text-grey-light">Searching…</span>
+                      ) : careerItems.length ? (
+                        careerItems.map((item) => (
+                          <Tippy
+                            key={item.id}
+                            duration={0}
+                            placement="auto"
+                            appendTo={() => document.body}
+                            maxWidth="none"
+                            theme="gear-preview-item"
+                            arrow={false}
+                            content={
+                              <CharacterItemPopup
+                                item={item as unknown as ItemListEntryFragment}
+                                talismans={[]}
+                                itemsEquipped={itemsEquipped}
+                                popupClassName="popup gear-preview__item-tooltip"
+                              />
+                            }
+                          >
+                            <button
+                              className="gear-preview__result"
+                              type="button"
+                              onClick={() => {
+                                const applySelection = () => {
+                                  startTransition(() => {
+                                    if (itemPickerMode === 'appearance')
+                                      setAppearanceOverrides((current) => ({
+                                        ...current,
+                                        [selectedSlot]: item,
+                                      }));
+                                    else {
+                                      setOverrides((current) => ({
+                                        ...current,
+                                        [selectedSlot]: item,
+                                      }));
+                                      setHidden((current) =>
+                                        current.filter(
+                                          (slot) => slot !== selectedSlot,
+                                        ),
+                                      );
+                                      if (heldSlots.includes(selectedSlot))
+                                        setSelectedStance('');
+                                    }
+                                  });
+                                  setSearchText('');
+                                  setItemPickerOpen(false);
+                                  setSlotActionsOpen(false);
+                                };
+                                void preloadGearPreviewModels([
+                                  { item, slot: selectedSlot },
+                                ]).then(applySelection, applySelection);
+                              }}
+                            >
+                              <span
+                                className={`gear-preview__result-icon item-figure ${itemFigureClass(item as unknown as ItemListEntryFragment)}`}
+                              >
+                                <img src={item.iconUrl} alt="" />
+                              </span>
+                              <span>
+                                <strong
+                                  className={itemNameClass(
+                                    item as unknown as ItemListEntryFragment,
+                                  )}
+                                >
+                                  {item.name}
+                                </strong>
+                                <small>
+                                  {itemRarityLabel(item.rarity)} ·{' '}
+                                  {slotLabels[item.slot] ?? item.slot}
+                                </small>
+                                {item.description && (
+                                  <small>{item.description}</small>
+                                )}
+                              </span>
+                              <small>
+                                {itemPickerMode === 'appearance'
+                                  ? 'Appearance'
+                                  : 'Equip'}
+                              </small>
+                            </button>
+                          </Tippy>
+                        ))
+                      ) : (
+                        <span className="has-text-grey-light">
+                          No matching items usable by this career.
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </form>,
+                document.body,
+              )}
           </div>
           <p className="gear-preview__credit">
             3D character assets served by the public WarEmu client asset
