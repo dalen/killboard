@@ -4,10 +4,10 @@
  * WarEmu Dev API
  * OpenAPI spec version: v1
  */
-import type { ArtSwitchColorValues } from "./artSwitchColorValues";
-import type { ArtSwitchDecalValues } from "./artSwitchDecalValues";
-import type { ArtSwitchMeshValues } from "./artSwitchMeshValues";
-import type { ArtSwitchType } from "./artSwitchType";
+import type { ArtSwitchColorValues } from './artSwitchColorValues';
+import type { ArtSwitchDecalValues } from './artSwitchDecalValues';
+import type { ArtSwitchMeshValues } from './artSwitchMeshValues';
+import type { ArtSwitchType } from './artSwitchType';
 
 export type ArtSwitch = {
   /** Record index in the figleaf.db art switch table; referenced by the ArtSwitch columns of figure part decals and geometries */

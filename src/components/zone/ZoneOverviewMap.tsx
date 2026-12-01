@@ -1,7 +1,19 @@
-import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
-import { LayerGroup, LayersControl, Marker, Tooltip, useMapEvent } from 'react-leaflet';
+import {
+  LayerGroup,
+  LayersControl,
+  Marker,
+  Tooltip,
+  useMapEvent,
+} from 'react-leaflet';
 import type L from 'leaflet';
 import type { TFunction } from 'i18next';
 import type { ReactElement, ReactNode, Ref } from 'react';
@@ -14,7 +26,11 @@ import { HeatmapLayer } from '@/components/map/HeatmapLayer';
 import type { HeatmapPoint } from '@/components/map/HeatmapLayer';
 import { worldToLatLng } from '@/components/map/coordinates';
 import type { MapSetupBounds } from '@/components/map/coordinates';
-import { leafletIcon, neutralKeepIcon, zoneExitIcon } from '@/components/map/mapIcons';
+import {
+  leafletIcon,
+  neutralKeepIcon,
+  zoneExitIcon,
+} from '@/components/map/mapIcons';
 import {
   activityJournalLinks,
   chapterJournalLink,
@@ -56,7 +72,11 @@ const ICON = {
   warcampDestruction: 1050,
 } as const;
 
-const JournalLinks = ({ links }: { links: JournalLink[] }): ReactElement | null => {
+const JournalLinks = ({
+  links,
+}: {
+  links: JournalLink[];
+}): ReactElement | null => {
   const { t } = useTranslation('pages');
   if (links.length === 0) return null;
   return (
@@ -83,7 +103,8 @@ const realmName = (
 
 const keepIcon = (point: KeepPoint): number | L.Icon => {
   if (point.keep?.currentRealm === Realm.Order) return ICON.keepOrder;
-  if (point.keep?.currentRealm === Realm.Destruction) return ICON.keepDestruction;
+  if (point.keep?.currentRealm === Realm.Destruction)
+    return ICON.keepDestruction;
   return point.mapIcon != null && point.mapIcon !== ICON.keepOutline
     ? point.mapIcon
     : neutralKeepIcon;
@@ -97,7 +118,9 @@ const keepRealms = (
   const own = realmName(point.keep?.realm, t);
   const holder = realmName(point.keep?.currentRealm, t);
   return [
-    own ? t('pages:zonePage.realmKeep', { realm: own }) : t('pages:zonePage.keep'),
+    own
+      ? t('pages:zonePage.realmKeep', { realm: own })
+      : t('pages:zonePage.keep'),
     holder && point.keep?.currentRealm !== point.keep?.realm
       ? t('pages:zonePage.heldBy', { realm: holder })
       : null,
@@ -107,7 +130,11 @@ const keepRealms = (
 };
 
 /** Something other than a zone map point to put on the map. */
-type MarkerTarget = { key: string; name: string; position: { x: number; y: number } };
+type MarkerTarget = {
+  key: string;
+  name: string;
+  position: { x: number; y: number };
+};
 
 // A click on the map, off the markers, lets go of a pinned tooltip.
 const UnpinOnMapClick = ({ unpin }: { unpin: () => void }): null => {
@@ -166,8 +193,13 @@ export const ZoneOverviewMap = ({
         const map = mapRef.current;
         const marker = markers.current.get(key);
         if (map == null || marker == null) return;
-        map.getContainer().scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        map.setView(marker.getLatLng(), Math.max(map.getZoom(), map.getMinZoom() + 1));
+        map
+          .getContainer()
+          .scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        map.setView(
+          marker.getLatLng(),
+          Math.max(map.getZoom(), map.getMinZoom() + 1),
+        );
         if (map.hasLayer(marker)) {
           setPinned(key);
         }
@@ -206,230 +238,239 @@ export const ZoneOverviewMap = ({
     const key = 'key' in point ? point.key : pointKey(point);
     const isPinned = pinned === key;
     return (
-    <Marker
-      key={key}
-      ref={registerMarker(key)}
-      position={position(point)}
-      icon={typeof icon === 'number' ? leafletIcon(icon) : icon}
-      alt={point.name}
-      zIndexOffset={zIndexOffset}
-      eventHandlers={{
-        ...(hoverIcon && {
-          mouseover: (event) => (event.target as L.Marker).setIcon(hoverIcon),
-          mouseout: (event) =>
-            (event.target as L.Marker).setIcon(
-              typeof icon === 'number' ? leafletIcon(icon) : icon,
-            ),
-        }),
-        click: onClick ?? (() => setPinned(isPinned ? null : key)),
-        tooltipopen: (event) =>
-          placeMarkerTooltip(event.target as L.Marker, event.tooltip),
-      }}
-    >
-      {/* Leaflet takes permanent and interactive when the tooltip is bound, so
-          pinning it binds a new one. */}
-      <Tooltip
-        key={isPinned ? 'pinned' : 'hover'}
-        pane={OUTSIDE_TOOLTIP_PANE}
-        direction="top"
-        permanent={isPinned}
-        interactive={isPinned}
-        className={isPinned ? 'is-pinned' : undefined}
+      <Marker
+        key={key}
+        ref={registerMarker(key)}
+        position={position(point)}
+        icon={typeof icon === 'number' ? leafletIcon(icon) : icon}
+        alt={point.name}
+        zIndexOffset={zIndexOffset}
+        eventHandlers={{
+          ...(hoverIcon && {
+            mouseover: (event) => (event.target as L.Marker).setIcon(hoverIcon),
+            mouseout: (event) =>
+              (event.target as L.Marker).setIcon(
+                typeof icon === 'number' ? leafletIcon(icon) : icon,
+              ),
+          }),
+          click: onClick ?? (() => setPinned(isPinned ? null : key)),
+          tooltipopen: (event) =>
+            placeMarkerTooltip(event.target as L.Marker, event.tooltip),
+        }}
       >
-        {/* The close button's place is kept while hovering too, so the
+        {/* Leaflet takes permanent and interactive when the tooltip is bound, so
+          pinning it binds a new one. */}
+        <Tooltip
+          key={isPinned ? 'pinned' : 'hover'}
+          pane={OUTSIDE_TOOLTIP_PANE}
+          direction="top"
+          permanent={isPinned}
+          interactive={isPinned}
+          className={isPinned ? 'is-pinned' : undefined}
+        >
+          {/* The close button's place is kept while hovering too, so the
             tooltip doesn't change size when it's pinned. A point with onClick
             isn't pinned. */}
-        {onClick != null ? null : isPinned ? (
-          <button
-            type="button"
-            className="zone-map-tooltip-close"
-            aria-label={t('pages:zonePage.closeDetails')}
-            onClick={unpin}
-          >
-            ×
-          </button>
-        ) : (
-          <span className="zone-map-tooltip-close" aria-hidden />
-        )}
-        {details}
-      </Tooltip>
-    </Marker>
+          {onClick != null ? null : isPinned ? (
+            <button
+              type="button"
+              className="zone-map-tooltip-close"
+              aria-label={t('pages:zonePage.closeDetails')}
+              onClick={unpin}
+            >
+              ×
+            </button>
+          ) : (
+            <span className="zone-map-tooltip-close" aria-hidden />
+          )}
+          {details}
+        </Tooltip>
+      </Marker>
     );
   };
 
   const layers: { key: ZoneLayerKey; markers: ReactElement[] }[] = [
-        {
-          key: 'chapters',
-          markers: points.chapters.map((point) =>
-            pointMarker(
-              point,
-              point.mapIcon ?? 1003,
-              <>
-                <strong>
-                  {t('pages:zonePage.chapterNumber', { number: point.chapterNumber })}:{' '}
-                  {point.name}
-                </strong>
-                <div>
-                  {[
-                    realmName(point.realm, t),
-                    t('pages:zonePage.rankLabel', {
-                      range: formatRankRange(point.rankMin, point.rankMax),
-                    }),
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </div>
-                <JournalLinks
-                  links={[chapterJournalLink(journalEntries, point)].filter(
-                    (link) => link != null,
-                  )}
-                />
-              </>,
-              { zIndexOffset: 200 },
-            ),
-          ),
-        },
-        {
-          key: 'warcamps',
-          markers: points.warcamps.map((point) => {
-            const link = warcampJournalLink(journalEntries, point);
-            return pointMarker(
-              point,
-              point.mapIcon ??
-                (point.realm === Realm.Order
-                  ? ICON.warcampOrder
-                  : ICON.warcampDestruction),
-              <>
-                <strong>{point.name}</strong>
-                <div>{t('pages:zonePage.warcamp')}</div>
-                <JournalLinks links={link ? [link] : []} />
-              </>,
-              { zIndexOffset: 200 },
-            );
-          }),
-        },
-        {
-          key: 'publicQuests',
-          markers: points.publicQuests.map((point) =>
-            pointMarker(
-              point,
-              ICON.publicQuest,
-              <>
-                <strong>{point.name}</strong>
-                <div>
-                  {[
-                    realmName(point.realm, t),
-                    t(`pages:zonePage.difficulty.${point.difficulty}`),
-                    t('pages:zonePage.rankLabel', {
-                      range: formatRankRange(point.rankMin, point.rankMax),
-                    }),
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </div>
-                <JournalLinks
-                  links={activityJournalLinks(journalEntries, 'Public Quest', point.name)}
-                />
-              </>,
-              { zIndexOffset: 100 },
-            ),
-          ),
-        },
-        {
-          key: 'objectives',
-          markers: points.objectives.map((point) => {
-            const { name } = splitObjectiveName(point);
-            return pointMarker(
-              point,
-              point.mapIcon ?? ICON.objective,
-              <>
-                <strong>{name}</strong>
-                <JournalLinks
-                  links={activityJournalLinks(journalEntries, 'Objective', name)}
-                />
-              </>,
-              { zIndexOffset: 300 },
-            );
-          }),
-        },
-        {
-          key: 'keeps',
-          markers: points.keeps.map((point) =>
-            pointMarker(
-              point,
-              keepIcon(point),
-              <>
-                <strong>{point.keep?.name ?? point.name}</strong>
-                <div>{keepRealms(point, t)}</div>
-                <JournalLinks
-                  links={activityJournalLinks(
-                    journalEntries,
-                    'Objective',
-                    point.keep?.name ?? point.name,
-                  )}
-                />
-              </>,
-              { zIndexOffset: 300 },
-            ),
-          ),
-        },
-        {
-          key: 'landmarks',
-          markers: points.landmarks.map((point) =>
-            pointMarker(
-              point,
-              point.mapIcon ?? 0,
-              <>
-                <strong>{point.name}</strong>
-                {point.liveEvent && <div>{point.liveEvent.name}</div>}
-              </>,
-            ),
-          ),
-        },
-        {
-          key: 'services',
-          markers: npcs.map((npc) =>
-            pointMarker(
-              npc,
-              npc.questGiver
-                ? QUEST_GIVER_ICON
-                : (npc.title != null ? SERVICE_ICONS[npc.title] : undefined) ?? 19,
-              <>
-                <strong>
-                  <Link to={`/creature/${npc.creatureId}`}>{npc.name}</Link>
-                </strong>
-                <div>
-                  {[
-                    npc.questGiver ? t('pages:zonePage.questGiver') : null,
-                    creatureTitleLabel(npc.title) || null,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </div>
-              </>,
-              // Over the hub's own icon, which they stand around.
-              { zIndexOffset: npc.questGiver ? 500 : 400 },
-            ),
-          ),
-        },
-        {
-          key: 'zoneExits',
-          // A click goes to the zone, as in the game's world map.
-          markers: points.zoneExits.map((point) => {
-            const direction = exitDirection(point.position);
-            const { toZone } = point;
-            return pointMarker(
-              point,
-              zoneExitIcon(direction, false),
-              toZone ? t('pages:zonePage.toZone', { zone: toZone.name }) : point.name,
-              {
-                zIndexOffset: 300,
-                hoverIcon: zoneExitIcon(direction, true),
-                onClick: toZone ? () => navigate(`/zone/${toZone.id}`) : undefined,
-              },
-            );
-          }),
-        },
+    {
+      key: 'chapters',
+      markers: points.chapters.map((point) =>
+        pointMarker(
+          point,
+          point.mapIcon ?? 1003,
+          <>
+            <strong>
+              {t('pages:zonePage.chapterNumber', {
+                number: point.chapterNumber,
+              })}
+              : {point.name}
+            </strong>
+            <div>
+              {[
+                realmName(point.realm, t),
+                t('pages:zonePage.rankLabel', {
+                  range: formatRankRange(point.rankMin, point.rankMax),
+                }),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </div>
+            <JournalLinks
+              links={[chapterJournalLink(journalEntries, point)].filter(
+                (link) => link != null,
+              )}
+            />
+          </>,
+          { zIndexOffset: 200 },
+        ),
+      ),
+    },
+    {
+      key: 'warcamps',
+      markers: points.warcamps.map((point) => {
+        const link = warcampJournalLink(journalEntries, point);
+        return pointMarker(
+          point,
+          point.mapIcon ??
+            (point.realm === Realm.Order
+              ? ICON.warcampOrder
+              : ICON.warcampDestruction),
+          <>
+            <strong>{point.name}</strong>
+            <div>{t('pages:zonePage.warcamp')}</div>
+            <JournalLinks links={link ? [link] : []} />
+          </>,
+          { zIndexOffset: 200 },
+        );
+      }),
+    },
+    {
+      key: 'publicQuests',
+      markers: points.publicQuests.map((point) =>
+        pointMarker(
+          point,
+          ICON.publicQuest,
+          <>
+            <strong>{point.name}</strong>
+            <div>
+              {[
+                realmName(point.realm, t),
+                t(`pages:zonePage.difficulty.${point.difficulty}`),
+                t('pages:zonePage.rankLabel', {
+                  range: formatRankRange(point.rankMin, point.rankMax),
+                }),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </div>
+            <JournalLinks
+              links={activityJournalLinks(
+                journalEntries,
+                'Public Quest',
+                point.name,
+              )}
+            />
+          </>,
+          { zIndexOffset: 100 },
+        ),
+      ),
+    },
+    {
+      key: 'objectives',
+      markers: points.objectives.map((point) => {
+        const { name } = splitObjectiveName(point);
+        return pointMarker(
+          point,
+          point.mapIcon ?? ICON.objective,
+          <>
+            <strong>{name}</strong>
+            <JournalLinks
+              links={activityJournalLinks(journalEntries, 'Objective', name)}
+            />
+          </>,
+          { zIndexOffset: 300 },
+        );
+      }),
+    },
+    {
+      key: 'keeps',
+      markers: points.keeps.map((point) =>
+        pointMarker(
+          point,
+          keepIcon(point),
+          <>
+            <strong>{point.keep?.name ?? point.name}</strong>
+            <div>{keepRealms(point, t)}</div>
+            <JournalLinks
+              links={activityJournalLinks(
+                journalEntries,
+                'Objective',
+                point.keep?.name ?? point.name,
+              )}
+            />
+          </>,
+          { zIndexOffset: 300 },
+        ),
+      ),
+    },
+    {
+      key: 'landmarks',
+      markers: points.landmarks.map((point) =>
+        pointMarker(
+          point,
+          point.mapIcon ?? 0,
+          <>
+            <strong>{point.name}</strong>
+            {point.liveEvent && <div>{point.liveEvent.name}</div>}
+          </>,
+        ),
+      ),
+    },
+    {
+      key: 'services',
+      markers: npcs.map((npc) =>
+        pointMarker(
+          npc,
+          npc.questGiver
+            ? QUEST_GIVER_ICON
+            : ((npc.title != null ? SERVICE_ICONS[npc.title] : undefined) ??
+                19),
+          <>
+            <strong>
+              <Link to={`/creature/${npc.creatureId}`}>{npc.name}</Link>
+            </strong>
+            <div>
+              {[
+                npc.questGiver ? t('pages:zonePage.questGiver') : null,
+                creatureTitleLabel(npc.title) || null,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </div>
+          </>,
+          // Over the hub's own icon, which they stand around.
+          { zIndexOffset: npc.questGiver ? 500 : 400 },
+        ),
+      ),
+    },
+    {
+      key: 'zoneExits',
+      // A click goes to the zone, as in the game's world map.
+      markers: points.zoneExits.map((point) => {
+        const direction = exitDirection(point.position);
+        const { toZone } = point;
+        return pointMarker(
+          point,
+          zoneExitIcon(direction, false),
+          toZone
+            ? t('pages:zonePage.toZone', { zone: toZone.name })
+            : point.name,
+          {
+            zIndexOffset: 300,
+            hoverIcon: zoneExitIcon(direction, true),
+            onClick: toZone ? () => navigate(`/zone/${toZone.id}`) : undefined,
+          },
+        );
+      }),
+    },
   ];
 
   return (

@@ -3,6 +3,7 @@
 No new application change was needed. The approved Scenario reference in aadd107c13448f631d8e802fce414586024719d6 (Build and Deploy 46309129143) displays both teams and player counts, recorded career composition with its estimate clearly labelled, recorded metric leaders/ties, and the sortable scoreboard. Production Garden of Morr verification recorded 10 rows and Order 40 / Destruction 115; desktop/tablet/phone checks passed without overflow, page errors or failed requests. The accepted reference already meets KC-062; existing evidence was reused.
 
 ---
+
 # Upstream production verification — Guild Register ordering — 2026-11-30
 
 Dalen PR [#1117](https://github.com/dalen/killboard/pull/1117) merged at `7424137d220581ee4cb993e1101b4e4f67ea9864`. It adds full-result ordering by guild name, level and member count. The PR says WarEmu [MR !636](https://gitlab.waremu.com/ReturnOfReckoning/Server/WarEmu/-/merge_requests/636), which adds `GuildInfoSortInput.memberCount` and applies the `order` argument, was deployed before merge. Killboard Build and Deploy [46486369582](https://github.com/dalen/killboard/actions/runs/46486369582) succeeded.
@@ -15,21 +16,25 @@ Dalen PR [#1117](https://github.com/dalen/killboard/pull/1117) merged at `742413
 ---
 
 ---
+
 # KC-057 Career guide and progression assessment — 2026-11-29
 
 Assessment complete; no new route was warranted. Current production provides ability lookup by ID and general text search (which can return AbilityInfo), but no career-filtered abilities collection or career-to-ability progression relation. AbilityInfo has mastery, minimum-level and combat fields but no career association. Existing Character, Items and Equipment routes cover character/career item browsing, and global search already supports ability lookup by name. A progression guide would duplicate external guides without a distinct Killboard benefit until an authoritative career mapping or specific player need exists.
 
 ---
+
 # KC-058 Quest page Warhammer styling — reused production evidence
 
 KC-058 is complete from the deployed Quest filter release in commit 3721edcb0e33a7ea160b2e6a88e742f7d3100dcb (Build and Deploy 46281871852). The current Quests catalogue uses WarhammerFilterPanel, WarhammerTextInput and WarhammerSelect for search, numeric levels, type, repeatability and realm, with Apply and Reset together. Existing quest icons, reward tooltips, choice counts, formatted numbers and pagination remain present. The release ledger records populated production results, successful Reset, URL/history and responsive local checks. Later shared pagination work shipped in 0993c08. Existing evidence was reused; no additional tests or deployment were needed.
 
 ---
+
 # KC-055 Mask Finder opportunity assessment — 2026-11-30
 
 Assessment complete; no application change was warranted. The player task supported by the available career mask/item data is finding items usable by a selected career. The existing /items page already sends the selected career to production Query.items.usableByCareer, requests bounded pages (25 by default), and provides pagination. Live production GraphQL introspection confirmed Item.modelId/careerRestriction/raceRestriction fields and the current filter contract; ItemFilterInput has no modelId or careerRestriction predicate. Bounded live requests returned 107,777 total item records, 23,564 Witch Hunter matches and 23,170 Witch Elf matches. A separate Mask Finder would duplicate existing career browsing, and the current API has no server filter to power a distinct model-ID finder.
 
 ---
+
 # Deployed release — Guild activity result panels — 2026-11-30
 
 Deployed to Dalen `main` in commit `7f9059ffb8b0878f96ee1b2c429bd09b15f1349e` (`feat: frame guild activity lists`). GitHub Actions Build and Deploy run [46345844773](https://github.com/dalen/killboard/actions/runs/46345844773) succeeded.
@@ -57,6 +62,7 @@ Deployed to Dalen `main` in commit `a6ee3589b896ec583c544e0bf88cf9be3ec38046` (`
 - Local and production Kingsmen verification showed 25 populated rows and functional page 1-to-2 navigation at desktop/tablet/phone, with no overflow, page errors or failed requests.
 
 ---
+
 # Deployed release — Gunbad dungeon family aliases — 2026-11-30
 
 Deployed to Dalen `main` in commit `787b030` (`fix: include Gunbad wing aliases`). GitHub Actions Build and Deploy run [46347123045](https://github.com/dalen/killboard/actions/runs/46347123045) succeeded.
@@ -67,6 +73,7 @@ Deployed to Dalen `main` in commit `787b030` (`fix: include Gunbad wing aliases`
 - Older dates outside the default first 25 records were used to verify the Nursery/Lab examples. No screenshots required for this data-filter correction.
 
 ---
+
 # Deployed release — Instance Directory Warhammer panels — 2026-11-30
 
 Deployed to Dalen `main` in commit `394f3eb673a8ab49dd982ec443a0537ece430b3e` (`style: frame instance directory panels`). GitHub Actions Build and Deploy run [46340641990](https://github.com/dalen/killboard/actions/runs/46340641990) succeeded.
@@ -143,9 +150,11 @@ Deployed to Dalen `main` in commit `705fe94104cb237a07c6eb3af36bf374ac87c4ce` (`
 Production Guild Register showed 25 default guilds; filtering for Kingsmen returned one row, and Reset restored the default results and URL immediately. Greenskin Storyline #1 showed 36 entries; search returned a matching entry, and Reset cleared only its filters while preserving unrelated query state. Desktop, tablet and phone layouts passed without document overflow. Both routes hydrated and loaded populated data. The static host returned its configured 404 fallback for direct deep-link document requests; the application rendered normally. No failed application data requests or page errors were observed.
 
 The feature commit contains only `src/pages/GuildRegister.tsx`, `src/pages/Storyline.tsx` and this release record. KC-028 and unrelated local changes were excluded.
+
 ## Retired local-only recovery — KC-028 Ranked Leaderboard Reset Filters
 
 `src/pages/RankedLeaderboard.tsx` adds the shared immediate Reset Filters action. Season and Solo/Group selections remain in the URL; reset returns to latest main season and Solo while preserving unrelated query state. Local `npm test`, `git diff --check` and targeted Oxlint passed. Headless Playwright verified selectors, URL changes, Back/Forward, reset disabled/enabled states, unrelated parameter preservation, and desktop/tablet/phone layouts without document overflow. The current Season 18 and tested Preseason 1 Group returned no leaderboard entries, so the empty table state was inspected. Screenshots: `kc028-ranked-desktop-final.png`, `kc028-ranked-768-final.png`, `kc028-ranked-390-final.png` in `%TEMP%`. EXEC-00 instruction #13 permanently retires Ranked Leaderboard work. Preserve the local edit in `src/pages/RankedLeaderboard.tsx` as inactive recovery material; exclude it from release scope and do not restore, test, or deploy it. Existing production code remains untouched.
+
 # Latest deployed release — Item Purchase and Vendor Reset Filters
 
 Deployed to Dalen `main` in commit `98bdffccac82444c1831f78ac525473c66e69f36` (`feat: add reset filters to item vendors`). GitHub Actions Build and Deploy run [46294563894](https://github.com/dalen/killboard/actions/runs/46294563894) succeeded.
@@ -197,6 +206,7 @@ Deployed to Dalen `main` in commit `b2c619f1650c8b09eb8dd34a7245540895a54528` (`
 Production `/instance-run/74d47d21-0cd6-4365-81b5-0eb88321a921?runs=74d47d21-0cd6-4365-81b5-0eb88321a921` showed populated Bastion Stair data. Expanding the encounter displays Attempt 1 (Wipe, 10:57–11:00, 2m29s) followed by Attempt 2 (Completed, 11:01–11:07, 5m55s), with links to each attempt. Production layout was checked at 1440, 768 and 390px without document overflow. Direct deep-link requests use the known static-host SPA fallback; navigating through the app renders the route and data correctly.
 
 Only `InstanceRun.tsx`, its English strings and release records were included. Gear Preview, its rollback procedure, the 29 untracked textures and unrelated local work were preserved.
+
 # Previous deployed release — Guild Feud comparison improvements
 
 Deployed to Dalen `main` in commit `ca7b28082f9de7f6a82016063558e48715291dd3` (`feat: improve Guild Feud comparisons`) after explicit approval. GitHub Actions Build and Deploy run [46283164349](https://github.com/dalen/killboard/actions/runs/46283164349) completed successfully.
@@ -652,18 +662,15 @@ Status: deployed to Dalen's `main` at `cc6f3b8f92a1e91288ace70aae4819162df829ed`
 - Deployed in `a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b`; GitHub Actions Build and Deploy run [46335196418](https://github.com/dalen/killboard/actions/runs/46335196418) succeeded. Production #3936 vs #16 for Nov 20–27 rendered 25 rows and directional totals 483 and 332 (difference 151). Reset restored Last 30 days. Production desktop/phone checks had no page errors or failed requests.
 - Resume KC-047, advanced PvP heatmap filters.
 
-
 # KC-073 Keep Instance Run summaries accurate under filters and grouping — 2026-11-29
 
 Released as `ef21ee1db600fd20d30235aab40744801b11df67`; GitHub Actions Build and Deploy run `46350217163` succeeded. The Instance Runs list now labels completed encounters as “on this page.” The grouped detail query names its 50-record candidate limit, reads `totalCount`, and displays a note when the fetched family candidate set is truncated.
 
 Local populated Gunbad checks for 2025-10-21 showed 10 filtered groups and the explicit page label at desktop/tablet/phone (1440/768/390px). A simulated response with more than 50 candidates displayed the truncation note at all three sizes. Production cache-disabled checks used bundle `index-EZMGw26E.js`; all viewports showed the page label and 10 groups without overflow, page errors or failed requests. The selected group had 16 total nearby family candidates and fetched all 16, so no truncation note was expected for that production sample. Filter criteria are applied by the server to the list page; grouping and completed-encounter counts are page-scoped, while detail attempt/status grouping is derived from selected runs and the bounded related-run lookup.
 
-
 # KC-056 Pie Finder opportunity assessment — 2026-11-29
 
 Assessment complete; no duplicate Killboard feature was warranted. The exact player task is finding Pie Week recipes by pie/effect search and the two ingredients a player has. The existing [Pie Finder](https://maartenson.net/ror_pie_finder.html) is populated with 45 recipes and supports effects, ingredient selection, sorting and copied filter links. Live page inspection confirmed it obtains current product information from the production WarEmu GraphQL API using bounded requests: `PieFinderOvens` fetches at most 50 oven records and one vendor sample each; `PieFinderProducts` fetches at most 50 products by their discovered IDs (45 returned) with abilities and buffs. Vendor `requiredItems` supplies ingredient pairs. The [RoR Wiki Pie Week guide](https://wiki.returnofreckoning.com/Pie_Week) documents the two-ingredient recipes and effects. This task is distinct from general Items/Equipment browsing and already has a dedicated working tool; adding another route would duplicate it.
-
 
 ## KC-046 Guild Feud custom-date query regression — fixed 2026-11-29
 
@@ -671,11 +678,9 @@ Guild Feud is discoverable from a guild profile's Overview → Rival Watch → C
 
 `KillsList` now has an opt-in `preserveQueryTime` behavior used only by Guild Feud, so this page's list query retains the same custom bounds as the directional totals and other Kills pages keep their current filtering. Commit `e9895ce926257a70205d40ba24cf3599f687998f`; Build and Deploy run `46353730736` succeeded. Local `npm test` and `git diff --check` passed. Production Goblin Workers Union (#3936) vs Kingsmen (#16), Nov 20–27, sent identical bounds (`gte 2026-11-20T05:00:00.000Z`, `lt 2026-11-28T05:00:00.000Z`) to both queries and showed 25 in-range rows with directional counts 483/332 (difference 151). Desktop/tablet/phone (1440/768/390px) had no overflow, page errors, or failed requests.
 
-
 ## Queue reconciliation — 2026-11-29
 
 The current workload has no standalone feature that can be responsibly implemented from existing requirements. KC-059 remains opportunity-gated until a concrete unmet player need is verified. KC-064–069, KC-072 and KC-075 are ongoing acceptance and release standards applied when actual work ships. The dependency report in `DALEN_API_REQUESTS.md` maps all 21 API / External Dependency requirements for Dalen; KC-060/061 depend on KC-043 aggregates and KC-074 depends on KC-039 source filtering.
-
 
 ## KC-078 Guild Feud discoverability and KC-079 guild About layout — deployed 2026-11-30
 
@@ -684,14 +689,12 @@ The current workload has no standalone feature that can be responsibly implement
 - Local populated browser verification selected Goblin Workers Union (#3936) and Kingsmen (#16) and generated /guild/3936/feud/16. Launcher and comparison route passed at desktop/tablet/phone (1440/768/390px) with no document overflow, page errors or failed requests. Expanded About stayed open with grid layout, 42px emblem and approximately 299px name area at 390px width.
 - Local `npm test` and `git diff --check` passed. Existing Sass deprecations, bundle-size notice and repository lint warnings remain. Deployed to `main` in `023465bf580f60e38a3cb782f6086c4648f27d32`; Build and Deploy run [46358443451](https://github.com/dalen/killboard/actions/runs/46358443451) succeeded. Production navigation from `/guilds` opened Guild Feud; live search selected the intended guild pair and Compare head-to-head generated `/guild/3936/feud/16`. Six GraphQL requests returned HTTP 200. Expanded About stayed open with grid layout at 1440/768/390px, emblem widths 56/56/42px and a 299px phone name area; no page errors or document overflow. The Guilds SPA route rendered populated content despite the static host’s established 404 document status. Screenshots: `%TEMP%\guild-feud-discoverability-prod-desktop.png`, `%TEMP%\guild-feud-discoverability-prod-phone.png`.
 
-
 ## KC-078 Guild Feud navigation placement and KC-080 replace a comparison guild — deployed 2026-11-30
 
 - User requested that Guild Feud live under Guilds rather than in the global header, and that either member of a current feud can be removed/replaced without losing the other selection.
 - Local candidate removes the global Guild Feud nav item, retains the Guild Feud button on the Guilds page, adds Change guilds on feud results, preselects both guilds in the launcher and adds an explicit Remove guild action to each selected side. Selected guild IDs remain in query parameters, including partial selections.
 - Local interaction from `/guild/16/feud/4542` reopened both guilds, removed #16 while preserving #4542, selected #3936, produced `/guild/3936/feud/4542`, and restored that pair on refresh. At 1440/768/390px there was no page overflow or page errors. `npm test` and `git diff --check` passed; existing Sass, bundle-size and repository lint warnings remain.
 - Deployed to `main` in `367ca83188e0d225502743acff73f5a757562b02`; Build and Deploy [46362536443](https://github.com/dalen/killboard/actions/runs/46362536443) succeeded. Production confirms Guild Feud is absent from the global header and available on `/guilds`. The comparison page's Change guilds action prefilled both selections. Removing #16 retained #4542; selecting #3936 generated `/guild/3936/feud/4542`, and refresh retained the pair. The change action and launcher controls passed 1440/768/390px without overflow or page errors. Seven GraphQL responses returned HTTP 200; four in-flight calls were cancelled during SPA route transitions (`ERR_ABORTED`). Screenshots: `%TEMP%\guild-feud-replacement-prod-results-desktop.png`, `%TEMP%\guild-feud-replacement-prod-launcher-phone.png`.
-
 
 ## KC-081 Guild Feud heraldry alignment correction — deployed 2026-11-30
 
@@ -702,7 +705,6 @@ The current workload has no standalone feature that can be responsibly implement
 - **Release gate:** `npm test` passed on 2026-11-30: TypeScript passed; 45 Vitest tests across 7 files passed; Vite production build passed; type-aware Oxlint completed with existing repository warnings. Build reports existing Sass deprecations and large JS chunk warnings. No tests were skipped or weakened.
 - The requested top-three opponent guilds in the selected period are tracked separately as KC-082, an API / External Dependency. Production schema has guild/time kill filters but no grouped counterparty aggregate.
 - Dalen’s appearance, item eligibility, heraldry, Chapter reward and Keep WebAPI updates are listed separately in DALEN_API_REQUESTS.md; production does not yet expose them, and the development WebAPI GraphQL schema could not be reached through configured tooling. Do not mark related requirements complete.
-
 
 ## Kills Activity chart precompute contract for Dalen — 2026-11-30
 
@@ -726,6 +728,7 @@ The current workload has no standalone feature that can be responsibly implement
 - Documentation follow-up `80789e4` updated the recovery checkpoint and workload baseline and added the GitHub API issue reconciliation/drafts and permanent tracking standard. Its Build and Deploy run [46470045086](https://github.com/dalen/killboard/actions/runs/46470045086) succeeded; it changed no application code or workload status.
 - Checkpoint alignment `dbcb89c` records the current main SHA and successful docs-only workflow [46470372568](https://github.com/dalen/killboard/actions/runs/46470372568); no application code or workload status changed.
 - The held-scope count correction and current-main pointer are committed at `e83fd6b`; Build and Deploy [46471047699](https://github.com/dalen/killboard/actions/runs/46471047699) passed. These docs-only edits did not change application code or workload counts.
+
 ## DEV-02 assignment #16 — November 30 upstream integration baseline
 
 - Read-only audit confirmed upstream PR #1088 `4dff1bd9380aa7f484583b78c21e801536935715` (React Router 8.5.3), #1089 `b6fa211cd3a89dc1ab2a659f8081e4a28dce642e` (generated GraphQL types), #1090 `c765dacfd2009336da9497dfb8ad7feac14f22f2` (Vitest/Testing Library), #1091 `de994288b279d5b84b10cbaf77416b0f5a0996c8` (daily peak-hour activity chart information) and #1092 `e5de01112b4addbf93b039c44f24b12e0bd88181` (zero-gap Warhammer tabs). React and React DOM are 19.3.1; Router is 8.5.3. Installed Node 24.19 satisfies Router's >=22.22 engine; CI uses Node 22.x and `npm ci`. Preserve these updates and generated types.
@@ -749,6 +752,7 @@ The current workload has no standalone feature that can be responsibly implement
 - `npm run codegen` passed. Full `npm test` passed on the release candidate: TypeScript, 95 tests across 15 files, Vite production build and type-aware Oxlint. Existing Sass deprecations, bundle-size notice and repository lint warnings remain.
 - Local Playwright verification passed on the populated `/search/Night%20of%20Murder` route at desktop 1440×960, tablet 768×1024 and phone 390×844. The “Live event” label, calendar icon, `/events` link and zero horizontal overflow were verified; `/search/Gunbad` linked the Instance “Gunbad” result to `/instance/60`. Screenshots: `%TEMP%\dev02-global-search-desktop.png`, `%TEMP%\dev02-global-search-tablet.png`, `%TEMP%\dev02-global-search-phone.png`. No unhandled page errors or failed requests were recorded. When item results were present, React logged `Accessing element.ref was removed in React 19`; the console location was Vite's wrapper and supplied no component stack. This message is recorded, not hidden or attributed to the new routes. The temporary Vite server and browser sessions were closed. Normal production viewport verification is still pending release.
 - Workload completion remains 50/81; no requirement was marked complete by schema or search integration alone.
+
 # Gear Preview requirement #30 set-cycle and appearance-persistence slice — released
 
 Candidate branch `codex/gear-preview-set-cycle-rc-2026-11-30` is based on verified Dalen/Emissary main `01702ed303519b6fe5fdd1d0e9fec7b6266706a5`. It contains the isolated requirement #30 set-cycle and share-state restoration changes, the focused browser verifier, and permanent workflow/release-policy documentation. The NPC model loading candidate commit is excluded from this branch.

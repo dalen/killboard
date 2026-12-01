@@ -66,7 +66,12 @@ export const CharacterItemPopup = ({
   appearanceOnly?: boolean;
   popupClassName?: string;
   popupRef?: Ref<HTMLDivElement>;
-  popupPosition?: { left: number; top: number; width: number; maxHeight: number };
+  popupPosition?: {
+    left: number;
+    top: number;
+    width: number;
+    maxHeight: number;
+  };
   vendorCosts?: ItemVendorCost[];
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
@@ -99,7 +104,9 @@ export const CharacterItemPopup = ({
     return (
       <div className={clsx(popupClassName, 'gear-preview__appearance-tooltip')}>
         <strong>Appearance</strong>
-        <span className={`gear-preview__appearance-tooltip-icon item-figure ${itemFigureClass(item)}`}>
+        <span
+          className={`gear-preview__appearance-tooltip-icon item-figure ${itemFigureClass(item)}`}
+        >
           <img src={item.iconUrl} alt="" />
         </span>
         <span className={itemNameClass(item)}>{item.name}</span>
@@ -116,15 +123,19 @@ export const CharacterItemPopup = ({
       scrollDownLabel={t('pages:characterPage.scrollDown')}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      style={popupPosition ? {
-        boxSizing: 'border-box',
-        left: popupPosition.left,
-        top: popupPosition.top,
-        width: popupPosition.width,
-        minWidth: 0,
-        maxHeight: popupPosition.maxHeight,
-        position: 'fixed',
-      } : undefined}
+      style={
+        popupPosition
+          ? {
+              boxSizing: 'border-box',
+              left: popupPosition.left,
+              top: popupPosition.top,
+              width: popupPosition.width,
+              minWidth: 0,
+              maxHeight: popupPosition.maxHeight,
+              position: 'fixed',
+            }
+          : undefined
+      }
     >
       <div className="item-popup-header mb-4">
         <div className="is-flex item-popup-title">
@@ -237,7 +248,10 @@ export const CharacterItemPopup = ({
               {talisman.name}
             </div>
             {talisman.stats.map((stat, index) => (
-              <div key={`${stat.stat}-${index}`} className="is-size-7 stats-text-highlight">
+              <div
+                key={`${stat.stat}-${index}`}
+                className="is-size-7 stats-text-highlight"
+              >
                 + {stat.value * statMultiplier(stat.stat)}
                 {isPercentage(stat.stat)} {t(`enums:stat.${stat.stat}`)}
               </div>
@@ -297,8 +311,10 @@ export const CharacterItemPopup = ({
             <div
               key={bonus.itemsRequired}
               className={clsx('ml-2', {
-                'item-text-set-bonus-disabled': numEquipped < bonus.itemsRequired,
-                'item-text-set-bonus-enabled': numEquipped >= bonus.itemsRequired,
+                'item-text-set-bonus-disabled':
+                  numEquipped < bonus.itemsRequired,
+                'item-text-set-bonus-enabled':
+                  numEquipped >= bonus.itemsRequired,
               })}
             >
               ({bonus.itemsRequired} piece bonus):{' '}

@@ -139,9 +139,13 @@ export const StorylineEntryMap = ({
     const hubs = [...all.chapters, ...all.warcamps];
     const ownHubs = [...own.chapters, ...own.warcamps];
     const keys = new Set(
-      ownHubs.flatMap((hub) => hubNpcs(hub, hubs, zoneNpcs).map((npc) => npc.key)),
+      ownHubs.flatMap((hub) =>
+        hubNpcs(hub, hubs, zoneNpcs).map((npc) => npc.key),
+      ),
     );
-    const shownNpcs = zoneNpcs.filter((npc) => npc.questGiver || keys.has(npc.key));
+    const shownNpcs = zoneNpcs.filter(
+      (npc) => npc.questGiver || keys.has(npc.key),
+    );
     // The zone's landmarks help place the entry's own points.
     return hasZonePoints(own) || shownNpcs.length > 0
       ? {

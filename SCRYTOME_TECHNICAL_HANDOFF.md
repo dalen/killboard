@@ -103,17 +103,17 @@ ScryTome share state uses a compact `#s=` payload. Inspection established separa
 
 ## 10. Authorized equivalents, implementation status and open work
 
-| System | Confirmed ScryTome behavior | Authorized reference | Gear Preview status / next correction |
-|---|---|---|---|
-| Career/model eligibility | 24 career map keys; career-specific body and slot/model associations | Wartool `npcAssets.ts`, original career/client character data, DevAPI ItemInfo masks | Verify all restricted bodies; finish source-backed weapon career mask checks. |
-| Sets and weapons | 55 curated set/config records; progression bands; exact slot/item/model IDs; same-signature alias grouping | Killboard item/set API, authorized Old World Armour Index, Wartool `castLoadouts.ts` | Keep full set IDs; short canonical labels; enforce source `twoHanded`, career, type and slot; never 2H+shield. |
-| Appearance | Career-dependent trait groups and swatches, serialized | Figleaf CharacterArt/ArtSwitch/FigurePart/TintSet, Wartool `characterArt.ts` | Finish names and race/career mapping; imported appearance remains API dependency. |
-| Assembly/coverage | Viewer assembles base, worn and attached parts; character receives per-part geometry | Wartool `NpcViewer.tsx` / `Coverage`, client Figleaf and ObjectCsv | Complete helm hair suppression, ordered decals/layers and isolated model errors. |
-| Material/dyes | Dedicated dye palette/editor/worker and atlas processing; full shader constants unverified | Wartool `figurePartDyes.ts`, DyeInfos, original NIF/GLB textures | Complete material categories, specular and alpha fidelity; preserve per-slot primary/secondary dyes. |
-| Weapon placement/pose | Curated career combinations render attached arms; full grip mapping not extracted | Wartool `npcAssets.ts`, held node/matrix and motion events | Finish grip/scale/orientation and broader held/stowed/animation coverage. |
-| Camera | Exact camera construction, projected bounds, vertical offset, 0.05–8× zoom and damping documented above | Three.js/Wartool camera/character scene patterns | Replace current 1.02–1.4× limits; restore Scry-like broad zoom while keeping boots visible at project max. |
-| UI/state/export | Integrated paper doll, control panels, share state separates visual and equipped items | Original character-window Lua and Killboard components | Complete import/restore/share/export correctness without changing layout/backdrop defaults. |
-| Loading/performance | Split JS modules, hash-addressed JSON, cached viewer resources and dye worker | Wartool asset pipeline and Killboard APIs | Reduce cold career request count with a generated local snapshot; preserve route-only lazy loading. |
+| System                   | Confirmed ScryTome behavior                                                                                | Authorized reference                                                                 | Gear Preview status / next correction                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Career/model eligibility | 24 career map keys; career-specific body and slot/model associations                                       | Wartool `npcAssets.ts`, original career/client character data, DevAPI ItemInfo masks | Verify all restricted bodies; finish source-backed weapon career mask checks.                                  |
+| Sets and weapons         | 55 curated set/config records; progression bands; exact slot/item/model IDs; same-signature alias grouping | Killboard item/set API, authorized Old World Armour Index, Wartool `castLoadouts.ts` | Keep full set IDs; short canonical labels; enforce source `twoHanded`, career, type and slot; never 2H+shield. |
+| Appearance               | Career-dependent trait groups and swatches, serialized                                                     | Figleaf CharacterArt/ArtSwitch/FigurePart/TintSet, Wartool `characterArt.ts`         | Finish names and race/career mapping; imported appearance remains API dependency.                              |
+| Assembly/coverage        | Viewer assembles base, worn and attached parts; character receives per-part geometry                       | Wartool `NpcViewer.tsx` / `Coverage`, client Figleaf and ObjectCsv                   | Complete helm hair suppression, ordered decals/layers and isolated model errors.                               |
+| Material/dyes            | Dedicated dye palette/editor/worker and atlas processing; full shader constants unverified                 | Wartool `figurePartDyes.ts`, DyeInfos, original NIF/GLB textures                     | Complete material categories, specular and alpha fidelity; preserve per-slot primary/secondary dyes.           |
+| Weapon placement/pose    | Curated career combinations render attached arms; full grip mapping not extracted                          | Wartool `npcAssets.ts`, held node/matrix and motion events                           | Finish grip/scale/orientation and broader held/stowed/animation coverage.                                      |
+| Camera                   | Exact camera construction, projected bounds, vertical offset, 0.05–8× zoom and damping documented above    | Three.js/Wartool camera/character scene patterns                                     | Replace current 1.02–1.4× limits; restore Scry-like broad zoom while keeping boots visible at project max.     |
+| UI/state/export          | Integrated paper doll, control panels, share state separates visual and equipped items                     | Original character-window Lua and Killboard components                               | Complete import/restore/share/export correctness without changing layout/backdrop defaults.                    |
+| Loading/performance      | Split JS modules, hash-addressed JSON, cached viewer resources and dye worker                              | Wartool asset pipeline and Killboard APIs                                            | Reduce cold career request count with a generated local snapshot; preserve route-only lazy loading.            |
 
 **Unresolved/verification boundaries.** Archive completeness is not claimed: see the private repository's manifest and pending queue. Exact shader constants and every grip/animation rule still require targeted source comparison; image-level equivalence requires rendered side-by-side verification. Use the authorized archive and local Wartool/client references above; do not repeat public collection unless a hash changes or the manifest shows a specific missing dependency. ScryTome is the permanent visual acceptance standard: matching character, appearance, equipment, dye and pose must render visually identically in Gear Preview. Verify geometry/skeleton, face/hair/beard, armour coverage/layers, materials/shaders/maps, lighting/shadows/colour, weapon transforms, animation/rest pose and output quality side by side at consistent views. Preserve the native Killboard UI, golden background and stone platform.
 
@@ -125,32 +125,32 @@ ScryTome share state uses a compact `#s=` payload. Inspection established separa
 
 **All 24 client career-line mappings.** `GearPreview.lua` `GP.CAREERS` maps client `GameData.CareerLine` numeric values to ScryTome page keys; `docs/link.md` documents the table. This is a protocol mapping, not a body/skeleton map:
 
-| Line | Client career | Page key |
-|---:|---|---|
-| 1 | Iron Breaker | `IRON_BREAKER` |
-| 2 | Slayer | `SLAYER` |
-| 3 | Rune Priest | `RUNE_PRIEST` |
-| 4 | Engineer | `ENGINEER` |
-| 5 | Black Orc | `BLACK_ORC` |
-| 6 | Choppa | `CHOPPA` |
-| 7 | Shaman | `SHAMAN` |
-| 8 | Squig Herder | `SQUIG_HERDER` |
-| 9 | Witch Hunter | `WITCH_HUNTER` |
-| 10 | Knight | `KNIGHT_OF_THE_BLAZING_SUN` |
-| 11 | Bright Wizard | `BRIGHT_WIZARD` |
-| 12 | Warrior Priest | `WARRIOR_PRIEST` |
-| 13 | Chosen | `CHOSEN` |
-| 14 | Marauder | `MARAUDER` |
-| 15 | Zealot | `ZEALOT` |
-| 16 | Magus | `MAGUS` |
-| 17 | Swordmaster | `SWORD_MASTER` |
-| 18 | Shadow Warrior | `SHADOW_WARRIOR` |
-| 19 | White Lion | `WHITE_LION` |
-| 20 | Archmage | `ARCHMAGE` |
-| 21 | Blackguard | `BLACK_GUARD` |
-| 22 | Witch Elf | `WITCH_ELF` |
-| 23 | Disciple of Khaine | `DISCIPLE_OF_KHAINE` |
-| 24 | Sorcerer | `SORCERER` |
+| Line | Client career      | Page key                    |
+| ---: | ------------------ | --------------------------- |
+|    1 | Iron Breaker       | `IRON_BREAKER`              |
+|    2 | Slayer             | `SLAYER`                    |
+|    3 | Rune Priest        | `RUNE_PRIEST`               |
+|    4 | Engineer           | `ENGINEER`                  |
+|    5 | Black Orc          | `BLACK_ORC`                 |
+|    6 | Choppa             | `CHOPPA`                    |
+|    7 | Shaman             | `SHAMAN`                    |
+|    8 | Squig Herder       | `SQUIG_HERDER`              |
+|    9 | Witch Hunter       | `WITCH_HUNTER`              |
+|   10 | Knight             | `KNIGHT_OF_THE_BLAZING_SUN` |
+|   11 | Bright Wizard      | `BRIGHT_WIZARD`             |
+|   12 | Warrior Priest     | `WARRIOR_PRIEST`            |
+|   13 | Chosen             | `CHOSEN`                    |
+|   14 | Marauder           | `MARAUDER`                  |
+|   15 | Zealot             | `ZEALOT`                    |
+|   16 | Magus              | `MAGUS`                     |
+|   17 | Swordmaster        | `SWORD_MASTER`              |
+|   18 | Shadow Warrior     | `SHADOW_WARRIOR`            |
+|   19 | White Lion         | `WHITE_LION`                |
+|   20 | Archmage           | `ARCHMAGE`                  |
+|   21 | Blackguard         | `BLACK_GUARD`               |
+|   22 | Witch Elf          | `WITCH_ELF`                 |
+|   23 | Disciple of Khaine | `DISCIPLE_OF_KHAINE`        |
+|   24 | Sorcerer           | `SORCERER`                  |
 
 **Race, sex, body and skeleton authority.** The addon maps career line, sex, and page key only; it contains no race, body-model or skeleton assignments. The original `interface/interfacecore/source/characterselectwindow.lua` provides career/race pairing and male/female creation models (`nil` means that sex is unavailable). Existing Gear Preview `careerRace`, `careerGenderOptions`, `careerBodyByGender` and `basePlayerModelBySkeleton` plus the authorized player-body/figure indexes are the renderer's current model mappings. Keep those concepts separate from addon career IDs. Source-confirmed restrictions currently represented locally are Slayer male-only; Black Orc, Choppa, Shaman, Squig Herder, Chosen and Marauder male-only; Witch Elf female-only; all other listed careers permit both. Race groupings follow the character-select source: Dwarf, Empire, High Elf, Greenskin Orc/Goblin, Chaos, and Dark Elf careers. Chosen requires `cwm`/`cwm_skeleton`, not the generic Chaos Marauder `cmm` rig. No addon field should be treated as authoritative for skeleton selection.
 
@@ -163,7 +163,6 @@ ScryTome share state uses a compact `#s=` payload. Inspection established separa
 ## Repeat-use rule
 
 Before researching ScryTome or its associated GearPreview implementation again, read this handoff and the active task/tracker. Reuse confirmed hashed resource names, catalogue schema, tier rules, camera equations and the addon/client creator-feature contract above. Record new observations here with date, exact resource, method, evidence and confidence. Do not introduce a runtime dependency on ScryTome, Wartool or the addon.
-
 
 ### 2026-11-28 focused helm/beard and renderer-mode checkpoint
 
@@ -185,23 +184,19 @@ Source-map behavior relevant to helmet/hair: ScryTome derives a `hairState` star
 
 Permanent acceptance: matching character, appearance, equipment, dye and pose must render visually identical in Gear Preview and ScryTome. Side-by-side checks at consistent views are required across geometry/skeleton, face/hair/beard, armour coverage, materials/shaders/maps/filtering, lighting/shadows/colour, weapon attachment/scaling, animations/rest poses, resolution and antialiasing. Preserve the Killboard UI and golden background/stone platform. The workload row is not complete from successful loads or pixel hashes; use the tracker to verify and count each existing implementation milestone.
 
-
 ### 2026-11-28 targeted appearance and Marauder follow-up
 
 Witch Elf female eye-colour endpoint selection changed the frozen-frame eye ROI; magnified before/after captures were inspected and show a purple iris shifting to dark blue/black. Captures: `%TEMP%\gear-preview-witch-elf-eye-before.png`, `%TEMP%\gear-preview-witch-elf-eye-after.png` and corresponding `-zoom.png` crops. This supplements the female hair 0→9 and Dwarf male beard/skin tests; it does not establish all race/gender appearance parity.
 
 Marauder's 1,094-row authorized weapon catalogue includes 117 metadata-backed two-handed items. Wartool `wartool2/src/admin/preview/cast/castLoadouts.ts` grants Marauder Axe, Hammer and DualWield but not GreatWeapons, so the UI correctly exposes 266 valid configurations without those two-handed catalogue records. Hardware-WebGL checks selected an authoritative 1H dual-wield pair and solo 1H; both report `twoHanded:false`, Off Hand clears for the solo selection, and the inspected screenshots show the expected loadouts. There were no page or GraphQL errors. This source-backed distinction prevents treating valid career filtering as missing catalogue data. #17 remains In Development.
 
-
 ### 2026-11-28 White Lion weapon compatibility
 
 The authorized White Lion snapshot has 849 weapons: 724 metadata-backed two-handed and 125 one-handed. Hardware-WebGL verification through `scripts/gear-preview-verify-white-lion-loadouts.cjs` found 41 UI configurations, 32 two-handed choices, no weapon offhand pair, and two named Besieger preset great axes. The selected Greataxe of the Dead (item 129838649/model 9937) matched `twoHanded:true`; solo Obsidian Khopesh of Nagash (item 2000038/model 7284) matched `false`. Both left Off Hand Empty. Front great-axe and front/rotated one-hand captures were inspected; the axe was visibly held in hand at the rotated view. No page or GraphQL errors. Captures: `%TEMP%\gear-preview-white-lion-twohand-axe.png`, `gear-preview-white-lion-onehand-solo.png`, `gear-preview-white-lion-onehand-rotated.png`. #17 remains In Development.
 
-
 ### 2026-11-28 Zealot dagger and charm compatibility
 
 Hardware-WebGL run `scripts/gear-preview-verify-zealot-loadouts.cjs` found 153 Zealot options, including 110 dagger+charm pair configurations and solo daggers; there were no invalid two-handed pairs or browser/API errors. Notched Skinflayer of Triumph (item 2015490/model 3249) matched held metadata type 12, Main Hand slot ID 10 and `twoHanded:false`. 1h fetish for zealot 2 (item 690007/model 9974) matched type 25, Off Hand slot ID 11 and `false`. Solo Obsidian Kris of Nagash (item 2000050/model 7516) matched dagger type 12, Either Hand slot ID 13 and `false`; applying it cleared Off Hand. Front/rotated captures were inspected; the rotated view shows both the dagger and charm held. Captures: `%TEMP%\gear-preview-zealot-dagger-charm-front.png`, `gear-preview-zealot-dagger-charm-rotated.png`, `gear-preview-zealot-dagger-solo.png`. #17 remains In Development.
-
 
 ### 2026-11-28 Black Orc shield and great-weapon compatibility
 

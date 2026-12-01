@@ -12,11 +12,7 @@ export const ItemIconWithPopup = ({
   item: ItemListEntryFragment;
 }): ReactElement => {
   return (
-    <ItemPopupTrigger
-      itemId={item.id}
-      placement="right-start"
-      offset={[0, 6]}
-    >
+    <ItemPopupTrigger itemId={item.id} placement="right-start" offset={[0, 6]}>
       <Link to={`/item/${item.id}`}>
         <figure
           className={`${itemFigureClass(

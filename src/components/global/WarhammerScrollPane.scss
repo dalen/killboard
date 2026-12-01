@@ -113,20 +113,14 @@
   --thumb-middle: url('/gear-preview/ui/scrollbar-thumb-middle.png');
   --thumb-bottom: url('/gear-preview/ui/scrollbar-thumb-bottom.png');
   background-image:
-    url('/gear-preview/ui/scrollbar-nubs.png'),
-    var(--thumb-middle),
-    var(--thumb-top),
-    var(--thumb-bottom);
+    url('/gear-preview/ui/scrollbar-nubs.png'), var(--thumb-middle),
+    var(--thumb-top), var(--thumb-bottom);
   background-position:
     center center,
     center 9px,
     center top,
     center bottom;
-  background-repeat:
-    no-repeat,
-    repeat-y,
-    no-repeat,
-    no-repeat;
+  background-repeat: no-repeat, repeat-y, no-repeat, no-repeat;
   background-size:
     5px 20px,
     14px 16px,

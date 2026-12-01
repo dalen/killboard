@@ -109,26 +109,34 @@ export const GuildMemberList = ({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
   const selectedCareer = search.get('career') as Career | null;
-  const careerFilter = selectedCareer && Object.values(Career).includes(selectedCareer)
-    ? selectedCareer
-    : '';
+  const careerFilter =
+    selectedCareer && Object.values(Career).includes(selectedCareer)
+      ? selectedCareer
+      : '';
   const rankFilter = search.get('guildRank') ?? '';
   const selectedSort = search.get('memberSort');
   const sortKey = sortKeys.includes(selectedSort as SortKey)
     ? (selectedSort as SortKey)
     : 'name';
-  const sortDirection: SortDirection = search.get('memberDirection') === 'desc' ? 'desc' : 'asc';
+  const sortDirection: SortDirection =
+    search.get('memberDirection') === 'desc' ? 'desc' : 'asc';
   const selectedPageSize = Number(search.get('membersPerPage'));
   const searchKey = search.toString();
-  const perPage = pageSizes.includes(selectedPageSize as (typeof pageSizes)[number])
+  const perPage = pageSizes.includes(
+    selectedPageSize as (typeof pageSizes)[number],
+  )
     ? selectedPageSize
     : 25;
   const selectedPage = Number(search.get('membersPage'));
-  const page = Number.isInteger(selectedPage) && selectedPage >= 0 ? selectedPage : 0;
+  const page =
+    Number.isInteger(selectedPage) && selectedPage >= 0 ? selectedPage : 0;
 
   useEffect(() => {
     const params = new URLSearchParams(searchKey);
-    if (!params.has('membersPerPage') || pageSizes.includes(selectedPageSize as (typeof pageSizes)[number])) {
+    if (
+      !params.has('membersPerPage') ||
+      pageSizes.includes(selectedPageSize as (typeof pageSizes)[number])
+    ) {
       return;
     }
     const next = new URLSearchParams(searchKey);
@@ -137,7 +145,9 @@ export const GuildMemberList = ({
     setSearch(next, { replace: true });
   }, [searchKey, selectedPageSize, setSearch]);
 
-  const updateMemberSearch = (updates: Record<string, string | number | null>) => {
+  const updateMemberSearch = (
+    updates: Record<string, string | number | null>,
+  ) => {
     const nextSearch = new URLSearchParams(search);
     for (const [key, value] of Object.entries(updates)) {
       if (value === null || value === '') {
@@ -175,14 +185,12 @@ export const GuildMemberList = ({
           // Cursor pages depend on the previous response, so fetch sequentially.
           // eslint-disable-next-line no-await-in-loop
           const result: { data: MembersData | undefined } =
-            (
-              // eslint-disable-next-line no-await-in-loop
-              await client.query<MembersData>({
+            // eslint-disable-next-line no-await-in-loop
+            (await client.query<MembersData>({
               query: GUILD_MEMBERS,
               variables: { id, first: MEMBERS_PER_REQUEST, after },
               fetchPolicy: 'no-cache',
-              })
-            ) as { data: MembersData | undefined };
+            })) as { data: MembersData | undefined };
 
           const connection: MembersConnection | undefined =
             result.data?.guild?.members;
@@ -287,7 +295,10 @@ export const GuildMemberList = ({
 
   const pageCount = Math.ceil(filteredMembers.length / perPage);
   const currentPage = Math.min(page, Math.max(pageCount - 1, 0));
-  const pageMembers = filteredMembers.slice(currentPage * perPage, (currentPage + 1) * perPage);
+  const pageMembers = filteredMembers.slice(
+    currentPage * perPage,
+    (currentPage + 1) * perPage,
+  );
 
   const changeSort = (key: SortKey) => {
     let nextDirection: SortDirection = key === 'name' ? 'asc' : 'desc';
@@ -347,51 +358,64 @@ export const GuildMemberList = ({
         </div>
       ) : (
         <>
-          <section className="warhammer-window-panel guild-member-composition mb-3" aria-labelledby="guild-member-composition-title">
-              <div className="guild-member-composition-heading">
-                <h2 className="title is-5" id="guild-member-composition-title">
-                  {t('pages:guildMembers.compositionTitle')}
-                </h2>
-                <p className="has-text-grey">
-                  {t('pages:guildMembers.compositionCoverage', {
-                    count: members.length,
-                    total: totalCount,
-                  })}
-                </p>
-              </div>
-              <div className="guild-member-career-grid">
-                {careerComposition.map(([career, count]) => {
-                  const percentage = compositionMemberCount > 0 ? (count / compositionMemberCount) * 100 : 0;
-                  const selected = careerFilter === career;
-                  const careerName = t(`enums:career.${career}`);
-                  return (
-                    <button
-                      className={`guild-member-career${selected ? ' is-selected' : ''}`}
-                      key={career}
-                      type="button"
-                      aria-pressed={selected}
-                      aria-label={t('pages:guildMembers.careerShare', {
-                        career: careerName,
-                        count,
-                        percentage: Math.round(percentage),
-                      })}
-                      onClick={() => updateMemberSearch({
+          <section
+            className="warhammer-window-panel guild-member-composition mb-3"
+            aria-labelledby="guild-member-composition-title"
+          >
+            <div className="guild-member-composition-heading">
+              <h2 className="title is-5" id="guild-member-composition-title">
+                {t('pages:guildMembers.compositionTitle')}
+              </h2>
+              <p className="has-text-grey">
+                {t('pages:guildMembers.compositionCoverage', {
+                  count: members.length,
+                  total: totalCount,
+                })}
+              </p>
+            </div>
+            <div className="guild-member-career-grid">
+              {careerComposition.map(([career, count]) => {
+                const percentage =
+                  compositionMemberCount > 0
+                    ? (count / compositionMemberCount) * 100
+                    : 0;
+                const selected = careerFilter === career;
+                const careerName = t(`enums:career.${career}`);
+                return (
+                  <button
+                    className={`guild-member-career${selected ? ' is-selected' : ''}`}
+                    key={career}
+                    type="button"
+                    aria-pressed={selected}
+                    aria-label={t('pages:guildMembers.careerShare', {
+                      career: careerName,
+                      count,
+                      percentage: Math.round(percentage),
+                    })}
+                    onClick={() =>
+                      updateMemberSearch({
                         career: selected ? null : career,
                         membersPage: null,
-                      })}
+                      })
+                    }
+                  >
+                    <span className="guild-member-career-label">
+                      <CareerIcon career={career} />
+                      <span>{careerName}</span>
+                      <strong>
+                        {count} · {Math.round(percentage)}%
+                      </strong>
+                    </span>
+                    <span
+                      className="guild-member-career-track"
+                      aria-hidden="true"
                     >
-                      <span className="guild-member-career-label">
-                        <CareerIcon career={career} />
-                        <span>{careerName}</span>
-                        <strong>{count} · {Math.round(percentage)}%</strong>
-                      </span>
-                      <span className="guild-member-career-track" aria-hidden="true">
-                        <span style={{ width: `${percentage}%` }} />
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                      <span style={{ width: `${percentage}%` }} />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </section>
           <WarhammerFilterPanel className="guild-member-filters">
             <div className="guild-member-filter-row">
@@ -406,7 +430,9 @@ export const GuildMemberList = ({
                     label: t(`enums:career.${career}`),
                   })),
                 ]}
-                onChange={(value) => updateMemberSearch({ career: value, membersPage: null })}
+                onChange={(value) =>
+                  updateMemberSearch({ career: value, membersPage: null })
+                }
               />
               <WarhammerSelect
                 id="guild-member-rank-filter"
@@ -416,22 +442,26 @@ export const GuildMemberList = ({
                   { value: '', label: t('pages:guildMembers.allRanks') },
                   ...ranks.map((rank) => ({ value: rank, label: rank })),
                 ]}
-                onChange={(value) => updateMemberSearch({ guildRank: value, membersPage: null })}
+                onChange={(value) =>
+                  updateMemberSearch({ guildRank: value, membersPage: null })
+                }
               />
               <div className="guild-member-filter-summary">
                 <span>
-              {t('pages:guildMembers.showingMembers', {
-                shown: filteredMembers.length,
-                total: totalCount,
-              })}
+                  {t('pages:guildMembers.showingMembers', {
+                    shown: filteredMembers.length,
+                    total: totalCount,
+                  })}
                 </span>
                 <WarhammerResetFilters
                   disabled={!careerFilter && !rankFilter}
-                  onClick={() => updateMemberSearch({
-                    career: null,
-                    guildRank: null,
-                    membersPage: null,
-                  })}
+                  onClick={() =>
+                    updateMemberSearch({
+                      career: null,
+                      guildRank: null,
+                      membersPage: null,
+                    })
+                  }
                 />
               </div>
             </div>
@@ -451,12 +481,18 @@ export const GuildMemberList = ({
               >
                 <thead>
                   <tr>
-                    <th aria-label={t('pages:guildMembers.class')} id="th-career">
+                    <th
+                      aria-label={t('pages:guildMembers.class')}
+                      id="th-career"
+                    >
                       {t('pages:guildMembers.class')}
                     </th>
                     {sortHeader('name', t('pages:guildMembers.name'))}
                     {sortHeader('level', t('pages:guildMembers.level'))}
-                    {sortHeader('renownRank', t('pages:guildMembers.renownRank'))}
+                    {sortHeader(
+                      'renownRank',
+                      t('pages:guildMembers.renownRank'),
+                    )}
                     {sortHeader('rank', t('pages:guildMembers.guildRank'))}
                   </tr>
                 </thead>
@@ -487,12 +523,18 @@ export const GuildMemberList = ({
               </table>
             </div>
 
-            <nav className="query-pagination-footer" aria-label={`${t('common:prevPage')} / ${t('common:nextPage')}`}>
+            <nav
+              className="query-pagination-footer"
+              aria-label={`${t('common:prevPage')} / ${t('common:nextPage')}`}
+            >
               <WarhammerSelect
                 id="guild-members-per-page"
                 label={t('common:itemsPerPage')}
                 value={String(perPage)}
-                options={pageSizes.map((size) => ({ value: String(size), label: String(size) }))}
+                options={pageSizes.map((size) => ({
+                  value: String(size),
+                  label: String(size),
+                }))}
                 layout="inline"
                 onChange={(value) => {
                   updateMemberSearch({
@@ -507,7 +549,9 @@ export const GuildMemberList = ({
                   type="button"
                   disabled={currentPage === 0}
                   onClick={() =>
-                    updateMemberSearch({ membersPage: Math.max(0, currentPage - 1) })
+                    updateMemberSearch({
+                      membersPage: Math.max(0, currentPage - 1),
+                    })
                   }
                 >
                   {t('common:prevPage')}
@@ -524,7 +568,9 @@ export const GuildMemberList = ({
                   className="button is-small"
                   type="button"
                   disabled={currentPage + 1 >= pageCount}
-                  onClick={() => updateMemberSearch({ membersPage: currentPage + 1 })}
+                  onClick={() =>
+                    updateMemberSearch({ membersPage: currentPage + 1 })
+                  }
                 >
                   {t('common:nextPage')}
                 </button>

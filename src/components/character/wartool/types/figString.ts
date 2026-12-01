@@ -4,7 +4,7 @@
  * WarEmu Dev API
  * OpenAPI spec version: v1
  */
-import type { FigStringType } from "./figStringType";
+import type { FigStringType } from './figStringType';
 
 export type FigString = {
   /** Row index in the figleaf string table (Strings1); the SourceIndex fields of other figleaf records point here */

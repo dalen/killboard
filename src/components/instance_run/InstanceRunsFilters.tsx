@@ -84,7 +84,8 @@ const getPresetDateRange = (
 const getValidDate = (value: string | null): string => {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
   const date = new Date(`${value}T00:00:00.000Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  return !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
     ? value
     : '';
 };
@@ -348,17 +349,17 @@ export const InstanceRunsFilters = ({
   const instance =
     getInstanceRunFamily(requestedInstance)?.key ?? requestedInstance;
   const period = getSelectedPeriod(draft);
-  const range = period === 'custom'
-    ? {
-        from: getValidDate(draft.get('from')),
-        through: getValidDate(draft.get('through')),
-      }
-    : getPresetDateRange(period);
+  const range =
+    period === 'custom'
+      ? {
+          from: getValidDate(draft.get('from')),
+          through: getValidDate(draft.get('through')),
+        }
+      : getPresetDateRange(period);
   const from = range.from;
   const through = range.through;
   const invalidCustomRange =
-    period === 'custom' &&
-    (!from || !through || from > through);
+    period === 'custom' && (!from || !through || from > through);
 
   return (
     <div className="card mb-5">
@@ -389,12 +390,22 @@ export const InstanceRunsFilters = ({
                     setDraft(next);
                   }}
                 >
-                  <option value="7d">{t('pages:instanceRuns.last7Days')}</option>
-                  <option value="30d">{t('pages:instanceRuns.last30Days')}</option>
-                  <option value="90d">{t('pages:instanceRuns.last90Days')}</option>
-                  <option value="6m">{t('pages:instanceRuns.last6Months')}</option>
+                  <option value="7d">
+                    {t('pages:instanceRuns.last7Days')}
+                  </option>
+                  <option value="30d">
+                    {t('pages:instanceRuns.last30Days')}
+                  </option>
+                  <option value="90d">
+                    {t('pages:instanceRuns.last90Days')}
+                  </option>
+                  <option value="6m">
+                    {t('pages:instanceRuns.last6Months')}
+                  </option>
                   <option value="1y">{t('pages:instanceRuns.lastYear')}</option>
-                  <option value="custom">{t('pages:instanceRuns.customDateRange')}</option>
+                  <option value="custom">
+                    {t('pages:instanceRuns.customDateRange')}
+                  </option>
                 </select>
               </div>
             </div>

@@ -5,16 +5,20 @@ Independent contribution: scripts/generate-gear-preview-catalogue.cjs, commit 41
 ## Use
 
 Node 18+ (native fetch and AbortSignal.timeout). Start with:
+
 ```sh
 node scripts/generate-gear-preview-catalogue.cjs --self-test
 node scripts/generate-gear-preview-catalogue.cjs --input snapshot.json public/gear-preview/catalogues/v1/IRON_BREAKER.json
 ```
+
 Snapshot envelope: `{career, source, sourceRevision, generatedAt, complete:true, armor:[], weapons:[], clientArmourIndexRevision, indexedArmourCandidateIds, indexedArmourCandidateRows, indexedArmourMissingCandidateIds, indexedArmourRelatedMemberIds, indexedArmourRelatedMemberRows, indexedArmourMissingMemberIds}`. Base arrays contain lightweight GearSetCatalogItem rows with complete source pagination. Companion client-index rows preserve the legacy armour-set options and full memberships, including non-armour members, without confusing a visual signature with an item identity. The compiler validates source revisions, career/slot restrictions, exact completeness manifests, duplicate conflicts, set consistency and source metadata. Existing runtime compatibility guards remain authoritative. Fixture data is not a game catalogue.
 
 If a maintainer has approved a one-career public API export and local source is unavailable:
+
 ```sh
 node scripts/generate-gear-preview-catalogue.cjs --fetch-one-career IRON_BREAKER RELEASE_REVISION public/gear-preview/catalogues/v1/IRON_BREAKER.json --approved-api-export
 ```
+
 This deliberately requires an explicit approval flag, requests one career at a time, at most 100 pages per stream, at least one second between requests, 30-second request timeout, no retries, no automated multi-career crawl. Do not run it on production without appropriate maintainer approval. It refuses partial streams, repeated cursors, GraphQL errors and conflicting rows. Output is written only after both streams complete; existing files are not overwritten. Use a new output path for updates. SHA-256, byte count and row counts are printed. Prefer existing complete exports to duplicate network scans.
 
 ## Integration contract

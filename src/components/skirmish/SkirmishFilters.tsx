@@ -147,7 +147,9 @@ export const SkirmishFilters = (): ReactElement => {
   }));
   const minKillOptions = MIN_KILLS.map((value) => ({
     value,
-    label: t(`skirmishFilters.${value === 'all' ? 'killsAll' : `kills${value}`}`),
+    label: t(
+      `skirmishFilters.${value === 'all' ? 'killsAll' : `kills${value}`}`,
+    ),
   }));
 
   const updateFilter = (

@@ -232,225 +232,225 @@ export const Instances = (): ReactElement => {
         headingLevel="h1"
         className="instance-list-filter-panel mb-4"
       >
-          <div className="columns is-vcentered is-variable is-5">
-            <div className="column is-4">
-              <p className="has-text-grey-light">
-                {t('pages:instances.description')}
-              </p>
-            </div>
-            <div className="column is-8">
-              <div className="field mb-0">
-                <label className="label" htmlFor="instances-search">
-                  {t('pages:instances.search')}
-                </label>
-                <form
-                  className="instance-list-search-actions"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    const nextSearch = new URLSearchParams(search);
-                    if (draftName.trim()) {
-                      nextSearch.set('name', draftName.trim());
-                    } else {
-                      nextSearch.delete('name');
-                    }
-                    setSearch(nextSearch);
-                  }}
+        <div className="columns is-vcentered is-variable is-5">
+          <div className="column is-4">
+            <p className="has-text-grey-light">
+              {t('pages:instances.description')}
+            </p>
+          </div>
+          <div className="column is-8">
+            <div className="field mb-0">
+              <label className="label" htmlFor="instances-search">
+                {t('pages:instances.search')}
+              </label>
+              <form
+                className="instance-list-search-actions"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  const nextSearch = new URLSearchParams(search);
+                  if (draftName.trim()) {
+                    nextSearch.set('name', draftName.trim());
+                  } else {
+                    nextSearch.delete('name');
+                  }
+                  setSearch(nextSearch);
+                }}
+              >
+                <input
+                  className="input"
+                  id="instances-search"
+                  type="search"
+                  placeholder={t('components:searchBox.placeholder')}
+                  value={draftName}
+                  onChange={(event) => setDraftName(event.target.value)}
+                />
+                <Link
+                  to="/instance-runs"
+                  className="instance-list-action-link instance-list-runs-link"
                 >
-                  <input
-                    className="input"
-                    id="instances-search"
-                    type="search"
-                    placeholder={t('components:searchBox.placeholder')}
-                    value={draftName}
-                    onChange={(event) => setDraftName(event.target.value)}
-                  />
-                  <Link
-                    to="/instance-runs"
-                    className="instance-list-action-link instance-list-runs-link"
-                  >
-                    {t('pages:instanceRuns.title')}
-                  </Link>
-                  <WarhammerResetFilters
-                    disabled={!filtersChanged}
-                    onClick={resetFilters}
-                  />
-                </form>
-              </div>
+                  {t('pages:instanceRuns.title')}
+                </Link>
+                <WarhammerResetFilters
+                  disabled={!filtersChanged}
+                  onClick={resetFilters}
+                />
+              </form>
             </div>
           </div>
+        </div>
       </WarhammerPanel>
 
       <WarhammerPanel className="instance-list-results-panel">
-      <div className="table-container">
-        <table
-          className={clsx(
-            'table',
-            'instance-list-table',
-            'is-striped',
-            'is-hoverable',
-            isMobile ? 'is-narrow' : 'is-fullwidth',
-          )}
-        >
-          <thead>
-            <tr>
-              <th>{t('pages:instances.name')}</th>
-              <th>{t('pages:instances.zone')}</th>
-              <th>{t('pages:instances.encounters')}</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {displayGroups.flatMap((group) => {
-              const expanded = expandedGroups.has(group.key);
-              const familyIds = group.entries.map((entry) => entry.id);
-              const encounterCount = new Set(
-                group.entries.flatMap((entry) =>
-                  (entry.encounters ?? [])
-                    .map((encounter) => encounter?.id)
-                    .filter((id): id is string => Boolean(id)),
-                ),
-              ).size;
-              const zones = [
-                ...new Set(
-                  group.entries
-                    .map((entry) => entry.zone?.name)
-                    .filter((name): name is string => Boolean(name)),
-                ),
-              ];
+        <div className="table-container">
+          <table
+            className={clsx(
+              'table',
+              'instance-list-table',
+              'is-striped',
+              'is-hoverable',
+              isMobile ? 'is-narrow' : 'is-fullwidth',
+            )}
+          >
+            <thead>
+              <tr>
+                <th>{t('pages:instances.name')}</th>
+                <th>{t('pages:instances.zone')}</th>
+                <th>{t('pages:instances.encounters')}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {displayGroups.flatMap((group) => {
+                const expanded = expandedGroups.has(group.key);
+                const familyIds = group.entries.map((entry) => entry.id);
+                const encounterCount = new Set(
+                  group.entries.flatMap((entry) =>
+                    (entry.encounters ?? [])
+                      .map((encounter) => encounter?.id)
+                      .filter((id): id is string => Boolean(id)),
+                  ),
+                ).size;
+                const zones = [
+                  ...new Set(
+                    group.entries
+                      .map((entry) => entry.zone?.name)
+                      .filter((name): name is string => Boolean(name)),
+                  ),
+                ];
 
-              if (!group.family) {
-                const instance = group.entries[0];
+                if (!group.family) {
+                  const instance = group.entries[0];
+                  return [
+                    <tr key={group.key}>
+                      <td>
+                        <Link to={`/instance/${instance.id}`}>
+                          {INSTANCE_DISPLAY_NAMES[instance.id] ?? instance.name}
+                        </Link>
+                      </td>
+                      <td>{instance.zone?.name || '—'}</td>
+                      <td>{instance.encounters?.length || 0}</td>
+                      <td>
+                        <div className="instance-list-actions">
+                          <Link
+                            to={`/instance-runs?instance=${instance.id}`}
+                            className="instance-list-action-link"
+                          >
+                            {t('pages:instances.runs')}
+                          </Link>
+                          <Link
+                            to={`/instance-statistics/${instance.id}`}
+                            className="instance-list-action-link"
+                          >
+                            {t('pages:instances.statistics')}
+                          </Link>
+                        </div>
+                      </td>
+                    </tr>,
+                  ];
+                }
+
+                const runFamily = getInstanceRunFamily(familyIds[0]);
+
                 return [
                   <tr key={group.key}>
                     <td>
-                      <Link to={`/instance/${instance.id}`}>
-                        {INSTANCE_DISPLAY_NAMES[instance.id] ?? instance.name}
-                      </Link>
+                      <strong>{group.name}</strong>
                     </td>
-                    <td>{instance.zone?.name || '—'}</td>
-                    <td>{instance.encounters?.length || 0}</td>
+                    <td>
+                      {zones.length === 1
+                        ? zones[0]
+                        : t('pages:instances.sectionCount', {
+                            count: group.entries.length,
+                          })}
+                    </td>
+                    <td>{encounterCount}</td>
                     <td>
                       <div className="instance-list-actions">
-                        <Link
-                          to={`/instance-runs?instance=${instance.id}`}
-                          className="instance-list-action-link"
+                        {runFamily && (
+                          <Link
+                            to={`/instance-runs?instance=${runFamily.key}`}
+                            className="instance-list-action-link"
+                          >
+                            {t('pages:instances.runs')}
+                          </Link>
+                        )}
+                        <button
+                          type="button"
+                          className="instance-list-sections-toggle"
+                          aria-expanded={expanded}
+                          onClick={() => {
+                            setExpandedGroups((current) => {
+                              const next = new Set(current);
+                              if (next.has(group.key)) next.delete(group.key);
+                              else next.add(group.key);
+                              return next;
+                            });
+                          }}
                         >
-                          {t('pages:instances.runs')}
-                        </Link>
-                        <Link
-                          to={`/instance-statistics/${instance.id}`}
-                          className="instance-list-action-link"
-                        >
-                          {t('pages:instances.statistics')}
-                        </Link>
+                          {expanded
+                            ? t('pages:instances.hideSections')
+                            : t('pages:instances.sections', {
+                                count: group.entries.length,
+                              })}
+                          <span aria-hidden="true" className="ml-1">
+                            {expanded ? '⌃' : '⌄'}
+                          </span>
+                        </button>
                       </div>
                     </td>
                   </tr>,
-                ];
-              }
-
-              const runFamily = getInstanceRunFamily(familyIds[0]);
-
-              return [
-                <tr key={group.key}>
-                  <td>
-                    <strong>{group.name}</strong>
-                  </td>
-                  <td>
-                    {zones.length === 1
-                      ? zones[0]
-                      : t('pages:instances.sectionCount', {
-                          count: group.entries.length,
-                        })}
-                  </td>
-                  <td>{encounterCount}</td>
-                  <td>
-                    <div className="instance-list-actions">
-                      {runFamily && (
-                        <Link
-                          to={`/instance-runs?instance=${runFamily.key}`}
-                          className="instance-list-action-link"
+                  ...(expanded
+                    ? [
+                        ...group.entries.map((instance) => (
+                          <tr key={`${group.key}-${instance.id}`}>
+                            <td className="pl-5">
+                              <Link to={`/instance/${instance.id}`}>
+                                {instance.name}
+                              </Link>
+                            </td>
+                            <td>{instance.zone?.name || '—'}</td>
+                            <td>{instance.encounters?.length || 0}</td>
+                            <td>
+                              <div className="instance-list-actions">
+                                <Link
+                                  to={`/instance-runs?instance=${instance.id}`}
+                                  className="instance-list-action-link"
+                                >
+                                  {t('pages:instances.runs')}
+                                </Link>
+                                <Link
+                                  to={`/instance-statistics/${instance.id}`}
+                                  className="instance-list-action-link"
+                                >
+                                  {t('pages:instances.statistics')}
+                                </Link>
+                              </div>
+                            </td>
+                          </tr>
+                        )),
+                        <tr
+                          key={`${group.key}-section-end`}
+                          className="instance-list-section-end-divider"
+                          aria-hidden="true"
                         >
-                          {t('pages:instances.runs')}
-                        </Link>
-                      )}
-                      <button
-                        type="button"
-                        className="instance-list-sections-toggle"
-                        aria-expanded={expanded}
-                        onClick={() => {
-                          setExpandedGroups((current) => {
-                            const next = new Set(current);
-                            if (next.has(group.key)) next.delete(group.key);
-                            else next.add(group.key);
-                            return next;
-                          });
-                        }}
-                      >
-                        {expanded
-                          ? t('pages:instances.hideSections')
-                          : t('pages:instances.sections', {
-                              count: group.entries.length,
-                            })}
-                        <span aria-hidden="true" className="ml-1">
-                          {expanded ? '⌃' : '⌄'}
-                        </span>
-                      </button>
-                    </div>
-                  </td>
-                </tr>,
-                ...(expanded
-                  ? [
-                      ...group.entries.map((instance) => (
-                        <tr key={`${group.key}-${instance.id}`}>
-                        <td className="pl-5">
-                          <Link to={`/instance/${instance.id}`}>
-                            {instance.name}
-                          </Link>
-                        </td>
-                        <td>{instance.zone?.name || '—'}</td>
-                        <td>{instance.encounters?.length || 0}</td>
-                        <td>
-                          <div className="instance-list-actions">
-                            <Link
-                              to={`/instance-runs?instance=${instance.id}`}
-                              className="instance-list-action-link"
-                            >
-                              {t('pages:instances.runs')}
-                            </Link>
-                            <Link
-                              to={`/instance-statistics/${instance.id}`}
-                              className="instance-list-action-link"
-                            >
-                              {t('pages:instances.statistics')}
-                            </Link>
-                          </div>
-                        </td>
-                        </tr>
-                      )),
-                      <tr
-                        key={`${group.key}-section-end`}
-                        className="instance-list-section-end-divider"
-                        aria-hidden="true"
-                      >
-                        <td colSpan={4}>
-                          <span />
-                        </td>
-                      </tr>,
-                    ]
-                  : []),
-              ];
-            })}
-          </tbody>
-        </table>
-      </div>
-      <QueryPagination
-        layout="footer"
-        pageInfo={pageInfo}
-        perPage={perPage}
-        onPerPageChange={setPerPage}
-        refetch={refetch}
-      />
+                          <td colSpan={4}>
+                            <span />
+                          </td>
+                        </tr>,
+                      ]
+                    : []),
+                ];
+              })}
+            </tbody>
+          </table>
+        </div>
+        <QueryPagination
+          layout="footer"
+          pageInfo={pageInfo}
+          perPage={perPage}
+          onPerPageChange={setPerPage}
+          refetch={refetch}
+        />
       </WarhammerPanel>
     </div>
   );

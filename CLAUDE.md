@@ -11,10 +11,12 @@ A killboard / statistics frontend for the Return of Reckoning (Warhammer Online 
 - `npm start` — Vite dev server on http://localhost:3000
 - `npm run build` — production build to `./build`
 - `npm run lint` / `npm run lint:fix` — oxlint with `--type-aware` over `src`
+- `npm run format` / `npm run format:check` — oxfmt (config in `.oxfmtrc.json`; Prettier is no longer used). CI runs `format:check` as its own step, separate from `npm test`. `.git-blame-ignore-revs` lists the bulk reformat commit.
 - `npm test` — full verification: `tsc -p .` (typecheck), then `vitest run` (unit tests), then `vite build`, then `oxlint --type-aware src`. CI runs this.
 - `npm run test:unit` — Vitest in watch mode. `npx vitest run src/utils.test.ts` runs one file.
 
 Tests use Vitest (configured in the `test` block of `vite.config.ts`, jsdom environment) with Testing Library. Put them next to the code as `*.test.ts(x)`. `src/setupTests.ts` registers the jest-dom matchers, cleans up after each test and loads the i18n config, so components using `useTranslation()` render real English strings. Import `describe`/`it`/`expect` from `vitest` explicitly (no globals). Components that run queries need an Apollo `MockedProvider` from `@apollo/client/testing/react`.
+
 - `npm run codegen` — regenerate `src/__generated__/` from the live remote schema. Run this after editing any `gql` template in `src/**/*.{ts,tsx}`. `npm run codegen-watch` watches.
 
 Path alias: `@/*` → `src/*` (see `tsconfig.json` and `vite.config.ts` `tsconfigPaths`).

@@ -66,7 +66,6 @@ To remove the complete preview from the currently deployed tree, revert the upda
 
 If access must be removed before a full selective rollback is ready, make a dedicated emergency commit that removes only the `/character/:id/gear-preview` route registration from `src/App.tsx` (the route is unlisted, so no navigation removal is needed). Keep renderer source, data, dependencies, all shared components and all shared UI assets intact. Build and verify the affected character route resolves to the normal not-found behavior, then deploy that isolated access-disable change. Record the emergency commit and later remove it only as part of an approved selective cleanup. This document does not authorize disabling the currently approved preview.
 
-
 ## Initial preview asset manifest
 
 The following public files were added by the initial preview commit. This inventory helps classify preview data versus reusable UI art during rollback. Do not delete the UI directory wholesale; retain the separately enumerated baseline/shared files above and any newly referenced files outside the preview.

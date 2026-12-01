@@ -48,7 +48,9 @@ export const GuildInfo = ({
   const { t } = useTranslation(['components']);
 
   return (
-    <section className={`guild-profile-card warhammer-identity-frame is-${guild.realm === Realm.Order ? 'order' : 'destruction'}`}>
+    <section
+      className={`guild-profile-card warhammer-identity-frame is-${guild.realm === Realm.Order ? 'order' : 'destruction'}`}
+    >
       <GuildHeraldry size="64" heraldry={guild.heraldry} realm={guild.realm} />
       <div className="guild-profile-main">
         <h1 className="guild-profile-name">{guild.name}</h1>
@@ -63,7 +65,9 @@ export const GuildInfo = ({
             {t('components:guildInfo.guildLevel', { level: guild.level })}
           </span>
           <span className="guild-profile-fact">
-            {t('components:guildInfo.memberCount', { count: guild.members?.totalCount ?? 0 })}
+            {t('components:guildInfo.memberCount', {
+              count: guild.members?.totalCount ?? 0,
+            })}
           </span>
         </div>
       </div>

@@ -66,8 +66,10 @@ export const Events = (): ReactElement => {
       if (!start) {
         return [];
       }
-      const active = end != null && start.getTime() <= now && end.getTime() > now;
-      const upcoming = start.getTime() > now && (end == null || end.getTime() > now);
+      const active =
+        end != null && start.getTime() <= now && end.getTime() > now;
+      const upcoming =
+        start.getTime() > now && (end == null || end.getTime() > now);
       if (!active && !upcoming) {
         return [];
       }
@@ -83,7 +85,9 @@ export const Events = (): ReactElement => {
       </p>
     );
   } else if (loading) {
-    scheduleContent = <progress className="progress" aria-label={t('common:loading')} />;
+    scheduleContent = (
+      <progress className="progress" aria-label={t('common:loading')} />
+    );
   } else if (schedule.length === 0) {
     scheduleContent = (
       <p className="event-calendar-empty">
@@ -104,12 +108,19 @@ export const Events = (): ReactElement => {
           const endServer = end ? formatKillTime(end, 'altdorf', 'full') : null;
           return (
             <li key={`${eventType}-${event.name}-${event.startTime}`}>
-              <article className="event-calendar-row" aria-label={`${type}: ${event.name}`}>
+              <article
+                className="event-calendar-row"
+                aria-label={`${type}: ${event.name}`}
+              >
                 <div className="event-calendar-summary">
                   <div className="event-calendar-labels">
                     <span className="event-calendar-type">{type}</span>
-                    <span className={`event-calendar-status${active ? ' is-active' : ''}`}>
-                      {active ? t('pages:eventCalendar.active') : t('pages:eventCalendar.upcoming')}
+                    <span
+                      className={`event-calendar-status${active ? ' is-active' : ''}`}
+                    >
+                      {active
+                        ? t('pages:eventCalendar.active')
+                        : t('pages:eventCalendar.upcoming')}
                     </span>
                   </div>
                   <h2>{event.name}</h2>
@@ -119,8 +130,12 @@ export const Events = (): ReactElement => {
                     <dt>{t('pages:eventCalendar.starts')}</dt>
                     <dd>
                       <time dateTime={event.startTime}>
-                        <span>{t('pages:eventCalendar.localTime')}: {startLocal}</span>
-                        <span>{t('pages:eventCalendar.serverTime')}: {startServer}</span>
+                        <span>
+                          {t('pages:eventCalendar.localTime')}: {startLocal}
+                        </span>
+                        <span>
+                          {t('pages:eventCalendar.serverTime')}: {startServer}
+                        </span>
                       </time>
                     </dd>
                   </div>
@@ -129,8 +144,12 @@ export const Events = (): ReactElement => {
                       <dt>{t('pages:eventCalendar.ends')}</dt>
                       <dd>
                         <time dateTime={event.endTime}>
-                          <span>{t('pages:eventCalendar.localTime')}: {endLocal}</span>
-                          <span>{t('pages:eventCalendar.serverTime')}: {endServer}</span>
+                          <span>
+                            {t('pages:eventCalendar.localTime')}: {endLocal}
+                          </span>
+                          <span>
+                            {t('pages:eventCalendar.serverTime')}: {endServer}
+                          </span>
                         </time>
                       </dd>
                     </div>
@@ -148,7 +167,9 @@ export const Events = (): ReactElement => {
     <main className="container is-max-widescreen mt-2 event-calendar-page">
       <nav className="breadcrumb" aria-label={t('common:breadcrumbs')}>
         <ul>
-          <li><Link to="/">{t('common:home')}</Link></li>
+          <li>
+            <Link to="/">{t('common:home')}</Link>
+          </li>
           <li className="is-active" aria-current="page">
             <Link to="/events">{t('pages:eventCalendar.title')}</Link>
           </li>
@@ -162,7 +183,10 @@ export const Events = (): ReactElement => {
         <p>{t('pages:eventCalendar.description')}</p>
       </header>
 
-      <section className="warhammer-window-panel event-calendar-panel" aria-label={t('pages:eventCalendar.title')}>
+      <section
+        className="warhammer-window-panel event-calendar-panel"
+        aria-label={t('pages:eventCalendar.title')}
+      >
         {!error && (
           <p className="event-calendar-coverage" role="note">
             {loading

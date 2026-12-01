@@ -77,8 +77,7 @@ export const InstanceRecentLeaderboard = ({
         encounter,
         scoreboardEntries,
       } = encounterRun;
-      const durationMs =
-        new Date(end).getTime() - new Date(start).getTime();
+      const durationMs = new Date(end).getTime() - new Date(start).getTime();
       if (completed && encounter && durationMs > 0) {
         const previous = records.get(encounterId);
         if (!previous || durationMs < previous.durationMs) {

@@ -35,14 +35,14 @@ export const QueryPagination = ({
   showPageSize?: boolean;
   className?: string;
   layout?: 'legacy' | 'footer';
-  refetch: (
-    variables?: Partial<OperationVariables>,
-  ) => Promise<unknown>;
+  refetch: (variables?: Partial<OperationVariables>) => Promise<unknown>;
 }): ReactNode => {
   const { t } = useTranslation(['common']);
   const resolvedClassName =
     className ??
-    (layout === 'legacy' ? 'field is-grouped is-align-items-center is-pulled-right' : '');
+    (layout === 'legacy'
+      ? 'field is-grouped is-align-items-center is-pulled-right'
+      : '');
   const controlId = useId();
   const paginationContext = new URLSearchParams(window.location.search);
   Array.from(paginationContext.keys())
@@ -82,7 +82,9 @@ export const QueryPagination = ({
 
     return (
       <div className={resolvedClassName}>
-        <label className="label is-small mb-0">{t('common:itemsPerPage')}</label>
+        <label className="label is-small mb-0">
+          {t('common:itemsPerPage')}
+        </label>
         <div className="control">
           <div className="select is-small">
             <select
@@ -138,19 +140,25 @@ export const QueryPagination = ({
             }}
           >
             {t('common:nextPage')}
-            <i className="fas fa-circle-chevron-right ml-1" aria-hidden="true" />
+            <i
+              className="fas fa-circle-chevron-right ml-1"
+              aria-hidden="true"
+            />
           </button>
         )}
       </div>
     );
   }
 
-  const safePerPage = FOOTER_PAGE_SIZES.includes(perPage as (typeof FOOTER_PAGE_SIZES)[number])
+  const safePerPage = FOOTER_PAGE_SIZES.includes(
+    perPage as (typeof FOOTER_PAGE_SIZES)[number],
+  )
     ? perPage
     : 25;
-  const totalPages = totalCount == null
-    ? undefined
-    : Math.max(1, Math.ceil(totalCount / safePerPage));
+  const totalPages =
+    totalCount == null
+      ? undefined
+      : Math.max(1, Math.ceil(totalCount / safePerPage));
 
   const footer = (
     <nav

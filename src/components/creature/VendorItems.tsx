@@ -99,9 +99,7 @@ export const VendorItems = ({
     Number.isSafeInteger(requestedPageStart) && requestedPageStart > 0
       ? requestedPageStart
       : 0;
-  const careerFilter = Object.values(Career).includes(
-    requestedCareer as Career,
-  )
+  const careerFilter = Object.values(Career).includes(requestedCareer as Career)
     ? requestedCareer
     : '';
   const [recoveredPage, setRecoveredPage] = useState<{

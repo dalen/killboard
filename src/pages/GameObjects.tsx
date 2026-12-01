@@ -54,12 +54,16 @@ const GAME_OBJECTS = gql`
   }
 `;
 
-const getGameObjectFilter = (search: URLSearchParams): GameObjectProtoFilterInput => {
+const getGameObjectFilter = (
+  search: URLSearchParams,
+): GameObjectProtoFilterInput => {
   const name = search.get('query')?.trim();
   return name ? { name: { contains: name } } : {};
 };
 
-const getGameObjectOrder = (search: URLSearchParams): GameObjectProtoSortInput[] => {
+const getGameObjectOrder = (
+  search: URLSearchParams,
+): GameObjectProtoSortInput[] => {
   const descending = search.get('direction') === 'desc';
   return [
     { name: descending ? SortEnumType.Desc : SortEnumType.Asc },
@@ -111,7 +115,9 @@ export const GameObjects = (): ReactElement => {
   };
   const resetFilters = () => {
     const next = new URLSearchParams(search);
-    ['query', 'direction', 'after', 'before'].forEach((key) => next.delete(key));
+    ['query', 'direction', 'after', 'before'].forEach((key) =>
+      next.delete(key),
+    );
     setDraftSearch(new URLSearchParams(next));
     setSearch(next);
     void refetch({
@@ -211,7 +217,9 @@ export const GameObjects = (): ReactElement => {
                   </span>
                 </button>
               </th>
-              <th className="is-hidden-mobile">{t('pages:gameObjects.model')}</th>
+              <th className="is-hidden-mobile">
+                {t('pages:gameObjects.model')}
+              </th>
               <th>{t('pages:gameObjects.locations')}</th>
             </tr>
           </thead>

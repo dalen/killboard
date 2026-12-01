@@ -55,9 +55,13 @@ export const KillsList = ({
   paginationClassName?: string;
   preserveQueryTime?: boolean;
 }): React.ReactElement | null => {
-  const [localPerPage, setLocalPerPage] = React.useState(perPage >= 50 ? 50 : 25);
+  const [localPerPage, setLocalPerPage] = React.useState(
+    perPage >= 50 ? 50 : 25,
+  );
   const currentPerPage = onPerPageChange
-    ? (perPage >= 50 ? 50 : 25)
+    ? perPage >= 50
+      ? 50
+      : 25
     : localPerPage;
   const { t } = useTranslation(['common', 'components']);
   const [search] = useSearchParams();

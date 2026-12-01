@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  getActivityChartPoints,
-  isDailyPeakRange,
-} from './killActivityData';
+import { getActivityChartPoints, isDailyPeakRange } from './killActivityData';
 
 type Point = {
   hour: string;
@@ -21,9 +18,9 @@ describe('Kill Activity chart aggregation', () => {
       { hour: '2026-11-29T11:00:00.000Z', order: 1, destruction: 2, total: 4 },
     ];
 
-    expect(getActivityChartPoints(points, false, (point) => point.hour)).toEqual(
-      points,
-    );
+    expect(
+      getActivityChartPoints(points, false, (point) => point.hour),
+    ).toEqual(points);
   });
 
   it('keeps the whole hourly point with the highest total for each display date', () => {
@@ -34,10 +31,8 @@ describe('Kill Activity chart aggregation', () => {
       { hour: '2026-11-30T11:00:00.000Z', order: 1, destruction: 1, total: 3 },
     ];
 
-    const peaks = getActivityChartPoints(
-      points,
-      true,
-      (point) => point.hour.slice(0, 10),
+    const peaks = getActivityChartPoints(points, true, (point) =>
+      point.hour.slice(0, 10),
     );
 
     expect(peaks).toEqual([points[1], points[2]]);

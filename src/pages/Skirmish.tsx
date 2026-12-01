@@ -167,75 +167,114 @@ export const Skirmish = ({
             className="skirmish-summary-panel"
             style={{ height: '100%' }}
           >
-              <p className="is-size-5">
-                <strong>
-                  {skirmish.instance == null ? (
-                    <ZoneLink
-                      id={skirmish.primaryZone?.id}
-                      name={skirmish.primaryZone?.name}
+            <p className="is-size-5">
+              <strong>
+                {skirmish.instance == null ? (
+                  <ZoneLink
+                    id={skirmish.primaryZone?.id}
+                    name={skirmish.primaryZone?.name}
+                  />
+                ) : (
+                  <Link to={`/scenario/${skirmish.instance.id}`}>
+                    {skirmish.instance.scenario.name}
+                  </Link>
+                )}
+              </strong>
+            </p>
+            <div className="is-flex is-justify-content-space-between">
+              <div>
+                <strong>{t('pages:skirmishPage.startTime')}</strong>
+              </div>
+              <div>
+                {formatISO(startDate, { representation: 'date' })}{' '}
+                {format(startDate, 'HH:mm')}
+              </div>
+            </div>
+            <div className="is-flex is-justify-content-space-between">
+              <div>
+                <strong>{t('pages:skirmishPage.duration')}</strong>
+              </div>
+              <div>{duration}</div>
+            </div>
+            <div className="is-flex is-justify-content-space-between">
+              <div>
+                <strong>{t('pages:skirmishPage.totalPlayers')}</strong>
+              </div>
+              <div>
+                {skirmish.numberOfPlayers}
+                <span className="has-text-grey">
+                  {' '}
+                  (
+                  <span className="text-color-order">
+                    {skirmish.numberOfPlayersOrder}
+                  </span>{' '}
+                  /{' '}
+                  <span className="text-color-destruction">
+                    {skirmish.numberOfPlayersDestruction}
+                  </span>
+                  )
+                </span>
+              </div>
+            </div>
+            <div className="is-flex is-justify-content-space-between">
+              <div>
+                <strong>{t('pages:skirmishPage.totalKills')}</strong>
+              </div>
+              <div>
+                {skirmish.numberOfKills}{' '}
+                <span className="has-text-grey">
+                  {' '}
+                  (
+                  <span className="text-color-order">
+                    {skirmish.numberOfKillsOrder}
+                  </span>{' '}
+                  /{' '}
+                  <span className="text-color-destruction">
+                    {skirmish.numberOfKillsDestruction}
+                  </span>
+                  )
+                </span>
+              </div>
+            </div>
+          </WarhammerPanel>
+        </div>
+        <div className="column" style={{ height: '200px' }}>
+          <WarhammerPanel
+            as="section"
+            className="skirmish-summary-panel"
+            style={{ height: '100%' }}
+          >
+            <p className="is-size-5">
+              <strong>Most Players</strong>
+            </p>
+            {skirmish.topGuildsByPlayers.map((topGuild) => (
+              <div
+                key={topGuild.guild.id}
+                className="is-flex is-justify-content-space-between mb-1"
+              >
+                <span className="icon-text">
+                  <span className="icon">
+                    <GuildHeraldry
+                      size="24"
+                      heraldry={topGuild.guild.heraldry}
+                      realm={topGuild.guild.realm}
                     />
-                  ) : (
-                    <Link to={`/scenario/${skirmish.instance.id}`}>
-                      {skirmish.instance.scenario.name}
-                    </Link>
-                  )}
-                </strong>
-              </p>
-              <div className="is-flex is-justify-content-space-between">
-                <div>
-                  <strong>{t('pages:skirmishPage.startTime')}</strong>
-                </div>
-                <div>
-                  {formatISO(startDate, { representation: 'date' })}{' '}
-                  {format(startDate, 'HH:mm')}
-                </div>
-              </div>
-              <div className="is-flex is-justify-content-space-between">
-                <div>
-                  <strong>{t('pages:skirmishPage.duration')}</strong>
-                </div>
-                <div>{duration}</div>
-              </div>
-              <div className="is-flex is-justify-content-space-between">
-                <div>
-                  <strong>{t('pages:skirmishPage.totalPlayers')}</strong>
-                </div>
-                <div>
-                  {skirmish.numberOfPlayers}
-                  <span className="has-text-grey">
-                    {' '}
-                    (
-                    <span className="text-color-order">
-                      {skirmish.numberOfPlayersOrder}
-                    </span>{' '}
-                    /{' '}
-                    <span className="text-color-destruction">
-                      {skirmish.numberOfPlayersDestruction}
-                    </span>
-                    )
                   </span>
+                  <Link to={`/guild/${topGuild.guild.id}`}>
+                    {topGuild.guild.name}
+                  </Link>
+                </span>
+                <div
+                  className={
+                    topGuild.guild.realm === Realm.Destruction
+                      ? 'text-color-destruction'
+                      : 'text-color-order'
+                  }
+                >
+                  {topGuild.count}
                 </div>
               </div>
-              <div className="is-flex is-justify-content-space-between">
-                <div>
-                  <strong>{t('pages:skirmishPage.totalKills')}</strong>
-                </div>
-                <div>
-                  {skirmish.numberOfKills}{' '}
-                  <span className="has-text-grey">
-                    {' '}
-                    (
-                    <span className="text-color-order">
-                      {skirmish.numberOfKillsOrder}
-                    </span>{' '}
-                    /{' '}
-                    <span className="text-color-destruction">
-                      {skirmish.numberOfKillsDestruction}
-                    </span>
-                    )
-                  </span>
-                </div>
-              </div>
+            ))}
           </WarhammerPanel>
         </div>
         <div className="column" style={{ height: '200px' }}>
@@ -244,76 +283,37 @@ export const Skirmish = ({
             className="skirmish-summary-panel"
             style={{ height: '100%' }}
           >
-              <p className="is-size-5">
-                <strong>Most Players</strong>
-              </p>
-              {skirmish.topGuildsByPlayers.map((topGuild) => (
-                <div
-                  key={topGuild.guild.id}
-                  className="is-flex is-justify-content-space-between mb-1"
-                >
-                  <span className="icon-text">
-                    <span className="icon">
-                      <GuildHeraldry
-                        size="24"
-                        heraldry={topGuild.guild.heraldry}
-                        realm={topGuild.guild.realm}
-                      />
-                    </span>
-                    <Link to={`/guild/${topGuild.guild.id}`}>
-                      {topGuild.guild.name}
-                    </Link>
+            <p className="is-size-5">
+              <strong>Most Kills</strong>
+            </p>
+            {skirmish.topGuildsByKills.map((topGuild) => (
+              <div
+                key={topGuild.guild.id}
+                className="is-flex is-justify-content-space-between mb-1"
+              >
+                <span className="icon-text">
+                  <span className="icon">
+                    <GuildHeraldry
+                      size="24"
+                      realm={topGuild.guild.realm}
+                      heraldry={topGuild.guild.heraldry}
+                    />
                   </span>
-                  <div
-                    className={
-                      topGuild.guild.realm === Realm.Destruction
-                        ? 'text-color-destruction'
-                        : 'text-color-order'
-                    }
-                  >
-                    {topGuild.count}
-                  </div>
-                </div>
-              ))}
-          </WarhammerPanel>
-        </div>
-        <div className="column" style={{ height: '200px' }}>
-          <WarhammerPanel
-            as="section"
-            className="skirmish-summary-panel"
-            style={{ height: '100%' }}
-          >
-              <p className="is-size-5">
-                <strong>Most Kills</strong>
-              </p>
-              {skirmish.topGuildsByKills.map((topGuild) => (
+                  <Link to={`/guild/${topGuild.guild.id}`}>
+                    {topGuild.guild.name}
+                  </Link>
+                </span>
                 <div
-                  key={topGuild.guild.id}
-                  className="is-flex is-justify-content-space-between mb-1"
+                  className={
+                    topGuild.guild.realm === Realm.Destruction
+                      ? 'text-color-destruction'
+                      : 'text-color-order'
+                  }
                 >
-                  <span className="icon-text">
-                    <span className="icon">
-                      <GuildHeraldry
-                        size="24"
-                        realm={topGuild.guild.realm}
-                        heraldry={topGuild.guild.heraldry}
-                      />
-                    </span>
-                    <Link to={`/guild/${topGuild.guild.id}`}>
-                      {topGuild.guild.name}
-                    </Link>
-                  </span>
-                  <div
-                    className={
-                      topGuild.guild.realm === Realm.Destruction
-                        ? 'text-color-destruction'
-                        : 'text-color-order'
-                    }
-                  >
-                    {topGuild.count}
-                  </div>
+                  {topGuild.count}
                 </div>
-              ))}
+              </div>
+            ))}
           </WarhammerPanel>
         </div>
       </div>

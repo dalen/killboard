@@ -74,6 +74,7 @@ Sixteen API requests are published in `dalen/killboard` (#1099 and #1101–#1115
 
 Keep automated tests, desktop/tablet/phone browser verification, ordinary production verification, screenshot provenance and release documentation as permanent standards. Current release summary records PR #1117 production verification. DEV-01 and DEV-03 have been synchronized; refresh them only for material status changes.
 ```
+
 ## Verification and resume point
 
 - KC-046 **Expand bounded Guild head-to-head views** first shipped custom URL-backed dates in `a47b75d7dfe8a08ee51e1c1a5fbbca490b28329b` (run `46335196418`). A later production check exposed a regression: directional totals used custom bounds but kill rows received `time: {}`. Fixed in `e9895ce926257a70205d40ba24cf3599f687998f` (Build and Deploy `46353730736`). Local and cache-disabled production checks now confirm both queries use gte 2026-11-20T05:00:00.000Z and exclusive lt 2026-11-28T05:00:00.000Z; production shows 25 in-range rows and counts 483/332 (difference 151). Desktop/tablet/phone at 1440/768/390px had no overflow, page errors or failed requests. At this verification Guild Feud was reached from Guild Overview → Rival Watch → Compare head-to-head and was not in main navigation. The user-verified findability gap is tracked as KC-078 below. Reset Filters restores Last 30 days. Screenshots: `%TEMP%\kc046-guild-feud-desktop-custom.png`, `kc046-guild-feud-tablet-custom.png`, `kc046-guild-feud-phone-custom.png`, `kc046-guild-feud-production-desktop.png`, `kc046-guild-feud-production-phone.png`.
@@ -127,13 +128,11 @@ Three DEV-02 Vite servers tied to inactive recovery copies were verified and sto
 - Dashboard verification completed once against the live public state and prior rendered capture; the authoritative workload and progress are reflected. Result receipts for EXEC-00 issues #9 and #10 were submitted successfully. KC-026 browser evidence: desktop 1440×960 (25 default rows; Kingsmen filter returns one; reset immediately restores default URL/controls/results), tablet 768×1024 and phone 390×844 (no document overflow; phone table scrolls within its container); zero browser errors or failed requests. Screenshots are in `%TEMP%` as `kc026-guild-register-desktop.png`, `kc026-guild-register-768.png`, and `kc026-guild-register-390.png`.
 - Keep one project-owned browser session at a time, use the documented Playwright configuration, and close browser and temporary server in `finally`.
 
-
 ## KC-078/KC-079 release — 2026-11-30
 
 - **KC-078 Make Guild Feud easy to find and start:** local implementation provides a main-nav entry, Guilds-page shortcut and bounded two-guild search launcher. Selected Goblin Workers Union (#3936) and Kingsmen (#16) produce `/guild/3936/feud/16`. Local and production 1440/768/390 checks pass without page errors or overflow. Production live search generated the exact route. Deployed and verified in `023465b`; Build and Deploy `46358443451` passed.
 - **KC-079 Keep guild About details readable on comparison cards:** local expanded About regression check confirms `display:grid`, 42px emblem and ~299px name area at 390px. Local and production populated routes have no errors or overflow at 1440/768/390; production reports grid display with 56/56/42px emblems and 299px phone name area. Deployed and verified in `023465b`; Build and Deploy `46358443451` passed.
 - Preserve modified, unstaged `src/pages/RankedLeaderboard.tsx` as retired KC-028 recovery. Gear Preview and all unrelated worktrees remain untouched.
-
 
 ## KC-078 / KC-080 release — 2026-11-30
 

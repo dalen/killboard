@@ -1,5 +1,7 @@
 /** A figure starts with the first state (1) selected in each of its eight nibbles. */
-export const resolveFigureVariantMask = (requests: readonly number[]): number => {
+export const resolveFigureVariantMask = (
+  requests: readonly number[],
+): number => {
   let mask = 0x11111111;
   for (const requested of requests) {
     for (let group = 0; group < 8; group += 1) {
@@ -13,5 +15,8 @@ export const resolveFigureVariantMask = (requests: readonly number[]): number =>
 };
 
 /** A geometry/decal is eligible only when it contains every requested state bit. */
-export const figurePartAllowsVariants = (entryMask: number, requestedMask: number): boolean =>
-  (((entryMask >>> 0) & (requestedMask >>> 0)) >>> 0) === (requestedMask >>> 0);
+export const figurePartAllowsVariants = (
+  entryMask: number,
+  requestedMask: number,
+): boolean =>
+  ((entryMask >>> 0) & (requestedMask >>> 0)) >>> 0 === requestedMask >>> 0;

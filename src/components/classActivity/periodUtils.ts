@@ -73,10 +73,8 @@ export const availableYears = (currentYear: number): number[] => {
   return years;
 };
 
-const clampToCurrentMonth = (
-  candidate: string,
-  currentMonth: string,
-): string => (candidate > currentMonth ? currentMonth : candidate);
+const clampToCurrentMonth = (candidate: string, currentMonth: string): string =>
+  candidate > currentMonth ? currentMonth : candidate;
 
 export const buildMonthPeriod = (month: string): Period => ({
   granularity: 'month',
