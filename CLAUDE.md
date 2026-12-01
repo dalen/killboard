@@ -11,7 +11,7 @@ A killboard / statistics frontend for the Return of Reckoning (Warhammer Online 
 - `npm start` — Vite dev server on http://localhost:3000
 - `npm run build` — production build to `./build`
 - `npm run lint` / `npm run lint:fix` — oxlint with `--type-aware` over `src`
-- `npm run format` / `npm run format:check` — oxfmt (config in `.oxfmtrc.json`; Prettier is no longer used). Not yet part of `npm test`.
+- `npm run format` / `npm run format:check` — oxfmt (config in `.oxfmtrc.json`; Prettier is no longer used). CI runs `format:check` as its own step, separate from `npm test`. `.git-blame-ignore-revs` lists the bulk reformat commit.
 - `npm test` — full verification: `tsc -p .` (typecheck), then `vitest run` (unit tests), then `vite build`, then `oxlint --type-aware src`. CI runs this.
 - `npm run test:unit` — Vitest in watch mode. `npx vitest run src/utils.test.ts` runs one file.
 
