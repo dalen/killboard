@@ -78,8 +78,8 @@ const HUB_SERVICE_NPCS = gql`
 
 /**
  * A war journal entry's zone map, with markers for the entry's chapter hub or
- * warcamp and the NPCs there, its quest giver, and the public quests,
- * objectives and keeps in its activities. An entry with none of those on the
+ * warcamp and the NPCs there, its quest giver, the public quests, objectives
+ * and keeps in its activities, and the zone's landmarks. An entry with none of those on the
  * map (open RvR entries, say) shows the whole zone instead.
  */
 export const StorylineEntryMap = ({
@@ -142,8 +142,13 @@ export const StorylineEntryMap = ({
       ownHubs.flatMap((hub) => hubNpcs(hub, hubs, zoneNpcs).map((npc) => npc.key)),
     );
     const shownNpcs = zoneNpcs.filter((npc) => npc.questGiver || keys.has(npc.key));
+    // The zone's landmarks help place the entry's own points.
     return hasZonePoints(own) || shownNpcs.length > 0
-      ? { points: own, npcs: shownNpcs, isEntryOnly: true }
+      ? {
+          points: { ...own, landmarks: all.landmarks },
+          npcs: shownNpcs,
+          isEntryOnly: true,
+        }
       : { points: all, npcs: [], isEntryOnly: false };
   }, [zone, zoneId, entry, npcData, questGiver]);
 
