@@ -180,6 +180,7 @@ export const StorylineEntry = (): ReactElement => {
                   </h2>
                   <StorylineEntryMap
                     zoneId={entry.zone.id}
+                    questGiver={entry.npcName}
                     entry={{
                       id: entry.id,
                       name: entry.name,

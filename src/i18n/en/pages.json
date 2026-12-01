@@ -733,7 +733,7 @@
     "eliteRewards": "Elite",
     "careerFilter": "Career",
     "allCareers": "All Careers",
-    "mapShowsEntry": "Shows where this entry's chapter or warcamp is, and its public quests and objectives. Hover a marker for details.",
+    "mapShowsEntry": "Shows this entry's quest giver, its chapter or warcamp with the NPCs there, and its public quests and objectives. Hover a marker for details.",
     "mapShowsZone": "The war journal doesn't place this entry on the map, so the whole zone is shown."
   },
   "warJournalStorylineActivity": {
@@ -793,11 +793,13 @@
       "objectives": "Battlefield objectives",
       "keeps": "Keeps",
       "landmarks": "Landmarks",
+      "services": "NPCs",
       "zoneExits": "Zone exits",
       "heatmap": "Kills (last 7 days)",
       "kills": "Kills"
     },
     "chaptersAndWarcamps": "Chapters & warcamps",
-    "rankLabel": "Rank {{range}}"
+    "rankLabel": "Rank {{range}}",
+    "questGiver": "Quest giver"
   }
 }

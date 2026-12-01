@@ -105,6 +105,7 @@ export type ZoneLayerKey =
   | 'objectives'
   | 'keeps'
   | 'landmarks'
+  | 'services'
   | 'zoneExits';
 
 export type GroupedZonePoints = {
