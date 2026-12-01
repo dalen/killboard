@@ -1,6 +1,6 @@
 import { gql } from '@apollo/client';
 import { useApolloClient, useLazyQuery, useQuery } from '@apollo/client/react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { startTransition, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { useNavigate } from 'react-router';
@@ -24,10 +24,11 @@ import { resolveSkinPaletteTint } from './gearPreviewSkinPalette';
 import { getDefinedWeaponStance, heldItemMatchesWeaponKind } from './gearPreviewWeaponMetadata';
 import type { HeldItemMetadata } from './gearPreviewWeaponMetadata';
 import { resolveTraitComposition } from './gearPreviewTraits';
-import { NpcModelView as WartoolNpcModelView } from './wartool/NpcModelView';
+import { NpcModelView as WartoolNpcModelView, preloadNpcViewer } from './wartool/NpcModelView';
 import type { TraitLook as WartoolTraitLook } from './wartool/characterArt';
 import { resolveGearPreviewHairGeometry, resolveGearPreviewHairState, resolveVisibleFigureStateRequests } from './wartool/figureStates';
 import type { VisibleFigurePart } from './wartool/figureStates';
+import { equipmentUrl, figurePartUrl, wornPart } from './wartool/npcAssets';
 import './GearPreview.scss';
 
 const ASSETS = 'https://assets.warol.net/live';
@@ -726,6 +727,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   const routeId = useRef(id);
   const careerChangeSequence = useRef(0);
   const equipmentSetApplySequence = useRef(0);
+  const appearanceUpdateSequence = useRef(0);
   const careerWasChanged = useRef(false);
   const [gender, setGender] = useState(initialGender);
   const [careerOverride, setCareerOverride] = useState(() => initialHash.get('career') ?? '');
@@ -775,6 +777,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [animate, setAnimate] = useState(() => initialHash.get('animate') !== '0');
   const [motionWarning, setMotionWarning] = useState('');
   const fitRef = useRef<(() => void) | null>(null);
+  const modelPreloadRef = useRef<((urls: readonly string[]) => Promise<void>) | null>(null);
   const [cameraFitVersion, setCameraFitVersion] = useState(0);
   const [selectedArmorSet, setSelectedArmorSet] = useState('');
   const [selectedWeaponSet, setSelectedWeaponSet] = useState('');
@@ -1021,9 +1024,6 @@ export const GearPreview = ({ id }: { id: number }) => {
     return { ...dyeData, tintSets: [...byKey.values()] };
   }, [dyeData, itemTintSetData]);
   const dyeAssetsReady = Boolean(dyeAssetsRequested && itemAppearanceData && itemSwitchesData && itemTintSetData && itemFigleafStrings);
-  const importedDyesNeedMaterialAssets = Boolean(!careerOverride
-    && characterForLook?.items.some((entry) => entry.primaryDye || entry.secondaryDye)
-    && !dyeAssetsReady);
   const dyesById = useMemo(() => new Map((dyeCatalog?.dyes ?? []).map((dye) => [dye.id, dye])), [dyeCatalog]);
   const equipmentDyes = useMemo(() => Object.fromEntries(armorSlots.flatMap((slot) => {
     const equipped = overrides[slot] ?? characterForLook?.items.find((entry) => entry.equipSlot === slot)?.item;
@@ -1106,6 +1106,9 @@ export const GearPreview = ({ id }: { id: number }) => {
         ? 'That animation asset is unavailable; the character is showing its default pose instead.'
         : '');
   }, [motionAsset.status]);
+  useEffect(() => {
+    void preloadNpcViewer().catch(() => undefined);
+  }, []);
   const [searchText, setSearchText] = useState('');
   const [selectedSlot, setSelectedSlot] = useState<EquipSlot>(EquipSlot.Body);
   const [itemPickerOpen, setItemPickerOpen] = useState(false);
@@ -1131,6 +1134,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   useEffect(() => {
     if (routeId.current === id) return;
     routeId.current = id;
+    appearanceUpdateSequence.current += 1;
     careerWasChanged.current = false;
     careerChangeSequence.current += 1;
     setGender(initialGender);
@@ -1211,6 +1215,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#gearpreview=${hash}`);
   }, [animate, animation, appearanceOverrides, appearanceSelections, creatorColorSelections, backdrop, careerOverride, characterForLook?.career, lookGender, hidden, manualDyeSelections, overrides, rotate, selectedBeard, selectedFacialDetail, selectedHair, selectedHead, selectedHairColor, selectedSkinColor, selectedEyeColor, selectedBeardColor, speed, stance]);
   useEffect(() => {
+    let active = true;
     const character = data?.character;
     if (careerWasChanged.current || !character || !figures || !lookBody || (restoredIds.length > 0 && !restoredItems.data)) return;
     const restoredItemNodes = restoredItems.data?.items.nodes ?? [];
@@ -1227,7 +1232,6 @@ export const GearPreview = ({ id }: { id: number }) => {
       const item = restoredItemNodes.find((candidate) => candidate.id === itemId);
       if (item && isGearItemCompatible(item, slot, previewCareer, lookRace, lookBody, figures, heldModels, true)) next[slot] = item;
     }
-    setOverrides(next);
     const appearances: Record<string, GearItem | null> = {};
     for (const slot of previewSlots) {
       const itemId = initialHash.get(`appearance_${slot}`);
@@ -1243,7 +1247,19 @@ export const GearPreview = ({ id }: { id: number }) => {
       const imported = careerOverride ? undefined : character.items.find((entry) => entry.equipSlot === slot)?.alternateAppearance;
       if (imported) appearances[slot] = imported;
     }
-    setAppearanceOverrides(appearances);
+    const appearanceAndEquipmentModels = [
+      ...Object.entries(next).map(([slot, item]) => ({ item, slot: slot as EquipSlot })),
+      ...Object.entries(appearances).flatMap(([slot, item]) => item ? [{ item, slot: slot as EquipSlot }] : []),
+    ];
+    const applyRestoredLoadout = () => {
+      if (!active) return;
+      startTransition(() => {
+        setOverrides(next);
+        setAppearanceOverrides(appearances);
+      });
+    };
+    void preloadGearPreviewModels(appearanceAndEquipmentModels).then(applyRestoredLoadout, applyRestoredLoadout);
+    return () => { active = false; };
   }, [careerOverride, data?.character, figures, heldModels, initialHash, lookBody, lookRace, previewCareer, restoredIds.length, restoredItems.data]);
   useEffect(() => {
     if (headPart && selectedHead !== headPart) setSelectedHead(headPart);
@@ -1705,16 +1721,64 @@ export const GearPreview = ({ id }: { id: number }) => {
   })).filter((tier) => tier.sets.length > 0);
   const armorSetGroups = groupGearSetOptions(armorSetOptions);
   const weaponSetGroups = groupGearSetOptions(weaponSetOptions);
-  const applyGearSet = (set: CompatibleGearSet, replaceSlots: EquipSlot[] = []) => {
+  const preloadAppearanceParts = (parts: readonly string[]) => {
+    if (!lookBody || !figures) return Promise.resolve();
+    const urls = [...new Set(parts
+      .filter((part) => figures.parts[part]?.includes(lookBody) && !unavailableAppearancePartKeys.has(`${part}@${lookBody}`))
+      .map((part) => figurePartUrl(part, lookBody)))];
+    return modelPreloadRef.current?.(urls) ?? Promise.resolve();
+  };
+  const commitAppearanceAfterPreload = (parts: readonly string[], update: () => void) => {
+    const sequence = ++appearanceUpdateSequence.current;
+    void preloadAppearanceParts(parts).then(() => {
+      if (sequence === appearanceUpdateSequence.current) startTransition(update);
+    }, () => {
+      if (sequence === appearanceUpdateSequence.current) startTransition(update);
+    });
+  };
+  const preloadGearPreviewModels = (members: Array<{ item: GearItem; slot: EquipSlot }>) => {
+    const urls: string[] = [];
+    for (const { item, slot } of members) {
+      if (item.modelId == null) continue;
+      if (heldSlots.includes(slot)) {
+        const held = heldModels?.models[item.modelId];
+        if (held?.nifName) urls.push(equipmentUrl(held.nifName));
+        continue;
+      }
+      if (!figures || !lookSkeleton) continue;
+      const part = wornPart(figures, Number(item.modelId), lookSkeleton, careerAssetId[previewCareer]);
+      if (part) urls.push(figurePartUrl(part.part, part.body));
+    }
+    return modelPreloadRef.current?.([...new Set(urls)]) ?? Promise.resolve();
+  };
+  const updateEquipmentOverride = (slot: EquipSlot, item?: GearItem) => {
+    const ready = item?.id !== '0' && item ? preloadGearPreviewModels([{ item, slot }]) : Promise.resolve();
+    void ready.then(() => startTransition(() => setOverrides((current) => {
+      const next = { ...current };
+      if (item) next[slot] = item;
+      else delete next[slot];
+      return next;
+    })));
+  };
+  const applyGearSet = async (
+    set: CompatibleGearSet,
+    replaceSlots: EquipSlot[] = [],
+    canApply: () => boolean = () => true,
+    assetsReady?: Promise<void>,
+  ) => {
     const pieces = new Map<EquipSlot, GearItem>();
     for (const { item, slot } of set.items) if (!pieces.has(slot)) pieces.set(slot, item);
     const emptySlots = Object.fromEntries(replaceSlots.map((slot) => [slot, {
       id: '0', name: 'Empty', iconUrl: emptySlotIcon(slot), rarity: '', description: '', modelId: null,
       slot, careerRestriction: [], raceRestriction: [],
     } satisfies GearItem]));
-    setOverrides((current) => ({ ...current, ...emptySlots, ...Object.fromEntries(pieces) }));
-    setHidden((current) => current.filter((slot) => !replaceSlots.includes(slot as EquipSlot)));
-    if ([...pieces.keys()].some((slot) => heldSlots.includes(slot))) setSelectedStance('');
+    await (assetsReady ?? preloadGearPreviewModels(set.items));
+    if (!canApply()) return;
+    startTransition(() => {
+      setOverrides((current) => ({ ...current, ...emptySlots, ...Object.fromEntries(pieces) }));
+      setHidden((current) => current.filter((slot) => !replaceSlots.includes(slot as EquipSlot)));
+      if ([...pieces.keys()].some((slot) => heldSlots.includes(slot))) setSelectedStance('');
+    });
   };
   const applyCatalogSet = async (set: CompatibleGearSet, replaceSlots: EquipSlot[], kind: 'armor' | 'weapon') => {
     const applySequence = ++equipmentSetApplySequence.current;
@@ -1723,6 +1787,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     try {
       const expected = [...new Map(set.items.map((member) => [member.item.id, member])).values()];
       if (!expected.length || expected.length > 50) throw new Error('The selected set has an invalid number of item details');
+      const gearAssetsReady = preloadGearPreviewModels(set.items);
       const ids = expected.map(({ item }) => item.id);
       const result = await apollo.query<GearItemSearchData>({ query: GET_GEAR_ITEMS, variables: { ids, first: 50 }, fetchPolicy: 'network-only' });
       if (!isCurrent()) return;
@@ -1740,7 +1805,8 @@ export const GearPreview = ({ id }: { id: number }) => {
         hydrated.items.push({ item: full, slot: member.slot });
       }
       if (hydrated.items.length !== expected.length) throw new Error('The hydrated set is incomplete');
-      applyGearSet(hydrated, replaceSlots);
+      await applyGearSet(hydrated, replaceSlots, isCurrent, gearAssetsReady);
+      if (!isCurrent()) return;
       setEquipmentSelectionCleared(false);
       if (kind === 'armor') setSelectedArmorSet(set.id); else setSelectedWeaponSet(set.id);
       const missingArmorModels = kind === 'armor'
@@ -1815,7 +1881,8 @@ export const GearPreview = ({ id }: { id: number }) => {
     }
     const set: CompatibleGearSet = { id: candidate.id, name: candidate.name, level: candidate.level, items };
     if (set.items.length < 5) return false;
-    applyGearSet(set, armorSlots);
+    await applyGearSet(set, armorSlots, () => sequence === careerChangeSequence.current);
+    if (sequence !== careerChangeSequence.current) return false;
     setSelectedArmorSet(set.id);
     setEquipmentMessage(`Loaded ${set.name} (${set.items.length} compatible pieces).`);
     return true;
@@ -1908,7 +1975,8 @@ export const GearPreview = ({ id }: { id: number }) => {
     setWeaponPresetCareer(targetCareer); setWeaponPresetOptions(configs);
     const selected = configs[0];
     if (applyToPreview && sequence === careerChangeSequence.current) {
-      applyGearSet(selected, heldSlots);
+      await applyGearSet(selected, heldSlots, () => sequence === careerChangeSequence.current);
+      if (sequence !== careerChangeSequence.current) return false;
       setSelectedWeaponSet(selected.id);
       setEquipmentMessage(`Loaded the compatible Besieger weapon configuration (${selected.items.length} weapons).`);
     }
@@ -1917,23 +1985,26 @@ export const GearPreview = ({ id }: { id: number }) => {
   const changeCareer = async (nextCareer: Career) => {
     const samePreviewCareer = nextCareer === previewCareer;
     const sequence = ++careerChangeSequence.current;
+    appearanceUpdateSequence.current += 1;
     careerWasChanged.current = true;
-    setCareerOverride(nextCareer);
-    setEquipmentSelectionCleared(false);
     const targetGender = defaultGenderForCareer(nextCareer);
-    setGender(targetGender);
-    setOverrides({});
-    setAppearanceOverrides({});
-    setHidden([]);
-    setManualDyeSelections({});
-    setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setSelectedFacialDetail(''); setAppearanceSelections({});
-    setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(null); setCreatorColorSelections({});
-    setSelectedStance(''); setSelectedAnimation('');
-    setSelectedArmorSet(''); setSelectedWeaponSet('');
-    if (!samePreviewCareer) {
-      setArmorCatalogCareer(''); setArmorCatalogItems([]); setWeaponCatalogCareer(''); setWeaponCatalogItems([]);
-      setWeaponPresetCareer(''); setWeaponPresetOptions([]); setArmorCatalogState('idle'); setWeaponCatalogState('loading');
-    }
+    startTransition(() => {
+      setCareerOverride(nextCareer);
+      setEquipmentSelectionCleared(false);
+      setGender(targetGender);
+      setOverrides({});
+      setAppearanceOverrides({});
+      setHidden([]);
+      setManualDyeSelections({});
+      setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setSelectedFacialDetail(''); setAppearanceSelections({});
+      setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(null); setCreatorColorSelections({});
+      setSelectedStance(''); setSelectedAnimation('');
+      setSelectedArmorSet(''); setSelectedWeaponSet('');
+      if (!samePreviewCareer) {
+        setArmorCatalogCareer(''); setArmorCatalogItems([]); setWeaponCatalogCareer(''); setWeaponCatalogItems([]);
+        setWeaponPresetCareer(''); setWeaponPresetOptions([]); setArmorCatalogState('idle'); setWeaponCatalogState('loading');
+      }
+    });
     setEquipmentMessage('Loading this career’s Sovereign set…');
     // These independent career defaults used to be fetched in sequence, leaving
     // the generic preview unarmed until both network round-trips had completed.
@@ -1955,6 +2026,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   };
   const restoreOriginalCharacter = () => {
     careerChangeSequence.current += 1;
+    appearanceUpdateSequence.current += 1;
     careerWasChanged.current = true;
     const importedAppearances = Object.fromEntries((characterForLook?.items ?? []).flatMap((entry) =>
       entry.alternateAppearance ? [[entry.equipSlot, entry.alternateAppearance]] : []));
@@ -1970,6 +2042,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   const loadImportedCharacter = (characterId: string) => {
     careerWasChanged.current = false;
     careerChangeSequence.current += 1;
+    appearanceUpdateSequence.current += 1;
     setCareerOverride(''); setGender(1); setOverrides({}); setAppearanceOverrides({}); setHidden([]);
     setEquipmentSelectionCleared(false);
     setManualDyeSelections({});
@@ -2219,24 +2292,27 @@ export const GearPreview = ({ id }: { id: number }) => {
     const face = choose(faceGroup);
     const hair = choose(hairGroup);
     const beard = choose(beardGroup);
-    setAppearanceSelections(Object.fromEntries(detailGroups.flatMap((group) => {
-      const option = choose(group);
-      return option ? [[group.index, option.value]] : [];
-    })));
-    if (face?.parts.find((part) => hasFigurePartKind(part, 'head'))) setSelectedHead(face.parts.find((part) => hasFigurePartKind(part, 'head'))!);
-    if (hair) setSelectedHair(hair.parts.find((part) => hasFigurePartKind(part, 'hair')) ?? 'none');
-    if (beard) setSelectedBeard(String(beard.value));
+    const detailChoices = detailGroups.map((group) => ({ group, option: choose(group) }));
     const randomColor = (palette: AppearancePalette | undefined) => {
       const options = palette?.options.filter((option) => option.availableAtCreation) ?? [];
       return options.length ? options[Math.floor(Math.random() * options.length)]?.value ?? 0 : 0;
     };
-    setSelectedHairColor(randomColor(hairPalette));
-    setSelectedBeardColor(null);
-    setSelectedSkinColor(randomColor(skinPalette));
-    setSelectedEyeColor(randomColor(eyePalette));
-    setCreatorColorSelections(Object.fromEntries(creatorColorPanels
-      .filter(({ feature }) => !['hair colour', 'skin colour', 'eye colour', 'beard colour'].includes(feature.label.toLowerCase()))
-      .map(({ feature, palette }) => [feature.index, randomColor(palette)])));
+    const facialPartsToPreload = [face?.parts, hair?.parts, beard?.parts, ...detailChoices.map(({ option }) => option?.parts ?? [])]
+      .flatMap((parts) => parts ?? []);
+    commitAppearanceAfterPreload(facialPartsToPreload, () => {
+      setAppearanceSelections(Object.fromEntries(detailChoices.flatMap(({ group, option }) =>
+        option ? [[group.index, option.value]] : [])));
+      if (face?.parts.find((part) => hasFigurePartKind(part, 'head'))) setSelectedHead(face.parts.find((part) => hasFigurePartKind(part, 'head'))!);
+      if (hair) setSelectedHair(hair.parts.find((part) => hasFigurePartKind(part, 'hair')) ?? 'none');
+      if (beard) setSelectedBeard(String(beard.value));
+      setSelectedHairColor(randomColor(hairPalette));
+      setSelectedBeardColor(null);
+      setSelectedSkinColor(randomColor(skinPalette));
+      setSelectedEyeColor(randomColor(eyePalette));
+      setCreatorColorSelections(Object.fromEntries(creatorColorPanels
+        .filter(({ feature }) => !['hair colour', 'skin colour', 'eye colour', 'beard colour'].includes(feature.label.toLowerCase()))
+        .map(({ feature, palette }) => [feature.index, randomColor(palette)])));
+    });
   };
 
   return (
@@ -2258,8 +2334,8 @@ export const GearPreview = ({ id }: { id: number }) => {
           {importMessage && <small role="status">{importMessage}</small>}
         </form>
         {showSexControls && <fieldset className="gear-preview__sex-control"><legend>Sex</legend>
-          <label><input type="radio" name="gear-body" checked={lookGender === 1} disabled={!supportsCareerGender(1)} onChange={() => { setGender(1); setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setAppearanceSelections({}); setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(null); setCreatorColorSelections({}); }} /> Male</label>
-          <label><input type="radio" name="gear-body" checked={lookGender === 2} disabled={!supportsCareerGender(2)} onChange={() => { setGender(2); setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setAppearanceSelections({}); setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(null); setCreatorColorSelections({}); }} /> Female</label>
+          <label><input type="radio" name="gear-body" checked={lookGender === 1} disabled={!supportsCareerGender(1)} onChange={() => startTransition(() => { setGender(1); setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setAppearanceSelections({}); setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(null); setCreatorColorSelections({}); })} /> Male</label>
+          <label><input type="radio" name="gear-body" checked={lookGender === 2} disabled={!supportsCareerGender(2)} onChange={() => startTransition(() => { setGender(2); setSelectedHead(''); setSelectedHair(''); setSelectedBeard(''); setAppearanceSelections({}); setSelectedHairColor(0); setSelectedSkinColor(0); setSelectedEyeColor(0); setSelectedBeardColor(null); setCreatorColorSelections({}); })} /> Female</label>
         </fieldset>}
         <details className="gear-preview__dresser-section" open={equipmentControlsOpen} onToggle={(event) => setEquipmentControlsOpen(event.currentTarget.open)}>
           <summary>Equipment</summary>
@@ -2274,9 +2350,9 @@ export const GearPreview = ({ id }: { id: number }) => {
           {weaponCatalogState === 'error' && <button type="button" className="button is-small" onClick={() => void loadCareerArmorSetCatalog(previewCareer)}>Retry weapon catalogue</button>}
           {heldItemMetadataError && <small role="status">Authoritative held-item handedness data could not be loaded; weapon set choices are disabled.</small>}
           {selectedWeaponSetName && <small>Selected weapon set: {selectedWeaponSetName}</small>}
-          <label htmlFor="gear-cloak-choice">Cloak</label>{currentCloakName && <small>Current: {currentCloakName}</small>}{withItemTooltip(EquipSlot.Back, <select id="gear-cloak-choice" value={overrides[EquipSlot.Back]?.id ?? '__base__'} disabled={cloakLookup.loading} onChange={(event) => { const id = event.target.value; const item = cloakLookup.data?.items.nodes.find((choice) => choice.id === id); if (id === '__base__') setOverrides((current) => { const next = { ...current }; delete next[EquipSlot.Back]; return next; }); else if (id === '0') setOverrides((current) => ({ ...current, [EquipSlot.Back]: { id: '0', name: 'Empty', iconUrl: emptySlotIcon(EquipSlot.Back), rarity: '', description: '', modelId: null, slot: EquipSlot.Back, careerRestriction: [], raceRestriction: [] } })); else if (item) setOverrides((current) => ({ ...current, [EquipSlot.Back]: item })); }}><option value="__base__">Use current / set item</option><option value="0">None</option>{(cloakLookup.data?.items.nodes ?? []).filter((item) => isGearItemCompatible(item, EquipSlot.Back, previewCareer, lookRace, lookBody, figures, heldModels)).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>)}
+          <label htmlFor="gear-cloak-choice">Cloak</label>{currentCloakName && <small>Current: {currentCloakName}</small>}{withItemTooltip(EquipSlot.Back, <select id="gear-cloak-choice" value={overrides[EquipSlot.Back]?.id ?? '__base__'} disabled={cloakLookup.loading} onChange={(event) => { const id = event.target.value; const item = cloakLookup.data?.items.nodes.find((choice) => choice.id === id); if (id === '__base__') updateEquipmentOverride(EquipSlot.Back); else if (id === '0') updateEquipmentOverride(EquipSlot.Back, { id: '0', name: 'Empty', iconUrl: emptySlotIcon(EquipSlot.Back), rarity: '', description: '', modelId: null, slot: EquipSlot.Back, careerRestriction: [], raceRestriction: [] }); else if (item) updateEquipmentOverride(EquipSlot.Back, item); }}><option value="__base__">Use current / set item</option><option value="0">None</option>{(cloakLookup.data?.items.nodes ?? []).filter((item) => isGearItemCompatible(item, EquipSlot.Back, previewCareer, lookRace, lookBody, figures, heldModels)).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>)}
           <label className="gear-preview__show-plain"><input type="checkbox" checked={hidden.includes(EquipSlot.Back)} onChange={(event) => setHidden((current) => event.target.checked ? [...current, EquipSlot.Back] : current.filter((slot) => slot !== EquipSlot.Back))} /> Show plain cloak</label>
-          <label htmlFor="gear-helm-choice">Helm</label>{currentHelmName && <small>Current: {currentHelmName}</small>}{withItemTooltip(EquipSlot.Helm, <select id="gear-helm-choice" value={overrides[EquipSlot.Helm]?.id ?? '__base__'} disabled={helmLookup.loading} onChange={(event) => { const id = event.target.value; const item = helmLookup.data?.items.nodes.find((choice) => choice.id === id); if (id === '__base__') setOverrides((current) => { const next = { ...current }; delete next[EquipSlot.Helm]; return next; }); else if (id === '0') setOverrides((current) => ({ ...current, [EquipSlot.Helm]: { id: '0', name: 'Empty', iconUrl: emptySlotIcon(EquipSlot.Helm), rarity: '', description: '', modelId: null, slot: EquipSlot.Helm, careerRestriction: [], raceRestriction: [] } })); else if (item) setOverrides((current) => ({ ...current, [EquipSlot.Helm]: item })); }}><option value="__base__">Use current / set item</option><option value="0">None</option>{(helmLookup.data?.items.nodes ?? []).filter((item) => isGearItemCompatible(item, EquipSlot.Helm, previewCareer, lookRace, lookBody, figures, heldModels)).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>)}
+          <label htmlFor="gear-helm-choice">Helm</label>{currentHelmName && <small>Current: {currentHelmName}</small>}{withItemTooltip(EquipSlot.Helm, <select id="gear-helm-choice" value={overrides[EquipSlot.Helm]?.id ?? '__base__'} disabled={helmLookup.loading} onChange={(event) => { const id = event.target.value; const item = helmLookup.data?.items.nodes.find((choice) => choice.id === id); if (id === '__base__') updateEquipmentOverride(EquipSlot.Helm); else if (id === '0') updateEquipmentOverride(EquipSlot.Helm, { id: '0', name: 'Empty', iconUrl: emptySlotIcon(EquipSlot.Helm), rarity: '', description: '', modelId: null, slot: EquipSlot.Helm, careerRestriction: [], raceRestriction: [] }); else if (item) updateEquipmentOverride(EquipSlot.Helm, item); }}><option value="__base__">Use current / set item</option><option value="0">None</option>{(helmLookup.data?.items.nodes ?? []).filter((item) => isGearItemCompatible(item, EquipSlot.Helm, previewCareer, lookRace, lookBody, figures, heldModels)).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>)}
           <label className="gear-preview__show-plain"><input type="checkbox" checked={hidden.includes(EquipSlot.Helm)} onChange={(event) => setHidden((current) => event.target.checked ? [...current, EquipSlot.Helm] : current.filter((slot) => slot !== EquipSlot.Helm))} /> Show plain helm</label>
           <button className="button is-small" type="button" onClick={() => void loadSovereignSet(previewCareer)}>Equip default Sovereign set</button>
           <button className="button is-small" type="button" onClick={restoreOriginalCharacter}>Restore original character</button>
@@ -2288,8 +2364,8 @@ export const GearPreview = ({ id }: { id: number }) => {
           <summary>Appearance</summary>
           <div className="gear-preview__dresser-fields" role="group" aria-label="Appearance settings">
           {!appearanceArt && <>
-            <label htmlFor="gear-head">Face</label><select id="gear-head" value={headPart} onChange={(event) => setSelectedHead(event.target.value)}>{headOptions.map((part) => <option value={part} key={part}>{part.replace('base_head_', 'Face ')}</option>)}</select>
-            <label htmlFor="gear-hair">Hair</label><select id="gear-hair" value={hairPart} onChange={(event) => setSelectedHair(event.target.value || 'none')}><option value="">No hair model</option>{hairOptions.map((part) => <option value={part} key={part}>{part.replace('base_hair_', 'Style ')}</option>)}</select>
+            <label htmlFor="gear-head">Face</label><select id="gear-head" value={headPart} onChange={(event) => { const part = event.target.value; commitAppearanceAfterPreload([part], () => setSelectedHead(part)); }}>{headOptions.map((part) => <option value={part} key={part}>{part.replace('base_head_', 'Face ')}</option>)}</select>
+            <label htmlFor="gear-hair">Hair</label><select id="gear-hair" value={hairPart} onChange={(event) => { const part = event.target.value; commitAppearanceAfterPreload(part ? [part] : [], () => setSelectedHair(part || 'none')); }}><option value="">No hair model</option>{hairOptions.map((part) => <option value={part} key={part}>{part.replace('base_hair_', 'Style ')}</option>)}</select>
             <small>Face, hair and colour changes affect this preview only. Original saved appearance is not included in the public character profile.</small>
           </>}
           <small>Preview-only appearance. The profile does not expose the character’s saved face, hair or color traits.</small>
@@ -2338,7 +2414,7 @@ export const GearPreview = ({ id }: { id: number }) => {
               {slots.filter(({ equipSlot }) => paperDollLeftSlots.includes(equipSlot)).map(({ equipSlot, item }) => renderGearSlot(equipSlot, item))}
             </div>
             <div className="gear-preview__center">
-              {(modelId || wartoolPlayerBaseBody) && body ? <div className="gear-preview__stage" style={{ background: backdrops[backdrop] ?? backdrops.dark }}><div className="gear-preview__scene-viewport" data-renderer="wartool">{completeAppearanceData && completeDyeData && completeFigleafStrings && !importedDyesNeedMaterialAssets ? <WartoolNpcModelView creatureModelId={modelId ? Number(modelId) : undefined} playerBaseBody={wartoolPlayerBaseBody} playerBaseAnimationSet={wartoolPlayerBaseBody ? animationSetId : undefined} careerId={careerAssetId[previewCareer]} heldItems={wartoolHeldItems} heldMotionRows={heldMotionIndex?.schema === 'emissaryx/gear-preview/held-motion-events/1' ? heldMotionIndex.rows : noHeldMotionRows} wornModels={wartoolWornModels} look={wartoolLook} height="100%" weaponScale={heldWeaponScale} motion={motionAsset.motion ?? null} speed={animate ? speed : 0} appearance={completeAppearanceData} dyes={completeDyeData} strings={completeFigleafStrings} onAppearancePartError={markAppearancePartUnavailable} rotate={rotate} onCanvasReady={setCanvas} fitRef={fitRef} fitKey={`${id}:${previewCareer}:${lookGender}:${cameraFitVersion}`} /> : <div role="status" className="gear-preview__loading">{importedDyesNeedMaterialAssets ? 'Loading this character’s dyes…' : 'Loading source-backed Wartool appearance data…'}</div>}</div><div className="gear-preview__hint">{rotate ? 'Auto-rotate on · ' : ''}Drag to rotate · scroll to zoom · zoom is limited</div></div> : <div className="notification is-warning is-light">No character body model is available for this race and body.</div>}
+              {(modelId || wartoolPlayerBaseBody) && body ? <div className="gear-preview__stage" style={{ background: backdrops[backdrop] ?? backdrops.dark }}><div className="gear-preview__scene-viewport" data-renderer="wartool">{completeAppearanceData && completeDyeData && completeFigleafStrings ? <WartoolNpcModelView creatureModelId={modelId ? Number(modelId) : undefined} playerBaseBody={wartoolPlayerBaseBody} playerBaseAnimationSet={wartoolPlayerBaseBody ? animationSetId : undefined} careerId={careerAssetId[previewCareer]} heldItems={wartoolHeldItems} heldMotionRows={heldMotionIndex?.schema === 'emissaryx/gear-preview/held-motion-events/1' ? heldMotionIndex.rows : noHeldMotionRows} wornModels={wartoolWornModels} look={wartoolLook} height="100%" weaponScale={heldWeaponScale} motion={motionAsset.motion ?? null} speed={animate ? speed : 0} appearance={completeAppearanceData} dyes={completeDyeData} strings={completeFigleafStrings} onAppearancePartError={markAppearancePartUnavailable} rotate={rotate} onCanvasReady={setCanvas} fitRef={fitRef} fitKey={`${id}:${previewCareer}:${lookGender}:${cameraFitVersion}`} modelPreloadRef={modelPreloadRef} npcIndex={npcIndex} figuresIndex={figures} /> : <div role="status" className="gear-preview__loading">Loading source-backed Wartool appearance data…</div>}</div><div className="gear-preview__hint">{rotate ? 'Auto-rotate on · ' : ''}Drag to rotate · scroll to zoom · zoom is limited</div></div> : <div className="notification is-warning is-light">No character body model is available for this race and body.</div>}
               <div className="gear-preview__slots gear-preview__slots--bottom" aria-label="Pocket and weapon slots">
                 {slots.filter(({ equipSlot }) => paperDollBottomSlots.includes(equipSlot)).map(({ equipSlot, item }) => renderGearSlot(equipSlot, item))}
               </div>
@@ -2365,7 +2441,20 @@ export const GearPreview = ({ id }: { id: number }) => {
             <div className="gear-preview__picker-heading"><strong>{itemPickerMode === 'appearance' ? 'Change appearance of' : 'Replace'} {selectedSlot.replaceAll('_', ' ').toLowerCase()}</strong><button className="button is-small" type="button" onClick={() => { setItemPickerOpen(false); setSearchText(''); }}>Close</button></div>
             <div className="gear-preview__search-controls"><input id="gear-item-search" autoFocus className="input is-small" type="search" value={searchText} onChange={(event) => setSearchText(event.currentTarget.value)} placeholder={`Search compatible ${selectedSlot.replaceAll('_', ' ').toLowerCase()} items`} /></div>
             {itemPickerMode === 'appearance' && <small>Appearance only. Equipped item statistics and talismans stay unchanged.</small>}
-            {searchText.trim().length >= 2 && <div className="gear-preview__results">{searchItems.loading ? <span className="has-text-grey-light">Searching…</span> : careerItems.length ? careerItems.map((item) => <Tippy key={item.id} duration={0} placement="auto" appendTo={() => document.body} maxWidth="none" theme="gear-preview-item" arrow={false} content={<CharacterItemPopup item={item as unknown as ItemListEntryFragment} talismans={[]} itemsEquipped={itemsEquipped} popupClassName="popup gear-preview__item-tooltip" />}><button className="gear-preview__result" type="button" onClick={() => { if (itemPickerMode === 'appearance') setAppearanceOverrides((current) => ({ ...current, [selectedSlot]: item })); else { setOverrides((current) => ({ ...current, [selectedSlot]: item })); setHidden((current) => current.filter((slot) => slot !== selectedSlot)); if (heldSlots.includes(selectedSlot)) setSelectedStance(''); } setSearchText(''); setItemPickerOpen(false); setSlotActionsOpen(false); }}><span className={`gear-preview__result-icon item-figure ${itemFigureClass(item as unknown as ItemListEntryFragment)}`}><img src={item.iconUrl} alt="" /></span><span><strong className={itemNameClass(item as unknown as ItemListEntryFragment)}>{item.name}</strong><small>{item.rarity} · {item.description}</small></span><small>{itemPickerMode === 'appearance' ? 'Use as appearance' : `Equip in ${selectedSlot.replaceAll('_', ' ')}`}</small></button></Tippy>) : <span className="has-text-grey-light">No matching items usable by this career.</span>}</div>}
+            {searchText.trim().length >= 2 && <div className="gear-preview__results">{searchItems.loading ? <span className="has-text-grey-light">Searching…</span> : careerItems.length ? careerItems.map((item) => <Tippy key={item.id} duration={0} placement="auto" appendTo={() => document.body} maxWidth="none" theme="gear-preview-item" arrow={false} content={<CharacterItemPopup item={item as unknown as ItemListEntryFragment} talismans={[]} itemsEquipped={itemsEquipped} popupClassName="popup gear-preview__item-tooltip" />}><button className="gear-preview__result" type="button" onClick={() => {
+              const applySelection = () => {
+                startTransition(() => {
+                  if (itemPickerMode === 'appearance') setAppearanceOverrides((current) => ({ ...current, [selectedSlot]: item }));
+                  else {
+                    setOverrides((current) => ({ ...current, [selectedSlot]: item }));
+                    setHidden((current) => current.filter((slot) => slot !== selectedSlot));
+                    if (heldSlots.includes(selectedSlot)) setSelectedStance('');
+                  }
+                });
+                setSearchText(''); setItemPickerOpen(false); setSlotActionsOpen(false);
+              };
+              void preloadGearPreviewModels([{ item, slot: selectedSlot }]).then(applySelection, applySelection);
+            }}><span className={`gear-preview__result-icon item-figure ${itemFigureClass(item as unknown as ItemListEntryFragment)}`}><img src={item.iconUrl} alt="" /></span><span><strong className={itemNameClass(item as unknown as ItemListEntryFragment)}>{item.name}</strong><small>{item.rarity} · {item.description}</small></span><small>{itemPickerMode === 'appearance' ? 'Use as appearance' : `Equip in ${selectedSlot.replaceAll('_', ' ')}`}</small></button></Tippy>) : <span className="has-text-grey-light">No matching items usable by this career.</span>}</div>}
           </form>}
         </div>
         <p className="gear-preview__credit">3D character assets served by the public WarEmu client asset library.</p>
@@ -2374,18 +2463,18 @@ export const GearPreview = ({ id }: { id: number }) => {
         <header><strong title="Appearance controls update the preview character. Equipment appearance overrides are selected from the paperdoll slot actions.">Looks</strong><div><button type="button" onClick={randomizeAppearance} disabled={!appearanceArt}>Randomize</button><button type="button" onClick={() => setRightPanelOpen(false)}>Close</button></div></header>
         {appearanceArt ? <>
           {unavailableAppearancePartKeys.size > 0 && <small className="gear-preview__looks-note" role="status">An unavailable appearance model was skipped; a compatible available option is selected.</small>}
-          {faceGroup && <section className="gear-preview__look-group"><strong>{faceFeature?.label}</strong><select aria-label={faceFeature?.label ?? 'Face'} value={String(faceChoice?.value ?? '')} onChange={(event) => { const option = faceGroup.options.find((choice) => String(choice.value) === event.target.value); if (!option) return; setSelectedHead(option.parts.find((part) => hasFigurePartKind(part, 'head')) ?? ''); setSelectedFacialDetail(''); }}>{faceGroup.options.map((option) => <option key={option.value} value={option.value} title={option.parts.join(', ')}>{optionName('Face', option.value, `Face ${option.value + 1}`)}</option>)}</select></section>}
-          {hairGroup && <section className="gear-preview__look-group"><strong>{hairFeature?.label}</strong><select aria-label={hairFeature?.label ?? 'Hair'} value={String(hairChoice?.value ?? '')} onChange={(event) => { const option = hairGroup.options.find((choice) => String(choice.value) === event.target.value); if (option) setSelectedHair(option.parts.find((part) => hasFigurePartKind(part, 'hair')) ?? 'none'); }}>{hairGroup.options.map((option) => <option key={option.value} value={option.value} title={option.parts.join(', ')}>{optionName('Hair', option.value, `Hair ${option.value + 1}`)}</option>)}</select></section>}
-          {beardGroup && <section className="gear-preview__look-group"><strong>{beardFeature?.label}</strong><select aria-label={beardFeature?.label ?? 'Beard'} value={String(beardChoice?.value ?? '')} onChange={(event) => setSelectedBeard(event.target.value)}>{beardGroup.options.map((option) => <option key={option.value} value={option.value} title={option.parts.join(', ')}>{optionName('Beard', option.value, option.parts.length ? `Beard ${option.value + 1}` : 'None')}</option>)}</select></section>}
+          {faceGroup && <section className="gear-preview__look-group"><strong>{faceFeature?.label}</strong><select aria-label={faceFeature?.label ?? 'Face'} value={String(faceChoice?.value ?? '')} onChange={(event) => { const option = faceGroup.options.find((choice) => String(choice.value) === event.target.value); if (!option) return; const head = option.parts.find((part) => hasFigurePartKind(part, 'head')) ?? ''; commitAppearanceAfterPreload(option.parts, () => { setSelectedHead(head); setSelectedFacialDetail(''); }); }}>{faceGroup.options.map((option) => <option key={option.value} value={option.value} title={option.parts.join(', ')}>{optionName('Face', option.value, `Face ${option.value + 1}`)}</option>)}</select></section>}
+          {hairGroup && <section className="gear-preview__look-group"><strong>{hairFeature?.label}</strong><select aria-label={hairFeature?.label ?? 'Hair'} value={String(hairChoice?.value ?? '')} onChange={(event) => { const option = hairGroup.options.find((choice) => String(choice.value) === event.target.value); if (!option) return; const hair = option.parts.find((part) => hasFigurePartKind(part, 'hair')) ?? 'none'; commitAppearanceAfterPreload(option.parts, () => setSelectedHair(hair)); }}>{hairGroup.options.map((option) => <option key={option.value} value={option.value} title={option.parts.join(', ')}>{optionName('Hair', option.value, `Hair ${option.value + 1}`)}</option>)}</select></section>}
+          {beardGroup && <section className="gear-preview__look-group"><strong>{beardFeature?.label}</strong><select aria-label={beardFeature?.label ?? 'Beard'} value={String(beardChoice?.value ?? '')} onChange={(event) => { const option = beardGroup.options.find((choice) => String(choice.value) === event.target.value); if (!option) return; commitAppearanceAfterPreload(option.parts, () => setSelectedBeard(String(option.value))); }}>{beardGroup.options.map((option) => <option key={option.value} value={option.value} title={option.parts.join(', ')}>{optionName('Beard', option.value, option.parts.length ? `Beard ${option.value + 1}` : 'None')}</option>)}</select></section>}
           {detailGroups.map((group) => {
             const detailChoice = selectedOption(group);
             const partNames = group.options.flatMap((option) => option.parts);
             const groupLabel = creatorFeatures.find((feature) => feature.index === group.index)?.label ?? (partNames.some((part) => part.includes('ear')) ? 'Ear adornment'
               : partNames.some((part) => part.includes('hacc')) ? 'Head adornment'
                 : partNames.some((part) => part.includes('jewelry')) ? 'Facial adornment' : `Appearance detail ${group.index + 1}`);
-            return <section className="gear-preview__look-group" key={group.index}><strong>{groupLabel}</strong><select aria-label={groupLabel} value={String(detailChoice?.value ?? '')} onChange={(event) => setAppearanceSelections((current) => ({ ...current, [group.index]: Number(event.target.value) }))}>{group.options.map((option) => <option key={option.value} value={option.value} title={option.parts.join(', ')}>{optionName(groupLabel, option.value, option.parts.length ? `${groupLabel} ${option.value + 1}` : 'None')}</option>)}</select></section>;
+            return <section className="gear-preview__look-group" key={group.index}><strong>{groupLabel}</strong><select aria-label={groupLabel} value={String(detailChoice?.value ?? '')} onChange={(event) => { const option = group.options.find((choice) => String(choice.value) === event.target.value); if (!option) return; commitAppearanceAfterPreload(option.parts, () => setAppearanceSelections((current) => ({ ...current, [group.index]: option.value }))); }}>{group.options.map((option) => <option key={option.value} value={option.value} title={option.parts.join(', ')}>{optionName(groupLabel, option.value, option.parts.length ? `${groupLabel} ${option.value + 1}` : 'None')}</option>)}</select></section>;
           })}
-          {creatorColorPanels.map(({ feature, palette }) => <section className="gear-preview__look-group" key={feature.index}><strong>{feature.label}</strong><div className="gear-preview__look-colors">{palette.options.filter((option) => Boolean(feature.optionNames[option.value])).map((option) => <button type="button" key={option.value} disabled={!manualPalettePreviewVerified || !option.availableAtCreation} aria-pressed={creatorColorValue(feature) === option.value} aria-label={feature.optionNames[option.value]} title={feature.optionNames[option.value]} onClick={() => { setAppearanceTintSetsRequested(true); setCreatorColorValue(feature, option.value); }} style={{ backgroundColor: option.color }} />)}</div></section>)}
+          {creatorColorPanels.map(({ feature, palette }) => <section className="gear-preview__look-group" key={feature.index}><strong>{feature.label}</strong><div className="gear-preview__look-colors">{palette.options.filter((option) => Boolean(feature.optionNames[option.value])).map((option) => <button type="button" key={option.value} disabled={!manualPalettePreviewVerified || !option.availableAtCreation} aria-pressed={creatorColorValue(feature) === option.value} aria-label={feature.optionNames[option.value]} title={feature.optionNames[option.value]} onClick={() => { setAppearanceTintSetsRequested(true); startTransition(() => setCreatorColorValue(feature, option.value)); }} style={{ backgroundColor: option.color }} />)}</div></section>)}
           <small className="gear-preview__looks-note">Preview-only hair colour uses the Figleaf decal compositor; skin colour preserves the source body and head texture detail. Changes affect this preview only. The character profile does not expose saved appearance traits.</small>
         </> : <p className="gear-preview__looks-note">Sourced face, hair, beard and palette choices are currently catalogued for Knight of the Blazing Sun. This character’s current career/body does not have a local appearance-choice record yet.</p>}
       </aside>}

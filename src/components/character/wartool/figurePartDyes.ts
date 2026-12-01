@@ -137,8 +137,24 @@ const decalUrl = (mask: string, layer: "diffuse" | "specular" | "tint", image: s
 
 type Pixels = { data: Uint8ClampedArray; width: number; height: number };
 
-/** An image's RGBA pixels; undefined when there is no such file (a decal over an empty mask) */
-const loadPixels = async (url: string): Promise<Pixels | undefined> => {
+type PixelCacheEntry = { promise: Promise<Pixels | undefined>; ready: boolean; byteLength: number };
+const pixelCache = new Map<string, PixelCacheEntry>();
+let cachedPixelBytes = 0;
+const maximumCachedPixelBytes = 32 * 1024 * 1024;
+const maximumCachedPixelImages = 48;
+
+const trimPixelCache = () => {
+  while (cachedPixelBytes > maximumCachedPixelBytes || pixelCache.size > maximumCachedPixelImages) {
+    const oldest = [...pixelCache].find(([, entry]) => entry.ready);
+    if (!oldest) return;
+    const [url, entry] = oldest;
+    pixelCache.delete(url);
+    cachedPixelBytes -= entry.byteLength;
+  }
+};
+
+/** An image's raw RGBA pixels; callers receive a copy because dye composition mutates it. */
+const fetchPixels = async (url: string): Promise<Pixels | undefined> => {
   const response = await fetch(url);
   if (!response.ok) {
     return undefined;
@@ -156,6 +172,29 @@ const loadPixels = async (url: string): Promise<Pixels | undefined> => {
   bitmap.close();
   const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
   return { data, width: canvas.width, height: canvas.height };
+};
+
+/** Cache decoded source pixels and coalesce concurrent atlas requests across appearance updates. */
+const loadPixels = async (url: string): Promise<Pixels | undefined> => {
+  let entry = pixelCache.get(url);
+  if (entry) {
+    pixelCache.delete(url);
+    pixelCache.set(url, entry);
+  } else {
+    entry = { promise: fetchPixels(url), ready: false, byteLength: 0 };
+    pixelCache.set(url, entry);
+    void entry.promise.then((pixels) => {
+      if (pixelCache.get(url) !== entry) return;
+      entry!.ready = true;
+      entry!.byteLength = pixels?.data.byteLength ?? 0;
+      cachedPixelBytes += entry!.byteLength;
+      trimPixelCache();
+    }, () => {
+      if (pixelCache.get(url) === entry) pixelCache.delete(url);
+    });
+  }
+  const pixels = await entry.promise;
+  return pixels ? { ...pixels, data: pixels.data.slice() } : undefined;
 };
 
 type TextureFigurePart = Pick<FigurePart, "requestedVariants" | "decals">;
@@ -448,6 +487,9 @@ export const useDyedTextures = (
         : loadFigureTextures(dataProvider, [{ part: figurePart, dyes: dyes! }], body!, variantRequests);
     },
     enabled,
+    // Keep the previous appearance texture while the next colour/figure-part texture is
+    // composed. The old atlas remains valid for this same body until its replacement arrives.
+    placeholderData: (previousData, previousQuery) => previousQuery?.queryKey[2] === body ? previousData : undefined,
     staleTime: Infinity,
   });
   return enabled ? data : undefined;
@@ -482,6 +524,7 @@ export const usePartTextures = (
       );
     },
     enabled,
+    placeholderData: (previousData, previousQuery) => previousQuery?.queryKey[2] === body ? previousData : undefined,
     staleTime: Infinity,
   });
   return enabled ? data : undefined;
@@ -519,6 +562,7 @@ export const useFigureTextures = (
       );
     },
     enabled,
+    placeholderData: (previousData, previousQuery) => previousQuery?.queryKey[2] === body ? previousData : undefined,
     staleTime: Infinity,
   });
   return enabled ? data : undefined;

@@ -22,7 +22,7 @@ import type { DyedTextures, FigureBody } from "./figurePartDyes";
 import { useDyedTextures, useFigureTextures, usePartTextures } from "./figurePartDyes";
 import { withGameMaterials } from "./gameMaterial";
 import { selectFigurePartGeometry, warMeshId } from "./figurePartGeometry";
-import type { HeldItem, WornItem } from "./npcAssets";
+import type { FiguresIndex, HeldItem, NpcIndexEntry, WornItem } from "./npcAssets";
 import { clipHeldMotionOrders, poseHeldMotionItems } from "../gearPreviewHeldMotion";
 import type { HeldMotionOrder, MiscHeldMotionRow } from "../gearPreviewHeldMotion";
 import {
@@ -774,6 +774,9 @@ const NpcViewer = ({
   fitRef,
   fitKey,
   onAppearancePartError,
+  modelPreloadRef,
+  npcIndex,
+  figuresIndex,
 }: {
   creatureModelId?: number;
   /** A source-mapped player base FigurePart; bypasses NPC body geometry. */
@@ -800,9 +803,32 @@ const NpcViewer = ({
   fitRef?: MutableRefObject<(() => void) | null>;
   fitKey?: string;
   onAppearancePartError?: (part: string, body: string) => void;
+  modelPreloadRef?: MutableRefObject<((urls: readonly string[]) => Promise<void>) | null>;
+  npcIndex?: Record<string, NpcIndexEntry>;
+  figuresIndex?: FiguresIndex;
 }) => {
-  const index = useNpcIndex();
-  const figures = useFiguresIndex();
+  useEffect(() => {
+    if (!modelPreloadRef) return;
+    const preload = async (urls: readonly string[]) => {
+      await Promise.all(urls.map(async (url) => {
+        try {
+          const response = await fetch(url, { cache: "force-cache", signal: AbortSignal.timeout(2500) });
+          if (!response.ok) return;
+          await response.arrayBuffer();
+          useGLTF.preload(url);
+        } catch {
+          // Leave the currently rendered appearance in place for up to 2.5 seconds;
+          // failed/unavailable choices can still proceed to the existing fallback.
+        }
+      }));
+    };
+    modelPreloadRef.current = preload;
+    return () => {
+      if (modelPreloadRef.current === preload) modelPreloadRef.current = null;
+    };
+  }, [modelPreloadRef]);
+  const index = useNpcIndex(npcIndex);
+  const figures = useFiguresIndex(figuresIndex);
   const baseSkeleton = playerBaseBody == null ? undefined : figures.data?.bodies[playerBaseBody]?.skeleton;
   const entry = useMemo(() => {
     if (baseSkeleton != null && playerBaseAnimationSet != null) {

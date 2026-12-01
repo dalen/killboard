@@ -110,17 +110,19 @@ const fetchJson = async <T>(url: string): Promise<T> => {
 };
 
 /** The NPC index, by creature model id; it only changes with the client, so it is fetched once */
-export const useNpcIndex = () =>
+export const useNpcIndex = (initialData?: Record<string, NpcIndexEntry>) =>
   useQuery({
     queryKey: ["client-assets", "npcs"],
     queryFn: () => fetchJson<Record<string, NpcIndexEntry>>(`${clientAssetsUrl}/npcs/index.json`),
+    initialData,
     staleTime: Infinity,
   });
 
-export const useFiguresIndex = () =>
+export const useFiguresIndex = (initialData?: FiguresIndex) =>
   useQuery({
     queryKey: ["client-assets", "figures"],
     queryFn: () => fetchJson<FiguresIndex>(`${clientAssetsUrl}/art/figures/index.json`),
+    initialData,
     staleTime: Infinity,
   });
 
