@@ -126,7 +126,7 @@ export const StorylineActivity = (): ReactElement => {
         </div>
       </div>
 
-      {entry.tasks.length > 0 ? (
+      {entry.tasks.length > 0 && (
         <div className="table-container">
           <table
             className={clsx(
@@ -159,10 +159,6 @@ export const StorylineActivity = (): ReactElement => {
               ))}
             </tbody>
           </table>
-        </div>
-      ) : (
-        <div className="notification is-dark">
-          {t('pages:warJournalStorylineActivity.noTasks')}
         </div>
       )}
     </div>
