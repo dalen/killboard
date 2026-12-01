@@ -45,6 +45,7 @@
 - Explicit owner approval is still required for major UI redesigns/layout concepts, significant renderer-pipeline or character-appearance changes, destructive/irreversible actions, work outside the numbered workload, and the separately preserved NPC loading candidate.
 - Do not accumulate completed milestones behind unrelated unfinished work. Synchronize to the latest verified shared `main` at safe release boundaries. Preserve all approved functionality and unreleased candidates.
 - After each verification or release boundary, update the Development Command Center, workload, regression record, handoff and verified completion count. Keep `Verified and Complete` status separate from implemented, awaiting approval, released and externally blocked states.
+- Deployment observation is non-blocking: after pushing, record commit SHA and CI/deploy run IDs, confirm both repository tips, record `deployed-pending-verification`, and immediately continue the next independent task. At a natural checkpoint, query run status with non-blocking `gh run view` and verify production after deployment succeeds. Do not wait with `gh run watch`. If a workflow fails, correct and verify it before releasing dependent work.
 
 ## Automated testing and upstream baseline
 
