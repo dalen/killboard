@@ -20,6 +20,7 @@ const WAR_JOURNAL_STORYLINE_DETAILS = gql`
       entries {
         id
         name
+        shortTitle
         isRvR
         zone {
           id
@@ -109,6 +110,7 @@ export const Storyline = (): ReactElement => {
       const matchesQuery =
         !normalizedQuery ||
         entry.name.toLocaleLowerCase().includes(normalizedQuery) ||
+        entry.shortTitle?.toLocaleLowerCase().includes(normalizedQuery) ||
         entry.zone?.name.toLocaleLowerCase().includes(normalizedQuery) ||
         entry.area?.name?.toLocaleLowerCase().includes(normalizedQuery);
       const matchesZone = !appliedFilters.zone || entry.zone?.id === appliedFilters.zone;
@@ -310,7 +312,7 @@ export const Storyline = (): ReactElement => {
             <tbody>
               {filteredEntries.map(({ entry, number }) => (
                 <tr key={entry.id}>
-                  <td>{number}</td>
+                  <td>{entry.shortTitle || number}</td>
                   <td>
                     <Link to={`/storylines/${storyline.id}/${entry.id}`}>
                       {entry.name}
