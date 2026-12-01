@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { LayerGroup, LayersControl, Marker, Tooltip, useMapEvent } from 'react-leaflet';
 import type L from 'leaflet';
+import type { TFunction } from 'i18next';
 import type { ReactElement, ReactNode, Ref } from 'react';
 import {
   OUTSIDE_TOOLTIP_PANE,
@@ -88,7 +89,7 @@ const keepIcon = (point: KeepPoint): number | L.Icon => {
 // "Order keep", or "Order keep · Held by Destruction" once the other realm has taken it.
 const keepRealms = (
   point: KeepPoint,
-  t: (key: string, options?: Record<string, unknown>) => string,
+  t: TFunction<readonly ['common', 'pages']>,
 ): string => {
   const own = realmName(point.keep?.realm, t);
   const holder = realmName(point.keep?.currentRealm, t);
