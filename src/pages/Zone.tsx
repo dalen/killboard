@@ -73,19 +73,38 @@ const ZONE_HEATMAP_OVERLAY = gql`
 const HEATMAP_DAYS = 7;
 
 // The realm's icon, as the scenario pages show a winner.
-const RealmIcon = ({ realm }: { realm: Realm | null | undefined }): ReactElement | null => {
+const RealmIcon = ({
+  realm,
+}: {
+  realm: Realm | null | undefined;
+}): ReactElement | null => {
   const { t } = useTranslation('common');
   const icon =
     realm === Realm.Order
       ? { src: '/images/icons/scenario/order.png', name: t('realmOrder') }
       : realm === Realm.Destruction
-        ? { src: '/images/icons/scenario/destruction.png', name: t('realmDestruction') }
+        ? {
+            src: '/images/icons/scenario/destruction.png',
+            name: t('realmDestruction'),
+          }
         : null;
   if (icon == null) return null;
-  return <img src={icon.src} width={24} height={24} alt={icon.name} title={icon.name} />;
+  return (
+    <img
+      src={icon.src}
+      width={24}
+      height={24}
+      alt={icon.name}
+      title={icon.name}
+    />
+  );
 };
 
-const JournalLinkList = ({ links }: { links: (JournalLink | undefined)[] }): ReactElement => {
+const JournalLinkList = ({
+  links,
+}: {
+  links: (JournalLink | undefined)[];
+}): ReactElement => {
   const present = links.filter((link) => link != null);
   return (
     <>
@@ -210,7 +229,10 @@ export const Zone = (): ReactElement => {
           <Link className="button is-small" to={`/kills?zoneId=${zone.id}`}>
             {t('pages:zonePage.recentKills')}
           </Link>
-          <Link className="button is-small" to={`/zone-comparison?zoneA=${zone.id}`}>
+          <Link
+            className="button is-small"
+            to={`/zone-comparison?zoneA=${zone.id}`}
+          >
             {t('pages:mapPage.compareZone')}
           </Link>
         </div>
@@ -276,7 +298,9 @@ export const Zone = (): ReactElement => {
                       </td>
                       <td>{formatRankRange(point.rankMin, point.rankMax)}</td>
                       <td>
-                        <JournalLinkList links={[chapterJournalLink(entries, point)]} />
+                        <JournalLinkList
+                          links={[chapterJournalLink(entries, point)]}
+                        />
                       </td>
                     </tr>
                   ))}
@@ -298,7 +322,9 @@ export const Zone = (): ReactElement => {
                       </td>
                       <td />
                       <td>
-                        <JournalLinkList links={[warcampJournalLink(entries, point)]} />
+                        <JournalLinkList
+                          links={[warcampJournalLink(entries, point)]}
+                        />
                       </td>
                     </tr>
                   ))}
@@ -338,7 +364,11 @@ export const Zone = (): ReactElement => {
                         </td>
                         <td>
                           <JournalLinkList
-                            links={activityJournalLinks(entries, 'Objective', name)}
+                            links={activityJournalLinks(
+                              entries,
+                              'Objective',
+                              name,
+                            )}
                           />
                         </td>
                       </tr>
@@ -351,7 +381,11 @@ export const Zone = (): ReactElement => {
                         <td>{focusButton(point, name)}</td>
                         <td>
                           <JournalLinkList
-                            links={activityJournalLinks(entries, 'Objective', name)}
+                            links={activityJournalLinks(
+                              entries,
+                              'Objective',
+                              name,
+                            )}
                           />
                         </td>
                       </tr>
@@ -404,7 +438,11 @@ export const Zone = (): ReactElement => {
                   </td>
                   <td>
                     <JournalLinkList
-                      links={activityJournalLinks(entries, 'Public Quest', point.name)}
+                      links={activityJournalLinks(
+                        entries,
+                        'Public Quest',
+                        point.name,
+                      )}
                     />
                   </td>
                 </tr>
@@ -424,7 +462,9 @@ export const Zone = (): ReactElement => {
             <li key={pointKey(point)}>
               {focusButton(point, point.name)}
               {point.importance === 'MAJOR' && (
-                <span className="tag is-dark ml-2">{t('pages:zonePage.major')}</span>
+                <span className="tag is-dark ml-2">
+                  {t('pages:zonePage.major')}
+                </span>
               )}
               {point.liveEvent && (
                 <span className="tag is-warning is-light ml-2">

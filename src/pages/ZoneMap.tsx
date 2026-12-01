@@ -81,7 +81,8 @@ const getFiltersFromSearch = (search: URLSearchParams): HeatmapFilters => {
   };
 };
 
-const isValidId = (value: string): boolean => value.trim() === '' || /^\d+$/.test(value.trim());
+const isValidId = (value: string): boolean =>
+  value.trim() === '' || /^\d+$/.test(value.trim());
 
 const filtersEqual = (left: HeatmapFilters, right: HeatmapFilters): boolean =>
   left.period === right.period &&
@@ -110,8 +111,14 @@ export const ZoneMap = (): ReactElement => {
   }, [search]);
 
   const size = 500;
-  const from = useMemo(() => getPeriodStart(appliedFilters.period), [appliedFilters.period]);
-  const to = useMemo(() => Math.floor(Date.now() / 1000), [appliedFilters.period, search]);
+  const from = useMemo(
+    () => getPeriodStart(appliedFilters.period),
+    [appliedFilters.period],
+  );
+  const to = useMemo(
+    () => Math.floor(Date.now() / 1000),
+    [appliedFilters.period, search],
+  );
 
   const { loading, error, data } = useQuery<GetZoneHeatmapQuery>(ZONE_HEATMAP, {
     variables: {
@@ -208,71 +215,103 @@ export const ZoneMap = (): ReactElement => {
                 value: option,
                 label: t(`components:killsFilters.${option}`),
               }))}
-              onChange={(period) => setDraftFilters((current) => ({ ...current, period: period as HeatmapPeriod }))}
+              onChange={(period) =>
+                setDraftFilters((current) => ({
+                  ...current,
+                  period: period as HeatmapPeriod,
+                }))
+              }
             />
             <WarhammerTextInput
               id="zone-heatmap-killer"
               label={t('pages:mapPage.killerCharacter')}
               value={draftFilters.killerId}
               inputMode="numeric"
-              onChange={(killerId) => setDraftFilters((current) => ({ ...current, killerId }))}
+              onChange={(killerId) =>
+                setDraftFilters((current) => ({ ...current, killerId }))
+              }
             />
             <WarhammerTextInput
               id="zone-heatmap-victim"
               label={t('pages:mapPage.victimCharacter')}
               value={draftFilters.victimId}
               inputMode="numeric"
-              onChange={(victimId) => setDraftFilters((current) => ({ ...current, victimId }))}
+              onChange={(victimId) =>
+                setDraftFilters((current) => ({ ...current, victimId }))
+              }
             />
             <WarhammerTextInput
               id="zone-heatmap-killer-guild"
               label={t('pages:mapPage.killerGuild')}
               value={draftFilters.killerGuildId}
               inputMode="numeric"
-              onChange={(killerGuildId) => setDraftFilters((current) => ({ ...current, killerGuildId }))}
+              onChange={(killerGuildId) =>
+                setDraftFilters((current) => ({ ...current, killerGuildId }))
+              }
             />
             <WarhammerTextInput
               id="zone-heatmap-victim-guild"
               label={t('pages:mapPage.victimGuild')}
               value={draftFilters.victimGuildId}
               inputMode="numeric"
-              onChange={(victimGuildId) => setDraftFilters((current) => ({ ...current, victimGuildId }))}
+              onChange={(victimGuildId) =>
+                setDraftFilters((current) => ({ ...current, victimGuildId }))
+              }
             />
             <WarhammerTextInput
               id="zone-heatmap-instance"
               label={t('pages:mapPage.instance')}
               value={draftFilters.instanceId}
               inputMode="numeric"
-              onChange={(instanceId) => setDraftFilters((current) => ({ ...current, instanceId }))}
+              onChange={(instanceId) =>
+                setDraftFilters((current) => ({ ...current, instanceId }))
+              }
             />
           </div>
-          <p className="help zone-heatmap-filter-help">{t('pages:mapPage.filterHelp')}</p>
+          <p className="help zone-heatmap-filter-help">
+            {t('pages:mapPage.filterHelp')}
+          </p>
           {filterValidationError && !idsValid && (
-            <p className="help is-danger" role="alert">{t('pages:mapPage.invalidFilter')}</p>
+            <p className="help is-danger" role="alert">
+              {t('pages:mapPage.invalidFilter')}
+            </p>
           )}
           <div className="zone-heatmap-filter-actions">
             <WarhammerCheckbox
               id="zone-heatmap-solo-only"
               checked={draftFilters.soloOnly}
-              onChange={(soloOnly) => setDraftFilters((current) => ({ ...current, soloOnly }))}
+              onChange={(soloOnly) =>
+                setDraftFilters((current) => ({ ...current, soloOnly }))
+              }
             >
               {t('pages:mapPage.soloOnly')}
             </WarhammerCheckbox>
             <div className="buttons are-small mb-0">
-              <button className="button is-small" type="submit" disabled={!filtersChanged}>
+              <button
+                className="button is-small"
+                type="submit"
+                disabled={!filtersChanged}
+              >
                 {t('pages:mapPage.applyFilters')}
               </button>
-              <WarhammerResetFilters disabled={!hasActiveFilters && !filtersChanged} onClick={resetFilters} />
+              <WarhammerResetFilters
+                disabled={!hasActiveFilters && !filtersChanged}
+                onClick={resetFilters}
+              />
             </div>
           </div>
         </form>
       </WarhammerFilterPanel>
       <p className="mb-4">
-        <Link to={`/kills?period=${appliedFilters.period}&zoneId=${encodeURIComponent(id || '')}`}>
+        <Link
+          to={`/kills?period=${appliedFilters.period}&zoneId=${encodeURIComponent(id || '')}`}
+        >
           {t('pages:mapPage.viewZoneKills')}
         </Link>
         {' · '}
-        <Link to={`/zone-comparison?zoneA=${encodeURIComponent(id || '')}&period=${appliedFilters.period}`}>
+        <Link
+          to={`/zone-comparison?zoneA=${encodeURIComponent(id || '')}&period=${appliedFilters.period}`}
+        >
           {t('pages:mapPage.compareZone')}
         </Link>
       </p>

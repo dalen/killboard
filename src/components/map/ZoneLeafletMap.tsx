@@ -27,7 +27,9 @@ const FitZone = (): null => {
 
   useEffect(() => {
     const updateMinZoom = (): void => {
-      map.setMinZoom(map.getBoundsZoom(MAP_BOUNDS, false, point(0, CONTROL_STRIP)));
+      map.setMinZoom(
+        map.getBoundsZoom(MAP_BOUNDS, false, point(0, CONTROL_STRIP)),
+      );
     };
     // The image may be pulled down by the strip's height, at any zoom
     // (CRS.Simple: one map unit is 2^zoom pixels).
@@ -111,9 +113,11 @@ export const placeMarkerTooltip = (
 ): void => {
   const options = marker.options.icon?.options;
   const [width, height] = (options?.iconSize as
-    [number, number] | undefined) ?? [0, 0];
+    | [number, number]
+    | undefined) ?? [0, 0];
   const [anchorX, anchorY] = (options?.iconAnchor as
-    [number, number] | undefined) ?? [width / 2, height / 2];
+    | [number, number]
+    | undefined) ?? [width / 2, height / 2];
   const place = (direction: 'top' | 'bottom'): void => {
     tooltip.options.direction = direction;
     tooltip.options.offset = [

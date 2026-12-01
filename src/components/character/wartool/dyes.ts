@@ -9,7 +9,10 @@
 export type DyeBytes = readonly number[];
 
 /** A diffuse and a specular colour: R, G, B and strength each, as a dye's or a colour entry's */
-export type DyeColour = { diffuse: readonly number[]; specular: readonly number[] };
+export type DyeColour = {
+  diffuse: readonly number[];
+  specular: readonly number[];
+};
 
 /** What a part is dyed with: the diffuse layers' dyes A and B, and the specular layers' */
 export type PartDyes = { diffuse: DyeBytes; specular: DyeBytes };
@@ -19,7 +22,10 @@ export const packedBytes = (packed: number) =>
   [0, 8, 16, 24].map((shift) => (packed >>> shift) & 0xff);
 
 /** A figure part's dyes from its two colours, either of which can be missing */
-export const partDyes = (a: DyeColour | undefined, b: DyeColour | undefined): PartDyes => {
+export const partDyes = (
+  a: DyeColour | undefined,
+  b: DyeColour | undefined,
+): PartDyes => {
   const none = [0, 0, 0, 0];
   return {
     diffuse: [...(a?.diffuse ?? none), ...(b?.diffuse ?? none)],
@@ -28,7 +34,8 @@ export const partDyes = (a: DyeColour | undefined, b: DyeColour | undefined): Pa
 };
 
 /** Whether either dye has strength, so the dyes change anything */
-export const hasStrength = (dyes: DyeBytes) => (dyes[3] ?? 0) !== 0 || (dyes[7] ?? 0) !== 0;
+export const hasStrength = (dyes: DyeBytes) =>
+  (dyes[3] ?? 0) !== 0 || (dyes[7] ?? 0) !== 0;
 
 /**
  * The decal's own dyes, each replaced by the figure's where the figure's has strength (a dye
@@ -112,7 +119,12 @@ const fitCurve = (p: number, q: number, r: number, above: number) => {
 /** A channel's curve as WAR.exe packs it: y = ((a v + b) v + c) >> 16 below the threshold, else 255 */
 export type DyeCurve = { a: number; b: number; c: number; threshold: number };
 
-const packCurve = ([c0 = 0, c1 = 0, c2 = 0, threshold = 0]: number[]): DyeCurve => ({
+const packCurve = ([
+  c0 = 0,
+  c1 = 0,
+  c2 = 0,
+  threshold = 0,
+]: number[]): DyeCurve => ({
   a: Math.trunc(c0 * 257.003922),
   b: Math.trunc(c1 * 65_536),
   c: 0x80_00 - Math.trunc(c2 * -16_711_680),
@@ -125,14 +137,21 @@ export const applyCurve = (curve: DyeCurve, value: number) => {
   }
   return Math.min(
     255,
-    Math.max(0, Math.floor(((curve.a * value + curve.b) * value + curve.c) / 65_536)),
+    Math.max(
+      0,
+      Math.floor(((curve.a * value + curve.b) * value + curve.c) / 65_536),
+    ),
   );
 };
 
 const identity = packCurve([0, 1, 0, 1]);
 
 /** R, G and B curves: those of dye A and dye B, and of each mix code */
-export type DyePalette = { dyeA: DyeCurve[]; dyeB: DyeCurve[]; mixes: DyeCurve[][] };
+export type DyePalette = {
+  dyeA: DyeCurve[];
+  dyeB: DyeCurve[];
+  mixes: DyeCurve[][];
+};
 
 /**
  * The curves of a decal's dyes, each from the references (`c1` the tint set's average colours,
@@ -197,7 +216,9 @@ const texelCurves = (palette: DyePalette, red: number, green: number) => {
   if (a === 0 && b === 1) {
     return palette.dyeB;
   }
-  const code = mixWeights.findIndex(([weightA, weightB]) => weightA === a && weightB === b);
+  const code = mixWeights.findIndex(
+    ([weightA, weightB]) => weightA === a && weightB === b,
+  );
   return code > 0 ? palette.mixes[code] : undefined;
 };
 
@@ -217,10 +238,17 @@ export const dyePixels = (
     for (let x = 0; x < width; x++) {
       const at = (y * width + x) * 4;
       const tintAt = (y * tintWidth + x) * 4;
-      const curves = texelCurves(palette, tint[tintAt] ?? 0, tint[tintAt + 1] ?? 0);
+      const curves = texelCurves(
+        palette,
+        tint[tintAt] ?? 0,
+        tint[tintAt + 1] ?? 0,
+      );
       if (curves != null && (pixels[at + 3] ?? 0) > 0) {
         for (let channel = 0; channel < 3; channel++) {
-          pixels[at + channel] = applyCurve(curves[channel]!, pixels[at + channel] ?? 0);
+          pixels[at + channel] = applyCurve(
+            curves[channel]!,
+            pixels[at + channel] ?? 0,
+          );
         }
       }
     }

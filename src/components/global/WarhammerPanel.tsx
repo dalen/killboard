@@ -1,4 +1,8 @@
-import React, { type ElementType, type HTMLAttributes, type ReactNode } from 'react';
+import React, {
+  type ElementType,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react';
 
 type HeadingLevel = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
@@ -24,13 +28,12 @@ export const WarhammerPanel = ({
   const Heading = headingLevel;
 
   return (
-    <Panel
-      {...props}
-      className={`warhammer-window-panel ${className}`.trim()}
-    >
+    <Panel {...props} className={`warhammer-window-panel ${className}`.trim()}>
       {heading != null && (
         <div className="warhammer-panel__header">
-          <Heading className={`warhammer-panel__heading ${headingClassName}`.trim()}>
+          <Heading
+            className={`warhammer-panel__heading ${headingClassName}`.trim()}
+          >
             {heading}
           </Heading>
           {headingContent}

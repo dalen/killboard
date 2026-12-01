@@ -106,7 +106,11 @@ const GuildPicker = ({
                 : t('guildFeud.destruction')}
             </span>
           </div>
-          <button className="button is-small is-outlined" type="button" onClick={onClear}>
+          <button
+            className="button is-small is-outlined"
+            type="button"
+            onClick={onClear}
+          >
             {t('guildFeud.changeGuild')}
           </button>
         </div>
@@ -124,7 +128,10 @@ const GuildPicker = ({
           {normalizedSearch.length < 2 ? (
             <p className="help">{t('guildFeud.searchHint')}</p>
           ) : query !== normalizedSearch || loading ? (
-            <progress className="progress is-small" aria-label={t('common:loading')} />
+            <progress
+              className="progress is-small"
+              aria-label={t('common:loading')}
+            />
           ) : error ? (
             <ErrorMessage name={error.name} message={error.message} />
           ) : matchingGuilds.length === 0 ? (
@@ -139,7 +146,11 @@ const GuildPicker = ({
                   onClick={() => {
                     setSearchText('');
                     setQuery('');
-                    onSelect({ id: guild.id, name: guild.name, realm: guild.realm });
+                    onSelect({
+                      id: guild.id,
+                      name: guild.name,
+                      realm: guild.realm,
+                    });
                   }}
                 >
                   <span>{guild.name}</span>
@@ -174,13 +185,13 @@ export const GuildFeudStart = (): ReactElement => {
     data: prefillData,
     loading: prefillLoading,
     variables: prefillVariables,
-  } = useQuery<
-    GuildFeudPrefillData,
-    GuildFeudPrefillVariables
-  >(GUILD_FEUD_PREFILL, {
-    variables: { guildId1: prefillId1, guildId2: prefillId2 },
-    skip: (!guildId1 && !guildId2) || guildId1 === guildId2,
-  });
+  } = useQuery<GuildFeudPrefillData, GuildFeudPrefillVariables>(
+    GUILD_FEUD_PREFILL,
+    {
+      variables: { guildId1: prefillId1, guildId2: prefillId2 },
+      skip: (!guildId1 && !guildId2) || guildId1 === guildId2,
+    },
+  );
 
   useEffect(() => {
     if (
@@ -189,10 +200,18 @@ export const GuildFeudStart = (): ReactElement => {
       prefillVariables.guildId1 === prefillId1 &&
       prefillVariables.guildId2 === prefillId2
     ) {
-      setGuild1(guildId1 ? prefillData.guild1 ?? undefined : undefined);
-      setGuild2(guildId2 ? prefillData.guild2 ?? undefined : undefined);
+      setGuild1(guildId1 ? (prefillData.guild1 ?? undefined) : undefined);
+      setGuild2(guildId2 ? (prefillData.guild2 ?? undefined) : undefined);
     }
-  }, [guildId1, guildId2, prefillData, prefillId1, prefillId2, prefillLoading, prefillVariables]);
+  }, [
+    guildId1,
+    guildId2,
+    prefillData,
+    prefillId1,
+    prefillId2,
+    prefillLoading,
+    prefillVariables,
+  ]);
 
   const updateSelection = (
     side: 'first' | 'second',
@@ -222,7 +241,10 @@ export const GuildFeudStart = (): ReactElement => {
           </li>
         </ul>
       </nav>
-      <WarhammerPanel heading={t('pages:guildFeud.startTitle')} headingLevel="h1">
+      <WarhammerPanel
+        heading={t('pages:guildFeud.startTitle')}
+        headingLevel="h1"
+      >
         <p className="mb-4">{t('pages:guildFeud.startDescription')}</p>
         <div className="columns guild-feud-picker-columns">
           <div className="column">

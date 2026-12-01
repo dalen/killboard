@@ -15,7 +15,15 @@ import {
   WarhammerSelect,
 } from '@/components/global/WarhammerFormControls';
 
-const GROUP_SIZES = ['all', 'solo', 'duo', 'small', 'full', 'warband', 'large'] as const;
+const GROUP_SIZES = [
+  'all',
+  'solo',
+  'duo',
+  'small',
+  'full',
+  'warband',
+  'large',
+] as const;
 
 type GroupSizeFilter = (typeof GROUP_SIZES)[number];
 
@@ -425,10 +433,17 @@ export const ScenarioFilters = ({
           </>
         )}
         <div className="scenario-filter-actions">
-          <button className="button is-primary" type="button" onClick={applyDateFilters}>
+          <button
+            className="button is-primary"
+            type="button"
+            onClick={applyDateFilters}
+          >
             {t('scenarioFilters.applyDateFilters')}
           </button>
-          <WarhammerResetFilters disabled={!hasFilters} onClick={resetFilters} />
+          <WarhammerResetFilters
+            disabled={!hasFilters}
+            onClick={resetFilters}
+          />
           {showPremadeOnly && (
             <WarhammerCheckbox
               id="scenario-premade-only"

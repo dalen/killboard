@@ -1,4 +1,4 @@
-import type { Object3D } from "three";
+import type { Object3D } from 'three';
 import {
   Mesh,
   MeshPhongMaterial,
@@ -6,11 +6,11 @@ import {
   MeshStandardMaterial,
   NoColorSpace,
   ShaderChunk,
-} from "three";
+} from 'three';
 
 /** three.js's Blinn-Phong highlight, which the game material replaces */
 const blinnPhongSpecular =
-  "reflectedLight.directSpecular += irradiance * BRDF_BlinnPhong( directLight.direction, geometryViewDir, geometryNormal, material.specularColor, material.specularShininess ) * material.specularStrength;";
+  'reflectedLight.directSpecular += irradiance * BRDF_BlinnPhong( directLight.direction, geometryViewDir, geometryNormal, material.specularColor, material.specularShininess ) * material.specularStrength;';
 const warSpecularSrgbToLinear = `vec3 warSpecularSrgbToLinear( vec3 value ) {
   vec3 high = pow( value * 0.9478672986 + vec3( 0.0521327014 ), vec3( 2.4 ) );
   vec3 low = value * 0.0773993808;
@@ -27,17 +27,17 @@ class GameMaterial extends MeshPhongMaterial {
   override onBeforeCompile(shader: { fragmentShader: string }) {
     shader.fragmentShader = shader.fragmentShader
       .replace(
-        "#include <lights_phong_pars_fragment>",
+        '#include <lights_phong_pars_fragment>',
         `${warSpecularSrgbToLinear}
 vec3 warSpecularTint;
 float warSpecularPower;
 ${ShaderChunk.lights_phong_pars_fragment.replace(
   blinnPhongSpecular,
-  "reflectedLight.directSpecular += directLight.color * RECIPROCAL_PI * pow( saturate( dot( directLight.direction, reflect( - geometryViewDir, geometryNormal ) ) ), warSpecularPower ) * warSpecularTint;",
+  'reflectedLight.directSpecular += directLight.color * RECIPROCAL_PI * pow( saturate( dot( directLight.direction, reflect( - geometryViewDir, geometryNormal ) ) ), warSpecularPower ) * warSpecularTint;',
 )}`,
       )
       .replace(
-        "#include <specularmap_fragment>",
+        '#include <specularmap_fragment>',
         `float specularStrength = 1.0;
 warSpecularTint = vec3( 0.0 );
 warSpecularPower = shininess;
@@ -53,7 +53,7 @@ warSpecularPower = shininess;
   }
 
   override customProgramCacheKey() {
-    return "war-character";
+    return 'war-character';
   }
 }
 
@@ -69,7 +69,9 @@ const gameMaterial = (material: MeshStandardMaterial) => {
   if (game == null) {
     const specularColorMap =
       material.userData.warSpecularMap ??
-      (material instanceof MeshPhysicalMaterial ? material.specularColorMap : null);
+      (material instanceof MeshPhysicalMaterial
+        ? material.specularColorMap
+        : null);
     // The game reads the mask's bytes as they are, not as sRGB colours
     const specularMap = specularColorMap?.clone() ?? null;
     if (specularMap != null) {
@@ -115,7 +117,10 @@ const gameMaterial = (material: MeshStandardMaterial) => {
 /** Gives every mesh in `object` its game material */
 export const withGameMaterials = (object: Object3D) => {
   object.traverse((child) => {
-    if (child instanceof Mesh && child.material instanceof MeshStandardMaterial) {
+    if (
+      child instanceof Mesh &&
+      child.material instanceof MeshStandardMaterial
+    ) {
       child.material = gameMaterial(child.material);
     }
   });

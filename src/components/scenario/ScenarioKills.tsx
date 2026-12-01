@@ -81,4 +81,4 @@ export const ScenarioKills = ({ id }: { id: string }): ReactElement => {
       perPage={25}
     />
   );
-}
+};

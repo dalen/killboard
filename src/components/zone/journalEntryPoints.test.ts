@@ -9,7 +9,11 @@ import { PublicQuestDifficulty, Realm } from '@/__generated__/graphql';
 
 const position = { zoneId: 9, x: 100, y: 100 };
 
-const chapter = (index: number, name: string, chapterNumber: number): ZoneMapPoint => ({
+const chapter = (
+  index: number,
+  name: string,
+  chapterNumber: number,
+): ZoneMapPoint => ({
   __typename: 'ChapterMapPoint',
   index,
   name,
@@ -65,13 +69,19 @@ const zonePoints = groupZonePoints(
       name: 'Karaz Drengi',
       position,
       mapIcon: null,
-      keep: { id: '5', name: 'Karaz Drengi', realm: Realm.Order, currentRealm: Realm.Order },
+      keep: {
+        id: '5',
+        name: 'Karaz Drengi',
+        realm: Realm.Order,
+        currentRealm: Realm.Order,
+      },
     },
   ],
   '9',
 );
 
-const names = (points: { name: string }[]): string[] => points.map((p) => p.name);
+const names = (points: { name: string }[]): string[] =>
+  points.map((p) => p.name);
 
 describe('journalEntryPoints', () => {
   it("finds a chapter's hub and its public quests", () => {
@@ -85,7 +95,10 @@ describe('journalEntryPoints', () => {
       ],
     });
     expect(names(points.chapters)).toEqual(['Kazad Gromar']);
-    expect(names(points.publicQuests)).toEqual(['Ambush Pass', 'Plague Mist Vale']);
+    expect(names(points.publicQuests)).toEqual([
+      'Ambush Pass',
+      'Plague Mist Vale',
+    ]);
     expect(points.warcamps).toEqual([]);
     expect(points.objectives).toEqual([]);
   });
@@ -100,7 +113,7 @@ describe('journalEntryPoints', () => {
     expect(names(points.chapters)).toEqual(['Hungry Troll Pub']);
   });
 
-  it("finds a warcamp and its objectives and keeps", () => {
+  it('finds a warcamp and its objectives and keeps', () => {
     const points = journalEntryPoints(zonePoints, {
       name: "Gharvin's Brace Warcamp",
       title: 'Warcamp',
@@ -111,7 +124,9 @@ describe('journalEntryPoints', () => {
       ],
     });
     expect(names(points.warcamps)).toEqual(["Gharvin's Brace"]);
-    expect(names(points.objectives)).toEqual(["Hardwater Falls: Artisan's Gift"]);
+    expect(names(points.objectives)).toEqual([
+      "Hardwater Falls: Artisan's Gift",
+    ]);
     expect(names(points.keeps)).toEqual(['Karaz Drengi']);
     expect(points.chapters).toEqual([]);
   });

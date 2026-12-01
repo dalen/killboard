@@ -1,5 +1,8 @@
 import { gql } from '@apollo/client';
-import type { GetZoneQuery, ZoneMapPointsFragment } from '@/__generated__/graphql';
+import type {
+  GetZoneQuery,
+  ZoneMapPointsFragment,
+} from '@/__generated__/graphql';
 
 /**
  * What a zone's map shows of each of its points (ZoneOverviewMap). On Zone
@@ -81,8 +84,14 @@ export type ZoneData = NonNullable<GetZoneQuery['zone']>;
 export type ZoneMapPoint = ZoneMapPointsFragment['mapPoints'][number];
 export type ZoneJournalEntry = ZoneData['warJournalEntries'][number];
 
-export type ChapterPoint = Extract<ZoneMapPoint, { __typename: 'ChapterMapPoint' }>;
-export type WarcampPoint = Extract<ZoneMapPoint, { __typename: 'WarcampMapPoint' }>;
+export type ChapterPoint = Extract<
+  ZoneMapPoint,
+  { __typename: 'ChapterMapPoint' }
+>;
+export type WarcampPoint = Extract<
+  ZoneMapPoint,
+  { __typename: 'WarcampMapPoint' }
+>;
 export type PublicQuestPoint = Extract<
   ZoneMapPoint,
   { __typename: 'PublicQuestMapPoint' }
@@ -92,7 +101,10 @@ export type ObjectivePoint = Extract<
   { __typename: 'BattlefieldObjectiveMapPoint' }
 >;
 export type KeepPoint = Extract<ZoneMapPoint, { __typename: 'KeepMapPoint' }>;
-export type LandmarkPoint = Extract<ZoneMapPoint, { __typename: 'LandmarkMapPoint' }>;
+export type LandmarkPoint = Extract<
+  ZoneMapPoint,
+  { __typename: 'LandmarkMapPoint' }
+>;
 export type ZoneExitPoint = Extract<
   ZoneMapPoint,
   { __typename: 'ZoneTransitionMapPoint' }
@@ -122,7 +134,10 @@ export type GroupedZonePoints = {
 export const pointKey = (point: ZoneMapPoint): string =>
   `${point.__typename}-${point.index}`;
 
-type LiveEventWindow = { startTime: string; endTime: string } | null | undefined;
+type LiveEventWindow =
+  | { startTime: string; endTime: string }
+  | null
+  | undefined;
 
 /** Live event points are only shown while their event is running. */
 export const isLiveEventActive = (
@@ -202,8 +217,10 @@ export const groupZonePoints = (
 };
 
 /** "30–31", or just "38" when the range is a single rank. */
-export const formatRankRange = (min: number, max: number | null | undefined): string =>
-  max == null || max === min ? `${min}` : `${min}–${max}`;
+export const formatRankRange = (
+  min: number,
+  max: number | null | undefined,
+): string => (max == null || max === min ? `${min}` : `${min}–${max}`);
 
 export type JournalLink = {
   /** Route to the storyline entry or activity. */
@@ -278,7 +295,11 @@ export const journalEntryPoints = (
   entry: JournalEntryForMap,
 ): GroupedZonePoints => {
   const activityNames = (type: string): Set<string> =>
-    new Set(entry.activities.filter((a) => a.activityType === type).map((a) => a.name));
+    new Set(
+      entry.activities
+        .filter((a) => a.activityType === type)
+        .map((a) => a.name),
+    );
   const publicQuests = activityNames('Public Quest');
   const objectives = activityNames('Objective');
   const areaName = entry.area?.name;
@@ -300,14 +321,19 @@ export const journalEntryPoints = (
       entry.title === 'Warcamp'
         ? points.warcamps.filter(
             (point) =>
-              areaName?.startsWith(point.name) || entry.name.startsWith(point.name),
+              areaName?.startsWith(point.name) ||
+              entry.name.startsWith(point.name),
           )
         : [],
-    publicQuests: points.publicQuests.filter((point) => publicQuests.has(point.name)),
+    publicQuests: points.publicQuests.filter((point) =>
+      publicQuests.has(point.name),
+    ),
     objectives: points.objectives.filter((point) =>
       objectives.has(splitObjectiveName(point).name),
     ),
-    keeps: points.keeps.filter((point) => objectives.has(point.keep?.name ?? point.name)),
+    keeps: points.keeps.filter((point) =>
+      objectives.has(point.keep?.name ?? point.name),
+    ),
     landmarks: [],
     zoneExits: [],
   };
@@ -334,7 +360,13 @@ export type ExitDirection = 'west' | 'east' | 'north' | 'south';
  * (EA_Window_WorldMap.CreateZoneTransitionPoints): by the map edge the exit
  * lies on, and north for one inside the map.
  */
-export const exitDirection = ({ x, y }: { x: number; y: number }): ExitDirection => {
+export const exitDirection = ({
+  x,
+  y,
+}: {
+  x: number;
+  y: number;
+}): ExitDirection => {
   if (x === 0) return 'west';
   if (x === 65535) return 'east';
   if (y === 65535) return 'south';

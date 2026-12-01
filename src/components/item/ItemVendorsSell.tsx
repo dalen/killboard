@@ -304,9 +304,7 @@ export const ItemVendorsSell = ({ itemId }: { itemId: string | undefined }) => {
               {creatures.map((creature) => (
                 <tr key={`${vendorIndex}-${creature.id}`}>
                   <td>
-                    <Link to={`/creature/${creature.id}`}>
-                      {creature.name}
-                    </Link>
+                    <Link to={`/creature/${creature.id}`}>{creature.name}</Link>
                   </td>
                   <td>
                     {creature.realm === Realm.Order && (

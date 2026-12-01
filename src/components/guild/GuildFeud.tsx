@@ -98,7 +98,7 @@ export const GuildFeud = ({
         }}
         perPage={25}
         mobileCards
-      preserveQueryTime
+        preserveQueryTime
       />
     </WarhammerPanel>
   );

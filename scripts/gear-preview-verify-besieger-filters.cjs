@@ -31,21 +31,65 @@ async function probe(label, where, variables) {
 
 async function main() {
   const cases = [
-    ['Besieger names, all slots and careers', ['{ name: { contains: "Besieger" } }', { first: 50 }]],
-    ['Besieger names in held slots, all careers', ['{ name: { contains: "Besieger" }, slot: { in: $slots } }', { first: 50, slots: heldSlots }]],
-    ['Ironbreaker Besieger held slots', ['{ name: { contains: "Besieger" }, slot: { in: $slots } }', { career: 'IRON_BREAKER', first: 50, slots: heldSlots }]],
-    ['Witch Hunter Besieger held slots', ['{ name: { contains: "Besieger" }, slot: { in: $slots } }', { career: 'WITCH_HUNTER', first: 50, slots: heldSlots }]],
-    ['Shadow Warrior Besieger held slots', ['{ name: { contains: "Besieger" }, slot: { in: $slots } }', { career: 'SHADOW_WARRIOR', first: 50, slots: heldSlots }]],
-    ['Ironbreaker all held items', ['{ slot: { in: $slots } }', { career: 'IRON_BREAKER', first: 50, slots: heldSlots }]],
+    [
+      'Besieger names, all slots and careers',
+      ['{ name: { contains: "Besieger" } }', { first: 50 }],
+    ],
+    [
+      'Besieger names in held slots, all careers',
+      [
+        '{ name: { contains: "Besieger" }, slot: { in: $slots } }',
+        { first: 50, slots: heldSlots },
+      ],
+    ],
+    [
+      'Ironbreaker Besieger held slots',
+      [
+        '{ name: { contains: "Besieger" }, slot: { in: $slots } }',
+        { career: 'IRON_BREAKER', first: 50, slots: heldSlots },
+      ],
+    ],
+    [
+      'Witch Hunter Besieger held slots',
+      [
+        '{ name: { contains: "Besieger" }, slot: { in: $slots } }',
+        { career: 'WITCH_HUNTER', first: 50, slots: heldSlots },
+      ],
+    ],
+    [
+      'Shadow Warrior Besieger held slots',
+      [
+        '{ name: { contains: "Besieger" }, slot: { in: $slots } }',
+        { career: 'SHADOW_WARRIOR', first: 50, slots: heldSlots },
+      ],
+    ],
+    [
+      'Ironbreaker all held items',
+      [
+        '{ slot: { in: $slots } }',
+        { career: 'IRON_BREAKER', first: 50, slots: heldSlots },
+      ],
+    ],
   ];
   const results = [];
-  for (const [label, [where, variables]] of cases) results.push(await probe(label, where, variables));
-  console.log(JSON.stringify(results.map(({ rows, ...result }) => ({
-    ...result,
-    count: rows.length,
-    sample: rows.slice(0, 10),
-  })), null, 2));
-  if (results.some(({ status, errors }) => status !== 200 || errors.length)) process.exitCode = 1;
+  for (const [label, [where, variables]] of cases)
+    results.push(await probe(label, where, variables));
+  console.log(
+    JSON.stringify(
+      results.map(({ rows, ...result }) => ({
+        ...result,
+        count: rows.length,
+        sample: rows.slice(0, 10),
+      })),
+      null,
+      2,
+    ),
+  );
+  if (results.some(({ status, errors }) => status !== 200 || errors.length))
+    process.exitCode = 1;
 }
 
-main().catch((error) => { console.error(error); process.exitCode = 1; });
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

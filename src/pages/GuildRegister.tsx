@@ -200,8 +200,14 @@ export const GuildRegister = (): ReactElement => {
 
   const resetFilters = (): void => {
     const next = new URLSearchParams(search);
-    ['name', 'realm', 'minLevel', 'maxLevel', 'sort', ...GUILD_PAGINATION_KEYS]
-      .forEach((key) => next.delete(key));
+    [
+      'name',
+      'realm',
+      'minLevel',
+      'maxLevel',
+      'sort',
+      ...GUILD_PAGINATION_KEYS,
+    ].forEach((key) => next.delete(key));
     setDraft(new URLSearchParams(next));
     setSearch(next);
   };
@@ -219,9 +225,7 @@ export const GuildRegister = (): ReactElement => {
     if (PAGE_SIZES.includes(nextPageSize) && nextPageSize !== perPage) {
       if (nextPageSize === DEFAULT_PER_PAGE) next.delete('guildPerPage');
       else next.set('guildPerPage', String(nextPageSize));
-      GUILD_PAGINATION_KEYS.slice(0, 3).forEach((key) =>
-        next.delete(key),
-      );
+      GUILD_PAGINATION_KEYS.slice(0, 3).forEach((key) => next.delete(key));
     } else if (nextVariables?.after) {
       next.set('guildAfter', String(nextVariables.after));
       next.delete('guildBefore');
@@ -233,9 +237,7 @@ export const GuildRegister = (): ReactElement => {
       if (previousStart === 0) next.delete('guildPage');
       else next.set('guildPage', String(previousStart));
     } else {
-      GUILD_PAGINATION_KEYS.slice(0, 3).forEach((key) =>
-        next.delete(key),
-      );
+      GUILD_PAGINATION_KEYS.slice(0, 3).forEach((key) => next.delete(key));
     }
     setSearch(next);
     return refetch(nextVariables);
@@ -250,9 +252,15 @@ export const GuildRegister = (): ReactElement => {
     <div className="container is-max-widescreen mt-2">
       <nav className="breadcrumb" aria-label="breadcrumbs">
         <ul>
-          <li><Link to="/">{t('common:home')}</Link></li>
-          <li><Link to="/guilds">{t('pages:guildRegister.guilds')}</Link></li>
-          <li className="is-active"><span>{t('pages:guildRegister.title')}</span></li>
+          <li>
+            <Link to="/">{t('common:home')}</Link>
+          </li>
+          <li>
+            <Link to="/guilds">{t('pages:guildRegister.guilds')}</Link>
+          </li>
+          <li className="is-active">
+            <span>{t('pages:guildRegister.title')}</span>
+          </li>
         </ul>
       </nav>
 
@@ -261,146 +269,197 @@ export const GuildRegister = (): ReactElement => {
         headingLevel="h1"
         className="guild-register-filters-panel mb-4"
       >
-          <p className="has-text-grey mb-2">{t('pages:guildRegister.description')}</p>
-          <p className="has-text-grey is-size-7 mb-4">{t('pages:guildRegister.sortNote')}</p>
-          <form onSubmit={applyFilters}>
-            <div className="columns is-multiline is-align-items-flex-end">
-              <div className="column is-5">
-                <label className="label" htmlFor="guild-register-name">{t('pages:guildRegister.name')}</label>
-                <input
-                  id="guild-register-name"
-                  className="input"
-                  type="search"
-                  value={draft.get('name') ?? ''}
-                  onChange={(event) => updateDraft('name', event.target.value)}
-                />
-              </div>
-              <div className="column is-3">
-                <label className="label" htmlFor="guild-register-realm">{t('pages:guildRegister.realm')}</label>
-                <div className="select is-fullwidth">
-                  <select
-                    id="guild-register-realm"
-                    value={draft.get('realm') ?? ''}
-                    onChange={(event) => updateDraft('realm', event.target.value)}
-                  >
-                    <option value="">{t('pages:guildRegister.allRealms')}</option>
-                    <option value="ORDER">{t('pages:guildRegister.order')}</option>
-                    <option value="DESTRUCTION">{t('pages:guildRegister.destruction')}</option>
-                    <option value="NEUTRAL">{t('pages:guildRegister.neutral')}</option>
-                  </select>
-                </div>
-              </div>
-              <div className="column is-2">
-                <label className="label" htmlFor="guild-register-min-level">{t('pages:guildRegister.minLevel')}</label>
-                <input
-                  id="guild-register-min-level"
-                  className="input"
-                  type="number"
-                  min="1"
-                  max="40"
-                  value={draft.get('minLevel') ?? ''}
-                  onChange={(event) => updateDraft('minLevel', event.target.value)}
-                />
-              </div>
-              <div className="column is-2">
-                <label className="label" htmlFor="guild-register-max-level">{t('pages:guildRegister.maxLevel')}</label>
-                <input
-                  id="guild-register-max-level"
-                  className="input"
-                  type="number"
-                  min="1"
-                  max="40"
-                  value={draft.get('maxLevel') ?? ''}
-                  onChange={(event) => updateDraft('maxLevel', event.target.value)}
-                />
-              </div>
-              <div className="column is-3">
-                <label className="label" htmlFor="guild-register-sort">{t('pages:guildRegister.sortBy')}</label>
-                <div className="select is-fullwidth">
-                  <select
-                    id="guild-register-sort"
-                    value={draft.get('sort') ?? 'name-asc'}
-                    onChange={(event) => updateDraft('sort', event.target.value)}
-                  >
-                    <option value="name-asc">{t('pages:guildRegister.nameAsc')}</option>
-                    <option value="name-desc">{t('pages:guildRegister.nameDesc')}</option>
-                    <option value="level-desc">{t('pages:guildRegister.levelDesc')}</option>
-                    <option value="level-asc">{t('pages:guildRegister.levelAsc')}</option>
-                    <option value="members-desc">{t('pages:guildRegister.membersDesc')}</option>
-                    <option value="members-asc">{t('pages:guildRegister.membersAsc')}</option>
-                  </select>
-                </div>
-              </div>
-              <div className="column is-9">
-                <div className="is-flex is-justify-content-flex-end is-align-items-center is-flex-wrap-wrap gap-2">
-                  <WarhammerResetFilters
-                    disabled={!filtersChanged}
-                    onClick={resetFilters}
-                  />
-                  <button className="button is-primary" type="submit">
-                    {t('pages:guildRegister.applyFilters')}
-                  </button>
-                </div>
+        <p className="has-text-grey mb-2">
+          {t('pages:guildRegister.description')}
+        </p>
+        <p className="has-text-grey is-size-7 mb-4">
+          {t('pages:guildRegister.sortNote')}
+        </p>
+        <form onSubmit={applyFilters}>
+          <div className="columns is-multiline is-align-items-flex-end">
+            <div className="column is-5">
+              <label className="label" htmlFor="guild-register-name">
+                {t('pages:guildRegister.name')}
+              </label>
+              <input
+                id="guild-register-name"
+                className="input"
+                type="search"
+                value={draft.get('name') ?? ''}
+                onChange={(event) => updateDraft('name', event.target.value)}
+              />
+            </div>
+            <div className="column is-3">
+              <label className="label" htmlFor="guild-register-realm">
+                {t('pages:guildRegister.realm')}
+              </label>
+              <div className="select is-fullwidth">
+                <select
+                  id="guild-register-realm"
+                  value={draft.get('realm') ?? ''}
+                  onChange={(event) => updateDraft('realm', event.target.value)}
+                >
+                  <option value="">{t('pages:guildRegister.allRealms')}</option>
+                  <option value="ORDER">
+                    {t('pages:guildRegister.order')}
+                  </option>
+                  <option value="DESTRUCTION">
+                    {t('pages:guildRegister.destruction')}
+                  </option>
+                  <option value="NEUTRAL">
+                    {t('pages:guildRegister.neutral')}
+                  </option>
+                </select>
               </div>
             </div>
-          </form>
+            <div className="column is-2">
+              <label className="label" htmlFor="guild-register-min-level">
+                {t('pages:guildRegister.minLevel')}
+              </label>
+              <input
+                id="guild-register-min-level"
+                className="input"
+                type="number"
+                min="1"
+                max="40"
+                value={draft.get('minLevel') ?? ''}
+                onChange={(event) =>
+                  updateDraft('minLevel', event.target.value)
+                }
+              />
+            </div>
+            <div className="column is-2">
+              <label className="label" htmlFor="guild-register-max-level">
+                {t('pages:guildRegister.maxLevel')}
+              </label>
+              <input
+                id="guild-register-max-level"
+                className="input"
+                type="number"
+                min="1"
+                max="40"
+                value={draft.get('maxLevel') ?? ''}
+                onChange={(event) =>
+                  updateDraft('maxLevel', event.target.value)
+                }
+              />
+            </div>
+            <div className="column is-3">
+              <label className="label" htmlFor="guild-register-sort">
+                {t('pages:guildRegister.sortBy')}
+              </label>
+              <div className="select is-fullwidth">
+                <select
+                  id="guild-register-sort"
+                  value={draft.get('sort') ?? 'name-asc'}
+                  onChange={(event) => updateDraft('sort', event.target.value)}
+                >
+                  <option value="name-asc">
+                    {t('pages:guildRegister.nameAsc')}
+                  </option>
+                  <option value="name-desc">
+                    {t('pages:guildRegister.nameDesc')}
+                  </option>
+                  <option value="level-desc">
+                    {t('pages:guildRegister.levelDesc')}
+                  </option>
+                  <option value="level-asc">
+                    {t('pages:guildRegister.levelAsc')}
+                  </option>
+                  <option value="members-desc">
+                    {t('pages:guildRegister.membersDesc')}
+                  </option>
+                  <option value="members-asc">
+                    {t('pages:guildRegister.membersAsc')}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div className="column is-9">
+              <div className="is-flex is-justify-content-flex-end is-align-items-center is-flex-wrap-wrap gap-2">
+                <WarhammerResetFilters
+                  disabled={!filtersChanged}
+                  onClick={resetFilters}
+                />
+                <button className="button is-primary" type="submit">
+                  {t('pages:guildRegister.applyFilters')}
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
       </WarhammerPanel>
 
       <WarhammerPanel className="guild-register-results-panel">
-      {loading && <progress className="progress" />}
-      {!loading && guilds.length === 0 && (
-        <p className="notification">{t('pages:guildRegister.noResults')}</p>
-      )}
-      {!loading && guilds.length > 0 && (
-        <div className="table-container">
-          <table className={clsx('table is-striped is-hoverable', isMobile ? 'is-narrow' : 'is-fullwidth')}>
-            <thead>
-              <tr>
-                <th>{t('pages:guildRegister.guild')}</th>
-                <th>{t('pages:guildRegister.realm')}</th>
-                <th>{t('pages:guildRegister.level')}</th>
-                <th>{t('pages:guildRegister.members')}</th>
-                <th>{t('pages:guildRegister.leader')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {guilds.map((guild) => (
-                <tr key={guild.id}>
-                  <td>
-                    <div className="is-flex is-align-items-center">
-                      <span className="mr-2"><GuildHeraldry size="32" heraldry={guild.heraldry} realm={guild.realm} /></span>
-                      <Link to={`/guild/${guild.id}`}>{guild.name}</Link>
-                    </div>
-                  </td>
-                  <td>
-                    {guild.realm === Realm.Order
-                      ? t('pages:guildRegister.order')
-                      : guild.realm === Realm.Destruction
-                        ? t('pages:guildRegister.destruction')
-                        : t('common:realmNeutral')}
-                  </td>
-                  <td>{guild.level}</td>
-                  <td>{guild.members?.totalCount ?? '—'}</td>
-                  <td>
-                    {guild.leader ? (
-                      <Link to={`/character/${guild.leader.id}`}>{guild.leader.name}</Link>
-                    ) : '—'}
-                  </td>
+        {loading && <progress className="progress" />}
+        {!loading && guilds.length === 0 && (
+          <p className="notification">{t('pages:guildRegister.noResults')}</p>
+        )}
+        {!loading && guilds.length > 0 && (
+          <div className="table-container">
+            <table
+              className={clsx(
+                'table is-striped is-hoverable',
+                isMobile ? 'is-narrow' : 'is-fullwidth',
+              )}
+            >
+              <thead>
+                <tr>
+                  <th>{t('pages:guildRegister.guild')}</th>
+                  <th>{t('pages:guildRegister.realm')}</th>
+                  <th>{t('pages:guildRegister.level')}</th>
+                  <th>{t('pages:guildRegister.members')}</th>
+                  <th>{t('pages:guildRegister.leader')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      {pageInfo && (
-        <QueryPagination
-          layout="footer"
-          pageInfo={pageInfo}
-          perPage={perPage}
-          onPerPageChange={() => undefined}
-          refetch={changePage}
-        />
-      )}
+              </thead>
+              <tbody>
+                {guilds.map((guild) => (
+                  <tr key={guild.id}>
+                    <td>
+                      <div className="is-flex is-align-items-center">
+                        <span className="mr-2">
+                          <GuildHeraldry
+                            size="32"
+                            heraldry={guild.heraldry}
+                            realm={guild.realm}
+                          />
+                        </span>
+                        <Link to={`/guild/${guild.id}`}>{guild.name}</Link>
+                      </div>
+                    </td>
+                    <td>
+                      {guild.realm === Realm.Order
+                        ? t('pages:guildRegister.order')
+                        : guild.realm === Realm.Destruction
+                          ? t('pages:guildRegister.destruction')
+                          : t('common:realmNeutral')}
+                    </td>
+                    <td>{guild.level}</td>
+                    <td>{guild.members?.totalCount ?? '—'}</td>
+                    <td>
+                      {guild.leader ? (
+                        <Link to={`/character/${guild.leader.id}`}>
+                          {guild.leader.name}
+                        </Link>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {pageInfo && (
+          <QueryPagination
+            layout="footer"
+            pageInfo={pageInfo}
+            perPage={perPage}
+            onPerPageChange={() => undefined}
+            refetch={changePage}
+          />
+        )}
       </WarhammerPanel>
     </div>
   );

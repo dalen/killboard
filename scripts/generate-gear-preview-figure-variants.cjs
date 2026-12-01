@@ -19,15 +19,26 @@ for (const file of sourceFiles) {
     if (requestedVariants !== 0) parts[name] = requestedVariants;
   }
 }
-for (const [name, requestedVariants] of Object.entries(verifiedVariantRequests)) {
+for (const [name, requestedVariants] of Object.entries(
+  verifiedVariantRequests,
+)) {
   if (parts[name] == null) parts[name] = requestedVariants;
 }
 
 const output = {
   schema: 'emissaryx/gear-preview/figure-part-variants/1',
   generated: new Date().toISOString().slice(0, 10),
-  source: sourceFiles.map((file) => path.relative(root, file).replaceAll(path.sep, '/')),
-  parts: Object.fromEntries(Object.entries(parts).sort(([a], [b]) => a.localeCompare(b))),
+  source: sourceFiles.map((file) =>
+    path.relative(root, file).replaceAll(path.sep, '/'),
+  ),
+  parts: Object.fromEntries(
+    Object.entries(parts).sort(([a], [b]) => a.localeCompare(b)),
+  ),
 };
-fs.writeFileSync(path.join(root, 'public/gear-preview/figure-part-variants.v1.json'), `${JSON.stringify(output)}\n`);
-console.log(`Generated ${Object.keys(parts).length} non-default Figleaf variant requests.`);
+fs.writeFileSync(
+  path.join(root, 'public/gear-preview/figure-part-variants.v1.json'),
+  `${JSON.stringify(output)}\n`,
+);
+console.log(
+  `Generated ${Object.keys(parts).length} non-default Figleaf variant requests.`,
+);

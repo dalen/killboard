@@ -31,9 +31,7 @@ export const INSTANCE_GROUPS: InstanceGroup[] = [
   { id: 50, instanceIds: [50], name: "Hunter's Vale" },
 ];
 
-export const getInstanceGroupById = (
-  id: number,
-): InstanceGroup | undefined =>
+export const getInstanceGroupById = (id: number): InstanceGroup | undefined =>
   INSTANCE_GROUPS.find((group) => group.instanceIds.includes(id));
 
 // Falls back to a single-instance "group" for any instance ID the API

@@ -155,10 +155,7 @@ export const CharacterGroup = (): ReactElement => {
             <Link to={`/character/${id}`} className="is-size-7">
               View character page
             </Link>
-            <CharacterInfo
-              id={Number(id)}
-              onLoaded={handleCharacterLoaded}
-            />
+            <CharacterInfo id={Number(id)} onLoaded={handleCharacterLoaded} />
           </div>
         ))}
       </div>

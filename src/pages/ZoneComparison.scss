@@ -3,7 +3,10 @@
 }
 
 .warhammer-filter-grid.zone-comparison-filter-grid {
-  grid-template-columns: minmax(10rem, 1fr) minmax(10rem, 1fr) minmax(8rem, 0.6fr) auto;
+  grid-template-columns: minmax(10rem, 1fr) minmax(10rem, 1fr) minmax(
+      8rem,
+      0.6fr
+    ) auto;
 }
 
 .zone-comparison-reset-action {

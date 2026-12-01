@@ -56,14 +56,22 @@ export const CharacterIdentityHeader = ({
   }
 
   return (
-    <section className="character-identity-card card" aria-label={t('pages:characterPage.characterIdentity')}>
+    <section
+      className="character-identity-card card"
+      aria-label={t('pages:characterPage.characterIdentity')}
+    >
       <img
         className="character-identity-emblem"
         src="/images/corner_icons/ea_icon_corner_character.png"
         alt=""
       />
       <div className="character-identity-main">
-        <a className="character-identity-name" href={`https://www.returnofreckoning.com/armory/character/${id}`} target="_blank" rel="noopener noreferrer">
+        <a
+          className="character-identity-name"
+          href={`https://www.returnofreckoning.com/armory/character/${id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {data.character.name}
         </a>
         <span className="character-identity-career">
@@ -72,8 +80,14 @@ export const CharacterIdentityHeader = ({
         </span>
       </div>
       <div className="character-identity-facts">
-        <span><strong>{t('components:characterInfo.level')}</strong> {data.character.level}</span>
-        <span><strong>{t('components:characterInfo.renownRank')}</strong> {data.character.renownRank}</span>
+        <span>
+          <strong>{t('components:characterInfo.level')}</strong>{' '}
+          {data.character.level}
+        </span>
+        <span>
+          <strong>{t('components:characterInfo.renownRank')}</strong>{' '}
+          {data.character.renownRank}
+        </span>
         {data.character.guildMembership?.guild && (
           <span className="character-identity-guild">
             <strong>{t('components:characterInfo.guild')}</strong>{' '}

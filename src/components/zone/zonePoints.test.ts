@@ -24,17 +24,33 @@ import {
   Realm,
 } from '@/__generated__/graphql';
 
-const fullZone = { nwCornerX: 0, nwCornerY: 0, seCornerX: 65535, seCornerY: 65535 };
+const fullZone = {
+  nwCornerX: 0,
+  nwCornerY: 0,
+  seCornerX: 65535,
+  seCornerY: 65535,
+};
 
 describe('worldToLatLng', () => {
   it('maps the zone corners to the map corners', () => {
     expect(worldToLatLng(0, 0, fullZone)).toEqual([-0, 0]);
-    expect(worldToLatLng(65535, 65535, fullZone)).toEqual([-MAP_SIZE, MAP_SIZE]);
+    expect(worldToLatLng(65535, 65535, fullZone)).toEqual([
+      -MAP_SIZE,
+      MAP_SIZE,
+    ]);
   });
 
   it('accounts for the map setup offset', () => {
-    const setup = { nwCornerX: 1000, nwCornerY: 2000, seCornerX: 3000, seCornerY: 4000 };
-    expect(worldToLatLng(2000, 3000, setup)).toEqual([-MAP_SIZE / 2, MAP_SIZE / 2]);
+    const setup = {
+      nwCornerX: 1000,
+      nwCornerY: 2000,
+      seCornerX: 3000,
+      seCornerY: 4000,
+    };
+    expect(worldToLatLng(2000, 3000, setup)).toEqual([
+      -MAP_SIZE / 2,
+      MAP_SIZE / 2,
+    ]);
   });
 
   it('does not divide by zero for an empty map setup', () => {
@@ -62,7 +78,9 @@ const entries: ZoneJournalEntry[] = [
     title: 'Chapter 15',
     area: { name: 'Kazad Gromar' },
     storyline: { id: '4', name: 'Dwarf Storyline' },
-    activities: [{ id: '333', name: 'Plague Mist Vale', activityType: 'Public Quest' }],
+    activities: [
+      { id: '333', name: 'Plague Mist Vale', activityType: 'Public Quest' },
+    ],
   },
   {
     id: '429',
@@ -70,7 +88,9 @@ const entries: ZoneJournalEntry[] = [
     title: 'Warcamp',
     area: { name: "Gharvin's Brace Warcamp" },
     storyline: { id: '4', name: 'Dwarf Storyline' },
-    activities: [{ id: '334', name: 'Hardwater Falls', activityType: 'Objective' }],
+    activities: [
+      { id: '334', name: 'Hardwater Falls', activityType: 'Objective' },
+    ],
   },
   {
     id: '129',
@@ -78,7 +98,9 @@ const entries: ZoneJournalEntry[] = [
     title: 'Warcamp',
     area: { name: "Krung's Scrappin' Spot Warcamp" },
     storyline: { id: '1', name: 'Greenskin Storyline' },
-    activities: [{ id: '82', name: 'Hardwater Falls', activityType: 'Objective' }],
+    activities: [
+      { id: '82', name: 'Hardwater Falls', activityType: 'Objective' },
+    ],
   },
 ];
 
@@ -104,14 +126,18 @@ describe('journal links', () => {
   });
 
   it("links an objective to each realm's warcamp activity", () => {
-    expect(activityJournalLinks(entries, 'Objective', 'Hardwater Falls')).toEqual([
+    expect(
+      activityJournalLinks(entries, 'Objective', 'Hardwater Falls'),
+    ).toEqual([
       { to: '/storylines/4/429/334', storyline: 'Dwarf Storyline' },
       { to: '/storylines/1/129/82', storyline: 'Greenskin Storyline' },
     ]);
   });
 
   it('only matches activities of the requested type', () => {
-    expect(activityJournalLinks(entries, 'Objective', 'Plague Mist Vale')).toEqual([]);
+    expect(
+      activityJournalLinks(entries, 'Objective', 'Plague Mist Vale'),
+    ).toEqual([]);
   });
 });
 
@@ -127,12 +153,16 @@ describe('splitObjectiveName', () => {
 
   it('separates the objective from its bonus', () => {
     expect(
-      splitObjectiveName(objective("Hardwater Falls: Artisan's Gift", 'Hardwater Falls')),
+      splitObjectiveName(
+        objective("Hardwater Falls: Artisan's Gift", 'Hardwater Falls'),
+      ),
     ).toEqual({ name: 'Hardwater Falls', bonus: "Artisan's Gift" });
   });
 
   it('falls back to the map point name', () => {
-    expect(splitObjectiveName(objective('Gromril Junction: Healing Boon'))).toEqual({
+    expect(
+      splitObjectiveName(objective('Gromril Junction: Healing Boon')),
+    ).toEqual({
       name: 'Gromril Junction',
       bonus: 'Healing Boon',
     });
@@ -195,7 +225,9 @@ describe('groupZonePoints', () => {
 
   it('hides points for live events that are not running', () => {
     const grouped = groupZonePoints(points, '208', now);
-    expect(grouped.publicQuests.map((p) => p.name)).toEqual(['Running Event PQ']);
+    expect(grouped.publicQuests.map((p) => p.name)).toEqual([
+      'Running Event PQ',
+    ]);
     expect(grouped.landmarks).toEqual([]);
   });
 
@@ -204,13 +236,22 @@ describe('groupZonePoints', () => {
   });
 
   it("leaves out the pair zone's points, which lie in that zone", () => {
-    const keep = (index: number, name: string, zoneId: number): ZoneMapPoint => ({
+    const keep = (
+      index: number,
+      name: string,
+      zoneId: number,
+    ): ZoneMapPoint => ({
       __typename: 'KeepMapPoint',
       index,
       name,
       position: { ...position, zoneId },
       mapIcon: null,
-      keep: { id: String(index), name, realm: Realm.Order, currentRealm: Realm.Order },
+      keep: {
+        id: String(index),
+        name,
+        realm: Realm.Order,
+        currentRealm: Realm.Order,
+      },
     });
     const grouped = groupZonePoints(
       [keep(32, 'Well of Qhaysh', 208), keep(35, "Ghrond's Sacristy", 202)],

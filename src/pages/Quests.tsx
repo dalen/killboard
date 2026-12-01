@@ -4,7 +4,11 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import type { GetQuestsQuery, QuestFilterInput } from '@/__generated__/graphql';
-import { QuestRepeatableType, Realm, SortEnumType } from '@/__generated__/schema-types';
+import {
+  QuestRepeatableType,
+  Realm,
+  SortEnumType,
+} from '@/__generated__/schema-types';
 import type { QuestSortInput } from '@/__generated__/schema-types';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { GoldPrice } from '@/components/GoldPrice';
@@ -109,8 +113,10 @@ const getQuestNameFilter = (search: URLSearchParams): QuestFilterInput => {
 const getQuestMinLevelFilter = (search: URLSearchParams): QuestFilterInput => {
   const minLevel = search.get('minLevel');
   const maxLevel = search.get('maxLevel');
-  const parsedMinLevel = minLevel === null || minLevel === '' ? undefined : Number(minLevel);
-  const parsedMaxLevel = maxLevel === null || maxLevel === '' ? undefined : Number(maxLevel);
+  const parsedMinLevel =
+    minLevel === null || minLevel === '' ? undefined : Number(minLevel);
+  const parsedMaxLevel =
+    maxLevel === null || maxLevel === '' ? undefined : Number(maxLevel);
   const validMinLevel =
     parsedMinLevel !== undefined &&
     Number.isInteger(parsedMinLevel) &&
@@ -177,7 +183,8 @@ const getSort = (search: URLSearchParams): QuestSortInput[] => {
   if (field !== 'minLevel' && field !== 'xp' && field !== 'gold') {
     return [];
   }
-  const direction = search.get('direction') === 'DESC' ? SortEnumType.Desc : SortEnumType.Asc;
+  const direction =
+    search.get('direction') === 'DESC' ? SortEnumType.Desc : SortEnumType.Asc;
   return [{ [field]: direction }];
 };
 
@@ -185,7 +192,9 @@ const getAriaSort = (search: URLSearchParams, field: string) => {
   if (search.get('sort') !== field) {
     return 'none' as const;
   }
-  return search.get('direction') === 'DESC' ? ('descending' as const) : ('ascending' as const);
+  return search.get('direction') === 'DESC'
+    ? ('descending' as const)
+    : ('ascending' as const);
 };
 
 const getFilters = (search: URLSearchParams): QuestFilterInput => ({
@@ -346,7 +355,12 @@ export const Quests = (): ReactElement => {
               value={draftSearch.get('minLevel') ?? ''}
               onChange={(value) => {
                 const parsedValue = Number(value);
-                if (value === '' || (Number.isInteger(parsedValue) && parsedValue >= 0 && parsedValue <= 40)) {
+                if (
+                  value === '' ||
+                  (Number.isInteger(parsedValue) &&
+                    parsedValue >= 0 &&
+                    parsedValue <= 40)
+                ) {
                   updateDraftFilters({ minLevel: value });
                 }
               }}
@@ -358,7 +372,12 @@ export const Quests = (): ReactElement => {
               value={draftSearch.get('maxLevel') ?? ''}
               onChange={(value) => {
                 const parsedValue = Number(value);
-                if (value === '' || (Number.isInteger(parsedValue) && parsedValue >= 0 && parsedValue <= 40)) {
+                if (
+                  value === '' ||
+                  (Number.isInteger(parsedValue) &&
+                    parsedValue >= 0 &&
+                    parsedValue <= 40)
+                ) {
                   updateDraftFilters({ maxLevel: value });
                 }
               }}
@@ -369,7 +388,16 @@ export const Quests = (): ReactElement => {
               value={draftSearch.get('type') ?? 'all'}
               options={[
                 { value: 'all', label: t('pages:quests.allTypes') },
-                ...(['group', 'travel', 'tome', 'rvr', 'playerKill', 'epic'] as const).map((type) => ({
+                ...(
+                  [
+                    'group',
+                    'travel',
+                    'tome',
+                    'rvr',
+                    'playerKill',
+                    'epic',
+                  ] as const
+                ).map((type) => ({
                   value: type,
                   label: t(`pages:quests.typeOptions.${type}`),
                 })),
@@ -382,9 +410,18 @@ export const Quests = (): ReactElement => {
               value={draftSearch.get('repeatability') ?? 'all'}
               options={[
                 { value: 'all', label: t('pages:quests.allRepeatability') },
-                { value: QuestRepeatableType.None, label: t('pages:quests.repeatabilityOptions.none') },
-                { value: QuestRepeatableType.Done, label: t('pages:quests.repeatabilityOptions.done') },
-                { value: QuestRepeatableType.Weekly, label: t('pages:quests.repeatabilityOptions.weekly') },
+                {
+                  value: QuestRepeatableType.None,
+                  label: t('pages:quests.repeatabilityOptions.none'),
+                },
+                {
+                  value: QuestRepeatableType.Done,
+                  label: t('pages:quests.repeatabilityOptions.done'),
+                },
+                {
+                  value: QuestRepeatableType.Weekly,
+                  label: t('pages:quests.repeatabilityOptions.weekly'),
+                },
               ]}
               onChange={(value) => updateDraftFilters({ repeatability: value })}
             />
@@ -395,7 +432,10 @@ export const Quests = (): ReactElement => {
               options={[
                 { value: 'all', label: t('pages:quests.allRealms') },
                 { value: Realm.Order, label: t('common:realmOrder') },
-                { value: Realm.Destruction, label: t('common:realmDestruction') },
+                {
+                  value: Realm.Destruction,
+                  label: t('common:realmDestruction'),
+                },
                 { value: Realm.Neutral, label: t('common:realmNeutral') },
               ]}
               onChange={(value) => updateDraftFilters({ realm: value })}
@@ -404,7 +444,9 @@ export const Quests = (): ReactElement => {
           <p className="quest-realm-note">{t('pages:quests.realmNote')}</p>
           <div className="quest-filter-actions">
             <WarhammerResetFilters
-              disabled={!hasQuestFilters(search) && !hasQuestFilters(draftSearch)}
+              disabled={
+                !hasQuestFilters(search) && !hasQuestFilters(draftSearch)
+              }
               onClick={resetFilters}
             />
             <button className="button is-small" type="submit">

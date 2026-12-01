@@ -1,7 +1,7 @@
-import type { CharacterArt, CharacterArtData } from "./types";
-import type { PartDyes } from "./dyes";
-import { packedBytes } from "./dyes";
-import type { FigureBody } from "./figurePartDyes";
+import type { CharacterArt, CharacterArtData } from './types';
+import type { PartDyes } from './dyes';
+import { packedBytes } from './dyes';
+import type { FigureBody } from './figurePartDyes';
 
 /** A figure part of an art: its name (the figleaf source file without ".figpart") and locations */
 export type ArtPart = { name: string; locations: number[] };
@@ -11,24 +11,25 @@ export type CreatureArt = { art: CharacterArt; parts: Map<number, ArtPart> };
 
 /** Words in part names, and what a group of such parts is */
 const groupKinds: [RegExp, string][] = [
-  [/_body_/, "Body"],
-  [/_head_/, "Head"],
-  [/_hair_/, "Hair"],
-  [/_beard_/, "Beard"],
-  [/_hacc_/, "Head accessory"],
-  [/_bacc_/, "Body accessory"],
-  [/_ears?_/, "Ears"],
-  [/_tusks?_/, "Tusks"],
-  [/_earrings?_/, "Earrings"],
-  [/_(?:jewelry|jewellery)_/, "Jewellery"],
-  [/_(?:paint|warpaint|tattoo)_/, "Paint"],
-  [/_horns?_/, "Horns"],
-  [/_eyes?_/, "Eyes"],
-  [/_brows?_/, "Brows"],
-  [/_(?:mustache|moustache)_/, "Moustache"],
+  [/_body_/, 'Body'],
+  [/_head_/, 'Head'],
+  [/_hair_/, 'Hair'],
+  [/_beard_/, 'Beard'],
+  [/_hacc_/, 'Head accessory'],
+  [/_bacc_/, 'Body accessory'],
+  [/_ears?_/, 'Ears'],
+  [/_tusks?_/, 'Tusks'],
+  [/_earrings?_/, 'Earrings'],
+  [/_(?:jewelry|jewellery)_/, 'Jewellery'],
+  [/_(?:paint|warpaint|tattoo)_/, 'Paint'],
+  [/_horns?_/, 'Horns'],
+  [/_eyes?_/, 'Eyes'],
+  [/_brows?_/, 'Brows'],
+  [/_(?:mustache|moustache)_/, 'Moustache'],
 ];
 
-const kindOf = (name: string) => groupKinds.find(([pattern]) => pattern.test(`_${name}_`))?.[1];
+const kindOf = (name: string) =>
+  groupKinds.find(([pattern]) => pattern.test(`_${name}_`))?.[1];
 
 /** The most common kind among `names`, if any has one */
 const commonKind = (names: string[]) => {
@@ -59,7 +60,7 @@ export type TraitChoice = {
 
 /** Bytes R, G, B and strength from the low byte up, as a CSS colour */
 export const packedRgb = (packed: number) =>
-  `#${[0, 8, 16].map((shift) => ((packed >>> shift) & 0xff).toString(16).padStart(2, "0")).join("")}`;
+  `#${[0, 8, 16].map((shift) => ((packed >>> shift) & 0xff).toString(16).padStart(2, '0')).join('')}`;
 
 /**
  * The trait bytes of an art and what each chooses: byte g picks the option of part choice group g,
@@ -67,16 +68,20 @@ export const packedRgb = (packed: number) =>
  */
 export const traitChoices = ({ art, parts }: CreatureArt): TraitChoice[] => {
   const choices: TraitChoice[] = art.partChoices.map((group, index) => {
-    const options: TraitOption[] = Array.from({ length: group.optionCount }, (_, value) => {
-      const data = art.figureParts.find(
-        (part) => part.choiceGroup === index && part.choiceOption === value,
-      );
-      return {
-        value,
-        part: data == null ? undefined : parts.get(data.figurePartIndex)?.name,
-        availableAtCreation: data?.availableAtCreation ?? false,
-      };
-    });
+    const options: TraitOption[] = Array.from(
+      { length: group.optionCount },
+      (_, value) => {
+        const data = art.figureParts.find(
+          (part) => part.choiceGroup === index && part.choiceOption === value,
+        );
+        return {
+          value,
+          part:
+            data == null ? undefined : parts.get(data.figurePartIndex)?.name,
+          availableAtCreation: data?.availableAtCreation ?? false,
+        };
+      },
+    );
     const kind = commonKind(
       options.flatMap((option) => (option.part == null ? [] : [option.part])),
     );
@@ -87,17 +92,19 @@ export const traitChoices = ({ art, parts }: CreatureArt): TraitChoice[] => {
     const users = art.figureParts.filter(
       (part) => part.colorChoiceA === j || part.colorChoiceB === j,
     );
-    const kinds = users.map((part) => kindOf(parts.get(part.figurePartIndex)?.name ?? ""));
+    const kinds = users.map((part) =>
+      kindOf(parts.get(part.figurePartIndex)?.name ?? ''),
+    );
     const firstKind = kinds.find((kind) => kind != null);
     let label = `Colour ${j + 1}`;
-    if (kinds.some((kind) => kind === "Hair" || kind === "Beard")) {
-      label = "Hair colour";
-    } else if (kinds.includes("Body")) {
-      label = "Skin colour";
+    if (kinds.some((kind) => kind === 'Hair' || kind === 'Beard')) {
+      label = 'Hair colour';
+    } else if (kinds.includes('Body')) {
+      label = 'Skin colour';
     } else if (firstKind != null) {
       // Not the skin: a head's second dye (the eyes on the player arts), an accessory's...
       const dyeB = users.every((part) => part.colorChoiceA !== j);
-      label = `${firstKind} colour${dyeB ? " (dye B)" : ""}`;
+      label = `${firstKind} colour${dyeB ? ' (dye B)' : ''}`;
     }
     choices.push({
       index: art.partChoices.length + j,
@@ -135,7 +142,10 @@ export type TraitLook = {
   /** All visible equipment state requests, ordered so the last nonzero nibble wins. */
   variantRequests?: number[];
   /** Restored per-atlas material tint for skin-only player base textures. */
-  skinPaletteTints?: Record<string, readonly [number, number, number] | undefined>;
+  skinPaletteTints?: Record<
+    string,
+    readonly [number, number, number] | undefined
+  >;
   /** Selected source parts that contribute atlas decals but have no published GLB on any body. */
   decalOnlyParts?: string[];
 };
@@ -152,8 +162,10 @@ const mt19937 = (seed: number) => {
   return () => {
     if (index >= 624) {
       for (let i = 0; i < 624; i++) {
-        const y = (state[i]! & 0x80_00_00_00) | (state[(i + 1) % 624]! & 0x7f_ff_ff_ff);
-        state[i] = state[(i + 397) % 624]! ^ (y >>> 1) ^ (y & 1 ? 0x99_08_b0_df : 0);
+        const y =
+          (state[i]! & 0x80_00_00_00) | (state[(i + 1) % 624]! & 0x7f_ff_ff_ff);
+        state[i] =
+          state[(i + 397) % 624]! ^ (y >>> 1) ^ (y & 1 ? 0x99_08_b0_df : 0);
       }
       index = 0;
     }
@@ -179,17 +191,25 @@ export const drawnTraits = (art: CharacterArt, traits: number[] = []) => {
   }
   const next = mt19937(seed);
   const counts = [
-    ...art.partChoices.filter((choice) => choice.sharedRowGroup < 0).map((c) => c.optionCount),
+    ...art.partChoices
+      .filter((choice) => choice.sharedRowGroup < 0)
+      .map((c) => c.optionCount),
     ...art.colorChoices.map((choice) => choice.entryCount),
   ];
-  return counts.map((count) => (count === 0 ? 0xff : next() % count)).slice(0, 15);
+  return counts
+    .map((count) => (count === 0 ? 0xff : next() % count))
+    .slice(0, 15);
 };
 
 /**
  * A drawn part's dyes: each dye's colour choice's entry picked by its trait byte (the bytes after
  * the groups'; an option past the choice's entries picks its first, 255 none), else the part's own
  */
-const lookDyes = (art: CharacterArt, data: CharacterArtData, traits: number[]): PartDyes => {
+const lookDyes = (
+  art: CharacterArt,
+  data: CharacterArtData,
+  traits: number[],
+): PartDyes => {
   const dye = (choice: number, ownDiffuse: number, ownSpecular: number) => {
     const colorChoice = art.colorChoices[choice];
     const index = art.partChoices.length + choice;
@@ -197,7 +217,10 @@ const lookDyes = (art: CharacterArt, data: CharacterArtData, traits: number[]): 
     const entry =
       choice < 0 || colorChoice == null || option === 0xff
         ? undefined
-        : art.colorEntries[colorChoice.firstEntry + (option < colorChoice.entryCount ? option : 0)];
+        : art.colorEntries[
+            colorChoice.firstEntry +
+              (option < colorChoice.entryCount ? option : 0)
+          ];
     return {
       diffuse: packedBytes(entry?.diffuse ?? ownDiffuse),
       specular: packedBytes(entry?.specular ?? ownSpecular),
@@ -211,7 +234,10 @@ const lookDyes = (art: CharacterArt, data: CharacterArtData, traits: number[]): 
   };
 };
 
-export const traitLook = ({ art, parts }: CreatureArt, traits: number[]): TraitLook => {
+export const traitLook = (
+  { art, parts }: CreatureArt,
+  traits: number[],
+): TraitLook => {
   const decided = new Set<number>();
   for (const data of art.figureParts) {
     if (data.choiceGroup >= 0) {
@@ -223,7 +249,8 @@ export const traitLook = ({ art, parts }: CreatureArt, traits: number[]): TraitL
   const drawn = art.figureParts.filter(
     (data) =>
       data.figurePartIndex >= 0 &&
-      (data.choiceGroup < 0 || data.choiceOption === (traits[data.choiceGroup] ?? 0)),
+      (data.choiceGroup < 0 ||
+        data.choiceOption === (traits[data.choiceGroup] ?? 0)),
   );
   const owners = new Map<number, { part: string; size: number }>();
   for (const data of drawn) {
