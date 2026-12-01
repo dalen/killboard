@@ -581,20 +581,20 @@ const NpcModel = ({
   const npc = useGLTF(modelUrl);
   // The loader caches the scene, and a skinned scene needs a deep copy to be shown twice
   const scene = useMemo(() => {
-    const figure = withGameMaterials(cloneSkinned(npc.scene));
+    const clone = withGameMaterials(cloneSkinned(npc.scene));
+    const tintMaterials = (material: MeshPhongMaterial) => {
+      const atlas = /^skin_\d+$/.test(material.name)
+        ? material.name
+        : undefined;
+      const tint = atlas ? skinPaletteTints?.[atlas] : undefined;
+      if (!tint) return material;
+      const copy = material.clone();
+      copy.color.multiply(new Color().setRGB(tint[0], tint[1], tint[2]));
+      return copy;
+    };
     if (playerBaseHost && skinPaletteTints) {
-      figure.traverse((child) => {
+      clone.traverse((child) => {
         if (!(child instanceof Mesh)) return;
-        const tintMaterials = (material: MeshPhongMaterial) => {
-          const atlas = /^skin_\d+$/.test(material.name)
-            ? material.name
-            : undefined;
-          const tint = atlas ? skinPaletteTints[atlas] : undefined;
-          if (!tint) return material;
-          const copy = material.clone();
-          copy.color.multiply(new Color().setRGB(tint[0], tint[1], tint[2]));
-          return copy;
-        };
         child.material = Array.isArray(child.material)
           ? child.material.map((material) =>
               material instanceof MeshPhongMaterial
@@ -606,7 +606,7 @@ const NpcModel = ({
             : child.material;
       });
     }
-    return figure;
+    return clone;
   }, [npc.scene, playerBaseHost, skinPaletteTints]);
   const mixer = useMemo(() => new AnimationMixer(scene), [scene]);
   const activeHeldMotionRef = useRef<ActiveHeldMotion | null>(null);
@@ -744,9 +744,9 @@ const NpcModel = ({
                         for (let i = 0; i < pixels.length; i += 4) {
                           if (pixels[i + 3] === 0) continue;
                           count += 1;
-                          red += pixels[i]!;
-                          green += pixels[i + 1]!;
-                          blue += pixels[i + 2]!;
+                          red += pixels[i];
+                          green += pixels[i + 1];
+                          blue += pixels[i + 2];
                         }
                         return {
                           count,
@@ -1121,16 +1121,16 @@ const NpcViewer = ({
       // No parts are published on the skeleton: the model keeps its own, in the look's colours
       return { locations: [], pieces: [], missing: [], figure, noParts: true };
     }
-    const figuresIndex = figures.data;
+    const publishedFigures = figures.data;
     return {
       locations: look.decided,
       pieces: look.parts
-        .filter((part) => hasFigurePart(figuresIndex, part.part, body))
+        .filter((part) => hasFigurePart(publishedFigures, part.part, body))
         .map((part) => ({ part: part.part, body, locations: part.locations })),
       missing: look.parts
         .filter(
           (part) =>
-            !hasFigurePart(figuresIndex, part.part, body) &&
+            !hasFigurePart(publishedFigures, part.part, body) &&
             !look.decalOnlyParts?.includes(part.part),
         )
         .map((part) => part.part),

@@ -6,9 +6,9 @@ import type {
 } from './types';
 import { useQuery } from '@tanstack/react-query';
 import {
-  useWartoolDataProvider,
   type WartoolRecordProvider,
   type WartoolTintSet,
+  useWartoolDataProvider,
 } from './sourceData';
 import { clientAssetsUrl } from './npcAssets';
 import type { DyeBytes, PartDyes } from './dyes';
@@ -249,6 +249,7 @@ const loadPixels = async (url: string): Promise<Pixels | undefined> => {
     );
   }
   const pixels = await entry.promise;
+  // oxlint-disable-next-line unicorn/prefer-spread -- spreading would turn the Uint8ClampedArray into number[]
   return pixels ? { ...pixels, data: pixels.data.slice() } : undefined;
 };
 

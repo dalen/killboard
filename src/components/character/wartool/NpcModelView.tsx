@@ -10,9 +10,9 @@ import type {
 } from './npcAssets';
 import type { MiscHeldMotionRow } from '../gearPreviewHeldMotion';
 import {
-  WartoolSourceDataProvider,
   type WartoolAppearanceSnapshot,
   type WartoolDyeSnapshot,
+  WartoolSourceDataProvider,
 } from './sourceData';
 
 const loadNpcViewer = () => import('./NpcViewer');

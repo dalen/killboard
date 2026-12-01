@@ -122,7 +122,7 @@ const oneHanded = (
   twoHanded: false,
 });
 
-export function loadoutSpecs(career: number): WeaponLoadoutSpec[] {
+export const loadoutSpecs = (career: number): WeaponLoadoutSpec[] => {
   const skills = careerSkills[career] ?? 0;
   const availableMelee = melee.filter((weapon) => can(skills, weapon.skill));
   const specs: WeaponLoadoutSpec[] = [];
@@ -187,12 +187,10 @@ export function loadoutSpecs(career: number): WeaponLoadoutSpec[] {
     );
   }
   return specs;
-}
+};
 
-export function matrixWield(
+export const matrixWield = (
   matrix: Map<number, number[]>,
   mainKind: number,
   offKind: number,
-): number {
-  return matrix.get(mainKind)?.[offKind] || 1;
-}
+): number => matrix.get(mainKind)?.[offKind] || 1;

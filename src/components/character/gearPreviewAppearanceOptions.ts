@@ -1,6 +1,6 @@
-export interface AppearanceOptionParts {
+export type AppearanceOptionParts = {
   parts: string[];
-}
+};
 
 /** Remove creator choices whose source-backed figure assets failed for this body. */
 export const availableAppearanceOptions = <T extends AppearanceOptionParts>(

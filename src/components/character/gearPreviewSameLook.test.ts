@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findSameLookMatch, type SameLookGroup } from './gearPreviewSameLook';
+import { type SameLookGroup, findSameLookMatch } from './gearPreviewSameLook';
 
 const groups: SameLookGroup[] = [
   {

@@ -5,28 +5,28 @@ export type WeaponPose = {
   hasWeapon: boolean;
 };
 
-export function resolveWeaponPose(
+export const resolveWeaponPose = (
   meleeKind: number,
   offKind: number,
   rangedKind: number,
   requested: string,
   available: readonly string[],
   lookup: (main: number, off: number) => string | undefined,
-): WeaponPose {
+): WeaponPose => {
   const melee = meleeKind || offKind ? lookup(meleeKind, offKind) : undefined;
   const ranged = rangedKind ? lookup(rangedKind, 0) : undefined;
   const usable = (tag: string | undefined): tag is string =>
-    !!tag && tag !== 'un' && available.includes(tag);
+    tag !== undefined && tag !== '' && tag !== 'un' && available.includes(tag);
   const meleeReady = usable(melee);
   const rangedReady = usable(ranged);
-  const hasWeapon = !!(meleeKind || offKind || rangedKind);
+  const hasWeapon = Boolean(meleeKind || offKind || rangedKind);
   const preferred =
     hasWeapon && available.includes(requested)
       ? requested
       : meleeReady
-        ? melee!
+        ? melee
         : rangedReady
-          ? ranged!
+          ? ranged
           : 'un';
   const stance = available.includes(preferred)
     ? preferred
@@ -39,8 +39,7 @@ export function resolveWeaponPose(
       rangedReady && stance === ranged && (!meleeReady || stance !== melee),
     hasWeapon,
   };
-}
+};
 
-export function weaponIsStowed(slot: string, rangedDrawn: boolean): boolean {
-  return slot === 'RANGED_WEAPON' ? !rangedDrawn : rangedDrawn;
-}
+export const weaponIsStowed = (slot: string, rangedDrawn: boolean): boolean =>
+  slot === 'RANGED_WEAPON' ? !rangedDrawn : rangedDrawn;
