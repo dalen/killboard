@@ -1586,6 +1586,8 @@ export const GearPreview = ({ id }: { id: number }) => {
   }, [initialHash]);
   const initialGender = Number(initialHash.get('gender')) === 2 ? 2 : 1;
   const routeId = useRef(id);
+  const initialLoadoutSequence = useRef(0);
+  const initialLoadoutCharacterId = useRef<string | null>(null);
   const careerChangeSequence = useRef(0);
   const equipmentSetApplySequence = useRef(0);
   const appearanceUpdateSequence = useRef(0);
@@ -1694,6 +1696,8 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [appearanceOverrides, setAppearanceOverrides] = useState<
     Record<string, GearItem | null>
   >({});
+  const [importedAppearancesCleared, setImportedAppearancesCleared] =
+    useState(false);
   const [rotate, setRotate] = useState(() => initialHash.get('rotate') === '1');
   const [animate, setAnimate] = useState(
     () => initialHash.get('animate') !== '0',
@@ -2555,6 +2559,8 @@ export const GearPreview = ({ id }: { id: number }) => {
   useEffect(() => {
     if (routeId.current === id) return;
     routeId.current = id;
+    initialLoadoutSequence.current += 1;
+    initialLoadoutCharacterId.current = null;
     appearanceUpdateSequence.current += 1;
     careerWasChanged.current = false;
     careerChangeSequence.current += 1;
@@ -2745,11 +2751,13 @@ export const GearPreview = ({ id }: { id: number }) => {
     if (
       careerWasChanged.current ||
       !character ||
+      initialLoadoutCharacterId.current === character.id ||
       !figures ||
       !lookBody ||
       (restoredIds.length > 0 && !restoredItems.data)
     )
       return;
+    const sequence = initialLoadoutSequence.current;
     const restoredItemNodes = restoredItems.data?.items.nodes ?? [];
     const next: Record<string, GearItem> = {};
     for (const slot of previewSlots) {
@@ -2828,7 +2836,8 @@ export const GearPreview = ({ id }: { id: number }) => {
       ),
     ];
     const applyRestoredLoadout = () => {
-      if (!active) return;
+      if (!active || sequence !== initialLoadoutSequence.current) return;
+      initialLoadoutCharacterId.current = character.id;
       startTransition(() => {
         setOverrides(next);
         setAppearanceOverrides(appearances);
@@ -3874,12 +3883,16 @@ export const GearPreview = ({ id }: { id: number }) => {
     );
     await (assetsReady ?? preloadGearPreviewModels(set.items));
     if (!canApply()) return;
+    initialLoadoutSequence.current += 1;
+    initialLoadoutCharacterId.current = characterForLook?.id ?? null;
     startTransition(() => {
       setOverrides((current) => ({
         ...current,
         ...emptySlots,
         ...Object.fromEntries(pieces),
       }));
+      setAppearanceOverrides({});
+      setImportedAppearancesCleared(true);
       setHidden((current) =>
         current.filter((slot) => !replaceSlots.includes(slot)),
       );
@@ -4417,6 +4430,8 @@ export const GearPreview = ({ id }: { id: number }) => {
   const restoreOriginalCharacter = () => {
     careerChangeSequence.current += 1;
     appearanceUpdateSequence.current += 1;
+    initialLoadoutSequence.current += 1;
+    initialLoadoutCharacterId.current = characterForLook?.id ?? null;
     careerWasChanged.current = true;
     const importedAppearances = Object.fromEntries(
       (characterForLook?.items ?? []).flatMap((entry) =>
@@ -4429,6 +4444,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     setGender(initialGender);
     setOverrides({});
     setAppearanceOverrides(importedAppearances);
+    setImportedAppearancesCleared(false);
     setHidden([]);
     setEquipmentSelectionCleared(false);
     setManualDyeSelections({});
@@ -4462,6 +4478,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     setGender(1);
     setOverrides({});
     setAppearanceOverrides({});
+    setImportedAppearancesCleared(false);
     setHidden([]);
     setEquipmentSelectionCleared(false);
     setManualDyeSelections({});
@@ -4851,7 +4868,9 @@ export const GearPreview = ({ id }: { id: number }) => {
     const profileItem = profileItemForSlot(equipSlot, item);
     const appearanceItem = Object.hasOwn(appearanceOverrides, equipSlot)
       ? (appearanceOverrides[equipSlot] ?? undefined)
-      : (profileItem?.alternateAppearance ?? undefined);
+      : importedAppearancesCleared
+        ? undefined
+        : (profileItem?.alternateAppearance ?? undefined);
     const appearanceMode = paperDollMode === 'appearance';
     const trophySlot = trophySlots.includes(equipSlot);
     const slotAppearanceMode = appearanceMode && !trophySlot;
