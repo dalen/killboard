@@ -742,8 +742,7 @@
     "storylineActivityName": "{{storylineActivityName}}",
     "taskNumber": "#",
     "taskName": "Task",
-    "zone": "Zone",
-    "noTasks": "No task details are recorded for this activity."
+    "zone": "Zone"
   },
   "zonesPage": {
     "title": "Zones",
