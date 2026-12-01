@@ -1024,3 +1024,52 @@
   .gear-preview__slots--bottom { flex-wrap: wrap; }
   .gear-preview__customization { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.gear-preview__same-look-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #090807b8;
+}
+.gear-preview__same-look-dialog {
+  margin: 0;
+  width: min(54rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(82vh, 52rem);
+  padding: 0;
+  border: 1px solid #987a45;
+  color: #e9dfc6;
+  background: #191715;
+  box-shadow: 0 1rem 3rem #000b;
+}
+.gear-preview__same-look-header,
+.gear-preview__same-look-dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid #665634;
+}
+.gear-preview__same-look-header h2 { margin: 0; color: #efd58b; font-size: 1.2rem; }
+.gear-preview__same-look-header p { margin: 0.2rem 0 0; color: #c6b68e; }
+.gear-preview__same-look-list { max-height: calc(82vh - 9rem); overflow: auto; padding: 0.8rem 1.1rem; }
+.gear-preview__same-look-list > section { padding: 0.5rem 0 0.9rem; border-bottom: 1px solid #665634; }
+.gear-preview__same-look-list h3 { margin: 0 0 0.5rem; color: #efd58b; font-size: 1rem; }
+.gear-preview__same-look-list ul { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.gear-preview__same-look-list li { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(10rem, 1fr) auto; gap: 0.4rem 1rem; align-items: center; padding: 0.55rem; background: #25221c; }
+.gear-preview__same-look-list li strong { color: #f2ead8; }
+.gear-preview__same-look-list li span { color: #c6b68e; font-size: 0.85rem; }
+.gear-preview__same-look-list nav { display: flex; gap: 0.7rem; font-size: 0.85rem; }
+.gear-preview__same-look-list nav a { color: #e8c86f; }
+.gear-preview__same-look-list .gear-preview__same-look-worn { border-left: 3px solid #e8c86f; }
+.gear-preview__same-look-dialog footer { justify-content: flex-end; border-top: 1px solid #665634; border-bottom: 0; }
+@media screen and (max-width: 640px) {
+  .gear-preview__same-look-overlay { padding: 0.5rem; }
+  .gear-preview__same-look-dialog { width: calc(100vw - 1rem); max-height: 90vh; }
+  .gear-preview__same-look-list { max-height: calc(90vh - 9rem); }
+  .gear-preview__same-look-list li { grid-template-columns: 1fr; gap: 0.25rem; }
+}

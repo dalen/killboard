@@ -15,6 +15,8 @@ import { EQUIPPED_ITEM_FRAGMENT } from '@/components/character/CharacterItem';
 import { ITEM_FRAGMENT } from '@/components/item/ItemIconWithPopup';
 import { itemFigureClass, itemNameClass } from '@/itemUtils';
 import { resolveWeaponPose, weaponIsStowed } from './gearPreviewWeaponPose';
+import { findSameLookMatch } from './gearPreviewSameLook';
+import type { SameLookGroup, SameLookMatch } from './gearPreviewSameLook';
 import type { MiscHeldMotionRow } from './gearPreviewHeldMotion';
 import { loadoutSpecs } from './gearPreviewWeaponLoadouts';
 import { availableAppearanceOptions } from './gearPreviewAppearanceOptions';
@@ -153,6 +155,8 @@ type GearCharacterSearchData = { characters: { nodes?: Array<{ id: string; name:
 type GearSetMembershipSearchData = { items: { nodes: Array<{ id: string; name: string; itemSet?: { id: string; name: string; level: number; items: Array<{ id: string }> } | null }> } };
 type GearBesiegerSearchData = { items: { nodes: GearItem[] } };
 type GearSetCatalogItem = Pick<GearItem, 'id' | 'name' | 'type' | 'slot' | 'modelId' | 'levelRequirement' | 'itemLevel' | 'careerRestriction' | 'raceRestriction'> & { itemSet?: { id: string; name: string; level: number; items: { id: string }[] } | null };
+type SameLookCatalog = { schema: 'emissaryx/gear-preview/look-groups/1'; sourceRevision: string; career: string; groups: SameLookGroup[] };
+type SameLookSourceSeed = { equipSlot: EquipSlot; item: GearItem; appearance?: GearItem; visualItem: GearItem; match: SameLookMatch };
 type CareerCatalogueSnapshot = {
   schemaVersion: 1;
   source: string;
@@ -722,6 +726,14 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [importMessage, setImportMessage] = useState('');
   const [hidden, setHidden] = useState<string[]>(() => initialHash.get('hidden')?.split(',').filter(Boolean) ?? []);
   const [copied, setCopied] = useState(false);
+  const [sameLookOpen, setSameLookOpen] = useState(false);
+  const [sameLookRequested, setSameLookRequested] = useState(false);
+  const [sameLookItems, setSameLookItems] = useState<GearItem[]>([]);
+  const [sameLookItemsLoading, setSameLookItemsLoading] = useState(false);
+  const [sameLookItemsError, setSameLookItemsError] = useState(false);
+  const sameLookRequestSequence = useRef(0);
+  const sameLookCloseRef = useRef<HTMLButtonElement>(null);
+  const sameLookButtonRef = useRef<HTMLButtonElement>(null);
   const [canvas, setCanvas] = useState<HTMLCanvasElement>();
   const [selectedHead, setSelectedHead] = useState(() => initialHash.get('head') ?? '');
   const [selectedHair, setSelectedHair] = useState(() => initialHash.get('hair') ?? '');
@@ -802,6 +814,9 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [armourCatalogueNotice, setArmourCatalogueNotice] = useState('');
   const characterForLook = data?.character;
   const previewCareer = careerOverride || characterForLook?.career || Career.KnightOfTheBlazingSun;
+  const { value: sameLookCatalog, error: sameLookCatalogError } = usePublicJson<SameLookCatalog>(
+    sameLookRequested ? `/gear-preview/look-groups/v1/${previewCareer}.json` : '',
+  );
   const isGenericDressingRoom = Boolean(careerOverride && characterForLook && (careerWasChanged.current || careerOverride !== characterForLook.career));
   const careerGenders = validGendersForCareer(previewCareer as Career);
   const lookGender = careerGenders.includes(gender) ? gender : defaultGenderForCareer(previewCareer as Career);
@@ -1443,6 +1458,69 @@ export const GearPreview = ({ id }: { id: number }) => {
     if (best) setSelectedWeaponSet(best[0]);
   }, [careerOverride, characterForLook?.items, equipmentSelectionCleared, previewCareer, selectedWeaponSet, weaponCatalogCareer]);
 
+  const sameLookSourceSeeds: SameLookSourceSeed[] = sameLookCatalog?.career === previewCareer
+    ? [...armorSlots, ...heldSlots].flatMap((equipSlot) => {
+      if (hidden.includes(equipSlot)) return [];
+      const equipped = overrides[equipSlot]
+        ?? (!careerOverride ? characterForLook?.items.find((entry) => entry.equipSlot === equipSlot)?.item : undefined);
+      if (!equipped || equipped.id === '0' || equipped.modelId == null) return [];
+      const appearance = appearanceOverrides[equipSlot];
+      const visualItem = appearance?.modelId != null ? appearance : equipped;
+      const searchSlots = equipSlot === EquipSlot.MainHand
+        ? ['MAIN_HAND', 'EITHER_HAND']
+        : equipSlot === EquipSlot.OffHand
+          ? ['OFF_HAND', 'EITHER_HAND']
+          : [String(equipSlot)];
+      const match = findSameLookMatch(sameLookCatalog.groups, searchSlots, visualItem.id, visualItem.modelId!);
+      const localModelIds = match.itemIds.length ? [] : [...armorCatalogItems, ...weaponCatalogItems]
+        .filter((candidate) => candidate.modelId === visualItem.modelId && slotsAcceptedFor(equipSlot).includes(candidate.slot))
+        .map((candidate) => Number(candidate.id));
+      const itemIds = [...new Set([...match.itemIds, ...localModelIds])];
+      return [{ equipSlot, item: equipped, appearance, visualItem, match: { ...match, itemIds } }];
+    })
+    : [];
+  const sameLookRequestIds = [...new Set(sameLookSourceSeeds.flatMap((source) => source.match.itemIds))];
+  const sameLookRequestKey = sameLookRequestIds.join(',');
+  useEffect(() => {
+    if (!sameLookOpen || !sameLookRequested || sameLookCatalog?.career !== previewCareer) return;
+    let active = true;
+    const requestSequence = ++sameLookRequestSequence.current;
+    setSameLookItems([]);
+    setSameLookItemsError(false);
+    if (!sameLookRequestIds.length) {
+      setSameLookItemsLoading(false);
+      return () => { active = false; };
+    }
+    setSameLookItemsLoading(true);
+    const batches = Array.from({ length: Math.ceil(sameLookRequestIds.length / 50) }, (_, index) =>
+      sameLookRequestIds.slice(index * 50, (index + 1) * 50));
+    void (async () => {
+      const loaded: GearItem[] = [];
+      let hadErrors = false;
+      for (let index = 0; index < batches.length; index += 4) {
+        const results = await Promise.all(batches.slice(index, index + 4).map(async (ids) => {
+          try {
+            const result = await apollo.query<GearItemSearchData>({
+              query: GET_GEAR_ITEMS,
+              variables: { ids: ids.map(String), first: 50 },
+              fetchPolicy: 'network-only',
+            });
+            return result.data?.items.nodes ?? [];
+          } catch {
+            hadErrors = true;
+            return [];
+          }
+        }));
+        loaded.push(...results.flat());
+      }
+      if (!active || requestSequence !== sameLookRequestSequence.current) return;
+      setSameLookItems([...new Map(loaded.map((item) => [item.id, item])).values()]);
+      setSameLookItemsError(hadErrors);
+      setSameLookItemsLoading(false);
+    })();
+    return () => { active = false; };
+  }, [apollo, sameLookCatalog, sameLookOpen, sameLookRequested, previewCareer, sameLookRequestKey]);
+
   if (loading) return <progress className="progress" />;
   if (error) return <ErrorMessage name={error.name} message={error.message} />;
   const character = data?.character;
@@ -1897,6 +1975,19 @@ export const GearPreview = ({ id }: { id: number }) => {
     const item = changedCharacterModel && candidate.id !== '0' && !isGearItemCompatible(candidate, equipSlot, previewCareer, lookRace, lookBody, figures, heldModels) ? empty : candidate;
     return { equipSlot, item };
   });
+  const sameLookItemsById = new Map(sameLookItems.map((item) => [item.id, item]));
+  const sameLookSections = sameLookSourceSeeds.map((source) => {
+    const others = [...new Map(source.match.itemIds
+      .map((id) => sameLookItemsById.get(String(id)))
+      .filter((candidate): candidate is GearItem => Boolean(candidate))
+      .filter((candidate) => candidate.id !== source.visualItem.id
+        && slotsAcceptedFor(source.equipSlot).includes(candidate.slot))
+      .map((candidate) => [candidate.id, candidate])).values()]
+      .sort((left, right) => (left.itemLevel ?? 0) - (right.itemLevel ?? 0)
+        || left.name.localeCompare(right.name)
+        || left.id.localeCompare(right.id));
+    return { ...source, others };
+  });
   const downloadEquipmentList = () => {
     const itemLines = slots.flatMap(({ equipSlot, item }) => {
       if (item.id === '0') return [];
@@ -1920,6 +2011,23 @@ export const GearPreview = ({ id }: { id: number }) => {
     const link = document.createElement('a');
     link.href = blobUrl;
     link.download = `${character.name.trim().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'character'}-gear-list.txt`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+  };
+  const downloadSameLookList = () => {
+    const lines = [
+      `Same look · ${careerLabels[previewCareer as Career] ?? previewCareer}`,
+      ...sameLookSections.flatMap(({ equipSlot, item, appearance, others }) => {
+        const title = `${slotLabels[equipSlot] ?? equipSlot} · ${others.length} other ${others.length === 1 ? 'item' : 'items'} with this look`;
+        const current = `${appearance && appearance.id !== item.id ? `Appearance: ${appearance.name} · ` : ''}Worn: ${item.name} (item ${item.id})`;
+        const related = others.map((other) => `${other.name} · ${other.itemSet?.name ?? 'Uncategorized'} · item ${other.id} · https://killboard.returnofreckoning.com/item/${other.id}`);
+        return ['', title, current, ...related];
+      }),
+    ];
+    const blobUrl = URL.createObjectURL(new Blob([`${lines.join('\r\n')}\r\n`], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = `ror-same-look-${previewCareer.toLowerCase()}-${Date.now()}.txt`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
   };
@@ -2064,6 +2172,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   };
 
   return (
+    <>
     <section className={`gear-preview gear-preview--${activeTab} ${rightPanelOpen ? 'gear-preview--panel-open' : 'gear-preview--panel-closed'}`}>
       <aside className="gear-preview__dresser" aria-label="Dressing room controls">
         <header><strong>Dressing Room</strong></header>
@@ -2142,6 +2251,10 @@ export const GearPreview = ({ id }: { id: number }) => {
           <div className="gear-preview__window-actions">
             <button className="button is-small" onClick={() => { void navigator.clipboard.writeText(window.location.href).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1800); }); }}>{copied ? 'Link copied' : 'Copy link'}</button>
             <button className="button is-small" type="button" onClick={downloadEquipmentList}>Download item list</button>
+            <button className="button is-small" ref={sameLookButtonRef} type="button" onClick={() => {
+              setSameLookRequested(true);
+              setSameLookOpen(true);
+            }}>Same look</button>
             <button className="button is-small" disabled={!canvas} onClick={() => { if (!canvas) return; const link = document.createElement('a'); link.href = canvas.toDataURL('image/png'); link.download = `${isGenericDressingRoom ? `Dressing-Room-${previewCareer}` : character.name}-gear-preview.png`; link.click(); }}>Export</button>
             <button className="button is-small" onClick={() => { restoreOriginalCharacter(); setSpeed(1); setBackdrop('dark'); setRotate(false); setAnimate(true); setActiveTab('looks'); setRightPanelOpen(true); requestAnimationFrame(() => requestAnimationFrame(() => fitRef.current?.())); }}>Reset look</button>
           </div>
@@ -2234,5 +2347,72 @@ export const GearPreview = ({ id }: { id: number }) => {
         <button type="button" className="gear-preview__dye-reset" onClick={() => setManualDyeSelections((current) => { const next = { ...current }; delete next[selectedDyeSlot]; return next; })}>Reset both channels for this slot</button>
       </aside>}
     </section>
+    {sameLookOpen && <div className="gear-preview__same-look-overlay" onMouseDown={(event) => {
+      if (event.target === event.currentTarget) {
+        setSameLookOpen(false);
+        sameLookButtonRef.current?.focus();
+      }
+    }}>
+    <section
+      className="gear-preview__same-look-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gear-preview-same-look-title"
+      tabIndex={-1}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          setSameLookOpen(false);
+          sameLookButtonRef.current?.focus();
+        }
+      }}
+    >
+      <header className="gear-preview__same-look-header">
+        <div><h2 id="gear-preview-same-look-title">Same look</h2><p>{careerLabels[previewCareer as Career] ?? previewCareer}</p></div>
+        <button type="button" ref={sameLookCloseRef} autoFocus onClick={() => {
+          setSameLookOpen(false);
+          sameLookButtonRef.current?.focus();
+        }}>Close</button>
+      </header>
+      <div className="gear-preview__same-look-list">
+        {!sameLookRequested && <p>Choose Same look to compare this career's catalogue.</p>}
+        {sameLookRequested && sameLookCatalog?.career !== previewCareer && !sameLookCatalogError && <p role="status">Loading the look catalogue…</p>}
+        {sameLookRequested && sameLookCatalog?.career !== previewCareer && sameLookCatalogError && <p role="status">The look catalogue could not be loaded. Try again after refreshing.</p>}
+        {sameLookCatalog?.career === previewCareer && sameLookItemsLoading && <p role="status">Finding matching items…</p>}
+        {sameLookCatalog?.career === previewCareer && sameLookItemsError && <p role="status">Some matching item details could not be loaded. The available results are shown.</p>}
+        {sameLookCatalog?.career === previewCareer && !sameLookSections.length && <p>Equip an item to find others with the same look.</p>}
+        {sameLookCatalog?.career === previewCareer && sameLookSections.map(({ equipSlot, item, appearance, match, others }) => (
+          <section key={equipSlot} data-slot={equipSlot} data-match-kind={match.kind} data-match-value={String(match.value)}>
+            <h3>{slotLabels[equipSlot] ?? equipSlot} · {others.length} other {others.length === 1 ? 'item' : 'items'} with this look</h3>
+            {appearance && appearance.id !== item.id && <p>Appearance: {appearance.name}</p>}
+            <ul>
+              <li className="gear-preview__same-look-worn">
+                {item.iconUrl && <img src={item.iconUrl} alt="" width={36} height={36} />}
+                <strong>{item.name}</strong>
+                <span>Worn · item {item.id} · {item.itemSet?.name ?? 'Set not indexed'}</span>
+                <nav aria-label={`${item.name} links`}>
+                  <a href={`https://maartenson.net/ror_item_finder.html?id=${item.id}`} target="_blank" rel="noopener noreferrer">Item Finder</a>
+                  <a href={`https://killboard.returnofreckoning.com/item/${item.id}`} target="_blank" rel="noopener noreferrer">Killboard</a>
+                </nav>
+              </li>
+              {others.map((other) => (
+                <li key={other.id}>
+                  {other.iconUrl && <img src={other.iconUrl} alt="" width={36} height={36} />}
+                  <strong>{other.name}</strong>
+                  <span>{other.itemSet?.name ?? 'Set not indexed'} · Item level {other.itemLevel ?? 'unknown'} · Rank {other.levelRequirement ?? 'unknown'}</span>
+                  <nav aria-label={`${other.name} links`}>
+                    <a href={`https://maartenson.net/ror_item_finder.html?id=${other.id}`} target="_blank" rel="noopener noreferrer">Item Finder</a>
+                    <a href={`https://killboard.returnofreckoning.com/item/${other.id}`} target="_blank" rel="noopener noreferrer">Killboard</a>
+                  </nav>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <footer><button type="button" disabled={sameLookItemsLoading || !sameLookSections.length} onClick={downloadSameLookList}>Download text</button></footer>
+    </section>
+    </div>}
+    </>
   );
 };
