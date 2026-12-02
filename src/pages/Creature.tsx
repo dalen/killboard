@@ -4,10 +4,10 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import type { MapSetup, Query, Zone } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
-import { MapPositions } from '@/components/MapPositions';
 import { MapFallback } from '@/components/MapFallback';
 import { hasUsableMapSetup, isPlayerFacingZone, questTypeIcon } from '../utils';
 import type { ReactElement } from 'react';
+import { CreatureSpawnMap } from '@/components/creature/CreatureSpawnMap';
 import { VendorItems } from '@/components/creature/VendorItems';
 import { GoldPrice } from '@/components/GoldPrice';
 import { ZoneLink } from '@/components/zone/ZoneLink';
@@ -212,18 +212,12 @@ export const Creature = ({
               margin: '0 auto',
             }}
           >
-            <MapPositions
+            <CreatureSpawnMap
+              zoneId={zone.id}
+              mapSetup={mapSetup}
               positions={entry.spawns
                 .filter((spawn) => spawn.position.zone?.id === zone.id)
-                .map((spawn) => ({
-                  x: spawn.position.x,
-                  y: spawn.position.y,
-                }))}
-              zoneId={Number(zone.id)}
-              nwCornerX={mapSetup.nwCornerX}
-              nwCornerY={mapSetup.nwCornerY}
-              seCornerX={mapSetup.seCornerX}
-              seCornerY={mapSetup.seCornerY}
+                .map((spawn) => spawn.position)}
             />
           </div>
         )}
