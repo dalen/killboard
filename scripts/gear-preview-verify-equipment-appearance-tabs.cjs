@@ -354,14 +354,27 @@ withGearPreviewBrowser(async (browser) => {
     }
     await capture('appearance-item-tooltip');
   }
+  let trophyHiddenInAppearance = false;
   if (trophyButton && trophyIconBefore) {
-    const trophyIconAfter = await trophyButton
+    const trophyIconInAppearance = await trophyButton
       .locator('img')
       .getAttribute('src');
-    if (trophyIconAfter !== trophyIconBefore)
+    const trophyLabelInAppearance =
+      await trophyButton.getAttribute('aria-label');
+    const trophyContainer = trophyButton.locator('xpath=..');
+    const trophyMuted = await trophyContainer.evaluate((element) =>
+      element.classList.contains('is-appearance-muted'),
+    );
+    if (
+      trophyIconInAppearance === trophyIconBefore ||
+      !trophyLabelInAppearance?.includes('No alternate appearance') ||
+      !trophyMuted
+    ) {
       throw new Error(
-        'Trophy icon changed with Appearance mode; trophy slots must remain separately handled',
+        'Trophy slots must use muted empty-slot art in Appearance mode',
       );
+    }
+    trophyHiddenInAppearance = true;
   }
   const nonCustomSlot = page
     .locator('.gear-preview__slots button[aria-label^="Jewellery 1:"]')
@@ -392,6 +405,17 @@ withGearPreviewBrowser(async (browser) => {
     .getAttribute('src');
   if (equippedIconAfter !== equippedIconBefore)
     throw new Error('Switching paperdoll modes changed the equipped item icon');
+  let trophyRestoredInEquipment = false;
+  if (trophyButton && trophyIconBefore) {
+    const trophyIconAfter = await trophyButton
+      .locator('img')
+      .getAttribute('src');
+    if (trophyIconAfter !== trophyIconBefore)
+      throw new Error(
+        'Returning to Equipment mode did not restore the trophy item',
+      );
+    trophyRestoredInEquipment = true;
+  }
   await equippedButton.hover();
   await page
     .locator('.gear-preview__item-tooltip')
@@ -508,7 +532,8 @@ withGearPreviewBrowser(async (browser) => {
       appearanceBefore === canvasAfterReturning,
     profileDyeCanvasDiffersFromClearedDyes:
       profileDyeCanvas !== clearedDyeCanvas,
-    trophyIconUnchanged: Boolean(trophyButton && trophyIconBefore),
+    trophyHiddenInAppearance,
+    trophyRestoredInEquipment,
     dyePanelHasControlsOnly: true,
     pageErrors,
     requestFailures,
