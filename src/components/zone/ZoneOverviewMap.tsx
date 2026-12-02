@@ -152,6 +152,7 @@ export const ZoneOverviewMap = ({
   heatmapShown = false,
   heatmapLabel,
   npcs = [],
+  children,
   ref,
 }: {
   zoneId: string;
@@ -167,6 +168,8 @@ export const ZoneOverviewMap = ({
   heatmapLabel?: string;
   /** Service NPCs and quest givers, shown in their own layer. */
   npcs?: readonly HubNpc[];
+  /** More react-leaflet layers, drawn over the points and outside the layer control. */
+  children?: ReactNode;
   ref?: Ref<ZoneOverviewMapHandle>;
 }): ReactElement => {
   const { t } = useTranslation(['common', 'pages']);
@@ -505,6 +508,7 @@ export const ZoneOverviewMap = ({
           </LayersControl.Overlay>
         )}
       </LayersControl>
+      {children}
     </ZoneLeafletMap>
   );
 };
