@@ -100,6 +100,92 @@ withGearPreviewBrowser(async (browser) => {
   await page.keyboard.press('Escape');
   await actions.waitFor({ state: 'detached', timeout: 5000 });
   await body.click();
+  const removeActions = page.getByRole('dialog', {
+    name: 'Body item actions',
+  });
+  await removeActions.waitFor({ state: 'visible', timeout: 5000 });
+  const canvas = page.locator('.gear-preview__stage canvas');
+  const beforeRemove = await canvas.evaluate((element) => element.toDataURL());
+  await removeActions
+    .getByRole('button', { name: 'Remove item', exact: true })
+    .click();
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('.gear-preview__slots--left button[aria-label^="Body:"]')
+        ?.getAttribute('aria-label')
+        ?.includes('Body: Empty'),
+    undefined,
+    { timeout: 15000 },
+  );
+  assert.equal(
+    await body.locator('.gear-preview__appearance-mark').count(),
+    0,
+    'An empty equipment slot must not keep its LOOK badge',
+  );
+  const unequippedLookBadge = await page
+    .locator('.gear-preview__slots button[aria-label]')
+    .evaluateAll((buttons) => {
+      const button = buttons.find((candidate) => {
+        const label = candidate.getAttribute('aria-label') ?? '';
+        return (
+          !label.includes('Empty') &&
+          !label.includes('Visual appearance:') &&
+          !label.startsWith('Trophy')
+        );
+      });
+      return button
+        ? {
+            label: button.getAttribute('aria-label'),
+            hasLookBadge: Boolean(
+              button.querySelector('.gear-preview__appearance-mark'),
+            ),
+          }
+        : null;
+    });
+  assert.ok(
+    unequippedLookBadge,
+    'A non-empty slot without an override should be present',
+  );
+  assert.equal(
+    unequippedLookBadge.hasLookBadge,
+    false,
+    `An item without an alternate appearance must not show LOOK: ${unequippedLookBadge.label}`,
+  );
+  await page.waitForTimeout(800);
+  const afterRemove = await canvas.evaluate((element) => element.toDataURL());
+  assert.notEqual(
+    afterRemove,
+    beforeRemove,
+    'Removing equipped Body must also remove its alternate-appearance mesh from the paperdoll',
+  );
+  await page.screenshot({
+    path: path.join(
+      captures,
+      'body-removed-with-profile-appearance-1920x1080.png',
+    ),
+  });
+
+  await page.getByRole('button', { name: 'Reset look', exact: true }).click();
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('.gear-preview__slots--left button[aria-label^="Body:"]')
+        ?.getAttribute('aria-label')
+        ?.includes('Visual appearance: Sentinel Corslet'),
+    undefined,
+    { timeout: 15000 },
+  );
+  const restoredCanvas = await canvas.evaluate((element) =>
+    element.toDataURL(),
+  );
+  assert.notEqual(
+    restoredCanvas,
+    afterRemove,
+    'Reset Look must restore the imported equipped appearance',
+  );
+
+  await body.click();
   const reopenedActions = page.getByRole('dialog', {
     name: 'Body item actions',
   });
@@ -130,11 +216,27 @@ withGearPreviewBrowser(async (browser) => {
     name: 'Change Body Armour Appearance',
   });
   await appearanceSearch.waitFor({ state: 'visible', timeout: 5000 });
+  const appearanceSearchBounds = await appearanceSearch.boundingBox();
+  assert.ok(
+    appearanceSearchBounds &&
+      appearanceSearchBounds.x >= 0 &&
+      appearanceSearchBounds.y >= 0 &&
+      appearanceSearchBounds.x + appearanceSearchBounds.width <= 1920 &&
+      appearanceSearchBounds.y + appearanceSearchBounds.height <= 1080,
+    `Appearance search should remain within the desktop viewport: ${JSON.stringify(appearanceSearchBounds)}`,
+  );
   assert.ok(
     (await appearanceSearch.innerText()).includes('Appearance only'),
     'Appearance selection should be clearly distinguished from equipment replacement',
   );
   await appearanceSearch.locator('#gear-item-search').fill('Sentinel');
+  await appearanceSearch
+    .locator('.gear-preview__result')
+    .first()
+    .waitFor({ state: 'visible', timeout: 15000 });
+  await page.screenshot({
+    path: path.join(captures, 'body-appearance-search-1920x1080.png'),
+  });
   await page.locator('.gear-preview__identity').click();
   await appearanceSearch.waitFor({ state: 'detached', timeout: 5000 });
   assert.equal(
@@ -154,6 +256,15 @@ withGearPreviewBrowser(async (browser) => {
 
   const bodySearch = page.getByRole('dialog', { name: 'Replace Body Armour' });
   await bodySearch.waitFor({ state: 'visible', timeout: 5000 });
+  const replacementSearchBounds = await bodySearch.boundingBox();
+  assert.ok(
+    replacementSearchBounds &&
+      replacementSearchBounds.x >= 0 &&
+      replacementSearchBounds.y >= 0 &&
+      replacementSearchBounds.x + replacementSearchBounds.width <= 1920 &&
+      replacementSearchBounds.y + replacementSearchBounds.height <= 1080,
+    `Equipment replacement search should remain within the desktop viewport: ${JSON.stringify(replacementSearchBounds)}`,
+  );
   assert.equal(
     await bodySearch
       .getByRole('button', { name: 'Close', exact: true })
@@ -274,6 +385,7 @@ withGearPreviewBrowser(async (browser) => {
         clickOutsideDismissedReplacement: true,
         emptySlotOpenedAndDismissedSearch: true,
         backSlotUsesSameAnchoredMenu: true,
+        removalClearedAppearanceMesh: true,
         itemUnchangedAfterDismissal: true,
         pageErrors,
         failedRequests,

@@ -4820,7 +4820,8 @@ export const GearPreview = ({ id }: { id: number }) => {
       : selectedSlotProfileItem?.alternateAppearance;
   const worn = slots.flatMap(({ equipSlot, item }) => {
     const visualItem = appearanceOverrides[equipSlot] ?? item;
-    return visualItem.modelId == null ||
+    return item.id === '0' ||
+      visualItem.modelId == null ||
       !visibleSlots.has(equipSlot) ||
       hidden.includes(equipSlot)
       ? []
@@ -4982,9 +4983,11 @@ export const GearPreview = ({ id }: { id: number }) => {
         : (profileItem?.alternateAppearance ?? undefined);
     const appearanceMode = paperDollMode === 'appearance';
     const trophySlot = trophySlots.includes(equipSlot);
-    const slotAppearanceMode = appearanceMode && !trophySlot;
+    const slotAppearanceMode = appearanceMode;
     const customizable =
-      appearanceCustomizableSlots.has(equipSlot) && item.id !== '0';
+      !trophySlot &&
+      appearanceCustomizableSlots.has(equipSlot) &&
+      item.id !== '0';
     const displayItem = slotAppearanceMode
       ? customizable && appearanceItem
         ? appearanceItem
@@ -5072,6 +5075,7 @@ export const GearPreview = ({ id }: { id: number }) => {
             >
               <img src={displayItem.iconUrl} alt="" />
               {!slotAppearanceMode &&
+                item.id !== '0' &&
                 appearanceItem &&
                 appearanceItem.id !== item.id && (
                   <span
