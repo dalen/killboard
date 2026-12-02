@@ -4892,7 +4892,12 @@ export const GearPreview = ({ id }: { id: number }) => {
   };
   const loadImportedCharacter = (characterId: string) => {
     if (characterId === String(id)) {
-      setImportMessage('This character is already loaded.');
+      // The same profile can still have been replaced by a generic career preview.
+      // Reload its clean route so the API profile, rather than stale local state/hash,
+      // becomes the source of truth again.
+      window.location.replace(
+        `${window.location.pathname}${window.location.search}`,
+      );
       return;
     }
     careerWasChanged.current = false;
