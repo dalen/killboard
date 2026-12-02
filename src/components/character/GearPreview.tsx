@@ -4053,14 +4053,18 @@ export const GearPreview = ({ id }: { id: number }) => {
         ? preloadGearPreviewModels([{ item, slot }])
         : Promise.resolve();
     void ready.then(() =>
-      startTransition(() =>
+      startTransition(() => {
         setOverrides((current) => {
           const next = { ...current };
           if (item) next[slot] = item;
           else delete next[slot];
           return next;
-        }),
-      ),
+        });
+        setAppearanceOverrides((current) => ({
+          ...current,
+          [slot]: null,
+        }));
+      }),
     );
   };
   const applyGearSet = async (
@@ -6377,6 +6381,10 @@ export const GearPreview = ({ id }: { id: number }) => {
                           careerRestriction: [],
                           raceRestriction: [],
                         },
+                      }));
+                      setAppearanceOverrides((current) => ({
+                        ...current,
+                        [selectedSlot]: null,
                       }));
                       setHidden((current) =>
                         current.filter((slot) => slot !== selectedSlot),
