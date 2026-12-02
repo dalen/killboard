@@ -55,8 +55,8 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "test": "tsc -p . && vitest run && vite build && oxlint --type-aware src",
-    "lint": "oxlint --type-aware src",
+    "test": "tsc -p . && vitest run && vite build && oxlint --type-aware --deny-warnings src",
+    "lint": "oxlint --type-aware --deny-warnings src",
     "lint:fix": "oxlint --type-aware --fix src",
     "codegen": "graphql-codegen",
     "codegen-watch": "graphql-codegen -w",
