@@ -32,6 +32,7 @@ import { ITEM_FRAGMENT } from '@/components/item/ItemIconWithPopup';
 import { itemFigureClass, itemNameClass } from '@/itemUtils';
 import { resolveWeaponPose, weaponIsStowed } from './gearPreviewWeaponPose';
 import { findSameLookMatch } from './gearPreviewSameLook';
+import { armourSetDisplayLabel } from './gearPreviewArmourSetLabel';
 import type { SameLookGroup, SameLookMatch } from './gearPreviewSameLook';
 import type { MiscHeldMotionRow } from './gearPreviewHeldMotion';
 import { loadoutSpecs } from './gearPreviewWeaponLoadouts';
@@ -642,21 +643,6 @@ const GEAR_PROGRESSION_TIERS: Array<{
   { key: 'top', label: 'Top Tier', maxLevel: Number.POSITIVE_INFINITY },
 ];
 
-const canonicalArmourSetLabel = (names: string[]) => {
-  const shortNames = [
-    ...new Set(
-      names.flatMap((name) => name.split('/').map((part) => part.trim())),
-    ),
-  ]
-    .map((name) =>
-      name
-        .replace(/^.*?Guardian's Kit of (?:the )?/i, '')
-        .replace(/^Set of (?:the )?/i, '')
-        .trim(),
-    )
-    .filter((name) => name && !/Guardian's Kit|\bSet of\b/i.test(name));
-  return [...new Set(shortNames)].join(' / ') || names[0] || '';
-};
 const gearProgressionLevel = (set: CompatibleGearSet) => {
   const levels = set.items
     .map(({ item }) => item.itemLevel)
@@ -3640,7 +3626,7 @@ export const GearPreview = ({ id }: { id: number }) => {
       const labels = [entry.name, ...sourceNames].filter(
         (name, index, all) => all.indexOf(name) === index,
       );
-      const displayName = canonicalArmourSetLabel(labels);
+      const displayName = armourSetDisplayLabel(labels);
       const set = sets.get(entry.id) ?? {
         id: entry.id,
         name: entry.name,
@@ -3703,7 +3689,7 @@ export const GearPreview = ({ id }: { id: number }) => {
           ...set,
           aliases: [set.id],
           labels,
-          displayName: canonicalArmourSetLabel(labels),
+          displayName: armourSetDisplayLabel(labels),
         });
         continue;
       }
@@ -3715,14 +3701,14 @@ export const GearPreview = ({ id }: { id: number }) => {
           ...set,
           aliases: [set.id],
           labels,
-          displayName: canonicalArmourSetLabel(labels),
+          displayName: armourSetDisplayLabel(labels),
         });
         continue;
       }
       existing.aliases?.push(set.id);
       for (const label of set.labels?.length ? set.labels : [set.name])
         if (!existing.labels?.includes(label)) existing.labels?.push(label);
-      existing.displayName = canonicalArmourSetLabel(
+      existing.displayName = armourSetDisplayLabel(
         existing.labels?.length ? existing.labels : [existing.name],
       );
     }
