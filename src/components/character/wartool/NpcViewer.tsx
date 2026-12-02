@@ -1106,7 +1106,7 @@ const NpcViewer = ({
     return { pieces, missing, figure };
   }, [figures.data, entry, bodyName, wornModels, careerId]);
   const traits = useMemo(() => {
-    const bodyName =
+    const skeletonBody =
       figures.data == null || entry == null
         ? undefined
         : figureBody(figures.data, entry.skeleton);
@@ -1120,7 +1120,7 @@ const NpcViewer = ({
       };
     }
     const figure = { uses: look.figure, body: look.body };
-    if (bodyName == null || figures.data.bodies[bodyName] == null) {
+    if (skeletonBody == null || figures.data.bodies[skeletonBody] == null) {
       // No parts are published on the skeleton: the model keeps its own, in the look's colours
       return { locations: [], pieces: [], missing: [], figure, noParts: true };
     }
@@ -1128,16 +1128,18 @@ const NpcViewer = ({
     return {
       locations: look.decided,
       pieces: look.parts
-        .filter((part) => hasFigurePart(publishedFigures, part.part, bodyName))
+        .filter((part) =>
+          hasFigurePart(publishedFigures, part.part, skeletonBody),
+        )
         .map((part) => ({
           part: part.part,
-          body: bodyName,
+          body: skeletonBody,
           locations: part.locations,
         })),
       missing: look.parts
         .filter(
           (part) =>
-            !hasFigurePart(publishedFigures, part.part, bodyName) &&
+            !hasFigurePart(publishedFigures, part.part, skeletonBody) &&
             !look.decalOnlyParts?.includes(part.part),
         )
         .map((part) => part.part),

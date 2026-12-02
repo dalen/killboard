@@ -2592,10 +2592,9 @@ export const GearPreview = ({ id }: { id: number }) => {
       ),
     );
     const switches = new Map(
-      Object.entries(completeAppearanceData.switches).map(([id, data]) => [
-        Number(id),
-        data,
-      ]),
+      Object.entries(completeAppearanceData.switches).map(
+        ([switchId, switchData]) => [Number(switchId), switchData],
+      ),
     );
     const careerId = careerAssetId[previewCareer];
     for (const slot of armorSlots) {
