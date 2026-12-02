@@ -1282,36 +1282,63 @@ const useAssetText = (path: string) => {
   return value;
 };
 
-const useMotionAvailability = (motion: string | null) => {
+const useMotionAvailability = (
+  motion: string | null,
+  fallbackMotion: string | null,
+  scope: string,
+) => {
   const [availability, setAvailability] = useState<
     Partial<Record<string, 'available' | 'missing'>>
   >({});
+  const requests = useRef(new Map<string, Promise<'available' | 'missing'>>());
+  const [lastAvailableMotion, setLastAvailableMotion] = useState<{
+    scope: string;
+    motion: string;
+  } | null>(null);
   useEffect(() => {
-    if (!motion || availability[motion]) return;
+    if (motion == null) return;
     let active = true;
-    fetch(`${ASSETS}/art/anims/${motion}.glb`, { method: 'HEAD' })
-      .then((response) => {
-        if (active)
-          setAvailability((current) => ({
-            ...current,
-            [motion]: response.ok ? 'available' : 'missing',
-          }));
-      })
-      .catch(() => {
-        if (active)
-          setAvailability((current) => ({ ...current, [motion]: 'missing' }));
+    for (const clip of new Set([motion, fallbackMotion])) {
+      if (clip == null) continue;
+      let request = requests.current.get(clip);
+      if (request == null) {
+        request = fetch(`${ASSETS}/art/anims/${clip}.glb`, {
+          method: 'HEAD',
+        }).then(
+          (response) => (response.ok ? 'available' : 'missing'),
+          () => 'missing',
+        );
+        requests.current.set(clip, request);
+      }
+      void request.then((status) => {
+        if (!active) return;
+        setAvailability((current) =>
+          current[clip] === status ? current : { ...current, [clip]: status },
+        );
+        if (status === 'available' && clip === motion)
+          setLastAvailableMotion({ scope, motion });
       });
+    }
     return () => {
       active = false;
     };
-  }, [availability, motion]);
+  }, [fallbackMotion, motion, scope]);
+
+  const status = motion == null ? 'none' : (availability[motion] ?? 'checking');
+  const readyMotion =
+    fallbackMotion != null && availability[fallbackMotion] === 'available';
+  const retainedMotion =
+    lastAvailableMotion?.scope === scope ? lastAvailableMotion.motion : null;
   return {
     motion:
-      motion != null && availability[motion] === 'available' ? motion : null,
-    status:
-      motion == null
-        ? ('none' as const)
-        : (availability[motion] ?? ('checking' as const)),
+      status === 'none' || status === 'available'
+        ? motion
+        : status === 'checking' && retainedMotion != null
+          ? retainedMotion
+          : readyMotion
+            ? fallbackMotion
+            : retainedMotion,
+    status,
   };
 };
 
@@ -1705,7 +1732,6 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [animate, setAnimate] = useState(
     () => initialHash.get('animate') !== '0',
   );
-  const [motionWarning, setMotionWarning] = useState('');
   const fitRef = useRef<(() => void) | null>(null);
   const modelPreloadRef = useRef<
     ((urls: readonly string[]) => Promise<void>) | null
@@ -2513,16 +2539,27 @@ export const GearPreview = ({ id }: { id: number }) => {
     animation === '__model__'
       ? null
       : (animSet?.lists[stance]?.[animation] ?? null);
-  const motionAsset = useMotionAvailability(motion);
-  useEffect(() => {
-    setMotionWarning(
-      motionAsset.status === 'checking'
-        ? 'Checking animation asset…'
-        : motionAsset.status === 'missing'
-          ? 'That animation asset is unavailable; the character is showing its default pose instead.'
-          : '',
-    );
-  }, [motionAsset.status]);
+  const fallbackMotion = readyAnimation
+    ? (animSet?.lists[stance]?.[readyAnimation[0]] ?? null)
+    : null;
+  const motionAsset = useMotionAvailability(
+    motion,
+    fallbackMotion,
+    `${animationSetId ?? 'none'}:${stance}`,
+  );
+  const fallbackMotionName = animationOptions.find(
+    ([, file]) => file === motionAsset.motion,
+  )?.[0];
+  const motionWarning =
+    motionAsset.status === 'checking'
+      ? 'Checking animation asset…'
+      : motionAsset.status === 'missing'
+        ? `Pose “${animation.replaceAll('_', ' ')}” is unavailable. ${
+            fallbackMotionName
+              ? `Showing ${fallbackMotionName.replaceAll('_', ' ')} instead.`
+              : 'Showing the character default pose instead.'
+          }`
+        : '';
   useEffect(() => {
     void preloadNpcViewer().catch(() => undefined);
   }, []);
