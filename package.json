@@ -24,7 +24,7 @@
     "react-i18next": "^17.0.16",
     "react-leaflet": "^5.0.0",
     "react-router": "^8.5.3",
-    "sass": "^1.100.0",
+    "sass": "^1.108.2",
     "simpleheat": "^1.0.0",
     "three": "^0.187.0"
   },
