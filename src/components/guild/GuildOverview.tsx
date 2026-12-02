@@ -1,11 +1,16 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import clsx from 'clsx';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { WarhammerPanel } from '@/components/global/WarhammerPanel';
+import {
+  GUILD_OVERVIEW_PERIODS,
+  getGuildOverviewPeriod,
+  withGuildOverviewPeriod,
+} from '@/components/guild/guildOverviewPeriod';
 import type { Query, Realm } from '@/__generated__/graphql';
 import type { ReactElement } from 'react';
 import './GuildOverview.scss';
@@ -59,8 +64,6 @@ const GUILD_OVERVIEW = gql`
   }
 `;
 
-const PERIODS = [7, 30, 90] as const;
-
 const formatDate = (value: string): string =>
   new Intl.DateTimeFormat(undefined, {
     month: 'short',
@@ -89,7 +92,8 @@ export const GuildOverview = ({
   realm: Realm;
 }): ReactElement => {
   const { t } = useTranslation(['common', 'components']);
-  const [period, setPeriod] = useState<(typeof PERIODS)[number]>(30);
+  const [search, setSearch] = useSearchParams();
+  const period = getGuildOverviewPeriod(search);
   const from = useMemo(
     () => new Date(Date.now() - period * 24 * 60 * 60 * 1000).toISOString(),
     [period],
@@ -147,13 +151,15 @@ export const GuildOverview = ({
               <select
                 aria-label={t('components:guildOverview.timeRange')}
                 value={period}
-                onChange={(event) =>
-                  setPeriod(
-                    Number(event.target.value) as (typeof PERIODS)[number],
-                  )
-                }
+                onChange={(event) => {
+                  const selected = Number(event.currentTarget.value);
+                  const nextPeriod =
+                    GUILD_OVERVIEW_PERIODS.find((days) => days === selected) ??
+                    30;
+                  setSearch(withGuildOverviewPeriod(search, nextPeriod));
+                }}
               >
-                {PERIODS.map((days) => (
+                {GUILD_OVERVIEW_PERIODS.map((days) => (
                   <option key={days} value={days}>
                     {t('components:guildOverview.lastDays', { count: days })}
                   </option>
