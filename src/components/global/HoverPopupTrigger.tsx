@@ -21,12 +21,14 @@ export const HoverPopupTrigger = ({
   placement = 'top',
   offset,
   interactive = false,
+  onShow,
 }: {
   children: ReactElement;
   content: ReactNode;
   placement?: Placement;
   offset?: [number, number];
   interactive?: boolean;
+  onShow?: () => void;
 }): ReactElement => {
   const resizeObserver = useRef<ResizeObserver | null>(null);
 
@@ -37,6 +39,7 @@ export const HoverPopupTrigger = ({
       interactive={interactive}
       placement={placement}
       offset={offset}
+      onShow={onShow}
       onMount={(instance) => {
         resizeObserver.current = new ResizeObserver(() => {
           void instance.popperInstance?.update();

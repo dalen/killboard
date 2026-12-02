@@ -25,6 +25,7 @@ import { ItemCompare } from '@/pages/ItemCompare';
 import { GameObjects } from '@/pages/GameObjects';
 import { RankedLeaderboard } from '@/pages/RankedLeaderboard';
 import { Items } from '@/pages/Items';
+import { ArmorSets } from '@/pages/ArmorSets';
 import { Creatures } from '@/pages/Creatures';
 import { Creature } from '@/pages/Creature';
 import { Quests } from '@/pages/Quests';
@@ -171,6 +172,7 @@ const App = () => {
         <Route path="/items" element={<Items />} />
         <Route path="/equipment" element={<Items equipmentMode />} />
         <Route path="/item-compare" element={<ItemCompare />} />
+        <Route path="/armor-sets" element={<ArmorSets />} />
         <Route path="/gameobjects" element={<GameObjects />} />
         <Route path="/item/:id" element={<Item tab="vendors" />} />
         <Route path="/item/:id/purchase" element={<Item tab="purchase" />} />
