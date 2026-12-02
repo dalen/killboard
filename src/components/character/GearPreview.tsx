@@ -2665,6 +2665,9 @@ export const GearPreview = ({ id }: { id: number }) => {
     skip: restoredIds.length === 0,
   });
   const searchItems = useQuery<GearItemSearchData>(SEARCH_GEAR_ITEMS, {
+    // Search results are transient and request less item data than the worn loadout.
+    // Writing them to the shared cache can make the character query refetch.
+    fetchPolicy: 'no-cache',
     variables: {
       career: previewCareer,
       where: {
