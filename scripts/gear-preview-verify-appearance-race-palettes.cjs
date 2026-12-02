@@ -4,19 +4,61 @@ const path = require('node:path');
 const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
 const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4176';
+const captureRoot =
+  process.env.GEAR_PREVIEW_CAPTURE_DIR ??
+  path.join(
+    os.tmpdir(),
+    `gear-preview-appearance-race-palettes-${new Date().toISOString().replace(/[^\dTZ]/g, '-')}`,
+  );
+fs.mkdirSync(captureRoot, { recursive: true });
 
 withGearPreviewBrowser(async (browser) => {
   const page = await browser.newPage({
     viewport: { width: 1600, height: 1000 },
     deviceScaleFactor: 1,
   });
+  const cacheControl = await page.context().newCDPSession(page);
+  await cacheControl.send('Network.setCacheDisabled', { cacheDisabled: true });
   const pageErrors = [];
   const failedRequests = [];
+  const figureResponses = [];
+  const tintSetResponses = [];
+  const pendingFigureRequests = new Set();
+  const isFigureAsset = (url) =>
+    /assets\.warol\.net\/live\/art\/figures\//i.test(url);
   page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('request', (request) => {
+    if (isFigureAsset(request.url())) pendingFigureRequests.add(request);
+  });
+  page.on('requestfinished', (request) =>
+    pendingFigureRequests.delete(request),
+  );
   page.on('requestfailed', (request) => {
+    pendingFigureRequests.delete(request);
     if (/figleaf|decal|gear-preview|assets\.warol/i.test(request.url()))
       failedRequests.push(request.url());
   });
+  page.on('response', (response) => {
+    if (isFigureAsset(response.url()))
+      figureResponses.push({ status: response.status(), url: response.url() });
+    if (response.url().endsWith('/gear-preview/figleaf-item-tint-sets.json'))
+      tintSetResponses.push(response);
+  });
+  const waitForFrame = () =>
+    page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => resolve())),
+    );
+  const waitForFigureAssetsToSettle = async () => {
+    let quietFrames = 0;
+    for (let frame = 0; frame < 600; frame += 1) {
+      await waitForFrame();
+      quietFrames = pendingFigureRequests.size === 0 ? quietFrames + 1 : 0;
+      if (quietFrames >= 3) return;
+    }
+    throw new Error(
+      'Figure model/texture requests did not settle within 10 seconds',
+    );
+  };
   await page.goto(
     `${baseUrl}/character/645193/gear-preview#gearpreview=animate=0`,
     { waitUntil: 'domcontentloaded', timeout: 45_000 },
@@ -72,6 +114,57 @@ withGearPreviewBrowser(async (browser) => {
         width: widthFraction,
       },
     );
+  const waitForModelAndTextures = async (body) => {
+    const modelPath = `/art/figures/base_body_01/${body}.glb`;
+    if (
+      !figureResponses.some(
+        ({ status, url }) => status === 200 && url.endsWith(modelPath),
+      )
+    )
+      await page.waitForResponse(
+        (response) =>
+          response.url().endsWith(modelPath) && response.status() === 200,
+        { timeout: 60_000 },
+      );
+    await page.waitForFunction(
+      (path) =>
+        document
+          .querySelector('[data-renderer-model]')
+          ?.getAttribute('data-renderer-model')
+          ?.endsWith(path),
+      modelPath,
+      { timeout: 60_000 },
+    );
+    await waitForFigureAssetsToSettle();
+  };
+  const waitForSettledRegion = async (
+    top,
+    height,
+    left = 0.36,
+    width = 0.28,
+    previousHash,
+  ) => {
+    let lastHash = '';
+    let stableFrames = 0;
+    for (let frame = 0; frame < 240; frame += 1) {
+      await waitForFrame();
+      if (pendingFigureRequests.size > 0) {
+        stableFrames = 0;
+        continue;
+      }
+      const currentHash = await readRegionHash(top, height, left, width);
+      stableFrames = currentHash === lastHash ? stableFrames + 1 : 0;
+      if (
+        stableFrames >= 3 &&
+        (previousHash == null || currentHash !== previousHash)
+      )
+        return currentHash;
+      lastHash = currentHash;
+    }
+    throw new Error(
+      `Rendered appearance did not settle${previousHash == null ? '' : ' after the selected change'}`,
+    );
+  };
   const switchCareer = async (career) => {
     const bodySlot = page
       .locator('.gear-preview__slot-select')
@@ -118,103 +211,124 @@ withGearPreviewBrowser(async (browser) => {
         ),
       { timeout: 15_000 },
     );
-    await page.waitForTimeout(1_500);
+    const bodyByCareer = {
+      WITCH_ELF: 'def',
+      IRON_BREAKER: 'dwm',
+    };
+    await waitForModelAndTextures(bodyByCareer[career]);
+    await waitForSettledRegion(0.2, 0.55, 0.3, 0.4);
   };
 
+  await waitForModelAndTextures('emm');
+  await waitForSettledRegion(0.2, 0.55, 0.3, 0.4);
   await switchCareer('WITCH_ELF');
-  await page
-    .getByRole('button', { name: 'Hair 1', exact: true })
-    .waitFor({ state: 'visible', timeout: 30_000 });
-  await page.getByRole('button', { name: 'Hair 1', exact: true }).click();
+  const witchHairChoice = group('Hair').locator('select[aria-label="Hair"]');
+  await witchHairChoice.waitFor({ state: 'visible', timeout: 30_000 });
+  await witchHairChoice.selectOption('0');
+  await waitForFigureAssetsToSettle();
+  await waitForSettledRegion(0.08, 0.26);
   const witchHairSwatches = group('Hair colour').locator('button');
   const witchHairEnabled = await enabledIndexes(witchHairSwatches);
-  const tintSetResponse = page.waitForResponse(
-    (response) =>
-      response.url().endsWith('/gear-preview/figleaf-item-tint-sets.json'),
-    { timeout: 60_000 },
-  );
+  const tintSetResponse = tintSetResponses.find((response) => response.ok())
+    ? Promise.resolve(tintSetResponses.find((response) => response.ok()))
+    : page.waitForResponse(
+        (response) =>
+          response.url().endsWith('/gear-preview/figleaf-item-tint-sets.json'),
+        { timeout: 60_000 },
+      );
   await witchHairSwatches.nth(witchHairEnabled[0]).click();
   const tintSetResult = await tintSetResponse;
   if (!tintSetResult.ok())
     throw new Error(
       `Appearance tint-set snapshot returned HTTP ${tintSetResult.status()}`,
     );
-  await page.waitForTimeout(2_000);
-  const witchHairBefore = await readRegionHash(0.08, 0.26);
+  const witchHairBefore = await waitForSettledRegion(0.08, 0.26);
   const witchHairStateBefore = await page.evaluate(() => location.hash);
   await canvas.screenshot({
-    path: path.join(os.tmpdir(), 'gear-preview-witch-elf-hair-before.png'),
+    path: path.join(captureRoot, 'gear-preview-witch-elf-hair-before.png'),
   });
   await witchHairSwatches.nth(witchHairEnabled.at(-1)).click();
-  let witchHairAfter = witchHairBefore;
-  for (
-    let attempt = 0;
-    attempt < 20 && witchHairAfter === witchHairBefore;
-    attempt++
-  ) {
-    await page.waitForTimeout(500);
-    witchHairAfter = await readRegionHash(0.08, 0.26);
-  }
+  await waitForFigureAssetsToSettle();
+  const witchHairAfter = await waitForSettledRegion(
+    0.08,
+    0.26,
+    0.36,
+    0.28,
+    witchHairBefore,
+  );
   const witchHairStateAfter = await page.evaluate(() => location.hash);
   await canvas.screenshot({
-    path: path.join(os.tmpdir(), 'gear-preview-witch-elf-hair-after.png'),
+    path: path.join(captureRoot, 'gear-preview-witch-elf-hair-after.png'),
   });
 
   const witchEyeSwatches = group('Eye colour').locator('button');
   const witchEyeEnabled = await enabledIndexes(witchEyeSwatches);
   await witchEyeSwatches.nth(witchEyeEnabled[0]).click();
-  await page.waitForTimeout(1_000);
-  const witchEyeBefore = await readRegionHash(0.105, 0.07, 0.44, 0.12);
+  const witchEyeBefore = await waitForSettledRegion(0.105, 0.07, 0.44, 0.12);
   await canvas.screenshot({
-    path: path.join(os.tmpdir(), 'gear-preview-witch-elf-eye-before.png'),
+    path: path.join(captureRoot, 'gear-preview-witch-elf-eye-before.png'),
   });
   await witchEyeSwatches.nth(witchEyeEnabled.at(-1)).click();
-  let witchEyeAfter = witchEyeBefore;
-  for (
-    let attempt = 0;
-    attempt < 20 && witchEyeAfter === witchEyeBefore;
-    attempt++
-  ) {
-    await page.waitForTimeout(500);
-    witchEyeAfter = await readRegionHash(0.105, 0.07, 0.44, 0.12);
-  }
+  await waitForFigureAssetsToSettle();
+  const witchEyeAfter = await waitForSettledRegion(
+    0.105,
+    0.07,
+    0.44,
+    0.12,
+    witchEyeBefore,
+  );
   await canvas.screenshot({
-    path: path.join(os.tmpdir(), 'gear-preview-witch-elf-eye-after.png'),
+    path: path.join(captureRoot, 'gear-preview-witch-elf-eye-after.png'),
   });
 
   await switchCareer('IRON_BREAKER');
-  await page
-    .getByRole('button', { name: 'Beard 1', exact: true })
-    .waitFor({ state: 'visible', timeout: 30_000 });
-  await page.getByRole('button', { name: 'Beard 1', exact: true }).click();
-  const dwarfBeardSwatches = group('Beard colour').locator('button');
+  const dwarfBeardChoice = group('Beard').locator('select[aria-label="Beard"]');
+  await dwarfBeardChoice.waitFor({ state: 'visible', timeout: 30_000 });
+  await dwarfBeardChoice.selectOption('0');
+  await waitForFigureAssetsToSettle();
+  await waitForSettledRegion(0.16, 0.18);
+  const beardColourGroup =
+    (await group('Beard colour').count()) > 0
+      ? group('Beard colour')
+      : group('Hair colour');
+  const dwarfBeardSwatches = beardColourGroup.locator('button');
   const dwarfBeardEnabled = await enabledIndexes(dwarfBeardSwatches);
   await dwarfBeardSwatches.nth(dwarfBeardEnabled[0]).click();
-  await page.waitForTimeout(1_200);
-  const dwarfBeardBefore = await readRegionHash(0.16, 0.18);
+  const dwarfBeardBefore = await waitForSettledRegion(0.16, 0.18);
   await canvas.screenshot({
-    path: path.join(os.tmpdir(), 'gear-preview-dwarf-beard-before.png'),
+    path: path.join(captureRoot, 'gear-preview-dwarf-beard-before.png'),
   });
   await dwarfBeardSwatches.nth(dwarfBeardEnabled.at(-1)).click();
-  await page.waitForTimeout(1_500);
-  const dwarfBeardAfter = await readRegionHash(0.16, 0.18);
+  await waitForFigureAssetsToSettle();
+  const dwarfBeardAfter = await waitForSettledRegion(
+    0.16,
+    0.18,
+    0.36,
+    0.28,
+    dwarfBeardBefore,
+  );
   await canvas.screenshot({
-    path: path.join(os.tmpdir(), 'gear-preview-dwarf-beard-after.png'),
+    path: path.join(captureRoot, 'gear-preview-dwarf-beard-after.png'),
   });
 
   const dwarfSkinSwatches = group('Skin colour').locator('button');
   const dwarfSkinEnabled = await enabledIndexes(dwarfSkinSwatches);
   await dwarfSkinSwatches.nth(dwarfSkinEnabled[0]).click();
-  await page.waitForTimeout(1_200);
-  const dwarfSkinBefore = await readRegionHash(0.31, 0.22, 0.28, 0.44);
+  const dwarfSkinBefore = await waitForSettledRegion(0.31, 0.22, 0.28, 0.44);
   await canvas.screenshot({
-    path: path.join(os.tmpdir(), 'gear-preview-dwarf-skin-before.png'),
+    path: path.join(captureRoot, 'gear-preview-dwarf-skin-before.png'),
   });
   await dwarfSkinSwatches.nth(dwarfSkinEnabled.at(-1)).click();
-  await page.waitForTimeout(1_500);
-  const dwarfSkinAfter = await readRegionHash(0.31, 0.22, 0.28, 0.44);
+  await waitForFigureAssetsToSettle();
+  const dwarfSkinAfter = await waitForSettledRegion(
+    0.31,
+    0.22,
+    0.28,
+    0.44,
+    dwarfSkinBefore,
+  );
   await canvas.screenshot({
-    path: path.join(os.tmpdir(), 'gear-preview-dwarf-skin-after.png'),
+    path: path.join(captureRoot, 'gear-preview-dwarf-skin-after.png'),
   });
 
   const result = {
@@ -234,6 +348,7 @@ withGearPreviewBrowser(async (browser) => {
     },
     ironbreaker: {
       beardSwatches: dwarfBeardEnabled.length,
+      beardColourGroup: await beardColourGroup.locator('strong').textContent(),
       beardSelectedEndpoints: [dwarfBeardEnabled[0], dwarfBeardEnabled.at(-1)],
       beardRegionChanged: dwarfBeardBefore !== dwarfBeardAfter,
       beardBefore: dwarfBeardBefore,
@@ -246,7 +361,13 @@ withGearPreviewBrowser(async (browser) => {
     },
     pageErrors,
     failedRelevantRequests: failedRequests,
+    settledFigureResponses: figureResponses,
+    captureRoot,
   };
+  fs.writeFileSync(
+    path.join(captureRoot, 'manifest.json'),
+    `${JSON.stringify(result, null, 2)}\n`,
+  );
   console.log(JSON.stringify(result, null, 2));
   if (
     witchHairEnabled.length < 2 ||
