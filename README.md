@@ -4,7 +4,7 @@ A killboard and statistics frontend for [Return of Reckoning](https://www.return
 
 Live API: `https://production-api.waremu.com/graphql`
 
-Emissary-owned contributions are covered by `EMISSARY_LICENSE.md`. Existing upstream and third-party material retains its own ownership and licensing. See `CONTRIBUTING.md` and `EMISSARY_CONTRIBUTIONS.md` before preparing changes for upstream reuse.
+Emissary-owned contributions are covered by `EMISSARY_LICENSE.md`. Existing upstream and third-party material retains its own ownership and licensing. See `CONTRIBUTING.md` before preparing changes for upstream reuse.
 
 ## Tech stack
 
