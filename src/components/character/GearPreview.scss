@@ -1505,7 +1505,7 @@
   padding: 0.2rem 0.15rem 0.2rem 0.3rem;
   color: #e6e2d8;
   color-scheme: dark;
-  background-color: transparent;
+  background-color: #101010;
   background-image:
     url('/gear-preview/ui/warhammer-dropdown-arrow.png'),
     url('/gear-preview/ui/warhammer-dropdown-right.png'),
@@ -1537,6 +1537,7 @@
     url('/gear-preview/ui/warhammer-dropdown-right.png'),
     url('/gear-preview/ui/warhammer-dropdown-center.png'),
     url('/gear-preview/ui/warhammer-dropdown-left.png');
+  box-shadow: inset 0 0 0 1px rgba(212, 172, 89, 0.62);
 }
 
 .gear-preview__dresser select:focus-visible,
@@ -1544,6 +1545,136 @@
 .gear-preview__dye-panel select:focus-visible {
   outline: 1px solid #c7a64b;
   outline-offset: 1px;
+  box-shadow: inset 0 0 0 1px rgba(212, 172, 89, 0.78);
+}
+
+.gear-preview__dresser select option,
+.gear-preview__looks-panel select option,
+.gear-preview__dye-panel select option {
+  color: #e6e2d8;
+  background-color: #101010;
+  font-family: 'Age of Reckoning UI', Arial, sans-serif;
+}
+
+.gear-preview__dresser select option:checked,
+.gear-preview__looks-panel select option:checked,
+.gear-preview__dye-panel select option:checked {
+  color: #f3db70;
+  background-color: #322817;
+}
+
+.gear-preview__import button[type='submit'] {
+  flex: 0 0 64px;
+  min-width: 64px;
+  height: 2rem;
+  padding: 0 0.45rem;
+  border: 1px solid #8b6c37;
+  border-radius: 2px;
+  color: #f0d47c;
+  background: #101010;
+  background-image: none;
+  font-family: 'Age of Reckoning UI', Arial, sans-serif;
+  font-size: 0.67rem;
+  line-height: 1;
+}
+
+.gear-preview__import button[type='submit']:not(:disabled):hover {
+  border-color: #d4ac59 !important;
+  color: #ffe68a !important;
+  background: #15120d !important;
+  box-shadow: inset 0 0 0 1px rgba(212, 172, 89, 0.44);
+}
+
+.gear-preview__import button[type='submit']:focus-visible {
+  outline: 1px solid #d4ac59;
+  outline-offset: 1px;
+}
+
+.gear-preview__import button[type='submit']:disabled {
+  border-color: #5e4d35;
+  color: #aa9570;
+  background: #101010;
+  background-image: none;
+  cursor: not-allowed;
+}
+
+.gear-preview__import input[type='search'] {
+  border-color: #675238;
+  color: #e6e2d8 !important;
+  background-color: #101010 !important;
+  caret-color: #e6e2d8;
+}
+
+.gear-preview__import input[type='search']::placeholder {
+  color: #a99b7c;
+  opacity: 1;
+}
+
+.gear-preview__import input[type='search']:focus,
+.gear-preview__import input[type='search']:focus-visible {
+  border-color: #d4ac59 !important;
+  outline: 1px solid rgba(212, 172, 89, 0.58);
+  outline-offset: 1px;
+  box-shadow: inset 0 0 0 1px rgba(212, 172, 89, 0.26);
+  background-color: #101010 !important;
+}
+
+.gear-preview__import input:-webkit-autofill,
+.gear-preview__import input:-webkit-autofill:hover,
+.gear-preview__import input:-webkit-autofill:focus,
+.gear-preview__import input:autofill {
+  background: #101010 !important;
+  background-color: #101010 !important;
+  background-image: none !important;
+  -webkit-text-fill-color: #e6e2d8 !important;
+  -webkit-box-shadow: inset 0 0 0 1000px #101010 !important;
+  box-shadow: inset 0 0 0 1000px #101010 !important;
+  caret-color: #e6e2d8;
+}
+
+.gear-preview__import input[type='search']::-webkit-search-cancel-button {
+  width: 13px;
+  height: 13px;
+  margin-left: 0.2rem;
+  appearance: none;
+  border: 0;
+  background-color: transparent;
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent 45%,
+      #d4ac59 46%,
+      #d4ac59 54%,
+      transparent 55%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 45%,
+      #d4ac59 46%,
+      #d4ac59 54%,
+      transparent 55%
+    );
+  cursor: pointer;
+  opacity: 0.82;
+}
+
+.gear-preview__import input[type='search']::-webkit-search-cancel-button:hover {
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent 45%,
+      #f3db70 46%,
+      #f3db70 54%,
+      transparent 55%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 45%,
+      #f3db70 46%,
+      #f3db70 54%,
+      transparent 55%
+    );
+  opacity: 1;
 }
 
 .gear-preview__dresser
