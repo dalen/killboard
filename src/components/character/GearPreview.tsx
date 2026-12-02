@@ -54,6 +54,7 @@ import {
   resolveGearPreviewHairState,
   resolveVisibleFigureStateRequests,
 } from './wartool/figureStates';
+import { resolveUnderwearVariantRequest } from './wartool/figurePartVariants';
 import type { VisibleFigurePart } from './wartool/figureStates';
 import { hasFigurePartDyeLayer } from './wartool/figurePartDecalSources';
 import {
@@ -2380,8 +2381,8 @@ export const GearPreview = ({ id }: { id: number }) => {
     [dyeCatalog],
   );
   const bodyIdentity = useMemo(
-    () => ({ race: lookRace, gender: lookGender }),
-    [lookGender, lookRace],
+    () => ({ race: lookRace, gender: lookGender, name: lookBody }),
+    [lookBody, lookGender, lookRace],
   );
   const lookSkeleton = lookBody
     ? (figures?.bodies[lookBody]?.skeleton ?? `${lookBody}_skeleton`)
@@ -5018,6 +5019,9 @@ export const GearPreview = ({ id }: { id: number }) => {
       figures.parts,
       hairStateMasks,
     );
+    const underwearRequest = resolveUnderwearVariantRequest(
+      worn.map(({ equipSlot }) => slotOrder[equipSlot] ?? 99),
+    );
     // Preserve the pre-consolidation shared FigurePart request list so selected creator
     // atlases and each worn part use the full, currently equipped state.
     const variantRequests = [
@@ -5029,6 +5033,7 @@ export const GearPreview = ({ id }: { id: number }) => {
             visibleFigureParts,
             requestedVariantsForPart,
           ),
+          underwearRequest,
         ]
           .map((request) => request >>> 0)
           .filter((request) => request !== 0),
@@ -5054,6 +5059,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     const selectedParts = [
       ...new Set([
         'base_body_01',
+        ...(lookGender === 2 ? ['cloth_underwear_01'] : []),
         ...facialParts.filter(
           (part) => !(hairGeometry.suppressHair && /(?:^|_)hair_/.test(part)),
         ),

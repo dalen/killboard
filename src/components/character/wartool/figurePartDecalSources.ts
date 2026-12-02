@@ -1,7 +1,7 @@
 import type { ArtSwitch, FigurePartDecal } from './types';
 
 /** The race and gender indexes used by Figleaf art switches. */
-export type FigureBody = { race: number; gender: number };
+export type FigureBody = { race: number; gender: number; name?: string };
 
 /** An art switch's values in the order of race × 3 + gender (0 other, 1 male, 2 female). */
 const switchSlots = [
