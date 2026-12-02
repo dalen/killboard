@@ -6,7 +6,7 @@ export type AnimationStateMotion = {
 };
 
 export type AnimationStateIndex = {
-  schema: 'emissaryx/gear-preview/animation-states/1';
+  schema: string;
   poses: Array<{ id: number; name: string }>;
   posesByWield: Record<string, number[]>;
   lookups: Record<
