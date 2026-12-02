@@ -1,15 +1,15 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { AnimationSetLists } from './gearPreviewAnimationStates';
+import indexJson from '../../../public/gear-preview/animation-states.v1.json';
+import type {
+  AnimationSetLists,
+  AnimationStateIndex,
+} from './gearPreviewAnimationStates';
 import {
   legacyPoseForAnimation,
   motionPhaseForPose,
   resolvePoseMotions,
 } from './gearPreviewAnimationStates';
 
-const index = JSON.parse(
-  readFileSync('public/gear-preview/animation-states.v1.json', 'utf8'),
-);
 const list = (slots: Record<number, string | null>) =>
   Object.fromEntries(
     Array.from({ length: 200 }, (_, offset) => [
@@ -17,6 +17,7 @@ const list = (slots: Record<number, string | null>) =>
       slots[offset + 1] ?? null,
     ]),
   );
+const index = indexJson as AnimationStateIndex;
 const humanMaleSwordAndShield: AnimationSetLists = {
   lists: {
     core: list({
@@ -56,7 +57,7 @@ describe('source-based animation-state resolution', () => {
   });
 
   it('keeps the valid layer when another source list slot is empty', () => {
-    const missingCoreLayer = {
+    const missingCoreLayer: AnimationStateIndex = {
       ...index,
       states: {
         ...index.states,
