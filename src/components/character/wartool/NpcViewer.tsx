@@ -1072,7 +1072,10 @@ const NpcViewer = ({
     // Every worn part, meshes or decals only, in the order the client paints their decals
     const uses: WornFigure['uses'] = [];
     let decalsOnly = false;
-    const body = bodyName == null ? undefined : figures.data?.bodies[bodyName];
+    const bodyRow =
+      bodyName == null ? undefined : figures.data?.bodies[bodyName];
+    const body =
+      bodyRow && bodyName ? { ...bodyRow, name: bodyName } : undefined;
     if (figures.data != null && entry != null) {
       const ordered = wornModels.toSorted(
         (a, b) => wornRank(a.slot) - wornRank(b.slot),
@@ -1103,7 +1106,7 @@ const NpcViewer = ({
     return { pieces, missing, figure };
   }, [figures.data, entry, bodyName, wornModels, careerId]);
   const traits = useMemo(() => {
-    const body =
+    const bodyName =
       figures.data == null || entry == null
         ? undefined
         : figureBody(figures.data, entry.skeleton);
@@ -1117,7 +1120,7 @@ const NpcViewer = ({
       };
     }
     const figure = { uses: look.figure, body: look.body };
-    if (body == null) {
+    if (bodyName == null || figures.data.bodies[bodyName] == null) {
       // No parts are published on the skeleton: the model keeps its own, in the look's colours
       return { locations: [], pieces: [], missing: [], figure, noParts: true };
     }
@@ -1125,12 +1128,16 @@ const NpcViewer = ({
     return {
       locations: look.decided,
       pieces: look.parts
-        .filter((part) => hasFigurePart(publishedFigures, part.part, body))
-        .map((part) => ({ part: part.part, body, locations: part.locations })),
+        .filter((part) => hasFigurePart(publishedFigures, part.part, bodyName))
+        .map((part) => ({
+          part: part.part,
+          body: bodyName,
+          locations: part.locations,
+        })),
       missing: look.parts
         .filter(
           (part) =>
-            !hasFigurePart(publishedFigures, part.part, body) &&
+            !hasFigurePart(publishedFigures, part.part, bodyName) &&
             !look.decalOnlyParts?.includes(part.part),
         )
         .map((part) => part.part),

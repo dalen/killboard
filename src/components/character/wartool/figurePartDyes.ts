@@ -49,6 +49,7 @@ const decalDye = (
  * the last part asking for it requests (a helm asks for the hair's "helm")
  */
 type ResolvedDecal = {
+  figurePartSourceIndex?: number;
   atlas: number;
   mask: number | null;
   diffuse: number | null;
@@ -217,7 +218,8 @@ const loadPixels = async (url: string): Promise<Pixels | undefined> => {
   return pixels ? { ...pixels, data: pixels.data.slice() } : undefined;
 };
 
-type TextureFigurePart = Pick<FigurePart, 'requestedVariants' | 'decals'>;
+type TextureFigurePart = Pick<FigurePart, 'requestedVariants' | 'decals'> &
+  Partial<Pick<FigurePart, 'sourceIndex'>>;
 
 /** A figure part's record, by its name (the figleaf source file without ".figpart") */
 const loadFigurePart = async (
@@ -452,7 +454,10 @@ const loadFigureTextures = async (
   const decals = uses.flatMap((use) =>
     use.part.decals
       .filter((decal) => figurePartAllowsVariants(decal.variants, variants))
-      .map((decal) => ({ decal, dyes: use.dyes })),
+      .map((decal) => ({
+        decal: { ...decal, figurePartSourceIndex: use.part.sourceIndex },
+        dyes: use.dyes,
+      })),
   );
   const switchIds = [
     ...new Set(
@@ -481,13 +486,15 @@ const loadFigureTextures = async (
           },
         );
   const switches = new Map(switchRows.map((row) => [row.id, row]));
-  const resolved = decals.map(({ decal, dyes }) =>
-    resolveDecal(decal, switches, body, dyes),
-  );
+  const resolved = decals.map(({ decal, dyes }) => ({
+    ...resolveDecal(decal, switches, body, dyes),
+    figurePartSourceIndex: decal.figurePartSourceIndex,
+  }));
   const nameIds = [
     ...new Set(
       resolved.flatMap((decal) =>
         [
+          decal.figurePartSourceIndex,
           decal.mask,
           decal.diffuse,
           decal.specular,
@@ -510,6 +517,24 @@ const loadFigureTextures = async (
       row.value.toLowerCase().replace(/\.png$/, ''),
     ]),
   );
+  for (const decal of resolved) {
+    if (
+      decal.figurePartSourceIndex == null ||
+      nameRows
+        .find((row) => row.id === decal.figurePartSourceIndex)
+        ?.value.toLowerCase() !== 'cloth_underwear_01.figpart' ||
+      !body.name
+    )
+      continue;
+    const stem = `${body.name}_cloth_underwear_01`;
+    if (decal.mask != null) names.set(decal.mask, stem);
+    if (decal.diffuse != null) names.set(decal.diffuse, stem);
+    if (decal.specular != null) names.set(decal.specular, `${stem}_spec_01`);
+    if (decal.diffuseTint != null)
+      names.set(decal.diffuseTint, `${stem}_tint_01`);
+    if (decal.specularTint != null)
+      names.set(decal.specularTint, `${stem}_tint_01`);
+  }
   const dyedMasks = [
     ...new Set(
       resolved.flatMap((decal) =>

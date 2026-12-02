@@ -20,3 +20,16 @@ export const figurePartAllowsVariants = (
   requestedMask: number,
 ): boolean =>
   ((entryMask >>> 0) & (requestedMask >>> 0)) >>> 0 === requestedMask >>> 0;
+
+/** Original client underwear state set by the worn body, boots and back slots. */
+export const resolveUnderwearVariantRequest = (
+  visibleWornSlotIds: readonly number[],
+): number => {
+  const hasBody = visibleWornSlotIds.includes(20);
+  const hasNotopPart = visibleWornSlotIds.includes(25);
+  const hasNobottomPart = visibleWornSlotIds.includes(26);
+  if (hasBody || (hasNotopPart && hasNobottomPart)) return 8 << 4;
+  if (hasNotopPart) return 2 << 4;
+  if (hasNobottomPart) return 4 << 4;
+  return 0;
+};
