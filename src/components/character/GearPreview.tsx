@@ -55,12 +55,32 @@ import {
   resolveVisibleFigureStateRequests,
 } from './wartool/figureStates';
 import type { VisibleFigurePart } from './wartool/figureStates';
-import { equipmentUrl, figurePartUrl, wornPart } from './wartool/npcAssets';
+import { hasFigurePartDyeLayer } from './wartool/figurePartDecalSources';
+import {
+  equipmentUrl,
+  figurePartUrl,
+  paintedPart,
+  wornPart,
+} from './wartool/npcAssets';
 import './GearPreview.scss';
 
 const ASSETS = 'https://assets.warol.net/live';
 // Manual palette changes were visually verified on an unarmoured representative character.
 const manualPalettePreviewVerified = true;
+
+const GEAR_PREVIEW_ITEM_DYES = gql`
+  fragment GearPreviewItemDyes on Item {
+    dyeable
+    basePrimaryDye {
+      id
+      name
+    }
+    baseSecondaryDye {
+      id
+      name
+    }
+  }
+`;
 
 const CHARACTER_GEAR = gql`
   query GetCharacterGearPreview($id: ID!) {
@@ -74,6 +94,7 @@ const CHARACTER_GEAR = gql`
         ...EquippedCharacterItem
         alternateAppearance {
           ...ItemListEntry
+          ...GearPreviewItemDyes
           modelId
         }
         primaryDye {
@@ -85,6 +106,7 @@ const CHARACTER_GEAR = gql`
           name
         }
         item {
+          ...GearPreviewItemDyes
           modelId
         }
       }
@@ -92,6 +114,7 @@ const CHARACTER_GEAR = gql`
   }
   ${EQUIPPED_ITEM_FRAGMENT}
   ${ITEM_FRAGMENT}
+  ${GEAR_PREVIEW_ITEM_DYES}
 `;
 const SEARCH_GEAR_ITEMS = gql`
   query SearchGearPreviewItems(
@@ -102,6 +125,7 @@ const SEARCH_GEAR_ITEMS = gql`
     items(where: $where, usableByCareer: $career, first: $first) {
       nodes {
         ...ItemListEntry
+        ...GearPreviewItemDyes
         modelId
         itemSet {
           level
@@ -110,12 +134,14 @@ const SEARCH_GEAR_ITEMS = gql`
     }
   }
   ${ITEM_FRAGMENT}
+  ${GEAR_PREVIEW_ITEM_DYES}
 `;
 const GET_GEAR_ITEMS = gql`
   query GetGearPreviewItems($ids: [ID!]!, $first: Int!) {
     items(where: { id: { in: $ids } }, first: $first) {
       nodes {
         ...ItemListEntry
+        ...GearPreviewItemDyes
         modelId
         itemSet {
           level
@@ -124,6 +150,7 @@ const GET_GEAR_ITEMS = gql`
     }
   }
   ${ITEM_FRAGMENT}
+  ${GEAR_PREVIEW_ITEM_DYES}
 `;
 const FIND_GEAR_CHARACTERS = gql`
   query FindGearPreviewCharacters($name: String!) {
@@ -256,6 +283,7 @@ const GEAR_SLOT_CHOICES = gql`
     ) {
       nodes {
         ...ItemListEntry
+        ...GearPreviewItemDyes
         modelId
         itemSet {
           level
@@ -264,8 +292,10 @@ const GEAR_SLOT_CHOICES = gql`
     }
   }
   ${ITEM_FRAGMENT}
+  ${GEAR_PREVIEW_ITEM_DYES}
 `;
 
+type GearDye = { id: string; name: string };
 type GearItem = {
   id: string;
   name: string;
@@ -273,6 +303,9 @@ type GearItem = {
   rarity: string;
   description: string;
   modelId: number | null;
+  dyeable?: boolean;
+  basePrimaryDye?: GearDye | null;
+  baseSecondaryDye?: GearDye | null;
   slot: EquipSlot;
   careerRestriction: Career[];
   raceRestriction: Race[];
@@ -1827,15 +1860,24 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [armourCatalogueNotice, setArmourCatalogueNotice] = useState('');
   const characterForLook = data?.character;
   useEffect(() => {
-    if (
+    const importedDyes =
       !careerOverride &&
       characterForLook?.items.some(
-        (entry) => entry.primaryDye || entry.secondaryDye,
-      )
-    ) {
+        ({ equipSlot, item, primaryDye, secondaryDye }) =>
+          armorSlots.includes(equipSlot) &&
+          (primaryDye ||
+            secondaryDye ||
+            item.basePrimaryDye ||
+            item.baseSecondaryDye),
+      );
+    const previewBaseDyes = armorSlots.some((slot) => {
+      const item = overrides[slot];
+      return item?.basePrimaryDye || item?.baseSecondaryDye;
+    });
+    if (importedDyes || previewBaseDyes) {
       setDyeAssetsRequested(true);
     }
-  }, [careerOverride, characterForLook?.items]);
+  }, [careerOverride, characterForLook?.items, overrides]);
   const previewCareer =
     careerOverride || characterForLook?.career || Career.KnightOfTheBlazingSun;
   const { value: sameLookCatalog, error: sameLookCatalogError } =
@@ -2337,6 +2379,74 @@ export const GearPreview = ({ id }: { id: number }) => {
     () => new Map((dyeCatalog?.dyes ?? []).map((dye) => [dye.id, dye])),
     [dyeCatalog],
   );
+  const bodyIdentity = useMemo(
+    () => ({ race: lookRace, gender: lookGender }),
+    [lookGender, lookRace],
+  );
+  const lookSkeleton = lookBody
+    ? (figures?.bodies[lookBody]?.skeleton ?? `${lookBody}_skeleton`)
+    : undefined;
+  const dyeableSlots = useMemo(() => {
+    const eligible = new Set<EquipSlot>();
+    if (
+      !dyeAssetsReady ||
+      !figures ||
+      !lookSkeleton ||
+      !completeAppearanceData ||
+      !completeDyeData
+    )
+      return eligible;
+    const tintSets = new Set(
+      completeDyeData.tintSets.map(
+        ({ maskSourceIndex, colorSourceIndex, tintSourceIndex }) =>
+          `${maskSourceIndex},${colorSourceIndex},${tintSourceIndex}`,
+      ),
+    );
+    const switches = new Map(
+      Object.entries(completeAppearanceData.switches).map(([id, data]) => [
+        Number(id),
+        data,
+      ]),
+    );
+    const careerId = careerAssetId[previewCareer];
+    for (const slot of armorSlots) {
+      const profileItem = careerOverride
+        ? undefined
+        : characterForLook?.items.find((item) => item.equipSlot === slot);
+      const equipped = overrides[slot] ?? profileItem?.item;
+      if (equipped?.dyeable !== true) continue;
+      const visual = Object.hasOwn(appearanceOverrides, slot)
+        ? (appearanceOverrides[slot] ?? equipped)
+        : importedAppearancesCleared
+          ? equipped
+          : (profileItem?.alternateAppearance ?? equipped);
+      if (visual.dyeable === false || visual.modelId == null) continue;
+      const model =
+        wornPart(figures, visual.modelId, lookSkeleton, careerId) ??
+        paintedPart(figures, visual.modelId, lookSkeleton, careerId);
+      const part =
+        model && completeAppearanceData.parts[`${model.part}.figpart`];
+      if (
+        part &&
+        hasFigurePartDyeLayer(part.decals, switches, bodyIdentity, tintSets)
+      )
+        eligible.add(slot);
+    }
+    return eligible;
+  }, [
+    appearanceOverrides,
+    bodyIdentity,
+    careerOverride,
+    characterForLook?.items,
+    completeAppearanceData,
+    completeDyeData,
+    dyeAssetsReady,
+    figures,
+    importedAppearancesCleared,
+    lookSkeleton,
+    overrides,
+    previewCareer,
+  ]);
   const equipmentDyes = useMemo(
     () =>
       Object.fromEntries(
@@ -2346,29 +2456,24 @@ export const GearPreview = ({ id }: { id: number }) => {
             characterForLook?.items.find((entry) => entry.equipSlot === slot)
               ?.item;
           if (!equipped || equipped.id === '0') return [];
+          if (!dyeableSlots.has(slot)) return [];
           const profileItem = !careerOverride
             ? characterForLook?.items.find(
                 (entry) =>
                   entry.equipSlot === slot && entry.item.id === equipped.id,
               )
             : undefined;
-          const selection = manualDyeSelections[slot];
+          const selection = dyeableSlots.has(slot)
+            ? manualDyeSelections[slot]
+            : undefined;
           const primary =
-            selection && Object.hasOwn(selection, 'primary')
-              ? selection.primary == null
-                ? undefined
-                : dyesById.get(selection.primary)
-              : profileItem?.primaryDye
-                ? dyesById.get(Number(profileItem.primaryDye.id))
-                : undefined;
+            dyesById.get(selection?.primary ?? NaN) ??
+            dyesById.get(Number(profileItem?.primaryDye?.id)) ??
+            dyesById.get(Number(equipped.basePrimaryDye?.id));
           const secondary =
-            selection && Object.hasOwn(selection, 'secondary')
-              ? selection.secondary == null
-                ? undefined
-                : dyesById.get(selection.secondary)
-              : profileItem?.secondaryDye
-                ? dyesById.get(Number(profileItem.secondaryDye.id))
-                : undefined;
+            dyesById.get(selection?.secondary ?? NaN) ??
+            dyesById.get(Number(profileItem?.secondaryDye?.id)) ??
+            dyesById.get(Number(equipped.baseSecondaryDye?.id));
           if (!primary && !secondary) return [];
           return [[slot, partDyes(primary, secondary)]];
         }),
@@ -2376,6 +2481,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     [
       careerOverride,
       characterForLook?.items,
+      dyeableSlots,
       dyesById,
       manualDyeSelections,
       overrides,
@@ -2386,10 +2492,6 @@ export const GearPreview = ({ id }: { id: number }) => {
       dye.race[dyeRaceKey[lookRace] ?? ''] &&
       (!dyeSearch.trim() ||
         dye.name.toLowerCase().includes(dyeSearch.trim().toLowerCase())),
-  );
-  const bodyIdentity = useMemo(
-    () => ({ race: lookRace, gender: lookGender }),
-    [lookGender, lookRace],
   );
   const facialParts = useMemo(
     () => [
@@ -2409,9 +2511,6 @@ export const GearPreview = ({ id }: { id: number }) => {
       headPart,
     ],
   );
-  const lookSkeleton = lookBody
-    ? (figures?.bodies[lookBody]?.skeleton ?? `${lookBody}_skeleton`)
-    : undefined;
   // Creator arts with body-surface FigureParts must paint over clean player skin, not an NPC atlas
   // that may contain baked traits. CMM/CWM always use their player base; CWM NPC 1009 has Tattoo 13
   // baked into skin_0. Other marked bodies are identified from CharacterArt's body-accessory and
@@ -4728,7 +4827,9 @@ export const GearPreview = ({ id }: { id: number }) => {
   };
   const appliedDyeNamesForSlot = (equipSlot: EquipSlot, item: GearItem) => {
     const profileItem = profileItemForSlot(equipSlot, item);
-    const manual = manualDyeSelections[equipSlot];
+    const manual = dyeableSlots.has(equipSlot)
+      ? manualDyeSelections[equipSlot]
+      : undefined;
     const primary =
       manual && Object.hasOwn(manual, 'primary')
         ? manual.primary == null
@@ -4830,6 +4931,24 @@ export const GearPreview = ({ id }: { id: number }) => {
   const selectedDyeItem = slots.find(
     ({ equipSlot }) => equipSlot === selectedDyeSlot,
   )?.item;
+  const canDyeSelectedSlot =
+    dyeableSlots.has(selectedDyeSlot) && selectedDyeItem?.id !== '0';
+  const selectedDyeProfile = selectedDyeItem
+    ? profileItemForSlot(selectedDyeSlot, selectedDyeItem)
+    : undefined;
+  const selectedPreviewDyes = canDyeSelectedSlot
+    ? manualDyeSelections[selectedDyeSlot]
+    : undefined;
+  const dyeChannelLabel = (
+    previewId: number | null | undefined,
+    equipped: GearDye | null | undefined,
+    base: GearDye | null | undefined,
+  ) => {
+    const preview = previewId == null ? undefined : dyesById.get(previewId);
+    if (preview) return `Preview · ${preview.name}`;
+    if (equipped) return `Equipped · ${equipped.name}`;
+    return base ? `Item default · ${base.name}` : 'Keep current';
+  };
   const selectedSlotItem = slots.find(
     ({ equipSlot }) => equipSlot === selectedSlot,
   )?.item;
@@ -6709,20 +6828,21 @@ export const GearPreview = ({ id }: { id: number }) => {
             <div className="gear-preview__dye-channel">
               <strong>Primary dye · left-click</strong>
               <span>
-                {manualDyeSelections[selectedDyeSlot]?.primary == null
-                  ? 'Keep current'
-                  : (dyesById.get(manualDyeSelections[selectedDyeSlot].primary)
-                      ?.name ?? 'Selected dye')}
+                {dyeChannelLabel(
+                  selectedPreviewDyes?.primary,
+                  selectedDyeProfile?.primaryDye,
+                  selectedDyeItem?.basePrimaryDye,
+                )}
               </span>
             </div>
             <div className="gear-preview__dye-channel">
               <strong>Secondary dye · right-click</strong>
               <span>
-                {manualDyeSelections[selectedDyeSlot]?.secondary == null
-                  ? 'Keep current'
-                  : (dyesById.get(
-                      manualDyeSelections[selectedDyeSlot].secondary,
-                    )?.name ?? 'Selected dye')}
+                {dyeChannelLabel(
+                  selectedPreviewDyes?.secondary,
+                  selectedDyeProfile?.secondaryDye,
+                  selectedDyeItem?.baseSecondaryDye,
+                )}
               </span>
             </div>
             <label className="gear-preview__dye-search">
@@ -6746,7 +6866,7 @@ export const GearPreview = ({ id }: { id: number }) => {
                 return (
                   <button
                     type="button"
-                    disabled={!dyeAssetsReady}
+                    disabled={!canDyeSelectedSlot}
                     aria-pressed={primary || secondary}
                     data-primary={primary}
                     data-secondary={secondary}
@@ -6764,7 +6884,7 @@ export const GearPreview = ({ id }: { id: number }) => {
                     }
                     onContextMenu={(event) => {
                       event.preventDefault();
-                      if (!dyeAssetsReady) return;
+                      if (!canDyeSelectedSlot) return;
                       setManualDyeSelections((current) => ({
                         ...current,
                         [selectedDyeSlot]: {
@@ -6794,21 +6914,32 @@ export const GearPreview = ({ id }: { id: number }) => {
                 Select or equip an armour item in this slot to preview its dye.
               </small>
             )}
+            {dyeAssetsReady &&
+              selectedDyeItem?.id !== '0' &&
+              !canDyeSelectedSlot && (
+                <small>
+                  This item or its visible armour has no supported dye channels.
+                </small>
+              )}
             <button
               type="button"
               className="gear-preview__dye-apply-all"
               disabled={
-                !manualDyeSelections[selectedDyeSlot] || !dyeAssetsReady
+                !manualDyeSelections[selectedDyeSlot] || !canDyeSelectedSlot
               }
               onClick={() => {
                 const selected = manualDyeSelections[selectedDyeSlot];
                 if (!selected) return;
                 setManualDyeSelections((current) =>
                   Object.fromEntries(
-                    armorSlots.map((slot) => [
-                      slot,
-                      { ...current[slot], ...selected },
-                    ]),
+                    armorSlots
+                      .filter((slot) => dyeableSlots.has(slot) || current[slot])
+                      .map((slot) => [
+                        slot,
+                        dyeableSlots.has(slot)
+                          ? { ...current[slot], ...selected }
+                          : current[slot],
+                      ]),
                   ),
                 );
               }}
