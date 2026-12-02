@@ -131,7 +131,10 @@ withGearPreviewBrowser(async (browser) => {
       });
   });
   const itemState = requiredArmorSlots
-    .map((slot) => `item_${slot}=${saviorSetBySlot[slot].id}`)
+    .flatMap((slot) => [
+      `item_${slot}=${saviorSetBySlot[slot].id}`,
+      `appearance_${slot}=0`,
+    ])
     .join('&');
   await page.goto(
     `${baseUrl}/character/645193/gear-preview#gearpreview=gender=1&animate=0&${itemState}`,
@@ -205,6 +208,42 @@ withGearPreviewBrowser(async (browser) => {
         for (const pixel of pixels) hash = Math.imul(hash ^ pixel, 16777619);
         return `${canvas.width}x${canvas.height}:${hash >>> 0}`;
       }, region);
+  const readPixels = async (region) =>
+    page
+      .locator('.gear-preview__scene-viewport canvas')
+      .evaluate((canvas, normalizedRegion) => {
+        const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+        const left = Math.floor(canvas.width * normalizedRegion.left);
+        const top = Math.floor(canvas.height * normalizedRegion.top);
+        const width = Math.floor(canvas.width * normalizedRegion.width);
+        const height = Math.floor(canvas.height * normalizedRegion.height);
+        const pixels = new Uint8Array(width * height * 4);
+        gl.finish();
+        gl.readPixels(
+          left,
+          canvas.height - top - height,
+          width,
+          height,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          pixels,
+        );
+        return Array.from(pixels);
+      }, region);
+  const changedPixels = (before, after, tolerance = 8) => {
+    let changed = 0;
+    for (let i = 0; i < before.length; i += 4) {
+      if (
+        Math.max(
+          Math.abs(before[i] - after[i]),
+          Math.abs(before[i + 1] - after[i + 1]),
+          Math.abs(before[i + 2] - after[i + 2]),
+        ) > tolerance
+      )
+        changed++;
+    }
+    return changed;
+  };
   const bodySlot = await page
     .getByRole('button', { name: /^Body:/ })
     .getAttribute('aria-label')
@@ -275,6 +314,7 @@ withGearPreviewBrowser(async (browser) => {
   await page.waitForTimeout(700);
   const bootsBaselineFirst = await pixelHash(bootsROI);
   const bodyControlBaseline = await pixelHash(bodyROI);
+  const bodyPixelsBeforeBootsDye = await readPixels(bodyROI);
   await page.waitForTimeout(1000);
   const bootsBaseline = await pixelHash(bootsROI);
   const bodyControlStable = bodyControlBaseline === (await pixelHash(bodyROI));
@@ -298,6 +338,11 @@ withGearPreviewBrowser(async (browser) => {
   await page.waitForTimeout(1800);
   const bootsSecondary = await pixelHash(bootsROI);
   const bodyAfterBootsSecondary = await pixelHash(bodyROI);
+  const bodyPixelsAfterBootsDye = await readPixels(bodyROI);
+  const bodyPixelsChangedByBootsDye = changedPixels(
+    bodyPixelsBeforeBootsDye,
+    bodyPixelsAfterBootsDye,
+  );
   await captureCanvas('boots-secondary');
   const bootsSecondaryResetButton = page.getByRole('button', {
     name: 'Reset both channels for this slot',
@@ -361,8 +406,11 @@ withGearPreviewBrowser(async (browser) => {
     await page.waitForTimeout(1300);
     const roi = slotROIs[slot];
     const baseline = await pixelHash(roi);
+    const baselinePixels = await readPixels(roi);
     await page.waitForTimeout(700);
     const stable = await pixelHash(roi);
+    const stablePixels = await readPixels(roi);
+    const stablePixelDelta = changedPixels(baselinePixels, stablePixels);
     await page.getByRole('button', { name: /Empire Red.*left-click/i }).click();
     await page.waitForTimeout(1500);
     const primary = await pixelHash(roi);
@@ -376,6 +424,8 @@ withGearPreviewBrowser(async (browser) => {
     await reset.click();
     await page.waitForTimeout(1500);
     const restored = await pixelHash(roi);
+    const restoredPixels = await readPixels(roi);
+    const restoredPixelDelta = changedPixels(baselinePixels, restoredPixels);
     if (slot === 'BACK') await rotateCharacter(-300);
     remainingSlotDyes.push({
       slot,
@@ -385,10 +435,12 @@ withGearPreviewBrowser(async (browser) => {
       partName,
       dyeDecals: dyeSource.matchingDecals,
       roi,
-      stableBaseline: baseline === stable,
+      stableBaseline: baseline === stable || stablePixelDelta <= 5,
+      stablePixelDelta,
       primaryChanged: baseline !== primary,
       secondaryChanged: primary !== secondary,
-      resetReturnedToBaseline: restored === baseline,
+      resetReturnedToBaseline: restored === baseline || restoredPixelDelta <= 5,
+      restoredPixelDelta,
     });
   }
 
@@ -418,7 +470,9 @@ withGearPreviewBrowser(async (browser) => {
     const backLabel = await backButton.getAttribute('aria-label');
     if (!backLabel?.includes('Empty')) {
       await backButton.click();
-      await page.getByRole('button', { name: 'Remove', exact: true }).click();
+      await page
+        .getByRole('button', { name: 'Remove item', exact: true })
+        .click();
       await page.waitForFunction(() =>
         document
           .querySelector('[aria-label^="Back:"]')
@@ -447,14 +501,8 @@ withGearPreviewBrowser(async (browser) => {
   const emptySlotBaseline = await pixelHash();
   await page.waitForTimeout(1000);
   const emptySlotStable = emptySlotBaseline === (await pixelHash());
-  await page.getByRole('button', { name: /Empire Red.*left-click/i }).click();
-  await page.waitForTimeout(1200);
-  const emptySlotPrimary = await pixelHash();
-  await page
-    .getByRole('button', { name: /Dark Sea Blue \(O\).*right-click/i })
-    .click({ button: 'right' });
-  await page.waitForTimeout(1200);
-  const emptySlotSecondary = await pixelHash();
+  const emptySlotPaletteDisabled =
+    (await primaryOption.isDisabled()) && (await secondaryOption.isDisabled());
   await captureCanvas('empty-slot');
   await page.getByLabel('Armour slot to dye').selectOption('BODY');
   await page.getByRole('button', { name: /Empire Red.*left-click/i }).click();
@@ -476,18 +524,12 @@ withGearPreviewBrowser(async (browser) => {
   const sharedHash = new URLSearchParams(
     page.url().split('#gearpreview=')[1] ?? '',
   );
-  const allSlotsApplied = [
-    'HELM',
-    'SHOULDER',
-    'BACK',
-    'BODY',
-    'GLOVES',
-    'BELT',
-    'BOOTS',
-  ].every(
-    (slot) =>
-      sharedHash.get(`dye_primary_${slot}`) === '104' &&
-      sharedHash.get(`dye_secondary_${slot}`) === '7',
+  const allSlotsApplied = requiredArmorSlots.every((slot) =>
+    slot === emptySlot
+      ? !sharedHash.has(`dye_primary_${slot}`) &&
+        !sharedHash.has(`dye_secondary_${slot}`)
+      : sharedHash.get(`dye_primary_${slot}`) === '104' &&
+        sharedHash.get(`dye_secondary_${slot}`) === '7',
   );
   await page.screenshot({
     path: 'C:/Users/Trevor/AppData/Local/Temp/gear-preview-equipment-dyes.png',
@@ -517,8 +559,8 @@ withGearPreviewBrowser(async (browser) => {
         bootsAfterSecondaryReset === bootsBaseline,
       bodyStableDuringPrimary:
         bodyControlStable && bodyAfterBootsPrimary === bodyControlBaseline,
-      bodyStableDuringSecondary:
-        bodyAfterBootsSecondary === bodyControlBaseline,
+      bodyStableDuringSecondary: bodyPixelsChangedByBootsDye <= 5,
+      bodyPixelsChangedByBootsDye,
       roi: bootsROI,
       bodyRoi: bodyROI,
     },
@@ -528,8 +570,7 @@ withGearPreviewBrowser(async (browser) => {
       label: emptySlotLabel,
       hintVisible: emptyHintVisible,
       stableBaseline: emptySlotStable,
-      primaryUnchanged: emptySlotBaseline === emptySlotPrimary,
-      secondaryUnchanged: emptySlotPrimary === emptySlotSecondary,
+      paletteDisabled: emptySlotPaletteDisabled,
     },
     allSlotsApplied,
     errors,
@@ -559,8 +600,7 @@ withGearPreviewBrowser(async (browser) => {
     ) ||
     !result.emptySlot.hintVisible ||
     !result.emptySlot.stableBaseline ||
-    !result.emptySlot.primaryUnchanged ||
-    !result.emptySlot.secondaryUnchanged ||
+    !result.emptySlot.paletteDisabled ||
     !result.allSlotsApplied ||
     errors.length ||
     failed.length

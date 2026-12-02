@@ -24,48 +24,12 @@ import {
   figurePartAllowsVariants,
   resolveFigureVariantMask,
 } from './figurePartVariants';
-
-/** A figleaf race and gender, as an art switch's values are indexed: race × 3 + gender */
-export type FigureBody = { race: number; gender: number };
-
-/** An art switch's values in the order of race × 3 + gender (gender 0 other, 1 male, 2 female) */
-const switchSlots = [
-  'other',
-  'male',
-  'female',
-  ...[
-    'dwarf',
-    'human',
-    'chaosHuman',
-    'elf',
-    'darkElf',
-    'orc',
-    'goblin',
-    'beastman',
-    'skaven',
-    'ogre',
-    'chaosWarrior',
-  ].flatMap((race) => [`${race}Other`, `${race}Male`, `${race}Female`]),
-] as const;
-
-const switchValue = (
-  values: Partial<Record<string, number | null>> | null | undefined,
-  body: FigureBody,
-) => values?.[switchSlots[body.race * 3 + body.gender] ?? ''] ?? null;
-
-/** A decal's source for the body: its art switch's, else the male or female one */
-const resolveSource = (
-  male: number | null | undefined,
-  female: number | null | undefined,
-  artSwitch: number | null | undefined,
-  switches: Map<number, ArtSwitch>,
-  body: FigureBody,
-) => {
-  if (artSwitch != null) {
-    return switchValue(switches.get(artSwitch)?.decalValues, body);
-  }
-  return (body.gender === 2 ? female : male) ?? null;
-};
+import {
+  type FigureBody,
+  resolveSource,
+  switchValue,
+} from './figurePartDecalSources';
+export type { FigureBody } from './figurePartDecalSources';
 
 /** A decal's own dye: its colour switch's for the body, else its value (-1 when unset, as in figleaf.db) */
 const decalDye = (
