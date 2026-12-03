@@ -62,7 +62,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.65rem;
   margin: -0.7rem -0.7rem 0.7rem;
   padding: 0.55rem 0.6rem;
   border-bottom: 1px solid #765a33;
@@ -113,7 +113,7 @@
 }
 .gear-preview__import {
   display: grid;
-  gap: 0.32rem;
+  gap: 0.5rem;
   margin: 0 0 0.65rem;
   padding: 0 0 0.65rem;
   border-bottom: 1px solid #59472e;
@@ -691,50 +691,6 @@
   font:
     0.68rem/1.35 Arial,
     sans-serif;
-}
-
-.gear-preview__tabs {
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-  min-height: 35px;
-  padding: 0 0.5rem;
-  border-bottom: 1px solid #57452e;
-  background: linear-gradient(
-    90deg,
-    rgba(10, 9, 8, 0.8),
-    rgba(43, 36, 27, 0.55),
-    rgba(10, 9, 8, 0.8)
-  );
-}
-
-.gear-preview__tabs button {
-  align-self: stretch;
-  padding: 0 0.9rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  color: #ae9c77;
-  background: transparent;
-  cursor: pointer;
-  font:
-    0.8rem Georgia,
-    'Times New Roman',
-    serif;
-  font-variant: small-caps;
-  text-shadow: 0 1px #000;
-}
-
-.gear-preview__tabs button:hover,
-.gear-preview__tabs button.is-active {
-  border-bottom-color: #d3a54f;
-  color: #f2d180;
-  background: linear-gradient(180deg, transparent, rgba(195, 145, 55, 0.14));
-}
-
-.gear-preview__tab-grip {
-  margin-left: auto;
-  color: #796545;
-  letter-spacing: 0.16em;
 }
 
 .gear-preview__room {
@@ -2386,5 +2342,340 @@
   }
   .gear-preview__stage {
     height: min(690px, calc(100dvh - 320px));
+  }
+}
+
+/* Fixed RoR side panels with stationary navigation and scrolling tab content. */
+.gear-preview__dresser,
+.gear-preview__customization-panel {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 150px);
+  max-height: calc(100dvh - 150px);
+  min-height: 0;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.gear-preview__dresser > .gear-preview__panel-header,
+.gear-preview__customization-panel > .gear-preview__panel-header {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 40px;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  min-height: 40px;
+  margin: -0.55rem -0.55rem 0.25rem;
+  padding: 0.25rem 0.55rem 0.35rem;
+  border: 0;
+  border-bottom: 1px solid rgba(177, 150, 101, 0.34);
+  background-color: #161512;
+  background-image:
+    url('/gear-preview/ui/warhammer-section-left.png'),
+    url('/gear-preview/ui/warhammer-section-rule.png'),
+    url('/gear-preview/ui/warhammer-section-right.png');
+  background-repeat: no-repeat, repeat-x, no-repeat;
+  background-position:
+    left bottom,
+    center bottom,
+    right bottom;
+  background-size:
+    24px 28px,
+    auto 8px,
+    24px 28px;
+  color: #e5d8b7;
+  font-family: 'Caslon Antique UI', Georgia, serif;
+  letter-spacing: 0.025em;
+}
+
+.gear-preview__panel-header > strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #e5d8b7;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gear-preview__panel-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.gear-preview__customization-panel * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+#gear-preview-customization-panel
+  > .gear-preview__panel-header
+  .gear-preview__panel-header-actions
+  .button {
+  min-width: 0 !important;
+  padding: 0.12rem 0.28rem !important;
+  font-size: 0.56rem !important;
+  border: 0 !important;
+  border-image: none !important;
+  border-radius: 0 !important;
+  color: #e2d9b8 !important;
+  background-color: transparent !important;
+  background-image:
+    url('/gear-preview/ui/warhammer-button-right-normal.png'),
+    url('/gear-preview/ui/warhammer-button-center-normal.png'),
+    url('/gear-preview/ui/warhammer-button-left-normal.png') !important;
+  background-position:
+    right center,
+    center center,
+    left center !important;
+  background-repeat: no-repeat, repeat-x, no-repeat !important;
+  background-size:
+    13px 25px,
+    auto 25px,
+    13px 25px !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+
+.gear-preview__dresser-controls {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.gear-preview__panel-tabs.warhammer-profile-tabs {
+  flex: 0 0 auto;
+  margin: 0.15rem 0 0.35rem !important;
+  overflow: visible;
+}
+
+.gear-preview__panel-tabs.warhammer-profile-tabs ul {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.gear-preview__panel-tabs.warhammer-profile-tabs li {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.gear-preview__panel-tabs.warhammer-profile-tabs li button {
+  --tab-art: url('/gear-preview/ui/tabs/normal.png');
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 35px;
+  padding: 0.1rem 0.15rem;
+  border: 0;
+  border-radius: 0;
+  color: #dec032;
+  background: transparent;
+  cursor: pointer;
+  font:
+    0.57rem/1 'Age of Reckoning UI',
+    Arial,
+    sans-serif;
+  isolation: isolate;
+  text-align: center;
+  text-transform: uppercase;
+  transition: color 120ms ease;
+}
+
+.gear-preview__panel-tabs.warhammer-profile-tabs li button::before {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid transparent;
+  border-image-source: var(--tab-art);
+  border-image-slice: 15 19 16 19 fill;
+  border-image-width: 11px 14px 12px;
+  border-image-repeat: stretch;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+}
+
+.gear-preview__panel-tabs.warhammer-profile-tabs li button:hover,
+.gear-preview__panel-tabs.warhammer-profile-tabs li button:focus-visible {
+  --tab-art: url('/gear-preview/ui/tabs/hover.png');
+  color: #fff0a1;
+}
+
+.gear-preview__panel-tabs.warhammer-profile-tabs li button:active {
+  --tab-art: url('/gear-preview/ui/tabs/pressed.png');
+}
+
+.gear-preview__panel-tabs.warhammer-profile-tabs li.is-active button,
+.gear-preview__panel-tabs.warhammer-profile-tabs li.is-active button:hover,
+.gear-preview__panel-tabs.warhammer-profile-tabs
+  li.is-active
+  button:focus-visible {
+  --tab-art: url('/gear-preview/ui/tabs/selected.png');
+  color: #f4eee0;
+  font-weight: 700;
+}
+
+.gear-preview__panel-tabs.warhammer-profile-tabs li button:focus-visible {
+  z-index: 1;
+  outline: 2px solid #f1d888;
+  outline-offset: -3px;
+}
+
+.gear-preview__quick-actions {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 0.22rem;
+  margin: 0 0 0.35rem;
+  padding: 0 0 0.35rem;
+  border-bottom: 1px solid rgba(184, 169, 130, 0.2);
+}
+
+.gear-preview__quick-actions > strong {
+  margin: 0 0 0.08rem;
+  color: #d3c59f;
+  font-family: 'Caslon Antique UI', Georgia, serif;
+  font-size: 0.67rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gear-preview__quick-actions > .button {
+  width: 100%;
+  min-width: 0 !important;
+  margin: 0;
+  justify-self: stretch;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.gear-preview__restore-original {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.gear-preview__dresser-scroll,
+.gear-preview__customization-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #726750 #171716;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.gear-preview__dresser-scroll::-webkit-scrollbar,
+.gear-preview__customization-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.gear-preview__dresser-scroll::-webkit-scrollbar-track,
+.gear-preview__customization-scroll::-webkit-scrollbar-track {
+  background: #171716;
+}
+
+.gear-preview__dresser-scroll::-webkit-scrollbar-thumb,
+.gear-preview__customization-scroll::-webkit-scrollbar-thumb {
+  min-height: 34px;
+  border: 1px solid #22201c;
+  background: #403c33 url('/gear-preview/ui/warhammer-scroll-thumb.png') center
+    top / 100% 34px repeat-y;
+}
+
+.gear-preview__dresser-section {
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0.15rem 0.2rem 0.35rem 0;
+  scrollbar-color: #726750 #171716;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.gear-preview__dresser-section[hidden] {
+  display: none;
+}
+
+.gear-preview__customization-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.14)),
+    #181715 url('/gear-preview/ui/warhammer-window-fill.png') repeat;
+  background-size:
+    auto,
+    78px 25px;
+  border: 8px solid transparent;
+  border-width: 8px 11px 19px;
+  border-image-source: url('/gear-preview/ui/default-window-frame.png');
+  border-image-slice: 8 11 19 11;
+  border-image-width: 8px 11px 19px;
+  border-image-repeat: stretch;
+  color: #e2dfd5;
+  box-shadow: none;
+  padding: 0.55rem;
+}
+
+.gear-preview__customization-panel > .gear-preview__panel-header {
+  flex-basis: 40px;
+  min-height: 40px;
+  margin-bottom: 0.12rem;
+}
+
+.gear-preview__customization-scroll {
+  padding-right: 0.12rem;
+}
+
+.gear-preview__customization-scroll > .gear-preview__looks-panel,
+.gear-preview__customization-scroll > .gear-preview__dye-panel {
+  width: 100%;
+  max-height: none;
+  min-height: 100%;
+  overflow: visible;
+  padding: 0.1rem 0 0.35rem;
+  border: 0;
+  border-image: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gear-preview__customization-scroll > .gear-preview__looks-panel[hidden],
+.gear-preview__customization-scroll > .gear-preview__dye-panel[hidden] {
+  display: none;
+}
+
+.gear-preview__open-customization {
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 480px) {
+  .gear-preview__dresser,
+  .gear-preview__customization-panel {
+    height: min(68dvh, 540px);
+    max-height: 68dvh;
+  }
+
+  .gear-preview__panel-tabs.warhammer-profile-tabs li button {
+    font-size: 0.53rem;
   }
 }
