@@ -21,7 +21,7 @@ export const figurePartAllowsVariants = (
 ): boolean =>
   ((entryMask >>> 0) & (requestedMask >>> 0)) >>> 0 === requestedMask >>> 0;
 
-/** Original client underwear state set by the worn body, boots and back slots. */
+/** Body, Shirt and Pants request the native underwear variants. */
 export const resolveUnderwearVariantRequest = (
   visibleWornSlotIds: readonly number[],
 ): number => {

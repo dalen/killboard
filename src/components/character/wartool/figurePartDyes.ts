@@ -294,24 +294,19 @@ export type PublishedDecalLayer = {
     c2?: readonly (readonly number[])[];
   };
 };
+export type PublishedDecalEntry = {
+  location: number;
+  diffuse?: PublishedDecalLayer;
+  specular?: PublishedDecalLayer;
+};
 type PublishedDecalIndex = {
-  pieces?: Record<
-    string,
-    Record<
-      string,
-      Array<{
-        location: number;
-        diffuse?: PublishedDecalLayer;
-        specular?: PublishedDecalLayer;
-      }>
-    >
-  >;
+  pieces?: Record<string, Record<string, PublishedDecalEntry[]>>;
 };
 
 const publishedDecalsCache: { index?: Promise<PublishedDecalIndex> } = {};
 
 /** Published decal references complement Figleaf TintSets for parts such as player skin. */
-const loadPublishedDecals = () =>
+const loadPublishedDecals = (): Promise<PublishedDecalIndex> =>
   (publishedDecalsCache.index ??= fetch(
     `${clientAssetsUrl}/art/figures/decals.json`,
   )
@@ -329,6 +324,36 @@ const assetStem = (path: string | undefined) =>
 
 const decalMaskName = (path: string | undefined) =>
   /\/decals\/([^/]+)\/(?:diffuse|specular|tint)\//i.exec(path ?? '')?.[1];
+
+/** A known part/body export can omit Figleaf layers that the web renderer cannot use. */
+export const isUnpublishedDecalImage = (
+  entries: readonly PublishedDecalEntry[] | undefined,
+  location: number,
+  kind: 'diffuse' | 'specular',
+  image: string,
+) =>
+  entries != null &&
+  !entries.some(
+    (entry) =>
+      entry.location === location && assetStem(entry[kind]?.image) === image,
+  );
+
+/** Match an ordered atlas layer by its source image/tint, never by location alone. */
+export const findPublishedDecalEntry = (
+  entries: readonly PublishedDecalEntry[],
+  location: number,
+  image: string | undefined,
+  tint: string | undefined,
+) => {
+  const matches = entries.filter((entry) => {
+    if (entry.location !== location || entry.diffuse == null) return false;
+    return (
+      (image == null || assetStem(entry.diffuse.image) === assetStem(image)) &&
+      (tint == null || assetStem(entry.diffuse.tint) === assetStem(tint))
+    );
+  });
+  return matches.length === 1 ? matches[0] : undefined;
+};
 
 /** Use a published decal's reference colours only when it identifies this exact source layer. */
 export const publishedDecalDyeReferences = (
@@ -389,6 +414,7 @@ type Layer = {
   nominal: number;
   pixels: Pixels;
 };
+type DecalLayerResult = { layer?: Layer; incomplete: boolean };
 
 /** One layer of a decal, dyed by its tint when it has dyes with strength and a tint set */
 const decalLayer = async (
@@ -397,14 +423,15 @@ const decalLayer = async (
   names: Map<number, string>,
   tintSets: WartoolTintSet[],
   sizes: DecalSizes,
+  bodyName: string | undefined,
   publishedDecal?: PublishedDecalLayer,
-): Promise<Layer | undefined> => {
+): Promise<DecalLayerResult> => {
   const source = kind === 'diffuse' ? decal.diffuse : decal.specular;
   const mask = decal.mask == null ? undefined : names.get(decal.mask);
   const image = source == null ? undefined : names.get(source);
-  if (mask == null || image == null || decal.atlas < 0) {
-    return undefined;
-  }
+  if (decal.atlas < 0 || source == null || decal.mask == null)
+    return { incomplete: false };
+  if (mask == null || image == null) return { incomplete: true };
   const tintSource =
     kind === 'diffuse' ? decal.diffuseTint : decal.specularTint;
   const tintName = tintSource == null ? undefined : names.get(tintSource);
@@ -415,7 +442,13 @@ const decalLayer = async (
     tintName == null ? undefined : loadPixels(decalUrl(mask, 'tint', tintName)),
   ]);
   if (pixels == null) {
-    return undefined;
+    if (decal.figurePartName == null || bodyName == null)
+      return { incomplete: true };
+    const published = await loadPublishedDecals();
+    const entries = published.pieces?.[decal.figurePartName]?.[bodyName];
+    return {
+      incomplete: !isUnpublishedDecalImage(entries, decal.atlas, kind, image),
+    };
   }
   // The diffuse's tint set has the diffuse as its mask and colour, the specular's the specular as
   // its colour; the first of the table where several match
@@ -457,13 +490,22 @@ const decalLayer = async (
           publishedReferences.average,
           publishedReferences.maximum,
         );
+  const incomplete =
+    hasStrength(dyes) && (tintName == null || tint == null || palette == null);
   if (palette != null && tint != null) {
     dyePixels(pixels.data, pixels.width, tint.data, tint.width, palette);
   }
   return {
-    atlas: decal.atlas,
-    nominal: nominalSize(sizes, mask, tint == null ? [pixels] : [pixels, tint]),
-    pixels,
+    layer: {
+      atlas: decal.atlas,
+      nominal: nominalSize(
+        sizes,
+        mask,
+        tint == null ? [pixels] : [pixels, tint],
+      ),
+      pixels,
+    },
+    incomplete,
   };
 };
 
@@ -510,11 +552,55 @@ const compositeLayers = (layers: Layer[], opaque: boolean) => {
 /** A figure part's textures dyed: per texture location (0 body, 1 head...), its diffuse and specular */
 export type DyedTextures = Map<
   number,
-  { diffuse?: HTMLCanvasElement; specular?: HTMLCanvasElement }
->;
+  {
+    diffuse?: HTMLCanvasElement;
+    specular?: HTMLCanvasElement;
+    /** Transparent specular decal overlay for composition over the body's own specular atlas. */
+    specularOverlay?: HTMLCanvasElement;
+  }
+> & { incompleteAtlases: ReadonlySet<number> };
+
+const emptyDyedTextures = (): DyedTextures =>
+  Object.assign(new Map(), { incompleteAtlases: new Set<number>() });
+
+/** A missing specular layer keeps the host's specular map without dropping diffuse dyes. */
+export const composeDecalAtlases = (
+  decals: readonly { atlas: number }[],
+  diffuseLayers: readonly DecalLayerResult[],
+  specularLayers: readonly DecalLayerResult[],
+): DyedTextures => {
+  const incompleteLocations = (results: readonly DecalLayerResult[]) =>
+    new Set(
+      decals.flatMap(({ atlas }, index) =>
+        results[index]?.incomplete ? [atlas] : [],
+      ),
+    );
+  const incompleteAtlases = incompleteLocations(diffuseLayers);
+  const incompleteSpecular = incompleteLocations(specularLayers);
+  const completeSpecularLayers = specularLayers.flatMap(({ layer }) =>
+    layer && !incompleteSpecular.has(layer.atlas) ? [layer] : [],
+  );
+  const diffuse = compositeLayers(
+    diffuseLayers.flatMap(({ layer }) => (layer ? [layer] : [])),
+    false,
+  );
+  const specular = compositeLayers(completeSpecularLayers, true);
+  const specularOverlay = compositeLayers(completeSpecularLayers, false);
+  const textures: DyedTextures = Object.assign(new Map(), {
+    incompleteAtlases,
+  });
+  for (const atlas of new Set([...diffuse.keys(), ...specular.keys()])) {
+    textures.set(atlas, {
+      diffuse: diffuse.get(atlas),
+      specular: specular.get(atlas),
+      specularOverlay: specularOverlay.get(atlas),
+    });
+  }
+  return textures;
+};
 
 /** A figure part drawn with the figure's dyes of it (an item's, a look's colours, the art part's own) */
-type PartUse = { part: TextureFigurePart; dyes: PartDyes };
+type PartUse = { part: TextureFigurePart; partName?: string; dyes: PartDyes };
 
 /** The figure's textures: its parts' decals in order, in the variants the parts ask for */
 const loadFigureTextures = async (
@@ -531,7 +617,11 @@ const loadFigureTextures = async (
     use.part.decals
       .filter((decal) => figurePartAllowsVariants(decal.variants, variants))
       .map((decal) => ({
-        decal: { ...decal, figurePartSourceIndex: use.part.sourceIndex },
+        decal: {
+          ...decal,
+          figurePartSourceIndex: use.part.sourceIndex,
+          figurePartName: use.partName,
+        },
         dyes: use.dyes,
       })),
   );
@@ -565,6 +655,7 @@ const loadFigureTextures = async (
   const resolved = decals.map(({ decal, dyes }) => ({
     ...resolveDecal(decal, switches, body, dyes),
     figurePartSourceIndex: decal.figurePartSourceIndex,
+    figurePartName: decal.figurePartName,
   }));
   const nameIds = [
     ...new Set(
@@ -596,9 +687,10 @@ const loadFigureTextures = async (
   const resolvedWithPartNames = resolved.map((decal) => ({
     ...decal,
     figurePartName:
-      decal.figurePartSourceIndex == null
+      decal.figurePartName ??
+      (decal.figurePartSourceIndex == null
         ? undefined
-        : names.get(decal.figurePartSourceIndex)?.replace(/\.figpart$/i, ''),
+        : names.get(decal.figurePartSourceIndex)?.replace(/\.figpart$/i, '')),
   }));
   for (const decal of resolved) {
     if (
@@ -659,12 +751,27 @@ const loadFigureTextures = async (
   const publishedDecals: PublishedDecalIndex = publishedDecalsNeeded
     ? await loadPublishedDecals()
     : {};
+  const publishedEntries = new Map(
+    resolvedWithPartNames.map((decal) => {
+      const entries =
+        decal.figurePartName == null || body.name == null
+          ? []
+          : (publishedDecals.pieces?.[decal.figurePartName]?.[body.name] ?? []);
+      return [
+        decal,
+        findPublishedDecalEntry(
+          entries,
+          decal.atlas,
+          decal.diffuse == null ? undefined : names.get(decal.diffuse),
+          decal.diffuseTint == null ? undefined : names.get(decal.diffuseTint),
+        ),
+      ] as const;
+    }),
+  );
   if (publishedDecalsNeeded) {
     for (const decal of resolvedWithPartNames) {
       if (decal.figurePartName == null || body.name == null) continue;
-      const published = publishedDecals.pieces?.[decal.figurePartName]?.[
-        body.name
-      ]?.find((entry) => entry.location === decal.atlas);
+      const published = publishedEntries.get(decal);
       const diffuse = published?.diffuse;
       const specular = published?.specular;
       if (decal.mask != null && !names.has(decal.mask)) {
@@ -690,32 +797,29 @@ const loadFigureTextures = async (
     }
   }
   const sizes = await loadDecalSizes();
-  const layers = async (kind: 'diffuse' | 'specular') => {
-    const found = await Promise.all(
-      resolvedWithPartNames.map((decal) => {
-        const publishedDecal =
-          decal.figurePartName && body.name
-            ? publishedDecals.pieces?.[decal.figurePartName]?.[body.name]?.find(
-                (entry) => entry.location === decal.atlas,
-              )?.[kind]
-            : undefined;
-        return decalLayer(kind, decal, names, tintSets, sizes, publishedDecal);
-      }),
+  const layers = async (kind: 'diffuse' | 'specular') =>
+    Promise.all(
+      resolvedWithPartNames.map((decal) =>
+        decalLayer(
+          kind,
+          decal,
+          names,
+          tintSets,
+          sizes,
+          body.name,
+          publishedEntries.get(decal)?.[kind],
+        ),
+      ),
     );
-    return found.filter((layer) => layer != null);
-  };
-  const [diffuse, specular] = await Promise.all([
-    layers('diffuse').then((found) => compositeLayers(found, false)),
-    layers('specular').then((found) => compositeLayers(found, true)),
+  const [diffuseLayers, specularLayers] = await Promise.all([
+    layers('diffuse'),
+    layers('specular'),
   ]);
-  const textures: DyedTextures = new Map();
-  for (const atlas of new Set([...diffuse.keys(), ...specular.keys()])) {
-    textures.set(atlas, {
-      diffuse: diffuse.get(atlas),
-      specular: specular.get(atlas),
-    });
-  }
-  return textures;
+  return composeDecalAtlases(
+    resolvedWithPartNames,
+    diffuseLayers,
+    specularLayers,
+  );
 };
 
 /**
@@ -738,10 +842,10 @@ export const useDyedTextures = (
     queryFn: async () => {
       const figurePart = await loadFigurePart(dataProvider, part);
       return figurePart == null
-        ? new Map()
+        ? emptyDyedTextures()
         : loadFigureTextures(
             dataProvider,
-            [{ part: figurePart, dyes: dyes! }],
+            [{ part: figurePart, partName: part, dyes: dyes! }],
             body!,
             variantRequests,
           );
@@ -783,7 +887,9 @@ export const usePartTextures = (
         dataProvider,
         uses!.flatMap((use, i) => {
           const part = parts[i];
-          return part == null ? [] : [{ part, dyes: use.dyes ?? ownDyes }];
+          return part == null
+            ? []
+            : [{ part, partName: use.part, dyes: use.dyes ?? ownDyes }];
         }),
         body!,
         variantRequests,
