@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { EquipSlot } from '@/__generated__/graphql';
 import type { PartDyes } from './dyes';
 import type { PublishedHairVariantIndex } from './figureStates';
 
@@ -35,9 +36,23 @@ export type HeldItem = {
 /** An item an NPC wears: its object CSV id, the dyes it is dyed with, and its equip slot */
 export type WornItem = { modelId: number; dyes?: PartDyes; slot?: number };
 
+/** Appearance packet slots, distinct from the character-window equipment indices. */
+export const appearanceSlotByEquipSlot: Partial<Record<EquipSlot, number>> = {
+  [EquipSlot.MainHand]: 10,
+  [EquipSlot.OffHand]: 11,
+  [EquipSlot.RangedWeapon]: 12,
+  [EquipSlot.Body]: 20,
+  [EquipSlot.Gloves]: 21,
+  [EquipSlot.Boots]: 22,
+  [EquipSlot.Helm]: 23,
+  [EquipSlot.Shoulder]: 24,
+  [EquipSlot.Back]: 27,
+  [EquipSlot.Belt]: 28,
+};
+
 /**
  * The appearance slots in the order the client builds a figure from them, so paints its items'
- * decals in (BuildEntitySpanData 0x00450168): the pockets and back first, the helm last
+ * decals in (BuildEntitySpanData 0x00450168): pants, shirt and back first, helm last.
  */
 const wornSlotOrder = [26, 25, 27, 20, 22, 21, 24, 28, 23];
 
