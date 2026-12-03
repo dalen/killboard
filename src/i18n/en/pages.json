@@ -774,6 +774,7 @@
     "keep": "Keep",
     "realmKeep": "{{realm}} keep",
     "heldBy": "Held by {{realm}}",
+    "unknownRealm": "Unknown realm",
     "toZone": "To {{zone}}",
     "rvrObjectives": "RvR objectives",
     "name": "Name",
@@ -790,9 +791,12 @@
       "VERY_HARD": "Very hard"
     },
     "layers": {
+      "creatureSpawns": "Creature spawn",
       "chapters": "Chapters",
       "warcamps": "Warcamps",
-      "publicQuests": "Public quests",
+      "publicQuestsOrder": "Order Public Quests",
+      "publicQuestsDestruction": "Destruction Public Quests",
+      "publicQuestsNeutral": "Neutral / unknown Public Quests",
       "objectives": "Battlefield objectives",
       "keeps": "Keeps",
       "landmarks": "Landmarks",

@@ -1,12 +1,9 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useMemo } from 'react';
-import { Marker } from 'react-leaflet';
 import type { ReactElement } from 'react';
 import type { GetCreatureZoneMapQuery } from '@/__generated__/graphql';
-import { worldToLatLng } from '@/components/map/coordinates';
 import type { MapSetupBounds } from '@/components/map/coordinates';
-import { pinIcon } from '@/components/map/markerIcons';
 import { ZoneOverviewMap } from '@/components/zone/ZoneOverviewMap';
 import { ZONE_MAP_POINTS, groupZonePoints } from '@/components/zone/zonePoints';
 import type { ZoneLayerKey } from '@/components/zone/zonePoints';
@@ -24,9 +21,12 @@ const CREATURE_ZONE_MAP = gql`
 // The places that help find a spawn: the zone's hubs, public quests,
 // battlefield objectives, keeps and landmarks.
 const CREATURE_LAYERS: readonly ZoneLayerKey[] = [
+  'creatureSpawns',
   'chapters',
   'warcamps',
-  'publicQuests',
+  'publicQuestsOrder',
+  'publicQuestsDestruction',
+  'publicQuestsNeutral',
   'objectives',
   'keeps',
   'landmarks',
@@ -61,19 +61,7 @@ export const CreatureSpawnMap = ({
       mapSetup={mapSetup}
       points={points}
       layers={CREATURE_LAYERS}
-    >
-      {positions.map((position, index) => (
-        <Marker
-          // Positions have no id of their own and may repeat.
-          // eslint-disable-next-line react/no-array-index-key
-          key={`${position.x}-${position.y}-${index}`}
-          position={worldToLatLng(position.x, position.y, mapSetup)}
-          icon={pinIcon}
-          interactive={false}
-          // Over the zone's points, which shouldn't hide where it spawns.
-          zIndexOffset={1000}
-        />
-      ))}
-    </ZoneOverviewMap>
+      spawnPoints={positions}
+    />
   );
 };
