@@ -66,7 +66,10 @@ import {
   profileGenderIndex,
   profileRaceIndex,
 } from './gearPreviewProfileAppearance';
-import type { VisibleFigurePart } from './wartool/figureStates';
+import type {
+  PublishedHairVariantIndex,
+  VisibleFigurePart,
+} from './wartool/figureStates';
 import { hasFigurePartDyeLayer } from './wartool/figurePartDecalSources';
 import {
   equipmentUrl,
@@ -729,6 +732,7 @@ const noHeldMotionRows: MiscHeldMotionRow[] = [];
 type FiguresIndex = {
   bodies: Record<string, FigureBody>;
   parts: Record<string, string[]>;
+  variants?: PublishedHairVariantIndex;
   items: Record<string, { part: string; careers?: Record<string, string> }>;
 };
 type AppearanceOption = {
@@ -5344,22 +5348,12 @@ export const GearPreview = ({ id }: { id: number }) => {
       visibleFigureParts,
       requestedVariantsForPart,
     );
-    const hairStateMasks = Object.fromEntries(
-      facialParts
-        .filter((part) => /(?:^|_)hair_/.test(part))
-        .map((part) => [
-          part,
-          completeAppearanceData.parts[`${part}.figpart`]?.decals.map(
-            ({ variants }) => variants,
-          ) ?? [],
-        ]),
-    );
     const hairGeometry = resolveGearPreviewHairGeometry(
       facialParts,
       hairState,
       body,
       figures.parts,
-      hairStateMasks,
+      figures.variants,
     );
     const underwearRequest = resolveUnderwearVariantRequest(
       worn.map(({ equipSlot }) => slotOrder[equipSlot] ?? 99),
@@ -5382,28 +5376,31 @@ export const GearPreview = ({ id }: { id: number }) => {
       ),
     ];
     const traitParts = traitComposition.parts.flatMap(({ part, locations }) => {
-      if (hairGeometry.suppressHair && /(?:^|_)hair_/.test(part)) return [];
-      const resolvedPart = hairGeometry.partOverrides[part] ?? part;
+      const isHair = /(?:^|_)hair_/.test(part);
+      const resolvedPart = hairGeometry.partOverrides[part];
+      if (hairGeometry.suppressHair && isHair && !resolvedPart) return [];
       const resolvedLocations =
         hairGeometry.suppressHair && /(?:^|_)head_/.test(part)
           ? locations.filter(
               (location) => !hairGeometryLocations.includes(location),
             )
           : locations;
-      return [{ part: resolvedPart, locations: resolvedLocations }];
+      return [{ part: resolvedPart ?? part, locations: resolvedLocations }];
     });
-    const decided = [
-      ...new Set([
-        ...traitComposition.decided,
-        ...(hairGeometry.suppressHair ? hairGeometryLocations : []),
-      ]),
-    ];
+    const decided = hairGeometry.suppressHair
+      ? [...new Set([...traitComposition.decided, ...hairGeometryLocations])]
+      : traitComposition.decided;
     const selectedParts = [
       ...new Set([
         'base_body_01',
         ...(lookGender === 2 ? ['cloth_underwear_01'] : []),
         ...facialParts.filter(
-          (part) => !(hairGeometry.suppressHair && /(?:^|_)hair_/.test(part)),
+          (part) =>
+            !(
+              hairGeometry.suppressHair &&
+              /(?:^|_)hair_/.test(part) &&
+              !hairGeometry.partOverrides[part]
+            ),
         ),
       ]),
     ];
@@ -5423,7 +5420,12 @@ export const GearPreview = ({ id }: { id: number }) => {
       return [{ figurePart: figurePart.id, dyes }];
     });
     const decalOnlyParts = traitComposition.parts.flatMap(({ part }) => {
-      if (hairGeometry.suppressHair && /(?:^|_)hair_/.test(part)) return [];
+      if (
+        hairGeometry.suppressHair &&
+        /(?:^|_)hair_/.test(part) &&
+        !hairGeometry.partOverrides[part]
+      )
+        return [];
       const sourcePart = completeAppearanceData.parts[`${part}.figpart`];
       return sourcePart?.decals.length &&
         !figures.parts[part]?.length &&
