@@ -563,6 +563,42 @@ export type DyedTextures = Map<
 const emptyDyedTextures = (): DyedTextures =>
   Object.assign(new Map(), { incompleteAtlases: new Set<number>() });
 
+/** A missing specular layer keeps the host's specular map without dropping diffuse dyes. */
+export const composeDecalAtlases = (
+  decals: readonly { atlas: number }[],
+  diffuseLayers: readonly DecalLayerResult[],
+  specularLayers: readonly DecalLayerResult[],
+): DyedTextures => {
+  const incompleteLocations = (results: readonly DecalLayerResult[]) =>
+    new Set(
+      decals.flatMap(({ atlas }, index) =>
+        results[index]?.incomplete ? [atlas] : [],
+      ),
+    );
+  const incompleteAtlases = incompleteLocations(diffuseLayers);
+  const incompleteSpecular = incompleteLocations(specularLayers);
+  const completeSpecularLayers = specularLayers.flatMap(({ layer }) =>
+    layer && !incompleteSpecular.has(layer.atlas) ? [layer] : [],
+  );
+  const diffuse = compositeLayers(
+    diffuseLayers.flatMap(({ layer }) => (layer ? [layer] : [])),
+    false,
+  );
+  const specular = compositeLayers(completeSpecularLayers, true);
+  const specularOverlay = compositeLayers(completeSpecularLayers, false);
+  const textures: DyedTextures = Object.assign(new Map(), {
+    incompleteAtlases,
+  });
+  for (const atlas of new Set([...diffuse.keys(), ...specular.keys()])) {
+    textures.set(atlas, {
+      diffuse: diffuse.get(atlas),
+      specular: specular.get(atlas),
+      specularOverlay: specularOverlay.get(atlas),
+    });
+  }
+  return textures;
+};
+
 /** A figure part drawn with the figure's dyes of it (an item's, a look's colours, the art part's own) */
 type PartUse = { part: TextureFigurePart; partName?: string; dyes: PartDyes };
 
@@ -779,42 +815,11 @@ const loadFigureTextures = async (
     layers('diffuse'),
     layers('specular'),
   ]);
-  const incompleteAtlases = new Set<number>();
-  diffuseLayers.forEach((result, index) => {
-    const atlas = resolvedWithPartNames[index]?.atlas;
-    if (result.incomplete && atlas != null) incompleteAtlases.add(atlas);
-  });
-  specularLayers.forEach((result, index) => {
-    const atlas = resolvedWithPartNames[index]?.atlas;
-    if (result.incomplete && atlas != null) incompleteAtlases.add(atlas);
-  });
-  const diffuse = compositeLayers(
-    diffuseLayers.flatMap((result) => (result.layer ? [result.layer] : [])),
-    false,
+  return composeDecalAtlases(
+    resolvedWithPartNames,
+    diffuseLayers,
+    specularLayers,
   );
-  const specular = compositeLayers(
-    specularLayers.flatMap((result) => (result.layer ? [result.layer] : [])),
-    true,
-  );
-  const specularOverlay = compositeLayers(
-    specularLayers.flatMap((result) => (result.layer ? [result.layer] : [])),
-    false,
-  );
-  const textures = Object.assign(new Map(), {
-    incompleteAtlases,
-  }) as DyedTextures;
-  for (const atlas of new Set([
-    ...diffuse.keys(),
-    ...specular.keys(),
-    ...specularOverlay.keys(),
-  ])) {
-    textures.set(atlas, {
-      diffuse: diffuse.get(atlas),
-      specular: specular.get(atlas),
-      specularOverlay: specularOverlay.get(atlas),
-    });
-  }
-  return textures;
 };
 
 /**
