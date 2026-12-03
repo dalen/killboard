@@ -50,6 +50,7 @@ const decalDye = (
  */
 type ResolvedDecal = {
   figurePartSourceIndex?: number;
+  figurePartName?: string;
   atlas: number;
   mask: number | null;
   diffuse: number | null;
@@ -285,6 +286,70 @@ const loadFigurePart = async (
 /** Each figure decal mask's size (width, height): the atlas its layers were made for */
 type DecalSizes = Partial<Record<string, readonly number[]>>;
 
+export type PublishedDecalLayer = {
+  image: string;
+  tint?: string;
+  reference?: {
+    c1?: readonly (readonly number[])[];
+    c2?: readonly (readonly number[])[];
+  };
+};
+type PublishedDecalIndex = {
+  pieces?: Record<
+    string,
+    Record<
+      string,
+      Array<{
+        location: number;
+        diffuse?: PublishedDecalLayer;
+        specular?: PublishedDecalLayer;
+      }>
+    >
+  >;
+};
+
+const publishedDecalsCache: { index?: Promise<PublishedDecalIndex> } = {};
+
+/** Published decal references complement Figleaf TintSets for parts such as player skin. */
+const loadPublishedDecals = () =>
+  (publishedDecalsCache.index ??= fetch(
+    `${clientAssetsUrl}/art/figures/decals.json`,
+  )
+    .then(async (response): Promise<PublishedDecalIndex> =>
+      response.ok ? await response.json() : {},
+    )
+    .catch(() => ({})));
+
+const assetStem = (path: string | undefined) =>
+  path
+    ?.split('/')
+    .at(-1)
+    ?.replace(/\.png$/i, '')
+    .toLowerCase();
+
+const decalMaskName = (path: string | undefined) =>
+  /\/decals\/([^/]+)\/(?:diffuse|specular|tint)\//i.exec(path ?? '')?.[1];
+
+/** Use a published decal's reference colours only when it identifies this exact source layer. */
+export const publishedDecalDyeReferences = (
+  layer: PublishedDecalLayer | undefined,
+  image: string | undefined,
+  tint: string | undefined,
+) => {
+  if (
+    layer == null ||
+    assetStem(layer.image) !== assetStem(image) ||
+    assetStem(layer.tint) !== assetStem(tint) ||
+    layer.reference?.c1?.length !== 2 ||
+    layer.reference.c2?.length !== 2
+  )
+    return undefined;
+  return {
+    average: layer.reference.c1.flat(),
+    maximum: layer.reference.c2.flat(),
+  };
+};
+
 const isDecalSizes = (value: unknown): value is DecalSizes =>
   typeof value === 'object' && value != null && !Array.isArray(value);
 
@@ -332,6 +397,7 @@ const decalLayer = async (
   names: Map<number, string>,
   tintSets: WartoolTintSet[],
   sizes: DecalSizes,
+  publishedDecal?: PublishedDecalLayer,
 ): Promise<Layer | undefined> => {
   const source = kind === 'diffuse' ? decal.diffuse : decal.specular;
   const mask = decal.mask == null ? undefined : names.get(decal.mask);
@@ -359,27 +425,37 @@ const decalLayer = async (
       candidate.colorSourceIndex === source &&
       candidate.tintSourceIndex === tintSource,
   );
-  const palette =
-    set == null
+  const publishedReferences = publishedDecalDyeReferences(
+    publishedDecal,
+    image,
+    tintName,
+  );
+  const palette = set
+    ? dyePalette(
+        dyes,
+        [
+          set.dye1Red,
+          set.dye1Green,
+          set.dye1Blue,
+          set.dye2Red,
+          set.dye2Green,
+          set.dye2Blue,
+        ],
+        [
+          set.maxDye1Red,
+          set.maxDye1Green,
+          set.maxDye1Blue,
+          set.maxDye2Red,
+          set.maxDye2Green,
+          set.maxDye2Blue,
+        ],
+      )
+    : publishedReferences == null
       ? null
       : dyePalette(
           dyes,
-          [
-            set.dye1Red,
-            set.dye1Green,
-            set.dye1Blue,
-            set.dye2Red,
-            set.dye2Green,
-            set.dye2Blue,
-          ],
-          [
-            set.maxDye1Red,
-            set.maxDye1Green,
-            set.maxDye1Blue,
-            set.maxDye2Red,
-            set.maxDye2Green,
-            set.maxDye2Blue,
-          ],
+          publishedReferences.average,
+          publishedReferences.maximum,
         );
   if (palette != null && tint != null) {
     dyePixels(pixels.data, pixels.width, tint.data, tint.width, palette);
@@ -517,6 +593,13 @@ const loadFigureTextures = async (
       row.value.toLowerCase().replace(/\.png$/, ''),
     ]),
   );
+  const resolvedWithPartNames = resolved.map((decal) => ({
+    ...decal,
+    figurePartName:
+      decal.figurePartSourceIndex == null
+        ? undefined
+        : names.get(decal.figurePartSourceIndex)?.replace(/\.figpart$/i, ''),
+  }));
   for (const decal of resolved) {
     if (
       decal.figurePartSourceIndex == null ||
@@ -555,10 +638,69 @@ const loadFigureTextures = async (
           pagination: { page: 1, perPage: 1000 },
           sort: { field: 'id', order: 'ASC' },
         });
+  const publishedDecalsNeeded = resolvedWithPartNames.some((decal) => {
+    if (decal.figurePartName == null || body.name == null) return false;
+    const missingSourceName = [
+      decal.mask,
+      decal.diffuse,
+      decal.diffuseTint,
+    ].some((id) => id != null && !names.has(id));
+    const missingTintSet =
+      decal.diffuse != null &&
+      hasStrength(decal.diffuseDyes) &&
+      !tintSets.some(
+        (set) =>
+          set.maskSourceIndex === decal.diffuse &&
+          set.colorSourceIndex === decal.diffuse &&
+          set.tintSourceIndex === decal.diffuseTint,
+      );
+    return missingSourceName || missingTintSet;
+  });
+  const publishedDecals: PublishedDecalIndex = publishedDecalsNeeded
+    ? await loadPublishedDecals()
+    : {};
+  if (publishedDecalsNeeded) {
+    for (const decal of resolvedWithPartNames) {
+      if (decal.figurePartName == null || body.name == null) continue;
+      const published = publishedDecals.pieces?.[decal.figurePartName]?.[
+        body.name
+      ]?.find((entry) => entry.location === decal.atlas);
+      const diffuse = published?.diffuse;
+      const specular = published?.specular;
+      if (decal.mask != null && !names.has(decal.mask)) {
+        const mask = decalMaskName(diffuse?.image ?? specular?.image);
+        if (mask) names.set(decal.mask, mask);
+      }
+      if (decal.diffuse != null && !names.has(decal.diffuse)) {
+        const image = assetStem(diffuse?.image);
+        if (image) names.set(decal.diffuse, image);
+      }
+      if (decal.diffuseTint != null && !names.has(decal.diffuseTint)) {
+        const tint = assetStem(diffuse?.tint);
+        if (tint) names.set(decal.diffuseTint, tint);
+      }
+      if (decal.specular != null && !names.has(decal.specular)) {
+        const image = assetStem(specular?.image);
+        if (image) names.set(decal.specular, image);
+      }
+      if (decal.specularTint != null && !names.has(decal.specularTint)) {
+        const tint = assetStem(specular?.tint);
+        if (tint) names.set(decal.specularTint, tint);
+      }
+    }
+  }
   const sizes = await loadDecalSizes();
   const layers = async (kind: 'diffuse' | 'specular') => {
     const found = await Promise.all(
-      resolved.map((decal) => decalLayer(kind, decal, names, tintSets, sizes)),
+      resolvedWithPartNames.map((decal) => {
+        const publishedDecal =
+          decal.figurePartName && body.name
+            ? publishedDecals.pieces?.[decal.figurePartName]?.[body.name]?.find(
+                (entry) => entry.location === decal.atlas,
+              )?.[kind]
+            : undefined;
+        return decalLayer(kind, decal, names, tintSets, sizes, publishedDecal);
+      }),
     );
     return found.filter((layer) => layer != null);
   };
