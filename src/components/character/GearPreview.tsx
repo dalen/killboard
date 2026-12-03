@@ -43,7 +43,6 @@ import {
   matchesSelectedAppearanceBody,
   resolveAppearanceOption,
 } from './gearPreviewAppearanceOptions';
-import { resolveSkinPaletteTint } from './gearPreviewSkinPalette';
 import {
   getDefinedWeaponStance,
   heldItemMatchesWeaponKind,
@@ -2445,27 +2444,6 @@ export const GearPreview = ({ id }: { id: number }) => {
   const skinPalette =
     creatorColorPanel('Skin colour')?.palette ??
     paletteForPart('base_body_01', sourcedPalettes?.skinPaletteIndex);
-  const skinPaletteTints = useMemo(() => {
-    const tintForPart = (part: string) => {
-      const palette =
-        paletteForPart(part, sourcedPalettes?.skinPaletteIndex) ?? skinPalette;
-      return resolveSkinPaletteTint(
-        colorOptionFor(palette, selectedSkinColor)?.color,
-        colorOptionFor(palette, 0)?.color,
-      );
-    };
-    return {
-      skin_0: tintForPart('base_body_01'),
-      skin_1: headPart ? tintForPart(headPart) : undefined,
-    };
-  }, [
-    appearancePalettes,
-    appearanceArt,
-    selectedSkinColor,
-    skinPalette,
-    sourcedPalettes,
-    headPart,
-  ]);
   const eyePalette =
     creatorColorPanel('Eye colour')?.palette ??
     paletteForPart(headPart, null, 'secondary');
@@ -5439,7 +5417,6 @@ export const GearPreview = ({ id }: { id: number }) => {
       figure,
       body: bodyIdentity,
       variantRequests,
-      skinPaletteTints,
       decalOnlyParts,
     };
   })();
