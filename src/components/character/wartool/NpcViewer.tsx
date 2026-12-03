@@ -8,7 +8,6 @@ import type { AnimationAction, AnimationClip, Object3D, Texture } from 'three';
 import {
   AnimationMixer,
   Bone,
-  Color,
   Mesh,
   MeshPhongMaterial,
   Skeleton,
@@ -546,7 +545,6 @@ const NpcModel = ({
   figure,
   wornFigure,
   variantRequests = [],
-  skinPaletteTints,
   playerBaseHost,
   speed,
   onMotionError,
@@ -570,7 +568,6 @@ const NpcModel = ({
    */
   wornFigure?: WornFigure;
   variantRequests?: readonly number[];
-  skinPaletteTints?: TraitLook['skinPaletteTints'];
   /** A player base FigurePart already has its skin texture; creator decals overlay it. */
   playerBaseHost: boolean;
   /** How fast the animation plays, 1 = as in the game */
@@ -580,34 +577,10 @@ const NpcModel = ({
 }) => {
   const npc = useGLTF(modelUrl);
   // The loader caches the scene, and a skinned scene needs a deep copy to be shown twice
-  const scene = useMemo(() => {
-    const clone = withGameMaterials(cloneSkinned(npc.scene));
-    const tintMaterials = (material: MeshPhongMaterial) => {
-      const atlas = /^skin_\d+$/.test(material.name)
-        ? material.name
-        : undefined;
-      const tint = atlas ? skinPaletteTints?.[atlas] : undefined;
-      if (!tint) return material;
-      const copy = material.clone();
-      copy.color.multiply(new Color().setRGB(tint[0], tint[1], tint[2]));
-      return copy;
-    };
-    if (playerBaseHost && skinPaletteTints) {
-      clone.traverse((child) => {
-        if (!(child instanceof Mesh)) return;
-        child.material = Array.isArray(child.material)
-          ? child.material.map((material) =>
-              material instanceof MeshPhongMaterial
-                ? tintMaterials(material)
-                : material,
-            )
-          : child.material instanceof MeshPhongMaterial
-            ? tintMaterials(child.material)
-            : child.material;
-      });
-    }
-    return clone;
-  }, [npc.scene, playerBaseHost, skinPaletteTints]);
+  const scene = useMemo(
+    () => withGameMaterials(cloneSkinned(npc.scene)),
+    [npc.scene],
+  );
   const mixer = useMemo(() => new AnimationMixer(scene), [scene]);
   const activeHeldMotionRef = useRef<ActiveHeldMotion | null>(null);
   // Until the figure's textures are made the model shows its own, the art's default colours
@@ -1102,9 +1075,11 @@ const NpcViewer = ({
       }
     }
     const figure: WornFigure | undefined =
-      decalsOnly && body != null ? { uses, body } : undefined;
+      body != null && (decalsOnly || playerBaseBody != null)
+        ? { uses, body }
+        : undefined;
     return { pieces, missing, figure };
-  }, [figures.data, entry, bodyName, wornModels, careerId]);
+  }, [figures.data, entry, bodyName, wornModels, careerId, playerBaseBody]);
   const traits = useMemo(() => {
     const skeletonBody =
       figures.data == null || entry == null
@@ -1232,7 +1207,6 @@ const NpcViewer = ({
                   figure={traits.figure}
                   wornFigure={worn.figure}
                   variantRequests={look?.variantRequests}
-                  skinPaletteTints={look?.skinPaletteTints}
                   playerBaseHost={playerBaseBody != null}
                   speed={viewerSpeed}
                   onMotionError={(error) => setMotionError(String(error))}
