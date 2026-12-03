@@ -1,6 +1,10 @@
 import { EquipSlot } from '@/__generated__/graphql';
 
 export type GearPreviewHairState = 'full' | 'hat' | 'helm' | 'none';
+export type PublishedHairVariantIndex = Record<
+  string,
+  Partial<Record<Exclude<GearPreviewHairState, 'full'>, string[]>>
+>;
 export type VisibleFigurePart = [
   string,
   { body: string; equipSlot: EquipSlot },
@@ -74,46 +78,32 @@ export const resolveGearPreviewHairState = (
   return state;
 };
 
-/** Select matching published hair geometry, falling back only when no state metadata exists. */
+/** Resolve hair against the live index; an unavailable listed variant must not show full hair. */
 export const resolveGearPreviewHairGeometry = (
   parts: string[],
   state: GearPreviewHairState,
   body: string,
   figureParts: Record<string, string[]>,
-  stateMasksByHairPart: Record<string, number[]> = {},
+  publishedVariants?: PublishedHairVariantIndex,
 ) => {
   const partOverrides: Record<string, string> = {};
   let suppressHair = false;
   const resolved = parts.flatMap((part) => {
     if (!/(?:^|_)hair_/.test(part)) return [part];
-    if (state === 'none') {
-      suppressHair = true;
-      return [];
-    }
     if (state === 'full') return [part];
-    const stateBit = state === 'hat' ? 2 : 4;
-    const prefix = `${part}__`;
-    const stateEntries = Object.keys(figureParts).filter(
-      (candidate) =>
-        candidate.startsWith(prefix) && figureParts[candidate]?.includes(body),
-    );
-    if (!stateEntries.length) {
-      // Hair FigurePart decals carry the same variant masks as their geometry.
-      // If source data declares this state but its state-specific GLB is not
-      // published, omit that hairstyle for this state instead of showing full
-      // hair through the helmet. The selected appearance stays unchanged.
-      const sourceDeclaresState = (stateMasksByHairPart[part] ?? []).some(
-        (mask) => (mask & 0xf) === stateBit,
-      );
-      if (!sourceDeclaresState) return [part];
-      suppressHair = true;
-      return [];
-    }
     const statePart = `${part}__${state}`;
+    const listedForBody = publishedVariants
+      ? (publishedVariants[part]?.[state]?.includes(body) ?? false)
+      : (figureParts[statePart]?.includes(body) ?? false);
+    if (!listedForBody) return [part];
     if (figureParts[statePart]?.includes(body)) {
       partOverrides[part] = statePart;
+      suppressHair = state === 'none';
       return [statePart];
     }
+
+    // The live index lists the requested state for this body, but the state
+    // GLB is unpublished. Suppress that hair rather than drawing it through gear.
     suppressHair = true;
     return [];
   });
