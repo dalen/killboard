@@ -1,19 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Suspense, lazy } from 'react';
 import type { MutableRefObject } from 'react';
-import type { TraitLook } from './characterArt';
-import type {
-  FiguresIndex,
-  HeldItem,
-  NpcIndexEntry,
-  WornItem,
-} from './npcAssets';
-import type { MiscHeldMotionRow } from '../gearPreviewHeldMotion';
-import {
-  type WartoolAppearanceSnapshot,
-  type WartoolDyeSnapshot,
-  WartoolSourceDataProvider,
-} from './sourceData';
+import type { PreparedCharacterRender } from './characterPreparation';
+import { WartoolSourceDataProvider } from './sourceData';
 
 const loadNpcViewer = () => import('./NpcViewer');
 const NpcViewer = lazy(loadNpcViewer);
@@ -25,43 +14,16 @@ const queryClient = new QueryClient({
 
 /** Player-facing adapter around Wartool's original NPC renderer and player-approved source records. */
 export const NpcModelView = ({
-  creatureModelId,
-  playerBaseBody,
-  playerBaseAnimationSet,
-  careerId,
-  heldItems,
-  heldMotionRows,
-  wornModels,
-  look,
+  snapshot,
   height = 400,
-  weaponScale = 1,
-  motion,
-  speed = 1,
-  rotate = false,
   onCanvasReady,
   fitRef,
   fitKey,
   onAppearancePartError,
   modelPreloadRef,
-  npcIndex,
-  figuresIndex,
-  appearance,
-  dyes,
-  strings,
 }: {
-  creatureModelId?: number;
-  playerBaseBody?: string;
-  playerBaseAnimationSet?: number;
-  careerId?: string;
-  heldItems?: HeldItem[];
-  heldMotionRows?: MiscHeldMotionRow[];
-  wornModels?: WornItem[];
-  look?: TraitLook;
+  snapshot: PreparedCharacterRender;
   height?: number | string;
-  weaponScale?: number;
-  motion?: string | null;
-  speed?: number;
-  rotate?: boolean;
   onCanvasReady?: (canvas: HTMLCanvasElement) => void;
   fitRef?: MutableRefObject<(() => void) | null>;
   fitKey?: string;
@@ -69,17 +31,12 @@ export const NpcModelView = ({
   modelPreloadRef?: MutableRefObject<
     ((urls: readonly string[]) => Promise<void>) | null
   >;
-  npcIndex?: Record<string, NpcIndexEntry>;
-  figuresIndex?: FiguresIndex;
-  appearance: WartoolAppearanceSnapshot;
-  dyes: WartoolDyeSnapshot;
-  strings: Record<string, string>;
 }) => (
   <QueryClientProvider client={queryClient}>
     <WartoolSourceDataProvider
-      appearance={appearance}
-      dyes={dyes}
-      strings={strings}
+      appearance={snapshot.appearance}
+      dyes={snapshot.dyes}
+      strings={snapshot.strings}
     >
       <Suspense
         fallback={
@@ -87,26 +44,26 @@ export const NpcModelView = ({
         }
       >
         <NpcViewer
-          creatureModelId={creatureModelId}
-          playerBaseBody={playerBaseBody}
-          playerBaseAnimationSet={playerBaseAnimationSet}
-          careerId={careerId}
-          heldItems={heldItems}
-          heldMotionRows={heldMotionRows}
-          wornModels={wornModels}
-          look={look}
+          creatureModelId={snapshot.renderer.creatureModelId}
+          playerBaseBody={snapshot.renderer.playerBaseBody}
+          playerBaseAnimationSet={snapshot.renderer.playerBaseAnimationSet}
+          careerId={snapshot.renderer.careerId}
+          heldItems={[...snapshot.renderer.heldItems]}
+          heldMotionRows={[...snapshot.renderer.heldMotionRows]}
+          wornModels={[...snapshot.renderer.wornModels]}
+          look={snapshot.renderer.look}
           height={height}
-          weaponScale={weaponScale}
-          motion={motion}
-          speed={speed}
-          rotate={rotate}
+          weaponScale={snapshot.renderer.weaponScale}
+          motion={snapshot.renderer.motion}
+          speed={snapshot.renderer.speed}
+          rotate={snapshot.renderer.rotate}
           onCanvasReady={onCanvasReady}
           fitRef={fitRef}
           fitKey={fitKey}
           onAppearancePartError={onAppearancePartError}
           modelPreloadRef={modelPreloadRef}
-          npcIndex={npcIndex}
-          figuresIndex={figuresIndex}
+          npcIndex={snapshot.renderer.npcIndex}
+          figuresIndex={snapshot.renderer.figuresIndex}
         />
       </Suspense>
     </WartoolSourceDataProvider>
