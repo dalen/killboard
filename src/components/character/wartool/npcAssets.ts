@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import type { PartDyes } from './dyes';
+import type { PublishedHairVariantIndex } from './figureStates';
 
 export const clientAssetsUrl = 'https://assets.warol.net/live';
 
@@ -54,6 +55,8 @@ export type FiguresIndex = {
   bodies: Record<string, { race: number; gender: number; skeleton: string }>;
   /** Each part's bodies */
   parts: Record<string, string[]>;
+  /** The source-published hair state variants available by body */
+  variants?: PublishedHairVariantIndex;
   /** Each object CSV id's part, with per-career parts for career-switched items */
   items: Record<string, { part: string; careers?: Record<string, string> }>;
 };
