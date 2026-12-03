@@ -37,7 +37,12 @@ import { armourSetDisplayLabel } from './gearPreviewArmourSetLabel';
 import type { SameLookGroup, SameLookMatch } from './gearPreviewSameLook';
 import type { MiscHeldMotionRow } from './gearPreviewHeldMotion';
 import { loadoutSpecs } from './gearPreviewWeaponLoadouts';
-import { availableAppearanceOptions } from './gearPreviewAppearanceOptions';
+import {
+  availableAppearanceOptions,
+  firstAvailableAppearanceOption,
+  matchesSelectedAppearanceBody,
+  resolveAppearanceOption,
+} from './gearPreviewAppearanceOptions';
 import { resolveSkinPaletteTint } from './gearPreviewSkinPalette';
 import {
   getDefinedWeaponStance,
@@ -1663,6 +1668,12 @@ export const GearPreview = ({ id }: { id: number }) => {
   const appearanceUpdateSequence = useRef(0);
   const careerWasChanged = useRef(false);
   const genderManuallyChanged = useRef(false);
+  const restoreProfileAppearance = useRef(false);
+  const [profileAppearanceRestoreVersion, setProfileAppearanceRestoreVersion] =
+    useState(0);
+  const [customCharacter, setCustomCharacter] = useState(
+    () => initialHash.get('identity') === 'custom' || initialHash.has('career'),
+  );
   const [profileGenderReady, setProfileGenderReady] = useState(false);
   const [gender, setGender] = useState(initialGender);
   const [careerOverride, setCareerOverride] = useState<Career | ''>(() =>
@@ -1933,6 +1944,27 @@ export const GearPreview = ({ id }: { id: number }) => {
   const lookGender = careerGenders.includes(requestedGender)
     ? requestedGender
     : defaultGenderForCareer(previewCareer);
+  const isCustomCharacter = Boolean(characterForLook && customCharacter);
+  useEffect(() => {
+    const character = characterForLook;
+    if (!character || character.id !== String(id)) return;
+    if (
+      !restoreProfileAppearance.current &&
+      (initialHash.get('identity') === 'custom' ||
+        (careerOverride !== '' && careerOverride !== character.career) ||
+        (initialHash.has('gender') &&
+          lookGender !== profileGenderIndex(character.gender)))
+    )
+      setCustomCharacter(true);
+  }, [
+    careerOverride,
+    characterForLook?.career,
+    characterForLook?.gender,
+    characterForLook?.id,
+    id,
+    initialHash,
+    lookGender,
+  ]);
   const importedRace = importedProfile
     ? profileRaceIndex(importedProfile.race)
     : undefined;
@@ -1960,12 +1992,10 @@ export const GearPreview = ({ id }: { id: number }) => {
   const importedModelBodyIdentity = importedModelBody
     ? figures?.bodies[importedModelBody]
     : undefined;
-  const importedModelMatchesIdentity = Boolean(
-    importedModelBodyIdentity &&
-    importedModelBodyIdentity.race === importedRace &&
-    (importedModelBodyIdentity.gender ===
-      profileGenderIndex(importedProfile!.gender) ||
-      importedModelBodyIdentity.gender === 0),
+  const importedModelMatchesIdentity = matchesSelectedAppearanceBody(
+    importedModelBodyIdentity,
+    lookRace,
+    lookGender,
   );
   const careerArt = appearanceCatalog?.arts.find(
     (art) =>
@@ -2032,35 +2062,37 @@ export const GearPreview = ({ id }: { id: number }) => {
       creatorFeatures,
       character.appearanceTraits,
     );
+    const preserveSharedAppearance = !restoreProfileAppearance.current;
     const traitOptions = { ...mapped.traitOptions };
     const creatorColors = { ...mapped.creatorColors };
-    for (const [key, value] of initialHash.entries()) {
-      const trait = /^trait_(\d+)$/.exec(key);
-      if (trait && /^\d+$/.test(value))
-        traitOptions[Number(trait[1])] = Number(value);
-      const color = /^creatorColor_(\d+)$/.exec(key);
-      if (color && /^\d+$/.test(value))
-        creatorColors[Number(color[1])] = Number(value);
-    }
+    if (preserveSharedAppearance)
+      for (const [key, value] of initialHash.entries()) {
+        const trait = /^trait_(\d+)$/.exec(key);
+        if (trait && /^\d+$/.test(value))
+          traitOptions[Number(trait[1])] = Number(value);
+        const color = /^creatorColor_(\d+)$/.exec(key);
+        if (color && /^\d+$/.test(value))
+          creatorColors[Number(color[1])] = Number(value);
+      }
     setAppearanceSelections(traitOptions);
     setCreatorColorSelections(creatorColors);
     setSelectedHairColor(
-      initialHash.has('hairColor')
+      preserveSharedAppearance && initialHash.has('hairColor')
         ? Number(initialHash.get('hairColor')) || 0
         : (mapped.hairColor ?? 0),
     );
     setSelectedSkinColor(
-      initialHash.has('skinColor')
+      preserveSharedAppearance && initialHash.has('skinColor')
         ? Number(initialHash.get('skinColor')) || 0
         : (mapped.skinColor ?? 0),
     );
     setSelectedEyeColor(
-      initialHash.has('eyeColor')
+      preserveSharedAppearance && initialHash.has('eyeColor')
         ? Number(initialHash.get('eyeColor')) || 0
         : (mapped.eyeColor ?? 0),
     );
     setSelectedBeardColor(
-      initialHash.has('beardColor')
+      preserveSharedAppearance && initialHash.has('beardColor')
         ? Number(initialHash.get('beardColor')) || 0
         : (mapped.beardColor ?? null),
     );
@@ -2082,7 +2114,11 @@ export const GearPreview = ({ id }: { id: number }) => {
     const importedHead = faceOption?.parts.find((part) =>
       hasFigurePartKind(part, 'head'),
     );
-    if (!initialHash.has('head') && faceFeature && importedHead)
+    if (
+      (!preserveSharedAppearance || !initialHash.has('head')) &&
+      faceFeature &&
+      importedHead
+    )
       setSelectedHead(importedHead);
 
     const hairFeature = creatorFeatures.find(
@@ -2092,16 +2128,23 @@ export const GearPreview = ({ id }: { id: number }) => {
     const importedHair = hairOption?.parts.find((part) =>
       hasFigurePartKind(part, 'hair'),
     );
-    if (!initialHash.has('hair') && hairFeature && hairOption)
+    if (
+      (!preserveSharedAppearance || !initialHash.has('hair')) &&
+      hairFeature &&
+      hairOption
+    )
       setSelectedHair(importedHair ?? 'none');
 
     const beardFeature = creatorFeatures.find(
       (feature) => feature.label.toLowerCase() === 'beard',
     );
-    if (beardFeature && !initialHash.has('beard'))
+    if (
+      beardFeature &&
+      (!preserveSharedAppearance || !initialHash.has('beard'))
+    )
       setSelectedBeard(String(traitOptions[beardFeature.index] ?? ''));
 
-    if (!initialHash.has('hidden'))
+    if (!preserveSharedAppearance || !initialHash.has('hidden'))
       setHidden([
         ...(character.showHelm ? [] : [EquipSlot.Helm]),
         ...(character.showCloak ? [] : [EquipSlot.Back]),
@@ -2120,6 +2163,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     id,
     importedProfile,
     initialHash,
+    profileAppearanceRestoreVersion,
     profileGenderReady,
   ]);
   const optionName = (label: string, value: number, fallback: string) =>
@@ -2198,11 +2242,13 @@ export const GearPreview = ({ id }: { id: number }) => {
       Boolean(group?.options.length),
     );
   const selectedOption = (group: AppearanceGroup | undefined) =>
-    group?.options.find(
-      (option) =>
-        option.value === appearanceSelections[group.index] &&
-        isAppearanceOptionAvailable(option),
-    ) ?? group?.options.find(isAppearanceOptionAvailable);
+    group
+      ? resolveAppearanceOption(
+          group.options,
+          appearanceSelections[group.index],
+          isAppearanceOptionAvailable,
+        )
+      : undefined;
   const headOptions =
     figures && lookBody
       ? Object.keys(figures.parts).filter(
@@ -2224,7 +2270,11 @@ export const GearPreview = ({ id }: { id: number }) => {
       (option) =>
         option.parts.includes(selectedHead) &&
         isAppearanceOptionAvailable(option),
-    ) ?? faceGroup?.options.find(isAppearanceOptionAvailable);
+    ) ??
+    firstAvailableAppearanceOption(
+      faceGroup?.options ?? [],
+      isAppearanceOptionAvailable,
+    );
   const hairChoice =
     selectedHair === 'none'
       ? hairGroup?.options.find((option) => option.parts.length === 0)
@@ -2232,7 +2282,11 @@ export const GearPreview = ({ id }: { id: number }) => {
           (option) =>
             option.parts.includes(selectedHair) &&
             isAppearanceOptionAvailable(option),
-        ) ?? hairGroup?.options.find(isAppearanceOptionAvailable));
+        ) ??
+        firstAvailableAppearanceOption(
+          hairGroup?.options ?? [],
+          isAppearanceOptionAvailable,
+        ));
   const headPart =
     faceChoice?.parts.find((part) => hasFigurePartKind(part, 'head')) ??
     (headOptions.includes(selectedHead)
@@ -2251,7 +2305,11 @@ export const GearPreview = ({ id }: { id: number }) => {
       (option) =>
         String(option.value) === selectedBeard &&
         isAppearanceOptionAvailable(option),
-    ) ?? beardGroup?.options.find(isAppearanceOptionAvailable);
+    ) ??
+    firstAvailableAppearanceOption(
+      beardGroup?.options ?? [],
+      isAppearanceOptionAvailable,
+    );
   const traitLocationsByPart = useMemo(
     () =>
       Object.fromEntries(
@@ -2396,6 +2454,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     return creatorColorSelections[feature.index] ?? 0;
   };
   const setCreatorColorValue = (feature: CreatorFeature, value: number) => {
+    if (characterForLook) setCustomCharacter(true);
     const label = feature.label.toLowerCase();
     if (label === 'hair colour') setSelectedHairColor(value);
     else if (label === 'skin colour') setSelectedSkinColor(value);
@@ -2954,6 +3013,10 @@ export const GearPreview = ({ id }: { id: number }) => {
   useEffect(() => {
     if (routeId.current === id) return;
     routeId.current = id;
+    restoreProfileAppearance.current = false;
+    setCustomCharacter(
+      initialHash.get('identity') === 'custom' || initialHash.has('career'),
+    );
     initialLoadoutSequence.current += 1;
     initialLoadoutCharacterId.current = null;
     importedAppearanceCharacterId.current = null;
@@ -3069,6 +3132,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     const hash = new URLSearchParams({ gender: String(lookGender) });
     if (careerOverride && careerOverride !== characterForLook?.career)
       hash.set('career', careerOverride);
+    if (customCharacter) hash.set('identity', 'custom');
     if (hidden.length) hash.set('hidden', hidden.join(','));
     if (selectedHead) hash.set('head', selectedHead);
     if (selectedHair) hash.set('hair', selectedHair);
@@ -3112,6 +3176,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     creatorColorSelections,
     backdrop,
     careerOverride,
+    customCharacter,
     characterForLook?.career,
     characterForLook?.id,
     lookGender,
@@ -3272,6 +3337,14 @@ export const GearPreview = ({ id }: { id: number }) => {
     restoredItems.data,
   ]);
   useEffect(() => {
+    // Let the imported profile's source-mapped choices land before normalizing
+    // empty controls to the new model's first available options.
+    if (
+      characterForLook &&
+      !careerOverride &&
+      profileAppearanceAppliedCharacterId !== characterForLook.id
+    )
+      return;
     if (headPart && selectedHead !== headPart) setSelectedHead(headPart);
     if (hairChoice && hairChoice.parts.length === 0 && selectedHair !== 'none')
       setSelectedHair('none');
@@ -3283,6 +3356,9 @@ export const GearPreview = ({ id }: { id: number }) => {
     hairChoice,
     hairPart,
     headPart,
+    careerOverride,
+    characterForLook?.id,
+    profileAppearanceAppliedCharacterId,
     selectedBeard,
     selectedHair,
     selectedHead,
@@ -4237,6 +4313,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     parts: readonly string[],
     update: () => void,
   ) => {
+    if (characterForLook) setCustomCharacter(true);
     const sequence = ++appearanceUpdateSequence.current;
     void preloadAppearanceParts(parts).then(
       () => {
@@ -4776,11 +4853,36 @@ export const GearPreview = ({ id }: { id: number }) => {
     }
     return true;
   };
+  const resetCreatorAppearanceForModelChange = () => {
+    setSelectedHead('');
+    setSelectedHair('');
+    setSelectedFacialDetail('');
+    setSelectedBeard('');
+    setAppearanceSelections({});
+    setSelectedHairColor(0);
+    setSelectedSkinColor(0);
+    setSelectedEyeColor(0);
+    setSelectedBeardColor(null);
+    setCreatorColorSelections({});
+    setUnavailableAppearancePartKeys(new Set());
+  };
+  const changeGender = (targetGender: number) => {
+    if (targetGender === lookGender) return;
+    genderManuallyChanged.current = true;
+    if (characterForLook) setCustomCharacter(true);
+    // Invalidate any appearance FigurePart preload started for the old body.
+    appearanceUpdateSequence.current += 1;
+    startTransition(() => {
+      setGender(targetGender);
+      resetCreatorAppearanceForModelChange();
+    });
+  };
   const changeCareer = async (nextCareer: Career) => {
     const samePreviewCareer = nextCareer === previewCareer;
     const sequence = ++careerChangeSequence.current;
     appearanceUpdateSequence.current += 1;
     careerWasChanged.current = true;
+    if (characterForLook) setCustomCharacter(true);
     importedAppearanceCharacterId.current = characterForLook?.id ?? null;
     const targetGender = defaultGenderForCareer(nextCareer);
     startTransition(() => {
@@ -4791,16 +4893,7 @@ export const GearPreview = ({ id }: { id: number }) => {
       setAppearanceOverrides({});
       setHidden([]);
       setManualDyeSelections({});
-      setSelectedHead('');
-      setSelectedHair('');
-      setSelectedBeard('');
-      setSelectedFacialDetail('');
-      setAppearanceSelections({});
-      setSelectedHairColor(0);
-      setSelectedSkinColor(0);
-      setSelectedEyeColor(0);
-      setSelectedBeardColor(null);
-      setCreatorColorSelections({});
+      resetCreatorAppearanceForModelChange();
       setSelectedStance('');
       setSelectedAnimation('');
       setSelectedArmorSet('');
@@ -4847,6 +4940,9 @@ export const GearPreview = ({ id }: { id: number }) => {
     initialLoadoutSequence.current += 1;
     initialLoadoutCharacterId.current = characterForLook?.id ?? null;
     importedAppearanceCharacterId.current = null;
+    restoreProfileAppearance.current = true;
+    setProfileAppearanceRestoreVersion((version) => version + 1);
+    setCustomCharacter(false);
     genderManuallyChanged.current = false;
     setProfileGenderReady(true);
     setProfileAppearanceAppliedCharacterId(null);
@@ -4877,6 +4973,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     setSelectedEyeColor(0);
     setSelectedBeardColor(null);
     setCreatorColorSelections({});
+    setUnavailableAppearancePartKeys(new Set());
     setSelectedStance('');
     setSelectedAnimation('');
     setSelectedArmorSet('');
@@ -4901,6 +4998,8 @@ export const GearPreview = ({ id }: { id: number }) => {
     }
     careerWasChanged.current = false;
     importedAppearanceCharacterId.current = null;
+    restoreProfileAppearance.current = true;
+    setCustomCharacter(false);
     genderManuallyChanged.current = false;
     setProfileGenderReady(false);
     setProfileAppearanceAppliedCharacterId(null);
@@ -4924,6 +5023,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     setSelectedEyeColor(0);
     setSelectedBeardColor(null);
     setCreatorColorSelections({});
+    setUnavailableAppearancePartKeys(new Set());
     setSelectedStance('');
     setSelectedAnimation('');
     setSpeed(1);
@@ -5635,21 +5735,7 @@ export const GearPreview = ({ id }: { id: number }) => {
                   name="gear-body"
                   checked={lookGender === 1}
                   disabled={!supportsCareerGender(1)}
-                  onChange={() =>
-                    startTransition(() => {
-                      genderManuallyChanged.current = true;
-                      setGender(1);
-                      setSelectedHead('');
-                      setSelectedHair('');
-                      setSelectedBeard('');
-                      setAppearanceSelections({});
-                      setSelectedHairColor(0);
-                      setSelectedSkinColor(0);
-                      setSelectedEyeColor(0);
-                      setSelectedBeardColor(null);
-                      setCreatorColorSelections({});
-                    })
-                  }
+                  onChange={() => changeGender(1)}
                 />{' '}
                 Male
               </label>
@@ -5659,21 +5745,7 @@ export const GearPreview = ({ id }: { id: number }) => {
                   name="gear-body"
                   checked={lookGender === 2}
                   disabled={!supportsCareerGender(2)}
-                  onChange={() =>
-                    startTransition(() => {
-                      genderManuallyChanged.current = true;
-                      setGender(2);
-                      setSelectedHead('');
-                      setSelectedHair('');
-                      setSelectedBeard('');
-                      setAppearanceSelections({});
-                      setSelectedHairColor(0);
-                      setSelectedSkinColor(0);
-                      setSelectedEyeColor(0);
-                      setSelectedBeardColor(null);
-                      setCreatorColorSelections({});
-                    })
-                  }
+                  onChange={() => changeGender(2)}
                 />{' '}
                 Female
               </label>
@@ -6275,11 +6347,15 @@ export const GearPreview = ({ id }: { id: number }) => {
                 Dressing room · {raceNames[lookRace] ?? 'Unknown race'}
               </small>
               <h2>
-                {isGenericDressingRoom ? 'Dressing Room' : character.name}
+                {isCustomCharacter
+                  ? 'Custom Character'
+                  : isGenericDressingRoom
+                    ? 'Dressing Room'
+                    : character.name}
               </h2>
               <p>
-                {isGenericDressingRoom
-                  ? 'Generic preview'
+                {isCustomCharacter || isGenericDressingRoom
+                  ? 'Custom preview'
                   : `Rank ${character.level} · Renown ${character.renownRank}`}{' '}
                 ·{' '}
                 {careerLabels[previewCareer] ??
