@@ -22,7 +22,7 @@ describe('Instance Runs participant-count controls', () => {
       </MemoryRouter>,
     );
 
-    fireEvent.change(screen.getByLabelText('Maximum recorded participants'), {
+    fireEvent.change(screen.getByLabelText('Max participants'), {
       target: { value: '4' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }));
