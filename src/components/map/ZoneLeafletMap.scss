@@ -122,6 +122,32 @@
     cursor: pointer;
   }
 
+  .zone-map-layer-control-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .zone-map-layer-control-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    object-fit: contain;
+  }
+
+  .zone-map-layer-control-icon--order,
+  .leaflet-marker-icon.zone-map-public-quest--order {
+    filter: drop-shadow(0 0 1px #68baff)
+      drop-shadow(0 0 3px rgb(48 149 255 / 85%));
+  }
+
+  .zone-map-layer-control-icon--destruction,
+  .leaflet-marker-icon.zone-map-public-quest--destruction {
+    filter: drop-shadow(0 0 1px #ff746d)
+      drop-shadow(0 0 3px rgb(244 65 57 / 85%));
+  }
+
   .zone-map-label {
     background: transparent;
     border: 0;

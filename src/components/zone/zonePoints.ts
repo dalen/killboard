@@ -3,6 +3,7 @@ import type {
   GetZoneQuery,
   ZoneMapPointsFragment,
 } from '@/__generated__/graphql';
+import { Realm } from '@/__generated__/graphql';
 
 /**
  * What a zone's map shows of each of its points (ZoneOverviewMap). On Zone
@@ -111,14 +112,30 @@ export type ZoneExitPoint = Extract<
 >;
 
 export type ZoneLayerKey =
+  | 'creatureSpawns'
   | 'chapters'
   | 'warcamps'
-  | 'publicQuests'
+  | 'publicQuestsOrder'
+  | 'publicQuestsDestruction'
+  | 'publicQuestsNeutral'
   | 'objectives'
   | 'keeps'
   | 'landmarks'
   | 'services'
   | 'zoneExits';
+
+export type PublicQuestLayerKey = Extract<
+  ZoneLayerKey,
+  'publicQuestsOrder' | 'publicQuestsDestruction' | 'publicQuestsNeutral'
+>;
+
+export const publicQuestLayerKey = (
+  realm: Realm | null | undefined,
+): PublicQuestLayerKey => {
+  if (realm === Realm.Order) return 'publicQuestsOrder';
+  if (realm === Realm.Destruction) return 'publicQuestsDestruction';
+  return 'publicQuestsNeutral';
+};
 
 export type GroupedZonePoints = {
   chapters: ChapterPoint[];
