@@ -242,19 +242,43 @@ const TraitLocations = ({
 const skinAtlas = (name: string) =>
   Number(/^skin_(?<atlas>\d+)$/.exec(name)?.groups?.atlas ?? -1);
 
-/** The NPC's skin textures by material name: skin_0 is the body's atlas, skin_1 the head's */
-const skinTextures = (npc: Object3D) => {
-  const skins = new Map<string, Texture>();
+type SkinTextureLayers = { diffuse?: Texture; specular?: Texture };
+type SkinAtlasMap = Map<string, SkinTextureLayers> & {
+  figureAtlases: ReadonlySet<number>;
+  wornAtlases: ReadonlySet<number>;
+  incompleteAtlases: ReadonlySet<number>;
+};
+
+const skinAtlasMap = (
+  entries: Iterable<[string, SkinTextureLayers]>,
+  figureAtlases: ReadonlySet<number> = new Set(),
+  wornAtlases: ReadonlySet<number> = new Set(),
+  incompleteAtlases: ReadonlySet<number> = new Set(),
+): SkinAtlasMap =>
+  Object.assign(new Map(entries), {
+    figureAtlases,
+    wornAtlases,
+    incompleteAtlases,
+  });
+
+/** The NPC's skin textures by material name: skin_0 is body, skin_1 is head. */
+const skinTextures = (npc: Object3D): SkinAtlasMap => {
+  const skins = new Map<string, SkinTextureLayers>();
   npc.traverse((child) => {
-    if (
-      child instanceof Mesh &&
-      child.material instanceof MeshPhongMaterial &&
-      child.material.map != null
-    ) {
-      skins.set(child.material.name, child.material.map);
+    if (child instanceof Mesh && child.material instanceof MeshPhongMaterial) {
+      const previous = skins.get(child.material.name) ?? {};
+      const skinLayers = {
+        diffuse: child.material.map ?? previous.diffuse,
+        specular: child.material.specularMap ?? previous.specular,
+      };
+      if (skinLayers.diffuse != null || skinLayers.specular != null)
+        skins.set(child.material.name, skinLayers);
     }
   });
-  return skins;
+  return skinAtlasMap(
+    skins,
+    new Set([...skins.keys()].map(skinAtlas).filter((atlas) => atlas >= 0)),
+  );
 };
 
 /**
@@ -316,49 +340,147 @@ const dyedMaterial = (
   return copy;
 };
 
-/** The skin textures showing the figure's textures where it has them */
-const composedSkins = (skins: Map<string, Texture>, textures: DyedTextures) =>
-  new Map(
-    [...skins].map(([name, texture]) => {
-      const canvas = textures.get(skinAtlas(name))?.diffuse;
-      return [name, canvas == null ? texture : canvasTexture(texture, canvas)];
+const textureTemplate = (skins: SkinAtlasMap) =>
+  skins.get('skin_0')?.diffuse ??
+  [...skins.values()].find((skinLayers) => skinLayers.diffuse != null)
+    ?.diffuse ??
+  [...skins.values()].find((skinLayers) => skinLayers.specular != null)
+    ?.specular;
+
+/** The skin textures showing the figure's diffuse and specular atlases everywhere used. */
+const composedSkins = (
+  skins: SkinAtlasMap,
+  textures: DyedTextures,
+): SkinAtlasMap => {
+  const template = textureTemplate(skins);
+  if (template == null) return skins;
+  const atlases = new Set([
+    ...[...skins.keys()].map(skinAtlas).filter((atlas) => atlas >= 0),
+    ...textures.keys(),
+  ]);
+  const figureAtlases = new Set(skins.figureAtlases);
+  const wornAtlases = new Set(skins.wornAtlases);
+  const incompleteAtlases = new Set(skins.incompleteAtlases);
+  for (const atlas of textures.incompleteAtlases) {
+    figureAtlases.delete(atlas);
+    wornAtlases.delete(atlas);
+    incompleteAtlases.add(atlas);
+  }
+  for (const atlas of textures.keys())
+    if (!incompleteAtlases.has(atlas)) figureAtlases.add(atlas);
+  return skinAtlasMap(
+    [...atlases].flatMap((atlas): [string, SkinTextureLayers][] => {
+      const name = `skin_${atlas}`;
+      const original = skins.get(name);
+      const layer = textures.get(atlas);
+      if (textures.incompleteAtlases.has(atlas))
+        return original == null ? [] : [[name, original]];
+      const diffuse =
+        layer?.diffuse == null
+          ? original?.diffuse
+          : canvasTexture(template, layer.diffuse);
+      const specular =
+        layer?.specular == null
+          ? original?.specular
+          : canvasTexture(template, layer.specular);
+      return diffuse == null && specular == null
+        ? []
+        : [[name, { diffuse, specular }]];
     }),
+    figureAtlases,
+    wornAtlases,
+    incompleteAtlases,
   );
+};
 
 /**
  * The skin textures with the worn parts' decals painted over them: one texture an atlas, as the
  * client paints every part's decals on the skin all the meshes show
  */
-const paintedSkins = (skins: Map<string, Texture>, textures: DyedTextures) =>
-  new Map(
-    [...skins].map(([name, texture]): [string, Texture] => {
-      const decals = textures.get(skinAtlas(name))?.diffuse;
-      const image: unknown = texture.image;
-      if (decals == null || !isDrawable(image)) {
-        return [name, texture];
-      }
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(image.width, decals.width);
-      canvas.height = Math.max(image.height, decals.height);
-      const context = canvas.getContext('2d');
-      context?.drawImage(image, 0, 0, canvas.width, canvas.height);
-      context?.drawImage(decals, 0, 0, canvas.width, canvas.height);
-      return [name, canvasTexture(texture, canvas)];
+const overlayTexture = (
+  template: Texture,
+  base: Texture | undefined,
+  overlay: HTMLCanvasElement | undefined,
+) => {
+  if (overlay == null) return base;
+  const image: unknown = base?.image;
+  const baseWidth = base != null && isDrawable(image) ? image.width : 0;
+  const baseHeight = base != null && isDrawable(image) ? image.height : 0;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(baseWidth, overlay.width);
+  canvas.height = Math.max(baseHeight, overlay.height);
+  const context = canvas.getContext('2d');
+  if (base != null && isDrawable(image))
+    context?.drawImage(image, 0, 0, canvas.width, canvas.height);
+  context?.drawImage(overlay, 0, 0, canvas.width, canvas.height);
+  return canvasTexture(base ?? template, canvas);
+};
+
+/** Apply only complete per-location decal sets; callers retain local maps on incomplete atlases. */
+const paintedSkins = (
+  skins: SkinAtlasMap,
+  textures: DyedTextures,
+  layer: 'figure' | 'worn',
+): SkinAtlasMap => {
+  const template = textureTemplate(skins);
+  if (template == null) return skins;
+  const atlases = new Set([
+    ...[...skins.keys()].map(skinAtlas).filter((atlas) => atlas >= 0),
+    ...textures.keys(),
+  ]);
+  const figureAtlases = new Set(skins.figureAtlases);
+  const wornAtlases = new Set(skins.wornAtlases);
+  const incompleteAtlases = new Set(skins.incompleteAtlases);
+  for (const atlas of textures.incompleteAtlases) {
+    incompleteAtlases.add(atlas);
+    wornAtlases.delete(atlas);
+    if (layer === 'figure') figureAtlases.delete(atlas);
+  }
+  for (const atlas of textures.keys()) {
+    if (incompleteAtlases.has(atlas)) continue;
+    if (layer === 'figure') figureAtlases.add(atlas);
+    else wornAtlases.add(atlas);
+  }
+  return skinAtlasMap(
+    [...atlases].flatMap((atlas): [string, SkinTextureLayers][] => {
+      const name = `skin_${atlas}`;
+      const base = skins.get(name);
+      if (incompleteAtlases.has(atlas))
+        return base == null ? [] : [[name, base]];
+      const atlasTextures = textures.get(atlas);
+      const diffuse = overlayTexture(
+        template,
+        base?.diffuse,
+        atlasTextures?.diffuse,
+      );
+      const specular = overlayTexture(
+        template,
+        base?.specular,
+        atlasTextures?.specularOverlay ?? atlasTextures?.specular,
+      );
+      return diffuse == null && specular == null
+        ? []
+        : [[name, { diffuse, specular }]];
     }),
+    figureAtlases,
+    wornAtlases,
+    incompleteAtlases,
   );
+};
 
 /** The material showing `skin`, a painted skin texture of its atlas, when there is one */
 const onPaintedSkin = (
   material: MeshPhongMaterial,
   original: MeshPhongMaterial,
-  skin: Texture | undefined,
+  skin: SkinTextureLayers | undefined,
 ) => {
-  if (skin == null || material.map == null) {
-    return material;
-  }
+  if (skin == null) return material;
+  const setDiffuse = skin.diffuse != null && material.map != null;
+  const setSpecular = skin.specular != null && material.specularMap != null;
+  if (!setDiffuse && !setSpecular) return material;
   const copy = material === original ? material.clone() : material;
-  // Its own copy, which the material frees with itself
-  copy.map = skin.clone();
+  if (setDiffuse) copy.map = skin.diffuse!.clone();
+  if (setSpecular) copy.specularMap = skin.specular!.clone();
   return copy;
 };
 
@@ -381,7 +503,7 @@ const disposeMaterial = (material: unknown) => {
 const withSkinTextures = (
   npc: Object3D,
   textures: DyedTextures | undefined,
-  painted: Map<string, Texture> | undefined,
+  painted: SkinAtlasMap | undefined,
 ) => {
   const replaced: [Mesh, MeshPhongMaterial][] = [];
   npc.traverse((child) => {
@@ -391,10 +513,12 @@ const withSkinTextures = (
       child.material instanceof MeshPhongMaterial &&
       child.userData.warLayer == null
     ) {
+      const atlas = skinAtlas(child.material.name);
+      const shared = atlas >= 0 ? painted?.get(child.material.name) : undefined;
       const material = onPaintedSkin(
         dyedMaterial(child.material, textures),
         child.material,
-        painted?.get(child.material.name),
+        shared,
       );
       if (material !== child.material) {
         replaced.push([child, child.material]);
@@ -431,7 +555,7 @@ const WornModel = ({
   npc: Object3D;
   coverage: Coverage;
   layer: number;
-  skins: Map<string, Texture>;
+  skins: SkinAtlasMap;
   painted?: boolean;
   piece: WornPiece;
   figureTextures?: DyedTextures;
@@ -443,7 +567,7 @@ const WornModel = ({
   const ownTextures = useDyedTextures(
     piece.part,
     piece.figure,
-    painted ? undefined : piece.dyes,
+    piece.dyes,
     variantRequests,
   );
   const dyed = figureTextures ?? ownTextures;
@@ -471,37 +595,39 @@ const WornModel = ({
       );
       mesh.bind(skeleton, mesh.bindMatrix);
       mesh.userData.warLayer = layer;
-      if (painted && mesh.material instanceof MeshPhongMaterial) {
-        mesh.material = onPaintedSkin(
-          mesh.material,
-          mesh.material,
-          skins.get(mesh.material.name),
-        );
-      } else if (mesh.material instanceof MeshPhongMaterial) {
-        const material = dyedMaterial(mesh.material, dyed);
-        const skin = skins.get(material.name);
-        if (
-          playerBaseHost &&
-          skin != null &&
-          /^skin_\d+$/.test(material.name)
-        ) {
-          // A player FigurePart atlas is sparse: use the final clean-base composition so
-          // unpainted face/body texels retain the underlying player skin.
-          const copy = material === mesh.material ? material.clone() : material;
-          copy.map = skin.clone();
-          mesh.material = copy;
-          continue;
-        }
-        // The NPC figure's textures are the skin already
-        const isSkin = figureTextures != null && material !== mesh.material;
-        if (material.map != null && skin && !isSkin) {
-          const copy = material === mesh.material ? material.clone() : material;
-          copy.map = overSkin(material.map, skin);
-          mesh.material = copy;
-        } else {
-          mesh.material = material;
-        }
+      if (!(mesh.material instanceof MeshPhongMaterial)) continue;
+      const material = dyedMaterial(mesh.material, dyed);
+      const skin = skins.get(material.name);
+      const atlas = skinAtlas(material.name);
+      const canShareFigureTexture =
+        figureTextures != null && skins.figureAtlases.has(atlas);
+      const canShareWornTexture = painted && skins.wornAtlases.has(atlas);
+      if (
+        skin != null &&
+        atlas >= 0 &&
+        (canShareFigureTexture || canShareWornTexture)
+      ) {
+        // Shared atlases already contain the art and worn decals for this location.
+        mesh.material = onPaintedSkin(material, mesh.material, skin);
+        continue;
       }
+      // Keep the FigurePart's own dye-composited material when its shared location is absent.
+      const isFigureTexture =
+        figureTextures != null && material !== mesh.material;
+      let visible = material;
+      if (material.map != null && skin?.diffuse != null && !isFigureTexture) {
+        visible = material === mesh.material ? material.clone() : material;
+        visible.map = overSkin(material.map, skin.diffuse);
+      }
+      if (
+        material.specularMap != null &&
+        skin?.specular != null &&
+        !isFigureTexture
+      ) {
+        visible = visible === mesh.material ? material.clone() : visible;
+        visible.specularMap = overSkin(material.specularMap, skin.specular);
+      }
+      mesh.material = visible;
     }
     return skinned;
   }, [
@@ -603,9 +729,11 @@ const NpcModel = ({
       figureTextures == null
         ? ownSkins
         : playerBaseHost
-          ? paintedSkins(ownSkins, figureTextures)
+          ? paintedSkins(ownSkins, figureTextures, 'figure')
           : composedSkins(ownSkins, figureTextures);
-    return wornTextures == null ? figured : paintedSkins(figured, wornTextures);
+    return wornTextures == null
+      ? figured
+      : paintedSkins(figured, wornTextures, 'worn');
   }, [ownSkins, figureTextures, wornTextures, playerBaseHost]);
   // A resolved-but-empty (or specular-only) map has no diffuse decal atlas to paint.
   // Do not let that incomplete source data replace every worn FigurePart's own map.
@@ -666,7 +794,7 @@ const NpcModel = ({
             mapSourceUuid: (material as MeshPhongMaterial).map?.source.uuid,
             sharesComposedSkinSource:
               (material as MeshPhongMaterial).map?.source ===
-              skins.get(material.name)?.source,
+              skins.get(material.name)?.diffuse?.source,
             mapImageType: (material as MeshPhongMaterial).map?.image
               ?.constructor?.name,
             mapWidth: getImageDimension(
@@ -739,7 +867,7 @@ const NpcModel = ({
         painted,
         skinAtlases: [...skins].map(([name, texture]) => ({
           name,
-          sourceUuid: texture.source.uuid,
+          sourceUuid: texture.diffuse?.source.uuid,
         })),
         wornTextureMap:
           wornTextures == null

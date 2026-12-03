@@ -71,6 +71,7 @@ import type {
 } from './wartool/figureStates';
 import { hasFigurePartDyeLayer } from './wartool/figurePartDecalSources';
 import {
+  appearanceSlotByEquipSlot,
   equipmentUrl,
   figureBody,
   figurePartUrl,
@@ -1001,18 +1002,6 @@ const careerLabels: Record<Career, string> = {
   [Career.SquigHerder]: 'Squig Herder',
 };
 const careerOptions = Object.entries(careerLabels) as Array<[Career, string]>;
-const slotOrder: Partial<Record<EquipSlot, number>> = {
-  [EquipSlot.MainHand]: 10,
-  [EquipSlot.OffHand]: 11,
-  [EquipSlot.RangedWeapon]: 12,
-  [EquipSlot.Back]: 26,
-  [EquipSlot.Boots]: 25,
-  [EquipSlot.Body]: 20,
-  [EquipSlot.Helm]: 22,
-  [EquipSlot.Shoulder]: 21,
-  [EquipSlot.Belt]: 24,
-  [EquipSlot.Gloves]: 23,
-};
 const armorSlots = [
   EquipSlot.Helm,
   EquipSlot.Shoulder,
@@ -2630,9 +2619,14 @@ export const GearPreview = ({ id }: { id: number }) => {
     () => new Map((dyeCatalog?.dyes ?? []).map((dye) => [dye.id, dye])),
     [dyeCatalog],
   );
+  const figureBodyIdentity = lookBody ? figures?.bodies[lookBody] : undefined;
   const bodyIdentity = useMemo(
-    () => ({ race: lookRace, gender: lookGender, name: lookBody }),
-    [lookBody, lookGender, lookRace],
+    () => ({
+      race: figureBodyIdentity?.race ?? lookRace,
+      gender: figureBodyIdentity?.gender ?? lookGender,
+      name: lookBody,
+    }),
+    [figureBodyIdentity, lookBody, lookGender, lookRace],
   );
   const lookSkeleton = lookBody
     ? (figures?.bodies[lookBody]?.skeleton ?? `${lookBody}_skeleton`)
@@ -5302,7 +5296,7 @@ export const GearPreview = ({ id }: { id: number }) => {
       : [
           {
             modelId: visualItem.modelId,
-            slot: slotOrder[equipSlot] ?? 99,
+            slot: appearanceSlotByEquipSlot[equipSlot] ?? 99,
             equipSlot,
           },
         ];
@@ -5334,7 +5328,7 @@ export const GearPreview = ({ id }: { id: number }) => {
       figures.variants,
     );
     const underwearRequest = resolveUnderwearVariantRequest(
-      worn.map(({ equipSlot }) => slotOrder[equipSlot] ?? 99),
+      worn.map(({ slot }) => slot),
     );
     // Preserve the pre-consolidation shared FigurePart request list so selected creator
     // atlases and each worn part use the full, currently equipped state.
