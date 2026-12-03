@@ -220,6 +220,57 @@
   z-index: 30;
 }
 
+.character-armory-slot-popup .character-armory-tooltip-equipped-label {
+  color: #a8c4e4;
+  font-size: 0.62rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.character-armory-slot-popup .character-armory-tooltip-dyes {
+  display: grid;
+  gap: 0.18rem;
+  margin: 0.2rem 0 0.3rem;
+}
+
+.character-armory-slot-popup .character-armory-tooltip-dye {
+  align-items: center;
+  display: flex;
+  font-size: 0.76rem;
+  gap: 0.4rem;
+}
+
+.character-armory-slot-popup .character-armory-tooltip-dye-swatch {
+  border: 1px solid rgba(236, 229, 210, 0.72);
+  border-radius: 2px;
+  box-shadow: 0 0 2px #000;
+  display: inline-block;
+  flex: 0 0 14px;
+  height: 14px;
+  width: 14px;
+}
+
+.character-armory-slot-popup .character-armory-tooltip-appearance {
+  border-top: 1px solid rgba(142, 116, 67, 0.42);
+  margin-top: 0.4rem;
+  padding-top: 0.28rem;
+}
+
+.character-armory-slot-popup .character-armory-tooltip-appearance-item {
+  align-items: center;
+  display: flex;
+  gap: 0.4rem;
+  overflow-wrap: anywhere;
+  padding-left: 0 !important;
+}
+
+.character-armory-slot-popup .character-armory-tooltip-appearance-item img {
+  flex: 0 0 28px;
+  height: 28px;
+  object-fit: contain;
+  width: 28px;
+}
+
 .character-armory-bottom {
   align-items: flex-start;
   border-top: 1px solid rgba(142, 116, 67, 0.5);

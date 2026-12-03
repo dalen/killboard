@@ -24,6 +24,12 @@
       "trophies": "Trophies",
       "weapons": "Weapons",
       "pocket": "Pocket"
+    },
+    "armoryTooltip": {
+      "equippedItem": "Equipped item",
+      "alternateAppearance": "Alternate appearance (cosmetic)",
+      "primaryDye": "Primary dye",
+      "secondaryDye": "Secondary dye"
     }
   },
   "guildFeud": {
