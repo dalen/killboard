@@ -17,6 +17,10 @@ import { CharacterItemPopup } from '@/components/character/CharacterItemPopup';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import { itemNameClass } from '@/itemUtils';
 import { aggregateEquipmentStats } from '@/components/item/equipmentStats';
+import {
+  getArmoryTooltipDyeDetails,
+  getArmoryTooltipPosition,
+} from '@/components/character/characterArmoryTooltip';
 import './CharacterArmory.scss';
 
 type EquippedRecord = NonNullable<
@@ -144,6 +148,7 @@ const ArmorySlot = ({
   const iconRef = useRef<HTMLImageElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
   const itemName = entry?.item.name;
+  const dyeDetails = entry ? getArmoryTooltipDyeDetails(entry) : [];
   const slotName = itemName ? `${label}: ${itemName}` : `${label} (empty)`;
   const icon =
     entry?.item.iconUrl ?? `/gear-preview/ui/empty/${definition.emptyIcon}.png`;
@@ -173,34 +178,20 @@ const ArmorySlot = ({
       if (!iconRef.current || !popupRef.current) return;
       const slotRect = iconRef.current.getBoundingClientRect();
       const popupRect = popupRef.current.getBoundingClientRect();
-      const margin = 8;
-      const gap = 8;
-      const width = Math.min(312, window.innerWidth - margin * 2);
-      const rightSpace = window.innerWidth - slotRect.right - gap - margin;
-      const leftSpace = slotRect.left - gap - margin;
-      const preferRight = rightSpace >= width || rightSpace >= leftSpace;
-      const requestedLeft = preferRight
-        ? slotRect.right + gap
-        : slotRect.left - width - gap;
-      const left = Math.max(
-        margin,
-        Math.min(requestedLeft, window.innerWidth - width - margin),
+      setPopupPosition(
+        getArmoryTooltipPosition(slotRect, popupRect, {
+          width: window.innerWidth,
+          height: window.innerHeight,
+        }),
       );
-      const maxHeight = Math.min(
-        window.innerHeight * 0.68,
-        window.innerHeight - margin * 2,
-      );
-      const visibleHeight = Math.min(popupRect.height, maxHeight);
-      const top = Math.max(
-        margin,
-        Math.min(slotRect.top, window.innerHeight - visibleHeight - margin),
-      );
-      setPopupPosition({ left, top, width, maxHeight });
     };
     updatePosition();
+    const resizeObserver = new ResizeObserver(updatePosition);
+    resizeObserver.observe(popupRef.current);
     window.addEventListener('resize', updatePosition);
     window.addEventListener('scroll', updatePosition, true);
     return () => {
+      resizeObserver.disconnect();
       window.removeEventListener('resize', updatePosition);
       window.removeEventListener('scroll', updatePosition, true);
     };
@@ -258,6 +249,9 @@ const ArmorySlot = ({
           item={entry.item}
           talismans={entry.talismans}
           itemsEquipped={items}
+          alternateAppearance={entry.alternateAppearance}
+          dyeDetails={dyeDetails}
+          showEquippedItemLabel
           popupClassName="popup character-armory-slot-popup"
           popupRef={popupRef}
           popupPosition={popupPosition}
@@ -274,6 +268,22 @@ const CHARACTER_ARMORY = gql`
     character(id: $id) {
       items {
         ...EquippedCharacterItem
+        alternateAppearance {
+          name
+          iconUrl
+        }
+        primaryDye {
+          name
+          diffuse {
+            hex
+          }
+        }
+        secondaryDye {
+          name
+          diffuse {
+            hex
+          }
+        }
       }
     }
   }
