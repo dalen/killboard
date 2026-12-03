@@ -942,17 +942,27 @@ export const mapIconDetails = (
   };
 };
 
-const toLeafletIcon = (details: ReturnType<typeof mapIconDetails>): L.Icon =>
+const toLeafletIcon = (
+  details: ReturnType<typeof mapIconDetails>,
+  className?: string,
+): L.Icon =>
   L.icon({
     iconUrl: details.url,
     iconSize: [details.width, details.height],
     iconAnchor: [details.pointX, details.pointY],
     popupAnchor: [0, -details.pointY],
+    ...(className ? { className } : {}),
   });
 
 export const leafletIcon = memoize((iconId: number): L.Icon =>
   toLeafletIcon(mapIconDetails(iconId)),
 );
+
+/** A game map icon with a caller-supplied CSS class for a scoped visual variant. */
+export const leafletIconWithClass = (
+  iconId: number,
+  className: string,
+): L.Icon => toLeafletIcon(mapIconDetails(iconId), className);
 
 /**
  * A keep whose owner isn't known: the keep's own shape in grey. The game has no
