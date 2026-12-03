@@ -1,5 +1,74 @@
 import { describe, expect, it } from 'vitest';
-import { publishedDecalDyeReferences } from './figurePartDyes';
+import {
+  findPublishedDecalEntry,
+  isUnpublishedDecalImage,
+  publishedDecalDyeReferences,
+} from './figurePartDyes';
+
+describe('published decal layer matching', () => {
+  it('matches each same-location layer by its own image and tint paths', () => {
+    const entries = [
+      {
+        location: 0,
+        diffuse: {
+          image:
+            'art/figures/decals/dem_armor_hvy_05_a_rarm/diffuse/dem_armor_hvy_05_a_rarm.png',
+          tint: 'art/figures/decals/dem_armor_hvy_05_a_rarm/tint/dem_armor_hvy_05_a_rarm_tint_01.png',
+        },
+      },
+      {
+        location: 0,
+        diffuse: {
+          image:
+            'art/figures/decals/def_armor_hvy_05_a_ubody/diffuse/def_armor_hvy_05_a_ubody.png',
+          tint: 'art/figures/decals/def_armor_hvy_05_a_ubody/tint/def_armor_hvy_05_a_ubody_tint_01.png',
+        },
+      },
+    ];
+
+    expect(
+      findPublishedDecalEntry(
+        entries,
+        0,
+        'def_armor_hvy_05_a_ubody',
+        'def_armor_hvy_05_a_ubody_tint_01',
+      ),
+    ).toBe(entries[1]);
+    expect(
+      findPublishedDecalEntry(
+        entries,
+        0,
+        'dem_armor_hvy_05_a_larm',
+        'dem_armor_hvy_05_a_larm_tint_01',
+      ),
+    ).toBeUndefined();
+    expect(
+      findPublishedDecalEntry(entries, 0, undefined, undefined),
+    ).toBeUndefined();
+  });
+
+  it('omits missing images only when the part and body export excludes them', () => {
+    const entries = [
+      { location: 0, diffuse: { image: 'body_lower.png' } },
+      { location: 1, specular: { image: 'head_spec.png' } },
+    ];
+    expect(isUnpublishedDecalImage(entries, 0, 'diffuse', 'body_upper')).toBe(
+      true,
+    );
+    expect(isUnpublishedDecalImage(entries, 0, 'diffuse', 'body_lower')).toBe(
+      false,
+    );
+    expect(isUnpublishedDecalImage(entries, 0, 'specular', 'body_lower')).toBe(
+      true,
+    );
+    expect(isUnpublishedDecalImage(entries, 1, 'specular', 'head_spec')).toBe(
+      false,
+    );
+    expect(isUnpublishedDecalImage(undefined, 0, 'diffuse', 'body_upper')).toBe(
+      false,
+    );
+  });
+});
 
 describe('published decal dye references', () => {
   it('uses reference colours for the matching published body skin layer', () => {
