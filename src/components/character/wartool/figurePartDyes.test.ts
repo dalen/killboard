@@ -1,9 +1,55 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
+  composeDecalAtlases,
   findPublishedDecalEntry,
   isUnpublishedDecalImage,
   publishedDecalDyeReferences,
 } from './figurePartDyes';
+
+describe('decal channel fallback', () => {
+  it('keeps the dyed body diffuse and omits incomplete body specular', () => {
+    const context = vi
+      .spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue(null);
+    try {
+      const body = {
+        atlas: 0,
+        nominal: 1,
+        pixels: {
+          data: new Uint8ClampedArray([180, 120, 80, 255]),
+          width: 1,
+          height: 1,
+        },
+      };
+      const head = { ...body, atlas: 1 };
+      const layer = (value: typeof body) => ({
+        layer: value,
+        incomplete: false,
+      });
+      const absent = { incomplete: true };
+      const decals = [{ atlas: 0 }, { atlas: 0 }, { atlas: 1 }];
+      const textures = composeDecalAtlases(
+        decals,
+        [layer(body), layer(body), layer(head)],
+        [layer(body), absent, layer(head)],
+      );
+      expect(textures.incompleteAtlases.has(0)).toBe(false);
+      expect(textures.get(0)?.diffuse).toBeInstanceOf(HTMLCanvasElement);
+      expect(textures.get(0)?.specular).toBeUndefined();
+      expect(textures.get(0)?.specularOverlay).toBeUndefined();
+      expect(textures.get(1)?.specular).toBeInstanceOf(HTMLCanvasElement);
+      const missingDiffuse = composeDecalAtlases(
+        decals,
+        [layer(body), absent, layer(head)],
+        [layer(body), layer(body), layer(head)],
+      );
+      expect(missingDiffuse.incompleteAtlases.has(0)).toBe(true);
+      expect(missingDiffuse.incompleteAtlases.has(1)).toBe(false);
+    } finally {
+      context.mockRestore();
+    }
+  });
+});
 
 describe('published decal layer matching', () => {
   it('matches each same-location layer by its own image and tint paths', () => {
