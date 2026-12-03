@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Career, EquipSlot, Race } from '@/__generated__/graphql';
 import type {
+  CharacterItem as CharacterItemData,
   EquippedCharacterItemFragment,
   Gender,
   ItemFilterInput,
@@ -18,7 +19,6 @@ import Tippy from '@tippyjs/react';
 import { CharacterItemPopup } from '@/components/character/CharacterItemPopup';
 import {
   appearanceColorDyes,
-  partDyes,
   resolveFigurePartAppearanceDyes,
   solidAppearanceDyes,
 } from '@/components/character/gearPreviewDyes';
@@ -48,34 +48,26 @@ import {
   heldItemMatchesWeaponKind,
 } from './gearPreviewWeaponMetadata';
 import type { HeldItemMetadata } from './gearPreviewWeaponMetadata';
-import { resolveTraitComposition } from './gearPreviewTraits';
 import {
   NpcModelView as WartoolNpcModelView,
   preloadNpcViewer,
 } from './wartool/NpcModelView';
-import type { TraitLook as WartoolTraitLook } from './wartool/characterArt';
 import {
-  resolveGearPreviewHairGeometry,
-  resolveGearPreviewHairState,
-  resolveVisibleFigureStateRequests,
-} from './wartool/figureStates';
-import { resolveUnderwearVariantRequest } from './wartool/figurePartVariants';
+  type PreparedCharacterRender,
+  prepareCharacterRender,
+  prepareEquipmentAppearance,
+} from './wartool/characterPreparation';
 import {
   mapImportedAppearanceTraits,
   profileGenderIndex,
   profileRaceIndex,
 } from './gearPreviewProfileAppearance';
-import type {
-  PublishedHairVariantIndex,
-  VisibleFigurePart,
-} from './wartool/figureStates';
-import { hasFigurePartDyeLayer } from './wartool/figurePartDecalSources';
+import type { PublishedHairVariantIndex } from './wartool/figureStates';
 import {
   appearanceSlotByEquipSlot,
   equipmentUrl,
   figureBody,
   figurePartUrl,
-  paintedPart,
   wornPart,
 } from './wartool/npcAssets';
 import './GearPreview.scss';
@@ -110,10 +102,13 @@ const CHARACTER_GEAR = gql`
       appearanceTraits
       showHelm
       showCloak
+      showCloakHeraldry
       level
       renownRank
       items {
         ...EquippedCharacterItem
+        trophyLocation
+        trophyLocationIndex
         alternateAppearance {
           ...ItemListEntry
           ...GearPreviewItemDyes
@@ -359,9 +354,12 @@ type CharacterGearData = {
     appearanceTraits: number[];
     showHelm: boolean;
     showCloak: boolean;
+    showCloakHeraldry: boolean;
     level: number;
     renownRank: number;
     items: (EquippedCharacterItemFragment & {
+      trophyLocation?: CharacterItemData['trophyLocation'];
+      trophyLocationIndex?: CharacterItemData['trophyLocationIndex'];
       item: GearItem;
       alternateAppearance?: GearItem | null;
       primaryDye?: { id: string; name: string } | null;
@@ -842,7 +840,6 @@ type HeldModelEntry = {
   scale: number | null;
 };
 type HeldModelIndex = { models: Record<string, HeldModelEntry> };
-type WornModel = { modelId: number; slot: number; equipSlot: EquipSlot };
 type DyeCatalog = {
   dyes: Array<{
     id: number;
@@ -1046,30 +1043,6 @@ const previewSlots = [
   ...paperDollBottomSlots,
 ];
 
-/** Resolve the body FigureParts supplied by currently visible worn models. */
-const resolveVisibleFigureParts = (
-  items: WornModel[],
-  figures: FiguresIndex,
-  body: string,
-  career: Career,
-): VisibleFigurePart[] => {
-  const parts = new Map<string, { body: string; equipSlot: EquipSlot }>();
-  for (const item of items) {
-    if (!armorSlots.includes(item.equipSlot)) continue;
-    const entry = figures.items[item.modelId];
-    const part = entry?.careers?.[careerAssetId[career] ?? ''] ?? entry?.part;
-    if (!part) continue;
-    if (figures.parts[part]?.includes(body)) {
-      parts.set(part, { body, equipSlot: item.equipSlot });
-      continue;
-    }
-    // Some career clothing is split into a visible body piece and companion pants mesh.
-    const pants = part.endsWith('_body') ? `${part.slice(0, -5)}_pants` : '';
-    if (pants && figures.parts[pants]?.includes(body))
-      parts.set(pants, { body, equipSlot: item.equipSlot });
-  }
-  return [...parts];
-};
 const visibleSlots = new Set([...armorSlots, ...heldSlots]);
 // Empty-slot art uses the same client icon IDs as CharacterWindow.EquipmentSlotInfo
 // and CharacterWindow.TROPHY_EMPTY_ICON, exported as local PNGs from eatemplate_icons.
@@ -2323,28 +2296,6 @@ export const GearPreview = ({ id }: { id: number }) => {
       beardGroup?.options ?? [],
       isAppearanceOptionAvailable,
     );
-  const traitLocationsByPart = useMemo(
-    () =>
-      Object.fromEntries(
-        Object.values(figurePartLocationsCatalog?.parts ?? {}).map((entry) => [
-          entry.name.replace(/\.figpart$/i, ''),
-          entry.locations,
-        ]),
-      ),
-    [figurePartLocationsCatalog],
-  );
-  const hairGeometryLocations = useMemo(
-    () => [
-      ...new Set(
-        (hairGroup?.options ?? []).flatMap((option) =>
-          option.parts
-            .filter((part) => hasFigurePartKind(part, 'hair'))
-            .flatMap((part) => traitLocationsByPart[part] ?? []),
-        ),
-      ),
-    ],
-    [hairGroup, traitLocationsByPart],
-  );
   const selectedTraitValues = useMemo(
     () =>
       Object.fromEntries(
@@ -2370,25 +2321,6 @@ export const GearPreview = ({ id }: { id: number }) => {
       hairChoice,
       beardGroup,
       beardChoice,
-    ],
-  );
-  const traitComposition = useMemo(
-    () =>
-      appearanceArt && figurePartLocationsCatalog
-        ? resolveTraitComposition(
-            appearanceArt.groups,
-            selectedTraitValues,
-            traitLocationsByPart,
-          )
-        : {
-            decided: [] as number[],
-            parts: [] as Array<{ part: string; locations: number[] }>,
-          },
-    [
-      appearanceArt,
-      figurePartLocationsCatalog,
-      selectedTraitValues,
-      traitLocationsByPart,
     ],
   );
   const sourcedPalettes =
@@ -2619,141 +2551,87 @@ export const GearPreview = ({ id }: { id: number }) => {
     () => new Map((dyeCatalog?.dyes ?? []).map((dye) => [dye.id, dye])),
     [dyeCatalog],
   );
-  const figureBodyIdentity = lookBody ? figures?.bodies[lookBody] : undefined;
-  const bodyIdentity = useMemo(
-    () => ({
-      race: figureBodyIdentity?.race ?? lookRace,
-      gender: figureBodyIdentity?.gender ?? lookGender,
-      name: lookBody,
-    }),
-    [figureBodyIdentity, lookBody, lookGender, lookRace],
-  );
   const lookSkeleton = lookBody
     ? (figures?.bodies[lookBody]?.skeleton ?? `${lookBody}_skeleton`)
     : undefined;
-  const dyeableSlots = useMemo(() => {
-    const eligible = new Set<EquipSlot>();
-    if (
-      !dyeAssetsReady ||
-      !figures ||
-      !lookSkeleton ||
-      !completeAppearanceData ||
-      !completeDyeData
-    )
-      return eligible;
-    const tintSets = new Set(
-      completeDyeData.tintSets.map(
-        ({ maskSourceIndex, colorSourceIndex, tintSourceIndex }) =>
-          `${maskSourceIndex},${colorSourceIndex},${tintSourceIndex}`,
-      ),
-    );
-    const switches = new Map(
-      Object.entries(completeAppearanceData.switches).map(
-        ([switchId, switchData]) => [Number(switchId), switchData],
-      ),
-    );
-    const careerId = careerAssetId[previewCareer];
-    for (const slot of armorSlots) {
-      const profileItem = careerOverride
-        ? undefined
-        : characterForLook?.items.find((item) => item.equipSlot === slot);
-      const equipped = overrides[slot] ?? profileItem?.item;
-      if (equipped?.dyeable !== true) continue;
-      const visual = Object.hasOwn(appearanceOverrides, slot)
-        ? (appearanceOverrides[slot] ?? equipped)
-        : importedAppearancesCleared
-          ? equipped
-          : (profileItem?.alternateAppearance ?? equipped);
-      if (visual.dyeable === false || visual.modelId == null) continue;
-      const model =
-        wornPart(figures, visual.modelId, lookSkeleton, careerId) ??
-        paintedPart(figures, visual.modelId, lookSkeleton, careerId);
-      const part =
-        model && completeAppearanceData.parts[`${model.part}.figpart`];
-      if (
-        part &&
-        hasFigurePartDyeLayer(part.decals, switches, bodyIdentity, tintSets)
-      )
-        eligible.add(slot);
-    }
-    return eligible;
+  const equipmentAppearance = useMemo(() => {
+    if (!figures || !completeAppearanceData || !completeDyeData)
+      return { dyeableSlots: new Set<EquipSlot>(), dyesBySlot: {} };
+    return prepareEquipmentAppearance({
+      identity: {
+        characterId: id,
+        characterName: characterForLook?.name,
+        career: previewCareer,
+        careerId: careerAssetId[previewCareer],
+        artId: appearanceArt?.artId,
+        race: lookRace,
+        sex: lookGender,
+        body: lookBody ?? '',
+      },
+      equipment: armorSlots.flatMap((slot) => {
+        const profileItem = !careerOverride
+          ? characterForLook?.items.find((item) => item.equipSlot === slot)
+          : undefined;
+        const equipped = overrides[slot] ?? profileItem?.item;
+        if (!equipped || equipped.id === '0') return [];
+        const visual = Object.hasOwn(appearanceOverrides, slot)
+          ? (appearanceOverrides[slot] ?? equipped)
+          : importedAppearancesCleared
+            ? equipped
+            : (profileItem?.alternateAppearance ?? equipped);
+        const profileDyes =
+          profileItem?.item.id === equipped.id ? profileItem : undefined;
+        const manual = manualDyeSelections[slot];
+        return [
+          {
+            slot,
+            itemId: equipped.id,
+            modelId: equipped.modelId,
+            alternateAppearanceId: visual.id !== equipped.id ? visual.id : null,
+            alternateAppearanceModelId: visual.modelId,
+            dyeable: equipped.dyeable === true && visual.dyeable !== false,
+            visible: true,
+            primaryDyeId: Number(profileDyes?.primaryDye?.id) || null,
+            secondaryDyeId: Number(profileDyes?.secondaryDye?.id) || null,
+            basePrimaryDyeId: Number(equipped.basePrimaryDye?.id) || null,
+            baseSecondaryDyeId: Number(equipped.baseSecondaryDye?.id) || null,
+            manualPrimaryDyeId: manual?.primary,
+            manualSecondaryDyeId: manual?.secondary,
+          },
+        ];
+      }),
+      appearance: completeAppearanceData,
+      dyes: completeDyeData,
+      dyeCatalog: dyesById,
+      figures,
+      dyeDataReady: dyeAssetsReady,
+    });
   }, [
     appearanceOverrides,
-    bodyIdentity,
-    careerOverride,
+    characterForLook?.name,
     characterForLook?.items,
+    careerOverride,
     completeAppearanceData,
     completeDyeData,
     dyeAssetsReady,
+    dyesById,
     figures,
+    id,
     importedAppearancesCleared,
-    lookSkeleton,
+    lookBody,
+    lookGender,
+    lookRace,
+    manualDyeSelections,
     overrides,
     previewCareer,
   ]);
-  const equipmentDyes = useMemo(
-    () =>
-      Object.fromEntries(
-        armorSlots.flatMap((slot) => {
-          const equipped =
-            overrides[slot] ??
-            characterForLook?.items.find((entry) => entry.equipSlot === slot)
-              ?.item;
-          if (!equipped || equipped.id === '0') return [];
-          if (!dyeableSlots.has(slot)) return [];
-          const profileItem = !careerOverride
-            ? characterForLook?.items.find(
-                (entry) =>
-                  entry.equipSlot === slot && entry.item.id === equipped.id,
-              )
-            : undefined;
-          const selection = dyeableSlots.has(slot)
-            ? manualDyeSelections[slot]
-            : undefined;
-          const primary =
-            dyesById.get(selection?.primary ?? NaN) ??
-            dyesById.get(Number(profileItem?.primaryDye?.id)) ??
-            dyesById.get(Number(equipped.basePrimaryDye?.id));
-          const secondary =
-            dyesById.get(selection?.secondary ?? NaN) ??
-            dyesById.get(Number(profileItem?.secondaryDye?.id)) ??
-            dyesById.get(Number(equipped.baseSecondaryDye?.id));
-          if (!primary && !secondary) return [];
-          return [[slot, partDyes(primary, secondary)]];
-        }),
-      ),
-    [
-      careerOverride,
-      characterForLook?.items,
-      dyeableSlots,
-      dyesById,
-      manualDyeSelections,
-      overrides,
-    ],
-  );
+  const dyeableSlots = equipmentAppearance.dyeableSlots;
+  const equipmentDyes = equipmentAppearance.dyesBySlot;
   const availableDyes = (dyeCatalog?.dyes ?? []).filter(
     (dye) =>
       dye.race[dyeRaceKey[lookRace] ?? ''] &&
       (!dyeSearch.trim() ||
         dye.name.toLowerCase().includes(dyeSearch.trim().toLowerCase())),
-  );
-  const facialParts = useMemo(
-    () => [
-      ...new Set([
-        ...(faceChoice?.parts ?? (headPart ? [headPart] : [])),
-        ...(hairPart ? [hairPart] : []),
-        ...detailGroups.flatMap((group) => selectedOption(group)?.parts ?? []),
-        ...(beardChoice?.parts ?? []),
-      ]),
-    ],
-    [
-      appearanceSelections,
-      beardChoice,
-      detailGroups,
-      faceChoice,
-      hairPart,
-      headPart,
-    ],
   );
   // Creator arts with body-surface FigureParts must paint over clean player skin, not an NPC atlas
   // that may contain baked traits. CMM/CWM always use their player base; CWM NPC 1009 has Tattoo 13
@@ -5301,119 +5179,6 @@ export const GearPreview = ({ id }: { id: number }) => {
           },
         ];
   });
-  const wartoolLook: WartoolTraitLook | undefined = (() => {
-    if (!completeAppearanceData || !body || !figures) return undefined;
-    // Keep the extracted viewer on the same visible-equipment hair-state path as
-    // the legacy renderer. The adapter previously sent raw trait parts directly,
-    // bypassing the selected body's FigurePart variant resolution.
-    const visibleFigureParts = resolveVisibleFigureParts(
-      worn,
-      figures,
-      body,
-      previewCareer,
-    );
-    const requestedVariantsForPart = (part: string) =>
-      completeAppearanceData.parts[`${part}.figpart`]?.requestedVariants ??
-      figurePartVariantCatalog?.parts[`${part}.figpart`] ??
-      0;
-    const hairState = resolveGearPreviewHairState(
-      visibleFigureParts,
-      requestedVariantsForPart,
-    );
-    const hairGeometry = resolveGearPreviewHairGeometry(
-      facialParts,
-      hairState,
-      body,
-      figures.parts,
-      figures.variants,
-    );
-    const underwearRequest = resolveUnderwearVariantRequest(
-      worn.map(({ slot }) => slot),
-    );
-    // Preserve the pre-consolidation shared FigurePart request list so selected creator
-    // atlases and each worn part use the full, currently equipped state.
-    const variantRequests = [
-      ...new Set(
-        [
-          ...facialParts.map(requestedVariantsForPart),
-          ...hairGeometry.parts.map(requestedVariantsForPart),
-          ...resolveVisibleFigureStateRequests(
-            visibleFigureParts,
-            requestedVariantsForPart,
-          ),
-          underwearRequest,
-        ]
-          .map((request) => request >>> 0)
-          .filter((request) => request !== 0),
-      ),
-    ];
-    const traitParts = traitComposition.parts.flatMap(({ part, locations }) => {
-      const isHair = /(?:^|_)hair_/.test(part);
-      const resolvedPart = hairGeometry.partOverrides[part];
-      if (hairGeometry.suppressHair && isHair && !resolvedPart) return [];
-      const resolvedLocations =
-        hairGeometry.suppressHair && /(?:^|_)head_/.test(part)
-          ? locations.filter(
-              (location) => !hairGeometryLocations.includes(location),
-            )
-          : locations;
-      return [{ part: resolvedPart ?? part, locations: resolvedLocations }];
-    });
-    const decided = hairGeometry.suppressHair
-      ? [...new Set([...traitComposition.decided, ...hairGeometryLocations])]
-      : traitComposition.decided;
-    const selectedParts = [
-      ...new Set([
-        'base_body_01',
-        ...(lookGender === 2 ? ['cloth_underwear_01'] : []),
-        ...facialParts.filter(
-          (part) =>
-            !(
-              hairGeometry.suppressHair &&
-              /(?:^|_)hair_/.test(part) &&
-              !hairGeometry.partOverrides[part]
-            ),
-        ),
-      ]),
-    ];
-    const neutralDyes = {
-      diffuse: [0, 0, 0, 0, 0, 0, 0, 0],
-      specular: [0, 0, 0, 0, 0, 0, 0, 0],
-    };
-    const figure = selectedParts.flatMap((part) => {
-      const figurePart = completeAppearanceData.parts[`${part}.figpart`];
-      if (!figurePart) return [];
-      const dyes =
-        creatorAppearanceDyes?.[part] ??
-        selectedSkinDyes?.[part] ??
-        selectedBeardDyes?.[part] ??
-        (part === hairPart ? selectedHairDyes : undefined) ??
-        neutralDyes;
-      return [{ figurePart: figurePart.id, dyes }];
-    });
-    const decalOnlyParts = traitComposition.parts.flatMap(({ part }) => {
-      if (
-        hairGeometry.suppressHair &&
-        /(?:^|_)hair_/.test(part) &&
-        !hairGeometry.partOverrides[part]
-      )
-        return [];
-      const sourcePart = completeAppearanceData.parts[`${part}.figpart`];
-      return sourcePart?.decals.length &&
-        !figures.parts[part]?.length &&
-        figure.some((use) => use.figurePart === sourcePart.id)
-        ? [part]
-        : [];
-    });
-    return {
-      decided,
-      parts: traitParts,
-      figure,
-      body: bodyIdentity,
-      variantRequests,
-      decalOnlyParts,
-    };
-  })();
   const wartoolHeldItems = worn.flatMap((item) => {
     if (!heldSlots.includes(item.equipSlot)) return [];
     const model = heldModels?.models[item.modelId];
@@ -5430,13 +5195,96 @@ export const GearPreview = ({ id }: { id: number }) => {
       ? [{ model: model.nifName, bone, stowBone, slot }]
       : [];
   });
-  const wartoolWornModels = worn
-    .filter((item) => !heldSlots.includes(item.equipSlot))
-    .map((item) => ({
-      modelId: item.modelId,
-      slot: item.slot,
-      dyes: equipmentDyes[item.equipSlot],
-    }));
+  const characterPreparation: PreparedCharacterRender | undefined =
+    completeAppearanceData &&
+    completeDyeData &&
+    completeFigleafStrings &&
+    figures &&
+    lookBody
+      ? prepareCharacterRender({
+          identity: {
+            characterId: id,
+            characterName: character.name,
+            career: previewCareer,
+            careerId: careerAssetId[previewCareer],
+            artId: appearanceArt?.artId,
+            race: lookRace,
+            sex: lookGender,
+            body: lookBody,
+            modelId: modelId ? Number(modelId) : undefined,
+            playerBaseBody: wartoolPlayerBaseBody,
+            playerBaseAnimationSet: wartoolPlayerBaseBody
+              ? animationSetId
+              : undefined,
+          },
+          orderedTraits: Array.from({ length: 15 }, (_, index) =>
+            typeof selectedTraitValues[index] === 'number'
+              ? selectedTraitValues[index]
+              : 0,
+          ),
+          artGroups: (appearanceArt?.groups ?? []).map((group) => ({
+            index: group.index,
+            options: group.options.map((option) => ({
+              value: option.value,
+              parts: option.parts,
+            })),
+          })),
+          partLocations: figurePartLocationsCatalog?.parts ?? {},
+          figurePartVariants: figurePartVariantCatalog?.parts ?? {},
+          appliedFigureDyes: {
+            ...creatorAppearanceDyes,
+            ...selectedSkinDyes,
+            ...selectedBeardDyes,
+            ...(hairPart && selectedHairDyes
+              ? { [hairPart]: selectedHairDyes }
+              : {}),
+          },
+          equipment: slots.map(({ equipSlot, item }) => {
+            const profileItem = profileItemForSlot(equipSlot, item);
+            const appearanceItem = Object.hasOwn(appearanceOverrides, equipSlot)
+              ? appearanceOverrides[equipSlot]
+              : importedAppearancesCleared
+                ? undefined
+                : profileItem?.alternateAppearance;
+            const visualItem = appearanceOverrides[equipSlot] ?? item;
+            return {
+              slot: equipSlot,
+              itemId: item.id,
+              modelId: item.modelId,
+              alternateAppearanceId: appearanceItem?.id ?? null,
+              alternateAppearanceModelId: visualItem.modelId,
+              dyes: equipmentDyes[equipSlot],
+              visible:
+                item.id !== '0' &&
+                visibleSlots.has(equipSlot) &&
+                !hidden.includes(equipSlot),
+              trophyLocation: profileItem?.trophyLocation ?? null,
+              trophyLocationIndex: profileItem?.trophyLocationIndex ?? null,
+            };
+          }),
+          visibility: {
+            showHelm: !hidden.includes(EquipSlot.Helm),
+            showCloak: !hidden.includes(EquipSlot.Back),
+            showCloakHeraldry:
+              character.showCloakHeraldry && !hidden.includes(EquipSlot.Back),
+          },
+          appearance: completeAppearanceData,
+          dyes: completeDyeData,
+          strings: completeFigleafStrings,
+          figures,
+          npcIndex,
+          heldItems: wartoolHeldItems,
+          heldMotionRows:
+            heldMotionIndex?.schema ===
+            'emissaryx/gear-preview/held-motion-events/1'
+              ? heldMotionIndex.rows
+              : noHeldMotionRows,
+          weaponScale: heldWeaponScale,
+          motion: motionAsset.motion ?? null,
+          speed: animate ? speed : 0,
+          rotate,
+        })
+      : undefined;
   const itemsEquipped = slots.flatMap(({ equipSlot, item }) => {
     if (item.id === '0') return [];
     const original = character.items.find(
@@ -6438,42 +6286,15 @@ export const GearPreview = ({ id }: { id: number }) => {
                       className="gear-preview__scene-viewport"
                       data-renderer="wartool"
                     >
-                      {completeAppearanceData &&
-                      completeDyeData &&
-                      completeFigleafStrings ? (
+                      {characterPreparation ? (
                         <WartoolNpcModelView
-                          creatureModelId={
-                            modelId ? Number(modelId) : undefined
-                          }
-                          playerBaseBody={wartoolPlayerBaseBody}
-                          playerBaseAnimationSet={
-                            wartoolPlayerBaseBody ? animationSetId : undefined
-                          }
-                          careerId={careerAssetId[previewCareer]}
-                          heldItems={wartoolHeldItems}
-                          heldMotionRows={
-                            heldMotionIndex?.schema ===
-                            'emissaryx/gear-preview/held-motion-events/1'
-                              ? heldMotionIndex.rows
-                              : noHeldMotionRows
-                          }
-                          wornModels={wartoolWornModels}
-                          look={wartoolLook}
+                          snapshot={characterPreparation}
                           height="100%"
-                          weaponScale={heldWeaponScale}
-                          motion={motionAsset.motion ?? null}
-                          speed={animate ? speed : 0}
-                          appearance={completeAppearanceData}
-                          dyes={completeDyeData}
-                          strings={completeFigleafStrings}
                           onAppearancePartError={markAppearancePartUnavailable}
-                          rotate={rotate}
                           onCanvasReady={setCanvas}
                           fitRef={fitRef}
                           fitKey={`${id}:${previewCareer}:${lookGender}:${cameraFitVersion}`}
                           modelPreloadRef={modelPreloadRef}
-                          npcIndex={npcIndex}
-                          figuresIndex={figures}
                         />
                       ) : (
                         <div role="status" className="gear-preview__loading">
