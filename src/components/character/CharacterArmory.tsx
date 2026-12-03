@@ -14,6 +14,8 @@ import { EquipSlot, Stat } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { EQUIPPED_ITEM_FRAGMENT } from '@/components/character/CharacterItem';
 import { CharacterItemPopup } from '@/components/character/CharacterItemPopup';
+import { CharacterArmoryCenterTabs } from '@/components/character/CharacterArmoryCenterTabs';
+import { ArmoryViewerFallback } from '@/components/character/ArmoryViewerFallback';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import { itemNameClass } from '@/itemUtils';
 import { aggregateEquipmentStats } from '@/components/item/equipmentStats';
@@ -44,6 +46,8 @@ const formatGearStat = (total: { flat: number; percent: number }): string => {
 };
 
 type ArmorySlotDefinition = { slot: EquipSlot; emptyIcon: string };
+type ArmoryCenterView = 'character' | 'gearBonuses';
+
 const EMPTY_SLOT_ICON: Partial<Record<EquipSlot, string>> = {
   [EquipSlot.Event]: 'ge_accessory',
   [EquipSlot.Helm]: 'ge_helm',
@@ -293,6 +297,7 @@ const CHARACTER_ARMORY = gql`
 
 export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
   const { t } = useTranslation(['components', 'pages', 'enums']);
+  const [centerView, setCenterView] = useState<ArmoryCenterView>('gearBonuses');
   const { loading, error, data } = useQuery<GetCharacterArmoryQuery>(
     CHARACTER_ARMORY,
     {
@@ -329,6 +334,9 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
   );
   const equippedBySlot = new Map(items.map((item) => [item.equipSlot, item]));
 
+  const selectCenterView = (view: ArmoryCenterView): void => {
+    setCenterView(view);
+  };
   return (
     <section className="character-armory-paperdoll">
       <div className="character-armory-paperdoll-main">
@@ -357,54 +365,82 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
         </aside>
 
         <div className="character-armory-center">
-          <WarhammerScrollPane
-            className="character-armory-stats-window"
-            viewportClassName="character-armory-stats-screen"
-            ariaLabel={t('pages:characterPage.equippedGearBonuses')}
-            scrollUpLabel={t('pages:characterPage.scrollUp')}
-            scrollDownLabel={t('pages:characterPage.scrollDown')}
+          <CharacterArmoryCenterTabs
+            selected={centerView}
+            onSelect={selectCenterView}
+          />
+          <div
+            id="character-armory-character-panel"
+            className="character-armory-character-panel"
+            role="tabpanel"
+            aria-labelledby="character-armory-character-tab"
+            hidden={centerView !== 'character'}
           >
-            <h2>{t('pages:characterPage.equippedGearBonuses')}</h2>
-            <p className="character-armory-stats-note">
-              {t('pages:characterPage.gearBonusesNote')}
-            </p>
-            <div className="character-armory-primary-gear-stats">
-              {CORE_STAT_ROWS.map(([left, right]) => (
-                <div
-                  className="character-armory-primary-stat-row"
-                  key={`${left}-${right}`}
-                >
-                  {[left, right].map((stat) => (
-                    <div className="character-armory-gear-stat" key={stat}>
-                      <span>{t(`enums:stat.${stat}`)}</span>
-                      <span>
-                        {formatGearStat(
-                          gearStats.get(stat) ?? { flat: 0, percent: 0 },
-                        ) || '—'}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-            {otherGearStats.length > 0 && (
-              <div className="character-armory-other-gear-stats">
-                <h3>
-                  {t('pages:characterPage.otherGearBonuses', {
-                    count: otherGearStats.length,
-                  })}
-                </h3>
-                <div className="character-armory-gear-stat-list">
-                  {otherGearStats.map(([stat, total]) => (
-                    <div className="character-armory-gear-stat" key={stat}>
-                      <span>{t(`enums:stat.${stat}`)}</span>
-                      <span>{formatGearStat(total)}</span>
-                    </div>
-                  ))}
-                </div>
+            {centerView === 'character' && (
+              <div className="character-armory-character-stage">
+                <ArmoryViewerFallback
+                  onReturnToBonuses={() => selectCenterView('gearBonuses')}
+                />
               </div>
             )}
-          </WarhammerScrollPane>
+          </div>
+          <div
+            id="character-armory-bonuses-panel"
+            role="tabpanel"
+            aria-labelledby="character-armory-bonuses-tab"
+            hidden={centerView !== 'gearBonuses'}
+          >
+            {centerView === 'gearBonuses' && (
+              <WarhammerScrollPane
+                className="character-armory-stats-window"
+                viewportClassName="character-armory-stats-screen"
+                ariaLabel={t('pages:characterPage.equippedGearBonuses')}
+                scrollUpLabel={t('pages:characterPage.scrollUp')}
+                scrollDownLabel={t('pages:characterPage.scrollDown')}
+              >
+                <h2>{t('pages:characterPage.equippedGearBonuses')}</h2>
+                <p className="character-armory-stats-note">
+                  {t('pages:characterPage.gearBonusesNote')}
+                </p>
+                <div className="character-armory-primary-gear-stats">
+                  {CORE_STAT_ROWS.map(([left, right]) => (
+                    <div
+                      className="character-armory-primary-stat-row"
+                      key={`${left}-${right}`}
+                    >
+                      {[left, right].map((stat) => (
+                        <div className="character-armory-gear-stat" key={stat}>
+                          <span>{t(`enums:stat.${stat}`)}</span>
+                          <span>
+                            {formatGearStat(
+                              gearStats.get(stat) ?? { flat: 0, percent: 0 },
+                            ) || '—'}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                {otherGearStats.length > 0 && (
+                  <div className="character-armory-other-gear-stats">
+                    <h3>
+                      {t('pages:characterPage.otherGearBonuses', {
+                        count: otherGearStats.length,
+                      })}
+                    </h3>
+                    <div className="character-armory-gear-stat-list">
+                      {otherGearStats.map(([stat, total]) => (
+                        <div className="character-armory-gear-stat" key={stat}>
+                          <span>{t(`enums:stat.${stat}`)}</span>
+                          <span>{formatGearStat(total)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </WarhammerScrollPane>
+            )}
+          </div>
         </div>
 
         <aside className="character-armory-side character-armory-side-right">
