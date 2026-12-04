@@ -46,7 +46,7 @@
     "bulma": "^1.0.4",
     "jsdom": "^31.0.1",
     "oxfmt": "^0.81.0",
-    "oxlint": "^1.95.0",
+    "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^7.0.2",
     "vite": "^8.0.16",
