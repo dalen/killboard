@@ -7,23 +7,23 @@ import {
 } from './CharacterArmoryCenterTabs';
 
 const TabsHarness = () => {
-  const [selected, setSelected] = useState<ArmoryCenterView>('gearBonuses');
+  const [selected, setSelected] = useState<ArmoryCenterView>('character');
   return (
     <CharacterArmoryCenterTabs selected={selected} onSelect={setSelected} />
   );
 };
 
 describe('Armory center tabs', () => {
-  it('starts on Gear Bonuses and switches to the Character tab', () => {
+  it('starts on Character and switches to Gear Bonuses', () => {
     render(<TabsHarness />);
     const character = screen.getByRole('tab', { name: 'Character' });
     const bonuses = screen.getByRole('tab', { name: 'Gear Bonuses' });
 
-    expect(character).toHaveAttribute('aria-selected', 'false');
-    expect(bonuses).toHaveAttribute('aria-selected', 'true');
-    fireEvent.click(character);
     expect(character).toHaveAttribute('aria-selected', 'true');
     expect(bonuses).toHaveAttribute('aria-selected', 'false');
+    fireEvent.click(bonuses);
+    expect(character).toHaveAttribute('aria-selected', 'false');
+    expect(bonuses).toHaveAttribute('aria-selected', 'true');
   });
 
   it('supports arrow key navigation between tabs', () => {

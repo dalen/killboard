@@ -6,6 +6,8 @@ import type {
   CharacterPreparationInput,
 } from './characterPreparation';
 import {
+  careerAssetIdForPreparation,
+  heldItemsForPreparation,
   prepareCharacterRender,
   prepareEquipmentAppearance,
 } from './characterPreparation';
@@ -99,6 +101,75 @@ const fixture = (): CharacterPreparationInput => ({
 });
 
 describe('shared character preparation', () => {
+  it('resolves the source CareerLine id from the API career enum', () => {
+    expect(careerAssetIdForPreparation('KNIGHT_OF_THE_BLAZING_SUN')).toBe('10');
+    expect(careerAssetIdForPreparation('NOT_A_CAREER')).toBeUndefined();
+  });
+
+  it('keeps stable held bones and separate stow nodes for visible items', () => {
+    const items = heldItemsForPreparation(
+      [
+        {
+          slot: EquipSlot.MainHand,
+          itemId: '101',
+          modelId: 200,
+          alternateAppearanceModelId: 201,
+          visible: true,
+        },
+        {
+          slot: EquipSlot.OffHand,
+          itemId: '102',
+          modelId: 202,
+          visible: false,
+        },
+        {
+          slot: EquipSlot.RangedWeapon,
+          itemId: '103',
+          modelId: 203,
+          visible: true,
+        },
+      ],
+      {
+        '201': {
+          nifName: 'SWORD.NIF',
+          animMatrixId: 1,
+          shield: false,
+          skeletonHeld: 1,
+          skeletonStowed: 7,
+        },
+        '202': {
+          nifName: 'HIDDEN.NIF',
+          animMatrixId: 0,
+          shield: false,
+          skeletonHeld: 1,
+          skeletonStowed: 4,
+        },
+        '203': {
+          nifName: 'BOW.NIF',
+          animMatrixId: 4,
+          shield: false,
+          skeletonHeld: 1,
+          skeletonStowed: 8,
+        },
+      },
+    );
+
+    expect(items).toEqual([
+      {
+        model: 'SWORD.NIF',
+        bone: 'Attach_Mainhand',
+        stowBone: 'Stow_BackL',
+        slot: 0,
+      },
+      {
+        model: 'BOW.NIF',
+        bone: 'Attach_Mainhand',
+        stowBone: 'Stow_BackR',
+        slot: 2,
+      },
+    ]);
+  });
+
   it('resolves selected traits, the body-specific identity, underwear and visible equipment', () => {
     const result = prepareCharacterRender(fixture());
 

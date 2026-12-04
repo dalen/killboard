@@ -15,7 +15,7 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { EQUIPPED_ITEM_FRAGMENT } from '@/components/character/CharacterItem';
 import { CharacterItemPopup } from '@/components/character/CharacterItemPopup';
 import { CharacterArmoryCenterTabs } from '@/components/character/CharacterArmoryCenterTabs';
-import { ArmoryViewerFallback } from '@/components/character/ArmoryViewerFallback';
+import { ArmoryCharacterViewerPanel } from '@/components/character/ArmoryCharacterViewerPanel';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import { itemNameClass } from '@/itemUtils';
 import { aggregateEquipmentStats } from '@/components/item/equipmentStats';
@@ -371,7 +371,7 @@ const CHARACTER_ARMORY = gql`
 
 export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
   const { t } = useTranslation(['components', 'pages', 'enums']);
-  const [centerView, setCenterView] = useState<ArmoryCenterView>('gearBonuses');
+  const [centerView, setCenterView] = useState<ArmoryCenterView>('character');
   const { loading, error, data } = useQuery<GetCharacterArmoryQuery>(
     CHARACTER_ARMORY,
     {
@@ -451,11 +451,13 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
             hidden={centerView !== 'character'}
           >
             {centerView === 'character' && (
-              <div className="character-armory-character-stage">
-                <ArmoryViewerFallback
-                  character={character}
-                  onReturnToBonuses={() => selectCenterView('gearBonuses')}
-                />
+              <div className="character-armory-character-panel-content">
+                {character && (
+                  <ArmoryCharacterViewerPanel
+                    character={character}
+                    onReturnToBonuses={() => selectCenterView('gearBonuses')}
+                  />
+                )}
               </div>
             )}
           </div>

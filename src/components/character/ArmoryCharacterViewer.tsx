@@ -1,7 +1,10 @@
-import { Component, Suspense, lazy } from 'react';
-import type { ComponentProps, ReactElement, ReactNode } from 'react';
-import type { NpcModelView as NpcModelViewComponent } from './wartool/NpcModelView';
+import { Component, Suspense, lazy, useRef } from 'react';
+import type { MutableRefObject, ReactElement, ReactNode } from 'react';
+import type { PreparedCharacterRender } from './wartool/characterPreparation';
 import { ArmoryViewerFallback } from './ArmoryViewerFallback';
+import type { GetCharacterArmoryQuery } from '@/__generated__/graphql';
+
+type ArmoryCharacter = NonNullable<GetCharacterArmoryQuery['character']>;
 
 const LazyNpcModelView = lazy(() =>
   import('./wartool/NpcModelView').then(({ NpcModelView }) => ({
@@ -9,24 +12,11 @@ const LazyNpcModelView = lazy(() =>
   })),
 );
 
-type NpcModelViewProps = ComponentProps<typeof NpcModelViewComponent>;
-
-/** The resolved, read-only render inputs prepared by the shared Gear Preview adapter. */
-export type ArmoryCharacterRenderData = Pick<
-  NpcModelViewProps,
-  | 'playerBaseBody'
-  | 'playerBaseAnimationSet'
-  | 'careerId'
-  | 'heldItems'
-  | 'wornModels'
-  | 'look'
-  | 'appearance'
-  | 'dyes'
-  | 'strings'
->;
+/** The immutable snapshot returned by Gear Preview's shared preparation adapter. */
+export type ArmoryCharacterRenderData = PreparedCharacterRender;
 
 class RendererErrorBoundary extends Component<
-  { children: ReactNode; onReturnToBonuses: () => void },
+  { children: ReactNode; fallback: ReactNode },
   { failed: boolean }
 > {
   state = { failed: false };
@@ -37,11 +27,7 @@ class RendererErrorBoundary extends Component<
 
   render(): ReactNode {
     if (this.state.failed) {
-      return (
-        <ArmoryViewerFallback
-          onReturnToBonuses={this.props.onReturnToBonuses}
-        />
-      );
+      return this.props.fallback;
     }
     return this.props.children;
   }
@@ -50,20 +36,52 @@ class RendererErrorBoundary extends Component<
 /** Armory-owned lazy mount; Gear Preview remains the owner of render-data preparation. */
 export const ArmoryCharacterViewer = ({
   data,
+  character,
   onReturnToBonuses,
+  fitRef,
+  locked = true,
 }: {
   data: ArmoryCharacterRenderData;
+  character?: ArmoryCharacter;
   onReturnToBonuses: () => void;
-}): ReactElement => (
-  <RendererErrorBoundary onReturnToBonuses={onReturnToBonuses}>
-    <Suspense
+  fitRef?: MutableRefObject<(() => void) | null>;
+  locked?: boolean;
+}): ReactElement => {
+  const localFitRef = useRef<(() => void) | null>(null);
+  const effectiveFitRef = fitRef ?? localFitRef;
+
+  return (
+    <RendererErrorBoundary
       fallback={
-        <div className="character-armory-viewer-loading" role="status">
-          Loading the recorded character…
-        </div>
+        <ArmoryViewerFallback
+          character={character}
+          onReturnToBonuses={onReturnToBonuses}
+        />
       }
     >
-      <LazyNpcModelView {...data} height="100%" speed={0} rotate={false} />
-    </Suspense>
-  </RendererErrorBoundary>
-);
+      <Suspense
+        fallback={
+          <div className="character-armory-viewer-loading" role="status">
+            Loading the recorded character…
+          </div>
+        }
+      >
+        <div
+          className={`character-armory-viewer-model${locked ? ' is-locked' : ''}`}
+          data-interaction-locked={locked}
+          inert={locked}
+        >
+          <LazyNpcModelView
+            snapshot={{
+              ...data,
+              renderer: { ...data.renderer, rotate: false },
+            }}
+            height="100%"
+            fitRef={effectiveFitRef}
+            fitKey={`${data.identity.characterId}:${data.identity.body}`}
+          />
+        </div>
+      </Suspense>
+    </RendererErrorBoundary>
+  );
+};

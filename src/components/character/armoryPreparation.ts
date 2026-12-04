@@ -1,34 +1,36 @@
 import { EquipSlot } from '@/__generated__/graphql';
-import type { ColorValue, Dye, Item } from '@/__generated__/graphql';
+import type { ColorValue, Item } from '@/__generated__/graphql';
 import type {
   CharacterPreparationSlot,
   CharacterPreparationVisibility,
 } from './wartool/characterPreparation';
 import { partDyes } from './wartool/dyes';
 
-type ArmoryPreparationItem = Pick<
-  Item,
-  'id' | 'modelId' | 'dyeable' | 'basePrimaryDye' | 'baseSecondaryDye'
->;
+type ArmoryRenderDye = {
+  diffuse: Pick<ColorValue, 'red' | 'green' | 'blue' | 'intensity'>;
+  specular: Pick<ColorValue, 'red' | 'green' | 'blue' | 'intensity'>;
+};
+
+type ArmoryPreparationItem = Pick<Item, 'id' | 'modelId' | 'dyeable'> & {
+  basePrimaryDye?: ArmoryRenderDye | null;
+  baseSecondaryDye?: ArmoryRenderDye | null;
+};
 
 export type ArmoryPreparationEquipmentRecord = {
   equipSlot: EquipSlot;
   item: ArmoryPreparationItem;
   alternateAppearance?: Pick<Item, 'id' | 'modelId'> | null;
-  primaryDye?: Dye | null;
-  secondaryDye?: Dye | null;
+  primaryDye?: ArmoryRenderDye | null;
+  secondaryDye?: ArmoryRenderDye | null;
   trophyLocation?: number | null;
   trophyLocationIndex?: number | null;
 };
 
-const colorBytes = (color: ColorValue): number[] => [
-  color.red,
-  color.green,
-  color.blue,
-  color.intensity,
-];
+const colorBytes = (
+  color: Pick<ColorValue, 'red' | 'green' | 'blue' | 'intensity'>,
+): number[] => [color.red, color.green, color.blue, color.intensity];
 
-const rendererDyeColour = (dye: Dye | null | undefined) =>
+const rendererDyeColour = (dye: ArmoryRenderDye | null | undefined) =>
   dye
     ? {
         diffuse: colorBytes(dye.diffuse),
