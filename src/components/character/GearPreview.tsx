@@ -35,7 +35,10 @@ import { resolveWeaponPose, weaponIsStowed } from './gearPreviewWeaponPose';
 import { findSameLookMatch } from './gearPreviewSameLook';
 import { armourSetDisplayLabel } from './gearPreviewArmourSetLabel';
 import type { SameLookGroup, SameLookMatch } from './gearPreviewSameLook';
-import type { MiscHeldMotionRow } from './gearPreviewHeldMotion';
+import {
+  type MiscHeldMotionRow,
+  heldMotionRowsForWeaponPose,
+} from './gearPreviewHeldMotion';
 import { loadoutSpecs } from './gearPreviewWeaponLoadouts';
 import {
   availableAppearanceOptions,
@@ -5191,7 +5194,7 @@ export const GearPreview = ({ id }: { id: number }) => {
           : 2;
     // Keep a stable hand target while the source motion is playing. The client changes
     // attachment at its draw/holster event, so stance changes must not pre-stow this Root.
-    const bone = heldBoneFor(model, item.equipSlot, false);
+    const bone = heldBoneFor(model, item.equipSlot, rangedDrawn, false);
     const stowBone = heldBoneFor(model, item.equipSlot, rangedDrawn, true);
     return bone && stowBone
       ? [{ model: model.nifName, bone, stowBone, slot }]
@@ -5279,7 +5282,7 @@ export const GearPreview = ({ id }: { id: number }) => {
           heldMotionRows:
             heldMotionIndex?.schema ===
             'emissaryx/gear-preview/held-motion-events/1'
-              ? heldMotionIndex.rows
+              ? heldMotionRowsForWeaponPose(heldMotionIndex.rows, rangedDrawn)
               : noHeldMotionRows,
           weaponScale: heldWeaponScale,
           motion: motionAsset.motion ?? null,

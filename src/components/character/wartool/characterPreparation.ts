@@ -30,6 +30,132 @@ import type {
 } from './sourceData';
 import type { MiscHeldMotionRow } from '../gearPreviewHeldMotion';
 
+const careerAssetIds: Record<string, string> = {
+  IRON_BREAKER: '1',
+  SLAYER: '2',
+  RUNE_PRIEST: '3',
+  ENGINEER: '4',
+  BLACK_ORC: '5',
+  CHOPPA: '6',
+  SHAMAN: '7',
+  SQUIG_HERDER: '8',
+  WITCH_HUNTER: '9',
+  KNIGHT_OF_THE_BLAZING_SUN: '10',
+  BRIGHT_WIZARD: '11',
+  WARRIOR_PRIEST: '12',
+  CHOSEN: '13',
+  MARAUDER: '14',
+  ZEALOT: '15',
+  MAGUS: '16',
+  SWORD_MASTER: '17',
+  SHADOW_WARRIOR: '18',
+  WHITE_LION: '19',
+  ARCHMAGE: '20',
+  BLACK_GUARD: '21',
+  WITCH_ELF: '22',
+  DISCIPLE_OF_KHAINE: '23',
+  SORCERER: '24',
+};
+
+/** The exact client CareerLine ID used by Gear Preview's FigurePart item maps. */
+export const careerAssetIdForPreparation = (
+  career: string,
+): string | undefined => careerAssetIds[career];
+
+export type CharacterHeldModel = Readonly<{
+  nifName: string;
+  animMatrixId: number;
+  shield: boolean;
+  skeletonHeld: number;
+  skeletonStowed: number;
+}>;
+
+const heldBoneNames: Readonly<Record<number, string>> = {
+  2: 'Attach_Offhand',
+  3: 'Attach_Shield',
+  4: 'Stow_Mainhand',
+  5: 'Stow_Offhand',
+  6: 'Stow_Shield',
+  7: 'Stow_BackL',
+  8: 'Stow_BackR',
+};
+const heldSlotNodeNames = [
+  'Attach_Mainhand',
+  'Attach_Offhand',
+  'Attach_Mainhand',
+  'Attach_Mainhand',
+  'Attach_Mainhand',
+  'Attach_Shield',
+  'Attach_Shield',
+  'Attach_Shield',
+  'Attach_Shield',
+  'Attach_Shield',
+];
+const stowedSlotNodeNames = [
+  'Stow_Mainhand',
+  'Stow_Offhand',
+  'Stow_BackL',
+  'Stow_BackR',
+  'Stow_BackR',
+  'Stow_Shield',
+  'Stow_Shield',
+  'Stow_Shield',
+  'Stow_Shield',
+  'Stow_BackR',
+];
+
+const heldBone = (
+  model: CharacterHeldModel,
+  slot: EquipSlot,
+  stowed: boolean,
+): string | undefined => {
+  const slotIndex =
+    slot === EquipSlot.MainHand
+      ? 0
+      : slot === EquipSlot.OffHand
+        ? 1
+        : slot === EquipSlot.RangedWeapon
+          ? 2
+          : -1;
+  if (slotIndex < 0) return undefined;
+  const node =
+    heldBoneNames[stowed ? model.skeletonStowed : model.skeletonHeld];
+  if (node) return node;
+  return (stowed ? stowedSlotNodeNames : heldSlotNodeNames)[
+    (model.shield ? 5 : 0) + slotIndex
+  ];
+};
+
+/** Convert recorded held equipment using the same ObjectCsv bone defaults as Gear Preview. */
+export const heldItemsForPreparation = (
+  equipment: readonly CharacterPreparationSlot[],
+  heldModels: Readonly<Record<string, CharacterHeldModel>>,
+): HeldItem[] =>
+  equipment.flatMap((item) => {
+    if (
+      !item.visible ||
+      ![EquipSlot.MainHand, EquipSlot.OffHand, EquipSlot.RangedWeapon].includes(
+        item.slot,
+      )
+    )
+      return [];
+    const modelId = item.alternateAppearanceModelId ?? item.modelId;
+    if (modelId == null) return [];
+    const model = heldModels[String(modelId)];
+    if (!model) return [];
+    const slot =
+      item.slot === EquipSlot.MainHand
+        ? 0
+        : item.slot === EquipSlot.OffHand
+          ? 1
+          : 2;
+    const bone = heldBone(model, item.slot, false);
+    const stowBone = heldBone(model, item.slot, true);
+    return bone && stowBone
+      ? [{ model: model.nifName, bone, stowBone, slot }]
+      : [];
+  });
+
 export type CharacterPreparationIdentity = Readonly<{
   characterId: number;
   characterName?: string;

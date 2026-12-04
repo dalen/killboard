@@ -82,7 +82,11 @@ const App = () => {
         <Route path="/kills" element={<Kills />} />
         <Route path="/zone-comparison" element={<ZoneComparison />} />
         <Route path="/activity" element={<Activity />} />
-        <Route path="/character/:id" element={<Character tab="kills" />} />
+        <Route path="/character/:id" element={<Character tab="armory" />} />
+        <Route
+          path="/character/:id/kills"
+          element={<Character tab="kills" />}
+        />
         <Route
           path="/character/:id/scenarios"
           element={<Character tab="scenarios" />}

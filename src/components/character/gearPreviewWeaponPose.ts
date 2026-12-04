@@ -5,6 +5,22 @@ export type WeaponPose = {
   hasWeapon: boolean;
 };
 
+/** The default idle motion for a weapon-resolved stance, using a known ready clip only. */
+export const defaultReadyMotion = (
+  animationLists:
+    | Readonly<Record<string, Readonly<Record<string, string | null>>>>
+    | undefined,
+  stance: string,
+): string | null => {
+  const options = Object.entries(animationLists?.[stance] ?? {}).filter(
+    ([, motion]) => motion != null,
+  );
+  const ready =
+    options.find(([name]) => name.toLowerCase() === 'cor_ready') ??
+    options.find(([name]) => /(?:^|[_-])ready$/i.test(name));
+  return ready?.[1] ?? null;
+};
+
 export const resolveWeaponPose = (
   meleeKind: number,
   offKind: number,

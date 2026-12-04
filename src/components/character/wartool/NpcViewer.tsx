@@ -190,7 +190,7 @@ export const HeldModel = ({
       // Wherever a motion event has put it
       root.removeFromParent();
     };
-  }, [npc, item, root]);
+  }, [npc, item.bone, item.slot, item.stowBone, root]);
   return null;
 };
 
@@ -970,6 +970,8 @@ const NpcModel = ({
       const attachments: Array<{
         slot: number;
         parent: string | null;
+        heldBone: string | undefined;
+        stowBone: string | undefined;
         visible: boolean;
       }> = [];
       scene.traverse((object) => {
@@ -977,6 +979,8 @@ const NpcModel = ({
         attachments.push({
           slot: object.userData.heldSlot,
           parent: object.parent?.name ?? null,
+          heldBone: object.userData.heldBone,
+          stowBone: object.userData.stowBone,
           visible: object.visible,
         });
       });

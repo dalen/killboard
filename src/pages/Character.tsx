@@ -42,9 +42,19 @@ export const Character = ({
         aria-label={t('pages:characterPage.characterNavigation')}
       >
         <ul>
+          <li className={tab === 'armory' ? 'is-active' : ''}>
+            <Link
+              to={`/character/${id}/armory`}
+              aria-current={tab === 'armory' ? 'page' : undefined}
+            >
+              <span className="warhammer-tab-label">
+                {t('pages:characterPage.armory')}
+              </span>
+            </Link>
+          </li>
           <li className={tab === 'kills' ? 'is-active' : ''}>
             <Link
-              to={`/character/${id}`}
+              to={`/character/${id}/kills`}
               aria-current={tab === 'kills' ? 'page' : undefined}
             >
               <span className="warhammer-tab-label">
@@ -69,16 +79,6 @@ export const Character = ({
             >
               <span className="warhammer-tab-label">
                 {t('pages:characterPage.skirmishes')}
-              </span>
-            </Link>
-          </li>
-          <li className={tab === 'armory' ? 'is-active' : ''}>
-            <Link
-              to={`/character/${id}/armory`}
-              aria-current={tab === 'armory' ? 'page' : undefined}
-            >
-              <span className="warhammer-tab-label">
-                {t('pages:characterPage.armory')}
               </span>
             </Link>
           </li>
