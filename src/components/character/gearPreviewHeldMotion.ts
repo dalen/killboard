@@ -5,9 +5,26 @@ export type MiscHeldMotionRow = {
   type: number;
   target: number;
 };
-export type HeldMotionEvent = { time: number; type: string; parameter: string };
+export type HeldMotionEvent = {
+  time: number;
+  type: string;
+  parameter: string;
+};
 export type HeldMotionOrder = { time: number; type: number; target: number };
 export type HeldMotionState = { hidden: boolean; stowed: boolean };
+export type HeldMotionBaseline = ReadonlyMap<number, HeldMotionState>;
+
+/** Main-hand combat events address the active ranged slot in ranged stances. */
+export const heldMotionRowsForWeaponPose = (
+  rows: readonly MiscHeldMotionRow[],
+  rangedDrawn: boolean,
+): MiscHeldMotionRow[] =>
+  rows.map((row) =>
+    rangedDrawn &&
+    ['draw_main', 'holster_main'].includes(row.action.toLowerCase())
+      ? { ...row, target: 3 }
+      : row,
+  );
 
 const undoOf: Record<number, number> = { 1: 2, 2: 1, 3: 4, 4: 3 };
 const heldSlots = [0, 1, 2, 3, 4];
@@ -33,6 +50,14 @@ export const heldMotionOrders = (
   for (const event of [...events].sort((a, b) => a.time - b.time)) {
     const type = event.type.toLowerCase();
     const name = event.parameter.toLowerCase();
+    if (type === 'combat') {
+      const played = rows.filter((row) => row.action.toLowerCase() === name);
+      for (const row of played) {
+        if (row.type >= 1 && row.type <= 4)
+          orders.push({ time: event.time, type: row.type, target: row.target });
+      }
+      continue;
+    }
     if (type === 'misc_off') {
       undo(name, event.time);
       continue;
@@ -54,9 +79,13 @@ export const heldMotionOrders = (
 export const heldMotionStateAt = (
   orders: HeldMotionOrder[],
   time: number,
+  baseline?: HeldMotionBaseline,
 ): Map<number, HeldMotionState> => {
   const state = new Map(
-    heldSlots.map((slot) => [slot, { hidden: false, stowed: false }]),
+    heldSlots.map((slot) => [
+      slot,
+      { ...(baseline?.get(slot) ?? { hidden: false, stowed: false }) },
+    ]),
   );
   for (const order of orders) {
     if (order.time > time) continue;
@@ -76,9 +105,10 @@ export const poseHeldMotionItems = (
   body: Object3D,
   orders: HeldMotionOrder[],
   time: number,
+  baseline?: HeldMotionBaseline,
 ) => {
   if (orders.length === 0) return;
-  const states = heldMotionStateAt(orders, time);
+  const states = heldMotionStateAt(orders, time, baseline);
   const items: Object3D[] = [];
   body.traverse((object) => {
     if (typeof object.userData.heldSlot === 'number') items.push(object);
@@ -96,18 +126,41 @@ export const poseHeldMotionItems = (
   body.updateMatrixWorld(true);
 };
 
+export const captureHeldMotionBaseline = (
+  body: Object3D,
+): Map<number, HeldMotionState> => {
+  const baseline = new Map(
+    heldSlots.map((slot) => [slot, { hidden: false, stowed: false }]),
+  );
+  body.traverse((item) => {
+    const slot = item.userData.heldSlot;
+    if (typeof slot !== 'number') return;
+    const state = baseline.get(slot);
+    if (!state) return;
+    state.hidden = !item.visible;
+    state.stowed =
+      typeof item.userData.stowBone === 'string' &&
+      item.parent?.name === item.userData.stowBone;
+  });
+  return baseline;
+};
+
 export const clipHeldMotionOrders = (
   clip: { userData?: Record<string, unknown>; duration: number },
   rows: MiscHeldMotionRow[],
+  metadata?: Record<string, unknown>,
 ) => {
-  const extras = clip.userData ?? {};
+  const extras = { ...clip.userData, ...metadata };
   const events = Array.isArray(extras.war_events)
     ? extras.war_events.flatMap((entry): HeldMotionEvent[] => {
         if (entry == null || typeof entry !== 'object') return [];
         const value = entry as Record<string, unknown>;
         return typeof value.start === 'number' &&
           typeof value.type === 'string' &&
-          typeof value.parameter === 'string'
+          typeof value.parameter === 'string' &&
+          ['combat', 'misc_on', 'misc_off', 'misc'].includes(
+            value.type.toLowerCase(),
+          )
           ? [
               {
                 time: value.start,

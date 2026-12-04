@@ -1,11 +1,18 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import clsx from 'clsx';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { WarhammerPanel } from '@/components/global/WarhammerPanel';
+import {
+  GUILD_OVERVIEW_PERIODS,
+  getGuildOverviewCountChange,
+  getGuildOverviewDateWindows,
+  getGuildOverviewPeriod,
+  withGuildOverviewPeriod,
+} from '@/components/guild/guildOverviewPeriod';
 import type { Query, Realm } from '@/__generated__/graphql';
 import type { ReactElement } from 'react';
 import './GuildOverview.scss';
@@ -13,24 +20,53 @@ import './GuildOverview.scss';
 type GuildOverviewData = {
   killsByGuild?: Query['kills'];
   deathsByGuild?: Query['kills'];
+  previousKillsByGuild?: Query['kills'];
+  previousDeathsByGuild?: Query['kills'];
   skirmishes?: Query['skirmishes'];
 };
 
 const GUILD_OVERVIEW = gql`
-  query GetGuildOverview($id: ID!, $from: DateTime!) {
+  query GetGuildOverview(
+    $id: ID!
+    $previousFrom: DateTime!
+    $from: DateTime!
+    $to: DateTime!
+  ) {
     killsByGuild: kills(
       first: 0
-      where: { killerGuildId: { eq: $id }, time: { gte: $from } }
+      where: { killerGuildId: { eq: $id }, time: { gte: $from, lt: $to } }
     ) {
       totalCount
     }
     deathsByGuild: kills(
       first: 0
-      where: { victimGuildId: { eq: $id }, time: { gte: $from } }
+      where: { victimGuildId: { eq: $id }, time: { gte: $from, lt: $to } }
     ) {
       totalCount
     }
-    skirmishes(guildId: $id, first: 5, where: { startTime: { gte: $from } }) {
+    previousKillsByGuild: kills(
+      first: 0
+      where: {
+        killerGuildId: { eq: $id }
+        time: { gte: $previousFrom, lt: $from }
+      }
+    ) {
+      totalCount
+    }
+    previousDeathsByGuild: kills(
+      first: 0
+      where: {
+        victimGuildId: { eq: $id }
+        time: { gte: $previousFrom, lt: $from }
+      }
+    ) {
+      totalCount
+    }
+    skirmishes(
+      guildId: $id
+      first: 5
+      where: { startTime: { gte: $from, lt: $to } }
+    ) {
       nodes {
         id
         startTime
@@ -58,8 +94,6 @@ const GUILD_OVERVIEW = gql`
     }
   }
 `;
-
-const PERIODS = [7, 30, 90] as const;
 
 const formatDate = (value: string): string =>
   new Intl.DateTimeFormat(undefined, {
@@ -89,13 +123,14 @@ export const GuildOverview = ({
   realm: Realm;
 }): ReactElement => {
   const { t } = useTranslation(['common', 'components']);
-  const [period, setPeriod] = useState<(typeof PERIODS)[number]>(30);
-  const from = useMemo(
-    () => new Date(Date.now() - period * 24 * 60 * 60 * 1000).toISOString(),
+  const [search, setSearch] = useSearchParams();
+  const period = getGuildOverviewPeriod(search);
+  const dateWindows = useMemo(
+    () => getGuildOverviewDateWindows(period),
     [period],
   );
   const { loading, error, data } = useQuery<GuildOverviewData>(GUILD_OVERVIEW, {
-    variables: { id, from },
+    variables: { id, ...dateWindows },
   });
 
   if (error) {
@@ -105,6 +140,9 @@ export const GuildOverview = ({
   const kills = data?.killsByGuild?.totalCount ?? 0;
   const deaths = data?.deathsByGuild?.totalCount ?? 0;
   const net = kills - deaths;
+  const previousKills = data?.previousKillsByGuild?.totalCount ?? 0;
+  const previousDeaths = data?.previousDeathsByGuild?.totalCount ?? 0;
+  const previousNet = previousKills - previousDeaths;
   const skirmishes = data?.skirmishes?.nodes ?? [];
 
   const enemyGuilds = new Map<
@@ -147,13 +185,15 @@ export const GuildOverview = ({
               <select
                 aria-label={t('components:guildOverview.timeRange')}
                 value={period}
-                onChange={(event) =>
-                  setPeriod(
-                    Number(event.target.value) as (typeof PERIODS)[number],
-                  )
-                }
+                onChange={(event) => {
+                  const selected = Number(event.currentTarget.value);
+                  const nextPeriod =
+                    GUILD_OVERVIEW_PERIODS.find((days) => days === selected) ??
+                    30;
+                  setSearch(withGuildOverviewPeriod(search, nextPeriod));
+                }}
               >
-                {PERIODS.map((days) => (
+                {GUILD_OVERVIEW_PERIODS.map((days) => (
                   <option key={days} value={days}>
                     {t('components:guildOverview.lastDays', { count: days })}
                   </option>
@@ -200,6 +240,16 @@ export const GuildOverview = ({
               </div>
             </div>
           </div>
+        )}
+        {!loading && (
+          <p className="guild-overview-period-comparison is-size-7 has-text-grey">
+            {t('components:guildOverview.previousPeriodComparison', {
+              days: period,
+              kills: getGuildOverviewCountChange(kills, previousKills),
+              deaths: getGuildOverviewCountChange(deaths, previousDeaths),
+              net: getGuildOverviewCountChange(net, previousNet),
+            })}
+          </p>
         )}
         <p className="is-size-7 has-text-grey mt-3">
           {t('components:guildOverview.recordNote')}

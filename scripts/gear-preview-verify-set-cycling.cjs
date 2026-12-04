@@ -121,6 +121,13 @@ withGearPreviewBrowser(async (browser) => {
     undefined,
     { timeout: 60000 },
   );
+  const visibleCycleArrows = await page
+    .locator(
+      '#gear-armor-set-previous, #gear-armor-set-next, #gear-weapon-set-previous, #gear-weapon-set-next',
+    )
+    .count();
+  if (visibleCycleArrows !== 0)
+    throw new Error('Separate set-cycle arrow controls must remain absent');
   const armorOptions = await armor.locator('option').evaluateAll((options) =>
     options
       .filter((option) => option.value)
@@ -129,6 +136,8 @@ withGearPreviewBrowser(async (browser) => {
         label: option.textContent.trim(),
       })),
   );
+  if (armorOptions.some((option) => option.label.includes(' / ')))
+    throw new Error('Armour dropdown combines names from distinct sets');
   let armorBefore = await armor.inputValue();
   if (!armorBefore) {
     armorBefore = armorOptions[0]?.value ?? '';
@@ -159,7 +168,10 @@ withGearPreviewBrowser(async (browser) => {
     );
   }
   const armorStatusBeforeNext = await readSetStatus(page);
-  await page.locator('#gear-armor-set-next').click();
+  const armorNextIndex =
+    (armorOptions.findIndex((option) => option.value === armorBefore) + 1) %
+    armorOptions.length;
+  await armor.selectOption(armorOptions[armorNextIndex].value);
   await page.waitForFunction(
     (previous) =>
       document.querySelector('#gear-armor-set-choice')?.value !== previous,
@@ -178,7 +190,7 @@ withGearPreviewBrowser(async (browser) => {
   await capturePair(page, 'armored-front-cycle');
   const armorShareUrl = page.url();
   const armorStatusBeforePrevious = await readSetStatus(page);
-  await page.locator('#gear-armor-set-previous').click();
+  await armor.selectOption(armorBefore);
   await waitForSelectedValue(page, '#gear-armor-set-choice', armorBefore);
   await waitForSetLoad(page, armorStatusBeforePrevious);
   const armorPrevious = await armor.inputValue();
@@ -207,23 +219,33 @@ withGearPreviewBrowser(async (browser) => {
     .evaluateAll((buttons) =>
       buttons.map((button) => button.getAttribute('aria-label')),
     );
-  const normalizedShareState = (value) =>
-    [...new URL(value).hash.slice('#gearpreview='.length).split('&')]
-      .sort()
+  const equipmentShareState = (value) =>
+    [...new URLSearchParams(new URL(value).hash.slice('#gearpreview='.length))]
+      .filter(([key]) => key.startsWith('item_'))
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([key, itemId]) => `${key}=${itemId}`)
       .join('&');
-  const expectedArmorSlots = armorSlotsNext.slice(1, 8);
-  const restoredArmorSlots = armorSlotsRestored.slice(1, 8);
+  const visibleEquipmentIdentity = (label) =>
+    (label ?? '')
+      .replace(/ Visual appearance:.*/, '')
+      .replace(/\. Click (?:to choose an item|for equipment options)\.$/, '.');
+  const expectedArmorSlots = armorSlotsNext
+    .slice(1, 8)
+    .map(visibleEquipmentIdentity);
+  const restoredArmorSlots = armorSlotsRestored
+    .slice(1, 8)
+    .map(visibleEquipmentIdentity);
   const armorShareStateRestored =
     JSON.stringify(restoredArmorSlots) === JSON.stringify(expectedArmorSlots) &&
-    normalizedShareState(page.url()) === normalizedShareState(armorShareUrl);
+    equipmentShareState(page.url()) === equipmentShareState(armorShareUrl);
   if (!armorShareStateRestored)
     throw new Error(
       JSON.stringify({
         message:
           'Braggart equipment slot state did not survive shared-link reload',
-        shareHashMatches:
-          normalizedShareState(page.url()) ===
-          normalizedShareState(armorShareUrl),
+        equipmentShareStateMatches:
+          equipmentShareState(page.url()) ===
+          equipmentShareState(armorShareUrl),
         slotDifferences: expectedArmorSlots
           .map((expected, index) => ({
             expected,
@@ -232,21 +254,6 @@ withGearPreviewBrowser(async (browser) => {
           .filter(({ expected, restored }) => expected !== restored),
       }),
     );
-  await page.waitForTimeout(1800);
-  await page
-    .getByRole('button', { name: 'Clear equipment', exact: true })
-    .click();
-  await page.waitForFunction(
-    () =>
-      [...document.querySelectorAll('.gear-preview__slot-select')].every(
-        (button) => button.getAttribute('aria-label')?.includes(': Empty.'),
-      ),
-    undefined,
-    { timeout: 30000 },
-  );
-  await page.waitForTimeout(1800);
-  await capturePair(page, 'unarmored-base');
-
   const weapon = page.locator('#gear-weapon-set-choice');
   await page.waitForFunction(
     () => {
@@ -280,7 +287,14 @@ withGearPreviewBrowser(async (browser) => {
       buttons.map((button) => button.getAttribute('aria-label')),
     );
   const weaponStatusBeforeNext = await readSetStatus(page);
-  await page.locator('#gear-weapon-set-next').click();
+  const weaponValues = await weapon
+    .locator('option')
+    .evaluateAll((options) =>
+      options.filter((option) => option.value).map((option) => option.value),
+    );
+  const weaponNextIndex =
+    (weaponValues.indexOf(weaponBefore) + 1) % weaponValues.length;
+  await weapon.selectOption(weaponValues[weaponNextIndex]);
   await page.waitForFunction(
     (previous) =>
       document.querySelector('#gear-weapon-set-choice')?.value !== previous,
@@ -298,7 +312,7 @@ withGearPreviewBrowser(async (browser) => {
     );
   await capturePair(page, 'weapon-set-armored');
   const weaponStatusBeforePrevious = await readSetStatus(page);
-  await page.locator('#gear-weapon-set-previous').click();
+  await weapon.selectOption(weaponBefore);
   await waitForSelectedValue(page, '#gear-weapon-set-choice', weaponBefore);
   await waitForSetLoad(page, weaponStatusBeforePrevious);
   const weaponPrevious = await weapon.inputValue();

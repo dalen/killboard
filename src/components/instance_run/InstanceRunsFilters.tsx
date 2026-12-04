@@ -9,6 +9,11 @@ import {
   INSTANCE_RUN_FAMILIES,
   getInstanceRunFamily,
 } from '@/components/instance_run/instanceRunFamilies';
+import {
+  getInstanceRunParticipantCountFilters,
+  getParticipantCountBounds,
+  hasInvalidParticipantCountRange,
+} from '@/components/instance_run/instanceRunParticipantFilters';
 
 const getInstanceFilters = (
   search: URLSearchParams,
@@ -115,6 +120,8 @@ const instanceRunFilterKeys = [
   'from',
   'through',
   'completedEncounters',
+  'participantsMin',
+  'participantsMax',
   'minItemRatingMin',
   'minItemRatingMax',
   'avgItemRatingMin',
@@ -130,11 +137,19 @@ const hasInstanceRunFilters = (params: URLSearchParams): boolean => {
   const rawPeriod = params.get('period');
   const period = getSelectedPeriod(params);
   const completed = params.get('completedEncounters');
+  const { minimum, maximum } = getParticipantCountBounds(params);
+  const hasParticipantCountParams = [
+    params.get('participantsMin'),
+    params.get('participantsMax'),
+  ].some((value) => value != null && value.trim() !== '');
   return (
     (params.has('instance') && params.get('instance') !== 'all') ||
     (rawPeriod !== null && rawPeriod !== '7d') ||
     period !== '7d' ||
     (completed !== null && completed !== '' && completed !== '0') ||
+    minimum != null ||
+    maximum != null ||
+    hasParticipantCountParams ||
     instanceRunRatingKeys.some((key) => {
       const value = params.get(key);
       return value !== null && value.trim() !== '' && value !== '0';
@@ -290,6 +305,7 @@ export const getInstanceRunsFilters = (search: URLSearchParams) => ({
   ...getInstanceFilters(search),
   ...getStartDateFilters(search),
   ...getCompletedEncountersFilters(search),
+  ...getInstanceRunParticipantCountFilters(search),
   ...getMinItemRatingFilters(search),
   ...getAvgItemRatingFilters(search),
   ...getMaxItemRatingFilters(search),
@@ -360,6 +376,7 @@ export const InstanceRunsFilters = ({
   const through = range.through;
   const invalidCustomRange =
     period === 'custom' && (!from || !through || from > through);
+  const invalidParticipantCountRange = hasInvalidParticipantCountRange(draft);
 
   return (
     <div className="card mb-5">
@@ -497,6 +514,54 @@ export const InstanceRunsFilters = ({
                 />
               </div>
             </div>
+            <div className="columns is-mobile is-variable is-1">
+              <div className="column">
+                <label
+                  className="label"
+                  htmlFor="instance-run-participants-min"
+                >
+                  {t('pages:instanceRuns.minimumParticipants')}
+                </label>
+                <input
+                  id="instance-run-participants-min"
+                  className="input"
+                  type="number"
+                  min={1}
+                  step={1}
+                  value={draft.get('participantsMin') ?? ''}
+                  onChange={(event) =>
+                    updateDraft('participantsMin', event.currentTarget.value)
+                  }
+                />
+              </div>
+              <div className="column">
+                <label
+                  className="label"
+                  htmlFor="instance-run-participants-max"
+                >
+                  {t('pages:instanceRuns.maximumParticipants')}
+                </label>
+                <input
+                  id="instance-run-participants-max"
+                  className="input"
+                  type="number"
+                  min={1}
+                  step={1}
+                  value={draft.get('participantsMax') ?? ''}
+                  onChange={(event) =>
+                    updateDraft('participantsMax', event.currentTarget.value)
+                  }
+                />
+              </div>
+            </div>
+            <p className="help">
+              {t('pages:instanceRuns.participantsFilterHelp')}
+            </p>
+            {invalidParticipantCountRange && (
+              <p className="help is-danger" role="alert">
+                {t('pages:instanceRuns.participantsRangeInvalid')}
+              </p>
+            )}
           </div>
           <div className="column">
             <h6>Min item rating</h6>
@@ -642,7 +707,7 @@ export const InstanceRunsFilters = ({
           <button
             className="button is-primary"
             type="submit"
-            disabled={invalidCustomRange}
+            disabled={invalidCustomRange || invalidParticipantCountRange}
           >
             {t('pages:instanceRuns.applyFilters')}
           </button>

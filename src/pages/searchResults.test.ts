@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { print } from 'graphql';
-import { SEARCH } from '@/pages/Search';
+import { SEARCH, SEARCH_PLAYERS } from '@/pages/Search';
 import {
   type SearchResult,
   getSearchResultIcon,
@@ -72,5 +72,25 @@ describe('new searchable result categories', () => {
     const query = print(SEARCH);
     expect(query).not.toMatch(/nodes\s*\{\s*__typename\s+id\b/);
     expect(query).not.toMatch(/\.\.\. on LiveEvent\s*\{\s*id\b/);
+  });
+});
+
+describe('search scope queries', () => {
+  it('keeps unified search available across all content types', () => {
+    const query = print(SEARCH);
+    expect(query).toContain('search(');
+    expect(query).toContain('... on Character');
+    expect(query).toContain('... on WarJournalEntry');
+    expect(query).toContain('... on LandmarkMapPoint');
+    expect(query).toContain('... on WarcampMapPoint');
+    expect(query).not.toContain('where:');
+  });
+
+  it('limits Players search to character names and character records', () => {
+    const query = print(SEARCH_PLAYERS);
+    expect(query).toContain('characters(');
+    expect(query).toContain('where: { name: { contains: $query } }');
+    expect(query).not.toContain('search(');
+    expect(query).not.toContain('... on ');
   });
 });

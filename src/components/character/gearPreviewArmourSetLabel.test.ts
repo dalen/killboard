@@ -1,50 +1,38 @@
 import { describe, expect, it } from 'vitest';
+import armourIndex from '../../../public/gear-preview/old-world-armour-index.v1.json';
 import { armourSetDisplayLabel } from './gearPreviewArmourSetLabel';
 
-describe('armourSetDisplayLabel', () => {
+describe('armour set display names across all careers', () => {
+  it('normalizes every shared original-client set name consistently', () => {
+    const names = [
+      ...new Set(
+        Object.values(armourIndex.careers).flatMap((career) =>
+          career.sets.map((set) => set.name),
+        ),
+      ),
+    ];
+
+    expect(Object.keys(armourIndex.careers)).toHaveLength(24);
+    expect(names).toHaveLength(38);
+    expect(
+      new Set(names.map((name) => armourSetDisplayLabel([name]))).size,
+    ).toBe(38);
+    expect(armourSetDisplayLabel(["Decimator's"])).toBe('Decimator');
+    expect(armourSetDisplayLabel(['Braggart'])).toBe('Braggart');
+  });
+
   it.each([
-    ["Decimator's", 'Braggart / Decimator'],
-    ['Set of Carnage', 'Carnage'],
-    ['Challenger', 'Challenger'],
-    ["Tracker's", 'Tracker'],
-    ["Devastator's", 'Devastator / Duelist'],
-    ["Stalker's", 'Stalker'],
-    ['Dominator', 'Conqueror / Dominator'],
-    ['Redeye', 'Redeye'],
-    ['Bloodlord', 'Bloodlord'],
-    ['Onslaught', 'Onslaught'],
-    ['Oppressor', 'Vanquisher / Oppressor'],
-    ["Sentinel's", 'Sentinel'],
-    ["Invader's", 'Invader'],
-    ['Darkpromise', 'Darkpromise'],
-    ['Victorious', 'Triumphant / Victorious'],
-    ["Warlord's", 'Warlord'],
-  ])('displays %s as %s', (sourceName, label) => {
-    expect(armourSetDisplayLabel([sourceName])).toBe(label);
-  });
-
-  it('coalesces labels when visually identical sets have multiple source names', () => {
-    expect(
-      armourSetDisplayLabel(['Devastator’s', 'Duelist / Devastator']),
-    ).toBe('Devastator / Duelist');
-  });
-
-  it('coalesces the source guardian-kit names into the requested family labels', () => {
-    expect(
-      armourSetDisplayLabel([
-        "Braggart's Guardian Kit",
-        'Braggart',
-        "Decimator's",
-      ]),
-    ).toBe('Braggart / Decimator');
-    expect(
-      armourSetDisplayLabel(['Guardian’s Kit of Carnage', 'Set of Carnage']),
-    ).toBe('Carnage');
-  });
-
-  it('keeps the existing display labels for other armour families', () => {
-    expect(armourSetDisplayLabel(['Set of the Savior', 'Keeper'])).toBe(
-      'Savior / Keeper',
-    );
+    ["Annihilator High Mage's Robes", 'Annihilator'],
+    ["Warlord's Guardian Kit", 'Warlord'],
+    ["Guardian's Kit of the Beastlord", 'Beastlord'],
+    ["High Mage's Robes of Carnage", 'Carnage'],
+    ["Braggart's Guardian Kit", 'Braggart'],
+    ["Decimator Guardian's Kit", 'Decimator'],
+    ['Set of the Savior', 'Savior'],
+    ["King's Ransom War Kit", 'Sovereign'],
+    ['War Kit of the Beastlord', 'Beastlord'],
+    ['Devastator Battle Kit', 'Devastator'],
+  ])('normalizes the API alias %s to %s', (sourceName, expected) => {
+    expect(armourSetDisplayLabel([sourceName])).toBe(expected);
   });
 });

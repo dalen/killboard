@@ -20,7 +20,7 @@ const groupKinds: [RegExp, string][] = [
   [/_ears?_/, 'Ears'],
   [/_tusks?_/, 'Tusks'],
   [/_earrings?_/, 'Earrings'],
-  [/_(?:jewelry|jewellery)_/, 'Jewellery'],
+  [/_(?:jewelry|jewellery)_/, 'Jewelry'],
   [/_(?:paint|warpaint|tattoo)_/, 'Paint'],
   [/_horns?_/, 'Horns'],
   [/_eyes?_/, 'Eyes'],
@@ -141,11 +141,6 @@ export type TraitLook = {
   body: FigureBody;
   /** All visible equipment state requests, ordered so the last nonzero nibble wins. */
   variantRequests?: number[];
-  /** Restored per-atlas material tint for skin-only player base textures. */
-  skinPaletteTints?: Record<
-    string,
-    readonly [number, number, number] | undefined
-  >;
   /** Selected source parts that contribute atlas decals but have no published GLB on any body. */
   decalOnlyParts?: string[];
 };

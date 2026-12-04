@@ -105,19 +105,22 @@ withGearPreviewBrowser(async (browser) => {
       .filter((option) => option.value),
   );
   const pairChoice = choices.find(
-    (option) => /^1h ·/.test(option.label) && !option.value.endsWith(':none'),
+    (option) =>
+      /^One-handed ·/.test(option.label) && !option.value.endsWith(':none'),
   );
   const charmChoice = choices.find(
     (option) =>
-      /^1h ·/.test(option.label) &&
+      /^One-handed ·/.test(option.label) &&
       /charm/i.test(option.label) &&
       !option.value.endsWith(':none'),
   );
   const twoHandChoice = choices.find(
-    (option) => /^2h ·/.test(option.label) && option.value.endsWith(':none'),
+    (option) =>
+      /^Two-handed ·/.test(option.label) && option.value.endsWith(':none'),
   );
   const invalidTwoHandPair = choices.filter(
-    (option) => /^2h ·/.test(option.label) && !option.value.endsWith(':none'),
+    (option) =>
+      /^Two-handed ·/.test(option.label) && !option.value.endsWith(':none'),
   );
   if (!pairChoice || !twoHandChoice || invalidTwoHandPair.length)
     throw new Error(
@@ -297,15 +300,17 @@ withGearPreviewBrowser(async (browser) => {
     );
   const chosenPairChoice = chosenOptions.find(
     (option) =>
-      /^1h ·/.test(option.label) &&
+      /^One-handed ·/.test(option.label) &&
       !/broken pipe/i.test(option.label) &&
       !option.value.endsWith(':none'),
   );
   const chosenTwoHandChoice = chosenOptions.find(
-    (option) => /^2h ·/.test(option.label) && option.value.endsWith(':none'),
+    (option) =>
+      /^Two-handed ·/.test(option.label) && option.value.endsWith(':none'),
   );
   const chosenInvalidTwoHandPairs = chosenOptions.filter(
-    (option) => /^2h ·/.test(option.label) && !option.value.endsWith(':none'),
+    (option) =>
+      /^Two-handed ·/.test(option.label) && !option.value.endsWith(':none'),
   );
   if (
     !chosenPairChoice ||
@@ -388,12 +393,12 @@ withGearPreviewBrowser(async (browser) => {
     );
   const charmPairChoice = dokOptions.find(
     (option) =>
-      /^1h ·/.test(option.label) &&
+      /^One-handed ·/.test(option.label) &&
       option.value.includes('+charm:') &&
       !option.value.endsWith(':none'),
   );
   const dokTwoHandChoices = dokOptions.filter((option) =>
-    /^2h ·/.test(option.label),
+    /^Two-handed ·/.test(option.label),
   );
   if (!charmPairChoice || dokTwoHandChoices.length) {
     console.log(
@@ -457,13 +462,16 @@ withGearPreviewBrowser(async (browser) => {
         .filter((option) => option.value),
     );
   const slayerPairChoice = slayerOptions.find(
-    (option) => /^1h ·/.test(option.label) && !option.value.endsWith(':none'),
+    (option) =>
+      /^One-handed ·/.test(option.label) && !option.value.endsWith(':none'),
   );
   const slayerTwoHandChoice = slayerOptions.find(
-    (option) => /^2h ·/.test(option.label) && option.value.endsWith(':none'),
+    (option) =>
+      /^Two-handed ·/.test(option.label) && option.value.endsWith(':none'),
   );
   const slayerInvalidTwoHandPairs = slayerOptions.filter(
-    (option) => /^2h ·/.test(option.label) && !option.value.endsWith(':none'),
+    (option) =>
+      /^Two-handed ·/.test(option.label) && !option.value.endsWith(':none'),
   );
   if (
     !slayerPairChoice ||

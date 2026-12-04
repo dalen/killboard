@@ -28,15 +28,19 @@ import { worldToLatLng } from '@/components/map/coordinates';
 import type { MapSetupBounds } from '@/components/map/coordinates';
 import {
   leafletIcon,
+  leafletIconWithClass,
+  mapIconDetails,
   neutralKeepIcon,
   zoneExitIcon,
 } from '@/components/map/mapIcons';
+import { pinIcon } from '@/components/map/markerIcons';
 import {
   activityJournalLinks,
   chapterJournalLink,
   exitDirection,
   formatRankRange,
   pointKey,
+  publicQuestLayerKey,
   splitObjectiveName,
   warcampJournalLink,
 } from '@/components/zone/zonePoints';
@@ -44,6 +48,7 @@ import type {
   GroupedZonePoints,
   JournalLink,
   KeepPoint,
+  PublicQuestLayerKey,
   ZoneJournalEntry,
   ZoneLayerKey,
   ZoneMapPoint,
@@ -52,6 +57,7 @@ import { Realm } from '@/__generated__/graphql';
 import { QUEST_GIVER_ICON, SERVICE_ICONS } from '@/components/zone/hubServices';
 import type { HubNpc } from '@/components/zone/hubServices';
 import { creatureTitleLabel } from '@/utils';
+import { zoneMapLayerControlName } from '@/components/zone/zoneMapLayerControl';
 
 export type ZoneOverviewMapHandle = {
   /** Pans to a point's marker and pins its tooltip open. */
@@ -71,6 +77,57 @@ const ICON = {
   warcampOrder: 1051,
   warcampDestruction: 1050,
 } as const;
+
+const publicQuestMarkerIcons: Record<PublicQuestLayerKey, L.Icon> = {
+  publicQuestsOrder: leafletIconWithClass(
+    ICON.publicQuest,
+    'zone-map-public-quest--order',
+  ),
+  publicQuestsDestruction: leafletIconWithClass(
+    ICON.publicQuest,
+    'zone-map-public-quest--destruction',
+  ),
+  publicQuestsNeutral: leafletIcon(ICON.publicQuest),
+};
+
+type LayerControlIcon = {
+  url: string;
+  className?: string;
+};
+
+const layerControlIcon = (
+  icon: number | L.Icon,
+  className?: string,
+): LayerControlIcon | null => {
+  const url =
+    typeof icon === 'number' ? mapIconDetails(icon).url : icon.options.iconUrl;
+  return url ? { url, className } : null;
+};
+
+const layerControlIconsFor = <T,>(
+  points: readonly T[],
+  getIcon: (point: T) => number | L.Icon,
+  className?: string,
+): LayerControlIcon[] => {
+  const seen = new Set<string>();
+  const icons: LayerControlIcon[] = [];
+  for (const point of points) {
+    const icon = layerControlIcon(getIcon(point), className);
+    if (icon == null || seen.has(icon.url)) continue;
+    seen.add(icon.url);
+    icons.push(icon);
+    if (icons.length === 2) break;
+  }
+  return icons;
+};
+
+const publicQuestRealmName = (
+  realm: Realm | null | undefined,
+  t: TFunction<readonly ['common', 'pages']>,
+): string => {
+  if (realm === Realm.Neutral) return t('common:realmNeutral');
+  return realmName(realm, t) ?? t('pages:zonePage.unknownRealm');
+};
 
 const JournalLinks = ({
   links,
@@ -152,6 +209,7 @@ export const ZoneOverviewMap = ({
   heatmapShown = false,
   heatmapLabel,
   npcs = [],
+  spawnPoints = [],
   children,
   ref,
 }: {
@@ -168,6 +226,8 @@ export const ZoneOverviewMap = ({
   heatmapLabel?: string;
   /** Service NPCs and quest givers, shown in their own layer. */
   npcs?: readonly HubNpc[];
+  /** Creature spawn markers, shown in a default-enabled map layer. */
+  spawnPoints?: readonly { x: number; y: number }[];
   /** More react-leaflet layers, drawn over the points and outside the layer control. */
   children?: ReactNode;
   ref?: Ref<ZoneOverviewMapHandle>;
@@ -292,9 +352,74 @@ export const ZoneOverviewMap = ({
     );
   };
 
-  const layers: { key: ZoneLayerKey; markers: ReactElement[] }[] = [
+  const spawnMarkers = spawnPoints.map((spawn, index) => (
+    <Marker
+      key={`${spawn.x}-${spawn.y}-${index}`}
+      position={worldToLatLng(spawn.x, spawn.y, mapSetup)}
+      icon={pinIcon}
+      interactive={false}
+      zIndexOffset={1000}
+    />
+  ));
+
+  const publicQuestsByLayer: Record<
+    PublicQuestLayerKey,
+    typeof points.publicQuests
+  > = {
+    publicQuestsOrder: [],
+    publicQuestsDestruction: [],
+    publicQuestsNeutral: [],
+  };
+  for (const point of points.publicQuests) {
+    publicQuestsByLayer[publicQuestLayerKey(point.realm)].push(point);
+  }
+
+  const publicQuestLayer = (key: PublicQuestLayerKey): ReactElement[] =>
+    publicQuestsByLayer[key].map((point) =>
+      pointMarker(
+        point,
+        publicQuestMarkerIcons[key],
+        <>
+          <strong>{point.name}</strong>
+          <div>
+            {[
+              publicQuestRealmName(point.realm, t),
+              t(`pages:zonePage.difficulty.${point.difficulty}`),
+              t('pages:zonePage.rankLabel', {
+                range: formatRankRange(point.rankMin, point.rankMax),
+              }),
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </div>
+          <JournalLinks
+            links={activityJournalLinks(
+              journalEntries,
+              'Public Quest',
+              point.name,
+            )}
+          />
+        </>,
+        { zIndexOffset: 100 },
+      ),
+    );
+
+  const layers: {
+    key: ZoneLayerKey;
+    markers: ReactElement[];
+    icons: LayerControlIcon[];
+  }[] = [
+    {
+      key: 'creatureSpawns',
+      markers: spawnMarkers,
+      icons: layerControlIconsFor(spawnPoints, () => pinIcon),
+    },
     {
       key: 'chapters',
+      icons: layerControlIconsFor(
+        points.chapters,
+        (point) => point.mapIcon ?? 1003,
+      ),
       markers: points.chapters.map((point) =>
         pointMarker(
           point,
@@ -328,6 +453,14 @@ export const ZoneOverviewMap = ({
     },
     {
       key: 'warcamps',
+      icons: layerControlIconsFor(
+        points.warcamps,
+        (point) =>
+          point.mapIcon ??
+          (point.realm === Realm.Order
+            ? ICON.warcampOrder
+            : ICON.warcampDestruction),
+      ),
       markers: points.warcamps.map((point) => {
         const link = warcampJournalLink(journalEntries, point);
         return pointMarker(
@@ -346,38 +479,37 @@ export const ZoneOverviewMap = ({
       }),
     },
     {
-      key: 'publicQuests',
-      markers: points.publicQuests.map((point) =>
-        pointMarker(
-          point,
-          ICON.publicQuest,
-          <>
-            <strong>{point.name}</strong>
-            <div>
-              {[
-                realmName(point.realm, t),
-                t(`pages:zonePage.difficulty.${point.difficulty}`),
-                t('pages:zonePage.rankLabel', {
-                  range: formatRankRange(point.rankMin, point.rankMax),
-                }),
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-            </div>
-            <JournalLinks
-              links={activityJournalLinks(
-                journalEntries,
-                'Public Quest',
-                point.name,
-              )}
-            />
-          </>,
-          { zIndexOffset: 100 },
-        ),
+      key: 'publicQuestsOrder',
+      icons: layerControlIconsFor(
+        publicQuestsByLayer.publicQuestsOrder,
+        () => ICON.publicQuest,
+        'zone-map-layer-control-icon--order',
       ),
+      markers: publicQuestLayer('publicQuestsOrder'),
+    },
+    {
+      key: 'publicQuestsDestruction',
+      icons: layerControlIconsFor(
+        publicQuestsByLayer.publicQuestsDestruction,
+        () => ICON.publicQuest,
+        'zone-map-layer-control-icon--destruction',
+      ),
+      markers: publicQuestLayer('publicQuestsDestruction'),
+    },
+    {
+      key: 'publicQuestsNeutral',
+      icons: layerControlIconsFor(
+        publicQuestsByLayer.publicQuestsNeutral,
+        () => ICON.publicQuest,
+      ),
+      markers: publicQuestLayer('publicQuestsNeutral'),
     },
     {
       key: 'objectives',
+      icons: layerControlIconsFor(
+        points.objectives,
+        (point) => point.mapIcon ?? ICON.objective,
+      ),
       markers: points.objectives.map((point) => {
         const { name } = splitObjectiveName(point);
         return pointMarker(
@@ -395,6 +527,7 @@ export const ZoneOverviewMap = ({
     },
     {
       key: 'keeps',
+      icons: layerControlIconsFor(points.keeps, keepIcon),
       markers: points.keeps.map((point) =>
         pointMarker(
           point,
@@ -416,6 +549,10 @@ export const ZoneOverviewMap = ({
     },
     {
       key: 'landmarks',
+      icons: layerControlIconsFor(
+        points.landmarks,
+        (point) => point.mapIcon ?? 0,
+      ),
       markers: points.landmarks.map((point) =>
         pointMarker(
           point,
@@ -429,6 +566,11 @@ export const ZoneOverviewMap = ({
     },
     {
       key: 'services',
+      icons: layerControlIconsFor(npcs, (npc) =>
+        npc.questGiver
+          ? QUEST_GIVER_ICON
+          : ((npc.title != null ? SERVICE_ICONS[npc.title] : undefined) ?? 19),
+      ),
       markers: npcs.map((npc) =>
         pointMarker(
           npc,
@@ -456,6 +598,9 @@ export const ZoneOverviewMap = ({
     },
     {
       key: 'zoneExits',
+      icons: layerControlIconsFor(points.zoneExits, (point) =>
+        zoneExitIcon(exitDirection(point.position), false),
+      ),
       // A click goes to the zone, as in the game's world map.
       markers: points.zoneExits.map((point) => {
         const direction = exitDirection(point.position);
@@ -493,7 +638,10 @@ export const ZoneOverviewMap = ({
           .map((layer) => (
             <LayersControl.Overlay
               key={layer.key}
-              name={t(`pages:zonePage.layers.${layer.key}`)}
+              name={zoneMapLayerControlName(
+                t(`pages:zonePage.layers.${layer.key}`),
+                layer.icons,
+              )}
               checked
             >
               <LayerGroup>{layer.markers}</LayerGroup>

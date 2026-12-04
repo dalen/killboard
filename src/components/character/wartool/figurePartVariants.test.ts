@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { EquipSlot } from '@/__generated__/graphql';
+import { appearanceSlotByEquipSlot } from './npcAssets';
 import {
   figurePartAllowsVariants,
   resolveFigureVariantMask,
@@ -44,11 +46,18 @@ describe('FigurePart variant masks', () => {
     }
   });
 
-  it('applies original client underwear selection for worn armor slots', () => {
+  it('uses Body, Shirt and Pants for underwear variants', () => {
     expect(resolveUnderwearVariantRequest([])).toBe(0);
     expect(resolveUnderwearVariantRequest([20])).toBe(0x80);
     expect(resolveUnderwearVariantRequest([25])).toBe(0x20);
     expect(resolveUnderwearVariantRequest([26])).toBe(0x40);
     expect(resolveUnderwearVariantRequest([25, 26])).toBe(0x80);
+  });
+
+  it('keeps the default underwear variant when only Boots and Back are visible', () => {
+    const slots = [EquipSlot.Boots, EquipSlot.Back].map(
+      (slot) => appearanceSlotByEquipSlot[slot]!,
+    );
+    expect(resolveUnderwearVariantRequest(slots)).toBe(0);
   });
 });

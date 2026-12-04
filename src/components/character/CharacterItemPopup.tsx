@@ -12,6 +12,7 @@ import type { ReactElement, Ref } from 'react';
 import type { ItemListEntryFragment } from '@/__generated__/graphql';
 import { GoldPrice } from '@/components/GoldPrice';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
+import type { ArmoryTooltipDyeDetail } from '@/components/character/characterArmoryTooltip';
 
 type ItemVendorCost = {
   price: number;
@@ -50,6 +51,8 @@ export const CharacterItemPopup = ({
   itemsEquipped,
   appliedDyeNames = [],
   alternateAppearance,
+  dyeDetails = [],
+  showEquippedItemLabel = false,
   appearanceOnly = false,
   popupClassName = 'popup',
   popupRef,
@@ -62,7 +65,9 @@ export const CharacterItemPopup = ({
   talismans: TalismanFragment[];
   itemsEquipped: EquippedCharacterItemFragment[];
   appliedDyeNames?: string[];
-  alternateAppearance?: { name: string } | null;
+  alternateAppearance?: Pick<ItemListEntryFragment, 'name' | 'iconUrl'> | null;
+  dyeDetails?: ArmoryTooltipDyeDetail[];
+  showEquippedItemLabel?: boolean;
   appearanceOnly?: boolean;
   popupClassName?: string;
   popupRef?: Ref<HTMLDivElement>;
@@ -153,6 +158,11 @@ export const CharacterItemPopup = ({
             />
           </figure>
           <div className="ml-2 is-size-6">
+            {showEquippedItemLabel && (
+              <div className="character-armory-tooltip-equipped-label">
+                {t('pages:characterPage.armoryTooltip.equippedItem')}
+              </div>
+            )}
             <div className={itemNameClass(item)}>{item.name}</div>
           </div>
         </div>
@@ -216,6 +226,28 @@ export const CharacterItemPopup = ({
       {appliedDyeNames.length > 0 && (
         <div className="gear-preview__tooltip-dyes">
           The item has been dyed {appliedDyeNames.join(' and ')}
+        </div>
+      )}
+      {dyeDetails.length > 0 && (
+        <div className="character-armory-tooltip-dyes">
+          {dyeDetails.map(({ channel, dye }) => (
+            <div
+              className="character-armory-tooltip-dye"
+              key={channel}
+              title={dye.name}
+            >
+              <span
+                className="character-armory-tooltip-dye-swatch"
+                style={{ backgroundColor: dye.diffuse.hex }}
+                role="img"
+                aria-label={dye.name}
+              />
+              <span>
+                {t(`pages:characterPage.armoryTooltip.${channel}Dye`)}:{' '}
+                {dye.name}
+              </span>
+            </div>
+          ))}
         </div>
       )}
       {item.armor > 0 && item.type !== ItemType.Shield && (
@@ -305,9 +337,24 @@ export const CharacterItemPopup = ({
         </div>
       )}
       {alternateAppearance && (
-        <div className="gear-preview__tooltip-appearance-applied">
-          <div>Alternate appearance applied</div>
-          <div>{alternateAppearance.name}</div>
+        <div
+          className={clsx('gear-preview__tooltip-appearance-applied', {
+            'character-armory-tooltip-appearance': showEquippedItemLabel,
+          })}
+        >
+          <div>
+            {showEquippedItemLabel
+              ? t('pages:characterPage.armoryTooltip.alternateAppearance')
+              : 'Alternate appearance applied'}
+          </div>
+          {showEquippedItemLabel ? (
+            <div className="character-armory-tooltip-appearance-item">
+              <img src={alternateAppearance.iconUrl} alt="" />
+              <span>{alternateAppearance.name}</span>
+            </div>
+          ) : (
+            <div>{alternateAppearance.name}</div>
+          )}
         </div>
       )}
       {item.itemSet && (

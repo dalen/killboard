@@ -115,7 +115,9 @@ withGearPreviewBrowser(async (browser) => {
       option.value.startsWith('weapon-config:main-SPEAR+') &&
       option.value.endsWith(':none'),
   );
-  const twoHandOptions = options.filter((option) => /^2h ·/.test(option.label));
+  const twoHandOptions = options.filter((option) =>
+    /^Two-handed ·/.test(option.label),
+  );
   if (!bowOption || !spearOption || twoHandOptions.length)
     throw new Error(
       `Squig Herder bow/spear source config is missing or unsupported 2H weapons are exposed (${options.length} options, bow=${Boolean(bowOption)}, spear=${Boolean(spearOption)}, 2H=${twoHandOptions.length})`,

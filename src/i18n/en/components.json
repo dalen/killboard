@@ -40,6 +40,7 @@
     "guildKills": "Kills recorded",
     "guildDeaths": "Deaths recorded",
     "netRecord": "Net record",
+    "previousPeriodComparison": "Compared with the previous {{days}} days: kills {{kills}}, deaths {{deaths}}, net {{net}}.",
     "recordNote": "Counts come from recorded player kills tagged to this guild. They are not a full objective or keep-war score.",
     "recentBattles": "Recent battles",
     "recentBattlesNote": "Battlegrounds where guild members were recorded.",
@@ -164,7 +165,8 @@
     "viewFeud": "View feud"
   },
   "searchBox": {
-    "placeholder": "Search"
+    "placeholder": "Search",
+    "submit": "Search"
   },
   "global": {
     "errorMessage": {

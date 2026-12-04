@@ -10,6 +10,7 @@ import {
   exitDirection,
   groupZonePoints,
   isLiveEventActive,
+  publicQuestLayerKey,
   splitObjectiveName,
 } from '@/components/zone/zonePoints';
 import type {
@@ -61,6 +62,18 @@ describe('worldToLatLng', () => {
       seCornerY: 0,
     });
     expect(Number.isFinite(lat) && Number.isFinite(lng)).toBe(true);
+  });
+});
+
+describe('Public Quest map layers', () => {
+  it.each([
+    [Realm.Order, 'publicQuestsOrder'],
+    [Realm.Destruction, 'publicQuestsDestruction'],
+    [Realm.Neutral, 'publicQuestsNeutral'],
+    [null, 'publicQuestsNeutral'],
+    [undefined, 'publicQuestsNeutral'],
+  ] as const)('groups %s into %s', (realm, expected) => {
+    expect(publicQuestLayerKey(realm)).toBe(expected);
   });
 });
 

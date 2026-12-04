@@ -80,7 +80,7 @@ withGearPreviewBrowser(async (browser) => {
   const mainItemId = (option) => option.value.split(':')[2];
   const dualWield = options.find(
     (option) =>
-      /^1h ·/i.test(option.label) &&
+      /^One-handed ·/i.test(option.label) &&
       option.value.includes('+off-') &&
       !option.value.endsWith(':none'),
   );

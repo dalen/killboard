@@ -69,10 +69,19 @@ for (const line of lines.slice(3)) {
 const unique = new Map(
   rows.map((row) => [`${row.action}\0${row.type}\0${row.target}`, row]),
 );
+// Combat Draw_main/Holster_main events dispatch the same held-slot retrieve/stow
+// operations that misc draw/stow events use for a ranged item.
+for (const row of [
+  { action: 'draw_main', type: 4, target: 1 },
+  { action: 'holster_main', type: 3, target: 1 },
+  { action: 'draw_off', type: 4, target: 2 },
+  { action: 'holster_off', type: 3, target: 2 },
+])
+  unique.set(`${row.action}\0${row.type}\0${row.target}`, row);
 const output = {
   schema: 'emissaryx/gear-preview/held-motion-events/1',
   source:
-    'Authorized original Warhammer client anim_motion_events.csv; misc held-item operations only.',
+    'Authorized original Warhammer client anim_motion_events.csv misc operations and Draw_main/Holster_main combat slot events.',
   rows: [...unique.values()].sort(
     (a, b) =>
       a.action.localeCompare(b.action) ||

@@ -14,9 +14,15 @@ import { EquipSlot, Stat } from '@/__generated__/graphql';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { EQUIPPED_ITEM_FRAGMENT } from '@/components/character/CharacterItem';
 import { CharacterItemPopup } from '@/components/character/CharacterItemPopup';
+import { CharacterArmoryCenterTabs } from '@/components/character/CharacterArmoryCenterTabs';
+import { ArmoryCharacterViewerPanel } from '@/components/character/ArmoryCharacterViewerPanel';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import { itemNameClass } from '@/itemUtils';
 import { aggregateEquipmentStats } from '@/components/item/equipmentStats';
+import {
+  getArmoryTooltipDyeDetails,
+  getArmoryTooltipPosition,
+} from '@/components/character/characterArmoryTooltip';
 import './CharacterArmory.scss';
 
 type EquippedRecord = NonNullable<
@@ -40,6 +46,8 @@ const formatGearStat = (total: { flat: number; percent: number }): string => {
 };
 
 type ArmorySlotDefinition = { slot: EquipSlot; emptyIcon: string };
+type ArmoryCenterView = 'character' | 'gearBonuses';
+
 const EMPTY_SLOT_ICON: Partial<Record<EquipSlot, string>> = {
   [EquipSlot.Event]: 'ge_accessory',
   [EquipSlot.Helm]: 'ge_helm',
@@ -88,7 +96,7 @@ const LEFT_SLOT_GROUPS: { title: string; slots: ArmorySlotDefinition[] }[] = [
 
 const RIGHT_SLOT_GROUPS: { title: string; slots: ArmorySlotDefinition[] }[] = [
   {
-    title: 'jewellery',
+    title: 'Jewelry',
     slots: [
       EquipSlot.Jewellery1,
       EquipSlot.Jewellery2,
@@ -144,6 +152,7 @@ const ArmorySlot = ({
   const iconRef = useRef<HTMLImageElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
   const itemName = entry?.item.name;
+  const dyeDetails = entry ? getArmoryTooltipDyeDetails(entry) : [];
   const slotName = itemName ? `${label}: ${itemName}` : `${label} (empty)`;
   const icon =
     entry?.item.iconUrl ?? `/gear-preview/ui/empty/${definition.emptyIcon}.png`;
@@ -173,34 +182,20 @@ const ArmorySlot = ({
       if (!iconRef.current || !popupRef.current) return;
       const slotRect = iconRef.current.getBoundingClientRect();
       const popupRect = popupRef.current.getBoundingClientRect();
-      const margin = 8;
-      const gap = 8;
-      const width = Math.min(312, window.innerWidth - margin * 2);
-      const rightSpace = window.innerWidth - slotRect.right - gap - margin;
-      const leftSpace = slotRect.left - gap - margin;
-      const preferRight = rightSpace >= width || rightSpace >= leftSpace;
-      const requestedLeft = preferRight
-        ? slotRect.right + gap
-        : slotRect.left - width - gap;
-      const left = Math.max(
-        margin,
-        Math.min(requestedLeft, window.innerWidth - width - margin),
+      setPopupPosition(
+        getArmoryTooltipPosition(slotRect, popupRect, {
+          width: window.innerWidth,
+          height: window.innerHeight,
+        }),
       );
-      const maxHeight = Math.min(
-        window.innerHeight * 0.68,
-        window.innerHeight - margin * 2,
-      );
-      const visibleHeight = Math.min(popupRect.height, maxHeight);
-      const top = Math.max(
-        margin,
-        Math.min(slotRect.top, window.innerHeight - visibleHeight - margin),
-      );
-      setPopupPosition({ left, top, width, maxHeight });
     };
     updatePosition();
+    const resizeObserver = new ResizeObserver(updatePosition);
+    resizeObserver.observe(popupRef.current);
     window.addEventListener('resize', updatePosition);
     window.addEventListener('scroll', updatePosition, true);
     return () => {
+      resizeObserver.disconnect();
       window.removeEventListener('resize', updatePosition);
       window.removeEventListener('scroll', updatePosition, true);
     };
@@ -258,6 +253,9 @@ const ArmorySlot = ({
           item={entry.item}
           talismans={entry.talismans}
           itemsEquipped={items}
+          alternateAppearance={entry.alternateAppearance}
+          dyeDetails={dyeDetails}
+          showEquippedItemLabel
           popupClassName="popup character-armory-slot-popup"
           popupRef={popupRef}
           popupPosition={popupPosition}
@@ -272,8 +270,98 @@ const ArmorySlot = ({
 const CHARACTER_ARMORY = gql`
   query GetCharacterArmory($id: ID!) {
     character(id: $id) {
+      id
+      name
+      career
+      race
+      gender
+      modelId
+      appearanceTraits
+      showHelm
+      showCloak
+      showCloakHeraldry
       items {
         ...EquippedCharacterItem
+        trophyLocation
+        trophyLocationIndex
+        alternateAppearance {
+          id
+          name
+          iconUrl
+          modelId
+        }
+        primaryDye {
+          id
+          name
+          diffuse {
+            hex
+            red
+            green
+            blue
+            intensity
+          }
+          specular {
+            red
+            green
+            blue
+            intensity
+          }
+        }
+        secondaryDye {
+          id
+          name
+          diffuse {
+            hex
+            red
+            green
+            blue
+            intensity
+          }
+          specular {
+            red
+            green
+            blue
+            intensity
+          }
+        }
+        item {
+          modelId
+          dyeable
+          basePrimaryDye {
+            id
+            name
+            diffuse {
+              hex
+              red
+              green
+              blue
+              intensity
+            }
+            specular {
+              red
+              green
+              blue
+              intensity
+            }
+          }
+          baseSecondaryDye {
+            id
+            name
+            diffuse {
+              hex
+              red
+              green
+              blue
+              intensity
+            }
+            specular {
+              red
+              green
+              blue
+              intensity
+            }
+          }
+        }
       }
     }
   }
@@ -283,6 +371,7 @@ const CHARACTER_ARMORY = gql`
 
 export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
   const { t } = useTranslation(['components', 'pages', 'enums']);
+  const [centerView, setCenterView] = useState<ArmoryCenterView>('character');
   const { loading, error, data } = useQuery<GetCharacterArmoryQuery>(
     CHARACTER_ARMORY,
     {
@@ -319,6 +408,9 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
   );
   const equippedBySlot = new Map(items.map((item) => [item.equipSlot, item]));
 
+  const selectCenterView = (view: ArmoryCenterView): void => {
+    setCenterView(view);
+  };
   return (
     <section className="character-armory-paperdoll">
       <div className="character-armory-paperdoll-main">
@@ -347,54 +439,85 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
         </aside>
 
         <div className="character-armory-center">
-          <WarhammerScrollPane
-            className="character-armory-stats-window"
-            viewportClassName="character-armory-stats-screen"
-            ariaLabel={t('pages:characterPage.equippedGearBonuses')}
-            scrollUpLabel={t('pages:characterPage.scrollUp')}
-            scrollDownLabel={t('pages:characterPage.scrollDown')}
+          <CharacterArmoryCenterTabs
+            selected={centerView}
+            onSelect={selectCenterView}
+          />
+          <div
+            id="character-armory-character-panel"
+            className="character-armory-character-panel"
+            role="tabpanel"
+            aria-labelledby="character-armory-character-tab"
+            hidden={centerView !== 'character'}
           >
-            <h2>{t('pages:characterPage.equippedGearBonuses')}</h2>
-            <p className="character-armory-stats-note">
-              {t('pages:characterPage.gearBonusesNote')}
-            </p>
-            <div className="character-armory-primary-gear-stats">
-              {CORE_STAT_ROWS.map(([left, right]) => (
-                <div
-                  className="character-armory-primary-stat-row"
-                  key={`${left}-${right}`}
-                >
-                  {[left, right].map((stat) => (
-                    <div className="character-armory-gear-stat" key={stat}>
-                      <span>{t(`enums:stat.${stat}`)}</span>
-                      <span>
-                        {formatGearStat(
-                          gearStats.get(stat) ?? { flat: 0, percent: 0 },
-                        ) || '—'}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-            {otherGearStats.length > 0 && (
-              <div className="character-armory-other-gear-stats">
-                <h3>
-                  {t('pages:characterPage.otherGearBonuses', {
-                    count: otherGearStats.length,
-                  })}
-                </h3>
-                <div className="character-armory-gear-stat-list">
-                  {otherGearStats.map(([stat, total]) => (
-                    <div className="character-armory-gear-stat" key={stat}>
-                      <span>{t(`enums:stat.${stat}`)}</span>
-                      <span>{formatGearStat(total)}</span>
-                    </div>
-                  ))}
-                </div>
+            {centerView === 'character' && (
+              <div className="character-armory-character-panel-content">
+                {character && (
+                  <ArmoryCharacterViewerPanel
+                    character={character}
+                    onReturnToBonuses={() => selectCenterView('gearBonuses')}
+                  />
+                )}
               </div>
             )}
-          </WarhammerScrollPane>
+          </div>
+          <div
+            id="character-armory-bonuses-panel"
+            role="tabpanel"
+            aria-labelledby="character-armory-bonuses-tab"
+            hidden={centerView !== 'gearBonuses'}
+          >
+            {centerView === 'gearBonuses' && (
+              <WarhammerScrollPane
+                className="character-armory-stats-window"
+                viewportClassName="character-armory-stats-screen"
+                ariaLabel={t('pages:characterPage.equippedGearBonuses')}
+                scrollUpLabel={t('pages:characterPage.scrollUp')}
+                scrollDownLabel={t('pages:characterPage.scrollDown')}
+              >
+                <h2>{t('pages:characterPage.equippedGearBonuses')}</h2>
+                <p className="character-armory-stats-note">
+                  {t('pages:characterPage.gearBonusesNote')}
+                </p>
+                <div className="character-armory-primary-gear-stats">
+                  {CORE_STAT_ROWS.map(([left, right]) => (
+                    <div
+                      className="character-armory-primary-stat-row"
+                      key={`${left}-${right}`}
+                    >
+                      {[left, right].map((stat) => (
+                        <div className="character-armory-gear-stat" key={stat}>
+                          <span>{t(`enums:stat.${stat}`)}</span>
+                          <span>
+                            {formatGearStat(
+                              gearStats.get(stat) ?? { flat: 0, percent: 0 },
+                            ) || '—'}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                {otherGearStats.length > 0 && (
+                  <div className="character-armory-other-gear-stats">
+                    <h3>
+                      {t('pages:characterPage.otherGearBonuses', {
+                        count: otherGearStats.length,
+                      })}
+                    </h3>
+                    <div className="character-armory-gear-stat-list">
+                      {otherGearStats.map(([stat, total]) => (
+                        <div className="character-armory-gear-stat" key={stat}>
+                          <span>{t(`enums:stat.${stat}`)}</span>
+                          <span>{formatGearStat(total)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </WarhammerScrollPane>
+            )}
+          </div>
         </div>
 
         <aside className="character-armory-side character-armory-side-right">
