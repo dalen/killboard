@@ -4346,8 +4346,17 @@ export const GearPreview = ({ id }: { id: number }) => {
         ...emptySlots,
         ...Object.fromEntries(pieces),
       }));
-      setAppearanceOverrides({});
-      setImportedAppearancesCleared(true);
+      if (replaceSlots.every((slot) => heldSlots.includes(slot))) {
+        setAppearanceOverrides((current) => ({
+          ...current,
+          ...Object.fromEntries(
+            [...replaceSlots, ...pieces.keys()].map((slot) => [slot, null]),
+          ),
+        }));
+      } else {
+        setAppearanceOverrides({});
+        setImportedAppearancesCleared(true);
+      }
       setHidden((current) =>
         current.filter((slot) => !replaceSlots.includes(slot)),
       );
@@ -4360,10 +4369,12 @@ export const GearPreview = ({ id }: { id: number }) => {
     replaceSlots: EquipSlot[],
     kind: 'armor' | 'weapon',
   ) => {
-    const applySequence = ++equipmentSetApplySequence.current;
+    const selectionSequence =
+      kind === 'weapon' ? weaponSelectionSequence : equipmentSetApplySequence;
+    const applySequence = ++selectionSequence.current;
     const careerSequence = careerChangeSequence.current;
     const isCurrent = () =>
-      applySequence === equipmentSetApplySequence.current &&
+      applySequence === selectionSequence.current &&
       careerSequence === careerChangeSequence.current;
     try {
       const expected = [
@@ -4928,6 +4939,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     );
   };
   const clearWeapons = () => {
+    weaponSelectionSequence.current += 1;
     const emptyWeapons = Object.fromEntries(
       heldSlots.map((slot) => [slot, emptyWeaponItem(slot)]),
     );
@@ -6113,6 +6125,8 @@ export const GearPreview = ({ id }: { id: number }) => {
                   className="button is-small"
                   type="button"
                   onClick={() => {
+                    weaponSelectionSequence.current += 1;
+                    equipmentSetApplySequence.current += 1;
                     const empty: Record<string, GearItem> = {};
                     for (const slot of previewSlots)
                       empty[slot] = emptyWeaponItem(slot);
