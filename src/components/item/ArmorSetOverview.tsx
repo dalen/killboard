@@ -103,6 +103,7 @@ const useArmorSetPieces = (career: Career | undefined) => {
     return {
       variables: { ids: pageIds, first: pageIds.length },
       skip: pageIds.length === 0,
+      errorPolicy: 'all' as const,
     };
   };
   const pages = [
@@ -124,22 +125,30 @@ const useArmorSetPieces = (career: Career | undefined) => {
   const extras = useQuery<ArmorSetPiecesQuery>(ARMOR_SET_PIECES, {
     variables: { ids: extraIds, first: extraIds.length },
     skip: extraIds.length === 0,
+    errorPolicy: 'all',
   });
 
   return {
     loading: pagesLoading || extras.loading,
-    error: [...pages, extras].find((query) => query.error)?.error,
+    // Some vendor offers need items the API can't resolve, which fails a
+    // whole request; keep the partial data and only report total failures.
+    error: [...pages, extras].find((query) => query.error && !query.data)
+      ?.error,
     items: [...pageItems, ...(extras.data?.items?.nodes ?? [])],
   };
 };
 
-/** Fixed column widths, so every set table on the page lines up. */
+/**
+ * Fixed column widths, so every set table on the page lines up. With every
+ * column shown (all 11 stats, level and renown) the tables still fit the
+ * widescreen container (about 70rem) without scrolling.
+ */
 const COLUMN_REM = {
-  piece: 12.5,
-  number: 3.1,
-  armor: 3.8,
-  other: 14.5,
-  cost: 7.5,
+  piece: 11,
+  number: 2.7,
+  armor: 3.6,
+  other: 13,
+  cost: 7,
 };
 
 const tableMinWidthRem = (layout: ArmorSetTableLayout): number =>
