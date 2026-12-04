@@ -24,6 +24,8 @@ import {
   usePartTextures,
 } from './figurePartDyes';
 import { withGameMaterials } from './gameMaterial';
+import type { MotionClipMetadata } from './motionClipMetadata';
+import { fetchMotionClipMetadata } from './motionClipMetadata';
 import { selectFigurePartGeometry, warMeshId } from './figurePartGeometry';
 import type {
   FiguresIndex,
@@ -32,12 +34,12 @@ import type {
   WornItem,
 } from './npcAssets';
 import {
+  type HeldMotionBaseline,
+  type HeldMotionOrder,
+  type MiscHeldMotionRow,
+  captureHeldMotionBaseline,
   clipHeldMotionOrders,
   poseHeldMotionItems,
-} from '../gearPreviewHeldMotion';
-import type {
-  HeldMotionOrder,
-  MiscHeldMotionRow,
 } from '../gearPreviewHeldMotion';
 import {
   equipmentUrl,
@@ -53,7 +55,11 @@ import {
   wornRank,
 } from './npcAssets';
 
-type ActiveHeldMotion = { action: AnimationAction; orders: HeldMotionOrder[] };
+type ActiveHeldMotion = {
+  action: AnimationAction;
+  orders: HeldMotionOrder[];
+  baseline: HeldMotionBaseline;
+};
 
 const getImageDimension = (
   image: unknown,
@@ -69,12 +75,16 @@ const getImageDimension = (
 const PlayClip = ({
   mixer,
   clip,
+  body,
   heldMotionRows,
+  clipMetadata,
   activeHeldMotionRef,
 }: {
   mixer: AnimationMixer;
   clip: AnimationClip | undefined;
+  body: Object3D;
   heldMotionRows: MiscHeldMotionRow[];
+  clipMetadata?: MotionClipMetadata;
   activeHeldMotionRef: MutableRefObject<ActiveHeldMotion | null>;
 }) => {
   useEffect(() => {
@@ -83,7 +93,8 @@ const PlayClip = ({
     if (action != null && clip != null) {
       activeHeldMotionRef.current = {
         action,
-        orders: clipHeldMotionOrders(clip, heldMotionRows),
+        orders: clipHeldMotionOrders(clip, heldMotionRows, clipMetadata),
+        baseline: captureHeldMotionBaseline(body),
       };
     }
     return () => {
@@ -94,27 +105,47 @@ const PlayClip = ({
         mixer.uncacheAction(clip);
       }
     };
-  }, [mixer, clip, heldMotionRows, activeHeldMotionRef]);
+  }, [mixer, clip, body, heldMotionRows, clipMetadata, activeHeldMotionRef]);
   return null;
 };
 
 const MotionClip = ({
   mixer,
   motion,
+  body,
   heldMotionRows,
   activeHeldMotionRef,
 }: {
   mixer: AnimationMixer;
   motion: string;
+  body: Object3D;
   heldMotionRows: MiscHeldMotionRow[];
   activeHeldMotionRef: MutableRefObject<ActiveHeldMotion | null>;
 }) => {
   const { animations } = useGLTF(motionUrl(motion));
+  const [metadata, setMetadata] = useState<MotionClipMetadata | null>(null);
+  useEffect(() => {
+    let active = true;
+    setMetadata(null);
+    void fetchMotionClipMetadata(motionUrl(motion))
+      .then((value) => {
+        if (active) setMetadata(value);
+      })
+      .catch(() => {
+        if (active) setMetadata({});
+      });
+    return () => {
+      active = false;
+    };
+  }, [motion]);
+  if (metadata == null) return null;
   return (
     <PlayClip
       mixer={mixer}
       clip={animations[0]}
+      body={body}
       heldMotionRows={heldMotionRows}
+      clipMetadata={metadata}
       activeHeldMotionRef={activeHeldMotionRef}
     />
   );
@@ -923,11 +954,35 @@ const NpcModel = ({
     [scene, figureTextures, painted, playerBaseHost, skins],
   );
   const coverage = useMemo(() => new Coverage(scene), [scene]);
-  useFrame((_, delta) => {
+  useFrame(({ gl }, delta) => {
     mixer.update(delta * speed);
     const active = activeHeldMotionRef.current;
     if (active != null)
-      poseHeldMotionItems(scene, active.orders, active.action.time);
+      poseHeldMotionItems(
+        scene,
+        active.orders,
+        active.action.time,
+        active.baseline,
+      );
+    if (
+      new URLSearchParams(window.location.search).has('gpInspectHeldMotion')
+    ) {
+      const attachments: Array<{
+        slot: number;
+        parent: string | null;
+        visible: boolean;
+      }> = [];
+      scene.traverse((object) => {
+        if (typeof object.userData.heldSlot !== 'number') return;
+        attachments.push({
+          slot: object.userData.heldSlot,
+          parent: object.parent?.name ?? null,
+          visible: object.visible,
+        });
+      });
+      gl.domElement.dataset.heldAttachments = JSON.stringify(attachments);
+      gl.domElement.dataset.heldMotionTime = String(active?.action.time ?? 0);
+    }
   });
 
   return (
@@ -986,6 +1041,7 @@ const NpcModel = ({
         <PlayClip
           mixer={mixer}
           clip={npc.animations[0]}
+          body={scene}
           heldMotionRows={heldMotionRows}
           activeHeldMotionRef={activeHeldMotionRef}
         />
@@ -1000,6 +1056,7 @@ const NpcModel = ({
               <PlayClip
                 mixer={mixer}
                 clip={npc.animations[0]}
+                body={scene}
                 heldMotionRows={heldMotionRows}
                 activeHeldMotionRef={activeHeldMotionRef}
               />
@@ -1008,6 +1065,7 @@ const NpcModel = ({
             <MotionClip
               mixer={mixer}
               motion={motion}
+              body={scene}
               heldMotionRows={heldMotionRows}
               activeHeldMotionRef={activeHeldMotionRef}
             />
