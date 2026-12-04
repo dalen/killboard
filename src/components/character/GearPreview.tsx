@@ -5588,13 +5588,16 @@ export const GearPreview = ({ id }: { id: number }) => {
     );
     return [{ equipSlot, item, talismans: original?.talismans ?? [] }];
   }) as unknown as EquippedCharacterItemFragment[];
-  const renderGearSlot = (equipSlot: EquipSlot, item: GearItem) => {
+  const appearanceForSlot = (equipSlot: EquipSlot, item: GearItem) => {
     const profileItem = profileItemForSlot(equipSlot, item);
-    const appearanceItem = Object.hasOwn(appearanceOverrides, equipSlot)
+    return Object.hasOwn(appearanceOverrides, equipSlot)
       ? (appearanceOverrides[equipSlot] ?? undefined)
       : importedAppearancesCleared
         ? undefined
         : (profileItem?.alternateAppearance ?? undefined);
+  };
+  const renderGearSlot = (equipSlot: EquipSlot, item: GearItem) => {
+    const appearanceItem = appearanceForSlot(equipSlot, item);
     const appearanceMode = paperDollMode === 'appearance';
     const trophySlot = trophySlots.includes(equipSlot);
     const slotAppearanceMode = appearanceMode;
@@ -5759,6 +5762,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   const withItemTooltip = (equipSlot: EquipSlot, control: ReactNode) => {
     const item = slots.find((entry) => entry.equipSlot === equipSlot)?.item;
     if (!item || item.id === '0') return control;
+    const appearance = appearanceForSlot(equipSlot, item);
     const talismans =
       itemsEquipped.find((entry) => entry.equipSlot === equipSlot)?.talismans ??
       [];
@@ -5773,6 +5777,8 @@ export const GearPreview = ({ id }: { id: number }) => {
         content={
           <CharacterItemPopup
             item={item as unknown as ItemListEntryFragment}
+            alternateAppearance={appearance?.id !== item.id ? appearance : null}
+            appliedDyeNames={appliedDyeNamesForSlot(equipSlot, item)}
             talismans={talismans}
             itemsEquipped={itemsEquipped}
             popupClassName="popup gear-preview__item-tooltip"
@@ -6268,7 +6274,16 @@ export const GearPreview = ({ id }: { id: number }) => {
                       <option value="__base__">Use current / set item</option>
                       <option value="0">None</option>
                       {armorPieceOptions.map((item) => (
-                        <option key={item.id} value={item.id}>
+                        <option
+                          key={item.id}
+                          value={item.id}
+                          className={itemNameClass(
+                            item as Pick<
+                              ItemListEntryFragment,
+                              'rarity' | 'itemSet'
+                            >,
+                          )}
+                        >
                           {item.name}
                         </option>
                       ))}
