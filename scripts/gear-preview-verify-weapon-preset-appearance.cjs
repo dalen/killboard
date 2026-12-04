@@ -39,8 +39,14 @@ withGearPreviewBrowser(async (browser) => {
     );
     return pixels.reduce((total, value) => total + value, 0);
   });
-  assert(beforePixels > 0, 'The character canvas must be rendering before selection.');
-  const beforeCapture = path.join(os.tmpdir(), 'weapon-preset-armor-before.png');
+  assert(
+    beforePixels > 0,
+    'The character canvas must be rendering before selection.',
+  );
+  const beforeCapture = path.join(
+    os.tmpdir(),
+    'weapon-preset-armor-before.png',
+  );
   await page.screenshot({ path: beforeCapture, fullPage: true });
   await preset.selectOption({ index: 1 });
   await page.waitForFunction(() =>
