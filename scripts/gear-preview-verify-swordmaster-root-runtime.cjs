@@ -161,7 +161,8 @@ withGearPreviewBrowser(async (browser) => {
       option.value.endsWith(':none'),
   );
   const invalidTwoHandPairs = options.filter(
-    (option) => /^2h ·/.test(option.label) && !option.value.endsWith(':none'),
+    (option) =>
+      /^Two-handed ·/.test(option.label) && !option.value.endsWith(':none'),
   );
   const pairItemRows = shieldPair
     ? [

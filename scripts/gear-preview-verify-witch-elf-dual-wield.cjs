@@ -82,12 +82,13 @@ withGearPreviewBrowser(async (browser) => {
   );
   const dualWield = options.find(
     (option) =>
-      /^1h ·/i.test(option.label) &&
+      /^One-handed ·/i.test(option.label) &&
       option.value.includes('+off-DAGGER:') &&
       !option.value.endsWith(':none'),
   );
   const invalidTwoHandPairs = options.filter(
-    (option) => /^2h ·/i.test(option.label) && !option.value.endsWith(':none'),
+    (option) =>
+      /^Two-handed ·/i.test(option.label) && !option.value.endsWith(':none'),
   );
   if (!dualWield || invalidTwoHandPairs.length)
     throw new Error(

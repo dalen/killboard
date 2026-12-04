@@ -80,7 +80,7 @@ withGearPreviewBrowser(async (browser) => {
       !document.querySelector('#gear-weapon-set-choice').disabled &&
       [...document.querySelector('#gear-weapon-set-choice').options].some(
         (option) =>
-          /^1h ·/.test(option.textContent ?? '') &&
+          /^One-handed ·/.test(option.textContent ?? '') &&
           !option.value.endsWith(':none'),
       ),
     undefined,
@@ -92,7 +92,7 @@ withGearPreviewBrowser(async (browser) => {
       (options) =>
         options.find(
           (option) =>
-            /^1h ·/.test(option.textContent ?? '') &&
+            /^One-handed ·/.test(option.textContent ?? '') &&
             !option.value.endsWith(':none'),
         )?.value,
     );
@@ -197,7 +197,7 @@ withGearPreviewBrowser(async (browser) => {
       (options) =>
         options.find(
           (option) =>
-            /^2h ·/.test(option.textContent ?? '') &&
+            /^Two-handed ·/.test(option.textContent ?? '') &&
             option.value.endsWith(':none'),
         )?.value,
     );

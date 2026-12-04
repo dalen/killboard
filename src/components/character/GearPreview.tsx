@@ -34,6 +34,8 @@ import { itemFigureClass, itemNameClass } from '@/itemUtils';
 import { resolveWeaponPose, weaponIsStowed } from './gearPreviewWeaponPose';
 import { findSameLookMatch } from './gearPreviewSameLook';
 import { armourSetDisplayLabel } from './gearPreviewArmourSetLabel';
+import { dedupeSetsByMembership } from './gearPreviewSetMembership';
+import { weaponSetDisplayLabel } from './gearPreviewWeaponSetLabel';
 import type { SameLookGroup, SameLookMatch } from './gearPreviewSameLook';
 import {
   type MiscHeldMotionRow,
@@ -692,6 +694,7 @@ type CompatibleGearSet = {
   items: Array<{ item: GearItem; slot: EquipSlot }>;
   aliases?: string[];
   labels?: string[];
+  membershipIds?: string[];
   displayName?: string;
 };
 type GearProgressionTier = 'low' | 'mid' | 'top';
@@ -3882,7 +3885,6 @@ export const GearPreview = ({ id }: { id: number }) => {
       const labels = [entry.name, ...sourceNames].filter(
         (name, index, all) => all.indexOf(name) === index,
       );
-      const displayName = armourSetDisplayLabel(labels);
       const set = sets.get(entry.id) ?? {
         id: entry.id,
         name: entry.name,
@@ -3890,7 +3892,10 @@ export const GearPreview = ({ id }: { id: number }) => {
         items: [],
         aliases: [entry.id],
         labels,
-        displayName,
+        displayName: armourSetDisplayLabel([entry.name]),
+        membershipIds: [
+          ...new Set(entry.items.map((member) => member.id)),
+        ].sort(),
       };
       for (const member of entry.items) {
         const item = byId.get(member.id);
@@ -3932,43 +3937,13 @@ export const GearPreview = ({ id }: { id: number }) => {
           a.level - b.level ||
           a.name.localeCompare(b.name),
       );
-    const visualSets = new Map<string, CompatibleGearSet>();
-    for (const set of ordered) {
-      const signature = set.items
-        .map(({ item, slot }) =>
-          item.modelId == null ? null : `${slot}:${item.modelId}`,
-        )
-        .sort((left, right) => (left ?? '').localeCompare(right ?? ''));
-      if (signature.some((part) => part == null)) {
-        const labels = set.labels?.length ? set.labels : [set.name];
-        visualSets.set(`set:${set.id}`, {
-          ...set,
-          aliases: [set.id],
-          labels,
-          displayName: armourSetDisplayLabel(labels),
-        });
-        continue;
-      }
-      const key = signature.join('|');
-      const existing = visualSets.get(key);
-      if (!existing) {
-        const labels = set.labels?.length ? set.labels : [set.name];
-        visualSets.set(key, {
-          ...set,
-          aliases: [set.id],
-          labels,
-          displayName: armourSetDisplayLabel(labels),
-        });
-        continue;
-      }
-      existing.aliases?.push(set.id);
-      for (const label of set.labels?.length ? set.labels : [set.name])
-        if (!existing.labels?.includes(label)) existing.labels?.push(label);
-      existing.displayName = armourSetDisplayLabel(
-        existing.labels?.length ? existing.labels : [existing.name],
-      );
-    }
-    return [...visualSets.values()];
+    return dedupeSetsByMembership(
+      ordered.map((set) => ({
+        ...set,
+        aliases: [set.id],
+        displayName: armourSetDisplayLabel([set.name]),
+      })),
+    );
   };
   const weaponOptionsFromCatalog = (
     rows: GearSetCatalogItem[],
@@ -4018,14 +3993,14 @@ export const GearPreview = ({ id }: { id: number }) => {
         { item: main as GearItem, slot: mainSlot },
       ];
       if (off) slots.push({ item: off as GearItem, slot: EquipSlot.OffHand });
-      const prefix = spec.ranged
-        ? 'Ranged'
+      const kind = spec.ranged
+        ? 'ranged'
         : spec.main.twoHanded
-          ? '2h'
+          ? 'two-handed'
           : spec.off
-            ? '1h'
-            : 'Melee';
-      const name = `${prefix} · ${main.name}${off ? ` + ${off.name}` : ''}`;
+            ? 'one-handed'
+            : 'melee';
+      const name = weaponSetDisplayLabel(kind, main.name, off?.name);
       options.push({
         id: `weapon-config:${spec.key}:${main.id}:${off?.id ?? 'none'}`,
         name,
@@ -4119,6 +4094,18 @@ export const GearPreview = ({ id }: { id: number }) => {
     armorCatalogCareer === previewCareer
       ? catalogOptions(armorCatalogItems, armorSlots)
       : [];
+  const orderGearSetOptions = (sets: CompatibleGearSet[]) =>
+    [...sets].sort(
+      (a, b) =>
+        GEAR_PROGRESSION_TIERS.findIndex(
+          (tier) => tier.key === gearProgressionTier(a),
+        ) -
+          GEAR_PROGRESSION_TIERS.findIndex(
+            (tier) => tier.key === gearProgressionTier(b),
+          ) ||
+        gearProgressionLevel(a) - gearProgressionLevel(b) ||
+        (a.displayName ?? a.name).localeCompare(b.displayName ?? b.name),
+    );
   const cachedWeaponConfiguration = weaponConfigurationCache.current;
   const catalogWeaponOptions =
     weaponCatalogCareer !== previewCareer
@@ -4160,6 +4147,8 @@ export const GearPreview = ({ id }: { id: number }) => {
           ),
         ]
       : catalogWeaponOptions;
+  const orderedArmorSetOptions = orderGearSetOptions(armorSetOptions);
+  const orderedWeaponSetOptions = orderGearSetOptions(weaponSetOptions);
   const groupGearSetOptions = (sets: CompatibleGearSet[]) =>
     GEAR_PROGRESSION_TIERS.map((tier) => ({
       ...tier,
@@ -4168,11 +4157,11 @@ export const GearPreview = ({ id }: { id: number }) => {
         .sort(
           (a, b) =>
             gearProgressionLevel(a) - gearProgressionLevel(b) ||
-            a.name.localeCompare(b.name),
+            (a.displayName ?? a.name).localeCompare(b.displayName ?? b.name),
         ),
     })).filter((tier) => tier.sets.length > 0);
-  const armorSetGroups = groupGearSetOptions(armorSetOptions);
-  const weaponSetGroups = groupGearSetOptions(weaponSetOptions);
+  const armorSetGroups = groupGearSetOptions(orderedArmorSetOptions);
+  const weaponSetGroups = groupGearSetOptions(orderedWeaponSetOptions);
   const preloadAppearanceParts = (parts: readonly string[]) => {
     if (!lookBody || !figures) return Promise.resolve();
     const urls = [
@@ -4368,24 +4357,6 @@ export const GearPreview = ({ id }: { id: number }) => {
           `Could not load ${set.name}; current equipment was kept. Try again.`,
         );
     }
-  };
-  const cycleCatalogSet = (
-    sets: CompatibleGearSet[],
-    selectedId: string,
-    direction: -1 | 1,
-    select: (set: CompatibleGearSet) => void,
-  ) => {
-    if (!sets.length) return;
-    const currentIndex = sets.findIndex(
-      (set) => set.id === selectedId || set.aliases?.includes(selectedId),
-    );
-    const nextIndex =
-      currentIndex === -1
-        ? direction > 0
-          ? 0
-          : sets.length - 1
-        : (currentIndex + direction + sets.length) % sets.length;
-    select(sets[nextIndex]);
   };
   const selectArmorSet = (set: CompatibleGearSet) => {
     void applyCatalogSet(set, armorSlots, 'armor');
@@ -5735,52 +5706,6 @@ export const GearPreview = ({ id }: { id: number }) => {
                       </optgroup>
                     ))}
                   </select>
-                  <div className="gear-preview__set-cycle-buttons">
-                    <button
-                      type="button"
-                      className="button is-small"
-                      id="gear-armor-set-previous"
-                      aria-label="Previous armour set"
-                      title="Previous armour set"
-                      disabled={
-                        armorCatalogState !== 'ready' || !armorSetOptions.length
-                      }
-                      onClick={() =>
-                        cycleCatalogSet(
-                          armorSetOptions,
-                          document.querySelector<HTMLSelectElement>(
-                            '#gear-armor-set-choice',
-                          )?.value ?? selectedArmorSet,
-                          -1,
-                          selectArmorSet,
-                        )
-                      }
-                    >
-                      ‹
-                    </button>
-                    <button
-                      type="button"
-                      className="button is-small"
-                      id="gear-armor-set-next"
-                      aria-label="Next armour set"
-                      title="Next armour set"
-                      disabled={
-                        armorCatalogState !== 'ready' || !armorSetOptions.length
-                      }
-                      onClick={() =>
-                        cycleCatalogSet(
-                          armorSetOptions,
-                          document.querySelector<HTMLSelectElement>(
-                            '#gear-armor-set-choice',
-                          )?.value ?? selectedArmorSet,
-                          1,
-                          selectArmorSet,
-                        )
-                      }
-                    >
-                      ›
-                    </button>
-                  </div>
                 </div>
                 {armorCatalogState === 'error' && (
                   <button
@@ -5842,56 +5767,6 @@ export const GearPreview = ({ id }: { id: number }) => {
                       </optgroup>
                     ))}
                   </select>
-                  <div className="gear-preview__set-cycle-buttons">
-                    <button
-                      type="button"
-                      className="button is-small"
-                      id="gear-weapon-set-previous"
-                      aria-label="Previous weapon set"
-                      title="Previous weapon set"
-                      disabled={
-                        weaponCatalogState !== 'ready' ||
-                        !heldItemMetadata ||
-                        !weaponSetOptions.length
-                      }
-                      onClick={() =>
-                        cycleCatalogSet(
-                          weaponSetOptions,
-                          document.querySelector<HTMLSelectElement>(
-                            '#gear-weapon-set-choice',
-                          )?.value ?? selectedWeaponSet,
-                          -1,
-                          selectWeaponSet,
-                        )
-                      }
-                    >
-                      ‹
-                    </button>
-                    <button
-                      type="button"
-                      className="button is-small"
-                      id="gear-weapon-set-next"
-                      aria-label="Next weapon set"
-                      title="Next weapon set"
-                      disabled={
-                        weaponCatalogState !== 'ready' ||
-                        !heldItemMetadata ||
-                        !weaponSetOptions.length
-                      }
-                      onClick={() =>
-                        cycleCatalogSet(
-                          weaponSetOptions,
-                          document.querySelector<HTMLSelectElement>(
-                            '#gear-weapon-set-choice',
-                          )?.value ?? selectedWeaponSet,
-                          1,
-                          selectWeaponSet,
-                        )
-                      }
-                    >
-                      ›
-                    </button>
-                  </div>
                 </div>
                 {weaponCatalogState === 'error' && (
                   <button

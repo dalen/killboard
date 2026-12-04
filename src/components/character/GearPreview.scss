@@ -241,34 +241,8 @@
 }
 .gear-preview__set-cycle-control {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.25rem;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-}
-.gear-preview__set-cycle-buttons {
-  display: flex;
-  gap: 0.15rem;
-}
-.gear-preview__set-cycle-buttons .button {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  padding: 0;
-  border: 1px solid #675238;
-  border-radius: 2px;
-  color: #e4c47e;
-  background: linear-gradient(#373027, #1d1a16);
-  cursor: pointer;
-  font:
-    1.15rem/1 Georgia,
-    'Times New Roman',
-    serif;
-}
-.gear-preview__set-cycle-buttons .button:disabled {
-  cursor: not-allowed;
-  opacity: 0.48;
 }
 .gear-preview__dresser-fields .gear-preview__set-search button {
   height: 2rem;
@@ -2329,13 +2303,6 @@
   border-color: #45423b;
   background: #1b1a18;
 }
-.gear-preview__set-cycle-buttons {
-  display: none;
-}
-.gear-preview__set-cycle-control {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 @media screen and (max-width: 1300px) {
   .gear-preview__paperdoll-tabs {
     margin-top: 0.12rem;
