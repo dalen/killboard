@@ -14,6 +14,18 @@ export type HeldMotionOrder = { time: number; type: number; target: number };
 export type HeldMotionState = { hidden: boolean; stowed: boolean };
 export type HeldMotionBaseline = ReadonlyMap<number, HeldMotionState>;
 
+/** Main-hand combat events address the active ranged slot in ranged stances. */
+export const heldMotionRowsForWeaponPose = (
+  rows: readonly MiscHeldMotionRow[],
+  rangedDrawn: boolean,
+): MiscHeldMotionRow[] =>
+  rows.map((row) =>
+    rangedDrawn &&
+    ['draw_main', 'holster_main'].includes(row.action.toLowerCase())
+      ? { ...row, target: 3 }
+      : row,
+  );
+
 const undoOf: Record<number, number> = { 1: 2, 2: 1, 3: 4, 4: 3 };
 const heldSlots = [0, 1, 2, 3, 4];
 
