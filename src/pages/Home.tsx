@@ -29,7 +29,7 @@ export const Home = ({
       )}
       {tab === 'players' && (
         <>
-          <SearchBox isPlayer />
+          <SearchBox scope="players" />
           <div className="columns home-leaderboard-columns">
             <div className="column is-6">
               <MonthlyLeaderboard />
@@ -43,7 +43,7 @@ export const Home = ({
       )}
       {tab === 'guilds' && (
         <>
-          <SearchBox isPlayer={false} />
+          <SearchBox scope="guilds" />
           <div
             className="is-flex is-justify-content-flex-end is-flex-wrap-wrap mb-4"
             style={{ gap: '0.5rem' }}
