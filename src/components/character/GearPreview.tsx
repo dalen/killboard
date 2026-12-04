@@ -1120,14 +1120,10 @@ const slotLabels: Partial<Record<EquipSlot, string>> = {
   [EquipSlot.OffHand]: 'Off Hand',
   [EquipSlot.RangedWeapon]: 'Ranged',
 };
-const displayColorLabel = (label: string) =>
-  label.replace(/\bcolour\b/gi, (word) =>
-    word === word.toUpperCase()
-      ? 'COLOR'
-      : word.startsWith(word[0].toUpperCase())
-        ? 'Color'
-        : 'color',
-  );
+const displayFeatureLabel = (label: string) =>
+  label
+    .replace(/\b([Cc])olour\b/g, '$1olor')
+    .replace(/\b([Jj])ewellery\b/g, '$1ewelry');
 // Reuse the item catalog's real cross-slot rules: general jewelry can occupy
 // the first two jewelry positions and those items are also accepted in slots 3/4.
 const slotsAcceptedFor = (slot: EquipSlot) => {
@@ -5641,7 +5637,7 @@ export const GearPreview = ({ id }: { id: number }) => {
       equipSlot === EquipSlot.Helm
         ? 'Helm'
         : equipSlot === EquipSlot.Back
-          ? 'Cloak'
+          ? 'Back'
           : undefined;
     const visibilityAction = visibilitySlotLabel
       ? `${hidden.includes(equipSlot) ? 'Show' : 'Hide'} ${visibilitySlotLabel}`
@@ -7190,9 +7186,9 @@ export const GearPreview = ({ id }: { id: number }) => {
                         className="gear-preview__look-group"
                         key={group.index}
                       >
-                        <strong>{displayColorLabel(groupLabel)}</strong>
+                        <strong>{displayFeatureLabel(groupLabel)}</strong>
                         <select
-                          aria-label={displayColorLabel(groupLabel)}
+                          aria-label={displayFeatureLabel(groupLabel)}
                           value={String(detailChoice?.value ?? '')}
                           onChange={(event) => {
                             const option = group.options.find(
@@ -7232,7 +7228,7 @@ export const GearPreview = ({ id }: { id: number }) => {
                       className="gear-preview__look-group"
                       key={feature.index}
                     >
-                      <strong>{displayColorLabel(feature.label)}</strong>
+                      <strong>{displayFeatureLabel(feature.label)}</strong>
                       <div className="gear-preview__look-colors">
                         {palette.options
                           .filter((option) =>
