@@ -3,44 +3,26 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 
-const SEARCH_DEBOUNCE_MS = 300;
+export type SearchBoxScope = 'players' | 'all' | 'guilds';
 
 export const SearchBox = ({
   initialQuery,
   onSubmit,
-  isPlayer,
+  scope = 'all',
 }: {
   initialQuery?: string;
   onSubmit?: (query: string) => void;
-  isPlayer?: boolean;
+  scope?: SearchBoxScope;
 }): ReactElement => {
   const { t } = useTranslation('components');
   const navigate = useNavigate();
   const location = useLocation();
   const [query, setQuery] = useState(initialQuery ?? '');
   const input = useRef<HTMLInputElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const latestQuery = useRef(query);
-  latestQuery.current = query;
-
   useEffect(() => {
     const nextQuery = initialQuery ?? '';
-    if (timer.current) {
-      clearTimeout(timer.current);
-      timer.current = null;
-    }
-    latestQuery.current = nextQuery;
     setQuery(nextQuery);
   }, [initialQuery]);
-
-  useEffect(
-    () => () => {
-      if (timer.current) {
-        clearTimeout(timer.current);
-      }
-    },
-    [],
-  );
 
   useEffect(() => {
     const state = location.state;
@@ -63,25 +45,25 @@ export const SearchBox = ({
     if (!normalized) {
       return;
     }
-    const destination = isPlayer
-      ? `/search/${encodeURIComponent(normalized)}`
-      : `/search/guild/${encodeURIComponent(normalized)}`;
+    const encoded = encodeURIComponent(normalized);
+    const destination =
+      scope === 'guilds'
+        ? `/search/guild/${encoded}`
+        : scope === 'players'
+          ? `/search/${encoded}?scope=players`
+          : `/search/${encoded}`;
     void navigate(destination, { state: { focusSearch: true } });
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    if (timer.current) {
-      clearTimeout(timer.current);
-      timer.current = null;
-    }
-    applyQuery(latestQuery.current);
+    applyQuery(query);
   };
 
   return (
     <form onSubmit={handleSubmit} role="search">
       <div className="field mb-4">
-        <p className="control has-icons-left has-icons-right">
+        <p className="control has-icons-left">
           <input
             ref={input}
             className="input"
@@ -90,21 +72,24 @@ export const SearchBox = ({
             placeholder={t('searchBox.placeholder') ?? ''}
             value={query}
             onChange={(event) => {
-              const value = event.target.value;
-              setQuery(value);
-              latestQuery.current = value;
-              if (timer.current) {
-                clearTimeout(timer.current);
-              }
-              timer.current = setTimeout(() => {
-                timer.current = null;
-                applyQuery(value);
-              }, SEARCH_DEBOUNCE_MS);
+              setQuery(event.currentTarget.value);
             }}
           />
-          <span className="icon is-small is-left" aria-hidden="true">
+          <button
+            className="icon is-small is-left search-box-submit"
+            type="submit"
+            aria-label={t('searchBox.submit') ?? ''}
+            title={t('searchBox.submit') ?? ''}
+            style={{
+              background: 'transparent',
+              border: 0,
+              color: 'inherit',
+              cursor: 'pointer',
+              pointerEvents: 'auto',
+            }}
+          >
             <i className="fas fa-search" />
-          </span>
+          </button>
         </p>
       </div>
     </form>

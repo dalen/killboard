@@ -110,7 +110,7 @@ withGearPreviewBrowser(async (browser) => {
       return [...select.options].some((option) =>
         isRanged
           ? option.textContent?.startsWith('Ranged · ')
-          : /^1h ·/.test(option.textContent ?? '') &&
+          : /^One-handed ·/.test(option.textContent ?? '') &&
             !option.value.endsWith(':none'),
       );
     },
@@ -124,7 +124,7 @@ withGearPreviewBrowser(async (browser) => {
         ? options.find((entry) => entry.textContent?.startsWith('Ranged · '))
         : options.find(
             (entry) =>
-              /^1h ·/.test(entry.textContent ?? '') &&
+              /^One-handed ·/.test(entry.textContent ?? '') &&
               !entry.value.endsWith(':none'),
           );
       return option?.value;

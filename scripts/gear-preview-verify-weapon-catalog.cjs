@@ -174,13 +174,16 @@ withGearPreviewBrowser(async (browser) => {
       );
     }
     const validOneHandPair = options.some(
-      ({ label, value }) => /^1h ·/.test(label) && !value.endsWith(':none'),
+      ({ label, value }) =>
+        /^One-handed ·/.test(label) && !value.endsWith(':none'),
     );
     const invalidTwoHandPair = options.some(
-      ({ label, value }) => /^2h ·/.test(label) && !value.endsWith(':none'),
+      ({ label, value }) =>
+        /^Two-handed ·/.test(label) && !value.endsWith(':none'),
     );
     const twoHandedSolo = options.some(
-      ({ label, value }) => /^2h ·/.test(label) && value.endsWith(':none'),
+      ({ label, value }) =>
+        /^Two-handed ·/.test(label) && value.endsWith(':none'),
     );
     const dualWieldPair = options.some(
       ({ value }) =>
@@ -210,14 +213,16 @@ withGearPreviewBrowser(async (browser) => {
       const oneHandPair =
         options.find(
           ({ label, value }) =>
-            /^1h · .*Longsword.*Shield/i.test(label) &&
+            /^One-handed · .*Longsword.*Shield/i.test(label) &&
             !value.endsWith(':none'),
         ) ??
         options.find(
-          ({ label, value }) => /^1h ·/.test(label) && !value.endsWith(':none'),
+          ({ label, value }) =>
+            /^One-handed ·/.test(label) && !value.endsWith(':none'),
         );
       const twoHandSoloOption = options.find(
-        ({ label, value }) => /^2h ·/.test(label) && value.endsWith(':none'),
+        ({ label, value }) =>
+          /^Two-handed ·/.test(label) && value.endsWith(':none'),
       );
       appliedOneHandPairLabel = oneHandPair.label;
       const canvas = page.locator('.gear-preview__scene-viewport canvas');
@@ -274,7 +279,7 @@ withGearPreviewBrowser(async (browser) => {
             )
           : options.find(
               ({ label, value }) =>
-                /^1h ·/.test(label) && !value.endsWith(':none'),
+                /^One-handed ·/.test(label) && !value.endsWith(':none'),
             );
       await weaponSelect.selectOption(pair.value);
       await page.waitForFunction(
@@ -428,7 +433,9 @@ withGearPreviewBrowser(async (browser) => {
       twoHanderClearedOffHand:
         career === 'KNIGHT_OF_THE_BLAZING_SUN' && twoHanderClearedOffHand,
       sample: optionLabels
-        .filter((label) => /\b1h\b|\b2h\b|^Ranged ·/i.test(label))
+        .filter((label) =>
+          /\bOne-handed\b|\bTwo-handed\b|^Ranged ·/i.test(label),
+        )
         .slice(0, 6),
     });
   }

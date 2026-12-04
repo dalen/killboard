@@ -141,15 +141,17 @@ withGearPreviewBrowser(async (browser) => {
     );
   const shieldPair = blackGuardOptions.find(
     (option) =>
-      /^1h ·/i.test(option.label) &&
+      /^One-handed ·/i.test(option.label) &&
       /shield/i.test(option.label) &&
       !option.value.endsWith(':none'),
   );
   const greatWeapon = blackGuardOptions.find(
-    (option) => /^2h ·/i.test(option.label) && option.value.endsWith(':none'),
+    (option) =>
+      /^Two-handed ·/i.test(option.label) && option.value.endsWith(':none'),
   );
   const invalidTwoHandPairs = blackGuardOptions.filter(
-    (option) => /^2h ·/i.test(option.label) && !option.value.endsWith(':none'),
+    (option) =>
+      /^Two-handed ·/i.test(option.label) && !option.value.endsWith(':none'),
   );
   if (!shieldPair || !greatWeapon || invalidTwoHandPairs.length)
     throw new Error(
@@ -186,7 +188,8 @@ withGearPreviewBrowser(async (browser) => {
     option.value.startsWith('weapon-config:staff+'),
   );
   const invalidRunePriestTwoHandPairs = runePriestOptions.filter(
-    (option) => /^2h ·/i.test(option.label) && !option.value.endsWith(':none'),
+    (option) =>
+      /^Two-handed ·/i.test(option.label) && !option.value.endsWith(':none'),
   );
   if (!staffChoice || invalidRunePriestTwoHandPairs.length)
     throw new Error(
