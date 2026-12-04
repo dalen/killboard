@@ -77,7 +77,7 @@ export const SearchGuild = (): ReactElement => {
           </li>
         </ul>
       </nav>
-      <SearchBox initialQuery={query} />
+      <SearchBox initialQuery={query} scope="guilds" />
       {loading ? (
         <progress className="progress" aria-label={t('common:loading')} />
       ) : error ? (
