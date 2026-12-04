@@ -1,10 +1,9 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
-import clsx from 'clsx';
 import { type ReactElement, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation, useSearchParams } from 'react-router';
-import { type ArmorSetPiecesQuery, Career } from '@/__generated__/graphql';
+import { Link, useLocation } from 'react-router';
+import type { ArmorSetPiecesQuery, Career } from '@/__generated__/graphql';
 import { GoldPrice } from '@/components/GoldPrice';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { WarhammerFilterPanel } from '@/components/global/WarhammerFormControls';
@@ -24,8 +23,7 @@ import {
 } from '@/components/armorSets/armorSetSummary';
 import catalogue from '@/data/armorSetCatalogue.json';
 import { itemNameClass, statMultiplier } from '@/itemUtils';
-import { careerIcon } from '@/utils';
-import './ArmorSets.scss';
+import './ArmorSetOverview.scss';
 
 const ARMOR_SET_PIECES = gql`
   fragment ArmorSetPiece on Item {
@@ -59,6 +57,7 @@ const ARMOR_SET_PIECES = gql`
     itemSet {
       id
       name
+      level
       items {
         id
         careerRestriction
@@ -92,49 +91,6 @@ const ARMOR_SET_PIECES = gql`
 const SET_CATALOGUE = catalogue.sets as ArmorSetCatalogueRow[];
 /** The API returns at most this many items per request. */
 const PAGE_SIZE = 50;
-
-/** Careers in realm mirror order: each column pairs a career with its counterpart. */
-const CAREER_ROWS: readonly { realm: string; careers: readonly Career[] }[] = [
-  {
-    realm: 'order',
-    careers: [
-      Career.IronBreaker,
-      Career.Slayer,
-      Career.RunePriest,
-      Career.Engineer,
-      Career.KnightOfTheBlazingSun,
-      Career.WitchHunter,
-      Career.WarriorPriest,
-      Career.BrightWizard,
-      Career.SwordMaster,
-      Career.WhiteLion,
-      Career.Archmage,
-      Career.ShadowWarrior,
-    ],
-  },
-  {
-    realm: 'destruction',
-    careers: [
-      Career.BlackOrc,
-      Career.Choppa,
-      Career.Shaman,
-      Career.SquigHerder,
-      Career.Chosen,
-      Career.Marauder,
-      Career.Zealot,
-      Career.Magus,
-      Career.BlackGuard,
-      Career.WitchElf,
-      Career.DiscipleOfKhaine,
-      Career.Sorcerer,
-    ],
-  },
-];
-
-const getCareer = (value: string | null): Career | undefined =>
-  value && Object.values(Career).includes(value as Career)
-    ? (value as Career)
-    : undefined;
 
 const chunk = (ids: readonly string[], index: number): string[] =>
   ids.slice(index * PAGE_SIZE, (index + 1) * PAGE_SIZE);
@@ -256,6 +212,8 @@ const ArmorSetTable = ({
       <header className="armor-set-header">
         <h3>{set.name}</h3>
         <span className="armor-set-meta">
+          {t('pages:armorSets.setLevel', { level: set.level })}
+          {' · '}
           {t('pages:armorSets.levelRequirement', {
             level: set.levelRequirement,
           })}
@@ -471,51 +429,13 @@ const ArmorSetTable = ({
   );
 };
 
-const CareerPicker = ({
-  selected,
+/** Armor sets for one career, grouped by tier: a tab of the Equipment page. */
+export const ArmorSetOverview = ({
+  career,
 }: {
-  selected: Career | undefined;
+  career?: Career;
 }): ReactElement => {
-  const { t } = useTranslation(['pages', 'enums']);
-  return (
-    <WarhammerFilterPanel className="armor-sets-career-panel">
-      <div
-        className="armor-sets-career-picker"
-        role="group"
-        aria-label={t('pages:armorSets.chooseCareer')}
-      >
-        {CAREER_ROWS.map(({ realm, careers }) => (
-          <div
-            key={realm}
-            className={`armor-sets-career-row armor-sets-career-row-${realm}`}
-          >
-            {careers.map((career) => (
-              <Link
-                key={career}
-                to={`/armor-sets?career=${career}`}
-                className={clsx('armor-sets-career', {
-                  'is-selected': career === selected,
-                })}
-                aria-current={career === selected ? 'page' : undefined}
-                title={t(`enums:career.${career}`)}
-              >
-                <img
-                  src={careerIcon(career)}
-                  alt={t(`enums:career.${career}`)}
-                />
-              </Link>
-            ))}
-          </div>
-        ))}
-      </div>
-    </WarhammerFilterPanel>
-  );
-};
-
-export const ArmorSets = (): ReactElement => {
-  const { t } = useTranslation(['common', 'pages', 'enums']);
-  const [search] = useSearchParams();
-  const career = getCareer(search.get('career'));
+  const { t } = useTranslation(['pages']);
   const { loading, error, items } = useArmorSetPieces(career);
   const { hash } = useLocation();
   // Tier links can be shared, but the sections only exist once data has loaded.
@@ -528,55 +448,30 @@ export const ArmorSets = (): ReactElement => {
   // One shared column layout keeps every set's table aligned on the page.
   const layout = armorSetTableLayout(tiers.flatMap(({ sets }) => sets));
 
-  return (
-    <div className="container is-max-widescreen armor-sets-page mt-2">
-      <nav className="breadcrumb" aria-label="breadcrumbs">
-        <ul>
-          <li>
-            <Link to="/">{t('common:home')}</Link>
-          </li>
-          <li className={clsx({ 'is-active': !career })}>
-            <Link to="/armor-sets">{t('pages:armorSets.title')}</Link>
-          </li>
-          {career && (
-            <li className="is-active">
-              <Link to={`/armor-sets?career=${career}`}>
-                {t(`enums:career.${career}`)}
-              </Link>
-            </li>
-          )}
-        </ul>
-      </nav>
-      <header className="armor-sets-heading">
-        <h1 className="title is-4">
-          {career
-            ? `${t(`enums:career.${career}`)} ${t('pages:armorSets.title')}`
-            : t('pages:armorSets.title')}
-        </h1>
-        {tiers.length > 1 && (
-          <nav className="armor-sets-tier-nav">
-            {tiers.map(({ tier, sets }) => (
-              <a key={tier} href={`#tier-${tier}`}>
-                {t('pages:armorSets.tier', { tier })}
-                <span>{sets.length}</span>
-              </a>
-            ))}
-          </nav>
-        )}
-      </header>
-      <CareerPicker selected={career} />
+  if (!career) {
+    return (
+      <WarhammerFilterPanel className="equipment-sets-empty">
+        <p>{t('pages:armorSets.selectCareerPrompt')}</p>
+      </WarhammerFilterPanel>
+    );
+  }
+  if (loading) return <progress className="progress" />;
+  if (error) return <ErrorMessage name={error.name} message={error.message} />;
+  if (tiers.length === 0) {
+    return <p className="armor-set-muted">{t('pages:armorSets.noSets')}</p>;
+  }
 
-      {!career && (
-        <p className="armor-set-muted">
-          {t('pages:armorSets.selectCareerPrompt')}
-        </p>
-      )}
-      {career && loading && <progress className="progress" />}
-      {career && error && (
-        <ErrorMessage name={error.name} message={error.message} />
-      )}
-      {career && !loading && !error && tiers.length === 0 && (
-        <p className="armor-set-muted">{t('pages:armorSets.noSets')}</p>
+  return (
+    <div className="armor-sets-overview">
+      {tiers.length > 1 && (
+        <nav className="armor-sets-tier-nav">
+          {tiers.map(({ tier, sets }) => (
+            <a key={tier} href={`#tier-${tier}`}>
+              {t('pages:armorSets.tier', { tier })}
+              <span>{sets.length}</span>
+            </a>
+          ))}
+        </nav>
       )}
       {tiers.map(({ tier, sets }) => (
         <section key={tier} id={`tier-${tier}`} className="armor-sets-tier">

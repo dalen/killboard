@@ -15,7 +15,6 @@ export const MainNav = (): ReactElement => {
     pathname.startsWith('/gameobject') ||
     pathname.startsWith('/instance') ||
     pathname.startsWith('/events') ||
-    pathname.startsWith('/armor-sets') ||
     pathname.startsWith('/equipment') ||
     pathname.startsWith('/item') ||
     pathname.startsWith('/item-compare') ||
@@ -113,7 +112,6 @@ export const MainNav = (): ReactElement => {
               className="nav-database-menu"
               style={{ top: databaseMenuPos.top, left: databaseMenuPos.left }}
             >
-              <Link to="/armor-sets">{t('pages:armorSets.title')}</Link>
               <Link to="/creatures">{t('pages:home.showCreatures')}</Link>
               <Link to="/equipment">{t('pages:equipment.title')}</Link>
               <Link to="/events">{t('pages:home.showEventCalendar')}</Link>

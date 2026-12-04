@@ -50,6 +50,7 @@ export type ArmorSetPiece = {
   itemSet?: {
     id: string;
     name: string;
+    level: number;
     items: readonly { id: string; careerRestriction: readonly Career[] }[];
     bonuses: readonly ArmorSetBonus[];
   } | null;
@@ -68,6 +69,8 @@ export type ArmorSetTotals = {
 export type ArmorSetSummary = {
   id: string;
   name: string;
+  /** The item set's own level, used to order sets within a tier. */
+  level: number;
   tier: number;
   levelRequirement: number;
   renownRankRequirement: number;
@@ -222,9 +225,9 @@ const sumTotals = (
 };
 
 /**
- * Groups a career's set pieces into sets, ordered by tier and then by
- * requirements. Set membership comes from the item's own set; the catalogue
- * only provides the tier.
+ * Groups a career's set pieces into sets, ordered by tier and then by item
+ * set level (ascending). Set membership comes from the item's own set; the
+ * catalogue only provides the tier.
  */
 export const summarizeArmorSets = (
   catalogue: readonly ArmorSetCatalogueRow[],
@@ -276,6 +279,7 @@ export const summarizeArmorSets = (
     sets.push({
       id,
       name: itemSet.name,
+      level: itemSet.level,
       tier: Math.min(...tiers),
       levelRequirement: Math.max(
         ...pieces.map((piece) => piece.levelRequirement),
@@ -306,6 +310,7 @@ export const summarizeArmorSets = (
       tier,
       sets: tierSets.toSorted(
         (left, right) =>
+          left.level - right.level ||
           left.levelRequirement - right.levelRequirement ||
           left.renownRankRequirement - right.renownRankRequirement ||
           left.name.localeCompare(right.name),

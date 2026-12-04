@@ -16,9 +16,11 @@ const setInfo = (
   name: string,
   memberIds: string[],
   career: Career = Career.SwordMaster,
+  level = 10,
 ): ArmorSetPiece['itemSet'] => ({
   id,
   name,
+  level,
   items: memberIds.map((memberId) => ({
     id: memberId,
     careerRestriction: [career],
@@ -220,5 +222,43 @@ describe('summarizeArmorSets', () => {
       showOther: true,
       showCost: true,
     });
+  });
+});
+
+describe('summarizeArmorSets ordering', () => {
+  it('orders sets within a tier by item set level, not requirements', () => {
+    const tierCatalogue: ArmorSetCatalogueRow[] = [
+      {
+        id: 1,
+        tier: 4,
+        itemIdsByCareer: { [Career.SwordMaster]: ['1', '2', '3'] },
+      },
+    ];
+    const sets = summarizeArmorSets(
+      tierCatalogue,
+      [
+        piece({
+          id: '1',
+          levelRequirement: 40,
+          itemSet: setInfo('a', 'Warlord', ['1'], Career.SwordMaster, 70),
+        }),
+        piece({
+          id: '2',
+          levelRequirement: 40,
+          itemSet: setInfo('b', 'Conqueror', ['2'], Career.SwordMaster, 50),
+        }),
+        piece({
+          id: '3',
+          levelRequirement: 34,
+          itemSet: setInfo('c', 'Ruin', ['3'], Career.SwordMaster, 55),
+        }),
+      ],
+      Career.SwordMaster,
+    );
+    expect(sets[0].sets.map((set) => [set.name, set.level])).toEqual([
+      ['Conqueror', 50],
+      ['Ruin', 55],
+      ['Warlord', 70],
+    ]);
   });
 });

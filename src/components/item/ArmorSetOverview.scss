@@ -1,20 +1,8 @@
-.armor-sets-heading {
-  align-items: baseline;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
-
-  .title {
-    margin-bottom: 0 !important;
-  }
-}
-
 .armor-sets-tier-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
+  margin-bottom: 0.5rem;
 
   a {
     border: 1px solid rgba(191, 160, 96, 0.5);
@@ -31,49 +19,6 @@
       color: #b6b4ad;
       margin-left: 0.35rem;
     }
-  }
-}
-
-.armor-sets-career-panel {
-  padding: 0.45rem 0.6rem;
-}
-
-.armor-sets-career-picker {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.armor-sets-career-row {
-  display: grid;
-  gap: 0.25rem;
-  grid-template-columns: repeat(12, 36px);
-}
-
-.armor-sets-career {
-  border: 1px solid transparent;
-  display: block;
-  height: 36px;
-  opacity: 0.55;
-  padding: 1px;
-  transition: opacity 0.1s;
-  width: 36px;
-
-  img {
-    display: block;
-    height: 100%;
-    width: 100%;
-  }
-
-  &:hover,
-  &:focus-visible {
-    opacity: 1;
-  }
-
-  &.is-selected {
-    border-color: #e7c45a;
-    box-shadow: 0 0 6px rgba(231, 196, 90, 0.55);
-    opacity: 1;
   }
 }
 
@@ -235,10 +180,6 @@
 }
 
 @media screen and (max-width: 520px) {
-  .armor-sets-career-row {
-    grid-template-columns: repeat(6, 36px);
-  }
-
   .armor-set-bonuses {
     grid-template-columns: minmax(0, 1fr);
   }
