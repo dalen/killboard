@@ -31,7 +31,12 @@ import type {
 import { EQUIPPED_ITEM_FRAGMENT } from '@/components/character/CharacterItem';
 import { ITEM_FRAGMENT } from '@/components/item/ItemIconWithPopup';
 import { itemFigureClass, itemNameClass } from '@/itemUtils';
-import { resolveWeaponPose, weaponIsStowed } from './gearPreviewWeaponPose';
+import { GearPreviewWeaponSelector } from './GearPreviewWeaponSelector';
+import {
+  resolveWeaponPose,
+  weaponIsStowed,
+  weaponStancesForEquipment,
+} from './gearPreviewWeaponPose';
 import { findSameLookMatch } from './gearPreviewSameLook';
 import { armourSetDisplayLabel } from './gearPreviewArmourSetLabel';
 import { dedupeSetsByMembership } from './gearPreviewSetMembership';
@@ -1079,19 +1084,30 @@ const emptySlotIcons: Partial<Record<EquipSlot, string>> = {
 };
 const emptySlotIcon = (slot: EquipSlot) =>
   `/gear-preview/ui/empty/${emptySlotIcons[slot] ?? 'ge_accessory'}.png`;
+const emptyWeaponItem = (slot: EquipSlot): GearItem => ({
+  id: '0',
+  name: 'Empty',
+  iconUrl: emptySlotIcon(slot),
+  rarity: '',
+  description: '',
+  modelId: null,
+  slot,
+  careerRestriction: [],
+  raceRestriction: [],
+});
 const slotLabels: Partial<Record<EquipSlot, string>> = {
   [EquipSlot.Event]: 'Event',
   [EquipSlot.Helm]: 'Helm',
-  [EquipSlot.Shoulder]: 'Shoulder',
+  [EquipSlot.Shoulder]: 'Shoulders',
   [EquipSlot.Back]: 'Back',
   [EquipSlot.Body]: 'Body',
   [EquipSlot.Gloves]: 'Gloves',
   [EquipSlot.Belt]: 'Belt',
   [EquipSlot.Boots]: 'Boots',
-  [EquipSlot.Jewellery1]: 'Jewellery 1',
-  [EquipSlot.Jewellery2]: 'Jewellery 2',
-  [EquipSlot.Jewellery3]: 'Jewellery 3',
-  [EquipSlot.Jewellery4]: 'Jewellery 4',
+  [EquipSlot.Jewellery1]: 'Jewelry 1',
+  [EquipSlot.Jewellery2]: 'Jewelry 2',
+  [EquipSlot.Jewellery3]: 'Jewelry 3',
+  [EquipSlot.Jewellery4]: 'Jewelry 4',
   [EquipSlot.Trophy1]: 'Trophy 1',
   [EquipSlot.Trophy2]: 'Trophy 2',
   [EquipSlot.Trophy3]: 'Trophy 3',
@@ -1104,6 +1120,14 @@ const slotLabels: Partial<Record<EquipSlot, string>> = {
   [EquipSlot.OffHand]: 'Off Hand',
   [EquipSlot.RangedWeapon]: 'Ranged',
 };
+const displayColorLabel = (label: string) =>
+  label.replace(/\bcolour\b/gi, (word) =>
+    word === word.toUpperCase()
+      ? 'COLOR'
+      : word.startsWith(word[0].toUpperCase())
+        ? 'Color'
+        : 'color',
+  );
 // Reuse the item catalog's real cross-slot rules: general jewelry can occupy
 // the first two jewelry positions and those items are also accepted in slots 3/4.
 const slotsAcceptedFor = (slot: EquipSlot) => {
@@ -1790,6 +1814,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     ((urls: readonly string[]) => Promise<void>) | null
   >(null);
   const [cameraFitVersion, setCameraFitVersion] = useState(0);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const [selectedArmorSet, setSelectedArmorSet] = useState('');
   const [selectedWeaponSet, setSelectedWeaponSet] = useState('');
   const [equipmentSelectionCleared, setEquipmentSelectionCleared] =
@@ -1804,6 +1829,18 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [weaponCatalogItems, setWeaponCatalogItems] = useState<
     GearSetCatalogItem[]
   >([]);
+  const [weaponSelectorItems, setWeaponSelectorItems] = useState<GearItem[]>(
+    [],
+  );
+  const [weaponSelectorCareer, setWeaponSelectorCareer] = useState<Career | ''>(
+    '',
+  );
+  const [weaponSelectorState, setWeaponSelectorState] = useState<
+    'idle' | 'loading' | 'ready' | 'error'
+  >('idle');
+  const weaponSelectorRequest = useRef(0);
+  const weaponSelectorLoadKey = useRef('');
+  const weaponSelectionSequence = useRef(0);
   const [heldItemMetadata, setHeldItemMetadata] =
     useState<Record<string, HeldItemMetadata>>();
   const [heldItemMetadataError, setHeldItemMetadataError] = useState(false);
@@ -1885,9 +1922,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     SEARCH_BESIEGER_WEAPONS,
     { fetchPolicy: 'network-only' },
   );
-  const [findCloaks, cloakLookup] =
-    useLazyQuery<GearItemSearchData>(GEAR_SLOT_CHOICES);
-  const [findHelms, helmLookup] =
+  const [findArmorPieceItems, armorPieceItemsLookup] =
     useLazyQuery<GearItemSearchData>(GEAR_SLOT_CHOICES);
   const [equipmentMessage, setEquipmentMessage] = useState('');
   const [armourCatalogueNotice, setArmourCatalogueNotice] = useState('');
@@ -1961,9 +1996,6 @@ export const GearPreview = ({ id }: { id: number }) => {
     ? profileRaceIndex(importedProfile.race)
     : undefined;
   const lookRace = importedRace ?? careerRace[previewCareer] ?? 2;
-  // The original character-select window hides both controls for Greenskins.
-  const showSexControls =
-    raceEnum[lookRace] !== Race.Orc && raceEnum[lookRace] !== Race.Goblin;
   const lookBodies = figures
     ? Object.entries(figures.bodies).filter(
         ([, value]) => value.race === lookRace,
@@ -2173,6 +2205,11 @@ export const GearPreview = ({ id }: { id: number }) => {
         ([, value]) => value.gender === candidateGender || value.gender === 0,
       ),
     );
+  const showSexControls =
+    raceEnum[lookRace] !== Race.Orc &&
+    raceEnum[lookRace] !== Race.Goblin &&
+    supportsCareerGender(1) &&
+    supportsCareerGender(2);
   // The creator table supplies exact category order and option labels. Join each
   // appearance feature to the CharacterArt choice group at the same trait index,
   // as Wartool's traitChoices and ScryTome's baseFeatures resolver do.
@@ -2724,7 +2761,13 @@ export const GearPreview = ({ id }: { id: number }) => {
     rangedItem?.modelId == null
       ? 0
       : (heldModels?.models[rangedItem.modelId]?.animMatrixId ?? 0);
-  const stanceOptions = Object.keys(animSet?.lists ?? {});
+  const stanceOptions = weaponStancesForEquipment(
+    mainHandKind,
+    offHandKind,
+    rangedKind,
+    Object.keys(animSet?.lists ?? {}),
+    (main, off) => getWeaponStance(animMatrixCsv, main, off),
+  );
   const {
     stance,
     rangedDrawn,
@@ -2791,9 +2834,58 @@ export const GearPreview = ({ id }: { id: number }) => {
   const itemSearchPopoverRef = useRef<HTMLFormElement | null>(null);
   const slotAnchorRef = useRef<HTMLButtonElement | null>(null);
   const [activeTab, setActiveTab] = useState<'looks' | 'dyes'>('looks');
-  const [dresserTab, setDresserTab] = useState<'equipment' | 'view'>(
-    'equipment',
-  );
+  const [dresserTab, setDresserTab] = useState<
+    'equipment' | 'weapons' | 'view'
+  >('equipment');
+  const [selectedArmorPieceSlot, setSelectedArmorPieceSlot] =
+    useState<EquipSlot>(EquipSlot.Back);
+  const [weaponSelectorRetry, setWeaponSelectorRetry] = useState(0);
+  useEffect(() => {
+    if (
+      dresserTab !== 'weapons' ||
+      weaponCatalogCareer !== previewCareer ||
+      !weaponCatalogItems.length
+    )
+      return;
+    const loadKey = `${previewCareer}:${weaponCatalogItems.map((item) => item.id).join(',')}:${weaponSelectorRetry}`;
+    if (weaponSelectorLoadKey.current === loadKey) return;
+    weaponSelectorLoadKey.current = loadKey;
+    const requestId = ++weaponSelectorRequest.current;
+    setWeaponSelectorCareer(previewCareer);
+    setWeaponSelectorState('loading');
+    setWeaponSelectorItems([]);
+    void (async () => {
+      const ids = [...new Set(weaponCatalogItems.map((item) => item.id))];
+      const details: GearItem[] = [];
+      try {
+        for (let offset = 0; offset < ids.length; offset += 50) {
+          const batch = ids.slice(offset, offset + 50);
+          const result = await apollo.query<GearItemSearchData>({
+            query: GET_GEAR_ITEMS,
+            variables: { ids: batch, first: 50 },
+            fetchPolicy: 'cache-first',
+          });
+          if (requestId !== weaponSelectorRequest.current) return;
+          if (!result.data)
+            throw new Error('Weapon option details returned no data');
+          details.push(...result.data.items.nodes);
+        }
+        if (requestId !== weaponSelectorRequest.current) return;
+        setWeaponSelectorItems(details);
+        setWeaponSelectorState('ready');
+      } catch {
+        if (requestId !== weaponSelectorRequest.current) return;
+        setWeaponSelectorState('error');
+      }
+    })();
+  }, [
+    apollo,
+    dresserTab,
+    previewCareer,
+    weaponCatalogCareer,
+    weaponCatalogItems,
+    weaponSelectorRetry,
+  ]);
   const [paperDollMode, setPaperDollMode] = useState<
     'equipment' | 'appearance'
   >('equipment');
@@ -2869,7 +2961,15 @@ export const GearPreview = ({ id }: { id: number }) => {
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [itemPickerOpen, slotActionsOpen]);
-  const [rightPanelOpen, setRightPanelOpen] = useState(true);
+  const [stageFullscreen, setStageFullscreen] = useState(false);
+  const [viewActionMessage, setViewActionMessage] = useState('');
+  useEffect(() => {
+    const updateFullscreenState = () =>
+      setStageFullscreen(document.fullscreenElement === stageRef.current);
+    document.addEventListener('fullscreenchange', updateFullscreenState);
+    return () =>
+      document.removeEventListener('fullscreenchange', updateFullscreenState);
+  }, []);
   const restoredIds = previewSlots.flatMap((slot) =>
     [
       initialHash.get(`item_${slot}`),
@@ -3647,29 +3747,30 @@ export const GearPreview = ({ id }: { id: number }) => {
     )
       return;
     void loadCareerArmorSetCatalog(previewCareer);
-    if (!cloakLookup.called || cloakLookup.variables?.career !== previewCareer)
-      void findCloaks({
+    if (
+      !armorPieceItemsLookup.called ||
+      armorPieceItemsLookup.variables?.career !== previewCareer ||
+      armorPieceItemsLookup.variables?.slot !== selectedArmorPieceSlot
+    )
+      void findArmorPieceItems({
         variables: {
-          slot: EquipSlot.Back,
-          career: previewCareer,
-          first: 50,
-        },
-      });
-    if (!helmLookup.called || helmLookup.variables?.career !== previewCareer)
-      void findHelms({
-        variables: {
-          slot: EquipSlot.Helm,
+          slot: selectedArmorPieceSlot,
           career: previewCareer,
           first: 50,
         },
       });
   }, [
     previewCareer,
+    selectedArmorPieceSlot,
     npcIndex,
     figures,
     heldModels,
     clientArmourIndex,
     clientArmourIndexError,
+    armorPieceItemsLookup.called,
+    armorPieceItemsLookup.variables?.career,
+    armorPieceItemsLookup.variables?.slot,
+    findArmorPieceItems,
   ]);
   useEffect(() => {
     if (
@@ -4777,12 +4878,6 @@ export const GearPreview = ({ id }: { id: number }) => {
             : `No compatible Sovereign armour or Besieger weapons were returned for ${careerLabels[nextCareer] ?? nextCareer}.`,
     );
     setCameraFitVersion((version) => version + 1);
-    void findCloaks({
-      variables: { slot: EquipSlot.Back, career: nextCareer, first: 50 },
-    });
-    void findHelms({
-      variables: { slot: EquipSlot.Helm, career: nextCareer, first: 50 },
-    });
   };
   const restoreOriginalCharacter = () => {
     careerChangeSequence.current += 1;
@@ -4835,6 +4930,147 @@ export const GearPreview = ({ id }: { id: number }) => {
     setEquipmentMessage(
       'Restored the imported character’s available profile appearance and equipment.',
     );
+  };
+  const clearWeapons = () => {
+    const emptyWeapons = Object.fromEntries(
+      heldSlots.map((slot) => [slot, emptyWeaponItem(slot)]),
+    );
+    setOverrides((current) => ({ ...current, ...emptyWeapons }));
+    setAppearanceOverrides((current) => ({
+      ...current,
+      ...Object.fromEntries(heldSlots.map((slot) => [slot, null])),
+    }));
+    setHidden((current) => current.filter((slot) => !heldSlots.includes(slot)));
+    setSelectedWeaponSet('');
+    setSelectedStance('');
+    setEquipmentMessage('Cleared all weapon slots.');
+  };
+  const resetViewSettings = () => {
+    setBackdrop('dark');
+    setSelectedStance('');
+    setSelectedAnimation('');
+    setSpeed(1);
+    setRotate(false);
+    setAnimate(true);
+    setViewActionMessage(
+      'View settings reset. Equipment and appearance were kept.',
+    );
+  };
+  const toggleStageFullscreen = async () => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    try {
+      await (document.fullscreenElement === stage
+        ? document.exitFullscreen()
+        : stage.requestFullscreen());
+      setViewActionMessage('');
+    } catch {
+      setViewActionMessage('Full Screen is unavailable in this browser.');
+    }
+  };
+  const restoreOriginalWeapons = () => {
+    if (!characterForLook || previewCareer !== characterForLook.career) return;
+    const originalBySlot = new Map(
+      characterForLook.items.map((entry) => [entry.equipSlot, entry]),
+    );
+    const restoredWeapons = Object.fromEntries(
+      heldSlots.map((slot) => [
+        slot,
+        originalBySlot.get(slot)?.item ?? emptyWeaponItem(slot),
+      ]),
+    );
+    const restoredAppearances = Object.fromEntries(
+      heldSlots.map((slot) => [
+        slot,
+        originalBySlot.get(slot)?.alternateAppearance ?? null,
+      ]),
+    );
+    const sequence = ++weaponSelectionSequence.current;
+    const careerSequence = careerChangeSequence.current;
+    const assetsReady = preloadGearPreviewModels(
+      Object.entries(restoredWeapons).flatMap(([slot, item]) =>
+        item.id === '0' ? [] : [{ item, slot: slot as EquipSlot }],
+      ),
+    );
+    const apply = () => {
+      if (
+        sequence !== weaponSelectionSequence.current ||
+        careerSequence !== careerChangeSequence.current
+      )
+        return;
+      setOverrides((current) => ({ ...current, ...restoredWeapons }));
+      setAppearanceOverrides((current) => ({
+        ...current,
+        ...restoredAppearances,
+      }));
+      setHidden((current) =>
+        current.filter((slot) => !heldSlots.includes(slot)),
+      );
+      setSelectedWeaponSet('');
+      setSelectedStance('');
+      setEquipmentMessage(
+        'Restored the imported character’s original weapons.',
+      );
+    };
+    void assetsReady.then(apply, apply);
+  };
+  const selectWeaponItem = (slot: EquipSlot, item: GearItem) => {
+    const changes = new Map<EquipSlot, GearItem>([[slot, item]]);
+    const clears = new Set<EquipSlot>();
+    if (
+      slot === EquipSlot.MainHand &&
+      heldItemMetadata?.[item.id]?.[4] === true
+    ) {
+      changes.set(EquipSlot.OffHand, emptyWeaponItem(EquipSlot.OffHand));
+      clears.add(EquipSlot.OffHand);
+    } else if (
+      slot === EquipSlot.OffHand &&
+      heldItemMetadata?.[
+        slots.find((entry) => entry.equipSlot === EquipSlot.MainHand)?.item
+          .id ?? ''
+      ]?.[4] === true
+    ) {
+      changes.set(EquipSlot.MainHand, emptyWeaponItem(EquipSlot.MainHand));
+      clears.add(EquipSlot.MainHand);
+    }
+    const sequence = ++weaponSelectionSequence.current;
+    const careerSequence = careerChangeSequence.current;
+    const changedSlots = [...changes.keys()];
+    const ready = preloadGearPreviewModels(
+      [...changes.entries()].flatMap(([changedSlot, changedItem]) =>
+        changedItem.id === '0'
+          ? []
+          : [{ item: changedItem, slot: changedSlot }],
+      ),
+    );
+    const apply = () => {
+      if (
+        sequence !== weaponSelectionSequence.current ||
+        careerSequence !== careerChangeSequence.current
+      )
+        return;
+      setOverrides((current) => ({
+        ...current,
+        ...Object.fromEntries(changes),
+      }));
+      setAppearanceOverrides((current) => ({
+        ...current,
+        ...Object.fromEntries(
+          changedSlots.map((changedSlot) => [changedSlot, null]),
+        ),
+      }));
+      setHidden((current) =>
+        current.filter((hiddenSlot) => !changedSlots.includes(hiddenSlot)),
+      );
+      setSelectedWeaponSet('');
+      setSelectedStance('');
+      setEquipmentMessage(
+        clears.size
+          ? 'Weapon selection updated; the incompatible weapon slot was cleared.'
+          : 'Weapon selection updated.',
+      );
+    };
+    void ready.then(apply, apply);
   };
   const loadImportedCharacter = (characterId: string) => {
     if (characterId === String(id)) {
@@ -4890,7 +5126,6 @@ export const GearPreview = ({ id }: { id: number }) => {
     setSelectedWeaponSet('');
     setActiveTab('looks');
     setDresserTab('equipment');
-    setRightPanelOpen(true);
     setPaperDollMode('equipment');
     window.history.replaceState(
       null,
@@ -4929,12 +5164,6 @@ export const GearPreview = ({ id }: { id: number }) => {
   const itemsBySlot = new Map(
     character.items.map(({ equipSlot, item }) => [equipSlot, item]),
   );
-  const currentCloakName =
-    overrides[EquipSlot.Back]?.name ??
-    (careerOverride ? undefined : itemsBySlot.get(EquipSlot.Back)?.name);
-  const currentHelmName =
-    overrides[EquipSlot.Helm]?.name ??
-    (careerOverride ? undefined : itemsBySlot.get(EquipSlot.Helm)?.name);
   const selectedWeaponSetName =
     weaponSetOptions.find(
       (set) =>
@@ -4978,12 +5207,103 @@ export const GearPreview = ({ id }: { id: number }) => {
         : candidate;
     return { equipSlot, item };
   });
+  const selectedArmorPieceItem =
+    slots.find((entry) => entry.equipSlot === selectedArmorPieceSlot)?.item ??
+    emptyWeaponItem(selectedArmorPieceSlot);
+  const armorPieceLookupMatchesSelection =
+    armorPieceItemsLookup.variables?.career === previewCareer &&
+    armorPieceItemsLookup.variables?.slot === selectedArmorPieceSlot;
+  const armorPieceLookupItems = armorPieceLookupMatchesSelection
+    ? (armorPieceItemsLookup.data?.items.nodes ?? [])
+    : [];
+  const armorPieceLookupLoading =
+    !armorPieceLookupMatchesSelection || armorPieceItemsLookup.loading;
+  const armorPieceOptions = armorPieceLookupItems.filter((item) =>
+    isGearItemCompatible(
+      item,
+      selectedArmorPieceSlot,
+      previewCareer,
+      lookRace,
+      lookBody,
+      figures,
+      heldModels,
+    ),
+  );
   const profileItemForSlot = (equipSlot: EquipSlot, item: GearItem) =>
     careerOverride
       ? undefined
       : character.items.find(
           (entry) => entry.equipSlot === equipSlot && entry.item.id === item.id,
         );
+  const careerWeaponSpecs = loadoutSpecs(
+    Number(careerAssetId[previewCareer]) || 0,
+  );
+  const weaponKindsForSlot = (slot: EquipSlot) =>
+    careerWeaponSpecs.flatMap((spec) => {
+      if (slot === EquipSlot.RangedWeapon)
+        return spec.ranged ? [spec.main] : [];
+      if (spec.ranged) return [];
+      if (slot === EquipSlot.MainHand) return [spec.main];
+      return spec.off ? [spec.off] : [];
+    });
+  const weaponSelectorOptions = (slot: EquipSlot) => {
+    const kinds = weaponKindsForSlot(slot);
+    const careerLineId = Number(careerAssetId[previewCareer]) || 0;
+    if (!kinds.length || !heldItemMetadata || !heldModels) return [];
+    const unique = new Map<string, GearItem>();
+    for (const item of weaponSelectorItems) {
+      if (
+        item.modelId == null ||
+        !isGearItemCompatible(
+          item,
+          slot,
+          previewCareer,
+          lookRace,
+          lookBody,
+          figures,
+          heldModels,
+        ) ||
+        !heldModels.models[item.modelId]?.nifName
+      )
+        continue;
+      const matchesKind = kinds.some(
+        (kind) =>
+          kind.types.includes(item.type as ItemType) &&
+          kind.slots.includes(item.slot) &&
+          heldItemMatchesWeaponKind(
+            heldItemMetadata[item.id],
+            careerLineId,
+            item.slot,
+            kind.slots,
+            slot === EquipSlot.OffHand ? false : kind.twoHanded,
+          ),
+      );
+      if (matchesKind) unique.set(item.id, item);
+    }
+    return [...unique.values()].sort((a, b) => a.name.localeCompare(b.name));
+  };
+  const weaponSlotDisabled = (optionCount: number) =>
+    weaponCatalogCareer !== previewCareer ||
+    weaponCatalogState !== 'ready' ||
+    !heldItemMetadata ||
+    heldItemMetadataError ||
+    weaponSelectorCareer !== previewCareer ||
+    weaponSelectorState !== 'ready' ||
+    optionCount === 0;
+  const weaponSlotDisabledReason = (slot: EquipSlot, optionCount: number) => {
+    const label = slotLabels[slot] ?? slot;
+    if (weaponCatalogState !== 'ready')
+      return 'Loading the career weapon catalogue.';
+    if (heldItemMetadataError)
+      return 'Authoritative held-item compatibility data could not be loaded.';
+    if (weaponSelectorState === 'error')
+      return 'Weapon option details could not be loaded.';
+    if (weaponSelectorState !== 'ready')
+      return 'Loading eligible weapon options.';
+    if (optionCount === 0)
+      return `No ${label.toLowerCase()} weapons with a compatible native slot are available to this career.`;
+    return undefined;
+  };
   const selectedSlotName =
     selectedSlot === EquipSlot.Body
       ? 'Body Armour'
@@ -5314,6 +5634,15 @@ export const GearPreview = ({ id }: { id: number }) => {
       slotAppearanceMode || item.id === '0'
         ? []
         : appliedDyeNamesForSlot(equipSlot, item);
+    const visibilitySlotLabel =
+      equipSlot === EquipSlot.Helm
+        ? 'Helm'
+        : equipSlot === EquipSlot.Back
+          ? 'Cloak'
+          : undefined;
+    const visibilityAction = visibilitySlotLabel
+      ? `${hidden.includes(equipSlot) ? 'Show' : 'Hide'} ${visibilitySlotLabel}`
+      : undefined;
     return (
       <div
         className={`gear-preview__slot ${active ? 'is-selected' : ''} ${hidden.includes(equipSlot) ? 'is-gear-hidden' : ''} ${unavailable ? 'is-unavailable' : ''} ${muted ? 'is-appearance-muted' : ''}`}
@@ -5396,6 +5725,34 @@ export const GearPreview = ({ id }: { id: number }) => {
             )}
           </button>
         </Tippy>
+        {visibilityAction && item.id !== '0' && (
+          <Tippy
+            duration={0}
+            delay={[200, 0]}
+            placement="top"
+            appendTo={() => document.body}
+            maxWidth="none"
+            theme="gear-preview-visibility"
+            arrow={false}
+            content={visibilityAction}
+          >
+            <label className="gear-preview__slot-visibility-toggle">
+              <input
+                type="checkbox"
+                aria-label={visibilityAction}
+                checked={hidden.includes(equipSlot)}
+                onChange={(event) => {
+                  const checked = event.currentTarget.checked;
+                  setHidden((current) =>
+                    checked
+                      ? [...current, equipSlot]
+                      : current.filter((slot) => slot !== equipSlot),
+                  );
+                }}
+              />
+            </label>
+          </Tippy>
+        )}
       </div>
     );
   };
@@ -5483,10 +5840,86 @@ export const GearPreview = ({ id }: { id: number }) => {
     });
   };
 
+  const weaponSetSelector = (
+    <div
+      className="gear-preview__weapon-preset-group"
+      role="group"
+      aria-label="Weapon set preset"
+    >
+      <label htmlFor="gear-weapon-set-choice">Weapon set</label>
+      <div className="gear-preview__set-cycle-control">
+        <select
+          id="gear-weapon-set-choice"
+          aria-label="Weapon set for selected career"
+          value={
+            weaponSetOptions.find(
+              (set) =>
+                set.id === selectedWeaponSet ||
+                set.aliases?.includes(selectedWeaponSet),
+            )?.id ?? selectedWeaponSet
+          }
+          disabled={
+            weaponCatalogState !== 'ready' ||
+            !heldItemMetadata ||
+            !weaponSetOptions.length
+          }
+          onChange={(event) => {
+            const selected = weaponSetOptions.find(
+              (set) => set.id === event.target.value,
+            );
+            if (selected) selectWeaponSet(selected);
+          }}
+        >
+          <option value="">
+            {weaponCatalogState === 'loading' || weaponCatalogState === 'idle'
+              ? 'Loading weapon sets…'
+              : heldItemMetadataError
+                ? 'Held-item data failed to load'
+                : !heldItemMetadata
+                  ? 'Loading handedness data…'
+                  : weaponCatalogState === 'error'
+                    ? 'Weapon sets failed to load'
+                    : weaponCatalogState === 'empty' || !weaponSetOptions.length
+                      ? 'No weapon sets for this career'
+                      : 'Choose weapon set'}
+          </option>
+          {weaponSetGroups.map((group) => (
+            <optgroup label={group.label} key={group.key}>
+              {group.sets.map((set) => (
+                <option value={set.id} key={set.id}>
+                  {set.displayName ?? set.name}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+      <small>Optional preset for a complete weapon combination.</small>
+      {weaponCatalogState === 'error' && (
+        <button
+          type="button"
+          className="button is-small"
+          onClick={() => void loadCareerArmorSetCatalog(previewCareer)}
+        >
+          Retry weapon catalogue
+        </button>
+      )}
+      {heldItemMetadataError && (
+        <small role="status">
+          Authoritative held-item handedness data could not be loaded; weapon
+          set choices are disabled.
+        </small>
+      )}
+      {selectedWeaponSetName && (
+        <small>Selected weapon set: {selectedWeaponSetName}</small>
+      )}
+    </div>
+  );
+
   return (
     <>
       <section
-        className={`gear-preview gear-preview--${activeTab} ${rightPanelOpen ? 'gear-preview--panel-open' : 'gear-preview--panel-closed'}`}
+        className={`gear-preview gear-preview--${activeTab} gear-preview--panel-open`}
       >
         <aside
           className="gear-preview__dresser"
@@ -5548,7 +5981,6 @@ export const GearPreview = ({ id }: { id: number }) => {
                     type="radio"
                     name="gear-body"
                     checked={lookGender === 1}
-                    disabled={!supportsCareerGender(1)}
                     onChange={() => changeGender(1)}
                   />{' '}
                   Male
@@ -5558,7 +5990,6 @@ export const GearPreview = ({ id }: { id: number }) => {
                     type="radio"
                     name="gear-body"
                     checked={lookGender === 2}
-                    disabled={!supportsCareerGender(2)}
                     onChange={() => changeGender(2)}
                   />{' '}
                   Female
@@ -5572,7 +6003,7 @@ export const GearPreview = ({ id }: { id: number }) => {
             aria-label="Dressing Room sections"
           >
             <ul>
-              {(['equipment', 'view'] as const).map((tab, index) => (
+              {(['equipment', 'weapons', 'view'] as const).map((tab, index) => (
                 <li className={dresserTab === tab ? 'is-active' : ''} key={tab}>
                   <button
                     id={`gear-dresser-${tab}-tab`}
@@ -5583,15 +6014,21 @@ export const GearPreview = ({ id }: { id: number }) => {
                     tabIndex={dresserTab === tab ? 0 : -1}
                     onClick={() => setDresserTab(tab)}
                     onKeyDown={(event) =>
-                      handlePanelTabKeyDown(event, index, 2, (nextIndex) =>
+                      handlePanelTabKeyDown(event, index, 3, (nextIndex) =>
                         setDresserTab(
-                          (['equipment', 'view'] as const)[nextIndex],
+                          (['equipment', 'weapons', 'view'] as const)[
+                            nextIndex
+                          ],
                         ),
                       )
                     }
                   >
                     <span className="warhammer-tab-label">
-                      {tab === 'equipment' ? 'Equipment' : 'View'}
+                      {tab === 'equipment'
+                        ? 'Equipment'
+                        : tab === 'weapons'
+                          ? 'Weapons'
+                          : 'View'}
                     </span>
                   </button>
                 </li>
@@ -5601,51 +6038,109 @@ export const GearPreview = ({ id }: { id: number }) => {
           <div
             className="gear-preview__quick-actions"
             role="group"
-            aria-label="Quick actions"
+            aria-label={
+              dresserTab === 'weapons'
+                ? 'Weapon quick actions'
+                : dresserTab === 'view'
+                  ? 'View quick actions'
+                  : 'Equipment quick actions'
+            }
           >
             <strong>Quick Actions</strong>
-            <button
-              className="button is-small"
-              type="button"
-              onClick={() => {
-                const empty: Record<string, GearItem> = {};
-                for (const slot of previewSlots)
-                  empty[slot] = {
-                    id: '0',
-                    name: 'Empty',
-                    iconUrl: emptySlotIcon(slot),
-                    rarity: '',
-                    description: '',
-                    modelId: null,
-                    slot,
-                    careerRestriction: [],
-                    raceRestriction: [],
-                  };
-                setOverrides((current) => ({ ...current, ...empty }));
-                setAppearanceOverrides({});
-                setHidden([]);
-                setSelectedArmorSet('');
-                setSelectedWeaponSet('');
-                setEquipmentSelectionCleared(true);
-                setEquipmentMessage('Cleared all equipment slots.');
-              }}
-            >
-              Clear Equipment
-            </button>
-            <button
-              className="button is-small"
-              type="button"
-              onClick={() => void loadSovereignSet(previewCareer)}
-            >
-              Equip Default Sovereign Set
-            </button>
-            <button
-              className="button is-small gear-preview__restore-original"
-              type="button"
-              onClick={restoreOriginalCharacter}
-            >
-              Restore Original Character
-            </button>
+            {dresserTab === 'weapons' ? (
+              <>
+                <button
+                  className="button is-small"
+                  type="button"
+                  onClick={clearWeapons}
+                >
+                  Clear Weapons
+                </button>
+                <button
+                  className="button is-small gear-preview__restore-original"
+                  type="button"
+                  disabled={
+                    !characterForLook ||
+                    previewCareer !== characterForLook.career
+                  }
+                  onClick={restoreOriginalWeapons}
+                >
+                  Restore Original Weapons
+                </button>
+                {characterForLook &&
+                  previewCareer !== characterForLook.career && (
+                    <small>
+                      Restore Original Weapons is available for the imported
+                      character’s career.
+                    </small>
+                  )}
+              </>
+            ) : dresserTab === 'view' ? (
+              <>
+                <button
+                  className="button is-small"
+                  type="button"
+                  disabled={!canvas}
+                  onClick={() => fitRef.current?.()}
+                >
+                  Reset Camera
+                </button>
+                <button
+                  className="button is-small"
+                  type="button"
+                  onClick={resetViewSettings}
+                >
+                  Reset View Settings
+                </button>
+                <button
+                  className="button is-small"
+                  type="button"
+                  disabled={!canvas}
+                  aria-pressed={stageFullscreen}
+                  onClick={() => void toggleStageFullscreen()}
+                >
+                  {stageFullscreen ? 'Exit Full Screen' : 'Full Screen'}
+                </button>
+                {viewActionMessage && (
+                  <small role="status">{viewActionMessage}</small>
+                )}
+              </>
+            ) : (
+              <>
+                <button
+                  className="button is-small"
+                  type="button"
+                  onClick={() => {
+                    const empty: Record<string, GearItem> = {};
+                    for (const slot of previewSlots)
+                      empty[slot] = emptyWeaponItem(slot);
+                    setOverrides((current) => ({ ...current, ...empty }));
+                    setAppearanceOverrides({});
+                    setHidden([]);
+                    setSelectedArmorSet('');
+                    setSelectedWeaponSet('');
+                    setEquipmentSelectionCleared(true);
+                    setEquipmentMessage('Cleared all equipment slots.');
+                  }}
+                >
+                  Clear Equipment
+                </button>
+                <button
+                  className="button is-small"
+                  type="button"
+                  onClick={() => void loadSovereignSet(previewCareer)}
+                >
+                  Equip Default Sovereign Set
+                </button>
+                <button
+                  className="button is-small gear-preview__restore-original"
+                  type="button"
+                  onClick={restoreOriginalCharacter}
+                >
+                  Restore Original Character
+                </button>
+              </>
+            )}
           </div>
           <div className="gear-preview__dresser-scroll">
             <section
@@ -5661,268 +6156,233 @@ export const GearPreview = ({ id }: { id: number }) => {
                 aria-label="Career equipment and set controls"
                 data-catalogue-diagnostics={armourCatalogueNotice || undefined}
               >
-                <label htmlFor="gear-armor-set-choice">
-                  Armour set · {careerLabels[previewCareer] ?? previewCareer}
-                </label>
-                <div className="gear-preview__set-cycle-control">
+                <div className="gear-preview__dresser-field-group">
+                  <label htmlFor="gear-armor-set-choice">
+                    Armor set · {careerLabels[previewCareer] ?? previewCareer}
+                  </label>
+                  <div className="gear-preview__set-cycle-control">
+                    <select
+                      id="gear-armor-set-choice"
+                      aria-label="Armor set for selected career"
+                      value={
+                        armorSetOptions.find(
+                          (set) =>
+                            set.id === selectedArmorSet ||
+                            set.aliases?.includes(selectedArmorSet),
+                        )?.id ?? selectedArmorSet
+                      }
+                      disabled={
+                        armorCatalogState !== 'ready' || !armorSetOptions.length
+                      }
+                      onChange={(event) => {
+                        const selected = armorSetOptions.find(
+                          (set) => set.id === event.target.value,
+                        );
+                        if (selected) selectArmorSet(selected);
+                      }}
+                    >
+                      <option value="">
+                        {armorCatalogState === 'loading' ||
+                        armorCatalogState === 'idle'
+                          ? 'Loading armor sets…'
+                          : armorCatalogState === 'error'
+                            ? 'Armor sets failed to load'
+                            : armorCatalogState === 'empty' ||
+                                !armorSetOptions.length
+                              ? 'No armor sets for this career'
+                              : 'Choose armor set'}
+                      </option>
+                      {armorSetGroups.map((group) => (
+                        <optgroup label={group.label} key={group.key}>
+                          {group.sets.map((set) => (
+                            <option value={set.id} key={set.id}>
+                              {set.displayName ?? set.name}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </div>
+                  {armorCatalogState === 'error' && (
+                    <button
+                      type="button"
+                      className="button is-small"
+                      onClick={() =>
+                        void loadCareerArmorSetCatalog(previewCareer)
+                      }
+                    >
+                      Retry armor catalogue
+                    </button>
+                  )}
+                </div>
+                <div className="gear-preview__dresser-field-group">
+                  <label htmlFor="gear-armor-piece-choice">Armor Piece</label>
                   <select
-                    id="gear-armor-set-choice"
-                    aria-label="Armour set for selected career"
-                    value={
-                      armorSetOptions.find(
-                        (set) =>
-                          set.id === selectedArmorSet ||
-                          set.aliases?.includes(selectedArmorSet),
-                      )?.id ?? selectedArmorSet
+                    id="gear-armor-piece-choice"
+                    value={selectedArmorPieceSlot}
+                    onChange={(event) =>
+                      setSelectedArmorPieceSlot(event.target.value as EquipSlot)
                     }
-                    disabled={
-                      armorCatalogState !== 'ready' || !armorSetOptions.length
-                    }
-                    onChange={(event) => {
-                      const selected = armorSetOptions.find(
-                        (set) => set.id === event.target.value,
-                      );
-                      if (selected) selectArmorSet(selected);
-                    }}
                   >
-                    <option value="">
-                      {armorCatalogState === 'loading' ||
-                      armorCatalogState === 'idle'
-                        ? 'Loading armour sets…'
-                        : armorCatalogState === 'error'
-                          ? 'Armour sets failed to load'
-                          : armorCatalogState === 'empty' ||
-                              !armorSetOptions.length
-                            ? 'No armour sets for this career'
-                            : 'Choose armour set'}
-                    </option>
-                    {armorSetGroups.map((group) => (
-                      <optgroup label={group.label} key={group.key}>
-                        {group.sets.map((set) => (
-                          <option value={set.id} key={set.id}>
-                            {set.displayName ?? set.name}
-                          </option>
-                        ))}
-                      </optgroup>
+                    {armorSlots.map((slot) => (
+                      <option value={slot} key={slot}>
+                        {slotLabels[slot] ?? slot}
+                      </option>
                     ))}
                   </select>
                 </div>
-                {armorCatalogState === 'error' && (
-                  <button
-                    type="button"
-                    className="button is-small"
-                    onClick={() =>
-                      void loadCareerArmorSetCatalog(previewCareer)
-                    }
-                  >
-                    Retry armour catalogue
-                  </button>
-                )}
-                <label htmlFor="gear-weapon-set-choice">Weapon set</label>
-                <div className="gear-preview__set-cycle-control">
-                  <select
-                    id="gear-weapon-set-choice"
-                    aria-label="Weapon set for selected career"
-                    value={
-                      weaponSetOptions.find(
-                        (set) =>
-                          set.id === selectedWeaponSet ||
-                          set.aliases?.includes(selectedWeaponSet),
-                      )?.id ?? selectedWeaponSet
-                    }
-                    disabled={
-                      weaponCatalogState !== 'ready' ||
-                      !heldItemMetadata ||
-                      !weaponSetOptions.length
-                    }
-                    onChange={(event) => {
-                      const selected = weaponSetOptions.find(
-                        (set) => set.id === event.target.value,
-                      );
-                      if (selected) selectWeaponSet(selected);
-                    }}
-                  >
-                    <option value="">
-                      {weaponCatalogState === 'loading' ||
-                      weaponCatalogState === 'idle'
-                        ? 'Loading weapon sets…'
-                        : heldItemMetadataError
-                          ? 'Held-item data failed to load'
-                          : !heldItemMetadata
-                            ? 'Loading handedness data…'
-                            : weaponCatalogState === 'error'
-                              ? 'Weapon sets failed to load'
-                              : weaponCatalogState === 'empty' ||
-                                  !weaponSetOptions.length
-                                ? 'No weapon sets for this career'
-                                : 'Choose weapon set'}
-                    </option>
-                    {weaponSetGroups.map((group) => (
-                      <optgroup label={group.label} key={group.key}>
-                        {group.sets.map((set) => (
-                          <option value={set.id} key={set.id}>
-                            {set.displayName ?? set.name}
-                          </option>
-                        ))}
-                      </optgroup>
-                    ))}
-                  </select>
-                </div>
-                {weaponCatalogState === 'error' && (
-                  <button
-                    type="button"
-                    className="button is-small"
-                    onClick={() =>
-                      void loadCareerArmorSetCatalog(previewCareer)
-                    }
-                  >
-                    Retry weapon catalogue
-                  </button>
-                )}
-                {heldItemMetadataError && (
-                  <small role="status">
-                    Authoritative held-item handedness data could not be loaded;
-                    weapon set choices are disabled.
-                  </small>
-                )}
-                {selectedWeaponSetName && (
-                  <small>Selected weapon set: {selectedWeaponSetName}</small>
-                )}
-                <label htmlFor="gear-cloak-choice">Cloak</label>
-                {currentCloakName && <small>Current: {currentCloakName}</small>}
-                {withItemTooltip(
-                  EquipSlot.Back,
-                  <select
-                    id="gear-cloak-choice"
-                    value={overrides[EquipSlot.Back]?.id ?? '__base__'}
-                    disabled={cloakLookup.loading}
-                    onChange={(event) => {
-                      const selectedId = event.target.value;
-                      const item = cloakLookup.data?.items.nodes.find(
-                        (choice) => choice.id === selectedId,
-                      );
-                      if (selectedId === '__base__')
-                        updateEquipmentOverride(EquipSlot.Back);
-                      else if (selectedId === '0')
-                        updateEquipmentOverride(EquipSlot.Back, {
-                          id: '0',
-                          name: 'Empty',
-                          iconUrl: emptySlotIcon(EquipSlot.Back),
-                          rarity: '',
-                          description: '',
-                          modelId: null,
-                          slot: EquipSlot.Back,
-                          careerRestriction: [],
-                          raceRestriction: [],
-                        });
-                      else if (item)
-                        updateEquipmentOverride(EquipSlot.Back, item);
-                    }}
-                  >
-                    <option value="__base__">Use current / set item</option>
-                    <option value="0">None</option>
-                    {(cloakLookup.data?.items.nodes ?? [])
-                      .filter((item) =>
-                        isGearItemCompatible(
-                          item,
-                          EquipSlot.Back,
-                          previewCareer,
-                          lookRace,
-                          lookBody,
-                          figures,
-                          heldModels,
-                        ),
-                      )
-                      .map((item) => (
+                <div className="gear-preview__dresser-field-group">
+                  {selectedArmorPieceItem.id !== '0' && (
+                    <small>Current: {selectedArmorPieceItem.name}</small>
+                  )}
+                  <label htmlFor="gear-armor-piece-item">
+                    {slotLabels[selectedArmorPieceSlot] ??
+                      selectedArmorPieceSlot}{' '}
+                    Item
+                  </label>
+                  {withItemTooltip(
+                    selectedArmorPieceSlot,
+                    <select
+                      id="gear-armor-piece-item"
+                      aria-label={`${slotLabels[selectedArmorPieceSlot] ?? selectedArmorPieceSlot} item`}
+                      value={
+                        overrides[selectedArmorPieceSlot]?.id ?? '__base__'
+                      }
+                      disabled={armorPieceLookupLoading}
+                      onChange={(event) => {
+                        const selectedId = event.currentTarget.value;
+                        const item = armorPieceOptions.find(
+                          (choice) => choice.id === selectedId,
+                        );
+                        if (selectedId === '__base__')
+                          updateEquipmentOverride(selectedArmorPieceSlot);
+                        else if (selectedId === '0')
+                          updateEquipmentOverride(
+                            selectedArmorPieceSlot,
+                            emptyWeaponItem(selectedArmorPieceSlot),
+                          );
+                        else if (item)
+                          updateEquipmentOverride(selectedArmorPieceSlot, item);
+                      }}
+                    >
+                      <option value="__base__">Use current / set item</option>
+                      <option value="0">None</option>
+                      {armorPieceOptions.map((item) => (
                         <option key={item.id} value={item.id}>
                           {item.name}
                         </option>
                       ))}
-                  </select>,
-                )}
-                <label className="gear-preview__show-plain">
-                  <input
-                    type="checkbox"
-                    checked={hidden.includes(EquipSlot.Back)}
-                    onChange={(event) =>
-                      setHidden((current) =>
-                        event.target.checked
-                          ? [...current, EquipSlot.Back]
-                          : current.filter((slot) => slot !== EquipSlot.Back),
-                      )
-                    }
-                  />{' '}
-                  Show plain cloak
-                </label>
-                <label htmlFor="gear-helm-choice">Helm</label>
-                {currentHelmName && <small>Current: {currentHelmName}</small>}
-                {withItemTooltip(
-                  EquipSlot.Helm,
-                  <select
-                    id="gear-helm-choice"
-                    value={overrides[EquipSlot.Helm]?.id ?? '__base__'}
-                    disabled={helmLookup.loading}
-                    onChange={(event) => {
-                      const selectedId = event.target.value;
-                      const item = helmLookup.data?.items.nodes.find(
-                        (choice) => choice.id === selectedId,
-                      );
-                      if (selectedId === '__base__')
-                        updateEquipmentOverride(EquipSlot.Helm);
-                      else if (selectedId === '0')
-                        updateEquipmentOverride(EquipSlot.Helm, {
-                          id: '0',
-                          name: 'Empty',
-                          iconUrl: emptySlotIcon(EquipSlot.Helm),
-                          rarity: '',
-                          description: '',
-                          modelId: null,
-                          slot: EquipSlot.Helm,
-                          careerRestriction: [],
-                          raceRestriction: [],
-                        });
-                      else if (item)
-                        updateEquipmentOverride(EquipSlot.Helm, item);
-                    }}
-                  >
-                    <option value="__base__">Use current / set item</option>
-                    <option value="0">None</option>
-                    {(helmLookup.data?.items.nodes ?? [])
-                      .filter((item) =>
-                        isGearItemCompatible(
-                          item,
-                          EquipSlot.Helm,
-                          previewCareer,
-                          lookRace,
-                          lookBody,
-                          figures,
-                          heldModels,
-                        ),
-                      )
-                      .map((item) => (
-                        <option key={item.id} value={item.id}>
-                          {item.name}
-                        </option>
-                      ))}
-                  </select>,
-                )}
-                <label className="gear-preview__show-plain">
-                  <input
-                    type="checkbox"
-                    checked={hidden.includes(EquipSlot.Helm)}
-                    onChange={(event) =>
-                      setHidden((current) =>
-                        event.target.checked
-                          ? [...current, EquipSlot.Helm]
-                          : current.filter((slot) => slot !== EquipSlot.Helm),
-                      )
-                    }
-                  />{' '}
-                  Show plain helm
-                </label>
+                    </select>,
+                  )}
+                  {!armorPieceLookupLoading && !armorPieceOptions.length && (
+                    <small role="status">
+                      No compatible{' '}
+                      {(
+                        slotLabels[selectedArmorPieceSlot] ??
+                        selectedArmorPieceSlot
+                      ).toLowerCase()}{' '}
+                      items are available for this career.
+                    </small>
+                  )}
+                </div>
                 {equipmentMessage && (
                   <small role="status">{equipmentMessage}</small>
                 )}
+              </div>
+            </section>
+            <section
+              className="gear-preview__dresser-section"
+              id="gear-dresser-weapons-panel"
+              role="tabpanel"
+              aria-labelledby="gear-dresser-weapons-tab"
+              hidden={dresserTab !== 'weapons'}
+            >
+              <div
+                className="gear-preview__dresser-fields"
+                role="group"
+                aria-label="Weapon set and slot selectors"
+              >
+                {weaponSetSelector}
+                {weaponCatalogCareer === previewCareer &&
+                  weaponCatalogState === 'ready' &&
+                  weaponSelectorState === 'loading' && (
+                    <small role="status">
+                      Loading eligible weapon options…
+                    </small>
+                  )}
+                {weaponCatalogCareer === previewCareer &&
+                  weaponSelectorState === 'error' && (
+                    <div className="gear-preview__weapon-selector-error">
+                      <small role="status">
+                        Weapon options could not be loaded.
+                      </small>
+                      <button
+                        className="button is-small"
+                        type="button"
+                        onClick={() => {
+                          weaponSelectorLoadKey.current = '';
+                          setWeaponSelectorRetry((current) => current + 1);
+                        }}
+                      >
+                        Retry weapon options
+                      </button>
+                    </div>
+                  )}
+                {heldSlots
+                  .filter((slot) => weaponKindsForSlot(slot).length > 0)
+                  .map((slot) => {
+                    const label = slotLabels[slot] ?? slot;
+                    const selected =
+                      slots.find((entry) => entry.equipSlot === slot)?.item ??
+                      emptyWeaponItem(slot);
+                    const mainHand =
+                      slots.find(
+                        (entry) => entry.equipSlot === EquipSlot.MainHand,
+                      )?.item ?? emptyWeaponItem(EquipSlot.MainHand);
+                    const offHandBlockedByTwoHander =
+                      slot === EquipSlot.OffHand &&
+                      mainHand.id !== '0' &&
+                      heldItemMetadata?.[mainHand.id]?.[4] === true;
+                    const options = weaponSelectorOptions(slot);
+                    return (
+                      <GearPreviewWeaponSelector
+                        key={slot}
+                        id={`gear-weapons-${slot}`}
+                        label={label}
+                        selectedItem={selected}
+                        options={options}
+                        getTwoHanded={
+                          slot === EquipSlot.MainHand
+                            ? (item) => heldItemMetadata?.[item.id]?.[4]
+                            : undefined
+                        }
+                        disabled={
+                          offHandBlockedByTwoHander ||
+                          weaponSlotDisabled(options.length)
+                        }
+                        disabledReason={
+                          offHandBlockedByTwoHander
+                            ? 'Choose a one-handed Main Hand weapon before equipping an Off Hand weapon.'
+                            : weaponSlotDisabledReason(slot, options.length)
+                        }
+                        renderTooltip={(item) => (
+                          <CharacterItemPopup
+                            item={item as unknown as ItemListEntryFragment}
+                            talismans={[]}
+                            itemsEquipped={itemsEquipped}
+                            popupClassName="popup gear-preview__item-tooltip"
+                          />
+                        )}
+                        onSelect={(item) => selectWeaponItem(slot, item)}
+                      />
+                    );
+                  })}
+                {weaponCatalogCareer === previewCareer &&
+                  weaponCatalogState === 'ready' &&
+                  !weaponSelectorItems.length &&
+                  weaponSelectorState === 'ready' && (
+                    <small>No compatible weapons are available.</small>
+                  )}
               </div>
             </section>
             <section
@@ -5937,77 +6397,89 @@ export const GearPreview = ({ id }: { id: number }) => {
                 role="group"
                 aria-label="Backdrop and character view settings"
               >
-                <label htmlFor="gear-backdrop">Backdrop</label>
-                <select
-                  id="gear-backdrop"
-                  value={backdrop}
-                  onChange={(event) => setBackdrop(event.target.value)}
-                >
-                  <option value="dark">
-                    Golden hall and stone platform · default
-                  </option>
-                  <option value="grey">Plain grey · Wartool</option>
-                  <option value="stone">Stone</option>
-                  <option value="forest">Forest</option>
-                  <option value="ember">Ember</option>
-                  <optgroup label="Warhammer client artwork">
-                    <option value="archmage2">Ancient Elven Ruins</option>
-                    <option value="brightWizard2">Imperial Tavern</option>
-                    <option value="chosen2">Chaos Sanctum</option>
-                    <option value="engineer2">Dwarven Stronghold</option>
-                    <option value="knight2">Imperial Fortress</option>
-                    <option value="shadowWarrior2">Twilight Valley</option>
-                    <option value="whiteLion2">Coastal Highlands</option>
-                    <option value="witchHunter1">Gothic Cathedral</option>
-                    <option value="blackOrc2">Greenskin Warfront</option>
-                    <option value="magus2">Chaos Ritual Chamber</option>
-                    <option value="marauder3">Frostbound Cavern</option>
-                    <option value="sorceress2">Ashen Expanse</option>
-                    <option value="squigHerder3">Badlands Canyon</option>
-                    <option value="witchElf2">Dark Elf Forest</option>
-                  </optgroup>
-                </select>
-                <label htmlFor="gear-stance">Weapons</label>
-                <select
-                  id="gear-stance"
-                  value={stance}
-                  disabled={!hasWeaponInHands}
-                  onChange={(event) => {
-                    setSelectedStance(event.target.value);
-                    setSelectedAnimation('');
-                  }}
-                >
-                  {stanceOptions.map((value) => (
-                    <option key={value} value={value}>
-                      {stanceLabel(value)}
+                <div className="gear-preview__dresser-field-group">
+                  <label htmlFor="gear-backdrop">Backdrop</label>
+                  <select
+                    id="gear-backdrop"
+                    value={backdrop}
+                    onChange={(event) => setBackdrop(event.target.value)}
+                  >
+                    <option value="dark">
+                      Golden hall and stone platform · default
                     </option>
-                  ))}
-                </select>
-                <label htmlFor="gear-animation">Pose</label>
-                <select
-                  id="gear-animation"
-                  value={animation}
-                  onChange={(event) => setSelectedAnimation(event.target.value)}
-                >
-                  <option value="__model__">Character default</option>
-                  {animationOptions.map(([name]) => (
-                    <option key={name} value={name}>
-                      {name.replaceAll('_', ' ')}
-                    </option>
-                  ))}
-                </select>
-                <label htmlFor="gear-speed">Animation speed</label>
-                <select
-                  id="gear-speed"
-                  value={speed}
-                  onChange={(event) => setSpeed(Number(event.target.value))}
-                >
-                  {[0.5, 0.75, 1, 1.25, 1.5].map((value) => (
-                    <option value={value} key={value}>
-                      {Math.round(value * 100)}%
-                    </option>
-                  ))}
-                </select>
+                    <option value="grey">Plain grey · Wartool</option>
+                    <option value="stone">Stone</option>
+                    <option value="forest">Forest</option>
+                    <option value="ember">Ember</option>
+                    <optgroup label="Warhammer client artwork">
+                      <option value="archmage2">Ancient Elven Ruins</option>
+                      <option value="brightWizard2">Imperial Tavern</option>
+                      <option value="chosen2">Chaos Sanctum</option>
+                      <option value="engineer2">Dwarven Stronghold</option>
+                      <option value="knight2">Imperial Fortress</option>
+                      <option value="shadowWarrior2">Twilight Valley</option>
+                      <option value="whiteLion2">Coastal Highlands</option>
+                      <option value="witchHunter1">Gothic Cathedral</option>
+                      <option value="blackOrc2">Greenskin Warfront</option>
+                      <option value="magus2">Chaos Ritual Chamber</option>
+                      <option value="marauder3">Frostbound Cavern</option>
+                      <option value="sorceress2">Ashen Expanse</option>
+                      <option value="squigHerder3">Badlands Canyon</option>
+                      <option value="witchElf2">Dark Elf Forest</option>
+                    </optgroup>
+                  </select>
+                </div>
+                {stanceOptions.length > 1 && (
+                  <div className="gear-preview__dresser-field-group">
+                    <label htmlFor="gear-stance">Weapon Stance</label>
+                    <select
+                      id="gear-stance"
+                      value={stance}
+                      disabled={!hasWeaponInHands}
+                      onChange={(event) => {
+                        setSelectedStance(event.target.value);
+                        setSelectedAnimation('');
+                      }}
+                    >
+                      {stanceOptions.map((value) => (
+                        <option key={value} value={value}>
+                          {stanceLabel(value)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+                <div className="gear-preview__dresser-field-group">
+                  <label htmlFor="gear-animation">Pose</label>
+                  <select
+                    id="gear-animation"
+                    value={animation}
+                    onChange={(event) =>
+                      setSelectedAnimation(event.target.value)
+                    }
+                  >
+                    <option value="__model__">Character default</option>
+                    {animationOptions.map(([name]) => (
+                      <option key={name} value={name}>
+                        {name.replaceAll('_', ' ')}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="gear-preview__dresser-field-group">
+                  <label htmlFor="gear-speed">Animation speed</label>
+                  <select
+                    id="gear-speed"
+                    value={speed}
+                    onChange={(event) => setSpeed(Number(event.target.value))}
+                  >
+                    {[0.5, 0.75, 1, 1.25, 1.5].map((value) => (
+                      <option value={value} key={value}>
+                        {Math.round(value * 100)}%
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div className="gear-preview__view-controls">
                   <label>
                     <input
@@ -6030,13 +6502,6 @@ export const GearPreview = ({ id }: { id: number }) => {
                     Animate
                   </label>
                 </div>
-                <button
-                  type="button"
-                  className="button is-small"
-                  onClick={() => fitRef.current?.()}
-                >
-                  Fit character
-                </button>
                 {motionWarning && <small role="status">{motionWarning}</small>}
               </div>
             </section>
@@ -6088,15 +6553,6 @@ export const GearPreview = ({ id }: { id: number }) => {
               >
                 Download item list
               </button>
-              {!rightPanelOpen && (
-                <button
-                  className="button is-small gear-preview__open-customization"
-                  type="button"
-                  onClick={() => setRightPanelOpen(true)}
-                >
-                  Customization
-                </button>
-              )}
               <button
                 className="button is-small"
                 ref={sameLookButtonRef}
@@ -6130,7 +6586,6 @@ export const GearPreview = ({ id }: { id: number }) => {
                   setRotate(false);
                   setAnimate(true);
                   setActiveTab('looks');
-                  setRightPanelOpen(true);
                   requestAnimationFrame(() =>
                     requestAnimationFrame(() => fitRef.current?.()),
                   );
@@ -6158,6 +6613,7 @@ export const GearPreview = ({ id }: { id: number }) => {
                 {(modelId || wartoolPlayerBaseBody) && body ? (
                   <div
                     className="gear-preview__stage"
+                    ref={stageRef}
                     style={{
                       background: backdrops[backdrop] ?? backdrops.dark,
                     }}
@@ -6186,6 +6642,14 @@ export const GearPreview = ({ id }: { id: number }) => {
                       {rotate ? 'Auto-rotate on · ' : ''}Drag to rotate · scroll
                       to zoom · zoom is limited
                     </div>
+                    <button
+                      className="button is-small gear-preview__fullscreen-exit"
+                      type="button"
+                      aria-label="Exit Full Screen"
+                      onClick={() => void toggleStageFullscreen()}
+                    >
+                      Exit Full Screen
+                    </button>
                   </div>
                 ) : (
                   <div className="notification is-warning is-light">
@@ -6505,435 +6969,349 @@ export const GearPreview = ({ id }: { id: number }) => {
             library.
           </p>
         </div>
-        {rightPanelOpen && (
-          <aside
-            className="gear-preview__customization-panel"
-            id="gear-preview-customization-panel"
-            aria-label="Customization"
-          >
-            <header className="gear-preview__panel-header">
-              <strong>Customization</strong>
-              <div className="gear-preview__panel-header-actions">
-                <button
-                  className="button is-small gear-preview__panel-header-button"
-                  type="button"
-                  onClick={randomizeAppearance}
-                  disabled={!appearanceArt || activeTab !== 'looks'}
-                >
-                  Randomize
-                </button>
-                <button
-                  className="button is-small gear-preview__panel-header-button"
-                  type="button"
-                  onClick={() => setRightPanelOpen(false)}
-                >
-                  Close
-                </button>
-              </div>
-            </header>
-            <nav
-              className="tabs is-boxed warhammer-profile-tabs gear-preview__panel-tabs"
-              role="tablist"
-              aria-label="Customization views"
-            >
-              <ul>
-                {(['looks', 'dyes'] as const).map((tab, index) => (
-                  <li
-                    className={activeTab === tab ? 'is-active' : ''}
-                    key={tab}
-                  >
-                    <button
-                      id={`gear-preview-${tab}-tab`}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTab === tab}
-                      aria-controls={`gear-preview-${tab}-panel`}
-                      tabIndex={activeTab === tab ? 0 : -1}
-                      title={
-                        tab === 'looks'
-                          ? 'Appearance controls update the preview character. Equipment appearance overrides are selected from the paperdoll slot actions.'
-                          : 'Left-click a dye for the primary channel; right-click for the secondary channel. Dye choices apply to the preview only.'
-                      }
-                      onClick={() => {
-                        if (tab === 'dyes') setDyeAssetsRequested(true);
-                        setActiveTab(tab);
-                      }}
-                      onKeyDown={(event) =>
-                        handlePanelTabKeyDown(event, index, 2, (nextIndex) =>
-                          setActiveTab((['looks', 'dyes'] as const)[nextIndex]),
-                        )
-                      }
-                    >
-                      <span className="warhammer-tab-label">
-                        {tab === 'looks' ? 'Looks' : 'Dyes'}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="gear-preview__customization-scroll">
-              <section
-                className="gear-preview__looks-panel"
-                id="gear-preview-looks-panel"
-                role="tabpanel"
-                aria-labelledby="gear-preview-looks-tab"
-                hidden={activeTab !== 'looks'}
-                data-career={previewCareer}
-                data-gender={lookGender}
-                data-art-id={appearanceArt?.artId ?? ''}
+        <aside
+          className="gear-preview__customization-panel"
+          id="gear-preview-customization-panel"
+          aria-label="Customization"
+        >
+          <header className="gear-preview__panel-header">
+            <strong>Customization</strong>
+            <div className="gear-preview__panel-header-actions">
+              <button
+                className="button is-small gear-preview__randomize-button"
+                type="button"
+                onClick={randomizeAppearance}
+                disabled={!appearanceArt || activeTab !== 'looks'}
               >
-                {appearanceArt ? (
-                  <>
-                    {unavailableAppearancePartKeys.size > 0 && (
-                      <small className="gear-preview__looks-note" role="status">
-                        An unavailable appearance model was skipped; a
-                        compatible available option is selected.
-                      </small>
-                    )}
-                    {faceGroup && (
-                      <section className="gear-preview__look-group">
-                        <strong>{faceFeature?.label}</strong>
+                Randomize
+              </button>
+            </div>
+          </header>
+          <nav
+            className="tabs is-boxed warhammer-profile-tabs gear-preview__panel-tabs"
+            role="tablist"
+            aria-label="Customization views"
+          >
+            <ul>
+              {(['looks', 'dyes'] as const).map((tab, index) => (
+                <li className={activeTab === tab ? 'is-active' : ''} key={tab}>
+                  <button
+                    id={`gear-preview-${tab}-tab`}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === tab}
+                    aria-controls={`gear-preview-${tab}-panel`}
+                    tabIndex={activeTab === tab ? 0 : -1}
+                    title={
+                      tab === 'looks'
+                        ? 'Appearance controls update the preview character. Equipment appearance overrides are selected from the paperdoll slot actions.'
+                        : 'Left-click a dye for the primary channel; right-click for the secondary channel. Dye choices apply to the preview only.'
+                    }
+                    onClick={() => {
+                      if (tab === 'dyes') setDyeAssetsRequested(true);
+                      setActiveTab(tab);
+                    }}
+                    onKeyDown={(event) =>
+                      handlePanelTabKeyDown(event, index, 2, (nextIndex) =>
+                        setActiveTab((['looks', 'dyes'] as const)[nextIndex]),
+                      )
+                    }
+                  >
+                    <span className="warhammer-tab-label">
+                      {tab === 'looks' ? 'Looks' : 'Dyes'}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="gear-preview__customization-scroll">
+            <section
+              className="gear-preview__looks-panel"
+              id="gear-preview-looks-panel"
+              role="tabpanel"
+              aria-labelledby="gear-preview-looks-tab"
+              hidden={activeTab !== 'looks'}
+              data-career={previewCareer}
+              data-gender={lookGender}
+              data-art-id={appearanceArt?.artId ?? ''}
+            >
+              {appearanceArt ? (
+                <>
+                  {unavailableAppearancePartKeys.size > 0 && (
+                    <small className="gear-preview__looks-note" role="status">
+                      An unavailable appearance model was skipped; a compatible
+                      available option is selected.
+                    </small>
+                  )}
+                  {faceGroup && (
+                    <section className="gear-preview__look-group">
+                      <strong>{faceFeature?.label}</strong>
+                      <select
+                        aria-label={faceFeature?.label ?? 'Face'}
+                        value={String(faceChoice?.value ?? '')}
+                        onChange={(event) => {
+                          const option = faceGroup.options.find(
+                            (choice) =>
+                              String(choice.value) === event.target.value,
+                          );
+                          if (!option) return;
+                          const head =
+                            option.parts.find((part) =>
+                              hasFigurePartKind(part, 'head'),
+                            ) ?? '';
+                          commitAppearanceAfterPreload(option.parts, () => {
+                            setSelectedHead(head);
+                            setSelectedFacialDetail('');
+                          });
+                        }}
+                      >
+                        {faceGroup.options.map((option) => (
+                          <option
+                            key={option.value}
+                            value={option.value}
+                            title={option.parts.join(', ')}
+                          >
+                            {optionName(
+                              'Face',
+                              option.value,
+                              `Face ${option.value + 1}`,
+                            )}
+                          </option>
+                        ))}
+                      </select>
+                    </section>
+                  )}
+                  {hairGroup && (
+                    <section className="gear-preview__look-group">
+                      <strong>{hairFeature?.label}</strong>
+                      <select
+                        aria-label={hairFeature?.label ?? 'Hair'}
+                        value={String(hairChoice?.value ?? '')}
+                        onChange={(event) => {
+                          const option = hairGroup.options.find(
+                            (choice) =>
+                              String(choice.value) === event.target.value,
+                          );
+                          if (!option) return;
+                          const hair =
+                            option.parts.find((part) =>
+                              hasFigurePartKind(part, 'hair'),
+                            ) ?? 'none';
+                          commitAppearanceAfterPreload(option.parts, () =>
+                            setSelectedHair(hair),
+                          );
+                        }}
+                      >
+                        {hairGroup.options.map((option) => (
+                          <option
+                            key={option.value}
+                            value={option.value}
+                            title={option.parts.join(', ')}
+                          >
+                            {optionName(
+                              'Hair',
+                              option.value,
+                              `Hair ${option.value + 1}`,
+                            )}
+                          </option>
+                        ))}
+                      </select>
+                    </section>
+                  )}
+                  {beardGroup && (
+                    <section className="gear-preview__look-group">
+                      <strong>{beardFeature?.label}</strong>
+                      <select
+                        aria-label={beardFeature?.label ?? 'Beard'}
+                        value={String(beardChoice?.value ?? '')}
+                        onChange={(event) => {
+                          const option = beardGroup.options.find(
+                            (choice) =>
+                              String(choice.value) === event.target.value,
+                          );
+                          if (!option) return;
+                          commitAppearanceAfterPreload(option.parts, () =>
+                            setSelectedBeard(String(option.value)),
+                          );
+                        }}
+                      >
+                        {beardGroup.options.map((option) => (
+                          <option
+                            key={option.value}
+                            value={option.value}
+                            title={option.parts.join(', ')}
+                          >
+                            {optionName(
+                              'Beard',
+                              option.value,
+                              option.parts.length
+                                ? `Beard ${option.value + 1}`
+                                : 'None',
+                            )}
+                          </option>
+                        ))}
+                      </select>
+                    </section>
+                  )}
+                  {detailGroups.map((group) => {
+                    const detailChoice = selectedOption(group);
+                    const partNames = group.options.flatMap(
+                      (option) => option.parts,
+                    );
+                    const groupLabel =
+                      creatorFeatures.find(
+                        (feature) => feature.index === group.index,
+                      )?.label ??
+                      (partNames.some((part) => part.includes('ear'))
+                        ? 'Ear adornment'
+                        : partNames.some((part) => part.includes('hacc'))
+                          ? 'Head adornment'
+                          : partNames.some((part) => part.includes('jewelry'))
+                            ? 'Facial adornment'
+                            : `Appearance detail ${group.index + 1}`);
+                    return (
+                      <section
+                        className="gear-preview__look-group"
+                        key={group.index}
+                      >
+                        <strong>{displayColorLabel(groupLabel)}</strong>
                         <select
-                          aria-label={faceFeature?.label ?? 'Face'}
-                          value={String(faceChoice?.value ?? '')}
+                          aria-label={displayColorLabel(groupLabel)}
+                          value={String(detailChoice?.value ?? '')}
                           onChange={(event) => {
-                            const option = faceGroup.options.find(
+                            const option = group.options.find(
                               (choice) =>
                                 String(choice.value) === event.target.value,
                             );
                             if (!option) return;
-                            const head =
-                              option.parts.find((part) =>
-                                hasFigurePartKind(part, 'head'),
-                              ) ?? '';
-                            commitAppearanceAfterPreload(option.parts, () => {
-                              setSelectedHead(head);
-                              setSelectedFacialDetail('');
-                            });
-                          }}
-                        >
-                          {faceGroup.options.map((option) => (
-                            <option
-                              key={option.value}
-                              value={option.value}
-                              title={option.parts.join(', ')}
-                            >
-                              {optionName(
-                                'Face',
-                                option.value,
-                                `Face ${option.value + 1}`,
-                              )}
-                            </option>
-                          ))}
-                        </select>
-                      </section>
-                    )}
-                    {hairGroup && (
-                      <section className="gear-preview__look-group">
-                        <strong>{hairFeature?.label}</strong>
-                        <select
-                          aria-label={hairFeature?.label ?? 'Hair'}
-                          value={String(hairChoice?.value ?? '')}
-                          onChange={(event) => {
-                            const option = hairGroup.options.find(
-                              (choice) =>
-                                String(choice.value) === event.target.value,
-                            );
-                            if (!option) return;
-                            const hair =
-                              option.parts.find((part) =>
-                                hasFigurePartKind(part, 'hair'),
-                              ) ?? 'none';
                             commitAppearanceAfterPreload(option.parts, () =>
-                              setSelectedHair(hair),
+                              setAppearanceSelections((current) => ({
+                                ...current,
+                                [group.index]: option.value,
+                              })),
                             );
                           }}
                         >
-                          {hairGroup.options.map((option) => (
+                          {group.options.map((option) => (
                             <option
                               key={option.value}
                               value={option.value}
                               title={option.parts.join(', ')}
                             >
                               {optionName(
-                                'Hair',
-                                option.value,
-                                `Hair ${option.value + 1}`,
-                              )}
-                            </option>
-                          ))}
-                        </select>
-                      </section>
-                    )}
-                    {beardGroup && (
-                      <section className="gear-preview__look-group">
-                        <strong>{beardFeature?.label}</strong>
-                        <select
-                          aria-label={beardFeature?.label ?? 'Beard'}
-                          value={String(beardChoice?.value ?? '')}
-                          onChange={(event) => {
-                            const option = beardGroup.options.find(
-                              (choice) =>
-                                String(choice.value) === event.target.value,
-                            );
-                            if (!option) return;
-                            commitAppearanceAfterPreload(option.parts, () =>
-                              setSelectedBeard(String(option.value)),
-                            );
-                          }}
-                        >
-                          {beardGroup.options.map((option) => (
-                            <option
-                              key={option.value}
-                              value={option.value}
-                              title={option.parts.join(', ')}
-                            >
-                              {optionName(
-                                'Beard',
+                                groupLabel,
                                 option.value,
                                 option.parts.length
-                                  ? `Beard ${option.value + 1}`
+                                  ? `${groupLabel} ${option.value + 1}`
                                   : 'None',
                               )}
                             </option>
                           ))}
                         </select>
                       </section>
-                    )}
-                    {detailGroups.map((group) => {
-                      const detailChoice = selectedOption(group);
-                      const partNames = group.options.flatMap(
-                        (option) => option.parts,
-                      );
-                      const groupLabel =
-                        creatorFeatures.find(
-                          (feature) => feature.index === group.index,
-                        )?.label ??
-                        (partNames.some((part) => part.includes('ear'))
-                          ? 'Ear adornment'
-                          : partNames.some((part) => part.includes('hacc'))
-                            ? 'Head adornment'
-                            : partNames.some((part) => part.includes('jewelry'))
-                              ? 'Facial adornment'
-                              : `Appearance detail ${group.index + 1}`);
-                      return (
-                        <section
-                          className="gear-preview__look-group"
-                          key={group.index}
-                        >
-                          <strong>{groupLabel}</strong>
-                          <select
-                            aria-label={groupLabel}
-                            value={String(detailChoice?.value ?? '')}
-                            onChange={(event) => {
-                              const option = group.options.find(
-                                (choice) =>
-                                  String(choice.value) === event.target.value,
-                              );
-                              if (!option) return;
-                              commitAppearanceAfterPreload(option.parts, () =>
-                                setAppearanceSelections((current) => ({
-                                  ...current,
-                                  [group.index]: option.value,
-                                })),
-                              );
-                            }}
-                          >
-                            {group.options.map((option) => (
-                              <option
-                                key={option.value}
-                                value={option.value}
-                                title={option.parts.join(', ')}
-                              >
-                                {optionName(
-                                  groupLabel,
-                                  option.value,
-                                  option.parts.length
-                                    ? `${groupLabel} ${option.value + 1}`
-                                    : 'None',
-                                )}
-                              </option>
-                            ))}
-                          </select>
-                        </section>
-                      );
-                    })}
-                    {creatorColorPanels.map(({ feature, palette }) => (
-                      <section
-                        className="gear-preview__look-group"
-                        key={feature.index}
-                      >
-                        <strong>{feature.label}</strong>
-                        <div className="gear-preview__look-colors">
-                          {palette.options
-                            .filter((option) =>
-                              Boolean(feature.optionNames[option.value]),
-                            )
-                            .map((option) => (
-                              <button
-                                type="button"
-                                key={option.value}
-                                disabled={
-                                  !manualPalettePreviewVerified ||
-                                  !option.availableAtCreation
-                                }
-                                aria-pressed={
-                                  creatorColorValue(feature) === option.value
-                                }
-                                aria-label={feature.optionNames[option.value]}
-                                title={feature.optionNames[option.value]}
-                                onClick={() => {
-                                  setAppearanceTintSetsRequested(true);
-                                  startTransition(() =>
-                                    setCreatorColorValue(feature, option.value),
-                                  );
-                                }}
-                                style={{ backgroundColor: option.color }}
-                              />
-                            ))}
-                        </div>
-                      </section>
-                    ))}
-                  </>
-                ) : (
-                  <p className="gear-preview__looks-note">
-                    Sourced face, hair, beard and palette choices are currently
-                    catalogued for Knight of the Blazing Sun. This character’s
-                    current career/body does not have a local appearance-choice
-                    record yet.
-                  </p>
-                )}
-              </section>
-              <section
-                className="gear-preview__dye-panel"
-                id="gear-preview-dyes-panel"
-                role="tabpanel"
-                aria-labelledby="gear-preview-dyes-tab"
-                hidden={activeTab !== 'dyes'}
-              >
-                <label className="gear-preview__dye-slot">
-                  Armour slot
-                  <select
-                    aria-label="Armour slot to dye"
-                    value={selectedDyeSlot}
-                    onChange={(event) =>
-                      setSelectedDyeSlot(event.target.value as EquipSlot)
-                    }
-                  >
-                    {armorSlots.map((slot) => (
-                      <option value={slot} key={slot}>
-                        {slotLabels[slot] ?? slot}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <p
-                  className="gear-preview__dyes-note"
-                  title="Preview-only dyes use the game dye catalogue and masked material compositor. Existing player dyes come from the character equipment record."
-                >
-                  Left-click for primary dye · right-click for secondary dye.
-                </p>
-                <div className="gear-preview__dye-channel">
-                  <strong>Primary dye · left-click</strong>
-                  <span>
-                    {dyeChannelLabel(
-                      selectedPreviewDyes?.primary,
-                      selectedDyeProfile?.primaryDye,
-                      selectedDyeItem?.basePrimaryDye,
-                    )}
-                  </span>
-                </div>
-                <div className="gear-preview__dye-channel">
-                  <strong>Secondary dye · right-click</strong>
-                  <span>
-                    {dyeChannelLabel(
-                      selectedPreviewDyes?.secondary,
-                      selectedDyeProfile?.secondaryDye,
-                      selectedDyeItem?.baseSecondaryDye,
-                    )}
-                  </span>
-                </div>
-                <label className="gear-preview__dye-search">
-                  Find a dye
-                  <input
-                    type="search"
-                    value={dyeSearch}
-                    onChange={(event) => setDyeSearch(event.target.value)}
-                    placeholder="Search game dyes"
-                  />
-                </label>
-                <div
-                  className="gear-preview__dye-palette"
-                  role="group"
-                  aria-label="Game dye palette"
-                >
-                  {availableDyes.map((dye) => {
-                    const selection = manualDyeSelections[selectedDyeSlot];
-                    const primary = selection?.primary === dye.id;
-                    const secondary = selection?.secondary === dye.id;
-                    return (
-                      <button
-                        type="button"
-                        disabled={!canDyeSelectedSlot}
-                        aria-pressed={primary || secondary}
-                        data-primary={primary}
-                        data-secondary={secondary}
-                        aria-label={`${dye.name}; left-click for primary dye, right-click for secondary dye`}
-                        title={`${dye.name} · Left-click: primary · Right-click: secondary`}
-                        key={dye.id}
-                        onClick={() =>
-                          setManualDyeSelections((current) => ({
-                            ...current,
-                            [selectedDyeSlot]: {
-                              ...current[selectedDyeSlot],
-                              primary: dye.id,
-                            },
-                          }))
-                        }
-                        onContextMenu={(event) => {
-                          event.preventDefault();
-                          if (!canDyeSelectedSlot) return;
-                          setManualDyeSelections((current) => ({
-                            ...current,
-                            [selectedDyeSlot]: {
-                              ...current[selectedDyeSlot],
-                              secondary: dye.id,
-                            },
-                          }));
-                        }}
-                        style={{
-                          backgroundColor: `rgb(${dye.diffuse[0]}, ${dye.diffuse[1]}, ${dye.diffuse[2]})`,
-                        }}
-                      />
                     );
                   })}
-                  {!availableDyes.length && (
-                    <span>No dyes match this search.</span>
+                  {creatorColorPanels.map(({ feature, palette }) => (
+                    <section
+                      className="gear-preview__look-group"
+                      key={feature.index}
+                    >
+                      <strong>{displayColorLabel(feature.label)}</strong>
+                      <div className="gear-preview__look-colors">
+                        {palette.options
+                          .filter((option) =>
+                            Boolean(feature.optionNames[option.value]),
+                          )
+                          .map((option) => (
+                            <button
+                              type="button"
+                              key={option.value}
+                              disabled={
+                                !manualPalettePreviewVerified ||
+                                !option.availableAtCreation
+                              }
+                              aria-pressed={
+                                creatorColorValue(feature) === option.value
+                              }
+                              aria-label={feature.optionNames[option.value]}
+                              title={feature.optionNames[option.value]}
+                              onClick={() => {
+                                setAppearanceTintSetsRequested(true);
+                                startTransition(() =>
+                                  setCreatorColorValue(feature, option.value),
+                                );
+                              }}
+                              style={{ backgroundColor: option.color }}
+                            />
+                          ))}
+                      </div>
+                    </section>
+                  ))}
+                </>
+              ) : (
+                <p className="gear-preview__looks-note">
+                  Sourced face, hair, beard and palette choices are currently
+                  catalogued for Knight of the Blazing Sun. This character’s
+                  current career/body does not have a local appearance-choice
+                  record yet.
+                </p>
+              )}
+            </section>
+            <section
+              className="gear-preview__dye-panel"
+              id="gear-preview-dyes-panel"
+              role="tabpanel"
+              aria-labelledby="gear-preview-dyes-tab"
+              hidden={activeTab !== 'dyes'}
+            >
+              <label className="gear-preview__dye-slot">
+                Armor slot
+                <select
+                  aria-label="Armor slot to dye"
+                  value={selectedDyeSlot}
+                  onChange={(event) =>
+                    setSelectedDyeSlot(event.target.value as EquipSlot)
+                  }
+                >
+                  {armorSlots.map((slot) => (
+                    <option value={slot} key={slot}>
+                      {slotLabels[slot] ?? slot}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <p
+                className="gear-preview__dyes-note"
+                title="Preview-only dyes use the game dye catalogue and masked material compositor. Existing player dyes come from the character equipment record."
+              >
+                Left-click for primary dye · right-click for secondary dye.
+              </p>
+              <div className="gear-preview__dye-channel">
+                <strong>Primary dye · left-click</strong>
+                <span>
+                  {dyeChannelLabel(
+                    selectedPreviewDyes?.primary,
+                    selectedDyeProfile?.primaryDye,
+                    selectedDyeItem?.basePrimaryDye,
                   )}
-                </div>
-                {!dyeCatalog && (
-                  <small role="status">Loading the game dye palette…</small>
-                )}
-                {dyeAssetsRequested && !dyeAssetsReady && (
-                  <small role="status">
-                    Loading game dye masks and material data…
-                  </small>
-                )}
-                {selectedDyeItem?.id === '0' && (
-                  <small>
-                    Select or equip an armour item in this slot to preview its
-                    dye.
-                  </small>
-                )}
-                {dyeAssetsReady &&
-                  selectedDyeItem?.id !== '0' &&
-                  !canDyeSelectedSlot && (
-                    <small>
-                      This item or its visible armour has no supported dye
-                      channels.
-                    </small>
+                </span>
+              </div>
+              <div className="gear-preview__dye-channel">
+                <strong>Secondary dye · right-click</strong>
+                <span>
+                  {dyeChannelLabel(
+                    selectedPreviewDyes?.secondary,
+                    selectedDyeProfile?.secondaryDye,
+                    selectedDyeItem?.baseSecondaryDye,
                   )}
+                </span>
+              </div>
+              <div
+                className="gear-preview__dye-actions"
+                aria-label="Quick Actions"
+              >
+                <strong>Quick Actions</strong>
                 <button
                   type="button"
                   className="gear-preview__dye-apply-all"
@@ -6959,7 +7337,7 @@ export const GearPreview = ({ id }: { id: number }) => {
                     );
                   }}
                 >
-                  Apply selected dyes to all armour slots
+                  Apply selected dyes to all armor slots
                 </button>
                 <button
                   type="button"
@@ -6974,10 +7352,89 @@ export const GearPreview = ({ id }: { id: number }) => {
                 >
                   Reset both channels for this slot
                 </button>
-              </section>
-            </div>
-          </aside>
-        )}
+              </div>
+              <label className="gear-preview__dye-search">
+                Find a dye
+                <input
+                  type="search"
+                  value={dyeSearch}
+                  onChange={(event) => setDyeSearch(event.target.value)}
+                  placeholder="Search game dyes"
+                />
+              </label>
+              <div
+                className="gear-preview__dye-palette"
+                role="group"
+                aria-label="Game dye palette"
+              >
+                {availableDyes.map((dye) => {
+                  const selection = manualDyeSelections[selectedDyeSlot];
+                  const primary = selection?.primary === dye.id;
+                  const secondary = selection?.secondary === dye.id;
+                  return (
+                    <button
+                      type="button"
+                      disabled={!canDyeSelectedSlot}
+                      aria-pressed={primary || secondary}
+                      data-primary={primary}
+                      data-secondary={secondary}
+                      aria-label={`${dye.name}; left-click for primary dye, right-click for secondary dye`}
+                      title={`${dye.name} · Left-click: primary · Right-click: secondary`}
+                      key={dye.id}
+                      onClick={() =>
+                        setManualDyeSelections((current) => ({
+                          ...current,
+                          [selectedDyeSlot]: {
+                            ...current[selectedDyeSlot],
+                            primary: dye.id,
+                          },
+                        }))
+                      }
+                      onContextMenu={(event) => {
+                        event.preventDefault();
+                        if (!canDyeSelectedSlot) return;
+                        setManualDyeSelections((current) => ({
+                          ...current,
+                          [selectedDyeSlot]: {
+                            ...current[selectedDyeSlot],
+                            secondary: dye.id,
+                          },
+                        }));
+                      }}
+                      style={{
+                        backgroundColor: `rgb(${dye.diffuse[0]}, ${dye.diffuse[1]}, ${dye.diffuse[2]})`,
+                      }}
+                    />
+                  );
+                })}
+                {!availableDyes.length && (
+                  <span>No dyes match this search.</span>
+                )}
+              </div>
+              {!dyeCatalog && (
+                <small role="status">Loading the game dye palette…</small>
+              )}
+              {dyeAssetsRequested && !dyeAssetsReady && (
+                <small role="status">
+                  Loading game dye masks and material data…
+                </small>
+              )}
+              {selectedDyeItem?.id === '0' && (
+                <small>
+                  Select or equip an armor item in this slot to preview its dye.
+                </small>
+              )}
+              {dyeAssetsReady &&
+                selectedDyeItem?.id !== '0' &&
+                !canDyeSelectedSlot && (
+                  <small>
+                    This item or its visible armor has no supported dye
+                    channels.
+                  </small>
+                )}
+            </section>
+          </div>
+        </aside>
       </section>
       {sameLookOpen && (
         <div
