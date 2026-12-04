@@ -329,6 +329,8 @@
     "type": "Type",
     "levelShort": "Lvl {{level}}",
     "renownRankShort": "RR {{rank}}",
+    "searchAllContent": "Search all content instead",
+    "searchPlayersOnly": "Search players only",
     "types": {
       "Character": "Character",
       "Guild": "Guild",

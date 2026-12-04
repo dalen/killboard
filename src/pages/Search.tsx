@@ -1,7 +1,7 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useTranslation } from 'react-i18next';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { CareerIcon } from '@/components/CareerIcon';
 import { GuildLink } from '@/components/global/GuildLink';
 import { SearchBox } from '@/components/global/SearchBox';
@@ -9,7 +9,7 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
 import { ItemPopupTrigger } from '@/components/item/ItemPopupTrigger';
 import { itemNameClass } from '@/itemUtils';
-import type { SearchQuery } from '@/__generated__/graphql';
+import type { SearchPlayersQuery, SearchQuery } from '@/__generated__/graphql';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import {
   type SearchResult,
@@ -157,6 +157,46 @@ export const SEARCH = gql`
   }
 `;
 
+export const SEARCH_PLAYERS = gql`
+  query SearchPlayers(
+    $query: String!
+    $first: Int
+    $last: Int
+    $before: String
+    $after: String
+  ) {
+    characters(
+      where: { name: { contains: $query } }
+      first: $first
+      last: $last
+      before: $before
+      after: $after
+    ) {
+      nodes {
+        __typename
+        id
+        name
+        level
+        career
+        renownRank
+        guildMembership {
+          guild {
+            id
+            name
+          }
+        }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+        hasPreviousPage
+        startCursor
+      }
+      totalCount
+    }
+  }
+`;
+
 const ResultIcon = ({
   result,
 }: {
@@ -240,14 +280,26 @@ export const Search = (): ReactElement => {
   const [perPage, setPerPage] = useState(25);
   const { t } = useTranslation(['common', 'pages']);
   const { query = '' } = useParams();
-  const { loading, error, data, refetch } = useQuery<SearchQuery>(SEARCH, {
+  const [searchParams] = useSearchParams();
+  const playersOnly = searchParams.get('scope') === 'players';
+  const unifiedSearch = useQuery<SearchQuery>(SEARCH, {
     variables: { first: perPage, query },
+    skip: playersOnly,
   });
+  const playersSearch = useQuery<SearchPlayersQuery>(SEARCH_PLAYERS, {
+    variables: { first: perPage, query },
+    skip: !playersOnly,
+  });
+  const loading = playersOnly ? playersSearch.loading : unifiedSearch.loading;
+  const error = playersOnly ? playersSearch.error : unifiedSearch.error;
+  const refetch = playersOnly ? playersSearch.refetch : unifiedSearch.refetch;
   const { width } = useWindowDimensions();
   const isMobile = width <= 768;
 
-  const search = data?.search;
-  const results = search?.nodes ?? [];
+  const connection = playersOnly
+    ? playersSearch.data?.characters
+    : unifiedSearch.data?.search;
+  const results = connection?.nodes ?? [];
 
   return (
     <div className="container is-max-desktop mt-2">
@@ -261,17 +313,32 @@ export const Search = (): ReactElement => {
           </li>
         </ul>
       </nav>
-      <SearchBox initialQuery={query} isPlayer />
+      <SearchBox initialQuery={query} scope={playersOnly ? 'players' : 'all'} />
+      <p className="help has-text-right">
+        <Link
+          to={
+            playersOnly
+              ? `/search/${encodeURIComponent(query)}`
+              : `/search/${encodeURIComponent(query)}?scope=players`
+          }
+        >
+          {t(
+            playersOnly
+              ? 'pages:searchPage.searchAllContent'
+              : 'pages:searchPage.searchPlayersOnly',
+          )}
+        </Link>
+      </p>
       {loading ? (
         <progress className="progress" aria-label={t('common:loading')} />
       ) : error ? (
         <ErrorMessage name={error.name} message={error.message} />
-      ) : search == null ? (
+      ) : connection == null ? (
         <ErrorMessage customText={t('common:notFound')} />
       ) : (
         <>
           <p className="help search-result-count">
-            {t('pages:searchPage.matchCount', { count: search.totalCount })}
+            {t('pages:searchPage.matchCount', { count: connection.totalCount })}
           </p>
           <div className="table-container">
             <table
@@ -330,7 +397,7 @@ export const Search = (): ReactElement => {
           </div>
           <QueryPagination
             layout="footer"
-            pageInfo={search.pageInfo}
+            pageInfo={connection.pageInfo}
             perPage={perPage}
             onPerPageChange={setPerPage}
             refetch={refetch}
