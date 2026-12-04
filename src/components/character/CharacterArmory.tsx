@@ -270,22 +270,96 @@ const ArmorySlot = ({
 const CHARACTER_ARMORY = gql`
   query GetCharacterArmory($id: ID!) {
     character(id: $id) {
+      id
+      name
+      career
+      race
+      gender
+      modelId
+      appearanceTraits
+      showHelm
+      showCloak
+      showCloakHeraldry
       items {
         ...EquippedCharacterItem
+        trophyLocation
+        trophyLocationIndex
         alternateAppearance {
+          id
           name
           iconUrl
+          modelId
         }
         primaryDye {
+          id
           name
           diffuse {
             hex
+            red
+            green
+            blue
+            intensity
+          }
+          specular {
+            red
+            green
+            blue
+            intensity
           }
         }
         secondaryDye {
+          id
           name
           diffuse {
             hex
+            red
+            green
+            blue
+            intensity
+          }
+          specular {
+            red
+            green
+            blue
+            intensity
+          }
+        }
+        item {
+          modelId
+          dyeable
+          basePrimaryDye {
+            id
+            name
+            diffuse {
+              hex
+              red
+              green
+              blue
+              intensity
+            }
+            specular {
+              red
+              green
+              blue
+              intensity
+            }
+          }
+          baseSecondaryDye {
+            id
+            name
+            diffuse {
+              hex
+              red
+              green
+              blue
+              intensity
+            }
+            specular {
+              red
+              green
+              blue
+              intensity
+            }
           }
         }
       }
@@ -379,6 +453,7 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
             {centerView === 'character' && (
               <div className="character-armory-character-stage">
                 <ArmoryViewerFallback
+                  character={character}
                   onReturnToBonuses={() => selectCenterView('gearBonuses')}
                 />
               </div>

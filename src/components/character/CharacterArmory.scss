@@ -105,6 +105,33 @@
     margin: 0;
   }
 
+  .character-armory-recorded-identity {
+    display: grid;
+    gap: 0.25rem 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    max-width: 100%;
+    text-align: left;
+    width: 22rem;
+
+    > div {
+      min-width: 0;
+    }
+
+    dt {
+      color: #a8c4e4;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+    }
+
+    dd {
+      color: #f2e6c9;
+      font-size: 0.76rem;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
   .button {
     background: rgba(32, 27, 18, 0.9);
     border-color: #8e7443;
