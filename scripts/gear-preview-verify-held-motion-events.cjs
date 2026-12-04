@@ -142,10 +142,15 @@ const data = JSON.parse(
   ),
 );
 assert.equal(data.schema, 'emissaryx/gear-preview/held-motion-events/1');
-assert.equal(data.rows.length, 12);
+assert.equal(data.rows.length, 15);
 assert.ok(
   data.rows.some(
     (row) => row.action === 'draw_ranged' && row.type === 4 && row.target === 3,
+  ),
+);
+assert.ok(
+  data.rows.some(
+    (row) => row.action === 'draw_off' && row.type === 4 && row.target === 2,
   ),
 );
 assert.ok(

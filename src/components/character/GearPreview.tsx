@@ -5189,7 +5189,9 @@ export const GearPreview = ({ id }: { id: number }) => {
         : item.equipSlot === EquipSlot.OffHand
           ? 1
           : 2;
-    const bone = heldBoneFor(model, item.equipSlot, rangedDrawn);
+    // Keep a stable hand target while the source motion is playing. The client changes
+    // attachment at its draw/holster event, so stance changes must not pre-stow this Root.
+    const bone = heldBoneFor(model, item.equipSlot, false);
     const stowBone = heldBoneFor(model, item.equipSlot, rangedDrawn, true);
     return bone && stowBone
       ? [{ model: model.nifName, bone, stowBone, slot }]
