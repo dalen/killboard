@@ -20,7 +20,7 @@ const groupKinds: [RegExp, string][] = [
   [/_ears?_/, 'Ears'],
   [/_tusks?_/, 'Tusks'],
   [/_earrings?_/, 'Earrings'],
-  [/_(?:jewelry|jewellery)_/, 'Jewellery'],
+  [/_(?:jewelry|jewellery)_/, 'Jewelry'],
   [/_(?:paint|warpaint|tattoo)_/, 'Paint'],
   [/_horns?_/, 'Horns'],
   [/_eyes?_/, 'Eyes'],

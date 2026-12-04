@@ -3384,7 +3384,7 @@ export const GearPreview = ({ id }: { id: number }) => {
         );
       const indexedCareer = clientArmourIndex.careers[career];
       if (!indexedCareer || !Array.isArray(indexedCareer.sets))
-        throw new Error(`No authorized armour index exists for ${career}`);
+        throw new Error(`No authorized armor index exists for ${career}`);
       const cacheKey = `gear-preview:career-set-catalog:v7:${clientArmourIndex.sourceRevision}:${career}`;
       let unresolvedArmourCandidateIds: string[] = [];
       let unresolvedArmourSets: IndexedArmourCatalog['unresolvedMemberIds'] =
@@ -3468,7 +3468,7 @@ export const GearPreview = ({ id }: { id: number }) => {
             setEquipmentMessage(
               hasArmourSets
                 ? ''
-                : `No armour sets are available for ${careerLabels[career] ?? career}. You can still equip items manually.`,
+                : `No armor sets are available for ${careerLabels[career] ?? career}. You can still equip items manually.`,
             );
             return;
           }
@@ -3484,7 +3484,7 @@ export const GearPreview = ({ id }: { id: number }) => {
       setWeaponCatalogState('loading');
       setArmourCatalogueNotice('');
       setEquipmentMessage(
-        `Loading armour and weapon sets usable by ${careerLabels[career] ?? career}…`,
+        `Loading armor and weapon sets usable by ${careerLabels[career] ?? career}…`,
       );
       const loadArmourCatalogFromIndex = async (
         snapshot?: CareerCatalogueSnapshot,
@@ -3492,9 +3492,9 @@ export const GearPreview = ({ id }: { id: number }) => {
         if (!figures || !heldModels)
           throw new Error('Character compatibility data is unavailable');
         if (indexedCareer.sets.some((set) => !Array.isArray(set.itemIds)))
-          throw new Error('Authorized armour index contains an invalid set');
+          throw new Error('Authorized armor index contains an invalid set');
         if (!ids.length)
-          throw new Error('Authorized armour index contains no item IDs');
+          throw new Error('Authorized armor index contains no item IDs');
         const rows: GearSetCatalogItem[] = [];
         const unresolvedIds = new Set<string>();
         if (snapshot) {
@@ -3516,7 +3516,7 @@ export const GearPreview = ({ id }: { id: number }) => {
             });
             if (!isCurrent()) return null;
             if (!result.data)
-              throw new Error('Authorized armour item query returned no data');
+              throw new Error('Authorized armor item query returned no data');
             const returned = new Map(
               result.data.items.nodes.map((item) => [item.id, item]),
             );
@@ -3721,10 +3721,10 @@ export const GearPreview = ({ id }: { id: number }) => {
       const careerLabel = careerLabels[career] ?? career;
       setEquipmentMessage(
         !armorRows
-          ? `Armour sets could not be loaded for ${careerLabel}. You can still equip items manually.`
+          ? `Armor sets could not be loaded for ${careerLabel}. You can still equip items manually.`
           : armorRows.some((item) => item.itemSet?.id)
             ? ''
-            : `No armour sets are available for ${careerLabel}. You can still equip items manually.`,
+            : `No armor sets are available for ${careerLabel}. You can still equip items manually.`,
       );
     } catch {
       if (isCurrent()) {
@@ -4445,7 +4445,7 @@ export const GearPreview = ({ id }: { id: number }) => {
         : '';
       const replacementNote =
         kind === 'armor'
-          ? 'other armour slots cleared'
+          ? 'other armor slots cleared'
           : replaceSlots.includes(EquipSlot.RangedWeapon)
             ? 'melee weapons preserved'
             : 'ranged weapon preserved';
@@ -4870,12 +4870,12 @@ export const GearPreview = ({ id }: { id: number }) => {
     if (sequence !== careerChangeSequence.current) return;
     setEquipmentMessage(
       armourLoaded && weaponsLoaded
-        ? 'Loaded the compatible Sovereign armour and Besieger weapon configuration.'
+        ? 'Loaded the compatible Sovereign armor and Besieger weapon configuration.'
         : armourLoaded
-          ? 'Loaded Sovereign armour; no compatible Besieger weapon configuration was returned.'
+          ? 'Loaded Sovereign armor; no compatible Besieger weapon configuration was returned.'
           : weaponsLoaded
-            ? 'Loaded Besieger weapons; no compatible Sovereign armour set was returned.'
-            : `No compatible Sovereign armour or Besieger weapons were returned for ${careerLabels[nextCareer] ?? nextCareer}.`,
+            ? 'Loaded Besieger weapons; no compatible Sovereign armor set was returned.'
+            : `No compatible Sovereign armor or Besieger weapons were returned for ${careerLabels[nextCareer] ?? nextCareer}.`,
     );
     setCameraFitVersion((version) => version + 1);
   };
@@ -5306,7 +5306,7 @@ export const GearPreview = ({ id }: { id: number }) => {
   };
   const selectedSlotName =
     selectedSlot === EquipSlot.Body
-      ? 'Body Armour'
+      ? 'Body Armor'
       : (slotLabels[selectedSlot] ?? selectedSlot.replaceAll('_', ' '));
   const itemSearchTitle =
     itemPickerMode === 'appearance'
@@ -6599,7 +6599,7 @@ export const GearPreview = ({ id }: { id: number }) => {
             <div className="gear-preview__room-layout">
               <div
                 className="gear-preview__slots gear-preview__slots--left"
-                aria-label="Event and armour slots"
+                aria-label="Event and armor slots"
               >
                 {slots
                   .filter(({ equipSlot }) =>
