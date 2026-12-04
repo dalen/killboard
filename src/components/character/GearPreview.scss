@@ -1817,7 +1817,9 @@
 .gear-preview__dresser select option,
 .gear-preview__looks-panel select option,
 .gear-preview__dye-panel select option {
-  color: #e6e2d8;
+  &:where(:not([class*='item-name-'])) {
+    color: #e6e2d8;
+  }
   background-color: #101010;
   font-family: 'Age of Reckoning UI', Arial, sans-serif;
 }
@@ -1825,7 +1827,9 @@
 .gear-preview__dresser select option:checked,
 .gear-preview__looks-panel select option:checked,
 .gear-preview__dye-panel select option:checked {
-  color: #f3db70;
+  &:where(:not([class*='item-name-'])) {
+    color: #f3db70;
+  }
   background-color: #322817;
 }
 
