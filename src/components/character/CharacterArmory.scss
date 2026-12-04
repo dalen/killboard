@@ -72,6 +72,186 @@
   width: 100%;
 }
 
+.character-armory-center-tabs {
+  width: 100%;
+}
+
+.character-armory-character-panel-content {
+  min-width: 0;
+  width: 100%;
+}
+
+.character-armory-character-stage {
+  align-items: stretch;
+  background-color: #050505;
+  border: 8px solid transparent;
+  border-image: url('/gear-preview/ui/window-frame.png') 8 11 19 11 / 8px 11px
+    19px 11px / 0 stretch;
+  display: flex;
+  height: clamp(340px, 44vh, 420px);
+  min-width: 0;
+  width: 100%;
+}
+
+.character-armory-viewer-loading-stage {
+  align-items: center;
+  justify-content: center;
+}
+
+.character-armory-viewer-model {
+  display: flex;
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+}
+
+.character-armory-viewer-model [data-renderer='wartool'] {
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+}
+
+.character-armory-viewer-unavailable {
+  align-items: center;
+  color: #a8c4e4;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+  gap: 0.75rem;
+  line-height: 1.45;
+  max-width: 24rem;
+  padding: 1rem;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+
+  .character-armory-recorded-identity {
+    display: grid;
+    gap: 0.25rem 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    max-width: 100%;
+    text-align: left;
+    width: 22rem;
+
+    > div {
+      min-width: 0;
+    }
+
+    dt {
+      color: #a8c4e4;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+    }
+
+    dd {
+      color: #f2e6c9;
+      font-size: 0.76rem;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .button {
+    background: rgba(32, 27, 18, 0.9);
+    border-color: #8e7443;
+    color: #dec032;
+
+    &:hover,
+    &:focus-visible {
+      border-color: #e1bd58;
+      color: #fff0a1;
+    }
+  }
+}
+
+.character-armory-viewer-layout {
+  min-width: 0;
+  width: 100%;
+}
+
+.character-armory-viewer-model {
+  min-height: 0;
+}
+
+.character-armory-viewer-model.is-locked {
+  pointer-events: none;
+}
+
+.character-armory-viewer-model.is-locked * {
+  pointer-events: none;
+}
+
+.character-armory-viewer-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.65rem;
+  margin-top: 0.35rem;
+  min-width: 0;
+
+  .checkbox {
+    color: #d8d0bd;
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  input[type='checkbox'] {
+    accent-color: #c7a94f;
+    margin-right: 0.18rem;
+    vertical-align: -1px;
+  }
+}
+
+.character-armory-viewer-background {
+  align-items: center;
+  color: #b8ad97;
+  display: flex;
+  font-size: 0.66rem;
+  gap: 0.3rem;
+  min-width: 8.5rem;
+
+  select {
+    background: #191815;
+    border: 1px solid #62533a;
+    border-radius: 2px;
+    color: #e8dfca;
+    flex: 1 1 auto;
+    font: inherit;
+    min-width: 0;
+    padding: 0.18rem 0.28rem;
+  }
+}
+
+.character-armory-viewer-controls .character-armory-viewer-reset {
+  background: rgba(32, 27, 18, 0.9);
+  border-color: #8e7443;
+  color: #dec032;
+  font-size: 0.65rem;
+  height: 1.65rem;
+  margin-left: auto;
+  padding: 0.1rem 0.35rem;
+
+  &:hover,
+  &:focus-visible {
+    border-color: #e1bd58;
+    color: #fff0a1;
+  }
+}
+
+.character-armory-viewer-guide {
+  border-top: 1px solid rgba(142, 116, 67, 0.35);
+  color: #88806e;
+  font-size: 0.58rem;
+  line-height: 1.35;
+  margin: 0.3rem 0 0;
+  padding-top: 0.28rem;
+  text-align: center;
+}
+
 .character-armory-stats-window {
   background: rgba(0, 0, 0, 0.9);
   border: 8px solid transparent;
