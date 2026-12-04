@@ -2835,6 +2835,9 @@ export const GearPreview = ({ id }: { id: number }) => {
   >('equipment');
   const [selectedArmorPieceSlot, setSelectedArmorPieceSlot] =
     useState<EquipSlot>(EquipSlot.Back);
+  const [cloakGalleryOpen, setCloakGalleryOpen] = useState(false);
+  const [cloakGallerySearch, setCloakGallerySearch] = useState('');
+  const [cloakGalleryDyeableOnly, setCloakGalleryDyeableOnly] = useState(false);
   const [weaponSelectorRetry, setWeaponSelectorRetry] = useState(0);
   useEffect(() => {
     if (
@@ -6308,6 +6311,111 @@ export const GearPreview = ({ id }: { id: number }) => {
                       ).toLowerCase()}{' '}
                       items are available for this career.
                     </small>
+                  )}
+                  {selectedArmorPieceSlot === EquipSlot.Back && (
+                    <div className="gear-preview__cloak-gallery">
+                      <button
+                        type="button"
+                        className="button is-small"
+                        aria-expanded={cloakGalleryOpen}
+                        aria-controls="gear-cloak-gallery"
+                        onClick={() => setCloakGalleryOpen((open) => !open)}
+                      >
+                        {cloakGalleryOpen
+                          ? 'Close cloak gallery'
+                          : 'Cloak gallery'}
+                      </button>
+                      {cloakGalleryOpen && (
+                        <section
+                          id="gear-cloak-gallery"
+                          aria-label="Cloak gallery"
+                        >
+                          <label htmlFor="gear-cloak-gallery-search">
+                            Search cloaks
+                          </label>
+                          <input
+                            id="gear-cloak-gallery-search"
+                            type="search"
+                            value={cloakGallerySearch}
+                            onChange={(event) =>
+                              setCloakGallerySearch(event.target.value)
+                            }
+                          />
+                          <label>
+                            <input
+                              type="checkbox"
+                              checked={cloakGalleryDyeableOnly}
+                              onChange={(event) =>
+                                setCloakGalleryDyeableOnly(event.target.checked)
+                              }
+                            />
+                            Dyeable
+                          </label>
+                          {armorPieceLookupLoading ? (
+                            <p role="status">Loading compatible cloaks…</p>
+                          ) : (
+                            <div className="gear-preview__cloak-gallery-grid">
+                              {armorPieceOptions
+                                .filter((item) =>
+                                  item.name
+                                    .toLocaleLowerCase()
+                                    .includes(
+                                      cloakGallerySearch
+                                        .trim()
+                                        .toLocaleLowerCase(),
+                                    ),
+                                )
+                                .filter(
+                                  (item) =>
+                                    !cloakGalleryDyeableOnly || item.dyeable,
+                                )
+                                .filter(
+                                  (item) =>
+                                    !item.raceRestriction.length ||
+                                    item.raceRestriction.includes(
+                                      raceEnum[lookRace],
+                                    ),
+                                )
+                                .map((item) => (
+                                  <article key={item.id}>
+                                    {item.iconUrl && (
+                                      <img
+                                        src={item.iconUrl}
+                                        alt=""
+                                        loading="lazy"
+                                      />
+                                    )}
+                                    <strong>{item.name}</strong>
+                                    {item.description && (
+                                      <p>{item.description}</p>
+                                    )}
+                                    {item.dyeable && <small>Dyeable</small>}
+                                    <button
+                                      type="button"
+                                      className="button is-small"
+                                      onClick={() =>
+                                        updateEquipmentOverride(
+                                          EquipSlot.Back,
+                                          item,
+                                        )
+                                      }
+                                    >
+                                      Try on
+                                    </button>
+                                  </article>
+                                ))}
+                            </div>
+                          )}
+                          {!armorPieceLookupLoading &&
+                            !armorPieceOptions.length && (
+                              <p role="status">
+                                No compatible cloaks are available for this
+                                career.
+                              </p>
+                            )}
+                        </section>
+                      )}
+                    </div>
                   )}
                 </div>
                 {equipmentMessage && (
