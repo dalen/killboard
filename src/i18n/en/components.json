@@ -165,7 +165,8 @@
     "viewFeud": "View feud"
   },
   "searchBox": {
-    "placeholder": "Search"
+    "placeholder": "Search",
+    "submit": "Search"
   },
   "global": {
     "errorMessage": {
