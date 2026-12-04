@@ -3,6 +3,7 @@ import eventIndex from '../../../public/gear-preview/held-motion-events.v1.json'
 import {
   clipHeldMotionOrders,
   heldMotionOrders,
+  heldMotionRowsForWeaponPose,
   heldMotionStateAt,
 } from './gearPreviewHeldMotion';
 
@@ -61,5 +62,45 @@ describe('source event driven weapon transitions', () => {
         new Map([[0, { hidden: false, stowed: true }]]),
       ).get(0),
     ).toEqual({ hidden: false, stowed: true });
+  });
+
+  it('routes main-hand combat mappings to the drawn ranged slot for ranged poses', () => {
+    expect(
+      heldMotionRowsForWeaponPose(
+        [
+          { action: 'draw_main', type: 4, target: 1 },
+          { action: 'holster_main', type: 3, target: 1 },
+          { action: 'draw_off', type: 4, target: 2 },
+        ],
+        true,
+      ),
+    ).toEqual([
+      { action: 'draw_main', type: 4, target: 3 },
+      { action: 'holster_main', type: 3, target: 3 },
+      { action: 'draw_off', type: 4, target: 2 },
+    ]);
+    expect(
+      heldMotionRowsForWeaponPose(
+        [{ action: 'draw_main', type: 4, target: 1 }],
+        false,
+      ),
+    ).toEqual([{ action: 'draw_main', type: 4, target: 1 }]);
+  });
+
+  it('keeps the ranged weapon held until the mapped draw event fires', () => {
+    const rangedRows = heldMotionRowsForWeaponPose(
+      [{ action: 'draw_main', type: 4, target: 1 }],
+      true,
+    );
+    const baseline = new Map([[2, { hidden: false, stowed: true }]]);
+    const orders = [{ time: 0.25, type: 4, target: rangedRows[0].target }];
+    expect(heldMotionStateAt(orders, 0.24, baseline).get(2)).toEqual({
+      hidden: false,
+      stowed: true,
+    });
+    expect(heldMotionStateAt(orders, 0.25, baseline).get(2)).toEqual({
+      hidden: false,
+      stowed: false,
+    });
   });
 });
