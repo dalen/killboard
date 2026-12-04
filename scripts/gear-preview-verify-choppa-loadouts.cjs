@@ -98,7 +98,7 @@ withGearPreviewBrowser(async (browser) => {
   const offId = (option) => option.value.split(':')[3];
   const dualWield = options.find(
     (option) =>
-      /^1h ·/i.test(option.label) &&
+      /^One-handed ·/i.test(option.label) &&
       option.value.includes('+off-') &&
       !option.value.endsWith(':none') &&
       itemById.get(mainId(option))?.type === 'AXE' &&
