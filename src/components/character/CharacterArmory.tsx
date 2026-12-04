@@ -96,7 +96,7 @@ const LEFT_SLOT_GROUPS: { title: string; slots: ArmorySlotDefinition[] }[] = [
 
 const RIGHT_SLOT_GROUPS: { title: string; slots: ArmorySlotDefinition[] }[] = [
   {
-    title: 'Jewelry',
+    title: 'jewellery',
     slots: [
       EquipSlot.Jewellery1,
       EquipSlot.Jewellery2,
