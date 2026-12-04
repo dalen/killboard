@@ -174,6 +174,10 @@ const App = () => {
 
         <Route path="/items" element={<Items />} />
         <Route path="/equipment" element={<Items equipmentMode />} />
+        <Route
+          path="/equipment/armor-sets"
+          element={<Items equipmentMode armorSets />}
+        />
         <Route path="/item-compare" element={<ItemCompare />} />
         <Route path="/gameobjects" element={<GameObjects />} />
         <Route path="/item/:id" element={<Item tab="vendors" />} />

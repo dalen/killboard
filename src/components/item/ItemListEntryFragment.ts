@@ -52,6 +52,7 @@ export const ITEM_FRAGMENT = gql`
     stats {
       stat
       value
+      percentage
     }
   }
 `;

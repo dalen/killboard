@@ -16,6 +16,7 @@ import {
   SortEnumType,
   Stat,
 } from '@/__generated__/graphql';
+import { CareerIconPicker } from '@/components/global/CareerIconPicker';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { QueryPagination } from '@/components/global/QueryPagination';
 import {
@@ -28,6 +29,7 @@ import { ItemListEntry } from '@/components/item/ItemListEntry';
 import { ITEM_FRAGMENT } from '@/components/item/ItemListEntryFragment';
 import { itemNameClass } from '@/itemUtils';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
+import { ArmorSetOverview } from '@/components/item/ArmorSetOverview';
 import { EquipmentSets } from '@/components/item/EquipmentSets';
 import './Equipment.scss';
 
@@ -327,15 +329,28 @@ const NumericFilter = ({
   );
 };
 
+type EquipmentView = 'browse' | 'armorSets' | 'sets';
+
 export const Items = ({
   equipmentMode = false,
+  armorSets = false,
 }: {
   equipmentMode?: boolean;
+  /** Show the Equipment page's armor sets tab (/equipment/armor-sets). */
+  armorSets?: boolean;
 }): ReactElement => {
   const [perPage, setPerPage] = useState(25);
   const [search, setSearch] = useSearchParams();
   const selectedCareer = getCareer(search);
-  const isSetView = equipmentMode && search.get('view') === 'sets';
+  const view: EquipmentView = !equipmentMode
+    ? 'browse'
+    : armorSets
+      ? 'armorSets'
+      : search.get('view') === 'sets'
+        ? 'sets'
+        : 'browse';
+  // The item search only runs on the browse tab.
+  const isSetView = view !== 'browse';
   const [draftSearch, setDraftSearch] = useState(
     () => new URLSearchParams(search),
   );
@@ -379,16 +394,6 @@ export const Items = ({
   );
   const { width } = useWindowDimensions();
   const isMobile = width <= 768;
-  const careers = Object.values(Career).toSorted((left, right) =>
-    t(`enums:career.${left}`).localeCompare(t(`enums:career.${right}`)),
-  );
-  const careerOptions = [
-    { value: 'all', label: t('pages:equipment.allCareers') },
-    ...careers.map((career) => ({
-      value: career,
-      label: t(`enums:career.${career}`),
-    })),
-  ];
   const updateCareer = (career?: Career) => {
     const next = new URLSearchParams(search);
     if (career) {
@@ -498,44 +503,43 @@ export const Items = ({
   ));
   const renderCareerPicker = () => (
     <WarhammerFilterPanel className="equipment-career-panel">
-      <div className="equipment-career-picker">
-        <WarhammerSelect
-          id="equipment-career-select"
-          label={t('pages:equipment.chooseCareer')}
-          value={selectedCareer ?? 'all'}
-          options={careerOptions}
-          onChange={(career) =>
-            updateCareer(career === 'all' ? undefined : (career as Career))
-          }
-        />
-      </div>
+      <CareerIconPicker
+        selected={selectedCareer}
+        onChange={updateCareer}
+        label={t('pages:equipment.chooseCareer')}
+        allLabel={t('pages:equipment.allCareers')}
+      />
     </WarhammerFilterPanel>
   );
-  const equipmentModeUrl = (view?: 'browse' | 'sets'): string => {
+  const equipmentModeUrl = (target: EquipmentView): string => {
     const next = new URLSearchParams(search);
-    if (view === 'sets') next.set('view', 'sets');
+    if (target === 'sets') next.set('view', 'sets');
     else next.delete('view');
-    return `/equipment${next.size ? `?${next.toString()}` : ''}`;
+    const path =
+      target === 'armorSets' ? '/equipment/armor-sets' : '/equipment';
+    return `${path}${next.size ? `?${next.toString()}` : ''}`;
   };
+  const equipmentTabs: { view: EquipmentView; label: string }[] = [
+    { view: 'browse', label: t('pages:equipment.browseEquipment') },
+    { view: 'armorSets', label: t('pages:equipment.armorSets') },
+    { view: 'sets', label: t('pages:equipment.compareSets') },
+  ];
   const renderEquipmentModeTabs = () => (
     <div className="tabs is-boxed warhammer-profile-tabs equipment-mode-tabs">
       <ul>
-        <li className={!isSetView ? 'is-active' : undefined}>
-          <Link
-            to={equipmentModeUrl('browse')}
-            aria-current={!isSetView ? 'page' : undefined}
+        {equipmentTabs.map((tab) => (
+          <li
+            key={tab.view}
+            className={tab.view === view ? 'is-active' : undefined}
           >
-            {t('pages:equipment.browseEquipment')}
-          </Link>
-        </li>
-        <li className={isSetView ? 'is-active' : undefined}>
-          <Link
-            to={equipmentModeUrl('sets')}
-            aria-current={isSetView ? 'page' : undefined}
-          >
-            {t('pages:equipment.compareSets')}
-          </Link>
-        </li>
+            <Link
+              to={equipmentModeUrl(tab.view)}
+              aria-current={tab.view === view ? 'page' : undefined}
+            >
+              {tab.label}
+            </Link>
+          </li>
+        ))}
       </ul>
     </div>
   );
@@ -561,11 +565,15 @@ export const Items = ({
         </header>
         {renderCareerPicker()}
         {renderEquipmentModeTabs()}
-        <EquipmentSets
-          career={selectedCareer}
-          search={search}
-          setSearch={setSearch}
-        />
+        {view === 'armorSets' ? (
+          <ArmorSetOverview career={selectedCareer} />
+        ) : (
+          <EquipmentSets
+            career={selectedCareer}
+            search={search}
+            setSearch={setSearch}
+          />
+        )}
       </div>
     );
   }

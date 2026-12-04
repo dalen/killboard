@@ -1,0 +1,81 @@
+.career-icon-picker {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+}
+
+.career-icon-picker-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.career-icon-picker-row {
+  display: grid;
+  gap: 0.25rem;
+  grid-template-columns: repeat(12, 36px);
+}
+
+.career-icon-picker-all,
+.career-icon-picker-career {
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  opacity: 0.55;
+  padding: 1px;
+  transition: opacity 0.1s;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &.is-selected {
+    border-color: #e7c45a;
+    box-shadow: 0 0 6px rgba(231, 196, 90, 0.55);
+    opacity: 1;
+  }
+}
+
+.career-icon-picker-career {
+  display: block;
+  height: 36px;
+  width: 36px;
+
+  img {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+}
+
+.career-icon-picker-all {
+  align-self: stretch;
+  border-color: rgba(191, 160, 96, 0.45);
+  color: #e7c45a;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  padding: 0.2rem 0.45rem;
+  width: 4.2rem;
+}
+
+.career-icon-picker-current {
+  color: #e7c45a;
+  font-weight: 700;
+}
+
+@media screen and (max-width: 520px) {
+  .career-icon-picker-all {
+    align-self: auto;
+    width: auto;
+  }
+
+  .career-icon-picker-rows {
+    order: 1;
+  }
+
+  .career-icon-picker-row {
+    grid-template-columns: repeat(6, 36px);
+  }
+}
