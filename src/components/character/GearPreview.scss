@@ -3073,3 +3073,53 @@
     font-size: 0.53rem;
   }
 }
+.gear-preview__trophy-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.gear-preview__trophy-step {
+  position: absolute;
+  top: 0.85rem;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 27px;
+  padding: 0;
+  border: 1px solid #927449;
+  border-radius: 2px;
+  color: #f8d47f;
+  background: #211910;
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.gear-preview__trophy-step.is-previous {
+  right: calc(50% + 24px);
+}
+
+.gear-preview__trophy-step.is-next {
+  left: calc(50% + 24px);
+}
+
+.gear-preview__trophy-step.is-options {
+  top: 0;
+  left: calc(50% + 7px);
+  min-width: 19px;
+  min-height: 17px;
+}
+
+.gear-preview__trophy-step:hover:not(:disabled),
+.gear-preview__trophy-step:focus-visible {
+  color: #fff2cd;
+  background: #49331c;
+}
+
+.gear-preview__trophy-step:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

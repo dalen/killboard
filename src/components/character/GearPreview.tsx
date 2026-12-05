@@ -77,12 +77,22 @@ import {
   profileGenderIndex,
   profileRaceIndex,
 } from './gearPreviewProfileAppearance';
+import {
+  type TrophyPlacement,
+  type TrophyPoint,
+  nextTrophyPoint,
+  placePreviewTrophies,
+  trophyPoint,
+  trophyPointKey,
+} from './trophyPlacement';
+import type { TrophyIndex } from './wartool/trophies';
 import type { PublishedHairVariantIndex } from './wartool/figureStates';
 import {
   appearanceSlotByEquipSlot,
   equipmentUrl,
   figureBody,
   figurePartUrl,
+  itemPart,
   wornPart,
 } from './wartool/npcAssets';
 import './GearPreview.scss';
@@ -1046,6 +1056,17 @@ const trophySlots = [
   EquipSlot.Trophy4,
   EquipSlot.Trophy5,
 ];
+const parseTrophyPlacements = (hash: URLSearchParams) =>
+  Object.fromEntries(
+    trophySlots.flatMap((slot) => {
+      const value = hash.get(`trophy_${slot}`);
+      if (value == null) return [];
+      const [itemId, location, index] = value.split(':');
+      const point = trophyPoint(Number(location), Number(index));
+      return itemId && point ? [[slot, { itemId, ...point }]] : [];
+    }),
+  ) as Partial<Record<EquipSlot, TrophyPlacement>>;
+
 const pocketSlots = [EquipSlot.Pocket1, EquipSlot.Pocket2];
 const paperDollLeftSlots = [EquipSlot.Event, ...armorSlots];
 const paperDollRightSlots = [...jewelrySlots, ...trophySlots];
@@ -1604,6 +1625,9 @@ export const GearPreview = ({ id }: { id: number }) => {
   const { value: figures, error: figuresError } = useAssetJson<FiguresIndex>(
     'art/figures/index.json',
   );
+  const { value: trophyIndex } = useAssetJson<TrophyIndex>(
+    'art/trophies/index.json',
+  );
   const { value: heldModels, error: heldModelsError } =
     usePublicJson<HeldModelIndex>('/gear-preview/held-models.json');
   const { value: heldMotionIndex } = usePublicJson<HeldMotionIndex>(
@@ -1715,6 +1739,39 @@ export const GearPreview = ({ id }: { id: number }) => {
   const [hidden, setHidden] = useState<EquipSlot[]>(() =>
     parseHiddenSlots(initialHash.get('hidden')),
   );
+  const [trophyPlacements, setTrophyPlacements] = useState(() =>
+    parseTrophyPlacements(initialHash),
+  );
+  const [trophyPoints, setTrophyPoints] = useState<TrophyPoint[]>([]);
+  const [selectedTrophy, setSelectedTrophy] = useState<EquipSlot>();
+  const [hoveredTrophy, setHoveredTrophy] = useState<EquipSlot>();
+  const [dismissedTrophy, setDismissedTrophy] = useState<EquipSlot>();
+  useEffect(() => {
+    if (selectedTrophy == null) return;
+    const dismiss = (event: PointerEvent) => {
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        target
+          .closest('[data-trophy-slot]')
+          ?.getAttribute('data-trophy-slot') === selectedTrophy
+      )
+        return;
+      setSelectedTrophy(undefined);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDismissedTrophy(selectedTrophy);
+        setSelectedTrophy(undefined);
+      }
+    };
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [selectedTrophy]);
   const [copied, setCopied] = useState(false);
   const [sameLookOpen, setSameLookOpen] = useState(false);
   const [sameLookRequested, setSameLookRequested] = useState(false);
@@ -3025,6 +3082,8 @@ export const GearPreview = ({ id }: { id: number }) => {
     setImportName('');
     setImportMessage('');
     setHidden(parseHiddenSlots(initialHash.get('hidden')));
+    setTrophyPlacements(parseTrophyPlacements(initialHash));
+    setSelectedTrophy(undefined);
     setHeraldryOverride(initialHash.get('heraldry'));
     setSelectedHead(initialHash.get('head') ?? '');
     setSelectedHair(initialHash.get('hair') ?? '');
@@ -3130,6 +3189,12 @@ export const GearPreview = ({ id }: { id: number }) => {
       hash.set('career', careerOverride);
     if (customCharacter) hash.set('identity', 'custom');
     if (hidden.length) hash.set('hidden', hidden.join(','));
+    for (const [slot, point] of Object.entries(trophyPlacements)) {
+      hash.set(
+        `trophy_${slot}`,
+        `${point.itemId}:${point.location}:${point.index}`,
+      );
+    }
     if (heraldryOverride != null) hash.set('heraldry', heraldryOverride);
     if (selectedHead) hash.set('head', selectedHead);
     if (selectedHair) hash.set('hair', selectedHair);
@@ -3181,6 +3246,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     profileAppearanceAppliedCharacterId,
     hidden,
     heraldryOverride,
+    trophyPlacements,
     manualDyeSelections,
     overrides,
     rotate,
@@ -4930,6 +4996,8 @@ export const GearPreview = ({ id }: { id: number }) => {
     setAppearanceOverrides(importedAppearances);
     setImportedAppearancesCleared(false);
     setHeraldryOverride(null);
+    setTrophyPlacements({});
+    setSelectedTrophy(undefined);
     setHidden([]);
     setEquipmentSelectionCleared(false);
     setManualDyeSelections({});
@@ -5220,8 +5288,11 @@ export const GearPreview = ({ id }: { id: number }) => {
       overrides[equipSlot] ??
       (careerOverride ? empty : itemsBySlot.get(equipSlot)) ??
       empty;
+    const originalGender = trophySlots.includes(equipSlot)
+      ? (profileGenderIndex(character.gender) ?? initialGender)
+      : initialGender;
     const changedCharacterModel =
-      previewCareer !== character.career || gender !== initialGender;
+      previewCareer !== character.career || gender !== originalGender;
     const item =
       changedCharacterModel &&
       candidate.id !== '0' &&
@@ -5266,6 +5337,33 @@ export const GearPreview = ({ id }: { id: number }) => {
       : character.items.find(
           (entry) => entry.equipSlot === equipSlot && entry.item.id === item.id,
         );
+  const trophyHasModel = (trophyModelId: GearItem['modelId']) => {
+    if (trophyModelId == null || lookBody == null || trophyIndex?.format !== 1)
+      return false;
+    const part = itemPart(figures, trophyModelId, careerAssetId[previewCareer]);
+    return part != null && trophyIndex.trophies[part]?.[lookBody] != null;
+  };
+  const placedTrophies = placePreviewTrophies(
+    slots.flatMap(({ equipSlot, item }) => {
+      if (!trophySlots.includes(equipSlot) || item.id === '0') return [];
+      const profileItem = profileItemForSlot(equipSlot, item);
+      const override = trophyPlacements[equipSlot];
+      return [
+        {
+          slot: equipSlot,
+          point:
+            override?.itemId === item.id
+              ? override
+              : trophyPoint(
+                  profileItem?.trophyLocation,
+                  profileItem?.trophyLocationIndex,
+                ),
+          autoPlace: profileItem == null && trophyHasModel(item.modelId),
+        },
+      ];
+    }),
+    trophyPoints,
+  );
   const careerWeaponSpecs = loadoutSpecs(
     Number(careerAssetId[previewCareer]) || 0,
   );
@@ -5582,6 +5680,7 @@ export const GearPreview = ({ id }: { id: number }) => {
                 ? undefined
                 : profileItem?.alternateAppearance;
             const visualItem = appearanceOverrides[equipSlot] ?? item;
+            const point = placedTrophies.get(equipSlot);
             return {
               slot: equipSlot,
               itemId: item.id,
@@ -5591,10 +5690,11 @@ export const GearPreview = ({ id }: { id: number }) => {
               dyes: equipmentDyes[equipSlot],
               visible:
                 item.id !== '0' &&
-                visibleSlots.has(equipSlot) &&
+                (visibleSlots.has(equipSlot) ||
+                  trophySlots.includes(equipSlot)) &&
                 !hidden.includes(equipSlot),
-              trophyLocation: profileItem?.trophyLocation ?? null,
-              trophyLocationIndex: profileItem?.trophyLocationIndex ?? null,
+              trophyLocation: point?.location ?? null,
+              trophyLocationIndex: point?.index ?? null,
             };
           }),
           heraldry,
@@ -5672,7 +5772,44 @@ export const GearPreview = ({ id }: { id: number }) => {
       heldModels,
     );
     const unavailable =
-      displayItem.modelId != null && displayItem.id !== '0' && !available;
+      displayItem.id !== '0' &&
+      (trophySlot
+        ? trophyIndex?.format === 1 && !trophyHasModel(displayItem.modelId)
+        : displayItem.modelId != null && !available);
+    const canPosition = trophySlot && !appearanceMode && item.id !== '0';
+    const showTrophyControls =
+      canPosition &&
+      (selectedTrophy === equipSlot ||
+        (hoveredTrophy === equipSlot && dismissedTrophy !== equipSlot));
+    const currentTrophyPoint = placedTrophies.get(equipSlot);
+    const occupiedTrophyPoints = new Set(
+      [...placedTrophies].flatMap(([slot, point]) =>
+        slot !== equipSlot ? [trophyPointKey(point)] : [],
+      ),
+    );
+    const trophyTargets =
+      showTrophyControls &&
+      !hidden.includes(equipSlot) &&
+      trophyHasModel(item.modelId)
+        ? trophyPoints.filter(
+            (point) =>
+              !occupiedTrophyPoints.has(trophyPointKey(point)) &&
+              (currentTrophyPoint == null ||
+                trophyPointKey(point) !== trophyPointKey(currentTrophyPoint)),
+          )
+        : [];
+    const moveTrophy = (direction: -1 | 1) => {
+      const point = nextTrophyPoint(
+        trophyTargets,
+        currentTrophyPoint,
+        direction,
+      );
+      if (!point) return;
+      setTrophyPlacements((current) => ({
+        ...current,
+        [equipSlot]: { ...point, itemId: item.id },
+      }));
+    };
     const active =
       (itemPickerOpen || slotActionsOpen) && selectedSlot === equipSlot;
     const label = slotLabels[equipSlot] ?? equipSlot.replaceAll('_', ' ');
@@ -5693,6 +5830,18 @@ export const GearPreview = ({ id }: { id: number }) => {
       <div
         className={`gear-preview__slot ${active ? 'is-selected' : ''} ${hidden.includes(equipSlot) ? 'is-gear-hidden' : ''} ${unavailable ? 'is-unavailable' : ''} ${muted ? 'is-appearance-muted' : ''}`}
         key={equipSlot}
+        data-trophy-slot={canPosition ? equipSlot : undefined}
+        onMouseEnter={
+          canPosition ? () => setHoveredTrophy(equipSlot) : undefined
+        }
+        onMouseLeave={
+          canPosition
+            ? () => {
+                setHoveredTrophy(undefined);
+                setDismissedTrophy(undefined);
+              }
+            : undefined
+        }
       >
         <Tippy
           duration={0}
@@ -5728,16 +5877,36 @@ export const GearPreview = ({ id }: { id: number }) => {
           <button
             className="gear-preview__slot-select"
             type="button"
-            onClick={(event) =>
-              openSlotPopover(
-                event.currentTarget,
-                equipSlot,
-                item,
-                slotAppearanceMode,
-              )
+            onClick={(event) => {
+              if (canPosition) {
+                closeSlotPopover();
+                const toggledOff = selectedTrophy === equipSlot;
+                setSelectedTrophy(toggledOff ? undefined : equipSlot);
+                setDismissedTrophy(toggledOff ? equipSlot : undefined);
+              } else {
+                openSlotPopover(
+                  event.currentTarget,
+                  equipSlot,
+                  item,
+                  slotAppearanceMode,
+                );
+              }
+            }}
+            onContextMenu={
+              canPosition
+                ? (event) => {
+                    event.preventDefault();
+                    openSlotPopover(
+                      event.currentTarget,
+                      equipSlot,
+                      item,
+                      slotAppearanceMode,
+                    );
+                  }
+                : undefined
             }
-            aria-label={`${label}: ${slotAppearanceMode ? (displayItem.id === '0' ? 'No alternate appearance' : displayItem.name) : item.name}. ${!slotAppearanceMode && appearanceItem && appearanceItem.id !== item.id ? `Visual appearance: ${appearanceItem.name}. ` : ''}${item.id === '0' ? 'Click to choose an item.' : 'Click for equipment options.'}`}
-            aria-pressed={active}
+            aria-label={`${label}: ${slotAppearanceMode ? (displayItem.id === '0' ? 'No alternate appearance' : displayItem.name) : item.name}. ${!slotAppearanceMode && appearanceItem && appearanceItem.id !== item.id ? `Visual appearance: ${appearanceItem.name}. ` : ''}${item.id === '0' ? 'Click to choose an item.' : canPosition ? 'Click to show or hide position controls.' : 'Click for equipment options.'}`}
+            aria-pressed={canPosition ? selectedTrophy === equipSlot : active}
           >
             <span
               className={`gear-preview__slot-icon ${displayItem.id === '0' ? '' : `item-figure ${itemFigureClass(displayItem as unknown as ItemListEntryFragment)}`} `}
@@ -5771,6 +5940,46 @@ export const GearPreview = ({ id }: { id: number }) => {
             )}
           </button>
         </Tippy>
+        {showTrophyControls && (
+          <div className="gear-preview__trophy-controls">
+            <button
+              className="gear-preview__trophy-step is-previous"
+              type="button"
+              aria-label={`Previous position for ${label}`}
+              title="Previous trophy position"
+              disabled={!trophyTargets.length}
+              onClick={() => moveTrophy(-1)}
+            >
+              ◀
+            </button>
+            <button
+              className="gear-preview__trophy-step is-next"
+              type="button"
+              aria-label={`Next position for ${label}`}
+              title="Next trophy position"
+              disabled={!trophyTargets.length}
+              onClick={() => moveTrophy(1)}
+            >
+              ▶
+            </button>
+            <button
+              className="gear-preview__trophy-step is-options"
+              type="button"
+              aria-label={`Equipment options for ${label}`}
+              title="Equipment options"
+              onClick={(event) =>
+                openSlotPopover(
+                  event.currentTarget,
+                  equipSlot,
+                  item,
+                  slotAppearanceMode,
+                )
+              }
+            >
+              ⋯
+            </button>
+          </div>
+        )}
         {visibilityAction && item.id !== '0' && (
           <Tippy
             duration={0}
@@ -6166,6 +6375,8 @@ export const GearPreview = ({ id }: { id: number }) => {
                     for (const slot of previewSlots)
                       empty[slot] = emptyWeaponItem(slot);
                     setOverrides((current) => ({ ...current, ...empty }));
+                    setTrophyPlacements({});
+                    setSelectedTrophy(undefined);
                     setAppearanceOverrides({});
                     setHidden([]);
                     setSelectedArmorSet('');
@@ -6793,6 +7004,7 @@ export const GearPreview = ({ id }: { id: number }) => {
                           height="100%"
                           onAppearancePartError={markAppearancePartUnavailable}
                           onCanvasReady={setCanvas}
+                          onTrophyPointsChange={setTrophyPoints}
                           fitRef={fitRef}
                           fitKey={`${id}:${previewCareer}:${lookGender}:${cameraFitVersion}`}
                           modelPreloadRef={modelPreloadRef}
@@ -6939,7 +7151,8 @@ export const GearPreview = ({ id }: { id: number }) => {
                     </button>
                   )}
                   <hr />
-                  {visibleSlots.has(selectedSlot) && (
+                  {(visibleSlots.has(selectedSlot) ||
+                    trophySlots.includes(selectedSlot)) && (
                     <button
                       className="gear-preview__slot-action"
                       type="button"
@@ -6975,6 +7188,14 @@ export const GearPreview = ({ id }: { id: number }) => {
                     className="gear-preview__slot-action is-danger"
                     type="button"
                     onClick={() => {
+                      if (trophySlots.includes(selectedSlot)) {
+                        setTrophyPlacements((current) => {
+                          const next = { ...current };
+                          delete next[selectedSlot];
+                          return next;
+                        });
+                        setSelectedTrophy(undefined);
+                      }
                       setOverrides((current) => ({
                         ...current,
                         [selectedSlot]: {
