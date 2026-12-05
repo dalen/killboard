@@ -7654,6 +7654,15 @@ export const GearPreview = ({ id }: { id: number }) => {
                             />
                           ))}
                       </div>
+                      {feature.optionNames[creatorColorValue(feature)] && (
+                        <small
+                          className="gear-preview__selected-color-name"
+                          aria-live="polite"
+                        >
+                          Selected color ·{' '}
+                          {feature.optionNames[creatorColorValue(feature)]}
+                        </small>
+                      )}
                     </section>
                   ))}
                 </>
