@@ -16,6 +16,9 @@ import {
 } from 'three';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { FigureUse, TraitLook } from './characterArt';
+import { EquipSlot } from '@/__generated__/graphql';
+import { useHeraldryCloak } from './heraldry';
+import type { CharacterPreparationHeraldry } from './characterPreparation';
 import type { PartDyes } from './dyes';
 import type { DyedTextures, FigureBody } from './figurePartDyes';
 import {
@@ -42,6 +45,7 @@ import {
   poseHeldMotionItems,
 } from '../gearPreviewHeldMotion';
 import {
+  appearanceSlotByEquipSlot,
   equipmentUrl,
   figureBody,
   figurePartUrl,
@@ -207,6 +211,7 @@ type WornPiece = {
   figure?: FigureBody;
   locations?: number[];
   dyes?: PartDyes;
+  textureOverride?: DyedTextures;
 };
 
 /** Worn figure parts (by name, in the order the client paints them, with their dyes) on a body */
@@ -216,7 +221,7 @@ type WornFigure = {
 };
 
 /** What draws a body location: the model's own meshes, the parts its traits choose, its armour */
-const layers = { model: 0, traits: 1, armour: 2 };
+const layers = { model: 0, traits: 1, armour: 2, heraldry: 3 };
 
 type Cover = { layer: number; locations: Set<unknown> };
 
@@ -604,7 +609,7 @@ const WornModel = ({
     piece.dyes,
     variantRequests,
   );
-  const dyed = figureTextures ?? ownTextures;
+  const dyed = piece.textureOverride ?? figureTextures ?? ownTextures;
   const meshes = useMemo(() => {
     const bones = new Map<string, Bone>();
     npc.traverse((child) => {
@@ -629,8 +634,13 @@ const WornModel = ({
       );
       mesh.bind(skeleton, mesh.bindMatrix);
       mesh.userData.warLayer = layer;
+      if (piece.textureOverride != null) mesh.userData.warHeraldry = piece.part;
       if (!(mesh.material instanceof MeshPhongMaterial)) continue;
       const material = dyedMaterial(mesh.material, dyed);
+      if (piece.textureOverride != null) {
+        mesh.material = material;
+        continue;
+      }
       const skin = skins.get(material.name);
       const atlas = skinAtlas(material.name);
       const canShareFigureTexture =
@@ -670,6 +680,8 @@ const WornModel = ({
     painted,
     scene,
     piece.locations,
+    piece.part,
+    piece.textureOverride,
     layer,
     dyed,
     figureTextures,
@@ -700,6 +712,7 @@ const NpcModel = ({
   heldMotionRows,
   weaponScale,
   worn,
+  heraldryCloak,
   traitParts,
   traitLocations,
   figure,
@@ -716,6 +729,7 @@ const NpcModel = ({
   heldMotionRows: MiscHeldMotionRow[];
   weaponScale: number;
   worn: WornPiece[];
+  heraldryCloak?: WornPiece;
   /** The parts the traits draw, on the locations they decide */
   traitParts: WornPiece[];
   /** The locations the traits decide, which the model's own meshes leave */
@@ -967,6 +981,22 @@ const NpcModel = ({
         active.action.time,
         active.baseline,
       );
+    if (new URLSearchParams(window.location.search).has('gpInspectHeraldry')) {
+      const visible: Array<{ mesh: string; part: unknown }> = [];
+      scene.traverse((object) => {
+        if (
+          object instanceof Mesh &&
+          object.visible &&
+          warMeshId(object) === 39
+        ) {
+          visible.push({
+            mesh: object.name,
+            part: object.userData.warHeraldry ?? null,
+          });
+        }
+      });
+      gl.domElement.dataset.cloaks = JSON.stringify(visible);
+    }
     if (
       new URLSearchParams(window.location.search).has('gpInspectHeldMotion')
     ) {
@@ -1036,6 +1066,19 @@ const NpcModel = ({
           </Suspense>
         </ErrorBoundary>
       ))}
+      {heraldryCloak != null && (
+        <ErrorBoundary key={heraldryCloak.body} fallback={null}>
+          <Suspense fallback={null}>
+            <WornModel
+              npc={scene}
+              coverage={coverage}
+              layer={layers.heraldry}
+              skins={skins}
+              piece={heraldryCloak}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
       {heldItems.map((item) => (
         // A missing equipment model leaves the hand empty rather than losing the NPC
         <ErrorBoundary key={`${item.bone}-${item.model}`} fallback={null}>
@@ -1137,6 +1180,7 @@ const NpcViewer = ({
   playerBaseAnimationSet,
   careerId,
   heldItems = noHeldItems,
+  heraldry = null,
   heldMotionRows = noHeldMotionRows,
   wornModels = noWornModels,
   look,
@@ -1162,6 +1206,7 @@ const NpcViewer = ({
   careerId?: string;
   /** Equipment to put in the NPC's hands */
   heldItems?: HeldItem[];
+  heraldry?: CharacterPreparationHeraldry | null;
   /** Original client misc-motion rows for action-specific held-item transitions. */
   heldMotionRows?: MiscHeldMotionRow[];
   /** The armour and other items the NPC wears */
@@ -1226,6 +1271,23 @@ const NpcViewer = ({
     (entry == null || figures.data == null
       ? undefined
       : figureBody(figures.data, entry.skeleton));
+  const heraldryAppearance = useHeraldryCloak(
+    heraldry,
+    wornModels.some(
+      (item) => item.slot === appearanceSlotByEquipSlot[EquipSlot.Back],
+    ),
+  );
+  const heraldryCloak =
+    heraldryAppearance != null &&
+    bodyName != null &&
+    figures.data != null &&
+    hasFigurePart(figures.data, heraldryAppearance.part, bodyName)
+      ? {
+          part: heraldryAppearance.part,
+          body: bodyName,
+          textureOverride: heraldryAppearance.atlas,
+        }
+      : undefined;
   const modelUrl =
     playerBaseBody != null
       ? figurePartUrl('base_body_01', playerBaseBody)
@@ -1392,6 +1454,7 @@ const NpcViewer = ({
                   modelUrl={modelUrl}
                   motion={requestedMotion}
                   heldItems={heldItems}
+                  heraldryCloak={heraldryCloak}
                   heldMotionRows={heldMotionRows}
                   weaponScale={weaponScale}
                   worn={worn.pieces}

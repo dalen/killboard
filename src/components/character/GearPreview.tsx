@@ -1,4 +1,8 @@
 import { gql } from '@apollo/client';
+import {
+  CHARACTER_CLOAK_HERALDRY_FRAGMENT,
+  prepareHeraldry,
+} from './wartool/heraldryProfile';
 import { useApolloClient, useLazyQuery, useQuery } from '@apollo/client/react';
 import { startTransition, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
@@ -8,6 +12,7 @@ import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Career, EquipSlot, Race } from '@/__generated__/graphql';
 import type {
+  CharacterCloakHeraldryFragment,
   CharacterItem as CharacterItemData,
   EquippedCharacterItemFragment,
   Gender,
@@ -113,6 +118,7 @@ const CHARACTER_GEAR = gql`
       showHelm
       showCloak
       showCloakHeraldry
+      ...CharacterCloakHeraldry
       level
       renownRank
       items {
@@ -142,6 +148,7 @@ const CHARACTER_GEAR = gql`
   ${EQUIPPED_ITEM_FRAGMENT}
   ${ITEM_FRAGMENT}
   ${GEAR_PREVIEW_ITEM_DYES}
+  ${CHARACTER_CLOAK_HERALDRY_FRAGMENT}
 `;
 const SEARCH_GEAR_ITEMS = gql`
   query SearchGearPreviewItems(
@@ -365,6 +372,7 @@ type CharacterGearData = {
     showHelm: boolean;
     showCloak: boolean;
     showCloakHeraldry: boolean;
+    guildMembership?: CharacterCloakHeraldryFragment['guildMembership'];
     level: number;
     renownRank: number;
     items: (EquippedCharacterItemFragment & {
@@ -1689,6 +1697,9 @@ export const GearPreview = ({ id }: { id: number }) => {
   );
   const [profileGenderReady, setProfileGenderReady] = useState(false);
   const [gender, setGender] = useState(initialGender);
+  const [heraldryOverride, setHeraldryOverride] = useState<string | null>(
+    initialHash.get('heraldry'),
+  );
   const [careerOverride, setCareerOverride] = useState<Career | ''>(() =>
     parseCareer(initialHash.get('career')),
   );
@@ -3014,6 +3025,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     setImportName('');
     setImportMessage('');
     setHidden(parseHiddenSlots(initialHash.get('hidden')));
+    setHeraldryOverride(initialHash.get('heraldry'));
     setSelectedHead(initialHash.get('head') ?? '');
     setSelectedHair(initialHash.get('hair') ?? '');
     setSelectedFacialDetail(initialHash.get('detail') ?? '');
@@ -3118,6 +3130,7 @@ export const GearPreview = ({ id }: { id: number }) => {
       hash.set('career', careerOverride);
     if (customCharacter) hash.set('identity', 'custom');
     if (hidden.length) hash.set('hidden', hidden.join(','));
+    if (heraldryOverride != null) hash.set('heraldry', heraldryOverride);
     if (selectedHead) hash.set('head', selectedHead);
     if (selectedHair) hash.set('hair', selectedHair);
     if (selectedFacialDetail) hash.set('detail', selectedFacialDetail);
@@ -3167,6 +3180,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     pendingProfileImportId,
     profileAppearanceAppliedCharacterId,
     hidden,
+    heraldryOverride,
     manualDyeSelections,
     overrides,
     rotate,
@@ -4915,6 +4929,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     setOverrides({});
     setAppearanceOverrides(importedAppearances);
     setImportedAppearancesCleared(false);
+    setHeraldryOverride(null);
     setHidden([]);
     setEquipmentSelectionCleared(false);
     setManualDyeSelections({});
@@ -5172,6 +5187,11 @@ export const GearPreview = ({ id }: { id: number }) => {
       );
     }
   };
+  const heraldry = prepareHeraldry(character.guildMembership?.guild.heraldry);
+  const showHeraldry =
+    heraldryOverride == null
+      ? character.showCloakHeraldry
+      : heraldryOverride === '1';
   const itemsBySlot = new Map(
     character.items.map(({ equipSlot, item }) => [equipSlot, item]),
   );
@@ -5577,11 +5597,11 @@ export const GearPreview = ({ id }: { id: number }) => {
               trophyLocationIndex: profileItem?.trophyLocationIndex ?? null,
             };
           }),
+          heraldry,
           visibility: {
             showHelm: !hidden.includes(EquipSlot.Helm),
             showCloak: !hidden.includes(EquipSlot.Back),
-            showCloakHeraldry:
-              character.showCloakHeraldry && !hidden.includes(EquipSlot.Back),
+            showCloakHeraldry: showHeraldry && !hidden.includes(EquipSlot.Back),
           },
           appearance: completeAppearanceData,
           dyes: completeDyeData,
@@ -6934,6 +6954,21 @@ export const GearPreview = ({ id }: { id: number }) => {
                       {hidden.includes(selectedSlot)
                         ? 'Show item'
                         : 'Hide item'}
+                    </button>
+                  )}
+                  {selectedSlot === EquipSlot.Back && heraldry != null && (
+                    <button
+                      className="gear-preview__slot-action"
+                      type="button"
+                      disabled={hidden.includes(EquipSlot.Back)}
+                      onClick={() => {
+                        setHeraldryOverride(showHeraldry ? '0' : '1');
+                        closeSlotPopover();
+                      }}
+                    >
+                      {showHeraldry
+                        ? 'Hide guild heraldry'
+                        : 'Show guild heraldry'}
                     </button>
                   )}
                   <button
