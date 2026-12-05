@@ -1,7 +1,15 @@
 import { Bounds, OrbitControls, useBounds, useGLTF } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import type { MutableRefObject } from 'react';
+import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { FallbackProps } from 'react-error-boundary';
 import { ErrorBoundary } from 'react-error-boundary';
 import type { AnimationAction, AnimationClip, Object3D, Texture } from 'three';
@@ -183,9 +191,11 @@ export const HeldModel = ({
   npc,
   item,
   scale = 1,
+  onGeometryReady,
 }: {
   npc: Object3D;
   item: HeldItem;
+  onGeometryReady?: () => void;
   /** The holder's weapon scale (useWeaponScale) */
   scale?: number;
 }) => {
@@ -205,12 +215,23 @@ export const HeldModel = ({
       : item.bone;
     const bone = npc.getObjectByName(startBone);
     markHand(root, item);
-    bone?.add(root);
+    if (bone != null) {
+      bone.add(root);
+      onGeometryReady?.();
+    }
     return () => {
       // Wherever a motion event has put it
       root.removeFromParent();
     };
-  }, [npc, item.bone, item.slot, item.stowBone, item.initiallyStowed, root]);
+  }, [
+    npc,
+    item.bone,
+    item.slot,
+    item.stowBone,
+    item.initiallyStowed,
+    root,
+    onGeometryReady,
+  ]);
   return null;
 };
 
@@ -604,8 +625,10 @@ const WornModel = ({
   figureTextures,
   playerBaseHost = false,
   variantRequests = [],
+  onGeometryReady,
 }: {
   npc: Object3D;
+  onGeometryReady?: () => void;
   coverage: Coverage;
   layer: number;
   skins: SkinAtlasMap;
@@ -710,6 +733,7 @@ const WornModel = ({
       layer,
       meshes.map((mesh) => mesh.userData.war_mesh_id),
     );
+    if (meshes.length > 0) onGeometryReady?.();
     return () => {
       detachSockets?.();
       npc.remove(...meshes);
@@ -718,7 +742,7 @@ const WornModel = ({
         disposeMaterial(mesh.material);
       }
     };
-  }, [npc, coverage, layer, meshes, scene, trophySockets]);
+  }, [npc, coverage, layer, meshes, scene, trophySockets, onGeometryReady]);
   return null;
 };
 
@@ -741,6 +765,7 @@ const NpcModel = ({
   onMotionError,
   onAppearancePartError,
   onTrophyPointsChange,
+  onGeometryReady,
 }: {
   modelUrl: string;
   motion: string | null;
@@ -769,6 +794,7 @@ const NpcModel = ({
   onMotionError: (error: unknown) => void;
   onAppearancePartError?: (part: string, body: string) => void;
   onTrophyPointsChange?: (points: TrophyPoint[]) => void;
+  onGeometryReady?: () => void;
 }) => {
   const npc = useGLTF(modelUrl);
   // The loader caches the scene, and a skinned scene needs a deep copy to be shown twice
@@ -1118,6 +1144,7 @@ const NpcModel = ({
               figureTextures={figureTextures}
               playerBaseHost={playerBaseHost}
               variantRequests={variantRequests}
+              onGeometryReady={onGeometryReady}
             />
           </Suspense>
         </ErrorBoundary>
@@ -1138,6 +1165,7 @@ const NpcModel = ({
               piece={piece}
               trophySockets={hasTrophies ? trophySockets : undefined}
               variantRequests={variantRequests}
+              onGeometryReady={onGeometryReady}
             />
           </Suspense>
         </ErrorBoundary>
@@ -1190,7 +1218,12 @@ const NpcModel = ({
         // A missing equipment model leaves the hand empty rather than losing the NPC
         <ErrorBoundary key={`${item.bone}-${item.model}`} fallback={null}>
           <Suspense fallback={null}>
-            <HeldModel npc={scene} item={item} scale={weaponScale} />
+            <HeldModel
+              npc={scene}
+              item={item}
+              scale={weaponScale}
+              onGeometryReady={onGeometryReady}
+            />
           </Suspense>
         </ErrorBoundary>
       ))}
@@ -1251,20 +1284,23 @@ const FitCurrentCharacter = ({
   fitKey,
   platformGround,
   platformVisible,
+  geometryFitRef,
 }: {
   fitRef?: MutableRefObject<(() => void) | null>;
   fitKey?: string;
   platformGround?: number;
   platformVisible?: boolean;
+  geometryFitRef?: MutableRefObject<(() => void) | null>;
 }) => {
   const bounds = useBounds();
   const camera = useThree((state) => state.camera);
   const size = useThree((state) => state.size);
   const platform = useRef({ visible: false, offset: 0 });
-  const controls = useThree((state) => state.controls) as
-    | { reset?: () => void; update?: () => void }
-    | undefined;
+  const controls = useThree(
+    (state) => state.controls,
+  ) as unknown as OrbitControlsImpl | null;
   const previousFitKey = useRef(fitKey);
+  const wasMoved = useRef(false);
   useEffect(() => {
     if (platformGround == null || !(camera instanceof PerspectiveCamera))
       return;
@@ -1321,15 +1357,48 @@ const FitCurrentCharacter = ({
     fitRef.current = reset;
     const identityChanged = previousFitKey.current !== fitKey;
     previousFitKey.current = fitKey;
-    const frame =
+    if (identityChanged) wasMoved.current = false;
+    let frame =
       identityChanged || platformGround != null
-        ? requestAnimationFrame(() => fit(identityChanged))
+        ? requestAnimationFrame(() => {
+            frame = undefined;
+            fit(identityChanged);
+          })
         : undefined;
+    // Armory equips a recorded look as its models arrive. Include late
+    // geometry in the initial fit until the user starts moving the camera.
+    const fitGeometry = () => {
+      if (wasMoved.current || frame != null) return;
+      frame = requestAnimationFrame(() => {
+        frame = undefined;
+        if (!wasMoved.current) fit(false);
+      });
+    };
+    const onCameraStart = () => {
+      wasMoved.current = true;
+    };
+    if (geometryFitRef != null) {
+      geometryFitRef.current = fitGeometry;
+      controls?.addEventListener('start', onCameraStart);
+    }
     return () => {
       if (frame != null) cancelAnimationFrame(frame);
       if (fitRef.current === reset) fitRef.current = null;
+      if (geometryFitRef?.current === fitGeometry) {
+        geometryFitRef.current = null;
+        controls?.removeEventListener('start', onCameraStart);
+      }
     };
-  }, [bounds, camera, controls, fitKey, fitRef, platformGround, size]);
+  }, [
+    bounds,
+    camera,
+    controls,
+    fitKey,
+    fitRef,
+    geometryFitRef,
+    platformGround,
+    size,
+  ]);
   return null;
 };
 
@@ -1355,6 +1424,7 @@ const NpcViewer = ({
   fitKey,
   platformGround,
   platformVisible,
+  fitOnGeometryReady,
   onAppearancePartError,
   modelPreloadRef,
   npcIndex,
@@ -1388,6 +1458,7 @@ const NpcViewer = ({
   fitKey?: string;
   platformGround?: number;
   platformVisible?: boolean;
+  fitOnGeometryReady?: boolean;
   onAppearancePartError?: (part: string, body: string) => void;
   onTrophyPointsChange?: (points: TrophyPoint[]) => void;
   modelPreloadRef?: MutableRefObject<
@@ -1396,6 +1467,8 @@ const NpcViewer = ({
   npcIndex?: Record<string, NpcIndexEntry>;
   figuresIndex?: FiguresIndex;
 }) => {
+  const geometryFitRef = useRef<(() => void) | null>(null);
+  const onGeometryReady = useCallback(() => geometryFitRef.current?.(), []);
   useEffect(() => {
     if (!modelPreloadRef) return;
     const preload = async (urls: readonly string[]) => {
@@ -1636,6 +1709,9 @@ const NpcViewer = ({
                   heldItems={heldItems}
                   trophies={resolvedTrophies}
                   onTrophyPointsChange={onTrophyPointsChange}
+                  onGeometryReady={
+                    fitOnGeometryReady ? onGeometryReady : undefined
+                  }
                   heraldryCloak={heraldryCloak}
                   heldMotionRows={heldMotionRows}
                   weaponScale={weaponScale}
@@ -1655,6 +1731,9 @@ const NpcViewer = ({
                   fitKey={fitKey}
                   platformGround={platformGround}
                   platformVisible={platformVisible}
+                  geometryFitRef={
+                    fitOnGeometryReady ? geometryFitRef : undefined
+                  }
                 />
               </Bounds>
             </Suspense>

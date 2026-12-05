@@ -23,6 +23,7 @@ export const NpcModelView = ({
   fitKey,
   platformGround,
   platformVisible,
+  fitOnGeometryReady,
   onAppearancePartError,
   modelPreloadRef,
 }: {
@@ -34,6 +35,7 @@ export const NpcModelView = ({
   fitKey?: string;
   platformGround?: number;
   platformVisible?: boolean;
+  fitOnGeometryReady?: boolean;
   onAppearancePartError?: (part: string, body: string) => void;
   modelPreloadRef?: MutableRefObject<
     ((urls: readonly string[]) => Promise<void>) | null
@@ -72,6 +74,7 @@ export const NpcModelView = ({
           fitKey={fitKey}
           platformGround={platformGround}
           platformVisible={platformVisible}
+          fitOnGeometryReady={fitOnGeometryReady}
           onAppearancePartError={onAppearancePartError}
           modelPreloadRef={modelPreloadRef}
           npcIndex={snapshot.renderer.npcIndex}

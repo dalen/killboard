@@ -2,6 +2,7 @@ import { Component, Suspense, lazy, useRef } from 'react';
 import type { MutableRefObject, ReactElement, ReactNode } from 'react';
 import type { PreparedCharacterRender } from './wartool/characterPreparation';
 import { ArmoryViewerFallback } from './ArmoryViewerFallback';
+import { paperDollPlatform } from './paperDollPlatform';
 import type { GetCharacterArmoryQuery } from '@/__generated__/graphql';
 
 type ArmoryCharacter = NonNullable<GetCharacterArmoryQuery['character']>;
@@ -40,12 +41,14 @@ export const ArmoryCharacterViewer = ({
   onReturnToBonuses,
   fitRef,
   locked = true,
+  platformVisible,
 }: {
   data: ArmoryCharacterRenderData;
   character?: ArmoryCharacter;
   onReturnToBonuses: () => void;
   fitRef?: MutableRefObject<(() => void) | null>;
   locked?: boolean;
+  platformVisible?: boolean;
 }): ReactElement => {
   const localFitRef = useRef<(() => void) | null>(null);
   const effectiveFitRef = fitRef ?? localFitRef;
@@ -78,6 +81,9 @@ export const ArmoryCharacterViewer = ({
             }}
             height="100%"
             fitRef={effectiveFitRef}
+            platformGround={paperDollPlatform.ground}
+            platformVisible={platformVisible}
+            fitOnGeometryReady
             fitKey={`${data.identity.characterId}:${data.identity.body}`}
           />
         </div>
