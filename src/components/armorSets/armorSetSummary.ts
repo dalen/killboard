@@ -311,9 +311,9 @@ export const summarizeArmorSets = (
       tier,
       sets: tierSets.toSorted(
         (left, right) =>
+          left.renownRankRequirement - right.renownRankRequirement ||
           left.level - right.level ||
           left.levelRequirement - right.levelRequirement ||
-          left.renownRankRequirement - right.renownRankRequirement ||
           left.name.localeCompare(right.name),
       ),
     }));

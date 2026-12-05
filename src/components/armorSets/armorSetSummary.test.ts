@@ -243,7 +243,45 @@ describe('summarizeArmorSets', () => {
 });
 
 describe('summarizeArmorSets ordering', () => {
-  it('orders sets within a tier by item set level, not requirements', () => {
+  it('orders lower renown requirements before higher requirements', () => {
+    const tierCatalogue: ArmorSetCatalogueRow[] = [
+      {
+        id: 1,
+        tier: 4,
+        itemIdsByCareer: { [Career.SwordMaster]: ['1', '2'] },
+      },
+    ];
+    const sets = summarizeArmorSets(
+      tierCatalogue,
+      [
+        piece({
+          id: '1',
+          levelRequirement: 40,
+          renownRankRequirement: 73,
+          itemSet: setInfo('a', 'Warlord', ['1'], Career.SwordMaster, 80),
+        }),
+        piece({
+          id: '2',
+          levelRequirement: 40,
+          renownRankRequirement: 78,
+          itemSet: setInfo('b', 'Sovereign', ['2'], Career.SwordMaster, 70),
+        }),
+      ],
+      Career.SwordMaster,
+    );
+    expect(
+      sets[0].sets.map((set) => [
+        set.name,
+        set.level,
+        set.renownRankRequirement,
+      ]),
+    ).toEqual([
+      ['Warlord', 80, 73],
+      ['Sovereign', 70, 78],
+    ]);
+  });
+
+  it('preserves item set level ordering when renown requirements tie', () => {
     const tierCatalogue: ArmorSetCatalogueRow[] = [
       {
         id: 1,
@@ -256,26 +294,26 @@ describe('summarizeArmorSets ordering', () => {
       [
         piece({
           id: '1',
-          levelRequirement: 40,
-          itemSet: setInfo('a', 'Warlord', ['1'], Career.SwordMaster, 70),
+          renownRankRequirement: 78,
+          itemSet: setInfo('a', 'Sovereign', ['1'], Career.SwordMaster, 70),
         }),
         piece({
           id: '2',
-          levelRequirement: 40,
+          renownRankRequirement: 78,
           itemSet: setInfo('b', 'Conqueror', ['2'], Career.SwordMaster, 50),
         }),
         piece({
           id: '3',
-          levelRequirement: 34,
+          renownRankRequirement: 78,
           itemSet: setInfo('c', 'Ruin', ['3'], Career.SwordMaster, 55),
         }),
       ],
       Career.SwordMaster,
     );
-    expect(sets[0].sets.map((set) => [set.name, set.level])).toEqual([
-      ['Conqueror', 50],
-      ['Ruin', 55],
-      ['Warlord', 70],
+    expect(sets[0].sets.map((set) => set.name)).toEqual([
+      'Conqueror',
+      'Ruin',
+      'Sovereign',
     ]);
   });
 });
