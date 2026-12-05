@@ -66,6 +66,7 @@
     "armor-previews:capture": "node scripts/capture-all-armor-set-previews.cjs",
     "armor-previews:index": "node scripts/build-armor-set-preview-index.cjs",
     "armor-previews:verify": "node scripts/verify-armor-set-preview-cache.cjs",
+    "verify:armor-set-layout": "node scripts/verify-armor-set-layout.cjs",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
   },
