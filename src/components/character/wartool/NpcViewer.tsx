@@ -14,7 +14,6 @@ import {
   Skeleton,
   SkinnedMesh,
   Source,
-  Vector3,
 } from 'three';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { FigureUse, TraitLook } from './characterArt';
@@ -32,6 +31,7 @@ import {
   usePartTextures,
 } from './figurePartDyes';
 import { withGameMaterials } from './gameMaterial';
+import { platformViewOffset } from './platformFraming';
 import {
   TrophyModel,
   TrophySockets,
@@ -1299,15 +1299,13 @@ const FitCurrentCharacter = ({
       // character's ground plane meets the painted platform. Camera distance,
       // orbit target and the model's world transform are independent of this.
       const { center, distance } = bounds.getSize();
-      const fitted = camera.clone();
-      fitted.clearViewOffset();
-      const direction = camera.position.clone().sub(center).normalize();
-      fitted.position.copy(center).addScaledVector(direction, distance);
-      fitted.lookAt(center);
-      fitted.updateMatrixWorld();
-      const floorY = new Vector3().project(fitted).y;
-      const platformY = 1 - 2 * platformGround;
-      platform.current.offset = ((platformY - floorY) * size.height) / 2;
+      platform.current.offset = platformViewOffset(
+        camera,
+        center,
+        distance,
+        platformGround,
+        size.height,
+      );
       if (platform.current.visible)
         camera.setViewOffset(
           size.width,
