@@ -710,6 +710,7 @@
   min-width: 1.35rem;
   border: 1px solid #090807;
   border-radius: 50%;
+  background-image: none !important;
   box-shadow:
     inset 0 1px 2px #fff5,
     0 0 0 1px #746144;
@@ -729,6 +730,21 @@
 .gear-preview__dye-palette button[aria-selected='true'] {
   outline: 2px solid #e6c65e;
   outline-offset: 1px;
+}
+.gear-preview__look-colors button:hover,
+.gear-preview__look-colors button:active,
+.gear-preview__look-colors button:focus,
+.gear-preview__look-colors button:focus-visible,
+.gear-preview__look-colors button[aria-pressed='true'],
+.gear-preview__dye-palette button:hover,
+.gear-preview__dye-palette button:active,
+.gear-preview__dye-palette button:focus,
+.gear-preview__dye-palette button:focus-visible,
+.gear-preview__dye-palette button[aria-pressed='true'],
+.gear-preview__dye-palette button[aria-selected='true'],
+.gear-preview__dye-palette button[data-primary='true'],
+.gear-preview__dye-palette button[data-secondary='true'] {
+  background-image: none !important;
 }
 .gear-preview__dye-palette > span {
   grid-column: 1 / -1;
