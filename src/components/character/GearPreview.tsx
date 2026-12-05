@@ -80,6 +80,10 @@ import {
   profileRaceIndex,
 } from './gearPreviewProfileAppearance';
 import {
+  defaultGenderForCareer,
+  validGendersForCareer,
+} from './gearPreviewCareerEligibility';
+import {
   type TrophyPlacement,
   type TrophyPoint,
   nextTrophyPoint,
@@ -969,22 +973,6 @@ const basePlayerModelBySkeleton: Record<string, number> = {
   dem_skeleton: 1012,
   def_skeleton: 1013,
 };
-// Player career selection data from the original client (characterselectwindow.lua)
-// supplies no model entry for these career/gender combinations.
-const careerGenderOptions: Partial<Record<Career, readonly number[]>> = {
-  [Career.Slayer]: [1],
-  [Career.BlackOrc]: [1],
-  [Career.Choppa]: [1],
-  [Career.Shaman]: [1],
-  [Career.SquigHerder]: [1],
-  [Career.Chosen]: [1],
-  [Career.Marauder]: [1],
-  [Career.WitchElf]: [2],
-};
-const validGendersForCareer = (career: Career) =>
-  careerGenderOptions[career] ?? [1, 2];
-const defaultGenderForCareer = (career: Career) =>
-  validGendersForCareer(career)[0];
 const raceEnum: Record<number, Race> = {
   1: Race.Dwarf,
   2: Race.Empire,

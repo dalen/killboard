@@ -47,8 +47,17 @@ describe('imported profile appearance mapping', () => {
   });
 
   it('maps API race and gender enums to the client appearance indexes', () => {
-    expect(profileRaceIndex(Race.Empire)).toBe(2);
-    expect(profileRaceIndex(Race.Chaos)).toBe(3);
+    expect(
+      [
+        Race.Dwarf,
+        Race.Empire,
+        Race.Chaos,
+        Race.HighElf,
+        Race.DarkElf,
+        Race.Orc,
+        Race.Goblin,
+      ].map(profileRaceIndex),
+    ).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(profileGenderIndex(Gender.Male)).toBe(1);
     expect(profileGenderIndex(Gender.Female)).toBe(2);
   });
