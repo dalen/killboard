@@ -370,5 +370,40 @@ describe('shared character preparation', () => {
       diffuse: [10, 20, 30, 255, 40, 50, 60, 255],
       specular: [0, 0, 0, 0, 0, 0, 0, 0],
     });
+
+    const [equipment] = input.equipment;
+    const appliedPrimaryWithDefaultSecondary = prepareEquipmentAppearance({
+      ...input,
+      equipment: [
+        {
+          ...equipment,
+          secondaryDyeId: null,
+          baseSecondaryDyeId: 8,
+        },
+      ],
+    });
+    expect(
+      appliedPrimaryWithDefaultSecondary.dyesBySlot[EquipSlot.Boots],
+    ).toEqual({
+      diffuse: [10, 20, 30, 255, 40, 50, 60, 255],
+      specular: [0, 0, 0, 0, 0, 0, 0, 0],
+    });
+
+    const defaultPrimaryWithAppliedSecondary = prepareEquipmentAppearance({
+      ...input,
+      equipment: [
+        {
+          ...equipment,
+          primaryDyeId: null,
+          basePrimaryDyeId: 9,
+        },
+      ],
+    });
+    expect(
+      defaultPrimaryWithAppliedSecondary.dyesBySlot[EquipSlot.Boots],
+    ).toEqual({
+      diffuse: [70, 80, 90, 255, 40, 50, 60, 255],
+      specular: [0, 0, 0, 0, 0, 0, 0, 0],
+    });
   });
 });
