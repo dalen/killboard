@@ -18,7 +18,10 @@ import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js
 import type { FigureUse, TraitLook } from './characterArt';
 import { EquipSlot } from '@/__generated__/graphql';
 import { useHeraldryCloak } from './heraldry';
-import type { CharacterPreparationHeraldry } from './characterPreparation';
+import type {
+  CharacterPreparationHeraldry,
+  CharacterPreparationSlot,
+} from './characterPreparation';
 import type { PartDyes } from './dyes';
 import type { DyedTextures, FigureBody } from './figurePartDyes';
 import {
@@ -27,6 +30,14 @@ import {
   usePartTextures,
 } from './figurePartDyes';
 import { withGameMaterials } from './gameMaterial';
+import {
+  TrophyModel,
+  TrophySockets,
+  resolveTrophies,
+  useTrophyIndex,
+} from './trophies';
+import { type TrophyPoint, trophyPointKey } from '../trophyPlacement';
+import type { ResolvedTrophy } from './trophies';
 import type { MotionClipMetadata } from './motionClipMetadata';
 import { fetchMotionClipMetadata } from './motionClipMetadata';
 import { selectFigurePartGeometry, warMeshId } from './figurePartGeometry';
@@ -587,6 +598,7 @@ const WornModel = ({
   skins,
   painted = false,
   piece,
+  trophySockets,
   figureTextures,
   playerBaseHost = false,
   variantRequests = [],
@@ -597,6 +609,7 @@ const WornModel = ({
   skins: SkinAtlasMap;
   painted?: boolean;
   piece: WornPiece;
+  trophySockets?: TrophySockets;
   figureTextures?: DyedTextures;
   playerBaseHost?: boolean;
   variantRequests?: readonly number[];
@@ -690,18 +703,20 @@ const WornModel = ({
   ]);
   useEffect(() => {
     npc.add(...meshes);
+    const detachSockets = trophySockets?.bind(npc, scene, meshes);
     const uncover = coverage.cover(
       layer,
       meshes.map((mesh) => mesh.userData.war_mesh_id),
     );
     return () => {
+      detachSockets?.();
       npc.remove(...meshes);
       uncover();
       for (const mesh of meshes) {
         disposeMaterial(mesh.material);
       }
     };
-  }, [npc, coverage, layer, meshes]);
+  }, [npc, coverage, layer, meshes, scene, trophySockets]);
   return null;
 };
 
@@ -712,6 +727,7 @@ const NpcModel = ({
   heldMotionRows,
   weaponScale,
   worn,
+  trophies,
   heraldryCloak,
   traitParts,
   traitLocations,
@@ -722,6 +738,7 @@ const NpcModel = ({
   speed,
   onMotionError,
   onAppearancePartError,
+  onTrophyPointsChange,
 }: {
   modelUrl: string;
   motion: string | null;
@@ -729,6 +746,7 @@ const NpcModel = ({
   heldMotionRows: MiscHeldMotionRow[];
   weaponScale: number;
   worn: WornPiece[];
+  trophies: readonly ResolvedTrophy[];
   heraldryCloak?: WornPiece;
   /** The parts the traits draw, on the locations they decide */
   traitParts: WornPiece[];
@@ -748,6 +766,7 @@ const NpcModel = ({
   speed: number;
   onMotionError: (error: unknown) => void;
   onAppearancePartError?: (part: string, body: string) => void;
+  onTrophyPointsChange?: (points: TrophyPoint[]) => void;
 }) => {
   const npc = useGLTF(modelUrl);
   // The loader caches the scene, and a skinned scene needs a deep copy to be shown twice
@@ -756,6 +775,16 @@ const NpcModel = ({
     [npc.scene],
   );
   const mixer = useMemo(() => new AnimationMixer(scene), [scene]);
+  const trophySockets = useMemo(() => new TrophySockets(), [scene]);
+  const trophyLoadStates = useRef(new Map<string, string>());
+  const inspectTrophies = new URLSearchParams(window.location.search).has(
+    'gpInspectTrophies',
+  );
+  const hasTrophies = trophies.length > 0 || onTrophyPointsChange != null;
+  const lastTrophyPoints = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (hasTrophies) return trophySockets.bind(scene, scene);
+  }, [hasTrophies, scene, trophySockets]);
   const activeHeldMotionRef = useRef<ActiveHeldMotion | null>(null);
   // Until the figure's textures are made the model shows its own, the art's default colours
   const figureTextures = useFigureTextures(
@@ -972,7 +1001,16 @@ const NpcModel = ({
   );
   const coverage = useMemo(() => new Coverage(scene), [scene]);
   useFrame(({ gl }, delta) => {
+    if (onTrophyPointsChange) {
+      const points = trophySockets.visiblePoints();
+      const signature = points.map(trophyPointKey).join(',');
+      if (signature !== lastTrophyPoints.current) {
+        lastTrophyPoints.current = signature;
+        onTrophyPointsChange(points);
+      }
+    }
     mixer.update(delta * speed);
+    trophySockets.updateModels();
     const active = activeHeldMotionRef.current;
     if (active != null)
       poseHeldMotionItems(
@@ -996,6 +1034,40 @@ const NpcModel = ({
         }
       });
       gl.domElement.dataset.cloaks = JSON.stringify(visible);
+    }
+    if (inspectTrophies) {
+      const attachments: Array<{
+        model: string;
+        socket: string;
+        bone: string;
+      }> = [];
+      scene.traverse((object) => {
+        const model: unknown = object.userData.trophyAsset;
+        if (typeof model === 'string' && object.parent?.parent != null) {
+          attachments.push({
+            model,
+            socket: object.parent.name,
+            bone: object.parent.parent.name,
+          });
+        }
+      });
+      gl.domElement.dataset.trophyAttachments = JSON.stringify(attachments);
+      gl.domElement.dataset.trophyCandidates = JSON.stringify(trophies);
+      const points = trophySockets
+        .visiblePoints()
+        .map(({ location, index }) => `socket_${location - 1}_${index}`);
+      const loadStates = trophies.map(({ key, socket, url }) => ({
+        url,
+        socket,
+        socketActive: points.includes(socket),
+        state:
+          trophySockets.modelLoadState({ key, socket, url }) ??
+          trophyLoadStates.current.get(key) ??
+          'GLB loader pending',
+      }));
+      const diagnostic = JSON.stringify(loadStates);
+      if (gl.domElement.dataset.trophyLoadStates !== diagnostic)
+        gl.domElement.dataset.trophyLoadStates = diagnostic;
     }
     if (
       new URLSearchParams(window.location.search).has('gpInspectHeldMotion')
@@ -1040,6 +1112,7 @@ const NpcModel = ({
               skins={skins}
               painted={painted}
               piece={piece}
+              trophySockets={hasTrophies ? trophySockets : undefined}
               figureTextures={figureTextures}
               playerBaseHost={playerBaseHost}
               variantRequests={variantRequests}
@@ -1061,6 +1134,7 @@ const NpcModel = ({
               skins={skins}
               painted={painted}
               piece={piece}
+              trophySockets={hasTrophies ? trophySockets : undefined}
               variantRequests={variantRequests}
             />
           </Suspense>
@@ -1079,6 +1153,37 @@ const NpcModel = ({
           </Suspense>
         </ErrorBoundary>
       )}
+      {trophies.map((trophy) => (
+        <ErrorBoundary
+          key={trophy.key}
+          fallback={null}
+          onError={
+            inspectTrophies
+              ? (error) =>
+                  trophyLoadStates.current.set(
+                    trophy.key,
+                    `GLB loader error: ${String(error)}`,
+                  )
+              : undefined
+          }
+        >
+          <Suspense fallback={null}>
+            <TrophyModel
+              trophy={trophy}
+              sockets={trophySockets}
+              onMissingRoot={
+                inspectTrophies
+                  ? () =>
+                      trophyLoadStates.current.set(
+                        trophy.key,
+                        'GLB loaded without a Root node',
+                      )
+                  : undefined
+              }
+            />
+          </Suspense>
+        </ErrorBoundary>
+      ))}
       {heldItems.map((item) => (
         // A missing equipment model leaves the hand empty rather than losing the NPC
         <ErrorBoundary key={`${item.bone}-${item.model}`} fallback={null}>
@@ -1135,6 +1240,7 @@ const ModelError = ({ error }: FallbackProps) => (
  * own animation or any of its animation set's.
  */
 const noHeldItems: HeldItem[] = [];
+const noTrophies: readonly CharacterPreparationSlot[] = [];
 const noHeldMotionRows: MiscHeldMotionRow[] = [];
 const noWornModels: WornItem[] = [];
 
@@ -1180,6 +1286,7 @@ const NpcViewer = ({
   playerBaseAnimationSet,
   careerId,
   heldItems = noHeldItems,
+  trophies = noTrophies,
   heraldry = null,
   heldMotionRows = noHeldMotionRows,
   wornModels = noWornModels,
@@ -1190,6 +1297,7 @@ const NpcViewer = ({
   speed: viewerSpeed = 1,
   rotate = false,
   onCanvasReady,
+  onTrophyPointsChange,
   fitRef,
   fitKey,
   onAppearancePartError,
@@ -1206,6 +1314,7 @@ const NpcViewer = ({
   careerId?: string;
   /** Equipment to put in the NPC's hands */
   heldItems?: HeldItem[];
+  trophies?: readonly CharacterPreparationSlot[];
   heraldry?: CharacterPreparationHeraldry | null;
   /** Original client misc-motion rows for action-specific held-item transitions. */
   heldMotionRows?: MiscHeldMotionRow[];
@@ -1223,6 +1332,7 @@ const NpcViewer = ({
   fitRef?: MutableRefObject<(() => void) | null>;
   fitKey?: string;
   onAppearancePartError?: (part: string, body: string) => void;
+  onTrophyPointsChange?: (points: TrophyPoint[]) => void;
   modelPreloadRef?: MutableRefObject<
     ((urls: readonly string[]) => Promise<void>) | null
   >;
@@ -1288,6 +1398,14 @@ const NpcViewer = ({
           textureOverride: heraldryAppearance.atlas,
         }
       : undefined;
+  const trophyIndex = useTrophyIndex(trophies.length > 0 && bodyName != null);
+  const resolvedTrophies = resolveTrophies(
+    trophies,
+    figures.data,
+    trophyIndex.data,
+    bodyName,
+    careerId,
+  );
   const modelUrl =
     playerBaseBody != null
       ? figurePartUrl('base_body_01', playerBaseBody)
@@ -1454,6 +1572,8 @@ const NpcViewer = ({
                   modelUrl={modelUrl}
                   motion={requestedMotion}
                   heldItems={heldItems}
+                  trophies={resolvedTrophies}
+                  onTrophyPointsChange={onTrophyPointsChange}
                   heraldryCloak={heraldryCloak}
                   heldMotionRows={heldMotionRows}
                   weaponScale={weaponScale}

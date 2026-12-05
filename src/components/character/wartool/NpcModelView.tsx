@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Suspense, lazy } from 'react';
 import type { MutableRefObject } from 'react';
+import type { TrophyPoint } from '../trophyPlacement';
 import type { PreparedCharacterRender } from './characterPreparation';
 import { WartoolSourceDataProvider } from './sourceData';
 
@@ -17,6 +18,7 @@ export const NpcModelView = ({
   snapshot,
   height = 400,
   onCanvasReady,
+  onTrophyPointsChange,
   fitRef,
   fitKey,
   onAppearancePartError,
@@ -24,6 +26,7 @@ export const NpcModelView = ({
 }: {
   snapshot: PreparedCharacterRender;
   height?: number | string;
+  onTrophyPointsChange?: (points: TrophyPoint[]) => void;
   onCanvasReady?: (canvas: HTMLCanvasElement) => void;
   fitRef?: MutableRefObject<(() => void) | null>;
   fitKey?: string;
@@ -49,6 +52,7 @@ export const NpcModelView = ({
           playerBaseAnimationSet={snapshot.renderer.playerBaseAnimationSet}
           careerId={snapshot.renderer.careerId}
           heldItems={[...snapshot.renderer.heldItems]}
+          trophies={snapshot.attachments.trophies}
           heraldry={snapshot.attachments.heraldry}
           heldMotionRows={[...snapshot.renderer.heldMotionRows]}
           wornModels={[...snapshot.renderer.wornModels]}
@@ -59,6 +63,7 @@ export const NpcModelView = ({
           speed={snapshot.renderer.speed}
           rotate={snapshot.renderer.rotate}
           onCanvasReady={onCanvasReady}
+          onTrophyPointsChange={onTrophyPointsChange}
           fitRef={fitRef}
           fitKey={fitKey}
           onAppearancePartError={onAppearancePartError}
