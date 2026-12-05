@@ -360,7 +360,11 @@ export const prepareArmoryCharacterRender = (
     strings: sources.strings,
     figures: sources.figures,
     npcIndex: sources.npcIndex,
-    heldItems: heldItemsForPreparation(equipment, sources.heldModels),
+    heldItems: heldItemsForPreparation(
+      equipment,
+      sources.heldModels,
+      weaponPose.rangedDrawn,
+    ),
     heldMotionRows: sources.heldMotionRows,
     weaponScale:
       sources.weaponScaleIndex.weaponScaleByCreatureModel[

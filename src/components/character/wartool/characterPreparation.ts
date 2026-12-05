@@ -28,6 +28,7 @@ import type {
   WartoolAppearanceSnapshot,
   WartoolDyeSnapshot,
 } from './sourceData';
+import { weaponIsStowed } from '../gearPreviewWeaponPose';
 import type { MiscHeldMotionRow } from '../gearPreviewHeldMotion';
 
 const careerAssetIds: Record<string, string> = {
@@ -130,6 +131,7 @@ const heldBone = (
 export const heldItemsForPreparation = (
   equipment: readonly CharacterPreparationSlot[],
   heldModels: Readonly<Record<string, CharacterHeldModel>>,
+  rangedDrawn: boolean,
 ): HeldItem[] =>
   equipment.flatMap((item) => {
     if (
@@ -152,7 +154,15 @@ export const heldItemsForPreparation = (
     const bone = heldBone(model, item.slot, false);
     const stowBone = heldBone(model, item.slot, true);
     return bone && stowBone
-      ? [{ model: model.nifName, bone, stowBone, slot }]
+      ? [
+          {
+            model: model.nifName,
+            bone,
+            stowBone,
+            slot,
+            initiallyStowed: weaponIsStowed(item.slot, rangedDrawn),
+          },
+        ]
       : [];
   });
 
