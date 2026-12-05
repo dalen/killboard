@@ -2516,8 +2516,44 @@
 
   .gear-preview__stage {
     width: 100%;
-    height: min(690px, calc(100dvh - 320px));
-    min-height: 560px;
+    height: min(600px, calc(100dvh - 400px));
+    min-height: 360px;
+  }
+}
+
+@media screen and (min-width: 1301px) and (max-height: 820px) {
+  .gear-preview__slots--left,
+  .gear-preview__slots--right {
+    gap: 0.04rem;
+  }
+
+  .gear-preview__slots--left .gear-preview__slot-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .gear-preview__slots--left .gear-preview__slot-icon img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .gear-preview__slots--left .gear-preview__slot-visibility-toggle {
+    left: calc(50% - 21px);
+  }
+
+  .gear-preview__slots--right .gear-preview__slot-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .gear-preview__slots--right .gear-preview__slot-icon img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .gear-preview__slots--left .gear-preview__slot-select,
+  .gear-preview__slots--right .gear-preview__slot-select {
+    font-size: 0.48rem;
   }
 }
 
