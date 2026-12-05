@@ -19,6 +19,7 @@ import {
   type ArmorSetStatLine,
   type ArmorSetSummary,
   type ArmorSetTableLayout,
+  armorSetTableColumnWidths,
   armorSetTableLayout,
   catalogueItemIds,
   isPercentStat,
@@ -97,6 +98,8 @@ const ARMOR_SET_PIECES = gql`
 `;
 
 const SET_CATALOGUE = catalogue.sets as ArmorSetCatalogueRow[];
+// Keep the Gear Preview destination wired, but hidden until its public release is approved.
+const ARMOR_SET_GEAR_PREVIEW_PUBLIC_RELEASED = false;
 const ARMOR_SET_PREVIEW_IMAGES = armorSetPreviewImages as Partial<
   Record<Career, Record<string, string>>
 >;
@@ -166,22 +169,6 @@ const useArmorSetPieces = (career: Career | undefined) => {
  * column shown (all 11 stats, level and renown) the tables still fit the
  * widescreen container (about 70rem) without scrolling.
  */
-const COLUMN_REM = {
-  piece: 11,
-  number: 2.7,
-  armor: 3.6,
-  other: 13,
-  cost: 7,
-};
-
-const tableMinWidthRem = (layout: ArmorSetTableLayout): number =>
-  COLUMN_REM.piece +
-  COLUMN_REM.number *
-    (1 + Number(layout.showRenown) + layout.statColumns.length) +
-  (layout.showArmor ? COLUMN_REM.armor : 0) +
-  (layout.showOther ? COLUMN_REM.other : 0) +
-  (layout.showCost ? COLUMN_REM.cost : 0);
-
 const signed = (value: number): string =>
   value > 0 ? `+${value}` : `${value}`;
 
@@ -202,7 +189,7 @@ const BonusText = ({ bonus }: { bonus: ArmorSetBonus }): ReactElement =>
     <>{bonus.bonus.description}</>
   );
 
-const ArmorSetPreview = ({
+export const ArmorSetPreview = ({
   career,
   set,
   image,
@@ -210,13 +197,19 @@ const ArmorSetPreview = ({
   onPreview,
 }: {
   career: Career;
-  set: ArmorSetSummary;
+  set: Pick<ArmorSetSummary, 'name'>;
   image?: string;
   pending: boolean;
   onPreview: () => void;
 }): ReactElement => {
   const { t } = useTranslation('pages');
   const [expanded, setExpanded] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
+  useEffect(() => {
+    setImageLoaded(false);
+    setImageFailed(false);
+  }, [image]);
   const careerName = t(`enums:career.${career}`);
   const imageAlt = t('armorSets.previewImageAlt', {
     set: armourSetDisplayLabel([set.name]),
@@ -225,14 +218,34 @@ const ArmorSetPreview = ({
 
   return (
     <aside className="armor-set-preview-column">
-      {image ? (
+      {image && !imageFailed ? (
         <button
           className="armor-set-preview-image-button"
           type="button"
           aria-label={t('armorSets.enlargePreview')}
+          aria-busy={!imageLoaded}
           onClick={() => setExpanded(true)}
         >
-          <img src={image} alt={imageAlt} loading="lazy" />
+          <span className="armor-set-preview-image-frame">
+            {!imageLoaded && (
+              <span className="armor-set-preview-loading" role="status">
+                <i className="armor-set-preview-spinner" aria-hidden="true" />
+                {t('armorSets.previewImageLoading')}
+              </span>
+            )}
+            <img
+              className={imageLoaded ? 'is-loaded' : undefined}
+              src={image}
+              alt={imageAlt}
+              loading="lazy"
+              onLoad={() => setImageLoaded(true)}
+              onError={() => {
+                setImageLoaded(false);
+                setImageFailed(true);
+                setExpanded(false);
+              }}
+            />
+          </span>
           <span className="armor-set-preview-enlarge" aria-hidden="true">
             <i className="fas fa-expand" />
           </span>
@@ -247,14 +260,16 @@ const ArmorSetPreview = ({
           <span>{t('armorSets.previewImageUnavailable')}</span>
         </div>
       )}
-      <button
-        className="button is-small is-outlined armor-set-preview-action"
-        type="button"
-        disabled={pending}
-        onClick={onPreview}
-      >
-        {pending ? t('armorSets.previewingSet') : t('armorSets.previewSet')}
-      </button>
+      {ARMOR_SET_GEAR_PREVIEW_PUBLIC_RELEASED && (
+        <button
+          className="button is-small is-outlined armor-set-preview-action"
+          type="button"
+          disabled={pending}
+          onClick={onPreview}
+        >
+          {pending ? t('armorSets.previewingSet') : t('armorSets.previewSet')}
+        </button>
+      )}
       {expanded && image && (
         <div
           className="armor-set-preview-lightbox"
@@ -325,6 +340,7 @@ const ArmorSetTable = ({
 }): ReactElement => {
   const { t } = useTranslation(['pages', 'enums']);
   const { statColumns, showRenown, showArmor, showOther, showCost } = layout;
+  const columnWidths = armorSetTableColumnWidths(layout);
   const missing = set.memberCount - set.pieces.length;
 
   return (
@@ -355,29 +371,26 @@ const ArmorSetTable = ({
             </span>
           </header>
           <div className="table-container">
-            <table
-              className="table is-narrow is-fullwidth armor-set-table"
-              style={{ minWidth: `${tableMinWidthRem(layout)}rem` }}
-            >
+            <table className="table is-narrow is-fullwidth armor-set-table">
               <colgroup>
-                <col />
-                <col style={{ width: `${COLUMN_REM.number}rem` }} />
+                <col style={{ width: `${columnWidths.piece}%` }} />
+                <col style={{ width: `${columnWidths.number}%` }} />
                 {showRenown && (
-                  <col style={{ width: `${COLUMN_REM.number}rem` }} />
+                  <col style={{ width: `${columnWidths.number}%` }} />
                 )}
                 {showArmor && (
-                  <col style={{ width: `${COLUMN_REM.armor}rem` }} />
+                  <col style={{ width: `${columnWidths.armor}%` }} />
                 )}
                 {statColumns.map((stat) => (
                   <col
                     key={stat}
-                    style={{ width: `${COLUMN_REM.number}rem` }}
+                    style={{ width: `${columnWidths.number}%` }}
                   />
                 ))}
                 {showOther && (
-                  <col style={{ width: `${COLUMN_REM.other}rem` }} />
+                  <col style={{ width: `${columnWidths.other}%` }} />
                 )}
-                {showCost && <col style={{ width: `${COLUMN_REM.cost}rem` }} />}
+                {showCost && <col style={{ width: `${columnWidths.cost}%` }} />}
               </colgroup>
               <thead>
                 <tr>
