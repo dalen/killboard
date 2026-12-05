@@ -1,0 +1,2490 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:36:14.259Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "ZEALOT",
+  "character": {
+    "id": "2261248",
+    "gender": "FEMALE",
+    "career": "ZEALOT",
+    "race": "CHAOS"
+  },
+  "discoveredSetIds": [
+    "3018",
+    "3114",
+    "3180",
+    "3244",
+    "3272",
+    "3314",
+    "3342",
+    "3930",
+    "4018",
+    "4042",
+    "4066",
+    "4090",
+    "4117",
+    "4141",
+    "4165",
+    "4193",
+    "4306",
+    "4354",
+    "4378",
+    "4402",
+    "4426",
+    "4450",
+    "4474",
+    "4498",
+    "4914",
+    "4942",
+    "6014",
+    "6038",
+    "6062",
+    "6077",
+    "7051",
+    "7115",
+    "7138",
+    "7164",
+    "7188"
+  ],
+  "sets": [
+    {
+      "id": "3018",
+      "name": "Dominator's Devotee Kit",
+      "level": 50,
+      "image": "/armor-set-previews/zealot/3018.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 230228,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 356,
+        "y": 222,
+        "width": 362,
+        "height": 883
+      },
+      "normalizedScale": 0.705775764439411,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "1802",
+          "name": "Dominator Waistwrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1838",
+          "name": "Dominator Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1778",
+          "name": "Dominator Footwraps",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1790",
+          "name": "Dominator Handwraps",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1826",
+          "name": "Dominator Cowl",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1814",
+          "name": "Dominator Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "8d0a281b34fa3f1d40816bed3d1fb7871436d3acd487942d9680fbc10c6330f6"
+    },
+    {
+      "id": "3114",
+      "name": "Dusk Warrior's Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/zealot/3114.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 241341,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 354,
+        "y": 215,
+        "width": 365,
+        "height": 894
+      },
+      "normalizedScale": 0.6970917225950782,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "2001",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1915",
+          "name": "Beastlord Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 8652
+        },
+        {
+          "id": "1939",
+          "name": "Beastlord Cowl",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "2035",
+          "name": "Beastlord Change Ring",
+          "slot": "JEWELLERY1",
+          "modelId": 966
+        },
+        {
+          "id": "2059",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1963",
+          "name": "Beastlord Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8673
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8652],[\"HELM\",8215],[\"JEWELLERY1\",966],[\"POCKET2\",3859],[\"SHOULDER\",8673]]}",
+      "status": "ready",
+      "sha256": "238a6e9c8a75f8b05b66b7d653f5d1f07642a46ccd22d89576da073dc1b2048d"
+    },
+    {
+      "id": "3180",
+      "name": "Hunter's Devotee's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/zealot/3180.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 187838,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 218,
+        "width": 371,
+        "height": 887
+      },
+      "normalizedScale": 0.7025930101465614,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "2634",
+          "name": "Hunter's Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 6074
+        },
+        {
+          "id": "2658",
+          "name": "Hunter's Footwraps",
+          "slot": "BOOTS",
+          "modelId": 6894
+        },
+        {
+          "id": "7515",
+          "name": "Hunter's Handwraps",
+          "slot": "GLOVES",
+          "modelId": 6895
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6074],[\"BOOTS\",6894],[\"GLOVES\",6895]]}",
+      "status": "ready",
+      "sha256": "80876b507c20d7ba615c828ae94e0c75253dced82d4b91cf57a370a956dff25d"
+    },
+    {
+      "id": "3244",
+      "name": "Redeye Devotee Kit",
+      "level": 50,
+      "image": "/armor-set-previews/zealot/3244.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 208477,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 367,
+        "y": 248,
+        "width": 338,
+        "height": 854
+      },
+      "normalizedScale": 0.7297423887587822,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "2017289",
+          "name": "Redeye Guise",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017667",
+          "name": "Redeye Waistwrap",
+          "slot": "BELT",
+          "modelId": 6052
+        },
+        {
+          "id": "2017284",
+          "name": "Redeye Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017287",
+          "name": "Redeye Footwraps",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017286",
+          "name": "Redeye Handwraps",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017288",
+          "name": "Redeye Cowl",
+          "slot": "HELM",
+          "modelId": 7069
+        },
+        {
+          "id": "2017285",
+          "name": "Redeye Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 6054
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10901],[\"BELT\",6052],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",7069],[\"SHOULDER\",6054]]}",
+      "status": "ready",
+      "sha256": "eb7ef65010335d3c069c0f21fef41fe1259ac8473f1e0f493158113ef246fb8d"
+    },
+    {
+      "id": "3272",
+      "name": "Protector's Devotee's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/zealot/3272.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 186951,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 217,
+        "width": 371,
+        "height": 888
+      },
+      "normalizedScale": 0.7018018018018017,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "182019",
+          "name": "Protector's Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 6074
+        },
+        {
+          "id": "182043",
+          "name": "Protector's Footwraps",
+          "slot": "BOOTS",
+          "modelId": 6894
+        },
+        {
+          "id": "182067",
+          "name": "Protector's Cowl",
+          "slot": "HELM",
+          "modelId": 2856
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6074],[\"BOOTS\",6894],[\"HELM\",2856]]}",
+      "status": "ready",
+      "sha256": "f1ddcbe9424ad74af20695794c8e5bdc0d4abedd53ba21dd70c716ae82ab1901"
+    },
+    {
+      "id": "3314",
+      "name": "Dusk Warrior's Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/zealot/3314.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 236471,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 335,
+        "y": 219,
+        "width": 386,
+        "height": 886
+      },
+      "normalizedScale": 0.7033860045146726,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "5337",
+          "name": "Vale-Walker Waistwrap",
+          "slot": "BELT",
+          "modelId": 6041
+        },
+        {
+          "id": "5217",
+          "name": "Vale-Walker Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 6042
+        },
+        {
+          "id": "5265",
+          "name": "Vale-Walker Footwraps",
+          "slot": "BOOTS",
+          "modelId": 6984
+        },
+        {
+          "id": "5241",
+          "name": "Vale-Walker Handwraps",
+          "slot": "GLOVES",
+          "modelId": 6985
+        },
+        {
+          "id": "5289",
+          "name": "Vale-Walker Cowl",
+          "slot": "HELM",
+          "modelId": 2868
+        },
+        {
+          "id": "5361",
+          "name": "Vale-Walker Talisman",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5313",
+          "name": "Vale-Walker Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 2867
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6041],[\"BODY\",6042],[\"BOOTS\",6984],[\"GLOVES\",6985],[\"HELM\",2868],[\"JEWELLERY1\",5139],[\"SHOULDER\",2867]]}",
+      "status": "ready",
+      "sha256": "3e17f3efc09443d364bd244afb46311759846b3978f6df9fea4a448f8a5a4817"
+    },
+    {
+      "id": "3342",
+      "name": "Holdfast Devotee's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/zealot/3342.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 224882,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 356,
+        "y": 236,
+        "width": 360,
+        "height": 869
+      },
+      "normalizedScale": 0.7171461449942462,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "182643",
+          "name": "Holdfast Waistwrap",
+          "slot": "BELT",
+          "modelId": 6057
+        },
+        {
+          "id": "182567",
+          "name": "Holdfast Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 6058
+        },
+        {
+          "id": "182615",
+          "name": "Holdfast Footwraps",
+          "slot": "BOOTS",
+          "modelId": 6996
+        },
+        {
+          "id": "182591",
+          "name": "Holdfast Handwraps",
+          "slot": "GLOVES",
+          "modelId": 6997
+        },
+        {
+          "id": "182519",
+          "name": "Holdfast Cowl",
+          "slot": "HELM",
+          "modelId": 6063
+        },
+        {
+          "id": "182543",
+          "name": "Holdfast Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 6059
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6057],[\"BODY\",6058],[\"BOOTS\",6996],[\"GLOVES\",6997],[\"HELM\",6063],[\"SHOULDER\",6059]]}",
+      "status": "ready",
+      "sha256": "d3c015aaee57aa661b2bb8e8edb72b67ff06d09d24bcb277bf3745f665464ada"
+    },
+    {
+      "id": "3930",
+      "name": "City-Watch Devotee Kit",
+      "level": 20,
+      "image": "/armor-set-previews/zealot/3930.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 210915,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 366,
+        "y": 302,
+        "width": 336,
+        "height": 800
+      },
+      "normalizedScale": 0.7789999999999999,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "5435",
+          "name": "City-Watch Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 6069
+        },
+        {
+          "id": "5483",
+          "name": "City-Watch Footwraps",
+          "slot": "BOOTS",
+          "modelId": 6891
+        },
+        {
+          "id": "5459",
+          "name": "City-Watch Handwraps",
+          "slot": "GLOVES",
+          "modelId": 6892
+        },
+        {
+          "id": "5387",
+          "name": "City-Watch Cowl",
+          "slot": "HELM",
+          "modelId": 7065
+        },
+        {
+          "id": "640150",
+          "name": "The Whitefire Shard",
+          "slot": "JEWELLERY1",
+          "modelId": 3924
+        },
+        {
+          "id": "5411",
+          "name": "City-Watch Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 6070
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6069],[\"BOOTS\",6891],[\"GLOVES\",6892],[\"HELM\",7065],[\"JEWELLERY1\",3924],[\"SHOULDER\",6070]]}",
+      "status": "ready",
+      "sha256": "2dd32a0ac654cfeac1d093b5ee4848e1b7c28445649049fa122cf5662910ce08"
+    },
+    {
+      "id": "4018",
+      "name": "Decimator Devotee's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/zealot/4018.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 200600,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 352,
+        "y": 218,
+        "width": 369,
+        "height": 887
+      },
+      "normalizedScale": 0.7025930101465614,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "430134",
+          "name": "Decimator Waistwrap",
+          "slot": "BELT",
+          "modelId": 2851
+        },
+        {
+          "id": "430030",
+          "name": "Decimator Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 2852
+        },
+        {
+          "id": "430042",
+          "name": "Decimator Footwraps",
+          "slot": "BOOTS",
+          "modelId": 2853
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2851],[\"BODY\",2852],[\"BOOTS\",2853]]}",
+      "status": "ready",
+      "sha256": "1835652d85e50e20fd99751836bfc4d3885ed52efb968074cf6179122d3ee67e"
+    },
+    {
+      "id": "4042",
+      "name": "Obliterator Devotee's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/zealot/4042.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 206768,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 217,
+        "width": 375,
+        "height": 888
+      },
+      "normalizedScale": 0.7018018018018017,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "430090",
+          "name": "Obliterator Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 2858
+        },
+        {
+          "id": "430114",
+          "name": "Obliterator Footwraps",
+          "slot": "BOOTS",
+          "modelId": 2859
+        },
+        {
+          "id": "430102",
+          "name": "Obliterator Handwraps",
+          "slot": "GLOVES",
+          "modelId": 2860
+        },
+        {
+          "id": "430162",
+          "name": "Obliterator Cowl",
+          "slot": "HELM",
+          "modelId": 2862
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2858],[\"BOOTS\",2859],[\"GLOVES\",2860],[\"HELM\",2862]]}",
+      "status": "ready",
+      "sha256": "6b5a129d6260779c30c238f0e18651d391ddb6ce91f4fda3a088689f6c8b0d90"
+    },
+    {
+      "id": "4066",
+      "name": "Devastator Devotee's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/zealot/4066.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 187514,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 364,
+        "y": 262,
+        "width": 338,
+        "height": 839
+      },
+      "normalizedScale": 0.7427890345649582,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "434450",
+          "name": "Devastator Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 2870
+        },
+        {
+          "id": "434414",
+          "name": "Devastator Footwraps",
+          "slot": "BOOTS",
+          "modelId": 2871
+        },
+        {
+          "id": "434426",
+          "name": "Devastator Handwraps",
+          "slot": "GLOVES",
+          "modelId": 2872
+        },
+        {
+          "id": "435506",
+          "name": "Devastator Cowl",
+          "slot": "HELM",
+          "modelId": 2874
+        },
+        {
+          "id": "434438",
+          "name": "Devastator Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 2873
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2870],[\"BOOTS\",2871],[\"GLOVES\",2872],[\"HELM\",2874],[\"SHOULDER\",2873]]}",
+      "status": "ready",
+      "sha256": "3804c3183443892e96e2086d204742e8be786cfd7d8d855cb2da9c1b9c96f376"
+    },
+    {
+      "id": "4090",
+      "name": "Annihilator Devotee's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/zealot/4090.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 221854,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 213,
+        "width": 372,
+        "height": 891
+      },
+      "normalizedScale": 0.699438832772166,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "437883",
+          "name": "Annihilator Waistwrap",
+          "slot": "BELT",
+          "modelId": 6049
+        },
+        {
+          "id": "434210",
+          "name": "Annihilator Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "434162",
+          "name": "Annihilator Footwraps",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "434174",
+          "name": "Annihilator Handwraps",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "434186",
+          "name": "Annihilator Cowl",
+          "slot": "HELM",
+          "modelId": 8211
+        },
+        {
+          "id": "434198",
+          "name": "Annihilator Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8203
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6049],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8211],[\"SHOULDER\",8203]]}",
+      "status": "ready",
+      "sha256": "773466ff54850444cb487aa0602626cb9655cd427f5ad1755ac13b1e3403a9a8"
+    },
+    {
+      "id": "4117",
+      "name": "Devotee's Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/zealot/4117.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 199336,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 351,
+        "y": 217,
+        "width": 370,
+        "height": 887
+      },
+      "normalizedScale": 0.7025930101465614,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "431030",
+          "name": "Carcass-Guard of Carnage",
+          "slot": "BODY",
+          "modelId": 6077
+        },
+        {
+          "id": "431042",
+          "name": "Footwraps of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6897
+        },
+        {
+          "id": "431134",
+          "name": "Handwraps of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6898
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6077],[\"BOOTS\",6897],[\"GLOVES\",6898]]}",
+      "status": "ready",
+      "sha256": "39f80a80585d15b78cfc451090ff533a7f1dc06d18186d671e6a0dd89a5b934c"
+    },
+    {
+      "id": "4141",
+      "name": "Devotee's Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/zealot/4141.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 226470,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 217,
+        "width": 375,
+        "height": 888
+      },
+      "normalizedScale": 0.7018018018018017,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "431090",
+          "name": "Carcass-Guard of Havoc",
+          "slot": "BODY",
+          "modelId": 2858
+        },
+        {
+          "id": "431102",
+          "name": "Footwraps of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2859
+        },
+        {
+          "id": "431114",
+          "name": "Handwraps of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2860
+        },
+        {
+          "id": "431162",
+          "name": "Wingmantle of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 8200
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2858],[\"BOOTS\",2859],[\"GLOVES\",2860],[\"SHOULDER\",8200]]}",
+      "status": "ready",
+      "sha256": "9c1523a15cd8d348c20163a24a4301844ed91c1a4b50e024c5dc1a5227139a3c"
+    },
+    {
+      "id": "4165",
+      "name": "Devotee's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/zealot/4165.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 214377,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 355,
+        "y": 213,
+        "width": 365,
+        "height": 892
+      },
+      "normalizedScale": 0.6986547085201793,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "434546",
+          "name": "Carcass-Guard of Mayhem",
+          "slot": "BODY",
+          "modelId": 2870
+        },
+        {
+          "id": "434510",
+          "name": "Footwraps of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2871
+        },
+        {
+          "id": "434522",
+          "name": "Handwraps of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2872
+        },
+        {
+          "id": "435554",
+          "name": "Cowl of Mayhem",
+          "slot": "HELM",
+          "modelId": 8210
+        },
+        {
+          "id": "434534",
+          "name": "Wingmantle of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 8202
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2870],[\"BOOTS\",2871],[\"GLOVES\",2872],[\"HELM\",8210],[\"SHOULDER\",8202]]}",
+      "status": "ready",
+      "sha256": "b55c93e49c29635f432363f8b6a76d7fcdd5ce4de23fba1b4a2478755d97384f"
+    },
+    {
+      "id": "4193",
+      "name": "Devotee's Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/zealot/4193.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 191282,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 357,
+        "y": 234,
+        "width": 359,
+        "height": 869
+      },
+      "normalizedScale": 0.7171461449942462,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "437931",
+          "name": "Waistwrap of Ruin",
+          "slot": "BELT",
+          "modelId": 6049
+        },
+        {
+          "id": "434906",
+          "name": "Carcass-Guard of Ruin",
+          "slot": "BODY",
+          "modelId": 6050
+        },
+        {
+          "id": "434858",
+          "name": "Footwraps of Ruin",
+          "slot": "BOOTS",
+          "modelId": 6990
+        },
+        {
+          "id": "434870",
+          "name": "Handwraps of Ruin",
+          "slot": "GLOVES",
+          "modelId": 6991
+        },
+        {
+          "id": "434882",
+          "name": "Cowl of Ruin",
+          "slot": "HELM",
+          "modelId": 8264
+        },
+        {
+          "id": "434894",
+          "name": "Wingmantle of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6049],[\"BODY\",6050],[\"BOOTS\",6990],[\"GLOVES\",6991],[\"HELM\",8264],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "sha256": "6bfa932ae442ee6375efd3d5bf6e066d0f199a391745a06504588fb048ee96d3"
+    },
+    {
+      "id": "4306",
+      "name": "Keeper's Devotee Kit",
+      "level": 20,
+      "image": "/armor-set-previews/zealot/4306.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 209435,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 354,
+        "y": 236,
+        "width": 362,
+        "height": 869
+      },
+      "normalizedScale": 0.7171461449942462,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "433030",
+          "name": "Keeper's Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433042",
+          "name": "Keeper's Footwraps",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435530",
+          "name": "Keeper's Handwraps",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432970",
+          "name": "Keeper's Cowl",
+          "slot": "HELM",
+          "modelId": 7064
+        },
+        {
+          "id": "432994",
+          "name": "Keeper's Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",7064],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "44b610eb9fc6ea768a4158b6d3afb25443fd2b1a0d0c87f030f94b875b8335de"
+    },
+    {
+      "id": "4354",
+      "name": "Bloodlord Devotee Kit",
+      "level": 55,
+      "image": "/armor-set-previews/zealot/4354.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 235994,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 362,
+        "y": 194,
+        "width": 347,
+        "height": 909
+      },
+      "normalizedScale": 0.6855885588558855,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "10682",
+          "name": "Bloodlord Guise",
+          "slot": "BACK",
+          "modelId": 7042
+        },
+        {
+          "id": "10603",
+          "name": "Bloodlord Waistwrap",
+          "slot": "BELT",
+          "modelId": 8175
+        },
+        {
+          "id": "10598",
+          "name": "Bloodlord Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 8176
+        },
+        {
+          "id": "10600",
+          "name": "Bloodlord Footwraps",
+          "slot": "BOOTS",
+          "modelId": 8177
+        },
+        {
+          "id": "10599",
+          "name": "Bloodlord Handwraps",
+          "slot": "GLOVES",
+          "modelId": 8178
+        },
+        {
+          "id": "10601",
+          "name": "Bloodlord Cowl",
+          "slot": "HELM",
+          "modelId": 5862
+        },
+        {
+          "id": "10602",
+          "name": "Bloodlord Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8206
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7042],[\"BELT\",8175],[\"BODY\",8176],[\"BOOTS\",8177],[\"GLOVES\",8178],[\"HELM\",5862],[\"SHOULDER\",8206]]}",
+      "status": "ready",
+      "sha256": "673cbc3a8e7746801b9a95dd70354fd670472bd461572ac743dc13a2eee55008"
+    },
+    {
+      "id": "4378",
+      "name": "Sentinel's Devotee's Kit",
+      "level": 60,
+      "image": "/armor-set-previews/zealot/4378.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 239618,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 349,
+        "y": 240,
+        "width": 359,
+        "height": 862
+      },
+      "normalizedScale": 0.7229698375870068,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "434750",
+          "name": "Sentinel Waistwrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434786",
+          "name": "Sentinel Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434726",
+          "name": "Sentinel Footwraps",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434738",
+          "name": "Sentinel Handwraps",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434774",
+          "name": "Sentinel Cowl",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "499914",
+          "name": "Sentinel Change Ring",
+          "slot": "JEWELLERY3",
+          "modelId": 966
+        },
+        {
+          "id": "434762",
+          "name": "Sentinel Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",8213],[\"JEWELLERY3\",966],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "b485704557a92921f22c29318e5347e309e233b3803c441dd4e5ae2a91219e42"
+    },
+    {
+      "id": "4402",
+      "name": "Darkpromise Devotee's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/zealot/4402.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 233249,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 353,
+        "y": 216,
+        "width": 367,
+        "height": 879
+      },
+      "normalizedScale": 0.7089874857792946,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "421211",
+          "name": "Darkpromise Guise",
+          "slot": "BACK",
+          "modelId": 11940
+        },
+        {
+          "id": "421199",
+          "name": "Darkpromise Waistwrap",
+          "slot": "BELT",
+          "modelId": 2875
+        },
+        {
+          "id": "421139",
+          "name": "Darkpromise Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 2876
+        },
+        {
+          "id": "421175",
+          "name": "Darkpromise Footwraps",
+          "slot": "BOOTS",
+          "modelId": 2877
+        },
+        {
+          "id": "421187",
+          "name": "Darkpromise Handwraps",
+          "slot": "GLOVES",
+          "modelId": 2878
+        },
+        {
+          "id": "421163",
+          "name": "Darkpromise Cowl",
+          "slot": "HELM",
+          "modelId": 6344
+        },
+        {
+          "id": "421151",
+          "name": "Darkpromise Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11940],[\"BELT\",2875],[\"BODY\",2876],[\"BOOTS\",2877],[\"GLOVES\",2878],[\"HELM\",6344],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "fc841a8c9a9e3461447bb9073eb7df0df1e9714accc790951534f6dacdee78b4"
+    },
+    {
+      "id": "4426",
+      "name": "Conqueror's Devotee Kit",
+      "level": 50,
+      "image": "/armor-set-previews/zealot/3018.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 230228,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 356,
+        "y": 222,
+        "width": 362,
+        "height": 883
+      },
+      "normalizedScale": 0.705775764439411,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "434318",
+          "name": "Conqueror Waistwrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434354",
+          "name": "Conqueror Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434294",
+          "name": "Conqueror Footwraps",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434306",
+          "name": "Conqueror Handwraps",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434342",
+          "name": "Conqueror Cowl",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434330",
+          "name": "Conqueror Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3018",
+      "sha256": "8d0a281b34fa3f1d40816bed3d1fb7871436d3acd487942d9680fbc10c6330f6",
+      "reusedFrom": {
+        "career": "ZEALOT",
+        "setId": "3018",
+        "image": "/armor-set-previews/zealot/3018.png"
+      }
+    },
+    {
+      "id": "4450",
+      "name": "Invader's Devotee Kit",
+      "level": 55,
+      "image": "/armor-set-previews/zealot/4450.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 213788,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 357,
+        "y": 249,
+        "width": 345,
+        "height": 845
+      },
+      "normalizedScale": 0.7375147928994082,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "435014",
+          "name": "Invader Waistwrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "435050",
+          "name": "Invader Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434990",
+          "name": "Invader Footwraps",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "435002",
+          "name": "Invader Handwraps",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "435038",
+          "name": "Invader Cowl",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "437018",
+          "name": "Invader Talisman",
+          "slot": "JEWELLERY4",
+          "modelId": 5579
+        },
+        {
+          "id": "435026",
+          "name": "Invader Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY4\",5579],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "47a5bc6637118599dfcd00da6723ac442cb9235394a7b23da020c545ac6a0107"
+    },
+    {
+      "id": "4474",
+      "name": "Warlord's Devotee Kit",
+      "level": 70,
+      "image": "/armor-set-previews/zealot/4474.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 222328,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 364,
+        "y": 203,
+        "width": 337,
+        "height": 899
+      },
+      "normalizedScale": 0.69321468298109,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "14117",
+          "name": "Warlord Guise",
+          "slot": "BACK",
+          "modelId": 5861
+        },
+        {
+          "id": "435194",
+          "name": "Warlord Waistwrap",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435218",
+          "name": "Warlord Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435146",
+          "name": "Warlord Footwraps",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435158",
+          "name": "Warlord Handwraps",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435206",
+          "name": "Warlord Cowl",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435170",
+          "name": "Warlord Change Ring",
+          "slot": "JEWELLERY4",
+          "modelId": 966
+        },
+        {
+          "id": "435182",
+          "name": "Warlord Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",5861],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",966],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "69c50a146cf077959aec48d91a01b19fd0973aa20ac361cda8ab770b0dd5a795"
+    },
+    {
+      "id": "4498",
+      "name": "King's Ransom Devotee's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/zealot/4498.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 276816,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 357,
+        "y": 270,
+        "width": 346,
+        "height": 831
+      },
+      "normalizedScale": 0.7499398315282791,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "435398",
+          "name": "Sovereign Guise of the Fatewalker",
+          "slot": "BACK",
+          "modelId": 5861
+        },
+        {
+          "id": "435374",
+          "name": "Sovereign Waistwrap of the Fatewalker",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435410",
+          "name": "Sovereign Carcass-Guard of the Fatewalker",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435326",
+          "name": "Sovereign Footwraps of the Fatewalker",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435338",
+          "name": "Sovereign Handwraps of the Fatewalker",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435386",
+          "name": "Sovereign Cowl of the Fatewalker",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435350",
+          "name": "Sovereign Talisman of the Fatewalker",
+          "slot": "JEWELLERY4",
+          "modelId": 5579
+        },
+        {
+          "id": "435362",
+          "name": "Sovereign Wingmantle of the Fatewalker",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",5861],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",5579],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "6859629cd9cc6691ff8348ae1505a99eb1370bef381889c703b4c8b6faadb447"
+    },
+    {
+      "id": "4914",
+      "name": "Tracker's Devotee's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/zealot/4914.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 238720,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 217,
+        "width": 375,
+        "height": 888
+      },
+      "normalizedScale": 0.7018018018018017,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "432042",
+          "name": "Tracker's Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 2858
+        },
+        {
+          "id": "432054",
+          "name": "Tracker's Footwraps",
+          "slot": "BOOTS",
+          "modelId": 2859
+        },
+        {
+          "id": "432066",
+          "name": "Tracker's Handwraps",
+          "slot": "GLOVES",
+          "modelId": 2860
+        },
+        {
+          "id": "432090",
+          "name": "Tracker's Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8201
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2858],[\"BOOTS\",2859],[\"GLOVES\",2860],[\"SHOULDER\",8201]]}",
+      "status": "ready",
+      "sha256": "927cad8bc23a8f2ee86c221127a391f4d1967d17bd066a31d4b2192932ce212b"
+    },
+    {
+      "id": "4942",
+      "name": "Stalker's Devotee's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/zealot/4942.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 203625,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 360,
+        "y": 250,
+        "width": 353,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "434642",
+          "name": "Stalker's Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 2870
+        },
+        {
+          "id": "434606",
+          "name": "Stalker's Footwraps",
+          "slot": "BOOTS",
+          "modelId": 2871
+        },
+        {
+          "id": "434618",
+          "name": "Stalker's Handwraps",
+          "slot": "GLOVES",
+          "modelId": 2872
+        },
+        {
+          "id": "435578",
+          "name": "Stalker's Cowl",
+          "slot": "HELM",
+          "modelId": 12086
+        },
+        {
+          "id": "434630",
+          "name": "Stalker's Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 12087
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2870],[\"BOOTS\",2871],[\"GLOVES\",2872],[\"HELM\",12086],[\"SHOULDER\",12087]]}",
+      "status": "ready",
+      "sha256": "864963b54f0e91233ad01aa4f5ea5003b7132cd98d11606cb0d31f689fcb8ee9"
+    },
+    {
+      "id": "6014",
+      "name": "Braggart's Devotee Kit",
+      "level": 10,
+      "image": "/armor-set-previews/zealot/4018.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 200600,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 352,
+        "y": 218,
+        "width": 369,
+        "height": 887
+      },
+      "normalizedScale": 0.7025930101465614,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "13000265",
+          "name": "Waistwrap of the Braggart",
+          "slot": "BELT",
+          "modelId": 2851
+        },
+        {
+          "id": "13000014",
+          "name": "Carcass-Guard of the Braggart",
+          "slot": "BODY",
+          "modelId": 2852
+        },
+        {
+          "id": "13000038",
+          "name": "Footwraps of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2853
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2851],[\"BODY\",2852],[\"BOOTS\",2853]]}",
+      "status": "ready",
+      "reusedFromSetId": "4018",
+      "sha256": "1835652d85e50e20fd99751836bfc4d3885ed52efb968074cf6179122d3ee67e",
+      "reusedFrom": {
+        "career": "ZEALOT",
+        "setId": "4018",
+        "image": "/armor-set-previews/zealot/4018.png"
+      }
+    },
+    {
+      "id": "6038",
+      "name": "Challenger's Devotee Kit",
+      "level": 20,
+      "image": "/armor-set-previews/zealot/6038.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 230868,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 217,
+        "width": 375,
+        "height": 888
+      },
+      "normalizedScale": 0.7018018018018017,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "13000062",
+          "name": "Carcass-Guard of the Challenger",
+          "slot": "BODY",
+          "modelId": 2858
+        },
+        {
+          "id": "13000110",
+          "name": "Footwraps of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2859
+        },
+        {
+          "id": "13000086",
+          "name": "Handwraps of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2860
+        },
+        {
+          "id": "13000289",
+          "name": "Wingmantle of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2861
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2858],[\"BOOTS\",2859],[\"GLOVES\",2860],[\"SHOULDER\",2861]]}",
+      "status": "ready",
+      "sha256": "025bf7ebec3a1a661533d6f812b1f83b977ada2effaca2e60634d4184025268d"
+    },
+    {
+      "id": "6062",
+      "name": "Duelist's Devotee Kit",
+      "level": 30,
+      "image": "/armor-set-previews/zealot/4066.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 187514,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 364,
+        "y": 262,
+        "width": 338,
+        "height": 839
+      },
+      "normalizedScale": 0.7427890345649582,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "13000134",
+          "name": "Carcass-Guard of the Duelist",
+          "slot": "BODY",
+          "modelId": 2870
+        },
+        {
+          "id": "13000182",
+          "name": "Footwraps of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2871
+        },
+        {
+          "id": "13000158",
+          "name": "Handwraps of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2872
+        },
+        {
+          "id": "13000206",
+          "name": "Cowl of the Duelist",
+          "slot": "HELM",
+          "modelId": 2874
+        },
+        {
+          "id": "13000230",
+          "name": "Wingmantle of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2873
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2870],[\"BOOTS\",2871],[\"GLOVES\",2872],[\"HELM\",2874],[\"SHOULDER\",2873]]}",
+      "status": "ready",
+      "reusedFromSetId": "4066",
+      "sha256": "3804c3183443892e96e2086d204742e8be786cfd7d8d855cb2da9c1b9c96f376",
+      "reusedFrom": {
+        "career": "ZEALOT",
+        "setId": "4066",
+        "image": "/armor-set-previews/zealot/4066.png"
+      }
+    },
+    {
+      "id": "6077",
+      "name": "Mercenary Devotee's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/zealot/4090.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 221854,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 213,
+        "width": 372,
+        "height": 891
+      },
+      "normalizedScale": 0.699438832772166,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "437907",
+          "name": "Waistwrap of the Mercenary",
+          "slot": "BELT",
+          "modelId": 6049
+        },
+        {
+          "id": "129837939",
+          "name": "Carcass-Guard of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "129837943",
+          "name": "Footwraps of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "129837942",
+          "name": "Handwraps of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "129837941",
+          "name": "Cowl of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8211
+        },
+        {
+          "id": "129837940",
+          "name": "Wingmantle of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8203
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6049],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8211],[\"SHOULDER\",8203]]}",
+      "status": "ready",
+      "reusedFromSetId": "4090",
+      "sha256": "773466ff54850444cb487aa0602626cb9655cd427f5ad1755ac13b1e3403a9a8",
+      "reusedFrom": {
+        "career": "ZEALOT",
+        "setId": "4090",
+        "image": "/armor-set-previews/zealot/4090.png"
+      }
+    },
+    {
+      "id": "7051",
+      "name": "Onslaught Devotee Kit",
+      "level": 60,
+      "image": "/armor-set-previews/zealot/7051.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 206246,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 351,
+        "y": 219,
+        "width": 369,
+        "height": 887
+      },
+      "normalizedScale": 0.7025930101465614,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "2017162",
+          "name": "Onslaught Guise",
+          "slot": "BACK",
+          "modelId": 10993
+        },
+        {
+          "id": "2017138",
+          "name": "Onslaught Waistwrap",
+          "slot": "BELT",
+          "modelId": 6041
+        },
+        {
+          "id": "2017072",
+          "name": "Onslaught Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "2017074",
+          "name": "Onslaught Footwraps",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "2017073",
+          "name": "Onslaught Handwraps",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "2017070",
+          "name": "Onslaught Cowl",
+          "slot": "HELM",
+          "modelId": 8268
+        },
+        {
+          "id": "2017071",
+          "name": "Onslaught Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8261
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10993],[\"BELT\",6041],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8268],[\"SHOULDER\",8261]]}",
+      "status": "ready",
+      "sha256": "29038539b43321f0b990b22a42b3eb77deb89135c431b66aa837e92b60d5a444"
+    },
+    {
+      "id": "7115",
+      "name": "Vanquisher Devotee Kit",
+      "level": 60,
+      "image": "/armor-set-previews/zealot/7115.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 265783,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 295,
+        "y": 218,
+        "width": 470,
+        "height": 888
+      },
+      "normalizedScale": 0.7018018018018017,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "3355",
+          "name": "Vanquisher Guise",
+          "slot": "BACK",
+          "modelId": 10993
+        },
+        {
+          "id": "3326",
+          "name": "Vanquisher Waistwrap",
+          "slot": "BELT",
+          "modelId": 8175
+        },
+        {
+          "id": "3206",
+          "name": "Vanquisher Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 8176
+        },
+        {
+          "id": "3254",
+          "name": "Vanquisher Footwraps",
+          "slot": "BOOTS",
+          "modelId": 8177
+        },
+        {
+          "id": "3230",
+          "name": "Vanquisher Handwraps",
+          "slot": "GLOVES",
+          "modelId": 8178
+        },
+        {
+          "id": "3278",
+          "name": "Vanquisher Cowl",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "3302",
+          "name": "Vanquisher Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8207
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10993],[\"BELT\",8175],[\"BODY\",8176],[\"BOOTS\",8177],[\"GLOVES\",8178],[\"HELM\",8215],[\"SHOULDER\",8207]]}",
+      "status": "ready",
+      "sha256": "debf29245bfc56f699cdd087d12e05c333f67fa4f238e3453fd47dd70a04631d"
+    },
+    {
+      "id": "7138",
+      "name": "Oppressor Devotee Kit",
+      "level": 60,
+      "image": "/armor-set-previews/zealot/7115.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 265783,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 295,
+        "y": 218,
+        "width": 470,
+        "height": 888
+      },
+      "normalizedScale": 0.7018018018018017,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "3379",
+          "name": "Oppressor Guise",
+          "slot": "BACK",
+          "modelId": 10993
+        },
+        {
+          "id": "3182",
+          "name": "Oppressor Waistwrap",
+          "slot": "BELT",
+          "modelId": 8175
+        },
+        {
+          "id": "3062",
+          "name": "Oppressor Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 8176
+        },
+        {
+          "id": "3110",
+          "name": "Oppressor Footwraps",
+          "slot": "BOOTS",
+          "modelId": 8177
+        },
+        {
+          "id": "3086",
+          "name": "Oppressor Handwraps",
+          "slot": "GLOVES",
+          "modelId": 8178
+        },
+        {
+          "id": "3134",
+          "name": "Oppressor Cowl",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "3158",
+          "name": "Oppressor Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8207
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10993],[\"BELT\",8175],[\"BODY\",8176],[\"BOOTS\",8177],[\"GLOVES\",8178],[\"HELM\",8215],[\"SHOULDER\",8207]]}",
+      "status": "ready",
+      "reusedFromSetId": "7115",
+      "sha256": "debf29245bfc56f699cdd087d12e05c333f67fa4f238e3453fd47dd70a04631d",
+      "reusedFrom": {
+        "career": "ZEALOT",
+        "setId": "7115",
+        "image": "/armor-set-previews/zealot/7115.png"
+      }
+    },
+    {
+      "id": "7164",
+      "name": "Triumphant Devotee Kit",
+      "level": 65,
+      "image": "/armor-set-previews/zealot/7164.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 217179,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 356,
+        "y": 238,
+        "width": 348,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "4703",
+          "name": "Triumphant Guise",
+          "slot": "BACK",
+          "modelId": 7042
+        },
+        {
+          "id": "4704",
+          "name": "Triumphant Waistwrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4698",
+          "name": "Triumphant Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4700",
+          "name": "Triumphant Footwraps",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4699",
+          "name": "Triumphant Handwraps",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4701",
+          "name": "Triumphant Cowl",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5125",
+          "name": "Triumphant Talisman",
+          "slot": "JEWELLERY3",
+          "modelId": 966
+        },
+        {
+          "id": "4702",
+          "name": "Triumphant Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7042],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",966],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "38ad6fdb3eca7f337a89a688a994a1f70ca1bf56287499f05bf04c2cb0a253e9"
+    },
+    {
+      "id": "7188",
+      "name": "Victorious Devotee Kit",
+      "level": 65,
+      "image": "/armor-set-previews/zealot/7164.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 217179,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 356,
+        "y": 238,
+        "width": 348,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "ZEALOT",
+      "race": "CHAOS",
+      "characterId": "2261248",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "4871",
+          "name": "Victorious Guise",
+          "slot": "BACK",
+          "modelId": 7042
+        },
+        {
+          "id": "4872",
+          "name": "Victorious Waistwrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4866",
+          "name": "Victorious Carcass-Guard",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4868",
+          "name": "Victorious Footwraps",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4867",
+          "name": "Victorious Handwraps",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4869",
+          "name": "Victorious Cowl",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5149",
+          "name": "Victorious Talisman",
+          "slot": "JEWELLERY3",
+          "modelId": 966
+        },
+        {
+          "id": "4870",
+          "name": "Victorious Wingmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ZEALOT\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7042],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",966],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7164",
+      "sha256": "38ad6fdb3eca7f337a89a688a994a1f70ca1bf56287499f05bf04c2cb0a253e9",
+      "reusedFrom": {
+        "career": "ZEALOT",
+        "setId": "7164",
+        "image": "/armor-set-previews/zealot/7164.png"
+      }
+    }
+  ]
+}

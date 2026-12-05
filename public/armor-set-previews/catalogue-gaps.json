@@ -1,0 +1,860 @@
+{
+  "checkedAt": "2026-12-05T16:12:05.735Z",
+  "source": "Production GraphQL item(id) and items(where:{id:{in}}) lookups",
+  "note": "These static catalogue rows have item IDs but none of their career item IDs were returned by the production API, so they are excluded from the published preview index until their item records are available.",
+  "itemIdsNotFoundByCareer": 347,
+  "rows": [
+    {
+      "career": "WARRIOR_PRIEST",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435687",
+        "435699",
+        "435711",
+        "435723",
+        "435735",
+        "435747"
+      ]
+    },
+    {
+      "career": "WARRIOR_PRIEST",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757307",
+        "5757319",
+        "5757331",
+        "5757343",
+        "5757355"
+      ]
+    },
+    {
+      "career": "WARRIOR_PRIEST",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757547",
+        "5757559",
+        "5757571",
+        "5757583"
+      ]
+    },
+    {
+      "career": "BRIGHT_WIZARD",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435698",
+        "435710",
+        "435722",
+        "435734",
+        "435746"
+      ]
+    },
+    {
+      "career": "BRIGHT_WIZARD",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757306",
+        "5757318",
+        "5757330",
+        "5757342",
+        "5757354"
+      ]
+    },
+    {
+      "career": "BRIGHT_WIZARD",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757546",
+        "5757558",
+        "5757570",
+        "5757582"
+      ]
+    },
+    {
+      "career": "WITCH_HUNTER",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435684",
+        "435696",
+        "435708",
+        "435720",
+        "435732",
+        "435744"
+      ]
+    },
+    {
+      "career": "WITCH_HUNTER",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757304",
+        "5757316",
+        "5757328",
+        "5757340",
+        "5757352"
+      ]
+    },
+    {
+      "career": "WITCH_HUNTER",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757544",
+        "5757556",
+        "5757568",
+        "5757580"
+      ]
+    },
+    {
+      "career": "SLAYER",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435693",
+        "435705",
+        "435717",
+        "435729",
+        "435741"
+      ]
+    },
+    {
+      "career": "SLAYER",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757301",
+        "5757313",
+        "5757325",
+        "5757337",
+        "5757349"
+      ]
+    },
+    {
+      "career": "SLAYER",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757541",
+        "5757553",
+        "5757565",
+        "5757577"
+      ]
+    },
+    {
+      "career": "BLACK_GUARD",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435760",
+        "435772",
+        "435784",
+        "435796",
+        "435808",
+        "435820"
+      ]
+    },
+    {
+      "career": "BLACK_GUARD",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757368",
+        "5757380",
+        "5757392",
+        "5757404",
+        "5757416"
+      ]
+    },
+    {
+      "career": "BLACK_GUARD",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757608",
+        "5757620",
+        "5757632",
+        "5757644"
+      ]
+    },
+    {
+      "career": "CHOSEN",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435768",
+        "435780",
+        "435792",
+        "435804",
+        "435816"
+      ]
+    },
+    {
+      "career": "CHOSEN",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757364",
+        "5757376",
+        "5757388",
+        "5757400",
+        "5757412"
+      ]
+    },
+    {
+      "career": "CHOSEN",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757604",
+        "5757616",
+        "5757628",
+        "5757640"
+      ]
+    },
+    {
+      "career": "SHADOW_WARRIOR",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435701",
+        "435725",
+        "435737",
+        "435749"
+      ]
+    },
+    {
+      "career": "SHADOW_WARRIOR",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757309",
+        "5757321",
+        "5757333",
+        "5757345",
+        "5757357"
+      ]
+    },
+    {
+      "career": "SHADOW_WARRIOR",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757549",
+        "5757561",
+        "5757573",
+        "5757585"
+      ]
+    },
+    {
+      "career": "CHOPPA",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435765",
+        "435789",
+        "435801",
+        "435813"
+      ]
+    },
+    {
+      "career": "CHOPPA",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757361",
+        "5757373",
+        "5757385",
+        "5757397",
+        "5757409"
+      ]
+    },
+    {
+      "career": "CHOPPA",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757601",
+        "5757613",
+        "5757625",
+        "5757637"
+      ]
+    },
+    {
+      "career": "ENGINEER",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435695",
+        "435707",
+        "435719",
+        "435731",
+        "435743"
+      ]
+    },
+    {
+      "career": "ENGINEER",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757303",
+        "5757315",
+        "5757327",
+        "5757339",
+        "5757351"
+      ]
+    },
+    {
+      "career": "ENGINEER",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757543",
+        "5757555",
+        "5757567",
+        "5757579"
+      ]
+    },
+    {
+      "career": "RUNE_PRIEST",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435694",
+        "435706",
+        "435718",
+        "435730",
+        "435742"
+      ]
+    },
+    {
+      "career": "RUNE_PRIEST",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757302",
+        "5757314",
+        "5757326",
+        "5757338",
+        "5757350"
+      ]
+    },
+    {
+      "career": "RUNE_PRIEST",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757542",
+        "5757554",
+        "5757566",
+        "5757578"
+      ]
+    },
+    {
+      "career": "IRON_BREAKER",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435680",
+        "435692",
+        "435704",
+        "435716",
+        "435728",
+        "435740"
+      ]
+    },
+    {
+      "career": "IRON_BREAKER",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757300",
+        "5757312",
+        "5757324",
+        "5757336",
+        "5757348"
+      ]
+    },
+    {
+      "career": "IRON_BREAKER",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757540",
+        "5757552",
+        "5757564",
+        "5757576"
+      ]
+    },
+    {
+      "career": "WHITE_LION",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435690",
+        "435702",
+        "435714",
+        "435726",
+        "435738",
+        "435750"
+      ]
+    },
+    {
+      "career": "WHITE_LION",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757310",
+        "5757322",
+        "5757334",
+        "5757346",
+        "5757358"
+      ]
+    },
+    {
+      "career": "WHITE_LION",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757550",
+        "5757562",
+        "5757574",
+        "5757586"
+      ]
+    },
+    {
+      "career": "WITCH_ELF",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435761",
+        "435773",
+        "435785",
+        "435797",
+        "435809",
+        "435821"
+      ]
+    },
+    {
+      "career": "WITCH_ELF",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757369",
+        "5757381",
+        "5757393",
+        "5757405",
+        "5757417"
+      ]
+    },
+    {
+      "career": "WITCH_ELF",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757609",
+        "5757621",
+        "5757633",
+        "5757645"
+      ]
+    },
+    {
+      "career": "BLACK_ORC",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435752",
+        "435764",
+        "435776",
+        "435788",
+        "435800",
+        "435812"
+      ]
+    },
+    {
+      "career": "BLACK_ORC",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757360",
+        "5757372",
+        "5757384",
+        "5757396",
+        "5757408"
+      ]
+    },
+    {
+      "career": "BLACK_ORC",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757600",
+        "5757612",
+        "5757624",
+        "5757636"
+      ]
+    },
+    {
+      "career": "SWORD_MASTER",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435688",
+        "435700",
+        "435712",
+        "435724",
+        "435736",
+        "435748"
+      ]
+    },
+    {
+      "career": "SWORD_MASTER",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757308",
+        "5757320",
+        "5757332",
+        "5757344",
+        "5757356"
+      ]
+    },
+    {
+      "career": "SWORD_MASTER",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757548",
+        "5757560",
+        "5757572",
+        "5757584",
+        "5757596"
+      ]
+    },
+    {
+      "career": "SORCERER",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435775",
+        "435799",
+        "435811",
+        "435823"
+      ]
+    },
+    {
+      "career": "SORCERER",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757371",
+        "5757383",
+        "5757395",
+        "5757407",
+        "5757419"
+      ]
+    },
+    {
+      "career": "SORCERER",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757611",
+        "5757623",
+        "5757635",
+        "5757647"
+      ]
+    },
+    {
+      "career": "MARAUDER",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435769",
+        "435793",
+        "435805",
+        "435817"
+      ]
+    },
+    {
+      "career": "MARAUDER",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757365",
+        "5757377",
+        "5757389",
+        "5757401",
+        "5757413"
+      ]
+    },
+    {
+      "career": "MARAUDER",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757605",
+        "5757617",
+        "5757629",
+        "5757641"
+      ]
+    },
+    {
+      "career": "SHAMAN",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435766",
+        "435778",
+        "435790",
+        "435802",
+        "435814"
+      ]
+    },
+    {
+      "career": "SHAMAN",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757362",
+        "5757374",
+        "5757386",
+        "5757398",
+        "5757410"
+      ]
+    },
+    {
+      "career": "SHAMAN",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757602",
+        "5757614",
+        "5757626",
+        "5757638"
+      ]
+    },
+    {
+      "career": "SQUIG_HERDER",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435755",
+        "435767",
+        "435779",
+        "435791",
+        "435803",
+        "435815"
+      ]
+    },
+    {
+      "career": "SQUIG_HERDER",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757363",
+        "5757375",
+        "5757387",
+        "5757399",
+        "5757411"
+      ]
+    },
+    {
+      "career": "SQUIG_HERDER",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757603",
+        "5757615",
+        "5757627",
+        "5757639"
+      ]
+    },
+    {
+      "career": "ARCHMAGE",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435703",
+        "435715",
+        "435727",
+        "435739",
+        "435751"
+      ]
+    },
+    {
+      "career": "ARCHMAGE",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757311",
+        "5757323",
+        "5757335",
+        "5757347",
+        "5757359"
+      ]
+    },
+    {
+      "career": "ARCHMAGE",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757551",
+        "5757563",
+        "5757575",
+        "5757587"
+      ]
+    },
+    {
+      "career": "ZEALOT",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435770",
+        "435782",
+        "435794",
+        "435806",
+        "435818"
+      ]
+    },
+    {
+      "career": "ZEALOT",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757366",
+        "5757378",
+        "5757390",
+        "5757402",
+        "5757414"
+      ]
+    },
+    {
+      "career": "ZEALOT",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757606",
+        "5757618",
+        "5757630",
+        "5757642",
+        "5757654"
+      ]
+    },
+    {
+      "career": "MAGUS",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435759",
+        "435771",
+        "435783",
+        "435795",
+        "435807",
+        "435819"
+      ]
+    },
+    {
+      "career": "MAGUS",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757367",
+        "5757379",
+        "5757391",
+        "5757403",
+        "5757415"
+      ]
+    },
+    {
+      "career": "MAGUS",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757607",
+        "5757619",
+        "5757631",
+        "5757643"
+      ]
+    },
+    {
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435685",
+        "435697",
+        "435709",
+        "435721",
+        "435733",
+        "435745"
+      ]
+    },
+    {
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757305",
+        "5757317",
+        "5757329",
+        "5757341",
+        "5757353"
+      ]
+    },
+    {
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757545",
+        "5757557",
+        "5757569",
+        "5757581"
+      ]
+    },
+    {
+      "career": "DISCIPLE_OF_KHAINE",
+      "catalogueRowId": 20,
+      "tier": 4,
+      "itemIds": [
+        "435762",
+        "435774",
+        "435786",
+        "435798",
+        "435810",
+        "435822"
+      ]
+    },
+    {
+      "career": "DISCIPLE_OF_KHAINE",
+      "catalogueRowId": 21,
+      "tier": 4,
+      "itemIds": [
+        "5757370",
+        "5757382",
+        "5757394",
+        "5757406",
+        "5757418"
+      ]
+    },
+    {
+      "career": "DISCIPLE_OF_KHAINE",
+      "catalogueRowId": 22,
+      "tier": 4,
+      "itemIds": [
+        "5757610",
+        "5757622",
+        "5757634",
+        "5757646",
+        "5757658"
+      ]
+    }
+  ],
+  "unavailableModels": []
+}

@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:03.865Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "SHADOW_WARRIOR",
+  "character": {
+    "id": "2786304",
+    "gender": "FEMALE",
+    "career": "SHADOW_WARRIOR",
+    "race": "HIGH_ELF"
+  },
+  "discoveredSetIds": [
+    "3009",
+    "3117",
+    "3195",
+    "3247",
+    "3263",
+    "3317",
+    "3333",
+    "3921",
+    "4009",
+    "4033",
+    "4057",
+    "4081",
+    "4108",
+    "4132",
+    "4156",
+    "4180",
+    "4321",
+    "4345",
+    "4369",
+    "4393",
+    "4417",
+    "4441",
+    "4465",
+    "4489",
+    "4917",
+    "4933",
+    "6017",
+    "6041",
+    "6065",
+    "6090",
+    "7054",
+    "7117",
+    "7141",
+    "7167",
+    "7191"
+  ],
+  "sets": [
+    {
+      "id": "3009",
+      "name": "Dominator's Forest Courser Kit",
+      "level": 50,
+      "image": "/armor-set-previews/shadow-warrior/3009.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 178447,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 279,
+        "width": 263,
+        "height": 810
+      },
+      "normalizedScale": 0.7693827160493827,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "1733",
+          "name": "Dominator Waistgird",
+          "slot": "BELT",
+          "modelId": 6947
+        },
+        {
+          "id": "1769",
+          "name": "Dominator Tunic",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "1709",
+          "name": "Dominator Softsoles",
+          "slot": "BOOTS",
+          "modelId": 6948
+        },
+        {
+          "id": "1721",
+          "name": "Dominator Armguards",
+          "slot": "GLOVES",
+          "modelId": 6949
+        },
+        {
+          "id": "1757",
+          "name": "Dominator Maskhelm",
+          "slot": "HELM",
+          "modelId": 4566
+        },
+        {
+          "id": "1745",
+          "name": "Dominator Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 4757
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6947],[\"BODY\",8258],[\"BOOTS\",6948],[\"GLOVES\",6949],[\"HELM\",4566],[\"SHOULDER\",4757]]}",
+      "status": "ready",
+      "sha256": "f46bbeb279d3a8eb8e99a23e90fbc01392694783f68a8e50a404285ebd196f56"
+    },
+    {
+      "id": "3117",
+      "name": "Forest Courser's Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/shadow-warrior/3117.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 203680,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 377,
+        "y": 258,
+        "width": 266,
+        "height": 831
+      },
+      "normalizedScale": 0.7499398315282791,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2007",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1918",
+          "name": "Beastlord Tunic",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "1942",
+          "name": "Beastlord Maskhelm",
+          "slot": "HELM",
+          "modelId": 8661
+        },
+        {
+          "id": "2038",
+          "name": "Beastlord Shadowed Amulet",
+          "slot": "JEWELLERY1",
+          "modelId": 791
+        },
+        {
+          "id": "2062",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 6706
+        },
+        {
+          "id": "1966",
+          "name": "Beastlord Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 8672
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8253],[\"HELM\",8661],[\"JEWELLERY1\",791],[\"POCKET2\",6706],[\"SHOULDER\",8672]]}",
+      "status": "ready",
+      "sha256": "73dd252fd558a4d59cd0d4f30536b55477012674c99ff663f36571dd255a6a92"
+    },
+    {
+      "id": "3195",
+      "name": "Hunter's Forest Courser's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/shadow-warrior/3195.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 137258,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 264,
+        "width": 260,
+        "height": 824
+      },
+      "normalizedScale": 0.7563106796116504,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2649",
+          "name": "Hunter's Tunic",
+          "slot": "BODY",
+          "modelId": 5998
+        },
+        {
+          "id": "2673",
+          "name": "Hunter's Softsoles",
+          "slot": "BOOTS",
+          "modelId": 6858
+        },
+        {
+          "id": "7518",
+          "name": "Hunter's Armguards",
+          "slot": "GLOVES",
+          "modelId": 6859
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5998],[\"BOOTS\",6858],[\"GLOVES\",6859]]}",
+      "status": "ready",
+      "sha256": "d92e8e717f16f1397c6b2cddafac84640d5dcf6ac3a86d919298000a7f1699dd"
+    },
+    {
+      "id": "3247",
+      "name": "Redeye Forest Courser Kit",
+      "level": 50,
+      "image": "/armor-set-previews/shadow-warrior/3247.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 217869,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 375,
+        "y": 257,
+        "width": 272,
+        "height": 830
+      },
+      "normalizedScale": 0.7508433734939758,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2017307",
+          "name": "Redeye Forest Wrap",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017670",
+          "name": "Redeye Waistgird",
+          "slot": "BELT",
+          "modelId": 5976
+        },
+        {
+          "id": "2017302",
+          "name": "Redeye Tunic",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017305",
+          "name": "Redeye Softsoles",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017304",
+          "name": "Redeye Armguards",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017306",
+          "name": "Redeye Maskhelm",
+          "slot": "HELM",
+          "modelId": 4569
+        },
+        {
+          "id": "2017303",
+          "name": "Redeye Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 4759
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10901],[\"BELT\",5976],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",4569],[\"SHOULDER\",4759]]}",
+      "status": "ready",
+      "sha256": "39c11b785422c2c8da0d29733f95192293e805bd8e2837d082b532084c3ec093"
+    },
+    {
+      "id": "3263",
+      "name": "Protector's Forest Courser's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/shadow-warrior/3263.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 133664,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 261,
+        "width": 256,
+        "height": 826
+      },
+      "normalizedScale": 0.7544794188861985,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "182010",
+          "name": "Protector's Tunic",
+          "slot": "BODY",
+          "modelId": 5998
+        },
+        {
+          "id": "182034",
+          "name": "Protector's Softsoles",
+          "slot": "BOOTS",
+          "modelId": 6858
+        },
+        {
+          "id": "182058",
+          "name": "Protector's Maskhelm",
+          "slot": "HELM",
+          "modelId": 7081
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5998],[\"BOOTS\",6858],[\"HELM\",7081]]}",
+      "status": "ready",
+      "sha256": "98458b4f8bc6a5d359917cea6d0e0488ad72981e334faa4f4ebe5c69903c39b8"
+    },
+    {
+      "id": "3317",
+      "name": "Forest Courser's Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/shadow-warrior/3317.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 173305,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 277,
+        "width": 254,
+        "height": 811
+      },
+      "normalizedScale": 0.7684340320591861,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "5340",
+          "name": "Vale-Walker Waistgird",
+          "slot": "BELT",
+          "modelId": 5973
+        },
+        {
+          "id": "5220",
+          "name": "Vale-Walker Tunic",
+          "slot": "BODY",
+          "modelId": 5974
+        },
+        {
+          "id": "5268",
+          "name": "Vale-Walker Softsoles",
+          "slot": "BOOTS",
+          "modelId": 6954
+        },
+        {
+          "id": "5244",
+          "name": "Vale-Walker Armguards",
+          "slot": "GLOVES",
+          "modelId": 6955
+        },
+        {
+          "id": "5292",
+          "name": "Vale-Walker Maskhelm",
+          "slot": "HELM",
+          "modelId": 7077
+        },
+        {
+          "id": "5364",
+          "name": "Vale-Walker Ulthuan Amulet",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5316",
+          "name": "Vale-Walker Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 5978
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5973],[\"BODY\",5974],[\"BOOTS\",6954],[\"GLOVES\",6955],[\"HELM\",7077],[\"JEWELLERY1\",5139],[\"SHOULDER\",5978]]}",
+      "status": "ready",
+      "sha256": "1821370b1840e60e939122c1ff755a6c43629916a407a193e0a75e31502f2bca"
+    },
+    {
+      "id": "3333",
+      "name": "Holdfast Forest Courser's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/shadow-warrior/3333.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 157605,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 269,
+        "width": 257,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "182634",
+          "name": "Holdfast Waistgird",
+          "slot": "BELT",
+          "modelId": 5981
+        },
+        {
+          "id": "182570",
+          "name": "Holdfast Tunic",
+          "slot": "BODY",
+          "modelId": 5982
+        },
+        {
+          "id": "182618",
+          "name": "Holdfast Softsoles",
+          "slot": "BOOTS",
+          "modelId": 6960
+        },
+        {
+          "id": "182594",
+          "name": "Holdfast Armguards",
+          "slot": "GLOVES",
+          "modelId": 6961
+        },
+        {
+          "id": "182522",
+          "name": "Holdfast Maskhelm",
+          "slot": "HELM",
+          "modelId": 5987
+        },
+        {
+          "id": "182546",
+          "name": "Holdfast Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 5983
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5981],[\"BODY\",5982],[\"BOOTS\",6960],[\"GLOVES\",6961],[\"HELM\",5987],[\"SHOULDER\",5983]]}",
+      "status": "ready",
+      "sha256": "e8b025f65d96fe36c022caa469f9b3557e7d3ac7df756c080d8e1d79dab125ed"
+    },
+    {
+      "id": "3921",
+      "name": "City-Watch Forest Courser's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/shadow-warrior/3921.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 167797,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 275,
+        "width": 252,
+        "height": 812
+      },
+      "normalizedScale": 0.7674876847290639,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "5438",
+          "name": "City-Watch Tunic",
+          "slot": "BODY",
+          "modelId": 5993
+        },
+        {
+          "id": "5486",
+          "name": "City-Watch Softsoles",
+          "slot": "BOOTS",
+          "modelId": 6855
+        },
+        {
+          "id": "5462",
+          "name": "City-Watch Armguards",
+          "slot": "GLOVES",
+          "modelId": 6856
+        },
+        {
+          "id": "5390",
+          "name": "City-Watch Maskhelm",
+          "slot": "HELM",
+          "modelId": 7073
+        },
+        {
+          "id": "5414",
+          "name": "City-Watch Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 5994
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5993],[\"BOOTS\",6855],[\"GLOVES\",6856],[\"HELM\",7073],[\"SHOULDER\",5994]]}",
+      "status": "ready",
+      "sha256": "a5df1c4cf3635dd07d5ac77af1a04d49e0254df1e9bc055dfa2b06886230f60f"
+    },
+    {
+      "id": "4009",
+      "name": "Decimator Forest Courser's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/shadow-warrior/4009.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 139306,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 264,
+        "width": 260,
+        "height": 823
+      },
+      "normalizedScale": 0.7572296476306196,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "430137",
+          "name": "Decimator Waistgird",
+          "slot": "BELT",
+          "modelId": 3544
+        },
+        {
+          "id": "430009",
+          "name": "Decimator Tunic",
+          "slot": "BODY",
+          "modelId": 3545
+        },
+        {
+          "id": "430021",
+          "name": "Decimator Softsoles",
+          "slot": "BOOTS",
+          "modelId": 3546
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3544],[\"BODY\",3545],[\"BOOTS\",3546]]}",
+      "status": "ready",
+      "sha256": "4fdfd5a60a0e788e764bb64082a1b78ca9db69ea6195728905b032beaa1b8ee4"
+    },
+    {
+      "id": "4033",
+      "name": "Obliterator Forest Courser's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/shadow-warrior/4033.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 143456,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 269,
+        "width": 253,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "430057",
+          "name": "Obliterator Tunic",
+          "slot": "BODY",
+          "modelId": 3551
+        },
+        {
+          "id": "430081",
+          "name": "Obliterator Softsoles",
+          "slot": "BOOTS",
+          "modelId": 3552
+        },
+        {
+          "id": "430069",
+          "name": "Obliterator Armguards",
+          "slot": "GLOVES",
+          "modelId": 3553
+        },
+        {
+          "id": "430153",
+          "name": "Obliterator Maskhelm",
+          "slot": "HELM",
+          "modelId": 3555
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3551],[\"BOOTS\",3552],[\"GLOVES\",3553],[\"HELM\",3555]]}",
+      "status": "ready",
+      "sha256": "03c3fa495a0ed55d206f4a1b583673d8b3985d1a928387cfab71de2be6e12638"
+    },
+    {
+      "id": "4057",
+      "name": "Devastator Forest Courser's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/shadow-warrior/4057.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 148803,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 272,
+        "width": 253,
+        "height": 815
+      },
+      "normalizedScale": 0.7646625766871165,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434405",
+          "name": "Devastator Tunic",
+          "slot": "BODY",
+          "modelId": 3557
+        },
+        {
+          "id": "434369",
+          "name": "Devastator Softsoles",
+          "slot": "BOOTS",
+          "modelId": 3558
+        },
+        {
+          "id": "434381",
+          "name": "Devastator Armguards",
+          "slot": "GLOVES",
+          "modelId": 3559
+        },
+        {
+          "id": "435497",
+          "name": "Devastator Maskhelm",
+          "slot": "HELM",
+          "modelId": 3561
+        },
+        {
+          "id": "434393",
+          "name": "Devastator Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 3560
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3557],[\"BOOTS\",3558],[\"GLOVES\",3559],[\"HELM\",3561],[\"SHOULDER\",3560]]}",
+      "status": "ready",
+      "sha256": "276e46451831120653774a58193bb1f71b913a403463dd5fa0ab07250d8bd93a"
+    },
+    {
+      "id": "4081",
+      "name": "Annihilator Forest Courser's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/shadow-warrior/4081.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 173906,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 377,
+        "y": 276,
+        "width": 255,
+        "height": 812
+      },
+      "normalizedScale": 0.7674876847290639,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "437874",
+          "name": "Annihilator Waistgird",
+          "slot": "BELT",
+          "modelId": 3562
+        },
+        {
+          "id": "434153",
+          "name": "Annihilator Tunic",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434105",
+          "name": "Annihilator Softsoles",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434117",
+          "name": "Annihilator Armguards",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434129",
+          "name": "Annihilator Maskhelm",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434141",
+          "name": "Annihilator Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3562],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "891b568ce7fa4f5730bcfd1affc2d9ed603f7aa0286fc9d98c6e8105f4f7cba1"
+    },
+    {
+      "id": "4108",
+      "name": "Forest Courser’s Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/shadow-warrior/4108.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 142973,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 264,
+        "width": 260,
+        "height": 824
+      },
+      "normalizedScale": 0.7563106796116504,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "431009",
+          "name": "Tunic of Carnage",
+          "slot": "BODY",
+          "modelId": 6001
+        },
+        {
+          "id": "431021",
+          "name": "Softsoles of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6861
+        },
+        {
+          "id": "431137",
+          "name": "Armguards of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6862
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6001],[\"BOOTS\",6861],[\"GLOVES\",6862]]}",
+      "status": "ready",
+      "sha256": "3b67a08a698f9a50c9878cefc9fbdd39a9e0d6f691eae447b547fb6af136de44"
+    },
+    {
+      "id": "4132",
+      "name": "Forest Courser’s Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/shadow-warrior/4132.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 148026,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 264,
+        "width": 260,
+        "height": 823
+      },
+      "normalizedScale": 0.7572296476306196,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "431057",
+          "name": "Tunic of Havoc",
+          "slot": "BODY",
+          "modelId": 3551
+        },
+        {
+          "id": "431069",
+          "name": "Softsoles of Havoc",
+          "slot": "BOOTS",
+          "modelId": 3552
+        },
+        {
+          "id": "431081",
+          "name": "Armguards of Havoc",
+          "slot": "GLOVES",
+          "modelId": 3553
+        },
+        {
+          "id": "431153",
+          "name": "Shadowmantle of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 4761
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3551],[\"BOOTS\",3552],[\"GLOVES\",3553],[\"SHOULDER\",4761]]}",
+      "status": "ready",
+      "sha256": "6073be3e91cd1d89bb26f7554e1cf5bbd7990db21458524259ca8651b6f9e15d"
+    },
+    {
+      "id": "4156",
+      "name": "Forest Courser's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/shadow-warrior/4156.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 150470,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 375,
+        "y": 272,
+        "width": 255,
+        "height": 815
+      },
+      "normalizedScale": 0.7646625766871165,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434501",
+          "name": "Tunic of Mayhem",
+          "slot": "BODY",
+          "modelId": 3557
+        },
+        {
+          "id": "434465",
+          "name": "Softsoles of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 3558
+        },
+        {
+          "id": "434477",
+          "name": "Armguards of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 3559
+        },
+        {
+          "id": "435545",
+          "name": "Maskhelm of Mayhem",
+          "slot": "HELM",
+          "modelId": 6172
+        },
+        {
+          "id": "434489",
+          "name": "Shadowmantle of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 4760
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3557],[\"BOOTS\",3558],[\"GLOVES\",3559],[\"HELM\",6172],[\"SHOULDER\",4760]]}",
+      "status": "ready",
+      "sha256": "33a8e25f3e03db1ac34bef2c875a96a5068bbadaea03df538d2a990f254f477c"
+    },
+    {
+      "id": "4180",
+      "name": "Forest Courser's Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/shadow-warrior/4180.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 173944,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 276,
+        "width": 254,
+        "height": 812
+      },
+      "normalizedScale": 0.7674876847290639,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "437922",
+          "name": "Waistgird of Ruin",
+          "slot": "BELT",
+          "modelId": 3562
+        },
+        {
+          "id": "434849",
+          "name": "Tunic of Ruin",
+          "slot": "BODY",
+          "modelId": 3563
+        },
+        {
+          "id": "434801",
+          "name": "Softsoles of Ruin",
+          "slot": "BOOTS",
+          "modelId": 3564
+        },
+        {
+          "id": "434813",
+          "name": "Armguards of Ruin",
+          "slot": "GLOVES",
+          "modelId": 3565
+        },
+        {
+          "id": "434825",
+          "name": "Maskhelm of Ruin",
+          "slot": "HELM",
+          "modelId": 4568
+        },
+        {
+          "id": "434837",
+          "name": "Shadowmantle of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 6170
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3562],[\"BODY\",3563],[\"BOOTS\",3564],[\"GLOVES\",3565],[\"HELM\",4568],[\"SHOULDER\",6170]]}",
+      "status": "ready",
+      "sha256": "f2780850640ca2cae69dc74b86a465f6c100f5a2823aaa44ecfd8930192cfe04"
+    },
+    {
+      "id": "4321",
+      "name": "Keeper's Forest Courser's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/shadow-warrior/4321.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 149291,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 379,
+        "y": 276,
+        "width": 251,
+        "height": 812
+      },
+      "normalizedScale": 0.7674876847290639,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "433009",
+          "name": "Keeper's Tunic",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433021",
+          "name": "Keeper's Softsoles",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435521",
+          "name": "Keeper's Armguards",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432961",
+          "name": "Keeper's Maskhelm",
+          "slot": "HELM",
+          "modelId": 7072
+        },
+        {
+          "id": "432985",
+          "name": "Keeper's Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",7072],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "bf8a406eea3fe25ac385cebb2b64de3c6924cf0c1de4ecfe052612500ea9c16d"
+    },
+    {
+      "id": "4345",
+      "name": "Bloodlord Forest Courser Kit",
+      "level": 55,
+      "image": "/armor-set-previews/shadow-warrior/4345.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 209538,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 255,
+        "width": 261,
+        "height": 832
+      },
+      "normalizedScale": 0.7490384615384614,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "10685",
+          "name": "Bloodlord Forest Wrap",
+          "slot": "BACK",
+          "modelId": 10134
+        },
+        {
+          "id": "10624",
+          "name": "Bloodlord Waistgird",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "10619",
+          "name": "Bloodlord Tunic",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "10621",
+          "name": "Bloodlord Softsoles",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "10620",
+          "name": "Bloodlord Armguards",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "10622",
+          "name": "Bloodlord Maskhelm",
+          "slot": "HELM",
+          "modelId": 4565
+        },
+        {
+          "id": "10623",
+          "name": "Bloodlord Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 4755
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10134],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",4565],[\"SHOULDER\",4755]]}",
+      "status": "ready",
+      "sha256": "1d2660dea142b8b96a8beac3d5a3ae054eb7bd471b3de796bd8bbca16b2f58af"
+    },
+    {
+      "id": "4369",
+      "name": "Sentinel's Forest Courser Kit",
+      "level": 60,
+      "image": "/armor-set-previews/shadow-warrior/4369.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 180343,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 277,
+        "width": 254,
+        "height": 812
+      },
+      "normalizedScale": 0.7674876847290639,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434681",
+          "name": "Sentinel Waistgird",
+          "slot": "BELT",
+          "modelId": 6947
+        },
+        {
+          "id": "434717",
+          "name": "Sentinel Tunic",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "434657",
+          "name": "Sentinel Softsoles",
+          "slot": "BOOTS",
+          "modelId": 6948
+        },
+        {
+          "id": "434669",
+          "name": "Sentinel Armguards",
+          "slot": "GLOVES",
+          "modelId": 6949
+        },
+        {
+          "id": "434705",
+          "name": "Sentinel Maskhelm",
+          "slot": "HELM",
+          "modelId": 8268
+        },
+        {
+          "id": "499917",
+          "name": "Sentinel Shadowed Amulet",
+          "slot": "JEWELLERY3",
+          "modelId": 791
+        },
+        {
+          "id": "434693",
+          "name": "Sentinel Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 8261
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6947],[\"BODY\",8258],[\"BOOTS\",6948],[\"GLOVES\",6949],[\"HELM\",8268],[\"JEWELLERY3\",791],[\"SHOULDER\",8261]]}",
+      "status": "ready",
+      "sha256": "d7f1962cbd90b0a9458b99d00123a49a32f2f08f65b90f124234711aaaa54225"
+    },
+    {
+      "id": "4393",
+      "name": "Darkpromise Forest Courser Kit",
+      "level": 65,
+      "image": "/armor-set-previews/shadow-warrior/4393.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 181213,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 272,
+        "width": 264,
+        "height": 816
+      },
+      "normalizedScale": 0.7637254901960784,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "421082",
+          "name": "Darkpromise Forest Wrap",
+          "slot": "BACK",
+          "modelId": 11943
+        },
+        {
+          "id": "421070",
+          "name": "Darkpromise Waistgird",
+          "slot": "BELT",
+          "modelId": 3568
+        },
+        {
+          "id": "421010",
+          "name": "Darkpromise Tunic",
+          "slot": "BODY",
+          "modelId": 3569
+        },
+        {
+          "id": "421046",
+          "name": "Darkpromise Softsoles",
+          "slot": "BOOTS",
+          "modelId": 3570
+        },
+        {
+          "id": "421058",
+          "name": "Darkpromise Armguards",
+          "slot": "GLOVES",
+          "modelId": 3571
+        },
+        {
+          "id": "421034",
+          "name": "Darkpromise Maskhelm",
+          "slot": "HELM",
+          "modelId": 4567
+        },
+        {
+          "id": "421022",
+          "name": "Darkpromise Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 4756
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11943],[\"BELT\",3568],[\"BODY\",3569],[\"BOOTS\",3570],[\"GLOVES\",3571],[\"HELM\",4567],[\"SHOULDER\",4756]]}",
+      "status": "ready",
+      "sha256": "ea88c3bf81d42baaf6a9ea2b935fdaeb328918791ad2107fea6026df76ec04f1"
+    },
+    {
+      "id": "4417",
+      "name": "Conqueror's Forest Courser Kit",
+      "level": 50,
+      "image": "/armor-set-previews/shadow-warrior/3009.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 178447,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 279,
+        "width": 263,
+        "height": 810
+      },
+      "normalizedScale": 0.7693827160493827,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434249",
+          "name": "Conqueror Waistgird",
+          "slot": "BELT",
+          "modelId": 6947
+        },
+        {
+          "id": "434285",
+          "name": "Conqueror Tunic",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "434225",
+          "name": "Conqueror Softsoles",
+          "slot": "BOOTS",
+          "modelId": 6948
+        },
+        {
+          "id": "434237",
+          "name": "Conqueror Armguards",
+          "slot": "GLOVES",
+          "modelId": 6949
+        },
+        {
+          "id": "434273",
+          "name": "Conqueror Maskhelm",
+          "slot": "HELM",
+          "modelId": 4566
+        },
+        {
+          "id": "434261",
+          "name": "Conqueror Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 4757
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6947],[\"BODY\",8258],[\"BOOTS\",6948],[\"GLOVES\",6949],[\"HELM\",4566],[\"SHOULDER\",4757]]}",
+      "status": "ready",
+      "reusedFromSetId": "3009",
+      "sha256": "f46bbeb279d3a8eb8e99a23e90fbc01392694783f68a8e50a404285ebd196f56",
+      "reusedFrom": {
+        "career": "SHADOW_WARRIOR",
+        "setId": "3009",
+        "image": "/armor-set-previews/shadow-warrior/3009.png"
+      }
+    },
+    {
+      "id": "4441",
+      "name": "Invader's Forest Courser Kit",
+      "level": 55,
+      "image": "/armor-set-previews/shadow-warrior/4441.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 178772,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 277,
+        "width": 258,
+        "height": 811
+      },
+      "normalizedScale": 0.7684340320591861,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434945",
+          "name": "Invader Waistgird",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "434981",
+          "name": "Invader Tunic",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434921",
+          "name": "Invader Softsoles",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434933",
+          "name": "Invader Armguards",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "434969",
+          "name": "Invader Maskhelm",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "437009",
+          "name": "Invader Ulthuan Amulet",
+          "slot": "JEWELLERY4",
+          "modelId": 791
+        },
+        {
+          "id": "434957",
+          "name": "Invader Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY4\",791],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "68d9055a9002ea35cedce3a542fba2f89a55430f15543f7bbf532bb828eac780"
+    },
+    {
+      "id": "4465",
+      "name": "Warlord's Forest Courser Kit",
+      "level": 70,
+      "image": "/armor-set-previews/shadow-warrior/4465.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 225827,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 251,
+        "width": 283,
+        "height": 838
+      },
+      "normalizedScale": 0.7436754176610978,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "14141",
+          "name": "Warlord Forest Wrap",
+          "slot": "BACK",
+          "modelId": 8154
+        },
+        {
+          "id": "435113",
+          "name": "Warlord Waistgird",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435137",
+          "name": "Warlord Tunic",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435065",
+          "name": "Warlord Softsoles",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435077",
+          "name": "Warlord Armguards",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435125",
+          "name": "Warlord Maskhelm",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435089",
+          "name": "Warlord Shadowed Amulet",
+          "slot": "JEWELLERY4",
+          "modelId": 791
+        },
+        {
+          "id": "435101",
+          "name": "Warlord Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",8154],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",791],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "92696c449cd72e2597568a4a010add38a29979edaf6e7691975fd9aaec508990"
+    },
+    {
+      "id": "4489",
+      "name": "King's Ransom Forest Courser's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/shadow-warrior/4489.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 210527,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 371,
+        "y": 259,
+        "width": 264,
+        "height": 830
+      },
+      "normalizedScale": 0.7508433734939758,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "435305",
+          "name": "Sovereign Forest Wrap of the Shadowborne",
+          "slot": "BACK",
+          "modelId": 8154
+        },
+        {
+          "id": "435281",
+          "name": "Sovereign Waistgird of the Shadowborne",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435317",
+          "name": "Sovereign Tunic of the Shadowborne",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435233",
+          "name": "Sovereign Softsoles of the Shadowborne",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435245",
+          "name": "Sovereign Armguards of the Shadowborne",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435293",
+          "name": "Sovereign Maskhelm of the Shadowborne",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435257",
+          "name": "Sovereign Amulet of the Shadowborne",
+          "slot": "JEWELLERY4",
+          "modelId": 3901
+        },
+        {
+          "id": "435269",
+          "name": "Sovereign Greymantle of the Shadowborne",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",8154],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",3901],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "39003aec53232bbf1adf47215bbeef0069d8f7188343234f77e2dc418a9604b7"
+    },
+    {
+      "id": "4917",
+      "name": "Tracker's Forest Courser Kit",
+      "level": 20,
+      "image": "/armor-set-previews/shadow-warrior/4917.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 148446,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 265,
+        "width": 260,
+        "height": 823
+      },
+      "normalizedScale": 0.7572296476306196,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "432009",
+          "name": "Tracker's Tunic",
+          "slot": "BODY",
+          "modelId": 3551
+        },
+        {
+          "id": "432021",
+          "name": "Tracker's Softsoles",
+          "slot": "BOOTS",
+          "modelId": 3552
+        },
+        {
+          "id": "432033",
+          "name": "Tracker's Armguards",
+          "slot": "GLOVES",
+          "modelId": 3553
+        },
+        {
+          "id": "432081",
+          "name": "Tracker's Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 4762
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3551],[\"BOOTS\",3552],[\"GLOVES\",3553],[\"SHOULDER\",4762]]}",
+      "status": "ready",
+      "sha256": "d1d2c023f1b1b408a1d81b10ac631674a99da529a0800c122da035aa02e567d7"
+    },
+    {
+      "id": "4933",
+      "name": "Stalker's Forest Courser Kit",
+      "level": 30,
+      "image": "/armor-set-previews/shadow-warrior/4933.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 149656,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 275,
+        "width": 253,
+        "height": 814
+      },
+      "normalizedScale": 0.7656019656019655,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434597",
+          "name": "Stalker's Tunic",
+          "slot": "BODY",
+          "modelId": 3557
+        },
+        {
+          "id": "434561",
+          "name": "Stalker's Softsoles",
+          "slot": "BOOTS",
+          "modelId": 3558
+        },
+        {
+          "id": "434573",
+          "name": "Stalker's Armguards",
+          "slot": "GLOVES",
+          "modelId": 3559
+        },
+        {
+          "id": "435569",
+          "name": "Stalker's Maskhelm",
+          "slot": "HELM",
+          "modelId": 6173
+        },
+        {
+          "id": "434585",
+          "name": "Stalker's Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 6171
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3557],[\"BOOTS\",3558],[\"GLOVES\",3559],[\"HELM\",6173],[\"SHOULDER\",6171]]}",
+      "status": "ready",
+      "sha256": "97fb9c08268ac4ab89d19fcb25ba5a3ce2478a4133581f44e83f4cbc52df5d01"
+    },
+    {
+      "id": "6017",
+      "name": "Braggart's Forest Courser Kit",
+      "level": 10,
+      "image": "/armor-set-previews/shadow-warrior/4009.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 139306,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 264,
+        "width": 260,
+        "height": 823
+      },
+      "normalizedScale": 0.7572296476306196,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "13000268",
+          "name": "Waistgird of the Braggart",
+          "slot": "BELT",
+          "modelId": 3544
+        },
+        {
+          "id": "13000017",
+          "name": "Tunic of the Braggart",
+          "slot": "BODY",
+          "modelId": 3545
+        },
+        {
+          "id": "13000041",
+          "name": "Softsoles of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 3546
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3544],[\"BODY\",3545],[\"BOOTS\",3546]]}",
+      "status": "ready",
+      "reusedFromSetId": "4009",
+      "sha256": "4fdfd5a60a0e788e764bb64082a1b78ca9db69ea6195728905b032beaa1b8ee4",
+      "reusedFrom": {
+        "career": "SHADOW_WARRIOR",
+        "setId": "4009",
+        "image": "/armor-set-previews/shadow-warrior/4009.png"
+      }
+    },
+    {
+      "id": "6041",
+      "name": "Challenger's Forest Courser Kit",
+      "level": 20,
+      "image": "/armor-set-previews/shadow-warrior/6041.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 146515,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 265,
+        "width": 260,
+        "height": 823
+      },
+      "normalizedScale": 0.7572296476306196,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "13000065",
+          "name": "Tunic of the Challenger",
+          "slot": "BODY",
+          "modelId": 3551
+        },
+        {
+          "id": "13000113",
+          "name": "Softsoles of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 3552
+        },
+        {
+          "id": "13000089",
+          "name": "Armguards of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 3553
+        },
+        {
+          "id": "13000292",
+          "name": "Shadowmantle of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 3554
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3551],[\"BOOTS\",3552],[\"GLOVES\",3553],[\"SHOULDER\",3554]]}",
+      "status": "ready",
+      "sha256": "fe6ea812052f02d12e27f593e3562011b2f3eca6d3196a9604c1c03b31b3e1cd"
+    },
+    {
+      "id": "6065",
+      "name": "Duelist's Forest Courser Kit",
+      "level": 30,
+      "image": "/armor-set-previews/shadow-warrior/4057.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 148803,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 272,
+        "width": 253,
+        "height": 815
+      },
+      "normalizedScale": 0.7646625766871165,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "13000137",
+          "name": "Tunic of the Duelist",
+          "slot": "BODY",
+          "modelId": 3557
+        },
+        {
+          "id": "13000185",
+          "name": "Softsoles of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 3558
+        },
+        {
+          "id": "13000161",
+          "name": "Armguards of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 3559
+        },
+        {
+          "id": "13000209",
+          "name": "Maskhelm of the Duelist",
+          "slot": "HELM",
+          "modelId": 3561
+        },
+        {
+          "id": "13000233",
+          "name": "Shadowmantle of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 3560
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3557],[\"BOOTS\",3558],[\"GLOVES\",3559],[\"HELM\",3561],[\"SHOULDER\",3560]]}",
+      "status": "ready",
+      "reusedFromSetId": "4057",
+      "sha256": "276e46451831120653774a58193bb1f71b913a403463dd5fa0ab07250d8bd93a",
+      "reusedFrom": {
+        "career": "SHADOW_WARRIOR",
+        "setId": "4057",
+        "image": "/armor-set-previews/shadow-warrior/4057.png"
+      }
+    },
+    {
+      "id": "6090",
+      "name": "Mercenary Forest Courser's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/shadow-warrior/4081.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 173906,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 377,
+        "y": 276,
+        "width": 255,
+        "height": 812
+      },
+      "normalizedScale": 0.7674876847290639,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "437898",
+          "name": "Waistgird of the Mercenary",
+          "slot": "BELT",
+          "modelId": 3562
+        },
+        {
+          "id": "129837938",
+          "name": "Tunic of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837936",
+          "name": "Softsoles of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837937",
+          "name": "Armguards of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837934",
+          "name": "Maskhelm of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837935",
+          "name": "Shadowmantle of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3562],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4081",
+      "sha256": "891b568ce7fa4f5730bcfd1affc2d9ed603f7aa0286fc9d98c6e8105f4f7cba1",
+      "reusedFrom": {
+        "career": "SHADOW_WARRIOR",
+        "setId": "4081",
+        "image": "/armor-set-previews/shadow-warrior/4081.png"
+      }
+    },
+    {
+      "id": "7054",
+      "name": "Onslaught Forest Courser Kit",
+      "level": 60,
+      "image": "/armor-set-previews/shadow-warrior/7054.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 208528,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 256,
+        "width": 261,
+        "height": 832
+      },
+      "normalizedScale": 0.7490384615384614,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2017153",
+          "name": "Onslaught Forest Wrap",
+          "slot": "BACK",
+          "modelId": 11002
+        },
+        {
+          "id": "2017129",
+          "name": "Onslaught Waistgird",
+          "slot": "BELT",
+          "modelId": 5973
+        },
+        {
+          "id": "2017087",
+          "name": "Onslaught Tunic",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017089",
+          "name": "Onslaught Softsoles",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017088",
+          "name": "Onslaught Armguards",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017085",
+          "name": "Onslaught Maskhelm",
+          "slot": "HELM",
+          "modelId": 8214
+        },
+        {
+          "id": "2017086",
+          "name": "Onslaught Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 8206
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11002],[\"BELT\",5973],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8214],[\"SHOULDER\",8206]]}",
+      "status": "ready",
+      "sha256": "9272cb55136b07520ff32d1e03a4ca26f007ed468f8d0535ee053dc3e7e082f4"
+    },
+    {
+      "id": "7117",
+      "name": "Vanquisher Forest Courser Kit",
+      "level": 60,
+      "image": "/armor-set-previews/shadow-warrior/7117.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 213003,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 373,
+        "y": 254,
+        "width": 262,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "3346",
+          "name": "Vanquisher Forest Wrap",
+          "slot": "BACK",
+          "modelId": 11002
+        },
+        {
+          "id": "3329",
+          "name": "Vanquisher Waistgird",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "3209",
+          "name": "Vanquisher Tunic",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "3257",
+          "name": "Vanquisher Softsoles",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "3233",
+          "name": "Vanquisher Armguards",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "3281",
+          "name": "Vanquisher Maskhelm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "3305",
+          "name": "Vanquisher Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11002],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "cd1d15f4f629ad66dec8720c0ec28b9d94935a5009d9a1974634d38493575325"
+    },
+    {
+      "id": "7141",
+      "name": "Oppressor Forest Courser Kit",
+      "level": 60,
+      "image": "/armor-set-previews/shadow-warrior/7117.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 213003,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 373,
+        "y": 254,
+        "width": 262,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "3370",
+          "name": "Oppressor Forest Wrap",
+          "slot": "BACK",
+          "modelId": 11002
+        },
+        {
+          "id": "3185",
+          "name": "Oppressor Waistgird",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "3065",
+          "name": "Oppressor Tunic",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "3113",
+          "name": "Oppressor Softsoles",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "3089",
+          "name": "Oppressor Armguards",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "3137",
+          "name": "Oppressor Maskhelm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "3161",
+          "name": "Oppressor Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11002],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "7117",
+      "sha256": "cd1d15f4f629ad66dec8720c0ec28b9d94935a5009d9a1974634d38493575325",
+      "reusedFrom": {
+        "career": "SHADOW_WARRIOR",
+        "setId": "7117",
+        "image": "/armor-set-previews/shadow-warrior/7117.png"
+      }
+    },
+    {
+      "id": "7167",
+      "name": "Triumphant Forest Courser Kit",
+      "level": 65,
+      "image": "/armor-set-previews/shadow-warrior/7167.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 204480,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 371,
+        "y": 257,
+        "width": 264,
+        "height": 832
+      },
+      "normalizedScale": 0.7490384615384614,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "4724",
+          "name": "Triumphant Forest Wrap",
+          "slot": "BACK",
+          "modelId": 10134
+        },
+        {
+          "id": "4725",
+          "name": "Triumphant Waistgird",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4719",
+          "name": "Triumphant Tunic",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4721",
+          "name": "Triumphant Softsoles",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4720",
+          "name": "Triumphant Armguards",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4722",
+          "name": "Triumphant Maskhelm",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5128",
+          "name": "Triumphant Ulthuan Amulet",
+          "slot": "JEWELLERY3",
+          "modelId": 791
+        },
+        {
+          "id": "4723",
+          "name": "Triumphant Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10134],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",791],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "c09cb140dec4b7956327d100581d03668a1ce02a4e35dcc913b2e88f18a53769"
+    },
+    {
+      "id": "7191",
+      "name": "Victorious Forest Courser Kit",
+      "level": 65,
+      "image": "/armor-set-previews/shadow-warrior/7167.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 204480,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 371,
+        "y": 257,
+        "width": 264,
+        "height": 832
+      },
+      "normalizedScale": 0.7490384615384614,
+      "career": "SHADOW_WARRIOR",
+      "race": "HIGH_ELF",
+      "characterId": "2786304",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "4892",
+          "name": "Victorious Forest Wrap",
+          "slot": "BACK",
+          "modelId": 10134
+        },
+        {
+          "id": "4893",
+          "name": "Victorious Waistgird",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4887",
+          "name": "Victorious Tunic",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4889",
+          "name": "Victorious Softsoles",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4888",
+          "name": "Victorious Armguards",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4890",
+          "name": "Victorious Maskhelm",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5152",
+          "name": "Victorious Ulthuan Amulet",
+          "slot": "JEWELLERY3",
+          "modelId": 791
+        },
+        {
+          "id": "4891",
+          "name": "Victorious Shadowmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHADOW_WARRIOR\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10134],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",791],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7167",
+      "sha256": "c09cb140dec4b7956327d100581d03668a1ce02a4e35dcc913b2e88f18a53769",
+      "reusedFrom": {
+        "career": "SHADOW_WARRIOR",
+        "setId": "7167",
+        "image": "/armor-set-previews/shadow-warrior/7167.png"
+      }
+    }
+  ]
+}

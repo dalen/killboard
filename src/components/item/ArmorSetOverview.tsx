@@ -3,9 +3,9 @@ import { useLazyQuery, useQuery } from '@apollo/client/react';
 import { type ReactElement, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { Career } from '@/__generated__/graphql';
 import type {
   ArmorSetPiecesQuery,
+  Career,
   FindArmorSetPreviewCharacterQuery,
 } from '@/__generated__/graphql';
 import { GoldPrice } from '@/components/GoldPrice';
@@ -26,6 +26,7 @@ import {
   summarizeArmorSets,
 } from '@/components/armorSets/armorSetSummary';
 import catalogue from '@/data/armorSetCatalogue.json';
+import armorSetPreviewImages from '@/data/armorSetPreviewImages.json';
 import { itemNameClass, statMultiplier } from '@/itemUtils';
 import { armourSetDisplayLabel } from '@/components/character/gearPreviewArmourSetLabel';
 import { armorSetGearPreviewUrl } from '@/components/armorSets/armorSetPreview';
@@ -96,18 +97,9 @@ const ARMOR_SET_PIECES = gql`
 `;
 
 const SET_CATALOGUE = catalogue.sets as ArmorSetCatalogueRow[];
-const ARMOR_SET_PREVIEW_IMAGES: Partial<
+const ARMOR_SET_PREVIEW_IMAGES = armorSetPreviewImages as Partial<
   Record<Career, Record<string, string>>
-> = {
-  [Career.IronBreaker]: {
-    '4099': '/armor-set-previews/iron-breaker/4099.png',
-    '3186': '/armor-set-previews/iron-breaker/3186.png',
-    '4000': '/armor-set-previews/iron-breaker/4000.png',
-    '4312': '/armor-set-previews/iron-breaker/4312.png',
-    '4924': '/armor-set-previews/iron-breaker/4924.png',
-    '3230': '/armor-set-previews/iron-breaker/3230.png',
-  },
-};
+>;
 
 const FIND_ARMOR_SET_PREVIEW_CHARACTER = gql`
   query FindArmorSetPreviewCharacter($career: Career!) {

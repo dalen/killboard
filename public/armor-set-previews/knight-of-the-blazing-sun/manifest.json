@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:43:34.262Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "KNIGHT_OF_THE_BLAZING_SUN",
+  "character": {
+    "id": "2388992",
+    "gender": "FEMALE",
+    "career": "KNIGHT_OF_THE_BLAZING_SUN",
+    "race": "EMPIRE"
+  },
+  "discoveredSetIds": [
+    "3005",
+    "3109",
+    "3191",
+    "3239",
+    "3259",
+    "3309",
+    "3329",
+    "3917",
+    "4005",
+    "4029",
+    "4053",
+    "4096",
+    "4104",
+    "4128",
+    "4152",
+    "4176",
+    "4317",
+    "4341",
+    "4365",
+    "4389",
+    "4413",
+    "4437",
+    "4461",
+    "4485",
+    "4909",
+    "4929",
+    "6009",
+    "6033",
+    "6057",
+    "6085",
+    "7046",
+    "7110",
+    "7133",
+    "7159",
+    "7183"
+  ],
+  "sets": [
+    {
+      "id": "3005",
+      "name": "Dominator's Guardian Kit",
+      "level": 50,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/3005.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 194470,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 343,
+        "y": 262,
+        "width": 333,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "1729",
+          "name": "Dominator Faulds",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1765",
+          "name": "Dominator Corslet",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1705",
+          "name": "Dominator Sabatons",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1717",
+          "name": "Dominator Brassarts",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1753",
+          "name": "Dominator Casque",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1741",
+          "name": "Dominator Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "db66fc03f76e48eac1dae0512765a882d46c2d7ea569b760ef71fb5f384f7dd0"
+    },
+    {
+      "id": "3109",
+      "name": "Guardian's Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/3109.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 207141,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 266,
+        "width": 320,
+        "height": 838
+      },
+      "normalizedScale": 0.7436754176610978,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "1991",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1910",
+          "name": "Beastlord Corslet",
+          "slot": "BODY",
+          "modelId": 6020
+        },
+        {
+          "id": "1934",
+          "name": "Beastlord Casque",
+          "slot": "HELM",
+          "modelId": 8677
+        },
+        {
+          "id": "2030",
+          "name": "Beastlord Knightseal",
+          "slot": "JEWELLERY1",
+          "modelId": 957
+        },
+        {
+          "id": "2054",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 6706
+        },
+        {
+          "id": "1958",
+          "name": "Beastlord Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 7095
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6834],[\"BODY\",6020],[\"HELM\",8677],[\"JEWELLERY1\",957],[\"POCKET2\",6706],[\"SHOULDER\",7095]]}",
+      "status": "ready",
+      "sha256": "b78f2bf9233d84f5332b84482077d1cd05e90074b029508c1f7a8dc472980f84"
+    },
+    {
+      "id": "3191",
+      "name": "Hunter's Guardian's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/3191.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 143299,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 349,
+        "y": 268,
+        "width": 282,
+        "height": 832
+      },
+      "normalizedScale": 0.7490384615384614,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "2645",
+          "name": "Hunter's Corslet",
+          "slot": "BODY",
+          "modelId": 6039
+        },
+        {
+          "id": "2669",
+          "name": "Hunter's Greaves",
+          "slot": "BOOTS",
+          "modelId": 6909
+        },
+        {
+          "id": "7510",
+          "name": "Hunter's Brassarts",
+          "slot": "GLOVES",
+          "modelId": 6910
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6039],[\"BOOTS\",6909],[\"GLOVES\",6910]]}",
+      "status": "ready",
+      "sha256": "53a9fd4aea77879cf93ec04a1cd4e5d86bde3f390ed44ebad01a40abafb01640"
+    },
+    {
+      "id": "3239",
+      "name": "Redeye Guardian Kit",
+      "level": 50,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/3239.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 226545,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 357,
+        "y": 253,
+        "width": 305,
+        "height": 846
+      },
+      "normalizedScale": 0.7366430260047281,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "2017259",
+          "name": "Redeye Warmantle",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017662",
+          "name": "Redeye Faulds",
+          "slot": "BELT",
+          "modelId": 6014
+        },
+        {
+          "id": "2017254",
+          "name": "Redeye Corslet",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017257",
+          "name": "Redeye Sabatons",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017256",
+          "name": "Redeye Brassarts",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017258",
+          "name": "Redeye Casque",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "2017255",
+          "name": "Redeye Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10901],[\"BELT\",6014],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8212],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "ceab4552e78ff9023cfeb5b16dbc2605f5a01a43fdc53838f5830bae62f47b70"
+    },
+    {
+      "id": "3259",
+      "name": "Protector's Guardian's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/3259.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 146267,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 347,
+        "y": 257,
+        "width": 286,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "182006",
+          "name": "Protector's Corslet",
+          "slot": "BODY",
+          "modelId": 6039
+        },
+        {
+          "id": "182030",
+          "name": "Protector's Greaves",
+          "slot": "BOOTS",
+          "modelId": 6909
+        },
+        {
+          "id": "182054",
+          "name": "Protector's Casque",
+          "slot": "HELM",
+          "modelId": 2520
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6039],[\"BOOTS\",6909],[\"HELM\",2520]]}",
+      "status": "ready",
+      "sha256": "6cfaa510e8e0a612bb62d610e89a1e92d9a9dc358b6fd6d1a6c3e28faa257cee"
+    },
+    {
+      "id": "3309",
+      "name": "Guardian's Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/3309.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 169675,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 365,
+        "y": 288,
+        "width": 270,
+        "height": 810
+      },
+      "normalizedScale": 0.7693827160493827,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "5332",
+          "name": "Vale-Walker Faulds",
+          "slot": "BELT",
+          "modelId": 2648
+        },
+        {
+          "id": "5212",
+          "name": "Vale-Walker Corslet",
+          "slot": "BODY",
+          "modelId": 2649
+        },
+        {
+          "id": "5260",
+          "name": "Vale-Walker Sabatons",
+          "slot": "BOOTS",
+          "modelId": 2650
+        },
+        {
+          "id": "5236",
+          "name": "Vale-Walker Brassarts",
+          "slot": "GLOVES",
+          "modelId": 2651
+        },
+        {
+          "id": "5284",
+          "name": "Vale-Walker Casque",
+          "slot": "HELM",
+          "modelId": 6018
+        },
+        {
+          "id": "5356",
+          "name": "Vale-Walker Sun Seal",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5308",
+          "name": "Vale-Walker Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 6016
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2648],[\"BODY\",2649],[\"BOOTS\",2650],[\"GLOVES\",2651],[\"HELM\",6018],[\"JEWELLERY1\",5139],[\"SHOULDER\",6016]]}",
+      "status": "ready",
+      "sha256": "6abef02e39cdc5f96348557003d7f9342d02f7f8e0e270f7f081d91c59c6c05f"
+    },
+    {
+      "id": "3329",
+      "name": "Holdfast Guardian's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/3329.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 164771,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 367,
+        "y": 287,
+        "width": 261,
+        "height": 813
+      },
+      "normalizedScale": 0.7665436654366543,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "182630",
+          "name": "Holdfast Faulds",
+          "slot": "BELT",
+          "modelId": 6019
+        },
+        {
+          "id": "182562",
+          "name": "Holdfast Corslet",
+          "slot": "BODY",
+          "modelId": 6020
+        },
+        {
+          "id": "182610",
+          "name": "Holdfast Sabatons",
+          "slot": "BOOTS",
+          "modelId": 6978
+        },
+        {
+          "id": "182586",
+          "name": "Holdfast Brassarts",
+          "slot": "GLOVES",
+          "modelId": 6979
+        },
+        {
+          "id": "182514",
+          "name": "Holdfast Casque",
+          "slot": "HELM",
+          "modelId": 6025
+        },
+        {
+          "id": "182538",
+          "name": "Holdfast Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 6021
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6019],[\"BODY\",6020],[\"BOOTS\",6978],[\"GLOVES\",6979],[\"HELM\",6025],[\"SHOULDER\",6021]]}",
+      "status": "ready",
+      "sha256": "f260031a32d8ab19d47c19374702159f1f09f81a65c9113d5ac06dccea65bd68"
+    },
+    {
+      "id": "3917",
+      "name": "City-Watch Guardian's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/3917.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 169352,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 271,
+        "width": 279,
+        "height": 830
+      },
+      "normalizedScale": 0.7508433734939758,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "5430",
+          "name": "City-Watch Corslet",
+          "slot": "BODY",
+          "modelId": 6031
+        },
+        {
+          "id": "5478",
+          "name": "City-Watch Sabatons",
+          "slot": "BOOTS",
+          "modelId": 6903
+        },
+        {
+          "id": "5454",
+          "name": "City-Watch Brassarts",
+          "slot": "GLOVES",
+          "modelId": 6904
+        },
+        {
+          "id": "5382",
+          "name": "City-Watch Casque",
+          "slot": "HELM",
+          "modelId": 6034
+        },
+        {
+          "id": "5406",
+          "name": "City-Watch Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 6032
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6031],[\"BOOTS\",6903],[\"GLOVES\",6904],[\"HELM\",6034],[\"SHOULDER\",6032]]}",
+      "status": "ready",
+      "sha256": "db3dbd306720ffe667913aa2ff600afa39613239afb86ee6dc2592f6ce2bfbd3"
+    },
+    {
+      "id": "4005",
+      "name": "Decimator Guardian's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4005.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 148218,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 347,
+        "y": 263,
+        "width": 285,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "430129",
+          "name": "Decimator Faulds",
+          "slot": "BELT",
+          "modelId": 2630
+        },
+        {
+          "id": "430005",
+          "name": "Decimator Corslet",
+          "slot": "BODY",
+          "modelId": 2631
+        },
+        {
+          "id": "430017",
+          "name": "Decimator Sabatons",
+          "slot": "BOOTS",
+          "modelId": 2632
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2630],[\"BODY\",2631],[\"BOOTS\",2632]]}",
+      "status": "ready",
+      "sha256": "eb09cd9f7276a1a12f3aaff9806c8062a102aee6ed65964924cf4800d9520f0c"
+    },
+    {
+      "id": "4029",
+      "name": "Obliterator Guardian's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4029.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 157033,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 351,
+        "y": 273,
+        "width": 278,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "430053",
+          "name": "Obliterator Corslet",
+          "slot": "BODY",
+          "modelId": 2637
+        },
+        {
+          "id": "430077",
+          "name": "Obliterator Sabatons",
+          "slot": "BOOTS",
+          "modelId": 2638
+        },
+        {
+          "id": "430065",
+          "name": "Obliterator Brassarts",
+          "slot": "GLOVES",
+          "modelId": 2639
+        },
+        {
+          "id": "430149",
+          "name": "Obliterator Casque",
+          "slot": "HELM",
+          "modelId": 2641
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2637],[\"BOOTS\",2638],[\"GLOVES\",2639],[\"HELM\",2641]]}",
+      "status": "ready",
+      "sha256": "fd6946fef60ee6f01c2d329db0dd8796d4c9b0e32747e79331fdcdac727d7500"
+    },
+    {
+      "id": "4053",
+      "name": "Devastator Guardian's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4053.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 150264,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 367,
+        "y": 289,
+        "width": 261,
+        "height": 813
+      },
+      "normalizedScale": 0.7665436654366543,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "434401",
+          "name": "Devastator Corslet",
+          "slot": "BODY",
+          "modelId": 2643
+        },
+        {
+          "id": "434365",
+          "name": "Devastator Sabatons",
+          "slot": "BOOTS",
+          "modelId": 2644
+        },
+        {
+          "id": "434377",
+          "name": "Devastator Brassarts",
+          "slot": "GLOVES",
+          "modelId": 2645
+        },
+        {
+          "id": "435493",
+          "name": "Devastator Casque",
+          "slot": "HELM",
+          "modelId": 2647
+        },
+        {
+          "id": "434389",
+          "name": "Devastator Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 2646
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2643],[\"BOOTS\",2644],[\"GLOVES\",2645],[\"HELM\",2647],[\"SHOULDER\",2646]]}",
+      "status": "ready",
+      "sha256": "71c50b111d929a686e0e2244d3221d3f30d8a516d147b9492a9984736449c5ff"
+    },
+    {
+      "id": "4096",
+      "name": "Annihilator Guardian's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4096.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 174896,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 365,
+        "y": 290,
+        "width": 270,
+        "height": 810
+      },
+      "normalizedScale": 0.7693827160493827,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "437870",
+          "name": "Annihilator Faulds",
+          "slot": "BELT",
+          "modelId": 6011
+        },
+        {
+          "id": "434149",
+          "name": "Annihilator Corslet",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "434101",
+          "name": "Annihilator Sabatons",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "434113",
+          "name": "Annihilator Brassarts",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "434125",
+          "name": "Annihilator Casque",
+          "slot": "HELM",
+          "modelId": 8264
+        },
+        {
+          "id": "434137",
+          "name": "Annihilator Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6011],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8264],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "sha256": "4a4d22c4348a53e7c2a104795706de593c93d425bc9fd50a13e5e0cf943a8281"
+    },
+    {
+      "id": "4104",
+      "name": "Guardian’s Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4104.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 145933,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 349,
+        "y": 270,
+        "width": 282,
+        "height": 832
+      },
+      "normalizedScale": 0.7490384615384614,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "431005",
+          "name": "Corslet of Carnage",
+          "slot": "BODY",
+          "modelId": 6036
+        },
+        {
+          "id": "431017",
+          "name": "Sabatons of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6906
+        },
+        {
+          "id": "431129",
+          "name": "Brassarts of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6907
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6036],[\"BOOTS\",6906],[\"GLOVES\",6907]]}",
+      "status": "ready",
+      "sha256": "f118901dc9a9647e38706911ef8a029d56e690b00f848a2258345045859d844c"
+    },
+    {
+      "id": "4128",
+      "name": "Guardian’s Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4128.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 164939,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 347,
+        "y": 269,
+        "width": 309,
+        "height": 833
+      },
+      "normalizedScale": 0.7481392557022808,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "431053",
+          "name": "Corslet of Havoc",
+          "slot": "BODY",
+          "modelId": 2637
+        },
+        {
+          "id": "431065",
+          "name": "Sabatons of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2638
+        },
+        {
+          "id": "431077",
+          "name": "Brassarts of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2639
+        },
+        {
+          "id": "431149",
+          "name": "Espaliers of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 7093
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2637],[\"BOOTS\",2638],[\"GLOVES\",2639],[\"SHOULDER\",7093]]}",
+      "status": "ready",
+      "sha256": "78a1e80096bab8ffe8b1dce783691e8ac87cb859dc1d410ff4c8e310999aebe0"
+    },
+    {
+      "id": "4152",
+      "name": "Guardian's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4152.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 172329,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 352,
+        "y": 278,
+        "width": 304,
+        "height": 824
+      },
+      "normalizedScale": 0.7563106796116504,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "434497",
+          "name": "Corslet of Mayhem",
+          "slot": "BODY",
+          "modelId": 2643
+        },
+        {
+          "id": "434461",
+          "name": "Sabatons of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2644
+        },
+        {
+          "id": "434473",
+          "name": "Brassarts of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2645
+        },
+        {
+          "id": "435541",
+          "name": "Casque of Mayhem",
+          "slot": "HELM",
+          "modelId": 3336
+        },
+        {
+          "id": "434485",
+          "name": "Espaliers of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 7095
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2643],[\"BOOTS\",2644],[\"GLOVES\",2645],[\"HELM\",3336],[\"SHOULDER\",7095]]}",
+      "status": "ready",
+      "sha256": "afa717f96ee91fc877d25a144c396368c5d7978bdb955d24c1d6dcdc54174abf"
+    },
+    {
+      "id": "4176",
+      "name": "Guardian's Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4176.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 188857,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 279,
+        "width": 319,
+        "height": 822
+      },
+      "normalizedScale": 0.7581508515815084,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "437918",
+          "name": "Faulds of Ruin",
+          "slot": "BELT",
+          "modelId": 6011
+        },
+        {
+          "id": "434845",
+          "name": "Corslet of Ruin",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "434797",
+          "name": "Sabatons of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "434809",
+          "name": "Brassarts of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "434821",
+          "name": "Casque of Ruin",
+          "slot": "HELM",
+          "modelId": 3335
+        },
+        {
+          "id": "434833",
+          "name": "Espaliers of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 3334
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6011],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",3335],[\"SHOULDER\",3334]]}",
+      "status": "ready",
+      "sha256": "19569e51344b442da30af9f3e5d298d07481502df58ae25958e448e2c2a82c67"
+    },
+    {
+      "id": "4317",
+      "name": "Keeper's Guardian's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4317.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 168018,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 272,
+        "width": 279,
+        "height": 830
+      },
+      "normalizedScale": 0.7508433734939758,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "433005",
+          "name": "Keeper's Corslet",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433017",
+          "name": "Keeper's Sabatons",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435517",
+          "name": "Keeper's Brassarts",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432957",
+          "name": "Keeper's Casque",
+          "slot": "HELM",
+          "modelId": 8262
+        },
+        {
+          "id": "432981",
+          "name": "Keeper's Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",8262],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "af8d64bfdd19a5791ddf26afb5794c76a2eab36ee453279abb0f52db74f4a45f"
+    },
+    {
+      "id": "4341",
+      "name": "Bloodlord Guardian Kit",
+      "level": 55,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4341.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 206084,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 265,
+        "width": 279,
+        "height": 833
+      },
+      "normalizedScale": 0.7481392557022808,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "10677",
+          "name": "Bloodlord Warmantle",
+          "slot": "BACK",
+          "modelId": 7092
+        },
+        {
+          "id": "10568",
+          "name": "Bloodlord Faulds",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "10563",
+          "name": "Bloodlord Corslet",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "10565",
+          "name": "Bloodlord Sabatons",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "10564",
+          "name": "Bloodlord Brassarts",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "10566",
+          "name": "Bloodlord Casque",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "10567",
+          "name": "Bloodlord Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7092],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "d58afde9481269d66b82b1fc525e77ce1c01840120918c89c664ef8934faff79"
+    },
+    {
+      "id": "4365",
+      "name": "Sentinel's Guardian Kit",
+      "level": 60,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4365.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 191201,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 281,
+        "width": 311,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "434677",
+          "name": "Sentinel Faulds",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434713",
+          "name": "Sentinel Corslet",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434653",
+          "name": "Sentinel Sabatons",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434665",
+          "name": "Sentinel Brassarts",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434701",
+          "name": "Sentinel Casque",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "499909",
+          "name": "Sentinel Knightseal",
+          "slot": "JEWELLERY3",
+          "modelId": 957
+        },
+        {
+          "id": "434689",
+          "name": "Sentinel Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",8213],[\"JEWELLERY3\",957],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "c9f3e068eef0d149e7f40ad6c563651f37956c450b874d9f27b342f348095307"
+    },
+    {
+      "id": "4389",
+      "name": "Darkpromise Guardian Kit",
+      "level": 65,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4389.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 190265,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 371,
+        "y": 252,
+        "width": 326,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "421078",
+          "name": "Darkpromise Warmantle",
+          "slot": "BACK",
+          "modelId": 11926
+        },
+        {
+          "id": "421066",
+          "name": "Darkpromise Faulds",
+          "slot": "BELT",
+          "modelId": 6003
+        },
+        {
+          "id": "421006",
+          "name": "Darkpromise Corslet",
+          "slot": "BODY",
+          "modelId": 6004
+        },
+        {
+          "id": "421042",
+          "name": "Darkpromise Sabatons",
+          "slot": "BOOTS",
+          "modelId": 6966
+        },
+        {
+          "id": "421054",
+          "name": "Darkpromise Brassarts",
+          "slot": "GLOVES",
+          "modelId": 6967
+        },
+        {
+          "id": "421030",
+          "name": "Darkpromise Casque",
+          "slot": "HELM",
+          "modelId": 6009
+        },
+        {
+          "id": "421018",
+          "name": "Darkpromise Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 6005
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11926],[\"BELT\",6003],[\"BODY\",6004],[\"BOOTS\",6966],[\"GLOVES\",6967],[\"HELM\",6009],[\"SHOULDER\",6005]]}",
+      "status": "ready",
+      "sha256": "816ca8c9c9c9465bbf8ab15a42733f31291b32b84d7da09414ccaac214ddcaa7"
+    },
+    {
+      "id": "4413",
+      "name": "Conqueror's Guardian Kit",
+      "level": 50,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/3005.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 194470,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 343,
+        "y": 262,
+        "width": 333,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "434245",
+          "name": "Conqueror Faulds",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434281",
+          "name": "Conqueror Corslet",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434221",
+          "name": "Conqueror Sabatons",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434233",
+          "name": "Conqueror Brassarts",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434269",
+          "name": "Conqueror Casque",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434257",
+          "name": "Conqueror Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3005",
+      "sha256": "db66fc03f76e48eac1dae0512765a882d46c2d7ea569b760ef71fb5f384f7dd0",
+      "reusedFrom": {
+        "career": "KNIGHT_OF_THE_BLAZING_SUN",
+        "setId": "3005",
+        "image": "/armor-set-previews/knight-of-the-blazing-sun/3005.png"
+      }
+    },
+    {
+      "id": "4437",
+      "name": "Invader's Guardian Kit",
+      "level": 55,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4437.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 187080,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 363,
+        "y": 262,
+        "width": 287,
+        "height": 837
+      },
+      "normalizedScale": 0.7445639187574671,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "434941",
+          "name": "Invader Faulds",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "434977",
+          "name": "Invader Corslet",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "434917",
+          "name": "Invader Sabatons",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "434929",
+          "name": "Invader Brassarts",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "434965",
+          "name": "Invader Casque",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "437005",
+          "name": "Invader Sun Seal",
+          "slot": "JEWELLERY4",
+          "modelId": 957
+        },
+        {
+          "id": "434953",
+          "name": "Invader Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 7099
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8215],[\"JEWELLERY4\",957],[\"SHOULDER\",7099]]}",
+      "status": "ready",
+      "sha256": "c86e3585944b3fe02afa527dda771038c485589685de17dec2edae253db04f0f"
+    },
+    {
+      "id": "4461",
+      "name": "Warlord's Guardian Kit",
+      "level": 70,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4461.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 250217,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 363,
+        "y": 261,
+        "width": 320,
+        "height": 839
+      },
+      "normalizedScale": 0.7427890345649582,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "14077",
+          "name": "Warlord Warmantle",
+          "slot": "BACK",
+          "modelId": 7190
+        },
+        {
+          "id": "435109",
+          "name": "Warlord Faulds",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435133",
+          "name": "Warlord Corslet",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435061",
+          "name": "Warlord Sabatons",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435073",
+          "name": "Warlord Brassarts",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435121",
+          "name": "Warlord Casque",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435085",
+          "name": "Warlord Knightseal",
+          "slot": "JEWELLERY4",
+          "modelId": 957
+        },
+        {
+          "id": "435097",
+          "name": "Warlord Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7190],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",957],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "6fec2bf6d7bc3068778ce6ffa45328083848f06fbf7c1e2173b8000a6bf32e13"
+    },
+    {
+      "id": "4485",
+      "name": "King's Ransom Guardian's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4485.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 198395,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 385,
+        "y": 267,
+        "width": 278,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "435301",
+          "name": "Sovereign Warmantle of the Savior",
+          "slot": "BACK",
+          "modelId": 7190
+        },
+        {
+          "id": "435277",
+          "name": "Sovereign Faulds of the Savior",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435313",
+          "name": "Sovereign Corslet of the Savior",
+          "slot": "BODY",
+          "modelId": 7186
+        },
+        {
+          "id": "435229",
+          "name": "Sovereign Sabatons of the Savior",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435241",
+          "name": "Sovereign Brassarts of the Savior",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435289",
+          "name": "Sovereign Casque of the Savior",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435253",
+          "name": "Sovereign Seal of the Savior",
+          "slot": "JEWELLERY4",
+          "modelId": 967
+        },
+        {
+          "id": "435265",
+          "name": "Sovereign Espaliers of the Savior",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7190],[\"BELT\",8193],[\"BODY\",7186],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",967],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "bef0247df6d29b41520605980ebae0578f65dc487f0a4598f1ccfe36ccd5dd5e"
+    },
+    {
+      "id": "4909",
+      "name": "Tracker's Guardian Kit",
+      "level": 20,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4909.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 164621,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 347,
+        "y": 268,
+        "width": 315,
+        "height": 833
+      },
+      "normalizedScale": 0.7481392557022808,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "432005",
+          "name": "Tracker's Corslet",
+          "slot": "BODY",
+          "modelId": 2637
+        },
+        {
+          "id": "432017",
+          "name": "Tracker's Sabatons",
+          "slot": "BOOTS",
+          "modelId": 2638
+        },
+        {
+          "id": "432029",
+          "name": "Tracker's Brassarts",
+          "slot": "GLOVES",
+          "modelId": 2639
+        },
+        {
+          "id": "432077",
+          "name": "Tracker's Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 7094
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2637],[\"BOOTS\",2638],[\"GLOVES\",2639],[\"SHOULDER\",7094]]}",
+      "status": "ready",
+      "sha256": "be55f7b7afc3b3896af2356334ea1fbe01ffbad6edbecaffbd27c924423ab5cd"
+    },
+    {
+      "id": "4929",
+      "name": "Stalker's Guardian Kit",
+      "level": 30,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4929.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 169307,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 353,
+        "y": 272,
+        "width": 291,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "434593",
+          "name": "Stalker's Corslet",
+          "slot": "BODY",
+          "modelId": 2643
+        },
+        {
+          "id": "434557",
+          "name": "Stalker's Sabatons",
+          "slot": "BOOTS",
+          "modelId": 2644
+        },
+        {
+          "id": "434569",
+          "name": "Stalker's Brassarts",
+          "slot": "GLOVES",
+          "modelId": 2645
+        },
+        {
+          "id": "435565",
+          "name": "Stalker's Casque",
+          "slot": "HELM",
+          "modelId": 12092
+        },
+        {
+          "id": "434581",
+          "name": "Stalker's Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 12093
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2643],[\"BOOTS\",2644],[\"GLOVES\",2645],[\"HELM\",12092],[\"SHOULDER\",12093]]}",
+      "status": "ready",
+      "sha256": "8c5a09fc3deb2e97d1754b7f4c258b9e595053988f30aa0068e2706b660e1abc"
+    },
+    {
+      "id": "6009",
+      "name": "Braggart's Guardian Kit",
+      "level": 10,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4005.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 148218,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 347,
+        "y": 263,
+        "width": 285,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "13000260",
+          "name": "Faulds of the Braggart",
+          "slot": "BELT",
+          "modelId": 2630
+        },
+        {
+          "id": "13000009",
+          "name": "Corslet of the Braggart",
+          "slot": "BODY",
+          "modelId": 2631
+        },
+        {
+          "id": "13000033",
+          "name": "Sabatons of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2632
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2630],[\"BODY\",2631],[\"BOOTS\",2632]]}",
+      "status": "ready",
+      "reusedFromSetId": "4005",
+      "sha256": "eb09cd9f7276a1a12f3aaff9806c8062a102aee6ed65964924cf4800d9520f0c",
+      "reusedFrom": {
+        "career": "KNIGHT_OF_THE_BLAZING_SUN",
+        "setId": "4005",
+        "image": "/armor-set-previews/knight-of-the-blazing-sun/4005.png"
+      }
+    },
+    {
+      "id": "6033",
+      "name": "Challenger's Guardian Kit",
+      "level": 20,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/6033.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 161637,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 347,
+        "y": 267,
+        "width": 285,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "13000057",
+          "name": "Corslet of the Challenger",
+          "slot": "BODY",
+          "modelId": 2637
+        },
+        {
+          "id": "13000105",
+          "name": "Sabatons of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2638
+        },
+        {
+          "id": "13000081",
+          "name": "Brassarts of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2639
+        },
+        {
+          "id": "13000284",
+          "name": "Espaliers of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2640
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2637],[\"BOOTS\",2638],[\"GLOVES\",2639],[\"SHOULDER\",2640]]}",
+      "status": "ready",
+      "sha256": "c0ad82c5f8248acaafff3a892a216b183e32fce6d910913e20e4603d188f3f07"
+    },
+    {
+      "id": "6057",
+      "name": "Duelist's Guardian Kit",
+      "level": 30,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4053.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 150264,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 367,
+        "y": 289,
+        "width": 261,
+        "height": 813
+      },
+      "normalizedScale": 0.7665436654366543,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "13000129",
+          "name": "Corslet of the Duelist",
+          "slot": "BODY",
+          "modelId": 2643
+        },
+        {
+          "id": "13000177",
+          "name": "Sabatons of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2644
+        },
+        {
+          "id": "13000153",
+          "name": "Brassarts of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2645
+        },
+        {
+          "id": "13000201",
+          "name": "Casque of the Duelist",
+          "slot": "HELM",
+          "modelId": 2647
+        },
+        {
+          "id": "13000225",
+          "name": "Espaliers of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2646
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2643],[\"BOOTS\",2644],[\"GLOVES\",2645],[\"HELM\",2647],[\"SHOULDER\",2646]]}",
+      "status": "ready",
+      "reusedFromSetId": "4053",
+      "sha256": "71c50b111d929a686e0e2244d3221d3f30d8a516d147b9492a9984736449c5ff",
+      "reusedFrom": {
+        "career": "KNIGHT_OF_THE_BLAZING_SUN",
+        "setId": "4053",
+        "image": "/armor-set-previews/knight-of-the-blazing-sun/4053.png"
+      }
+    },
+    {
+      "id": "6085",
+      "name": "Mercenary Guardian's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/4096.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 174896,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 365,
+        "y": 290,
+        "width": 270,
+        "height": 810
+      },
+      "normalizedScale": 0.7693827160493827,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "437894",
+          "name": "Faulds of the Mercenary",
+          "slot": "BELT",
+          "modelId": 6011
+        },
+        {
+          "id": "129837823",
+          "name": "Corslet of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "129837825",
+          "name": "Sabatons of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "129837824",
+          "name": "Brassarts of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "129837821",
+          "name": "Casque of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8264
+        },
+        {
+          "id": "129837822",
+          "name": "Espaliers of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6011],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8264],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "reusedFromSetId": "4096",
+      "sha256": "4a4d22c4348a53e7c2a104795706de593c93d425bc9fd50a13e5e0cf943a8281",
+      "reusedFrom": {
+        "career": "KNIGHT_OF_THE_BLAZING_SUN",
+        "setId": "4096",
+        "image": "/armor-set-previews/knight-of-the-blazing-sun/4096.png"
+      }
+    },
+    {
+      "id": "7046",
+      "name": "Onslaught Guardian Kit",
+      "level": 60,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/7046.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 204889,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 365,
+        "y": 289,
+        "width": 284,
+        "height": 810
+      },
+      "normalizedScale": 0.7693827160493827,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "2017149",
+          "name": "Onslaught Warmantle",
+          "slot": "BACK",
+          "modelId": 10998
+        },
+        {
+          "id": "2017125",
+          "name": "Onslaught Faulds",
+          "slot": "BELT",
+          "modelId": 2648
+        },
+        {
+          "id": "2017047",
+          "name": "Onslaught Corslet",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "2017049",
+          "name": "Onslaught Greaves",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "2017048",
+          "name": "Onslaught Brassarts",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "2017045",
+          "name": "Onslaught Casque",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "2017046",
+          "name": "Onslaught Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10998],[\"BELT\",2648],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "3f50c0ea8f7ceed66cae53ab6bc64851068d925e6b8d1411bef58f2a5c3e162b"
+    },
+    {
+      "id": "7110",
+      "name": "Vanquisher Guardian Kit",
+      "level": 60,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/7110.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 234492,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 359,
+        "y": 264,
+        "width": 299,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "3342",
+          "name": "Vanquisher Warmantle",
+          "slot": "BACK",
+          "modelId": 10998
+        },
+        {
+          "id": "3321",
+          "name": "Vanquisher Faulds",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "3201",
+          "name": "Vanquisher Corslet",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "3249",
+          "name": "Vanquisher Sabatons",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "3225",
+          "name": "Vanquisher Brassarts",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "3273",
+          "name": "Vanquisher Casque",
+          "slot": "HELM",
+          "modelId": 3331
+        },
+        {
+          "id": "3297",
+          "name": "Vanquisher Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 7098
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10998],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",3331],[\"SHOULDER\",7098]]}",
+      "status": "ready",
+      "sha256": "bb870da376adbee33d7dd28756f0e02410fdccd3c6a735e50ca5c2d9ae2c501c"
+    },
+    {
+      "id": "7133",
+      "name": "Oppressor Guardian Kit",
+      "level": 60,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/7110.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 234492,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 359,
+        "y": 264,
+        "width": 299,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "3366",
+          "name": "Oppressor Warmantle",
+          "slot": "BACK",
+          "modelId": 10998
+        },
+        {
+          "id": "3177",
+          "name": "Oppressor Faulds",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "3057",
+          "name": "Oppressor Corslet",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "3105",
+          "name": "Oppressor Sabatons",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "3081",
+          "name": "Oppressor Brassarts",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "3129",
+          "name": "Oppressor Casque",
+          "slot": "HELM",
+          "modelId": 3331
+        },
+        {
+          "id": "3153",
+          "name": "Oppressor Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 7098
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10998],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",3331],[\"SHOULDER\",7098]]}",
+      "status": "ready",
+      "reusedFromSetId": "7110",
+      "sha256": "bb870da376adbee33d7dd28756f0e02410fdccd3c6a735e50ca5c2d9ae2c501c",
+      "reusedFrom": {
+        "career": "KNIGHT_OF_THE_BLAZING_SUN",
+        "setId": "7110",
+        "image": "/armor-set-previews/knight-of-the-blazing-sun/7110.png"
+      }
+    },
+    {
+      "id": "7159",
+      "name": "Triumphant Guardian Kit",
+      "level": 65,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/7159.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 217272,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 361,
+        "y": 252,
+        "width": 303,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "4668",
+          "name": "Triumphant Warmantle",
+          "slot": "BACK",
+          "modelId": 7092
+        },
+        {
+          "id": "4669",
+          "name": "Triumphant Faulds",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "4663",
+          "name": "Triumphant Corslet",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "4665",
+          "name": "Triumphant Sabatons",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "4664",
+          "name": "Triumphant Brassarts",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "4666",
+          "name": "Triumphant Casque",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "5120",
+          "name": "Triumphant Sun Seal",
+          "slot": "JEWELLERY3",
+          "modelId": 957
+        },
+        {
+          "id": "4667",
+          "name": "Triumphant Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 7099
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7092],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8215],[\"JEWELLERY3\",957],[\"SHOULDER\",7099]]}",
+      "status": "ready",
+      "sha256": "2bbc119166545ddd879dd2a7cb21ceb9263b340cc0b68d4017d7796665970088"
+    },
+    {
+      "id": "7183",
+      "name": "Victorious Guardian Kit",
+      "level": 65,
+      "image": "/armor-set-previews/knight-of-the-blazing-sun/7159.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 217272,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 361,
+        "y": 252,
+        "width": 303,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "KNIGHT_OF_THE_BLAZING_SUN",
+      "race": "EMPIRE",
+      "characterId": "2388992",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emf.glb",
+      "items": [
+        {
+          "id": "4836",
+          "name": "Victorious Warmantle",
+          "slot": "BACK",
+          "modelId": 7092
+        },
+        {
+          "id": "4837",
+          "name": "Victorious Faulds",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "4831",
+          "name": "Victorious Corslet",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "4833",
+          "name": "Victorious Sabatons",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "4832",
+          "name": "Victorious Brassarts",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "4834",
+          "name": "Victorious Casque",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "5144",
+          "name": "Victorious Sun Seal",
+          "slot": "JEWELLERY3",
+          "modelId": 957
+        },
+        {
+          "id": "4835",
+          "name": "Victorious Espaliers",
+          "slot": "SHOULDER",
+          "modelId": 7099
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"KNIGHT_OF_THE_BLAZING_SUN\",\"race\":\"EMPIRE\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7092],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8215],[\"JEWELLERY3\",957],[\"SHOULDER\",7099]]}",
+      "status": "ready",
+      "reusedFromSetId": "7159",
+      "sha256": "2bbc119166545ddd879dd2a7cb21ceb9263b340cc0b68d4017d7796665970088",
+      "reusedFrom": {
+        "career": "KNIGHT_OF_THE_BLAZING_SUN",
+        "setId": "7159",
+        "image": "/armor-set-previews/knight-of-the-blazing-sun/7159.png"
+      }
+    }
+  ]
+}

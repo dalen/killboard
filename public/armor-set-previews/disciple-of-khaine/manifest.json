@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:50:10.810Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "DISCIPLE_OF_KHAINE",
+  "character": {
+    "id": "241408",
+    "gender": "FEMALE",
+    "career": "DISCIPLE_OF_KHAINE",
+    "race": "DARK_ELF"
+  },
+  "discoveredSetIds": [
+    "3022",
+    "3122",
+    "3184",
+    "3252",
+    "3276",
+    "3322",
+    "3346",
+    "3934",
+    "4022",
+    "4046",
+    "4070",
+    "4094",
+    "4121",
+    "4145",
+    "4169",
+    "4192",
+    "4310",
+    "4358",
+    "4382",
+    "4406",
+    "4430",
+    "4454",
+    "4478",
+    "4502",
+    "4922",
+    "4946",
+    "6022",
+    "6046",
+    "6070",
+    "6079",
+    "7059",
+    "7122",
+    "7146",
+    "7172",
+    "7196"
+  ],
+  "sets": [
+    {
+      "id": "3022",
+      "name": "Dominator's Blood Offering Kit",
+      "level": 50,
+      "image": "/armor-set-previews/disciple-of-khaine/3022.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 179260,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 242,
+        "width": 319,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "1806",
+          "name": "Dominator Bladebelt",
+          "slot": "BELT",
+          "modelId": 6929
+        },
+        {
+          "id": "1842",
+          "name": "Dominator Breastscale",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "1782",
+          "name": "Dominator Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 6930
+        },
+        {
+          "id": "1794",
+          "name": "Dominator Armscales",
+          "slot": "GLOVES",
+          "modelId": 6931
+        },
+        {
+          "id": "1830",
+          "name": "Dominator Gorget",
+          "slot": "HELM",
+          "modelId": 4903
+        },
+        {
+          "id": "1818",
+          "name": "Dominator Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 5005
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6929],[\"BODY\",8258],[\"BOOTS\",6930],[\"GLOVES\",6931],[\"HELM\",4903],[\"SHOULDER\",5005]]}",
+      "status": "ready",
+      "sha256": "302376305c977e448d99a78b85ec53b5c7dff5c250368e4c17f43e8f4406d2f7"
+    },
+    {
+      "id": "3122",
+      "name": "Devotee's Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/disciple-of-khaine/3122.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 202540,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 237,
+        "width": 336,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2017",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1923",
+          "name": "Beastlord Breastscale",
+          "slot": "BODY",
+          "modelId": 8637
+        },
+        {
+          "id": "1947",
+          "name": "Beastlord Gorget",
+          "slot": "HELM",
+          "modelId": 4901
+        },
+        {
+          "id": "2043",
+          "name": "Beastlord Blood Chain",
+          "slot": "JEWELLERY1",
+          "modelId": 471
+        },
+        {
+          "id": "2067",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1971",
+          "name": "Beastlord Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 5005
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8637],[\"HELM\",4901],[\"JEWELLERY1\",471],[\"POCKET2\",3859],[\"SHOULDER\",5005]]}",
+      "status": "ready",
+      "sha256": "9994ac06ca94c62c95e20233bfcbbd96f62af46cb25b8c04f5ccad85967818b5"
+    },
+    {
+      "id": "3184",
+      "name": "Hunter's Blood Offering Kit",
+      "level": 10,
+      "image": "/armor-set-previews/disciple-of-khaine/3184.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 141002,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 379,
+        "y": 241,
+        "width": 323,
+        "height": 848
+      },
+      "normalizedScale": 0.7349056603773584,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2638",
+          "name": "Hunter's Breastscale",
+          "slot": "BODY",
+          "modelId": 5960
+        },
+        {
+          "id": "2662",
+          "name": "Hunter's Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 6882
+        },
+        {
+          "id": "7523",
+          "name": "Hunter's Armscales",
+          "slot": "GLOVES",
+          "modelId": 6883
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5960],[\"BOOTS\",6882],[\"GLOVES\",6883]]}",
+      "status": "ready",
+      "sha256": "4f1178d2d0833606345175ea13fa5b24e0ac693f3de85838eb66550bbf45226e"
+    },
+    {
+      "id": "3252",
+      "name": "Redeye Blood Offering Kit",
+      "level": 50,
+      "image": "/armor-set-previews/disciple-of-khaine/3252.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 198626,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 236,
+        "width": 321,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2017337",
+          "name": "Redeye Torment Cloak",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017675",
+          "name": "Redeye Bladebelt",
+          "slot": "BELT",
+          "modelId": 5936
+        },
+        {
+          "id": "2017332",
+          "name": "Redeye Breastscale",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017335",
+          "name": "Redeye Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017334",
+          "name": "Redeye Armscales",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017336",
+          "name": "Redeye Gorget",
+          "slot": "HELM",
+          "modelId": 4901
+        },
+        {
+          "id": "2017333",
+          "name": "Redeye Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 5003
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10901],[\"BELT\",5936],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",4901],[\"SHOULDER\",5003]]}",
+      "status": "ready",
+      "sha256": "034b6eee93e81dbb41ac57f69c04743d976c2e1bf9da3802bf0b3c17a3c5a0da"
+    },
+    {
+      "id": "3276",
+      "name": "Protector's Blood Offering Kit",
+      "level": 10,
+      "image": "/armor-set-previews/disciple-of-khaine/3276.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 138966,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 379,
+        "y": 237,
+        "width": 322,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "182023",
+          "name": "Protector's Breastscale",
+          "slot": "BODY",
+          "modelId": 5960
+        },
+        {
+          "id": "182047",
+          "name": "Protector's Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 6882
+        },
+        {
+          "id": "182071",
+          "name": "Protector's Gorget",
+          "slot": "HELM",
+          "modelId": 4186
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5960],[\"BOOTS\",6882],[\"HELM\",4186]]}",
+      "status": "ready",
+      "sha256": "e01977b98ec38e4d8bc1148c7f666b339fa9f47eb4a147ef70cfb83b7ffd8aa9"
+    },
+    {
+      "id": "3322",
+      "name": "Devotee's Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/disciple-of-khaine/3322.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 206133,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 243,
+        "width": 318,
+        "height": 848
+      },
+      "normalizedScale": 0.7349056603773584,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "5345",
+          "name": "Vale-Walker Bladebelt",
+          "slot": "BELT",
+          "modelId": 5933
+        },
+        {
+          "id": "5225",
+          "name": "Vale-Walker Breastscale",
+          "slot": "BODY",
+          "modelId": 5934
+        },
+        {
+          "id": "5273",
+          "name": "Vale-Walker Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 6936
+        },
+        {
+          "id": "5249",
+          "name": "Vale-Walker Armscales",
+          "slot": "GLOVES",
+          "modelId": 6937
+        },
+        {
+          "id": "5297",
+          "name": "Vale-Walker Gorget",
+          "slot": "HELM",
+          "modelId": 7062
+        },
+        {
+          "id": "5369",
+          "name": "Vale-Walker Blood Coil",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5321",
+          "name": "Vale-Walker Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 5938
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5933],[\"BODY\",5934],[\"BOOTS\",6936],[\"GLOVES\",6937],[\"HELM\",7062],[\"JEWELLERY1\",5139],[\"SHOULDER\",5938]]}",
+      "status": "ready",
+      "sha256": "701070fb29886da0aacea013d2801d12d492f5882faa8ad1bf296dce709aa18c"
+    },
+    {
+      "id": "3346",
+      "name": "Holdfast Blood Offering Kit",
+      "level": 30,
+      "image": "/armor-set-previews/disciple-of-khaine/3346.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 159823,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 241,
+        "width": 318,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "182647",
+          "name": "Holdfast Bladebelt",
+          "slot": "BELT",
+          "modelId": 5941
+        },
+        {
+          "id": "182575",
+          "name": "Holdfast Brestscale",
+          "slot": "BODY",
+          "modelId": 5942
+        },
+        {
+          "id": "182623",
+          "name": "Holdfast Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 6942
+        },
+        {
+          "id": "182599",
+          "name": "Holdfast Armscales",
+          "slot": "GLOVES",
+          "modelId": 6943
+        },
+        {
+          "id": "182527",
+          "name": "Holdfast Gorget",
+          "slot": "HELM",
+          "modelId": 7059
+        },
+        {
+          "id": "182551",
+          "name": "Holdfast Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 5943
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5941],[\"BODY\",5942],[\"BOOTS\",6942],[\"GLOVES\",6943],[\"HELM\",7059],[\"SHOULDER\",5943]]}",
+      "status": "ready",
+      "sha256": "71ff385374a9b2f44f7178d1fc61dc017623dbc0cb820f6cfeeeb116eafbc70c"
+    },
+    {
+      "id": "3934",
+      "name": "City-Watch Blood Offering Kit",
+      "level": 20,
+      "image": "/armor-set-previews/disciple-of-khaine/3934.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 155328,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 241,
+        "width": 321,
+        "height": 848
+      },
+      "normalizedScale": 0.7349056603773584,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "5443",
+          "name": "City-Watch Brestscale",
+          "slot": "BODY",
+          "modelId": 5955
+        },
+        {
+          "id": "5491",
+          "name": "City-Watch Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 6879
+        },
+        {
+          "id": "5467",
+          "name": "City-Watch Armscales",
+          "slot": "GLOVES",
+          "modelId": 6880
+        },
+        {
+          "id": "5395",
+          "name": "City-Watch Gorget",
+          "slot": "HELM",
+          "modelId": 7058
+        },
+        {
+          "id": "5419",
+          "name": "City-Watch Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 5956
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5955],[\"BOOTS\",6879],[\"GLOVES\",6880],[\"HELM\",7058],[\"SHOULDER\",5956]]}",
+      "status": "ready",
+      "sha256": "c45a3f054235aa4abc9f99b8698e8b4b64e1ad334603ff43110d3726cfc3ed09"
+    },
+    {
+      "id": "4022",
+      "name": "Decimator Blood Offering Kit",
+      "level": 10,
+      "image": "/armor-set-previews/disciple-of-khaine/4022.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 152056,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 239,
+        "width": 324,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "430142",
+          "name": "Decimator Bladebelt",
+          "slot": "BELT",
+          "modelId": 3764
+        },
+        {
+          "id": "430034",
+          "name": "Decimator Breastscale",
+          "slot": "BODY",
+          "modelId": 3765
+        },
+        {
+          "id": "430046",
+          "name": "Decimator Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 3766
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3764],[\"BODY\",3765],[\"BOOTS\",3766]]}",
+      "status": "ready",
+      "sha256": "5cf10f08e21370f6802a8dcb6f944fe766510d35d88414c1c5be0ec1f7248099"
+    },
+    {
+      "id": "4046",
+      "name": "Obliterator Blood Offering Kit",
+      "level": 20,
+      "image": "/armor-set-previews/disciple-of-khaine/4046.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 163931,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 239,
+        "width": 321,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "430094",
+          "name": "Obliterator Breastscale",
+          "slot": "BODY",
+          "modelId": 3771
+        },
+        {
+          "id": "430118",
+          "name": "Obliterator Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 3772
+        },
+        {
+          "id": "430106",
+          "name": "Obliterator Armscales",
+          "slot": "GLOVES",
+          "modelId": 3773
+        },
+        {
+          "id": "430166",
+          "name": "Obliterator Gorget",
+          "slot": "HELM",
+          "modelId": 3775
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3771],[\"BOOTS\",3772],[\"GLOVES\",3773],[\"HELM\",3775]]}",
+      "status": "ready",
+      "sha256": "b24c5f16201e2f390b4b5a926d8e23bbd1d77a341d4e9077edd03811e0fe7431"
+    },
+    {
+      "id": "4070",
+      "name": "Devastator Blood Offering Kit",
+      "level": 30,
+      "image": "/armor-set-previews/disciple-of-khaine/4070.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 186564,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 240,
+        "width": 318,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434454",
+          "name": "Devastator Breastscale",
+          "slot": "BODY",
+          "modelId": 3777
+        },
+        {
+          "id": "434418",
+          "name": "Devastator Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 3778
+        },
+        {
+          "id": "434430",
+          "name": "Devastator Armscales",
+          "slot": "GLOVES",
+          "modelId": 3779
+        },
+        {
+          "id": "435510",
+          "name": "Devastator Gorget",
+          "slot": "HELM",
+          "modelId": 3781
+        },
+        {
+          "id": "434442",
+          "name": "Devastator Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 3780
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3777],[\"BOOTS\",3778],[\"GLOVES\",3779],[\"HELM\",3781],[\"SHOULDER\",3780]]}",
+      "status": "ready",
+      "sha256": "7df3f70382660906ab6235889916bafc05b635488911df3df3b8e1aa646dd147"
+    },
+    {
+      "id": "4094",
+      "name": "Annihilator Blood Offering Kit",
+      "level": 40,
+      "image": "/armor-set-previews/disciple-of-khaine/4094.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 189090,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 240,
+        "width": 318,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437887",
+          "name": "Annihilator Bladebelt",
+          "slot": "BELT",
+          "modelId": 3782
+        },
+        {
+          "id": "434214",
+          "name": "Annihilator Breastscale",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434166",
+          "name": "Annihilator Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434178",
+          "name": "Annihilator Armscales",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434190",
+          "name": "Annihilator Gorget",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434202",
+          "name": "Annihilator Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3782],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "e7dbddb96b873ab767a72ac9d3385aaf36eb4b2392f812baa50ad68f8b5526f0"
+    },
+    {
+      "id": "4121",
+      "name": "Blood Offering Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/disciple-of-khaine/4121.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 131762,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 239,
+        "width": 324,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "431034",
+          "name": "Breastscale of Carnage",
+          "slot": "BODY",
+          "modelId": 5963
+        },
+        {
+          "id": "431046",
+          "name": "Bloodwades of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6885
+        },
+        {
+          "id": "431142",
+          "name": "Armscales of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6886
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5963],[\"BOOTS\",6885],[\"GLOVES\",6886]]}",
+      "status": "ready",
+      "sha256": "57a0317f74090ed50d429f26e198455df6669365cc693400c73eecfaf350a7a0"
+    },
+    {
+      "id": "4145",
+      "name": "Blood Offering Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/disciple-of-khaine/4145.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 166669,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 240,
+        "width": 321,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "431094",
+          "name": "Breastscale of Havoc",
+          "slot": "BODY",
+          "modelId": 3771
+        },
+        {
+          "id": "431106",
+          "name": "Bloodwades of Havoc",
+          "slot": "BOOTS",
+          "modelId": 3772
+        },
+        {
+          "id": "431118",
+          "name": "Armscales of Havoc",
+          "slot": "GLOVES",
+          "modelId": 3773
+        },
+        {
+          "id": "431166",
+          "name": "Painmantle of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 5000
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3771],[\"BOOTS\",3772],[\"GLOVES\",3773],[\"SHOULDER\",5000]]}",
+      "status": "ready",
+      "sha256": "06bb85355fd3fbc6bc2d976517bbe0a717449cabf974facab26c1da424cc2c43"
+    },
+    {
+      "id": "4169",
+      "name": "Blood Offering Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/disciple-of-khaine/4169.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 188744,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 240,
+        "width": 318,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434550",
+          "name": "Breastscale of Mayhem",
+          "slot": "BODY",
+          "modelId": 3777
+        },
+        {
+          "id": "434514",
+          "name": "Bloodwades of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 3778
+        },
+        {
+          "id": "434526",
+          "name": "Armscales of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 3779
+        },
+        {
+          "id": "435558",
+          "name": "Gorget of Mayhem",
+          "slot": "HELM",
+          "modelId": 4900
+        },
+        {
+          "id": "434538",
+          "name": "Painmantle of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5002
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3777],[\"BOOTS\",3778],[\"GLOVES\",3779],[\"HELM\",4900],[\"SHOULDER\",5002]]}",
+      "status": "ready",
+      "sha256": "8a2a9a1491182f5d553a38aac26a99ac5ed2c285548ed5d44230acde785de55f"
+    },
+    {
+      "id": "4192",
+      "name": "Blood Offering Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/disciple-of-khaine/4192.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 191922,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 240,
+        "width": 320,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437935",
+          "name": "Bladebelt of Ruin",
+          "slot": "BELT",
+          "modelId": 3782
+        },
+        {
+          "id": "434910",
+          "name": "Breastscale of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434862",
+          "name": "Bloodwades of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434874",
+          "name": "Armscales of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434886",
+          "name": "Gorget of Ruin",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "434898",
+          "name": "Painmantle of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3782],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8213],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "46c02e1d373c1b7acf07dcbef7f3371e534717fd904fd2f6e6735c08361b44b8"
+    },
+    {
+      "id": "4310",
+      "name": "Keeper's Blood Offering Kit",
+      "level": 20,
+      "image": "/armor-set-previews/disciple-of-khaine/4310.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 133003,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 243,
+        "width": 320,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "433034",
+          "name": "Keeper's Breastscale",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433046",
+          "name": "Keeper's Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435534",
+          "name": "Keeper's Armscales",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432974",
+          "name": "Keeper's Gorget",
+          "slot": "HELM",
+          "modelId": 7057
+        },
+        {
+          "id": "432998",
+          "name": "Keeper's Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",7057],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "03fd8316775b1e62942f4ddec800e3653dcf5d98fee3ca5a2f9492ba85b2e07e"
+    },
+    {
+      "id": "4358",
+      "name": "Bloodlord Blood Offering Kit",
+      "level": 55,
+      "image": "/armor-set-previews/disciple-of-khaine/4358.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 202581,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 371,
+        "y": 240,
+        "width": 330,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "10690",
+          "name": "Bloodlord Paincloak",
+          "slot": "BACK",
+          "modelId": 6287
+        },
+        {
+          "id": "10659",
+          "name": "Bloodlord Bladebelt",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "10654",
+          "name": "Bloodlord Breastscale",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "10656",
+          "name": "Bloodlord Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "10655",
+          "name": "Bloodlord Armscales",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "10657",
+          "name": "Bloodlord Gorget",
+          "slot": "HELM",
+          "modelId": 4905
+        },
+        {
+          "id": "10658",
+          "name": "Bloodlord Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 5007
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6287],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",4905],[\"SHOULDER\",5007]]}",
+      "status": "ready",
+      "sha256": "e43b35dc04c46217bc51d08b5b40463552dbefc3d894401d35885244cafbf608"
+    },
+    {
+      "id": "4382",
+      "name": "Sentinel's Blood Offering Kit",
+      "level": 60,
+      "image": "/armor-set-previews/disciple-of-khaine/4382.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 177152,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 240,
+        "width": 320,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434754",
+          "name": "Sentinel Bladebelt",
+          "slot": "BELT",
+          "modelId": 6929
+        },
+        {
+          "id": "434790",
+          "name": "Sentinel Breastscale",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "434730",
+          "name": "Sentinel Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 6930
+        },
+        {
+          "id": "434742",
+          "name": "Sentinel Armscales",
+          "slot": "GLOVES",
+          "modelId": 6931
+        },
+        {
+          "id": "434778",
+          "name": "Sentinel Gorget",
+          "slot": "HELM",
+          "modelId": 4904
+        },
+        {
+          "id": "499922",
+          "name": "Sentinel Blood Chain",
+          "slot": "JEWELLERY3",
+          "modelId": 471
+        },
+        {
+          "id": "434766",
+          "name": "Sentinel Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 8207
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6929],[\"BODY\",8258],[\"BOOTS\",6930],[\"GLOVES\",6931],[\"HELM\",4904],[\"JEWELLERY3\",471],[\"SHOULDER\",8207]]}",
+      "status": "ready",
+      "sha256": "de08712cc3b150786ae3c53ad1942970ecebe35825bed01218ab0d9fdcf624d1"
+    },
+    {
+      "id": "4406",
+      "name": "Darkpromise Blood Offering Kit",
+      "level": 65,
+      "image": "/armor-set-previews/disciple-of-khaine/4406.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 204168,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 380,
+        "y": 243,
+        "width": 321,
+        "height": 848
+      },
+      "normalizedScale": 0.7349056603773584,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "421215",
+          "name": "Darkpromise Torment Cloak",
+          "slot": "BACK",
+          "modelId": 11948
+        },
+        {
+          "id": "421203",
+          "name": "Darkpromise Bladebelt",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "421143",
+          "name": "Darkpromise Breastscale",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "421179",
+          "name": "Darkpromise Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "421191",
+          "name": "Darkpromise Armscales",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "421167",
+          "name": "Darkpromise Gorget",
+          "slot": "HELM",
+          "modelId": 4906
+        },
+        {
+          "id": "421155",
+          "name": "Darkpromise Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 4777
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11948],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",4906],[\"SHOULDER\",4777]]}",
+      "status": "ready",
+      "sha256": "d01e902dfd7873673d66b6bf9f0f6c544367c7341f499e93cc89c2776c5d6417"
+    },
+    {
+      "id": "4430",
+      "name": "Conqueror's Blood Offering Kit",
+      "level": 50,
+      "image": "/armor-set-previews/disciple-of-khaine/3022.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 179260,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 242,
+        "width": 319,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434322",
+          "name": "Conqueror Bladebelt",
+          "slot": "BELT",
+          "modelId": 6929
+        },
+        {
+          "id": "434358",
+          "name": "Conqueror Breastscale",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "434298",
+          "name": "Conqueror Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 6930
+        },
+        {
+          "id": "434310",
+          "name": "Conqueror Armscales",
+          "slot": "GLOVES",
+          "modelId": 6931
+        },
+        {
+          "id": "434346",
+          "name": "Conqueror Gorget",
+          "slot": "HELM",
+          "modelId": 4903
+        },
+        {
+          "id": "434334",
+          "name": "Conqueror Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 5005
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6929],[\"BODY\",8258],[\"BOOTS\",6930],[\"GLOVES\",6931],[\"HELM\",4903],[\"SHOULDER\",5005]]}",
+      "status": "ready",
+      "reusedFromSetId": "3022",
+      "sha256": "302376305c977e448d99a78b85ec53b5c7dff5c250368e4c17f43e8f4406d2f7",
+      "reusedFrom": {
+        "career": "DISCIPLE_OF_KHAINE",
+        "setId": "3022",
+        "image": "/armor-set-previews/disciple-of-khaine/3022.png"
+      }
+    },
+    {
+      "id": "4454",
+      "name": "Invader's Blood Offering Kit",
+      "level": 55,
+      "image": "/armor-set-previews/disciple-of-khaine/4454.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 196393,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 240,
+        "width": 320,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "435018",
+          "name": "Invader Bladebelt",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "435054",
+          "name": "Invader Breastscale",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434994",
+          "name": "Invader Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "435006",
+          "name": "Invader Armscales",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "435042",
+          "name": "Invader Gorget",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "437022",
+          "name": "Invader Blood Coil",
+          "slot": "JEWELLERY4",
+          "modelId": 3940
+        },
+        {
+          "id": "435030",
+          "name": "Invader Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY4\",3940],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "fbb15d53b4e29f9b93f124528ada5dada891d97b982999ed0219b8e758ce0ceb"
+    },
+    {
+      "id": "4478",
+      "name": "Warlord's Blood Offering Kit",
+      "level": 70,
+      "image": "/armor-set-previews/disciple-of-khaine/4478.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 216765,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 385,
+        "y": 264,
+        "width": 300,
+        "height": 825
+      },
+      "normalizedScale": 0.7553939393939393,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "14181",
+          "name": "Warlord Torment Cloak",
+          "slot": "BACK",
+          "modelId": 4938
+        },
+        {
+          "id": "435198",
+          "name": "Warlord Bladebelt",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435222",
+          "name": "Warlord Breastscale",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435150",
+          "name": "Warlord Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435162",
+          "name": "Warlord Armscales",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435210",
+          "name": "Warlord Gorget",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435174",
+          "name": "Warlord Blood Chain",
+          "slot": "JEWELLERY4",
+          "modelId": 471
+        },
+        {
+          "id": "435186",
+          "name": "Warlord Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",4938],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",471],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "461979e50fb1780b90e3e22c26afefdc7fe771c6fe8569642bff92ef14469c7b"
+    },
+    {
+      "id": "4502",
+      "name": "King's Ransom Blood Offering Kit",
+      "level": 65,
+      "image": "/armor-set-previews/disciple-of-khaine/4502.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 207336,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 394,
+        "y": 266,
+        "width": 291,
+        "height": 823
+      },
+      "normalizedScale": 0.7572296476306196,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "435402",
+          "name": "Sovereign Paincloak of the Souldrinker",
+          "slot": "BACK",
+          "modelId": 4938
+        },
+        {
+          "id": "435378",
+          "name": "Sovereign Bladebelt of the Souldrinker",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435414",
+          "name": "Sovereign Breastscale of the Souldrinker",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435330",
+          "name": "Sovereign Bloodwades of the Souldrinker",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435342",
+          "name": "Sovereign Armscales of the Souldrinker",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435390",
+          "name": "Sovereign Gorget of the Souldrinker",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435354",
+          "name": "Sovereign Blood Coil of the Souldrinker",
+          "slot": "JEWELLERY4",
+          "modelId": 3940
+        },
+        {
+          "id": "435366",
+          "name": "Sovereign Painmantle of the Souldrinker",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",4938],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",3940],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "163da555511ec7d101ab4a9647418d959ef6a963de6d225457d936d927a14272"
+    },
+    {
+      "id": "4922",
+      "name": "Tracker's Blood Offering Kit",
+      "level": 20,
+      "image": "/armor-set-previews/disciple-of-khaine/4922.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 169502,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 239,
+        "width": 321,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "432046",
+          "name": "Tracker's Breastscale",
+          "slot": "BODY",
+          "modelId": 3771
+        },
+        {
+          "id": "432058",
+          "name": "Tracker's Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 3772
+        },
+        {
+          "id": "432070",
+          "name": "Tracker's Armscales",
+          "slot": "GLOVES",
+          "modelId": 3773
+        },
+        {
+          "id": "432094",
+          "name": "Tracker's Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 5001
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3771],[\"BOOTS\",3772],[\"GLOVES\",3773],[\"SHOULDER\",5001]]}",
+      "status": "ready",
+      "sha256": "5181a4e26ed31fd1bbcd1219447fa2cf092fee568fcec67270992056ae4635ae"
+    },
+    {
+      "id": "4946",
+      "name": "Stalker's Blood Offering Kit",
+      "level": 30,
+      "image": "/armor-set-previews/disciple-of-khaine/4946.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 189644,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 240,
+        "width": 318,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434646",
+          "name": "Stalker's Breastscale",
+          "slot": "BODY",
+          "modelId": 3777
+        },
+        {
+          "id": "434610",
+          "name": "Stalker's Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 3778
+        },
+        {
+          "id": "434622",
+          "name": "Stalker's Armscales",
+          "slot": "GLOVES",
+          "modelId": 3779
+        },
+        {
+          "id": "435582",
+          "name": "Stalker's Gorget",
+          "slot": "HELM",
+          "modelId": 4899
+        },
+        {
+          "id": "434634",
+          "name": "Stalker's Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 6291
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3777],[\"BOOTS\",3778],[\"GLOVES\",3779],[\"HELM\",4899],[\"SHOULDER\",6291]]}",
+      "status": "ready",
+      "sha256": "133023a15c334cea6369ac2c47d58672a205a23a58a26e22011f9d2f95ec717c"
+    },
+    {
+      "id": "6022",
+      "name": "Braggart's Blood Offering Kit",
+      "level": 10,
+      "image": "/armor-set-previews/disciple-of-khaine/4022.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 152056,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 239,
+        "width": 324,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000273",
+          "name": "Bladebelt of the Braggart",
+          "slot": "BELT",
+          "modelId": 3764
+        },
+        {
+          "id": "13000022",
+          "name": "Breastscale of the Braggart",
+          "slot": "BODY",
+          "modelId": 3765
+        },
+        {
+          "id": "13000046",
+          "name": "Bloodwades of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 3766
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3764],[\"BODY\",3765],[\"BOOTS\",3766]]}",
+      "status": "ready",
+      "reusedFromSetId": "4022",
+      "sha256": "5cf10f08e21370f6802a8dcb6f944fe766510d35d88414c1c5be0ec1f7248099",
+      "reusedFrom": {
+        "career": "DISCIPLE_OF_KHAINE",
+        "setId": "4022",
+        "image": "/armor-set-previews/disciple-of-khaine/4022.png"
+      }
+    },
+    {
+      "id": "6046",
+      "name": "Challenger's Blood Offering Kit",
+      "level": 20,
+      "image": "/armor-set-previews/disciple-of-khaine/6046.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 167719,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 239,
+        "width": 321,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000070",
+          "name": "Breastscale of the Challenger",
+          "slot": "BODY",
+          "modelId": 3771
+        },
+        {
+          "id": "13000118",
+          "name": "Bloodwades of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 3772
+        },
+        {
+          "id": "13000094",
+          "name": "Armscales of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 3773
+        },
+        {
+          "id": "13000297",
+          "name": "Painmantle of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 3774
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3771],[\"BOOTS\",3772],[\"GLOVES\",3773],[\"SHOULDER\",3774]]}",
+      "status": "ready",
+      "sha256": "0a942cc97b5a22b349dd39dc88c2ad4b0fdb0a9083c2632dfbd940861260c8e4"
+    },
+    {
+      "id": "6070",
+      "name": "Duelist's Blood Offering Kit",
+      "level": 30,
+      "image": "/armor-set-previews/disciple-of-khaine/4070.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 186564,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 240,
+        "width": 318,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000142",
+          "name": "Breastscale of the Duelist",
+          "slot": "BODY",
+          "modelId": 3777
+        },
+        {
+          "id": "13000190",
+          "name": "Bloodwades of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 3778
+        },
+        {
+          "id": "13000166",
+          "name": "Armscales of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 3779
+        },
+        {
+          "id": "13000214",
+          "name": "Gorget of the Duelist",
+          "slot": "HELM",
+          "modelId": 3781
+        },
+        {
+          "id": "13000238",
+          "name": "Painmantle of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 3780
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3777],[\"BOOTS\",3778],[\"GLOVES\",3779],[\"HELM\",3781],[\"SHOULDER\",3780]]}",
+      "status": "ready",
+      "reusedFromSetId": "4070",
+      "sha256": "7df3f70382660906ab6235889916bafc05b635488911df3df3b8e1aa646dd147",
+      "reusedFrom": {
+        "career": "DISCIPLE_OF_KHAINE",
+        "setId": "4070",
+        "image": "/armor-set-previews/disciple-of-khaine/4070.png"
+      }
+    },
+    {
+      "id": "6079",
+      "name": "Mercenary Blood Offering Kit",
+      "level": 40,
+      "image": "/armor-set-previews/disciple-of-khaine/4094.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 189090,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 240,
+        "width": 318,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437911",
+          "name": "Bladebelt of the Mercenary",
+          "slot": "BELT",
+          "modelId": 3782
+        },
+        {
+          "id": "129837973",
+          "name": "Breastscale of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837970",
+          "name": "Bloodwades of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837969",
+          "name": "Armscales of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837971",
+          "name": "Gorget of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837972",
+          "name": "Painmantle of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3782],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4094",
+      "sha256": "e7dbddb96b873ab767a72ac9d3385aaf36eb4b2392f812baa50ad68f8b5526f0",
+      "reusedFrom": {
+        "career": "DISCIPLE_OF_KHAINE",
+        "setId": "4094",
+        "image": "/armor-set-previews/disciple-of-khaine/4094.png"
+      }
+    },
+    {
+      "id": "7059",
+      "name": "Onslaught Blood Offering Kit",
+      "level": 60,
+      "image": "/armor-set-previews/disciple-of-khaine/7059.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 198583,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 239,
+        "width": 320,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2017166",
+          "name": "Onslaught Paincloak",
+          "slot": "BACK",
+          "modelId": 10994
+        },
+        {
+          "id": "2017142",
+          "name": "Onslaught Bladebelt",
+          "slot": "BELT",
+          "modelId": 5933
+        },
+        {
+          "id": "2017112",
+          "name": "Onslaught Breastscale",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017114",
+          "name": "Onslaught Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017113",
+          "name": "Onslaught Armscales",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017110",
+          "name": "Onslaught Gorget",
+          "slot": "HELM",
+          "modelId": 8264
+        },
+        {
+          "id": "2017111",
+          "name": "Onslaught Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10994],[\"BELT\",5933],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8264],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "sha256": "72ee387262572fc490a7ee6096e83b52b45d9a837ad0fda5df9be483de8974a5"
+    },
+    {
+      "id": "7122",
+      "name": "Vanquisher Blood Offering Kit",
+      "level": 60,
+      "image": "/armor-set-previews/disciple-of-khaine/7122.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 199963,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 370,
+        "y": 236,
+        "width": 332,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "3359",
+          "name": "Vanquisher Paincloak",
+          "slot": "BACK",
+          "modelId": 10994
+        },
+        {
+          "id": "3334",
+          "name": "Vanquisher Bladebelt",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "3214",
+          "name": "Vanquisher Breastscale",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "3262",
+          "name": "Vanquisher Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "3238",
+          "name": "Vanquisher Armscales",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "3286",
+          "name": "Vanquisher Gorget",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "3310",
+          "name": "Vanquisher Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10994],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "9415813fdf81ef1859b24650801310054adeb30910b81b657e209a15056a9a74"
+    },
+    {
+      "id": "7146",
+      "name": "Oppressor Blood Offering Kit",
+      "level": 60,
+      "image": "/armor-set-previews/disciple-of-khaine/7122.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 199963,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 370,
+        "y": 236,
+        "width": 332,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "3383",
+          "name": "Oppressor Paincloak",
+          "slot": "BACK",
+          "modelId": 10994
+        },
+        {
+          "id": "3190",
+          "name": "Oppressor Bladebelt",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "3070",
+          "name": "Oppressor Breastscale",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "3118",
+          "name": "Oppressor Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "3094",
+          "name": "Oppressor Armscales",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "3142",
+          "name": "Oppressor Gorget",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "3166",
+          "name": "Oppressor Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10994],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7122",
+      "sha256": "9415813fdf81ef1859b24650801310054adeb30910b81b657e209a15056a9a74",
+      "reusedFrom": {
+        "career": "DISCIPLE_OF_KHAINE",
+        "setId": "7122",
+        "image": "/armor-set-previews/disciple-of-khaine/7122.png"
+      }
+    },
+    {
+      "id": "7172",
+      "name": "Triumphant Blood Offering Kit",
+      "level": 65,
+      "image": "/armor-set-previews/disciple-of-khaine/7172.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 197106,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 239,
+        "width": 319,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "4759",
+          "name": "Triumphant Torment Cloak",
+          "slot": "BACK",
+          "modelId": 6287
+        },
+        {
+          "id": "4760",
+          "name": "Triumphant Bladebelt",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4754",
+          "name": "Triumphant Breastscale",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4756",
+          "name": "Triumphant Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4755",
+          "name": "Triumphant Armscales",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4757",
+          "name": "Triumphant Gorget",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5133",
+          "name": "Triumphant Blood Coil",
+          "slot": "JEWELLERY3",
+          "modelId": 471
+        },
+        {
+          "id": "4758",
+          "name": "Triumphant Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6287],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",471],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "dbcfc60a008d94a51ba4334264f0b4ed8b5b7219e7c9664d3f85c5bd2d2abe75"
+    },
+    {
+      "id": "7196",
+      "name": "Victorious Blood Offering Kit",
+      "level": 65,
+      "image": "/armor-set-previews/disciple-of-khaine/7172.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 197106,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 239,
+        "width": 319,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "DISCIPLE_OF_KHAINE",
+      "race": "DARK_ELF",
+      "characterId": "241408",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "4927",
+          "name": "Victorious Torment Cloak",
+          "slot": "BACK",
+          "modelId": 6287
+        },
+        {
+          "id": "4928",
+          "name": "Victorious Bladebelt",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4922",
+          "name": "Victorious Breastscale",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4924",
+          "name": "Victorious Bloodwades",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4923",
+          "name": "Victorious Armscales",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4925",
+          "name": "Victorious Gorget",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5157",
+          "name": "Victorious Blood Coil",
+          "slot": "JEWELLERY3",
+          "modelId": 471
+        },
+        {
+          "id": "4926",
+          "name": "Victorious Painmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"DISCIPLE_OF_KHAINE\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6287],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",471],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "7172",
+      "sha256": "dbcfc60a008d94a51ba4334264f0b4ed8b5b7219e7c9664d3f85c5bd2d2abe75",
+      "reusedFrom": {
+        "career": "DISCIPLE_OF_KHAINE",
+        "setId": "7172",
+        "image": "/armor-set-previews/disciple-of-khaine/7172.png"
+      }
+    }
+  ]
+}
