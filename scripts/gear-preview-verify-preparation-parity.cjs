@@ -3,7 +3,17 @@ const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
 const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4236';
 const cases = [
-  { id: 2237440, body: 'emm', models: [2549, 2550] },
+  {
+    id: 2237440,
+    body: 'emm',
+    models: [2549, 2550],
+    unplacedArmoryTrophy: {
+      slot: 'TROPHY1',
+      itemId: '88922',
+      trophyLocation: 0,
+      trophyLocationIndex: 0,
+    },
+  },
   { id: 645193, body: 'emm', models: [9704, 9706], mountedTrophies: true },
 ];
 const surfaces = ['armory', 'gear-preview'];
@@ -138,21 +148,39 @@ withGearPreviewBrowser(async (browser) => {
       for (const surface of surfaces) {
         prepared.push(await preparedAppearance(page, surface, testCase));
       }
-      assert.equal(prepared[0].identity.body, testCase.body);
-      // Armory currently keeps unplaced profile trophies in its input. The
-      // strict check exposes that gap until both routes normalize it together.
-      if (!process.argv.includes('--strict-trophies')) {
-        for (const item of prepared) {
-          item.trophies = item.trophies.filter(
-            ({ trophyLocation }) => trophyLocation !== 0,
-          );
-        }
+      const [armory, gearPreview] = prepared;
+      assert.equal(armory.identity.body, testCase.body);
+      const unplaced = testCase.unplacedArmoryTrophy;
+      if (unplaced && !process.argv.includes('--strict-trophies')) {
+        const isUnplacedSlot = ({ slot }) => slot === unplaced.slot;
+        assert.deepEqual(
+          armory.trophies.filter(isUnplacedSlot),
+          [unplaced],
+          'Expected the documented Armory-only unplaced trophy record',
+        );
+        assert.deepEqual(
+          gearPreview.trophies.filter(isUnplacedSlot),
+          [],
+          'Gear Preview must exclude the unplaced trophy',
+        );
+        console.log(
+          `Known raw snapshot difference for ${testCase.id}: Armory retains ${unplaced.slot} at location 0`,
+        );
+        assert.deepEqual(
+          gearPreview,
+          {
+            ...armory,
+            trophies: armory.trophies.filter((entry) => !isUnplacedSlot(entry)),
+          },
+          `Renderable preparation differs for profile ${testCase.id}`,
+        );
+      } else {
+        assert.deepEqual(
+          gearPreview,
+          armory,
+          `Equivalent profile ${testCase.id} prepared differently in Gear Preview and Armory`,
+        );
       }
-      assert.deepEqual(
-        prepared[1],
-        prepared[0],
-        `Equivalent profile ${testCase.id} prepared differently in Gear Preview and Armory`,
-      );
       console.log(`Prepared character parity passed for ${testCase.id}`);
     }
     assert.deepEqual(errors, []);
