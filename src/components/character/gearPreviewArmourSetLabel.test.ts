@@ -21,6 +21,27 @@ describe('armour set display names across all careers', () => {
     expect(armourSetDisplayLabel(['Braggart'])).toBe('Braggart');
   });
 
+  it('keeps every DEV-03 armor family visible across the 24-career index', () => {
+    const requiredFamilies = [
+      'Ruin',
+      'Annihilator',
+      'Conqueror',
+      'Vanquisher',
+      'Invader',
+      'Warlord',
+      'Sovereign',
+    ];
+
+    for (const [careerName, career] of Object.entries(armourIndex.careers)) {
+      const labels = new Set(
+        career.sets.map((set) => armourSetDisplayLabel([set.name])),
+      );
+      expect([...labels], careerName).toEqual(
+        expect.arrayContaining(requiredFamilies),
+      );
+    }
+  });
+
   it.each([
     ["Annihilator High Mage's Robes", 'Annihilator'],
     ["Warlord's Guardian Kit", 'Warlord'],
@@ -30,6 +51,13 @@ describe('armour set display names across all careers', () => {
     ["Decimator Guardian's Kit", 'Decimator'],
     ['Set of the Savior', 'Savior'],
     ["King's Ransom War Kit", 'Sovereign'],
+    ["Annihilator Guardian's Kit", 'Annihilator'],
+    ["Guardian's Kit of Ruin", 'Ruin'],
+    ["Conqueror's Guardian Kit", 'Conqueror'],
+    ['Vanquisher Guardian Kit', 'Vanquisher'],
+    ["Invader's Guardian Kit", 'Invader'],
+    ["Warlord's Guardian Kit", 'Warlord'],
+    ["King's Ransom Guardian's Kit", 'Sovereign'],
     ['War Kit of the Beastlord', 'Beastlord'],
     ['Devastator Battle Kit', 'Devastator'],
   ])('normalizes the API alias %s to %s', (sourceName, expected) => {
