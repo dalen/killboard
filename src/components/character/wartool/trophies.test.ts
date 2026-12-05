@@ -95,6 +95,7 @@ describe('native trophy files and attachment points', () => {
 
     const mesh = new SkinnedMesh();
     mesh.name = 'belt_0';
+    rig.add(mesh);
     const sockets = new TrophySockets();
     const model = new Object3D();
     const removeModel = sockets.attachModel(
@@ -123,7 +124,12 @@ describe('native trophy files and attachment points', () => {
     mesh.visible = true;
     sockets.updateModels();
     expect(model.parent).toBe(attached);
+
+    // On a cold saved look, the armor can register before the base rig.
+    // A later armor swap must not leave its cloned socket in the base registry.
+    const removeBase = sockets.bind(rig, rig);
     remove();
+    expect(sockets.visibleSocket('socket_0_4')).toBeUndefined();
     expect(model.parent).toBeNull();
     expect(animatedBone.children).toEqual([]);
 
@@ -132,5 +138,6 @@ describe('native trophy files and attachment points', () => {
     removeModel();
     expect(model.parent).toBeNull();
     restore();
+    removeBase();
   });
 });
