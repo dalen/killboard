@@ -26,7 +26,7 @@ The milestone is complete when each viewer calls the same authority for the shar
 
 ## Incremental order
 
-1. Establish parity tests against the actual adapter output and record known divergences. Compare normalized identity, active FigureParts, worn geometry, dyes and attached equipment using matched profile fixtures.
+1. Establish parity tests against the actual adapter output and record known divergences. Compare normalized identity, active FigureParts, worn geometry, dyes and attached equipment using matched profile fixtures. As each shared resolver is extracted, add deterministic fixtures to CI and keep the two-route browser check for release verification.
 2. Share source-bundle normalization and dependency completeness. Preserve request timing where possible. Use cold and warm captures and verify actual painted skin, base tint, and missing optional asset behavior.
 3. Move profile identity, source-backed trait and palette resolution behind the shared boundary. Keep explicit Gear Preview overrides separate from normalized source identity. Verify all body rigs and supported career and sex combinations.
 4. Consolidate effective equipment slot projection, alternate models, visibility and per-channel dyes. Verify gear selection, import, clear, restore, share and refresh with existing saved look formats.
