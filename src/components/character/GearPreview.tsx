@@ -2794,12 +2794,20 @@ export const GearPreview = ({ id }: { id: number }) => {
     basePlayerNpc?.skeleton === lookSkeleton
       ? String(basePlayerModelId)
       : matchingNpcEntry?.[0];
+  // A compatible imported profile keeps its source model's weapon scale even
+  // when Gear Preview renders it on the generic player rig.
+  const weaponScaleModelId =
+    importedModelMatchesIdentity && importedModelSkeleton === lookSkeleton
+      ? importedProfile?.modelId
+      : availableNpcId;
   const heldWeaponScale =
-    availableNpcId == null
-      ? (weaponScaleIndex?.default ?? 1)
-      : (weaponScaleIndex?.weaponScaleByCreatureModel[availableNpcId] ??
-        weaponScaleIndex?.default ??
-        1);
+    (weaponScaleModelId == null
+      ? undefined
+      : weaponScaleIndex?.weaponScaleByCreatureModel[
+          String(weaponScaleModelId)
+        ]) ??
+    weaponScaleIndex?.default ??
+    1;
   const animationSetId = cmmPlayerBase
     ? 11
     : availableNpcId
