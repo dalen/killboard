@@ -152,6 +152,7 @@ describe('shared character preparation', () => {
           skeletonStowed: 8,
         },
       },
+      false,
     );
 
     expect(items).toEqual([
@@ -160,12 +161,14 @@ describe('shared character preparation', () => {
         bone: 'Attach_Mainhand',
         stowBone: 'Stow_BackL',
         slot: 0,
+        initiallyStowed: false,
       },
       {
         model: 'BOW.NIF',
         bone: 'Attach_Mainhand',
         stowBone: 'Stow_BackR',
         slot: 2,
+        initiallyStowed: true,
       },
     ]);
   });

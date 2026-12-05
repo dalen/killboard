@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Career, Gender, Race } from '@/__generated__/graphql';
+import { Career, EquipSlot, Gender, Race } from '@/__generated__/graphql';
 import { prepareArmoryCharacterRender } from './armoryCharacterRenderPreparation';
 import type { ArmoryRenderSources } from './armoryCharacterRenderPreparation';
 import type { GetCharacterArmoryQuery } from '@/__generated__/graphql';
@@ -143,6 +143,65 @@ const character = {
 } as unknown as NonNullable<GetCharacterArmoryQuery['character']>;
 
 describe('Armory profile preparation from the existing API record', () => {
+  it('sets initial weapon placement from the same stance as the idle motion', () => {
+    const sword = {
+      equipSlot: EquipSlot.MainHand,
+      item: { id: '1', modelId: 110 },
+    };
+    const ranged = {
+      equipSlot: EquipSlot.RangedWeapon,
+      item: { id: '2', modelId: 220 },
+    };
+    const weaponSources: ArmoryRenderSources = {
+      ...sources,
+      heldModels: {
+        '110': {
+          nifName: 'sword',
+          animMatrixId: 1,
+          shield: false,
+          skeletonHeld: 1,
+          skeletonStowed: 7,
+        },
+        '220': {
+          nifName: 'rifle',
+          animMatrixId: 14,
+          shield: false,
+          skeletonHeld: 1,
+          skeletonStowed: 8,
+        },
+      },
+      animMatrix: new Map([
+        [1, [2]],
+        [14, [7]],
+      ]),
+      animationSet: {
+        ...sources.animationSet!,
+        lists: {
+          hw: { COR_READY: 'melee_idle' },
+          ri: { COR_READY: 'rifle_idle' },
+        },
+      },
+    };
+    const prepare = (items: unknown) =>
+      prepareArmoryCharacterRender(
+        { ...character, items: items as typeof character.items },
+        weaponSources,
+      )?.renderer;
+
+    const melee = prepare([sword, ranged]);
+    expect(melee?.motion).toBe('melee_idle');
+    expect(melee?.heldItems).toMatchObject([
+      { model: 'sword', bone: 'Attach_Mainhand', initiallyStowed: false },
+      { model: 'rifle', stowBone: 'Stow_BackR', initiallyStowed: true },
+    ]);
+
+    const rifleOnly = prepare([ranged]);
+    expect(rifleOnly?.motion).toBe('rifle_idle');
+    expect(rifleOnly?.heldItems).toMatchObject([
+      { model: 'rifle', bone: 'Attach_Mainhand', initiallyStowed: false },
+    ]);
+  });
+
   it('uses recorded identity, ordered traits, palettes, visibility and shared renderer preparation', () => {
     const result = prepareArmoryCharacterRender(character, sources);
 
