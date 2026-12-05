@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:03.488Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "CHOSEN",
+  "character": {
+    "id": "1986816",
+    "gender": "MALE",
+    "career": "CHOSEN",
+    "race": "CHAOS"
+  },
+  "discoveredSetIds": [
+    "3016",
+    "3112",
+    "3178",
+    "3242",
+    "3270",
+    "3312",
+    "3340",
+    "3928",
+    "4016",
+    "4040",
+    "4064",
+    "4088",
+    "4115",
+    "4139",
+    "4163",
+    "4187",
+    "4304",
+    "4352",
+    "4376",
+    "4400",
+    "4424",
+    "4448",
+    "4472",
+    "4496",
+    "4912",
+    "4940",
+    "6012",
+    "6036",
+    "6060",
+    "6076",
+    "7049",
+    "7113",
+    "7136",
+    "7162",
+    "7186"
+  ],
+  "sets": [
+    {
+      "id": "3016",
+      "name": "Dominator's Accursed Defender Kit",
+      "level": 50,
+      "image": "/armor-set-previews/chosen/3016.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 349223,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 241,
+        "y": 258,
+        "width": 522,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "1800",
+          "name": "Dominator Deathgirdle",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1836",
+          "name": "Dominator Carapace",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1776",
+          "name": "Dominator Darkboots",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1788",
+          "name": "Dominator Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1824",
+          "name": "Dominator Skullcase",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1812",
+          "name": "Dominator Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "e34c1e132c030116483e324a3082647bbdd3296225b00372dffe7dcb293fb23b"
+    },
+    {
+      "id": "3112",
+      "name": "Accursed Defender Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/chosen/3112.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 342958,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 244,
+        "y": 224,
+        "width": 529,
+        "height": 881
+      },
+      "normalizedScale": 0.7073779795686719,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "1997",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1913",
+          "name": "Beastlord Carapace",
+          "slot": "BODY",
+          "modelId": 9723
+        },
+        {
+          "id": "1937",
+          "name": "Beastlord Skullcase",
+          "slot": "HELM",
+          "modelId": 2786
+        },
+        {
+          "id": "2033",
+          "name": "Beastlord Chaos Seal",
+          "slot": "JEWELLERY1",
+          "modelId": 786
+        },
+        {
+          "id": "2057",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1961",
+          "name": "Beastlord Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",9723],[\"HELM\",2786],[\"JEWELLERY1\",786],[\"POCKET2\",3859],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "8f94918056006c97a9972faae96f4249baf8b457ceff79da7214e673b38795a1"
+    },
+    {
+      "id": "3178",
+      "name": "Hunter's Accursed Defender Kit",
+      "level": 10,
+      "image": "/armor-set-previews/chosen/3178.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 225644,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 245,
+        "y": 243,
+        "width": 490,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "2632",
+          "name": "Hunter's Carapace",
+          "slot": "BODY",
+          "modelId": 6039
+        },
+        {
+          "id": "2656",
+          "name": "Hunter's Darkboots",
+          "slot": "BOOTS",
+          "modelId": 6909
+        },
+        {
+          "id": "7513",
+          "name": "Hunter's Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 6910
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6039],[\"BOOTS\",6909],[\"GLOVES\",6910]]}",
+      "status": "ready",
+      "sha256": "acc867df8dc4c0d62fc1a5b2f9b48b104a4efa9d82516c8cdb92968661a6ec67"
+    },
+    {
+      "id": "3242",
+      "name": "Redeye Accursed Defender Kit",
+      "level": 50,
+      "image": "/armor-set-previews/chosen/3242.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 365409,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 228,
+        "y": 214,
+        "width": 542,
+        "height": 885
+      },
+      "normalizedScale": 0.7041807909604519,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "2017277",
+          "name": "Redeye Changehide",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017665",
+          "name": "Redeye Deathgirdle",
+          "slot": "BELT",
+          "modelId": 6011
+        },
+        {
+          "id": "2017272",
+          "name": "Redeye Carapace",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017275",
+          "name": "Redeye Darkboots",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017274",
+          "name": "Redeye Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017276",
+          "name": "Redeye Skullcase",
+          "slot": "HELM",
+          "modelId": 5853
+        },
+        {
+          "id": "2017273",
+          "name": "Redeye Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 5850
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",6011],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",5853],[\"SHOULDER\",5850]]}",
+      "status": "ready",
+      "sha256": "c069876ad234178644908b3dddb90b2b35d6709ae1e6bb1fc9e57997d190ad87"
+    },
+    {
+      "id": "3270",
+      "name": "Protector's Accursed Defender Kit",
+      "level": 10,
+      "image": "/armor-set-previews/chosen/3270.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 225613,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 248,
+        "y": 236,
+        "width": 475,
+        "height": 862
+      },
+      "normalizedScale": 0.7229698375870068,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "182017",
+          "name": "Protector's Carapace",
+          "slot": "BODY",
+          "modelId": 6039
+        },
+        {
+          "id": "182041",
+          "name": "Protector's Darkboots",
+          "slot": "BOOTS",
+          "modelId": 6909
+        },
+        {
+          "id": "182065",
+          "name": "Protector's Skullcase",
+          "slot": "HELM",
+          "modelId": 2520
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6039],[\"BOOTS\",6909],[\"HELM\",2520]]}",
+      "status": "ready",
+      "sha256": "1b8c39974c0679d29f7de2223e1ef8857edc9e575d0c01346f275d423a6a162d"
+    },
+    {
+      "id": "3312",
+      "name": "Accursed Defender Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/chosen/3312.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 342859,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 231,
+        "y": 249,
+        "width": 538,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "5335",
+          "name": "Vale-Walker Deathgirdle",
+          "slot": "BELT",
+          "modelId": 6014
+        },
+        {
+          "id": "5215",
+          "name": "Vale-Walker Carapace",
+          "slot": "BODY",
+          "modelId": 6015
+        },
+        {
+          "id": "5263",
+          "name": "Vale-Walker Darkboots",
+          "slot": "BOOTS",
+          "modelId": 6975
+        },
+        {
+          "id": "5239",
+          "name": "Vale-Walker Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 6976
+        },
+        {
+          "id": "5287",
+          "name": "Vale-Walker Skullcase",
+          "slot": "HELM",
+          "modelId": 6009
+        },
+        {
+          "id": "5359",
+          "name": "Vale-Walker Change Gem",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5311",
+          "name": "Vale-Walker Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 6005
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6014],[\"BODY\",6015],[\"BOOTS\",6975],[\"GLOVES\",6976],[\"HELM\",6009],[\"JEWELLERY1\",5139],[\"SHOULDER\",6005]]}",
+      "status": "ready",
+      "sha256": "7bf56f937afae3ce7f8254236f4575bd802928d4c7ed7e1031d7680e3680244d"
+    },
+    {
+      "id": "3340",
+      "name": "Holdfast Accursed Defender Kit",
+      "level": 30,
+      "image": "/armor-set-previews/chosen/3340.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 325925,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 237,
+        "y": 254,
+        "width": 531,
+        "height": 845
+      },
+      "normalizedScale": 0.7375147928994082,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "182641",
+          "name": "Holdfast Deathgirdle",
+          "slot": "BELT",
+          "modelId": 6019
+        },
+        {
+          "id": "182565",
+          "name": "Holdfast Carapace",
+          "slot": "BODY",
+          "modelId": 6020
+        },
+        {
+          "id": "182613",
+          "name": "Holdfast Darkboots",
+          "slot": "BOOTS",
+          "modelId": 6978
+        },
+        {
+          "id": "182589",
+          "name": "Holdfast Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 6979
+        },
+        {
+          "id": "182517",
+          "name": "Holdfast Skullcase",
+          "slot": "HELM",
+          "modelId": 6025
+        },
+        {
+          "id": "182541",
+          "name": "Holdfast Shoulderguard",
+          "slot": "SHOULDER",
+          "modelId": 6021
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6019],[\"BODY\",6020],[\"BOOTS\",6978],[\"GLOVES\",6979],[\"HELM\",6025],[\"SHOULDER\",6021]]}",
+      "status": "ready",
+      "sha256": "16d1363e24a63eba8fdaf808d69425a5c96631cf8bd6b91d0cdc30124acb4999"
+    },
+    {
+      "id": "3928",
+      "name": "City-Watch Accursed Defender Kit",
+      "level": 20,
+      "image": "/armor-set-previews/chosen/3928.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 289490,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 245,
+        "y": 256,
+        "width": 505,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "5433",
+          "name": "City-Watch Carapace",
+          "slot": "BODY",
+          "modelId": 6031
+        },
+        {
+          "id": "5481",
+          "name": "City-Watch Darkboots",
+          "slot": "BOOTS",
+          "modelId": 6903
+        },
+        {
+          "id": "5457",
+          "name": "City-Watch Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 6904
+        },
+        {
+          "id": "5385",
+          "name": "City-Watch Skullcase",
+          "slot": "HELM",
+          "modelId": 6034
+        },
+        {
+          "id": "5409",
+          "name": "City-Watch Shoulderguard",
+          "slot": "SHOULDER",
+          "modelId": 6032
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6031],[\"BOOTS\",6903],[\"GLOVES\",6904],[\"HELM\",6034],[\"SHOULDER\",6032]]}",
+      "status": "ready",
+      "sha256": "3bdfbaac21d5c3da115c10fa594ff8ff0a38af62692b14a3e58b02dd5abc0ce6"
+    },
+    {
+      "id": "4016",
+      "name": "Decimator Accursed Defender Kit",
+      "level": 10,
+      "image": "/armor-set-previews/chosen/4016.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 249428,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 244,
+        "y": 239,
+        "width": 482,
+        "height": 860
+      },
+      "normalizedScale": 0.7246511627906976,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "430132",
+          "name": "Decimator Deathgirdle",
+          "slot": "BELT",
+          "modelId": 2763
+        },
+        {
+          "id": "430028",
+          "name": "Decimator Carapace",
+          "slot": "BODY",
+          "modelId": 2764
+        },
+        {
+          "id": "430040",
+          "name": "Decimator Darkboots",
+          "slot": "BOOTS",
+          "modelId": 2765
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2763],[\"BODY\",2764],[\"BOOTS\",2765]]}",
+      "status": "ready",
+      "sha256": "cf319412cbd84c143e7ff3fbe8f1553540c9b3bb09121b207851600b6a77c961"
+    },
+    {
+      "id": "4040",
+      "name": "Obliterator Accursed Defender Kit",
+      "level": 20,
+      "image": "/armor-set-previews/chosen/4040.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 273403,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 245,
+        "y": 253,
+        "width": 505,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "430088",
+          "name": "Obliterator Carapace",
+          "slot": "BODY",
+          "modelId": 2770
+        },
+        {
+          "id": "430112",
+          "name": "Obliterator Darkboots",
+          "slot": "BOOTS",
+          "modelId": 2771
+        },
+        {
+          "id": "430100",
+          "name": "Obliterator Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 2772
+        },
+        {
+          "id": "430160",
+          "name": "Obliterator Skullcase",
+          "slot": "HELM",
+          "modelId": 2774
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2770],[\"BOOTS\",2771],[\"GLOVES\",2772],[\"HELM\",2774]]}",
+      "status": "ready",
+      "sha256": "ef98c8f176462a3ce02b7cd6b2f5c5ca8ea0e9f5afb5dc77ac26c2d25b4fdcb8"
+    },
+    {
+      "id": "4064",
+      "name": "Devastator Accursed Defender Kit",
+      "level": 30,
+      "image": "/armor-set-previews/chosen/4064.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 295264,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 237,
+        "y": 222,
+        "width": 499,
+        "height": 876
+      },
+      "normalizedScale": 0.7114155251141552,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "434448",
+          "name": "Devastator Carapace",
+          "slot": "BODY",
+          "modelId": 2776
+        },
+        {
+          "id": "434412",
+          "name": "Devastator Darkboots",
+          "slot": "BOOTS",
+          "modelId": 2777
+        },
+        {
+          "id": "434424",
+          "name": "Devastator Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 2778
+        },
+        {
+          "id": "435504",
+          "name": "Devastator Skullcase",
+          "slot": "HELM",
+          "modelId": 2780
+        },
+        {
+          "id": "434436",
+          "name": "Devastator Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 2779
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2776],[\"BOOTS\",2777],[\"GLOVES\",2778],[\"HELM\",2780],[\"SHOULDER\",2779]]}",
+      "status": "ready",
+      "sha256": "30ebe839d75bbaacffc993bd95a76661a5b04c2224e275cd57589a021c283e8e"
+    },
+    {
+      "id": "4088",
+      "name": "Annihilator Accursed Defender Kit",
+      "level": 40,
+      "image": "/armor-set-previews/chosen/4088.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 335868,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 237,
+        "y": 243,
+        "width": 525,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "437881",
+          "name": "Annihilator Deathgirdle",
+          "slot": "BELT",
+          "modelId": 2781
+        },
+        {
+          "id": "434208",
+          "name": "Annihilator Carapace",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434160",
+          "name": "Annihilator Darkboots",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434172",
+          "name": "Annihilator Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434184",
+          "name": "Annihilator Skullcase",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434196",
+          "name": "Annihilator Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2781],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "7df036c151f4ea132ad60dcf845a4cd0125bdc1e27de289c9c727ecf63f6db4b"
+    },
+    {
+      "id": "4115",
+      "name": "Accursed Defender Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/chosen/4115.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 231332,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 245,
+        "y": 243,
+        "width": 490,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "431028",
+          "name": "Carapace of Carnage",
+          "slot": "BODY",
+          "modelId": 6036
+        },
+        {
+          "id": "431040",
+          "name": "Darkboots of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6906
+        },
+        {
+          "id": "431132",
+          "name": "Gauntlets of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6907
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6036],[\"BOOTS\",6906],[\"GLOVES\",6907]]}",
+      "status": "ready",
+      "sha256": "c0e4e68dfcbb2f8b07b1d29547f085e4c68a3cfa89c048f7311eca7b89bbd425"
+    },
+    {
+      "id": "4139",
+      "name": "Accursed Defender’s Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/chosen/4139.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 283029,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 245,
+        "y": 243,
+        "width": 505,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "431088",
+          "name": "Carapace of Havoc",
+          "slot": "BODY",
+          "modelId": 2770
+        },
+        {
+          "id": "431100",
+          "name": "Darkboots of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2771
+        },
+        {
+          "id": "431112",
+          "name": "Gauntlets of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2772
+        },
+        {
+          "id": "431160",
+          "name": "Shoulderguard of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 5859
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2770],[\"BOOTS\",2771],[\"GLOVES\",2772],[\"SHOULDER\",5859]]}",
+      "status": "ready",
+      "sha256": "6d79202cff18240c160fbad259eaf86048ca734b4b863d22126e67b720243167"
+    },
+    {
+      "id": "4163",
+      "name": "Accursed Defender Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/chosen/4163.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 285072,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 245,
+        "y": 233,
+        "width": 495,
+        "height": 866
+      },
+      "normalizedScale": 0.7196304849884526,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "434544",
+          "name": "Carapace of Mayhem",
+          "slot": "BODY",
+          "modelId": 2776
+        },
+        {
+          "id": "434508",
+          "name": "Darkboots of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2777
+        },
+        {
+          "id": "434520",
+          "name": "Gauntlets of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2778
+        },
+        {
+          "id": "435552",
+          "name": "Skullcase of Mayhem",
+          "slot": "HELM",
+          "modelId": 5857
+        },
+        {
+          "id": "434532",
+          "name": "Shoulderguards of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5855
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2776],[\"BOOTS\",2777],[\"GLOVES\",2778],[\"HELM\",5857],[\"SHOULDER\",5855]]}",
+      "status": "ready",
+      "sha256": "14f7cb8105f73f153a38557db529c52e652adf9bb722e78e762d0143cf201d14"
+    },
+    {
+      "id": "4187",
+      "name": "Accursed Defender Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/chosen/4187.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 303005,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 250,
+        "y": 244,
+        "width": 501,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "437929",
+          "name": "Deathgirdle of Ruin",
+          "slot": "BELT",
+          "modelId": 2781
+        },
+        {
+          "id": "434904",
+          "name": "Carapace of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434856",
+          "name": "Darkboots of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434868",
+          "name": "Gauntlets of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434880",
+          "name": "Skullcase of Ruin",
+          "slot": "HELM",
+          "modelId": 8211
+        },
+        {
+          "id": "434892",
+          "name": "Shoulderguards of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8203
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2781],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8211],[\"SHOULDER\",8203]]}",
+      "status": "ready",
+      "sha256": "ffc9945cd1ac607fd3b630358550789eac0ad28f31f9e164f5dab1b74d656e89"
+    },
+    {
+      "id": "4304",
+      "name": "Keeper's Accursed Defender Kit",
+      "level": 20,
+      "image": "/armor-set-previews/chosen/4304.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 292532,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 245,
+        "y": 251,
+        "width": 524,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "433028",
+          "name": "Keeper's Carapace",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433040",
+          "name": "Keeper's Darkboots",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435528",
+          "name": "Keeper's Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432968",
+          "name": "Keeper's Skullcase",
+          "slot": "HELM",
+          "modelId": 8262
+        },
+        {
+          "id": "432992",
+          "name": "Keeper's Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",8262],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "797648a94282470becc603d83c8b84a47c21dd391482852dceb53039eec2c558"
+    },
+    {
+      "id": "4352",
+      "name": "Bloodlord Accursed Defender Kit",
+      "level": 55,
+      "image": "/armor-set-previews/chosen/4352.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 328157,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 255,
+        "y": 229,
+        "width": 493,
+        "height": 870
+      },
+      "normalizedScale": 0.7163218390804597,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "10680",
+          "name": "Bloodlord Changehide",
+          "slot": "BACK",
+          "modelId": 10133
+        },
+        {
+          "id": "10589",
+          "name": "Bloodlord Deathgirdle",
+          "slot": "BELT",
+          "modelId": 6003
+        },
+        {
+          "id": "10584",
+          "name": "Bloodlord Carapace",
+          "slot": "BODY",
+          "modelId": 6004
+        },
+        {
+          "id": "10586",
+          "name": "Bloodlord Darkboots",
+          "slot": "BOOTS",
+          "modelId": 6966
+        },
+        {
+          "id": "10585",
+          "name": "Bloodlord Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 6967
+        },
+        {
+          "id": "10587",
+          "name": "Bloodlord Skullcase",
+          "slot": "HELM",
+          "modelId": 5849
+        },
+        {
+          "id": "10588",
+          "name": "Bloodlord Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 5847
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10133],[\"BELT\",6003],[\"BODY\",6004],[\"BOOTS\",6966],[\"GLOVES\",6967],[\"HELM\",5849],[\"SHOULDER\",5847]]}",
+      "status": "ready",
+      "sha256": "fbe8649b319e1134963d611a1caab304fe9073e916172c449254cc8567af219f"
+    },
+    {
+      "id": "4376",
+      "name": "Sentinel's Accursed Defender Kit",
+      "level": 60,
+      "image": "/armor-set-previews/chosen/4376.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 342000,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 236,
+        "y": 241,
+        "width": 527,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "434748",
+          "name": "Sentinel Deathgirdle",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434784",
+          "name": "Sentinel Carapace",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434724",
+          "name": "Sentinel Darkboots",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434736",
+          "name": "Sentinel Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434772",
+          "name": "Sentinel Skullcase",
+          "slot": "HELM",
+          "modelId": 5854
+        },
+        {
+          "id": "499912",
+          "name": "Sentinel Chaos Seal",
+          "slot": "JEWELLERY3",
+          "modelId": 786
+        },
+        {
+          "id": "434760",
+          "name": "Sentinel Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",5854],[\"JEWELLERY3\",786],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "e2ca78265474661e6678afc9a973f3a28160683bdbe817aecdb0a00c80dc4fa3"
+    },
+    {
+      "id": "4400",
+      "name": "Darkpromise Accursed Defender Kit",
+      "level": 65,
+      "image": "/armor-set-previews/chosen/4400.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 249525,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 319,
+        "y": 289,
+        "width": 388,
+        "height": 806
+      },
+      "normalizedScale": 0.7732009925558312,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "421209",
+          "name": "Darkpromise Changehide",
+          "slot": "BACK",
+          "modelId": 11938
+        },
+        {
+          "id": "421197",
+          "name": "Darkpromise Deathgirdle",
+          "slot": "BELT",
+          "modelId": 2787
+        },
+        {
+          "id": "421137",
+          "name": "Darkpromise Carapace",
+          "slot": "BODY",
+          "modelId": 2788
+        },
+        {
+          "id": "421173",
+          "name": "Darkpromise Darkboots",
+          "slot": "BOOTS",
+          "modelId": 2789
+        },
+        {
+          "id": "421185",
+          "name": "Darkpromise Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 2790
+        },
+        {
+          "id": "421161",
+          "name": "Darkpromise Skullcase",
+          "slot": "HELM",
+          "modelId": 15307
+        },
+        {
+          "id": "421149",
+          "name": "Darkpromise Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 15306
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11938],[\"BELT\",2787],[\"BODY\",2788],[\"BOOTS\",2789],[\"GLOVES\",2790],[\"HELM\",15307],[\"SHOULDER\",15306]]}",
+      "status": "ready",
+      "sha256": "07b4688b8505539edc28178a9caf53545dc07bdde1f9d86c3c0fa242107a4ff9"
+    },
+    {
+      "id": "4424",
+      "name": "Conqueror's Accursed Defender Kit",
+      "level": 50,
+      "image": "/armor-set-previews/chosen/3016.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 349223,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 241,
+        "y": 258,
+        "width": 522,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "434316",
+          "name": "Conqueror Deathgirdle",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434352",
+          "name": "Conqueror Carapace",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434292",
+          "name": "Conqueror Darkboots",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434304",
+          "name": "Conqueror Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434340",
+          "name": "Conqueror Skullcase",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434328",
+          "name": "Conqueror Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3016",
+      "sha256": "e34c1e132c030116483e324a3082647bbdd3296225b00372dffe7dcb293fb23b",
+      "reusedFrom": {
+        "career": "CHOSEN",
+        "setId": "3016",
+        "image": "/armor-set-previews/chosen/3016.png"
+      }
+    },
+    {
+      "id": "4448",
+      "name": "Invader's Accursed Defender Kit",
+      "level": 55,
+      "image": "/armor-set-previews/chosen/4448.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 280694,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 259,
+        "y": 249,
+        "width": 464,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "435012",
+          "name": "Invader Deathgirdle",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "435048",
+          "name": "Invader Carapace",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434988",
+          "name": "Invader Darkboots",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "435000",
+          "name": "Invader Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "435036",
+          "name": "Invader Skullcase",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "437016",
+          "name": "Invader Change Gem",
+          "slot": "JEWELLERY4",
+          "modelId": 4539
+        },
+        {
+          "id": "435024",
+          "name": "Invader Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY4\",4539],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "d5322d2af576ad5869fe2550a4b4ac7948bd9bbf783bc7d1343bd8f7580e8d2c"
+    },
+    {
+      "id": "4472",
+      "name": "Warlord's Accursed Defender Kit",
+      "level": 70,
+      "image": "/armor-set-previews/chosen/4472.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 374276,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 242,
+        "y": 257,
+        "width": 505,
+        "height": 842
+      },
+      "normalizedScale": 0.7401425178147267,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "14101",
+          "name": "Warlord Changehide",
+          "slot": "BACK",
+          "modelId": 5682
+        },
+        {
+          "id": "435192",
+          "name": "Warlord Deathgirdle",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435216",
+          "name": "Warlord Carapace",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435144",
+          "name": "Warlord Darkboots",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435156",
+          "name": "Warlord Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435204",
+          "name": "Warlord Skullcase",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435168",
+          "name": "Warlord Chaos Seal",
+          "slot": "JEWELLERY4",
+          "modelId": 786
+        },
+        {
+          "id": "435180",
+          "name": "Warlord Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",5682],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",786],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "c73fdb3d7e76c944d901be1f0dd49a1b03c2cf267956caf45c30f31d321a2bed"
+    },
+    {
+      "id": "4496",
+      "name": "King's Ransom Accursed Defender Kit",
+      "level": 65,
+      "image": "/armor-set-previews/chosen/4496.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 352955,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 258,
+        "y": 223,
+        "width": 479,
+        "height": 876
+      },
+      "normalizedScale": 0.7114155251141552,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "435396",
+          "name": "Sovereign Changehide of the Dreadshield",
+          "slot": "BACK",
+          "modelId": 5682
+        },
+        {
+          "id": "435372",
+          "name": "Sovereign Deathgirdle of the Dreadshield",
+          "slot": "BELT",
+          "modelId": 5677
+        },
+        {
+          "id": "435408",
+          "name": "Sovereign Carapace of the Dreadshield",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435324",
+          "name": "Sovereign Darkboots of the Dreadshield",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435336",
+          "name": "Sovereign Gauntlets of the Dreadshield",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435384",
+          "name": "Sovereign Skullcase of the Dreadshield",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435348",
+          "name": "Sovereign Change Gem of the Dreadshield",
+          "slot": "JEWELLERY4",
+          "modelId": 4539
+        },
+        {
+          "id": "435360",
+          "name": "Sovereign Shoulderguards of the Dreadshield",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",5682],[\"BELT\",5677],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",4539],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "7c60c5831cac76f627ca8cb87d0c660efff17e0b42d224a13e48e2f32d44a474"
+    },
+    {
+      "id": "4912",
+      "name": "Tracker's Accursed Defender Kit",
+      "level": 20,
+      "image": "/armor-set-previews/chosen/4912.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 288705,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 245,
+        "y": 244,
+        "width": 505,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "432040",
+          "name": "Tracker's Carapace",
+          "slot": "BODY",
+          "modelId": 2770
+        },
+        {
+          "id": "432052",
+          "name": "Tracker's Darkboots",
+          "slot": "BOOTS",
+          "modelId": 2771
+        },
+        {
+          "id": "432064",
+          "name": "Tracker's Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 2772
+        },
+        {
+          "id": "432088",
+          "name": "Tracker's Shoulderguard",
+          "slot": "SHOULDER",
+          "modelId": 6346
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2770],[\"BOOTS\",2771],[\"GLOVES\",2772],[\"SHOULDER\",6346]]}",
+      "status": "ready",
+      "sha256": "c1d0e90fd2f74eeb3a20e8e2117d13da5f540a27d16ac78eefcc62b6cf24b8c8"
+    },
+    {
+      "id": "4940",
+      "name": "Stalker's Accursed Defender Kit",
+      "level": 30,
+      "image": "/armor-set-previews/chosen/4940.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 271680,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 257,
+        "y": 249,
+        "width": 473,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "434640",
+          "name": "Stalker's Carapace",
+          "slot": "BODY",
+          "modelId": 2776
+        },
+        {
+          "id": "434604",
+          "name": "Stalker's Darkboots",
+          "slot": "BOOTS",
+          "modelId": 2777
+        },
+        {
+          "id": "434616",
+          "name": "Stalker's Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 2778
+        },
+        {
+          "id": "435576",
+          "name": "Stalker's Skullcase",
+          "slot": "HELM",
+          "modelId": 5858
+        },
+        {
+          "id": "434628",
+          "name": "Stalker's Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 5856
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2776],[\"BOOTS\",2777],[\"GLOVES\",2778],[\"HELM\",5858],[\"SHOULDER\",5856]]}",
+      "status": "ready",
+      "sha256": "a9c5f5bff06cad657b4316f77ec8f9a9c7947c358a3bb3069d5a6052b5ec5ff0"
+    },
+    {
+      "id": "6012",
+      "name": "Braggart's Accursed Defender Kit",
+      "level": 10,
+      "image": "/armor-set-previews/chosen/4016.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 249428,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 244,
+        "y": 239,
+        "width": 482,
+        "height": 860
+      },
+      "normalizedScale": 0.7246511627906976,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "13000263",
+          "name": "Deathgirdle of the Braggart",
+          "slot": "BELT",
+          "modelId": 2763
+        },
+        {
+          "id": "13000012",
+          "name": "Carapace of the Braggart",
+          "slot": "BODY",
+          "modelId": 2764
+        },
+        {
+          "id": "13000036",
+          "name": "Darkboots of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2765
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2763],[\"BODY\",2764],[\"BOOTS\",2765]]}",
+      "status": "ready",
+      "reusedFromSetId": "4016",
+      "sha256": "cf319412cbd84c143e7ff3fbe8f1553540c9b3bb09121b207851600b6a77c961",
+      "reusedFrom": {
+        "career": "CHOSEN",
+        "setId": "4016",
+        "image": "/armor-set-previews/chosen/4016.png"
+      }
+    },
+    {
+      "id": "6036",
+      "name": "Challenger's Accursed Defender Kit",
+      "level": 20,
+      "image": "/armor-set-previews/chosen/6036.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 294506,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 245,
+        "y": 243,
+        "width": 524,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "13000060",
+          "name": "Carapace of the Challenger",
+          "slot": "BODY",
+          "modelId": 2770
+        },
+        {
+          "id": "13000108",
+          "name": "Darkboots of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2771
+        },
+        {
+          "id": "13000084",
+          "name": "Gauntlets of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2772
+        },
+        {
+          "id": "13000287",
+          "name": "Shoulderguard of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2773
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2770],[\"BOOTS\",2771],[\"GLOVES\",2772],[\"SHOULDER\",2773]]}",
+      "status": "ready",
+      "sha256": "31fd68753349c8d627c45514a17d11a000358867e971ce6f9d6cad477ea21aa0"
+    },
+    {
+      "id": "6060",
+      "name": "Duelist's Accursed Defender Kit",
+      "level": 30,
+      "image": "/armor-set-previews/chosen/4064.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 295264,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 237,
+        "y": 222,
+        "width": 499,
+        "height": 876
+      },
+      "normalizedScale": 0.7114155251141552,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "13000132",
+          "name": "Carapace of the Duelist",
+          "slot": "BODY",
+          "modelId": 2776
+        },
+        {
+          "id": "13000180",
+          "name": "Darkboots of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2777
+        },
+        {
+          "id": "13000156",
+          "name": "Gauntlets of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2778
+        },
+        {
+          "id": "13000204",
+          "name": "Skullcase of the Duelist",
+          "slot": "HELM",
+          "modelId": 2780
+        },
+        {
+          "id": "13000228",
+          "name": "Shoulderguards of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2779
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2776],[\"BOOTS\",2777],[\"GLOVES\",2778],[\"HELM\",2780],[\"SHOULDER\",2779]]}",
+      "status": "ready",
+      "reusedFromSetId": "4064",
+      "sha256": "30ebe839d75bbaacffc993bd95a76661a5b04c2224e275cd57589a021c283e8e",
+      "reusedFrom": {
+        "career": "CHOSEN",
+        "setId": "4064",
+        "image": "/armor-set-previews/chosen/4064.png"
+      }
+    },
+    {
+      "id": "6076",
+      "name": "Mercenary Accursed Defender Kit",
+      "level": 40,
+      "image": "/armor-set-previews/chosen/4088.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 335868,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 237,
+        "y": 243,
+        "width": 525,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "437905",
+          "name": "Deathgirdle of the Mercenary",
+          "slot": "BELT",
+          "modelId": 2781
+        },
+        {
+          "id": "129837833",
+          "name": "Carapace of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837836",
+          "name": "Darkboots of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837835",
+          "name": "Gauntlets of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837832",
+          "name": "Skullcase of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837834",
+          "name": "Shoulderguards of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2781],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4088",
+      "sha256": "7df036c151f4ea132ad60dcf845a4cd0125bdc1e27de289c9c727ecf63f6db4b",
+      "reusedFrom": {
+        "career": "CHOSEN",
+        "setId": "4088",
+        "image": "/armor-set-previews/chosen/4088.png"
+      }
+    },
+    {
+      "id": "7049",
+      "name": "Onslaught Accursed Defender Kit",
+      "level": 60,
+      "image": "/armor-set-previews/chosen/7049.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 335688,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 223,
+        "y": 195,
+        "width": 552,
+        "height": 906
+      },
+      "normalizedScale": 0.687858719646799,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "2017160",
+          "name": "Onslaught Changehide",
+          "slot": "BACK",
+          "modelId": 10992
+        },
+        {
+          "id": "2017136",
+          "name": "Onslaught Deathgirdle",
+          "slot": "BELT",
+          "modelId": 6014
+        },
+        {
+          "id": "2017062",
+          "name": "Onslaught Carapace",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017064",
+          "name": "Onslaught Darkboots",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017063",
+          "name": "Onslaught Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017060",
+          "name": "Onslaught Skullcase",
+          "slot": "HELM",
+          "modelId": 8267
+        },
+        {
+          "id": "2017061",
+          "name": "Onslaught Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 8256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10992],[\"BELT\",6014],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8267],[\"SHOULDER\",8256]]}",
+      "status": "ready",
+      "sha256": "1cb618a12105c43f851bbefd983fc8c6246a2c7cbbc38a31f4c637ad1715892c"
+    },
+    {
+      "id": "7113",
+      "name": "Vanquisher Accursed Defender Kit",
+      "level": 60,
+      "image": "/armor-set-previews/chosen/7113.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 303246,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 248,
+        "y": 187,
+        "width": 506,
+        "height": 912
+      },
+      "normalizedScale": 0.6833333333333332,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "3353",
+          "name": "Vanquisher Changehide",
+          "slot": "BACK",
+          "modelId": 10992
+        },
+        {
+          "id": "3324",
+          "name": "Vanquisher Deathgirdle",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3204",
+          "name": "Vanquisher Carapace",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3252",
+          "name": "Vanquisher Darkboots",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3228",
+          "name": "Vanquisher Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3276",
+          "name": "Vanquisher Skullcase",
+          "slot": "HELM",
+          "modelId": 5848
+        },
+        {
+          "id": "3300",
+          "name": "Vanquisher Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 5846
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10992],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",5848],[\"SHOULDER\",5846]]}",
+      "status": "ready",
+      "sha256": "eff21afea043875131745687bb60cbb23297da412edd55547ec820191173b9a6"
+    },
+    {
+      "id": "7136",
+      "name": "Oppressor Accursed Defender Kit",
+      "level": 60,
+      "image": "/armor-set-previews/chosen/7113.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 303246,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 248,
+        "y": 187,
+        "width": 506,
+        "height": 912
+      },
+      "normalizedScale": 0.6833333333333332,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "3377",
+          "name": "Oppressor Changehide",
+          "slot": "BACK",
+          "modelId": 10992
+        },
+        {
+          "id": "3180",
+          "name": "Oppressor Deathgirdle",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3060",
+          "name": "Oppressor Carapace",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3108",
+          "name": "Oppressor Darkboots",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3084",
+          "name": "Oppressor Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3132",
+          "name": "Oppressor Skullcase",
+          "slot": "HELM",
+          "modelId": 5848
+        },
+        {
+          "id": "3156",
+          "name": "Oppressor Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 5846
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10992],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",5848],[\"SHOULDER\",5846]]}",
+      "status": "ready",
+      "reusedFromSetId": "7113",
+      "sha256": "eff21afea043875131745687bb60cbb23297da412edd55547ec820191173b9a6",
+      "reusedFrom": {
+        "career": "CHOSEN",
+        "setId": "7113",
+        "image": "/armor-set-previews/chosen/7113.png"
+      }
+    },
+    {
+      "id": "7162",
+      "name": "Triumphant Accursed Defender Kit",
+      "level": 65,
+      "image": "/armor-set-previews/chosen/7162.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 294083,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 253,
+        "y": 230,
+        "width": 475,
+        "height": 869
+      },
+      "normalizedScale": 0.7171461449942462,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "4689",
+          "name": "Triumphant Changehide",
+          "slot": "BACK",
+          "modelId": 10133
+        },
+        {
+          "id": "4690",
+          "name": "Triumphant Deathgirdle",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4684",
+          "name": "Triumphant Carapace",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4686",
+          "name": "Triumphant Darkboots",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4685",
+          "name": "Triumphant Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4687",
+          "name": "Triumphant Skullcase",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5123",
+          "name": "Triumphant Change Gem",
+          "slot": "JEWELLERY3",
+          "modelId": 786
+        },
+        {
+          "id": "4688",
+          "name": "Triumphant Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10133],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",786],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "1611bcc3e93cdcfcceecf101a127e272a29e636314d496066f921d1006e97220"
+    },
+    {
+      "id": "7186",
+      "name": "Victorious Accursed Defender Kit",
+      "level": 65,
+      "image": "/armor-set-previews/chosen/7162.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 294083,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 253,
+        "y": 230,
+        "width": 475,
+        "height": 869
+      },
+      "normalizedScale": 0.7171461449942462,
+      "career": "CHOSEN",
+      "race": "CHAOS",
+      "characterId": "1986816",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "4857",
+          "name": "Victorious Changehide",
+          "slot": "BACK",
+          "modelId": 10133
+        },
+        {
+          "id": "4858",
+          "name": "Victorious Deathgirdle",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4852",
+          "name": "Victorious Carapace",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4854",
+          "name": "Victorious Darkboots",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4853",
+          "name": "Victorious Gauntlets",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4855",
+          "name": "Victorious Skullcase",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5147",
+          "name": "Victorious Change Gem",
+          "slot": "JEWELLERY3",
+          "modelId": 786
+        },
+        {
+          "id": "4856",
+          "name": "Victorious Shoulderguards",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOSEN\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10133],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",786],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7162",
+      "sha256": "1611bcc3e93cdcfcceecf101a127e272a29e636314d496066f921d1006e97220",
+      "reusedFrom": {
+        "career": "CHOSEN",
+        "setId": "7162",
+        "image": "/armor-set-previews/chosen/7162.png"
+      }
+    }
+  ]
+}

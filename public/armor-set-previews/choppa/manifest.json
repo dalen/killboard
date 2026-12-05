@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:04.236Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "CHOPPA",
+  "character": {
+    "id": "2703360",
+    "gender": "MALE",
+    "career": "CHOPPA",
+    "race": "ORC"
+  },
+  "discoveredSetIds": [
+    "3013",
+    "3105",
+    "3175",
+    "3235",
+    "3267",
+    "3305",
+    "3337",
+    "3925",
+    "4013",
+    "4037",
+    "4061",
+    "4085",
+    "4112",
+    "4136",
+    "4160",
+    "4184",
+    "4301",
+    "4349",
+    "4373",
+    "4397",
+    "4421",
+    "4445",
+    "4469",
+    "4493",
+    "4905",
+    "4937",
+    "6005",
+    "6029",
+    "6053",
+    "6075",
+    "7042",
+    "7106",
+    "7129",
+    "7155",
+    "7179"
+  ],
+  "sets": [
+    {
+      "id": "3013",
+      "name": "Dominator's War Brudda Kit",
+      "level": 50,
+      "image": "/armor-set-previews/choppa/3013.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 370414,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 247,
+        "y": 264,
+        "width": 544,
+        "height": 796
+      },
+      "normalizedScale": 0.7829145728643215,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "1797",
+          "name": "Dominator Bellybuckle",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "1833",
+          "name": "Dominator Tuff Chest",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "1773",
+          "name": "Dominator Stompas",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "1785",
+          "name": "Dominator Punchas",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "1821",
+          "name": "Dominator Skully",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "1809",
+          "name": "Dominator Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "29f9f5034ae7aa8062745a7be9985d83d7e6f114614a68bd0557a393fe20f80c"
+    },
+    {
+      "id": "3105",
+      "name": "War Brudda's Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/choppa/3105.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 304155,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 255,
+        "y": 215,
+        "width": 537,
+        "height": 887
+      },
+      "normalizedScale": 0.7025930101465614,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "1983",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1906",
+          "name": "Beastlord Tuff Chest",
+          "slot": "BODY",
+          "modelId": 3035
+        },
+        {
+          "id": "1930",
+          "name": "Beastlord Skully",
+          "slot": "HELM",
+          "modelId": 8662
+        },
+        {
+          "id": "2026",
+          "name": "Beastlord Boyz' Ring",
+          "slot": "JEWELLERY1",
+          "modelId": 965
+        },
+        {
+          "id": "2050",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1954",
+          "name": "Beastlord Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 3038
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",3035],[\"HELM\",8662],[\"JEWELLERY1\",965],[\"POCKET2\",3859],[\"SHOULDER\",3038]]}",
+      "status": "ready",
+      "sha256": "147fc1bcada7d2c819b2821de55ef94530d57afe88c9144935a201ec298b51ff"
+    },
+    {
+      "id": "3175",
+      "name": "Hunter's War Brudda's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/choppa/3175.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 378933,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 259,
+        "y": 340,
+        "width": 502,
+        "height": 670
+      },
+      "normalizedScale": 0.9301492537313432,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "2629",
+          "name": "Hunter's Tuff Chest",
+          "slot": "BODY",
+          "modelId": 5923
+        },
+        {
+          "id": "2653",
+          "name": "Hunter's Stompas",
+          "slot": "BOOTS",
+          "modelId": 6873
+        },
+        {
+          "id": "7506",
+          "name": "Hunter's Punchas",
+          "slot": "GLOVES",
+          "modelId": 6874
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5923],[\"BOOTS\",6873],[\"GLOVES\",6874]]}",
+      "status": "ready",
+      "sha256": "f11356506e5f246b371569f0db80d4cae9c8d122486799fdec20fc5ce9335838"
+    },
+    {
+      "id": "3235",
+      "name": "Redeye War Brudda Kit",
+      "level": 50,
+      "image": "/armor-set-previews/choppa/3235.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 375789,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 229,
+        "y": 230,
+        "width": 548,
+        "height": 842
+      },
+      "normalizedScale": 0.7401425178147267,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "2017235",
+          "name": "Redeye Rappin",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017658",
+          "name": "Redeye Bellybuckle",
+          "slot": "BELT",
+          "modelId": 5899
+        },
+        {
+          "id": "2017230",
+          "name": "Redeye Tuff Chest",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017233",
+          "name": "Redeye Stompas",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017232",
+          "name": "Redeye Punchas",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017234",
+          "name": "Redeye Skully",
+          "slot": "HELM",
+          "modelId": 4447
+        },
+        {
+          "id": "2017231",
+          "name": "Redeye Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 7384
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",5899],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",4447],[\"SHOULDER\",7384]]}",
+      "status": "ready",
+      "sha256": "046a34f7e9886cc310d2753fe50165c35bd7ef21ae43a185a8fc5ad2896bf01c"
+    },
+    {
+      "id": "3267",
+      "name": "Protector's War Brudda's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/choppa/3267.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 352429,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 282,
+        "y": 318,
+        "width": 460,
+        "height": 693
+      },
+      "normalizedScale": 0.8992784992784992,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "182014",
+          "name": "Protector's Tuff Chest",
+          "slot": "BODY",
+          "modelId": 5923
+        },
+        {
+          "id": "182038",
+          "name": "Protector's Stompas",
+          "slot": "BOOTS",
+          "modelId": 6873
+        },
+        {
+          "id": "182062",
+          "name": "Protector's Skully",
+          "slot": "HELM",
+          "modelId": 2506
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5923],[\"BOOTS\",6873],[\"HELM\",2506]]}",
+      "status": "ready",
+      "sha256": "fa7443952f3bf2b0dee1b902bc8e1aad431d13d126bd7de17968fe708b68d434"
+    },
+    {
+      "id": "3305",
+      "name": "War Brudda's Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/choppa/3305.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 371849,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 256,
+        "y": 257,
+        "width": 515,
+        "height": 811
+      },
+      "normalizedScale": 0.7684340320591861,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "5328",
+          "name": "Vale-Walker Bellybuckle",
+          "slot": "BELT",
+          "modelId": 5896
+        },
+        {
+          "id": "5208",
+          "name": "Vale-Walker Tuff Chest",
+          "slot": "BODY",
+          "modelId": 5897
+        },
+        {
+          "id": "5256",
+          "name": "Vale-Walker Stompas",
+          "slot": "BOOTS",
+          "modelId": 6918
+        },
+        {
+          "id": "5232",
+          "name": "Vale-Walker Punchas",
+          "slot": "GLOVES",
+          "modelId": 6919
+        },
+        {
+          "id": "5280",
+          "name": "Vale-Walker Skully",
+          "slot": "HELM",
+          "modelId": 5895
+        },
+        {
+          "id": "5352",
+          "name": "Vale-Walker Fangbone",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5304",
+          "name": "Vale-Walker Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 5901
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5896],[\"BODY\",5897],[\"BOOTS\",6918],[\"GLOVES\",6919],[\"HELM\",5895],[\"JEWELLERY1\",5139],[\"SHOULDER\",5901]]}",
+      "status": "ready",
+      "sha256": "5c76bcac28c4a6ba4fe906371ad3d3a873352bfc526d6adb0fc774b2c5f00f84"
+    },
+    {
+      "id": "3337",
+      "name": "Holdfast War Brudda's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/choppa/3337.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 408974,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 228,
+        "y": 293,
+        "width": 536,
+        "height": 732
+      },
+      "normalizedScale": 0.8513661202185792,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "182638",
+          "name": "Holdfast Bellybuckle",
+          "slot": "BELT",
+          "modelId": 5903
+        },
+        {
+          "id": "182558",
+          "name": "Holdfast Tuff Chest",
+          "slot": "BODY",
+          "modelId": 5904
+        },
+        {
+          "id": "182606",
+          "name": "Holdfast Stompas",
+          "slot": "BOOTS",
+          "modelId": 6924
+        },
+        {
+          "id": "182582",
+          "name": "Holdfast Punchas",
+          "slot": "GLOVES",
+          "modelId": 6925
+        },
+        {
+          "id": "182510",
+          "name": "Holdfast Skully",
+          "slot": "HELM",
+          "modelId": 5909
+        },
+        {
+          "id": "182534",
+          "name": "Holdfast Shouldaspikes",
+          "slot": "SHOULDER",
+          "modelId": 5905
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5903],[\"BODY\",5904],[\"BOOTS\",6924],[\"GLOVES\",6925],[\"HELM\",5909],[\"SHOULDER\",5905]]}",
+      "status": "ready",
+      "sha256": "4affd813772655e07557cbbbd1a50a97893c9ca5b0240e5ffd0d72141c09a27a"
+    },
+    {
+      "id": "3925",
+      "name": "City-Watch War Brudda's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/choppa/3925.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 367444,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 265,
+        "y": 291,
+        "width": 503,
+        "height": 735
+      },
+      "normalizedScale": 0.847891156462585,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "5426",
+          "name": "City-Watch Tuff Chest",
+          "slot": "BODY",
+          "modelId": 5915
+        },
+        {
+          "id": "5474",
+          "name": "City-Watch Stompas",
+          "slot": "BOOTS",
+          "modelId": 6867
+        },
+        {
+          "id": "5450",
+          "name": "City-Watch Punchas",
+          "slot": "GLOVES",
+          "modelId": 6868
+        },
+        {
+          "id": "5378",
+          "name": "City-Watch Skully",
+          "slot": "HELM",
+          "modelId": 5918
+        },
+        {
+          "id": "5402",
+          "name": "City-Watch Shouldaspikes",
+          "slot": "SHOULDER",
+          "modelId": 5916
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5915],[\"BOOTS\",6867],[\"GLOVES\",6868],[\"HELM\",5918],[\"SHOULDER\",5916]]}",
+      "status": "ready",
+      "sha256": "28d7b0b175d40f9a653870b22f98d07761dd8fd63c96fe733b412352806a410b"
+    },
+    {
+      "id": "4013",
+      "name": "Decimator War Brudda's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/choppa/4013.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 385629,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 282,
+        "y": 341,
+        "width": 460,
+        "height": 670
+      },
+      "normalizedScale": 0.9301492537313432,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "430125",
+          "name": "Decimator Bellybuckle",
+          "slot": "BELT",
+          "modelId": 2426
+        },
+        {
+          "id": "430025",
+          "name": "Decimator Tuff Chest",
+          "slot": "BODY",
+          "modelId": 2427
+        },
+        {
+          "id": "430037",
+          "name": "Decimator Stompas",
+          "slot": "BOOTS",
+          "modelId": 2428
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2426],[\"BODY\",2427],[\"BOOTS\",2428]]}",
+      "status": "ready",
+      "sha256": "eef10dea8f7133c9f8b33f86ad4bc8f79efe2c68961ea28a17389aa982f38922"
+    },
+    {
+      "id": "4037",
+      "name": "Obliterator War Brudda's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/choppa/4037.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 386295,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 310,
+        "width": 502,
+        "height": 700
+      },
+      "normalizedScale": 0.8902857142857142,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "430085",
+          "name": "Obliterator Tuff Chest",
+          "slot": "BODY",
+          "modelId": 2433
+        },
+        {
+          "id": "430109",
+          "name": "Obliterator Stompas",
+          "slot": "BOOTS",
+          "modelId": 2434
+        },
+        {
+          "id": "430097",
+          "name": "Obliterator Punchas",
+          "slot": "GLOVES",
+          "modelId": 2435
+        },
+        {
+          "id": "430157",
+          "name": "Obliterator Skully",
+          "slot": "HELM",
+          "modelId": 2437
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2433],[\"BOOTS\",2434],[\"GLOVES\",2435],[\"HELM\",2437]]}",
+      "status": "ready",
+      "sha256": "294308db18d81c3829a7545daf49f76a7c2f0bceeeb08f1bb5be163700ca9089"
+    },
+    {
+      "id": "4061",
+      "name": "Devastator War Brudda's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/choppa/4061.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 423896,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 228,
+        "y": 290,
+        "width": 536,
+        "height": 735
+      },
+      "normalizedScale": 0.847891156462585,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "434445",
+          "name": "Devastator Tuff Chest",
+          "slot": "BODY",
+          "modelId": 2439
+        },
+        {
+          "id": "434409",
+          "name": "Devastator Stompas",
+          "slot": "BOOTS",
+          "modelId": 2440
+        },
+        {
+          "id": "434421",
+          "name": "Devastator Punchas",
+          "slot": "GLOVES",
+          "modelId": 2441
+        },
+        {
+          "id": "435501",
+          "name": "Devastator Skully",
+          "slot": "HELM",
+          "modelId": 2443
+        },
+        {
+          "id": "434433",
+          "name": "Devastator Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 2442
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2439],[\"BOOTS\",2440],[\"GLOVES\",2441],[\"HELM\",2443],[\"SHOULDER\",2442]]}",
+      "status": "ready",
+      "sha256": "63ef082a8b56a23deaf448cc2cc99c4fc65e508d764e403a9aea9a826c20e4b7"
+    },
+    {
+      "id": "4085",
+      "name": "Annihilator War Brudda's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/choppa/4085.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 381308,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 255,
+        "y": 256,
+        "width": 517,
+        "height": 811
+      },
+      "normalizedScale": 0.7684340320591861,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "437878",
+          "name": "Annihilator Bellybuckle",
+          "slot": "BELT",
+          "modelId": 2444
+        },
+        {
+          "id": "434205",
+          "name": "Annihilator Tuff Chest",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434157",
+          "name": "Annihilator Stompas",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434169",
+          "name": "Annihilator Punchas",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434181",
+          "name": "Annihilator Skully",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434193",
+          "name": "Annihilator Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2444],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "c979ecc622928899bc70c2b15878a791d806d22ccc35a373312eaa20b65a4b0f"
+    },
+    {
+      "id": "4112",
+      "name": "War Brudda’s Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/choppa/4112.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 387998,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 259,
+        "y": 340,
+        "width": 502,
+        "height": 670
+      },
+      "normalizedScale": 0.9301492537313432,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "431025",
+          "name": "Tuff Chest of Carnage",
+          "slot": "BODY",
+          "modelId": 5920
+        },
+        {
+          "id": "431037",
+          "name": "Stompas of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6870
+        },
+        {
+          "id": "431125",
+          "name": "Punchas of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6871
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5920],[\"BOOTS\",6870],[\"GLOVES\",6871]]}",
+      "status": "ready",
+      "sha256": "aaf23c60a86938d97ccee084d51eb1a29f8b1e680feb4e54cb914fc50a6e0f64"
+    },
+    {
+      "id": "4136",
+      "name": "War Brudda’s Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/choppa/4136.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 416438,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 316,
+        "width": 502,
+        "height": 701
+      },
+      "normalizedScale": 0.8890156918687588,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "431085",
+          "name": "Tuff Chest of Havoc",
+          "slot": "BODY",
+          "modelId": 2433
+        },
+        {
+          "id": "431097",
+          "name": "Stompas of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2434
+        },
+        {
+          "id": "431109",
+          "name": "Punchas of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2435
+        },
+        {
+          "id": "431157",
+          "name": "Shouldaspikes of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 7379
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2433],[\"BOOTS\",2434],[\"GLOVES\",2435],[\"SHOULDER\",7379]]}",
+      "status": "ready",
+      "sha256": "951441d7b0a113a61cc4cc49a35c6386d9cab4437293c6b7356e31fc6824945e"
+    },
+    {
+      "id": "4160",
+      "name": "War Brudda's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/choppa/4160.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 408996,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 229,
+        "y": 278,
+        "width": 598,
+        "height": 743
+      },
+      "normalizedScale": 0.8387617765814266,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "434541",
+          "name": "Tuff Chest of Mayhem",
+          "slot": "BODY",
+          "modelId": 2439
+        },
+        {
+          "id": "434505",
+          "name": "Stompas of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2440
+        },
+        {
+          "id": "434517",
+          "name": "Punchas of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2441
+        },
+        {
+          "id": "435549",
+          "name": "Skully of Mayhem",
+          "slot": "HELM",
+          "modelId": 7382
+        },
+        {
+          "id": "434529",
+          "name": "Sholdaspikes of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 2940
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2439],[\"BOOTS\",2440],[\"GLOVES\",2441],[\"HELM\",7382],[\"SHOULDER\",2940]]}",
+      "status": "ready",
+      "sha256": "2e85d1743cb7eec12f1b28e17965815949594855858c985504418a74a18c75d7"
+    },
+    {
+      "id": "4184",
+      "name": "War Brudda's Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/choppa/4184.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 438960,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 248,
+        "y": 306,
+        "width": 563,
+        "height": 727
+      },
+      "normalizedScale": 0.8572214580467674,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "437926",
+          "name": "Bellybuckle of Ruin",
+          "slot": "BELT",
+          "modelId": 2444
+        },
+        {
+          "id": "434901",
+          "name": "Tuff Chest of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434853",
+          "name": "Stompas of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434865",
+          "name": "Punchas of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434877",
+          "name": "Skully of Ruin",
+          "slot": "HELM",
+          "modelId": 8210
+        },
+        {
+          "id": "434889",
+          "name": "Sholdaspikes of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8202
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2444],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8210],[\"SHOULDER\",8202]]}",
+      "status": "ready",
+      "sha256": "a17bcc24c92ecf7a11e2cb5cc558f85fb30f4c633ad5474639d610e4c779792f"
+    },
+    {
+      "id": "4301",
+      "name": "Keeper's War Brudda's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/choppa/4301.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 402791,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 265,
+        "y": 323,
+        "width": 503,
+        "height": 702
+      },
+      "normalizedScale": 0.8877492877492876,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "433025",
+          "name": "Keeper's Tuff Chest",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433037",
+          "name": "Keeper's Stompas",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435525",
+          "name": "Keeper's Punchas",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432965",
+          "name": "Keeper's Skully",
+          "slot": "HELM",
+          "modelId": 8262
+        },
+        {
+          "id": "432989",
+          "name": "Keeper's Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",8262],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "337bc64b4669e151545c763bfa135a0f05bad16d7071b086468c35c0583192c0"
+    },
+    {
+      "id": "4349",
+      "name": "Bloodlord War Brudda's Kit",
+      "level": 55,
+      "image": "/armor-set-previews/choppa/4349.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 353235,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 234,
+        "y": 191,
+        "width": 566,
+        "height": 902
+      },
+      "normalizedScale": 0.6909090909090908,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "10673",
+          "name": "Bloodlord Rappin",
+          "slot": "BACK",
+          "modelId": 10132
+        },
+        {
+          "id": "10540",
+          "name": "Bloodlord Bellybuckle",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "10535",
+          "name": "Bloodlord Tuff Chest",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "10537",
+          "name": "Bloodlord Stompas",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "10536",
+          "name": "Bloodlord Punchas",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "10538",
+          "name": "Bloodlord Skully",
+          "slot": "HELM",
+          "modelId": 2937
+        },
+        {
+          "id": "10539",
+          "name": "Bloodlord Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 7383
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10132],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",2937],[\"SHOULDER\",7383]]}",
+      "status": "ready",
+      "sha256": "82c73c7ce72ea61d662506bb6fecb7a6c842b81807768357de2483955ba40f74"
+    },
+    {
+      "id": "4373",
+      "name": "Sentinel's War Brudda Kit",
+      "level": 60,
+      "image": "/armor-set-previews/choppa/4373.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 366176,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 250,
+        "y": 273,
+        "width": 538,
+        "height": 788
+      },
+      "normalizedScale": 0.7908629441624364,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "434745",
+          "name": "Sentinel Bellybuckle",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "434781",
+          "name": "Sentinel Tuff Chest",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434721",
+          "name": "Sentinel Stompas",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434733",
+          "name": "Sentinel Punchas",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "434769",
+          "name": "Sentinel Skully",
+          "slot": "HELM",
+          "modelId": 2936
+        },
+        {
+          "id": "499905",
+          "name": "Sentinel Boyz' Ring",
+          "slot": "JEWELLERY3",
+          "modelId": 381
+        },
+        {
+          "id": "434757",
+          "name": "Sentinel Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 5889
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",2936],[\"JEWELLERY3\",381],[\"SHOULDER\",5889]]}",
+      "status": "ready",
+      "sha256": "20b69ee4b568fd22fd0afe37b186fd9f8536fe2d314adb52f93683f9d1f035b4"
+    },
+    {
+      "id": "4397",
+      "name": "Darkpromise War Brudda Kit",
+      "level": 65,
+      "image": "/armor-set-previews/choppa/4397.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 308390,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 247,
+        "y": 302,
+        "width": 532,
+        "height": 800
+      },
+      "normalizedScale": 0.7789999999999999,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "421206",
+          "name": "Darkpromise Rappin",
+          "slot": "BACK",
+          "modelId": 11932
+        },
+        {
+          "id": "421194",
+          "name": "Darkpromise Bellybuckle",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "421134",
+          "name": "Darkpromise Tuff Chest",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "421170",
+          "name": "Darkpromise Stompas",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "421182",
+          "name": "Darkpromise Punchas",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "421158",
+          "name": "Darkpromise Skully",
+          "slot": "HELM",
+          "modelId": 2461
+        },
+        {
+          "id": "421146",
+          "name": "Darkpromise Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 2456
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11932],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",2461],[\"SHOULDER\",2456]]}",
+      "status": "ready",
+      "sha256": "ff9c44de73a4a08773008a5f2f8473d80ac75f01fa221360744b42186af12ade"
+    },
+    {
+      "id": "4421",
+      "name": "Conqueror's War Brudda Kit",
+      "level": 50,
+      "image": "/armor-set-previews/choppa/3013.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 370414,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 247,
+        "y": 264,
+        "width": 544,
+        "height": 796
+      },
+      "normalizedScale": 0.7829145728643215,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "434313",
+          "name": "Conqueror Bellybuckle",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "434349",
+          "name": "Conqueror Tuff Chest",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434289",
+          "name": "Conqueror Stompas",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434301",
+          "name": "Conqueror Punchas",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "434337",
+          "name": "Conqueror Skully",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "434325",
+          "name": "Conqueror Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "3013",
+      "sha256": "29f9f5034ae7aa8062745a7be9985d83d7e6f114614a68bd0557a393fe20f80c",
+      "reusedFrom": {
+        "career": "CHOPPA",
+        "setId": "3013",
+        "image": "/armor-set-previews/choppa/3013.png"
+      }
+    },
+    {
+      "id": "4445",
+      "name": "Invader's War Brudda Kit",
+      "level": 55,
+      "image": "/armor-set-previews/choppa/4445.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 484385,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 250,
+        "y": 332,
+        "width": 548,
+        "height": 694
+      },
+      "normalizedScale": 0.8979827089337175,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "435009",
+          "name": "Invader Bellybuckle",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "435045",
+          "name": "Invader Tuff Chest",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434985",
+          "name": "Invader Stompas",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434997",
+          "name": "Invader Punchas",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "435033",
+          "name": "Invader Skully",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "437013",
+          "name": "Invader Fangbone",
+          "slot": "JEWELLERY4",
+          "modelId": 530
+        },
+        {
+          "id": "435021",
+          "name": "Invader Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY4\",530],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "391c3fd2e51541f078c077bb53c6ae1892cf6b498779925f70142029f7d35f29"
+    },
+    {
+      "id": "4469",
+      "name": "Warlord's War Brudda Kit",
+      "level": 70,
+      "image": "/armor-set-previews/choppa/4469.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 463043,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 201,
+        "y": 231,
+        "width": 626,
+        "height": 812
+      },
+      "normalizedScale": 0.7674876847290639,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "14045",
+          "name": "Warlord Rappin",
+          "slot": "BACK",
+          "modelId": 7391
+        },
+        {
+          "id": "435189",
+          "name": "Warlord Bellybuckle",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435213",
+          "name": "Warlord Tuff Chest",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435141",
+          "name": "Warlord Stompas",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435153",
+          "name": "Warlord Punchas",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435201",
+          "name": "Warlord Skully",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435165",
+          "name": "Warlord Boyz' Ring",
+          "slot": "JEWELLERY4",
+          "modelId": 381
+        },
+        {
+          "id": "435177",
+          "name": "Warlord Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",7391],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",381],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "b0c7990bb57c7d6e5b4bc4578d93fb0bda02dc14ebefe623bde1f366b75a5cc0"
+    },
+    {
+      "id": "4493",
+      "name": "King's Ransom War Brudda's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/choppa/4493.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 390788,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 235,
+        "y": 220,
+        "width": 586,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "435393",
+          "name": "Sovereign Rappin of da Berserker",
+          "slot": "BACK",
+          "modelId": 7391
+        },
+        {
+          "id": "435369",
+          "name": "Sovereign Bellybuckle of da Berserker",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435405",
+          "name": "Sovereign Tuff Chest of da Berserker",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435321",
+          "name": "Sovereign Stompas of da Berserker",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435333",
+          "name": "Sovereign Punchas of da Berserker",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435381",
+          "name": "Sovereign Skully of da Berserker",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435345",
+          "name": "Sovereign Fangbone of da Berserker",
+          "slot": "JEWELLERY4",
+          "modelId": 530
+        },
+        {
+          "id": "435357",
+          "name": "Sovereign Sholdaspikes of da Berserker",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",7391],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",530],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "db7d36fd960e3448d0fc03f9784673dca8e18b3f8c2cdecfef0d1a8943e33c9c"
+    },
+    {
+      "id": "4905",
+      "name": "Tracker's War Brudda Kit",
+      "level": 20,
+      "image": "/armor-set-previews/choppa/4905.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 418971,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 325,
+        "width": 501,
+        "height": 686
+      },
+      "normalizedScale": 0.9084548104956267,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "432037",
+          "name": "Tracker's Tuff Chest",
+          "slot": "BODY",
+          "modelId": 2433
+        },
+        {
+          "id": "432049",
+          "name": "Tracker's Stompas",
+          "slot": "BOOTS",
+          "modelId": 2434
+        },
+        {
+          "id": "432061",
+          "name": "Tracker's Punchas",
+          "slot": "GLOVES",
+          "modelId": 2435
+        },
+        {
+          "id": "432085",
+          "name": "Tracker's Shouldaspikes",
+          "slot": "SHOULDER",
+          "modelId": 7380
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2433],[\"BOOTS\",2434],[\"GLOVES\",2435],[\"SHOULDER\",7380]]}",
+      "status": "ready",
+      "sha256": "340ce5beabcb94e0019c46958c0a99d3c1ffa4c5bd3ff308dd2a21bb07b29b31"
+    },
+    {
+      "id": "4937",
+      "name": "Stalker's War Brudda Kit",
+      "level": 30,
+      "image": "/armor-set-previews/choppa/4937.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 413061,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 272,
+        "y": 265,
+        "width": 486,
+        "height": 778
+      },
+      "normalizedScale": 0.8010282776349613,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "434637",
+          "name": "Stalker's Tuff Chest",
+          "slot": "BODY",
+          "modelId": 2439
+        },
+        {
+          "id": "434601",
+          "name": "Stalker's Stompas",
+          "slot": "BOOTS",
+          "modelId": 2440
+        },
+        {
+          "id": "434613",
+          "name": "Stalker's Punchas",
+          "slot": "GLOVES",
+          "modelId": 2441
+        },
+        {
+          "id": "435573",
+          "name": "Stalker's Skully",
+          "slot": "HELM",
+          "modelId": 12080
+        },
+        {
+          "id": "434625",
+          "name": "Stalker's Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 12081
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2439],[\"BOOTS\",2440],[\"GLOVES\",2441],[\"HELM\",12080],[\"SHOULDER\",12081]]}",
+      "status": "ready",
+      "sha256": "ff759dd6463a6226c232c0b595db10af519e207c1c06e0dc0d13d4d601094cff"
+    },
+    {
+      "id": "6005",
+      "name": "Braggart's War Brudda Kit",
+      "level": 10,
+      "image": "/armor-set-previews/choppa/4013.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 385629,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 282,
+        "y": 341,
+        "width": 460,
+        "height": 670
+      },
+      "normalizedScale": 0.9301492537313432,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "13000256",
+          "name": "Bellybuckle of the Braggart",
+          "slot": "BELT",
+          "modelId": 2426
+        },
+        {
+          "id": "13000005",
+          "name": "Tuff Chest of the Braggart",
+          "slot": "BODY",
+          "modelId": 2427
+        },
+        {
+          "id": "13000029",
+          "name": "Stompas of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2428
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2426],[\"BODY\",2427],[\"BOOTS\",2428]]}",
+      "status": "ready",
+      "reusedFromSetId": "4013",
+      "sha256": "eef10dea8f7133c9f8b33f86ad4bc8f79efe2c68961ea28a17389aa982f38922",
+      "reusedFrom": {
+        "career": "CHOPPA",
+        "setId": "4013",
+        "image": "/armor-set-previews/choppa/4013.png"
+      }
+    },
+    {
+      "id": "6029",
+      "name": "Challenger's War Brudda Kit",
+      "level": 20,
+      "image": "/armor-set-previews/choppa/6029.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 385565,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 289,
+        "width": 502,
+        "height": 736
+      },
+      "normalizedScale": 0.8467391304347825,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "13000053",
+          "name": "Tuff Chest of the Challenger",
+          "slot": "BODY",
+          "modelId": 2433
+        },
+        {
+          "id": "13000101",
+          "name": "Stompas of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2434
+        },
+        {
+          "id": "13000077",
+          "name": "Punchas of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2435
+        },
+        {
+          "id": "13000280",
+          "name": "Shouldaspikes of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2436
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2433],[\"BOOTS\",2434],[\"GLOVES\",2435],[\"SHOULDER\",2436]]}",
+      "status": "ready",
+      "sha256": "a6ec247aba3e5900eb2161c04b5106d58d22eee39df1bab4c38ddd2205a3e06a"
+    },
+    {
+      "id": "6053",
+      "name": "Duelist's War Brudda Kit",
+      "level": 30,
+      "image": "/armor-set-previews/choppa/4061.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 423896,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 228,
+        "y": 290,
+        "width": 536,
+        "height": 735
+      },
+      "normalizedScale": 0.847891156462585,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "13000125",
+          "name": "Tuff Chest of the Duelist",
+          "slot": "BODY",
+          "modelId": 2439
+        },
+        {
+          "id": "13000173",
+          "name": "Stompas of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2440
+        },
+        {
+          "id": "13000149",
+          "name": "Punchas of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2441
+        },
+        {
+          "id": "13000197",
+          "name": "Skully of the Duelist",
+          "slot": "HELM",
+          "modelId": 2443
+        },
+        {
+          "id": "13000221",
+          "name": "Sholdaspikes of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2442
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2439],[\"BOOTS\",2440],[\"GLOVES\",2441],[\"HELM\",2443],[\"SHOULDER\",2442]]}",
+      "status": "ready",
+      "reusedFromSetId": "4061",
+      "sha256": "63ef082a8b56a23deaf448cc2cc99c4fc65e508d764e403a9aea9a826c20e4b7",
+      "reusedFrom": {
+        "career": "CHOPPA",
+        "setId": "4061",
+        "image": "/armor-set-previews/choppa/4061.png"
+      }
+    },
+    {
+      "id": "6075",
+      "name": "Mercenary War Brudda's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/choppa/4085.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 381308,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 255,
+        "y": 256,
+        "width": 517,
+        "height": 811
+      },
+      "normalizedScale": 0.7684340320591861,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "437902",
+          "name": "Bellybuckle of the Mercenary",
+          "slot": "BELT",
+          "modelId": 2444
+        },
+        {
+          "id": "129837699",
+          "name": "Tuff Chest of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837701",
+          "name": "Stompas of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837700",
+          "name": "Punchas of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837984",
+          "name": "Skully of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837702",
+          "name": "Sholdaspikes of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2444],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4085",
+      "sha256": "c979ecc622928899bc70c2b15878a791d806d22ccc35a373312eaa20b65a4b0f",
+      "reusedFrom": {
+        "career": "CHOPPA",
+        "setId": "4085",
+        "image": "/armor-set-previews/choppa/4085.png"
+      }
+    },
+    {
+      "id": "7042",
+      "name": "Onslaught War Brudda Kit",
+      "level": 60,
+      "image": "/armor-set-previews/choppa/7042.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 377137,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 247,
+        "y": 226,
+        "width": 533,
+        "height": 838
+      },
+      "normalizedScale": 0.7436754176610978,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "2017157",
+          "name": "Onslaught Rappin",
+          "slot": "BACK",
+          "modelId": 11000
+        },
+        {
+          "id": "2017133",
+          "name": "Onslaught Bellybuckle",
+          "slot": "BELT",
+          "modelId": 5896
+        },
+        {
+          "id": "2017027",
+          "name": "Onslaught Tuff Chest",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017029",
+          "name": "Onslaught Stompas",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017028",
+          "name": "Onslaught Punchas",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017025",
+          "name": "Onslaught Skully",
+          "slot": "HELM",
+          "modelId": 8264
+        },
+        {
+          "id": "2017026",
+          "name": "Onslaught Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11000],[\"BELT\",5896],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8264],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "sha256": "d5fbe922defc6cb45403c7f48cd9702739939fdc35a2108179707800db9a53e2"
+    },
+    {
+      "id": "7106",
+      "name": "Vanquisher War Brudda Kit",
+      "level": 60,
+      "image": "/armor-set-previews/choppa/7106.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 373069,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 243,
+        "y": 243,
+        "width": 552,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "3350",
+          "name": "Vanquisher Rappin",
+          "slot": "BACK",
+          "modelId": 11000
+        },
+        {
+          "id": "3317",
+          "name": "Vanquisher Bellybuckle",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3197",
+          "name": "Vanquisher Tuff Chest",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3245",
+          "name": "Vanquisher Stompas",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3221",
+          "name": "Vanquisher Punchas",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3269",
+          "name": "Vanquisher Skully",
+          "slot": "HELM",
+          "modelId": 7388
+        },
+        {
+          "id": "3293",
+          "name": "Vanquisher Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 7387
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11000],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",7388],[\"SHOULDER\",7387]]}",
+      "status": "ready",
+      "sha256": "54c25b25c06e688eebb87f2667694da58b359043ab00814c3325d466f2c34eb3"
+    },
+    {
+      "id": "7129",
+      "name": "Oppressor War Brudda Kit",
+      "level": 60,
+      "image": "/armor-set-previews/choppa/7106.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 373069,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 243,
+        "y": 243,
+        "width": 552,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "3374",
+          "name": "Oppressor Rappin",
+          "slot": "BACK",
+          "modelId": 11000
+        },
+        {
+          "id": "3173",
+          "name": "Oppressor Bellybuckle",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3053",
+          "name": "Oppressor Tuff Chest",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3101",
+          "name": "Oppressor Stompas",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3077",
+          "name": "Oppressor Punchas",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3125",
+          "name": "Oppressor Skully",
+          "slot": "HELM",
+          "modelId": 7388
+        },
+        {
+          "id": "3149",
+          "name": "Oppressor Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 7387
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11000],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",7388],[\"SHOULDER\",7387]]}",
+      "status": "ready",
+      "reusedFromSetId": "7106",
+      "sha256": "54c25b25c06e688eebb87f2667694da58b359043ab00814c3325d466f2c34eb3",
+      "reusedFrom": {
+        "career": "CHOPPA",
+        "setId": "7106",
+        "image": "/armor-set-previews/choppa/7106.png"
+      }
+    },
+    {
+      "id": "7155",
+      "name": "Triumphant War Brudda Kit",
+      "level": 65,
+      "image": "/armor-set-previews/choppa/7155.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 497331,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 242,
+        "y": 309,
+        "width": 566,
+        "height": 714
+      },
+      "normalizedScale": 0.872829131652661,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "4640",
+          "name": "Triumphant Rappin",
+          "slot": "BACK",
+          "modelId": 10132
+        },
+        {
+          "id": "4641",
+          "name": "Triumphant Bellybuckle",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4635",
+          "name": "Triumphant Tuff Chest",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4637",
+          "name": "Triumphant Stompas",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4636",
+          "name": "Triumphant Punchas",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4638",
+          "name": "Triumphant Skully",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5116",
+          "name": "Triumphant Fangbone",
+          "slot": "JEWELLERY3",
+          "modelId": 381
+        },
+        {
+          "id": "4639",
+          "name": "Triumphant Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10132],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",381],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "8300248b65207f01571b885008a7ea94f7853526dccaf8f16c99daa1d06c4310"
+    },
+    {
+      "id": "7179",
+      "name": "Victorious War Brudda Kit",
+      "level": 65,
+      "image": "/armor-set-previews/choppa/7155.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 497331,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 242,
+        "y": 309,
+        "width": 566,
+        "height": 714
+      },
+      "normalizedScale": 0.872829131652661,
+      "career": "CHOPPA",
+      "race": "ORC",
+      "characterId": "2703360",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "4808",
+          "name": "Victorious Rappin",
+          "slot": "BACK",
+          "modelId": 10132
+        },
+        {
+          "id": "4809",
+          "name": "Victorious Bellybuckle",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4803",
+          "name": "Victorious Tuff Chest",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4805",
+          "name": "Victorious Stompas",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4804",
+          "name": "Victorious Punchas",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4806",
+          "name": "Victorious Skully",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5140",
+          "name": "Victorious Fangbone",
+          "slot": "JEWELLERY3",
+          "modelId": 381
+        },
+        {
+          "id": "4807",
+          "name": "Victorious Sholdaspikes",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"CHOPPA\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10132],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",381],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "7155",
+      "sha256": "8300248b65207f01571b885008a7ea94f7853526dccaf8f16c99daa1d06c4310",
+      "reusedFrom": {
+        "career": "CHOPPA",
+        "setId": "7155",
+        "image": "/armor-set-previews/choppa/7155.png"
+      }
+    }
+  ]
+}

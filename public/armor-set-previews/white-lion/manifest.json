@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:05.682Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "WHITE_LION",
+  "character": {
+    "id": "945154",
+    "gender": "FEMALE",
+    "career": "WHITE_LION",
+    "race": "HIGH_ELF"
+  },
+  "discoveredSetIds": [
+    "3010",
+    "3118",
+    "3196",
+    "3248",
+    "3264",
+    "3318",
+    "3334",
+    "3922",
+    "4010",
+    "4034",
+    "4058",
+    "4082",
+    "4109",
+    "4133",
+    "4157",
+    "4181",
+    "4322",
+    "4346",
+    "4370",
+    "4394",
+    "4418",
+    "4442",
+    "4466",
+    "4490",
+    "4918",
+    "4934",
+    "6018",
+    "6042",
+    "6066",
+    "6084",
+    "7055",
+    "7118",
+    "7142",
+    "7168",
+    "7192"
+  ],
+  "sets": [
+    {
+      "id": "3010",
+      "name": "Dominator's Lionmark Kit",
+      "level": 50,
+      "image": "/armor-set-previews/white-lion/3010.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 177105,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 271,
+        "width": 264,
+        "height": 827
+      },
+      "normalizedScale": 0.7535671100362756,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "1734",
+          "name": "Dominator Axebelt",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1770",
+          "name": "Dominator Mailcoat",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1710",
+          "name": "Dominator Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1722",
+          "name": "Dominator Wristguards",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1758",
+          "name": "Dominator Steelhelm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1746",
+          "name": "Dominator Mane",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "9a8452f2135df79a9d554510dd1b44245f9377ad4b474b282f9e4285f2e5babe"
+    },
+    {
+      "id": "3118",
+      "name": "Lionmark Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/white-lion/3118.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 204449,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 364,
+        "y": 240,
+        "width": 289,
+        "height": 862
+      },
+      "normalizedScale": 0.7229698375870068,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2009",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1919",
+          "name": "Beastlord Mailcoat",
+          "slot": "BODY",
+          "modelId": 8668
+        },
+        {
+          "id": "1943",
+          "name": "Beastlord Steelhelm",
+          "slot": "HELM",
+          "modelId": 8677
+        },
+        {
+          "id": "2039",
+          "name": "Beastlord Lionmark",
+          "slot": "JEWELLERY1",
+          "modelId": 968
+        },
+        {
+          "id": "2063",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 6706
+        },
+        {
+          "id": "1967",
+          "name": "Beastlord Mane",
+          "slot": "SHOULDER",
+          "modelId": 8206
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8668],[\"HELM\",8677],[\"JEWELLERY1\",968],[\"POCKET2\",6706],[\"SHOULDER\",8206]]}",
+      "status": "ready",
+      "sha256": "1f4e59478b68249696ba7f64b7c540d76c34afac3bbc4c4eb118b2df2cf02da5"
+    },
+    {
+      "id": "3196",
+      "name": "Hunter's Lionmark Kit",
+      "level": 10,
+      "image": "/armor-set-previews/white-lion/3196.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 142892,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 368,
+        "y": 258,
+        "width": 297,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2650",
+          "name": "Hunter's Mailcoat",
+          "slot": "BODY",
+          "modelId": 5923
+        },
+        {
+          "id": "2674",
+          "name": "Hunter's Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 6873
+        },
+        {
+          "id": "7519",
+          "name": "Hunter's Wristguards",
+          "slot": "GLOVES",
+          "modelId": 6874
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5923],[\"BOOTS\",6873],[\"GLOVES\",6874]]}",
+      "status": "ready",
+      "sha256": "46d875ebebcc06dc4df59b721976c85b91e27f664d2976cce5082062d45633a3"
+    },
+    {
+      "id": "3248",
+      "name": "Redeye Lionmark Kit",
+      "level": 50,
+      "image": "/armor-set-previews/white-lion/3248.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 209863,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 375,
+        "y": 243,
+        "width": 284,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2017313",
+          "name": "Redeye Hide",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017671",
+          "name": "Redeye Axebelt",
+          "slot": "BELT",
+          "modelId": 5887
+        },
+        {
+          "id": "2017308",
+          "name": "Redeye Mailcoat",
+          "slot": "BODY",
+          "modelId": 5888
+        },
+        {
+          "id": "2017311",
+          "name": "Redeye Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 6913
+        },
+        {
+          "id": "2017310",
+          "name": "Redeye Wristguards",
+          "slot": "GLOVES",
+          "modelId": 6914
+        },
+        {
+          "id": "2017312",
+          "name": "Redeye Steelhelm",
+          "slot": "HELM",
+          "modelId": 8211
+        },
+        {
+          "id": "2017309",
+          "name": "Redeye Mane",
+          "slot": "SHOULDER",
+          "modelId": 8203
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10901],[\"BELT\",5887],[\"BODY\",5888],[\"BOOTS\",6913],[\"GLOVES\",6914],[\"HELM\",8211],[\"SHOULDER\",8203]]}",
+      "status": "ready",
+      "sha256": "df7432e777bb99a611e990348c0311ffe8802b636eb17d4bd8cde37e62272bdf"
+    },
+    {
+      "id": "3264",
+      "name": "Protector's Lionmark Kit",
+      "level": 10,
+      "image": "/armor-set-previews/white-lion/3264.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 140153,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 373,
+        "y": 262,
+        "width": 287,
+        "height": 837
+      },
+      "normalizedScale": 0.7445639187574671,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "182011",
+          "name": "Protector's Mailcoat",
+          "slot": "BODY",
+          "modelId": 5923
+        },
+        {
+          "id": "182035",
+          "name": "Protector's Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 6873
+        },
+        {
+          "id": "182059",
+          "name": "Protector's Steelhelm",
+          "slot": "HELM",
+          "modelId": 2506
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5923],[\"BOOTS\",6873],[\"HELM\",2506]]}",
+      "status": "ready",
+      "sha256": "673023fa6e771aa99e7f13c38b5e57e4d6df4ef5875b98b5212204194e0ddeb2"
+    },
+    {
+      "id": "3318",
+      "name": "Lionmark Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/white-lion/3318.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 181768,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 373,
+        "y": 256,
+        "width": 278,
+        "height": 842
+      },
+      "normalizedScale": 0.7401425178147267,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "5341",
+          "name": "Vale-Walker Axebelt",
+          "slot": "BELT",
+          "modelId": 5896
+        },
+        {
+          "id": "5221",
+          "name": "Vale-Walker Mailcoat",
+          "slot": "BODY",
+          "modelId": 5897
+        },
+        {
+          "id": "5269",
+          "name": "Vale-Walker Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 6918
+        },
+        {
+          "id": "5245",
+          "name": "Vale-Walker Wristguards",
+          "slot": "GLOVES",
+          "modelId": 6919
+        },
+        {
+          "id": "5293",
+          "name": "Vale-Walker Steelhelm",
+          "slot": "HELM",
+          "modelId": 5893
+        },
+        {
+          "id": "5365",
+          "name": "Vale-Walker Greathorn",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5317",
+          "name": "Vale-Walker Mane",
+          "slot": "SHOULDER",
+          "modelId": 5889
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5896],[\"BODY\",5897],[\"BOOTS\",6918],[\"GLOVES\",6919],[\"HELM\",5893],[\"JEWELLERY1\",5139],[\"SHOULDER\",5889]]}",
+      "status": "ready",
+      "sha256": "fc6d624f7d75f932342d099e4e05c995b7f845489570788e6ae00141280daaeb"
+    },
+    {
+      "id": "3334",
+      "name": "Holdfast Lionmark Kit",
+      "level": 30,
+      "image": "/armor-set-previews/white-lion/3334.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 164328,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 373,
+        "y": 256,
+        "width": 278,
+        "height": 842
+      },
+      "normalizedScale": 0.7401425178147267,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "182635",
+          "name": "Holdfast Axebelt",
+          "slot": "BELT",
+          "modelId": 5903
+        },
+        {
+          "id": "182571",
+          "name": "Holdfast Mailcoat",
+          "slot": "BODY",
+          "modelId": 5904
+        },
+        {
+          "id": "182619",
+          "name": "Holdfast Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 6924
+        },
+        {
+          "id": "182595",
+          "name": "Holdfast Wristguards",
+          "slot": "GLOVES",
+          "modelId": 6925
+        },
+        {
+          "id": "182523",
+          "name": "Holdfast Steelhelm",
+          "slot": "HELM",
+          "modelId": 5909
+        },
+        {
+          "id": "182547",
+          "name": "Holdfast Mane",
+          "slot": "SHOULDER",
+          "modelId": 5905
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5903],[\"BODY\",5904],[\"BOOTS\",6924],[\"GLOVES\",6925],[\"HELM\",5909],[\"SHOULDER\",5905]]}",
+      "status": "ready",
+      "sha256": "09a3f4bba50c5c8dbe9054712bb8435a6e84c4b7815ce947f8f3f220448a6786"
+    },
+    {
+      "id": "3922",
+      "name": "City-Watch Lionmark Kit",
+      "level": 20,
+      "image": "/armor-set-previews/white-lion/3922.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 164070,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 248,
+        "width": 282,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "5439",
+          "name": "City-Watch Mailcoat",
+          "slot": "BODY",
+          "modelId": 5915
+        },
+        {
+          "id": "5487",
+          "name": "City-Watch Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 6867
+        },
+        {
+          "id": "5463",
+          "name": "City-Watch Wristguards",
+          "slot": "GLOVES",
+          "modelId": 6868
+        },
+        {
+          "id": "5391",
+          "name": "City-Watch Steelhelm",
+          "slot": "HELM",
+          "modelId": 5918
+        },
+        {
+          "id": "5415",
+          "name": "City-Watch Mane",
+          "slot": "SHOULDER",
+          "modelId": 5916
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5915],[\"BOOTS\",6867],[\"GLOVES\",6868],[\"HELM\",5918],[\"SHOULDER\",5916]]}",
+      "status": "ready",
+      "sha256": "4d0b7625352f4a75b32d9e1d87e89f41b8e2da25f61e69973926780bca13a679"
+    },
+    {
+      "id": "4010",
+      "name": "Decimator Lionmark Kit",
+      "level": 10,
+      "image": "/armor-set-previews/white-lion/4010.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 144643,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 368,
+        "y": 255,
+        "width": 298,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "430138",
+          "name": "Decimator Axebelt",
+          "slot": "BELT",
+          "modelId": 5919
+        },
+        {
+          "id": "430010",
+          "name": "Decimator Mailcoat",
+          "slot": "BODY",
+          "modelId": 5920
+        },
+        {
+          "id": "430022",
+          "name": "Decimator Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 6870
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5919],[\"BODY\",5920],[\"BOOTS\",6870]]}",
+      "status": "ready",
+      "sha256": "1ff835859f56ba284fe19a91074b170fc5aa609dc6b63f2ceb41a706a15c3d4a"
+    },
+    {
+      "id": "4034",
+      "name": "Obliterator Lionmark Kit",
+      "level": 20,
+      "image": "/armor-set-previews/white-lion/4034.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 162071,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 372,
+        "y": 253,
+        "width": 289,
+        "height": 846
+      },
+      "normalizedScale": 0.7366430260047281,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "430058",
+          "name": "Obliterator Mailcoat",
+          "slot": "BODY",
+          "modelId": 3595
+        },
+        {
+          "id": "430082",
+          "name": "Obliterator Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 3596
+        },
+        {
+          "id": "430070",
+          "name": "Obliterator Wristguards",
+          "slot": "GLOVES",
+          "modelId": 3597
+        },
+        {
+          "id": "430154",
+          "name": "Obliterator Steelhelm",
+          "slot": "HELM",
+          "modelId": 3599
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3595],[\"BOOTS\",3596],[\"GLOVES\",3597],[\"HELM\",3599]]}",
+      "status": "ready",
+      "sha256": "32ae0065fe69bb8b135f3118ae2c73bbc6cc021ff47c2dd39a91714c66026b08"
+    },
+    {
+      "id": "4058",
+      "name": "Devastator Lionmark Kit",
+      "level": 30,
+      "image": "/armor-set-previews/white-lion/4058.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 178453,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 249,
+        "width": 282,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434406",
+          "name": "Devastator Mailcoat",
+          "slot": "BODY",
+          "modelId": 3601
+        },
+        {
+          "id": "434370",
+          "name": "Devastator Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 3602
+        },
+        {
+          "id": "434382",
+          "name": "Devastator Wristguards",
+          "slot": "GLOVES",
+          "modelId": 3603
+        },
+        {
+          "id": "435498",
+          "name": "Devastator Steelhelm",
+          "slot": "HELM",
+          "modelId": 3605
+        },
+        {
+          "id": "434394",
+          "name": "Devastator Mane",
+          "slot": "SHOULDER",
+          "modelId": 3604
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3601],[\"BOOTS\",3602],[\"GLOVES\",3603],[\"HELM\",3605],[\"SHOULDER\",3604]]}",
+      "status": "ready",
+      "sha256": "60aaa9009d8cfe54fdf55eae7d0897c273b2eb6723c6ae8b187d38cbb4bf9d43"
+    },
+    {
+      "id": "4082",
+      "name": "Annihilator Lionmark Kit",
+      "level": 40,
+      "image": "/armor-set-previews/white-lion/4082.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 171124,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 248,
+        "width": 282,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "437875",
+          "name": "Annihilator Axebelt",
+          "slot": "BELT",
+          "modelId": 3606
+        },
+        {
+          "id": "434154",
+          "name": "Annihilator Mailcoat",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434106",
+          "name": "Annihilator Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434118",
+          "name": "Annihilator Wristguards",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434130",
+          "name": "Annihilator Steelhelm",
+          "slot": "HELM",
+          "modelId": 8267
+        },
+        {
+          "id": "434142",
+          "name": "Annihilator Mane",
+          "slot": "SHOULDER",
+          "modelId": 8256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3606],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8267],[\"SHOULDER\",8256]]}",
+      "status": "ready",
+      "sha256": "4b2b3b708d7638216c6d06a3d1fa74ed99230349d075188d928bd4ce5431b1d1"
+    },
+    {
+      "id": "4109",
+      "name": "Lionmark Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/white-lion/4109.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 146339,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 368,
+        "y": 256,
+        "width": 298,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "431010",
+          "name": "Mailcoat of Carnage",
+          "slot": "BODY",
+          "modelId": 3589
+        },
+        {
+          "id": "431022",
+          "name": "Shinsteels of Carnage",
+          "slot": "BOOTS",
+          "modelId": 3590
+        },
+        {
+          "id": "431138",
+          "name": "Wristguards of Carnage",
+          "slot": "GLOVES",
+          "modelId": 3591
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3589],[\"BOOTS\",3590],[\"GLOVES\",3591]]}",
+      "status": "ready",
+      "sha256": "d9acecaad961135054395e988201b7bc8391b9c5453bb9571fb2d8c7d1b34db9"
+    },
+    {
+      "id": "4133",
+      "name": "Lionmark Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/white-lion/4133.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 171772,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 368,
+        "y": 256,
+        "width": 297,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "431058",
+          "name": "Mailcoat of Havoc",
+          "slot": "BODY",
+          "modelId": 3595
+        },
+        {
+          "id": "431070",
+          "name": "Shinsteels of Havoc",
+          "slot": "BOOTS",
+          "modelId": 3596
+        },
+        {
+          "id": "431082",
+          "name": "Wristguards of Havoc",
+          "slot": "GLOVES",
+          "modelId": 3597
+        },
+        {
+          "id": "431154",
+          "name": "Mane of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 8200
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3595],[\"BOOTS\",3596],[\"GLOVES\",3597],[\"SHOULDER\",8200]]}",
+      "status": "ready",
+      "sha256": "3ce23b4dc07d1fc88b20f5c3c4a2c9c24922970bff873f93e2c52b864d5414ae"
+    },
+    {
+      "id": "4157",
+      "name": "Lionmark Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/white-lion/4157.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 178081,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 253,
+        "width": 282,
+        "height": 845
+      },
+      "normalizedScale": 0.7375147928994082,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434502",
+          "name": "Mailcoat of Mayhem",
+          "slot": "BODY",
+          "modelId": 3601
+        },
+        {
+          "id": "434466",
+          "name": "Shinsteels of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 3602
+        },
+        {
+          "id": "434478",
+          "name": "Wristguards of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 3603
+        },
+        {
+          "id": "435546",
+          "name": "Steelhelm of Mayhem",
+          "slot": "HELM",
+          "modelId": 8210
+        },
+        {
+          "id": "434490",
+          "name": "Mane of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 8202
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3601],[\"BOOTS\",3602],[\"GLOVES\",3603],[\"HELM\",8210],[\"SHOULDER\",8202]]}",
+      "status": "ready",
+      "sha256": "c1341bbe09f2ddd77b3a2d8bafff13f1b20c4dac2091c016a81e8de1d7efcd17"
+    },
+    {
+      "id": "4181",
+      "name": "Lionmark Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/white-lion/4181.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 166092,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 373,
+        "y": 257,
+        "width": 278,
+        "height": 842
+      },
+      "normalizedScale": 0.7401425178147267,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "437923",
+          "name": "Axebelt of Ruin",
+          "slot": "BELT",
+          "modelId": 3606
+        },
+        {
+          "id": "434850",
+          "name": "Mailcoat of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434802",
+          "name": "Shinsteels of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434814",
+          "name": "Wristguards of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434826",
+          "name": "Steelhelm of Ruin",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434838",
+          "name": "Mane of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3606],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "83703a4c600d40d13cce4e9bddd3cf4e41a186c2a05a306bccf28b74a1f02178"
+    },
+    {
+      "id": "4322",
+      "name": "Keeper's Lionmark Kit",
+      "level": 20,
+      "image": "/armor-set-previews/white-lion/4322.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 170901,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 373,
+        "y": 255,
+        "width": 278,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "433010",
+          "name": "Keeper's Mailcoat",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433022",
+          "name": "Keeper's Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435522",
+          "name": "Keeper's Wristguards",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432962",
+          "name": "Keeper's Steelhelm",
+          "slot": "HELM",
+          "modelId": 8262
+        },
+        {
+          "id": "432986",
+          "name": "Keeper's Mane",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",8262],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "d55ce553a44ab25bf7e28f0f3dfaa7a860b74789ca7a17512d7ef9374421a95f"
+    },
+    {
+      "id": "4346",
+      "name": "Bloodlord Lionmark Kit",
+      "level": 55,
+      "image": "/armor-set-previews/white-lion/4346.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 186471,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 243,
+        "width": 274,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "10686",
+          "name": "Bloodlord Hide",
+          "slot": "BACK",
+          "modelId": 6285
+        },
+        {
+          "id": "10631",
+          "name": "Bloodlord Axebelt",
+          "slot": "BELT",
+          "modelId": 8252
+        },
+        {
+          "id": "10626",
+          "name": "Bloodlord Mailcoat",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "10628",
+          "name": "Bloodlord Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "10627",
+          "name": "Bloodlord Wristguards",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "10629",
+          "name": "Bloodlord Steelhelm",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "10630",
+          "name": "Bloodlord Mane",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6285],[\"BELT\",8252],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8213],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "5df42247a33c631f98490ddba25422b1e3d93e5f00813ee80d14d914c6efbbad"
+    },
+    {
+      "id": "4370",
+      "name": "Sentinel's Lionmark Kit",
+      "level": 60,
+      "image": "/armor-set-previews/white-lion/4370.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 174083,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 385,
+        "y": 251,
+        "width": 262,
+        "height": 848
+      },
+      "normalizedScale": 0.7349056603773584,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434682",
+          "name": "Sentinel Axebelt",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434718",
+          "name": "Sentinel Mailcoat",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434658",
+          "name": "Sentinel Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434670",
+          "name": "Sentinel Wristguards",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434706",
+          "name": "Sentinel Steelhelm",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "499918",
+          "name": "Sentinel Lionmark",
+          "slot": "JEWELLERY3",
+          "modelId": 968
+        },
+        {
+          "id": "434694",
+          "name": "Sentinel Mane",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",8212],[\"JEWELLERY3\",968],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "d2d8a68043293dbe58700c18616fcbfffdafb49cf6984d21ba6414e465db8edb"
+    },
+    {
+      "id": "4394",
+      "name": "Darkpromise Lionmark Kit",
+      "level": 65,
+      "image": "/armor-set-previews/white-lion/4394.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 204233,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 369,
+        "y": 235,
+        "width": 288,
+        "height": 863
+      },
+      "normalizedScale": 0.7221320973348783,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "421083",
+          "name": "Darkpromise Hide",
+          "slot": "BACK",
+          "modelId": 11944
+        },
+        {
+          "id": "421071",
+          "name": "Darkpromise Axebelt",
+          "slot": "BELT",
+          "modelId": 3612
+        },
+        {
+          "id": "421011",
+          "name": "Darkpromise Mailcoat",
+          "slot": "BODY",
+          "modelId": 3613
+        },
+        {
+          "id": "421047",
+          "name": "Darkpromise Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 3614
+        },
+        {
+          "id": "421059",
+          "name": "Darkpromise Wristguards",
+          "slot": "GLOVES",
+          "modelId": 3615
+        },
+        {
+          "id": "421035",
+          "name": "Darkpromise Steelhelm",
+          "slot": "HELM",
+          "modelId": 8214
+        },
+        {
+          "id": "421023",
+          "name": "Darkpromise Mane",
+          "slot": "SHOULDER",
+          "modelId": 8207
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11944],[\"BELT\",3612],[\"BODY\",3613],[\"BOOTS\",3614],[\"GLOVES\",3615],[\"HELM\",8214],[\"SHOULDER\",8207]]}",
+      "status": "ready",
+      "sha256": "64ee39c9c13208d34dde58954edc70c815553cb2ea906887bb62fde873b626a0"
+    },
+    {
+      "id": "4418",
+      "name": "Conqueror's Lionmark Kit",
+      "level": 50,
+      "image": "/armor-set-previews/white-lion/3010.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 177105,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 271,
+        "width": 264,
+        "height": 827
+      },
+      "normalizedScale": 0.7535671100362756,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434250",
+          "name": "Conqueror Axebelt",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434286",
+          "name": "Conqueror Mailcoat",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434226",
+          "name": "Conqueror Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434238",
+          "name": "Conqueror Wristguards",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434274",
+          "name": "Conqueror Steelhelm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434262",
+          "name": "Conqueror Mane",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3010",
+      "sha256": "9a8452f2135df79a9d554510dd1b44245f9377ad4b474b282f9e4285f2e5babe",
+      "reusedFrom": {
+        "career": "WHITE_LION",
+        "setId": "3010",
+        "image": "/armor-set-previews/white-lion/3010.png"
+      }
+    },
+    {
+      "id": "4442",
+      "name": "Invader's Lionmark Kit",
+      "level": 55,
+      "image": "/armor-set-previews/white-lion/4442.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 211324,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 356,
+        "y": 260,
+        "width": 302,
+        "height": 839
+      },
+      "normalizedScale": 0.7427890345649582,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434946",
+          "name": "Invader Axebelt",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "434982",
+          "name": "Invader Mailcoat",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434922",
+          "name": "Invader Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434934",
+          "name": "Invader Wristguards",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "434970",
+          "name": "Invader Steelhelm",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "437010",
+          "name": "Invader Greathorn",
+          "slot": "JEWELLERY4",
+          "modelId": 3932
+        },
+        {
+          "id": "434958",
+          "name": "Invader Mane",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY4\",3932],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "1b8bd96499b31e2afff2f10607794fbb03e84ca383ff3cae4cfa5efcd48cd9d7"
+    },
+    {
+      "id": "4466",
+      "name": "Warlord's Lionmark Kit",
+      "level": 70,
+      "image": "/armor-set-previews/white-lion/4466.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 216483,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 371,
+        "y": 253,
+        "width": 281,
+        "height": 846
+      },
+      "normalizedScale": 0.7366430260047281,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "14149",
+          "name": "Warlord Hide",
+          "slot": "BACK",
+          "modelId": 6749
+        },
+        {
+          "id": "435114",
+          "name": "Warlord Axebelt",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435138",
+          "name": "Warlord Mailcoat",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435066",
+          "name": "Warlord Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435078",
+          "name": "Warlord Wristguards",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435126",
+          "name": "Warlord Steelhelm",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435090",
+          "name": "Warlord Lionmark",
+          "slot": "JEWELLERY4",
+          "modelId": 968
+        },
+        {
+          "id": "435102",
+          "name": "Warlord Mane",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6749],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",968],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "9afdaa04587a2e6e64a22ce69ef78913cf7a0b64d0c83ad16c7641904677d40a"
+    },
+    {
+      "id": "4490",
+      "name": "King's Ransom Lionmark Kit",
+      "level": 65,
+      "image": "/armor-set-previews/white-lion/4490.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 246183,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 358,
+        "y": 257,
+        "width": 313,
+        "height": 842
+      },
+      "normalizedScale": 0.7401425178147267,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "435306",
+          "name": "Sovereign Hide of the Pridelord",
+          "slot": "BACK",
+          "modelId": 6749
+        },
+        {
+          "id": "435282",
+          "name": "Sovereign Axebelt of the Pridelord",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435318",
+          "name": "Sovereign Mailcoat of the Pridelord",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435234",
+          "name": "Sovereign Shinsteels of the Pridelord",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435246",
+          "name": "Sovereign Wristguards of the Pridelord",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435294",
+          "name": "Sovereign Steelhelm of the Pridelord",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435258",
+          "name": "Sovereign Greathorn of the Pridelord",
+          "slot": "JEWELLERY4",
+          "modelId": 3932
+        },
+        {
+          "id": "435270",
+          "name": "Sovereign Mane of the Pridelord",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6749],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",3932],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "74c76d92f5fd75305237bbb104965f2099f900005e2f725e7ab6914effdd1b20"
+    },
+    {
+      "id": "4918",
+      "name": "Tracker's Lionmark Kit",
+      "level": 20,
+      "image": "/armor-set-previews/white-lion/4918.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 171172,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 368,
+        "y": 257,
+        "width": 297,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "432010",
+          "name": "Tracker's Mailcoat",
+          "slot": "BODY",
+          "modelId": 3595
+        },
+        {
+          "id": "432022",
+          "name": "Tracker's Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 3596
+        },
+        {
+          "id": "432034",
+          "name": "Tracker's Wristguards",
+          "slot": "GLOVES",
+          "modelId": 3597
+        },
+        {
+          "id": "432082",
+          "name": "Tracker's Mane",
+          "slot": "SHOULDER",
+          "modelId": 8201
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3595],[\"BOOTS\",3596],[\"GLOVES\",3597],[\"SHOULDER\",8201]]}",
+      "status": "ready",
+      "sha256": "ad09751999426cd8f9a7254a3fd916f9a4ad81de7cd1d24cce9a970a34c0d12a"
+    },
+    {
+      "id": "4934",
+      "name": "Stalker's Lionmark Kit",
+      "level": 30,
+      "image": "/armor-set-previews/white-lion/4934.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 180267,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 262,
+        "width": 281,
+        "height": 839
+      },
+      "normalizedScale": 0.7427890345649582,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434598",
+          "name": "Stalker's Mailcoat",
+          "slot": "BODY",
+          "modelId": 3601
+        },
+        {
+          "id": "434562",
+          "name": "Stalker's Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 3602
+        },
+        {
+          "id": "434574",
+          "name": "Stalker's Wristguards",
+          "slot": "GLOVES",
+          "modelId": 3603
+        },
+        {
+          "id": "435570",
+          "name": "Stalker's Steelhelm",
+          "slot": "HELM",
+          "modelId": 12088
+        },
+        {
+          "id": "434586",
+          "name": "Stalker's Mane",
+          "slot": "SHOULDER",
+          "modelId": 12089
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3601],[\"BOOTS\",3602],[\"GLOVES\",3603],[\"HELM\",12088],[\"SHOULDER\",12089]]}",
+      "status": "ready",
+      "sha256": "ec722e6736e2c80e98d038b3af3ff415b02bb2092bd4f7fe70c7cd2336a4b7e9"
+    },
+    {
+      "id": "6018",
+      "name": "Braggart's Lionmark Kit",
+      "level": 10,
+      "image": "/armor-set-previews/white-lion/4010.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 144643,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 368,
+        "y": 255,
+        "width": 298,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "13000269",
+          "name": "Axebelt of the Braggart",
+          "slot": "BELT",
+          "modelId": 5919
+        },
+        {
+          "id": "13000018",
+          "name": "Mailcoat of the Braggart",
+          "slot": "BODY",
+          "modelId": 5920
+        },
+        {
+          "id": "13000042",
+          "name": "Shinsteels of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 6870
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5919],[\"BODY\",5920],[\"BOOTS\",6870]]}",
+      "status": "ready",
+      "reusedFromSetId": "4010",
+      "sha256": "1ff835859f56ba284fe19a91074b170fc5aa609dc6b63f2ceb41a706a15c3d4a",
+      "reusedFrom": {
+        "career": "WHITE_LION",
+        "setId": "4010",
+        "image": "/armor-set-previews/white-lion/4010.png"
+      }
+    },
+    {
+      "id": "6042",
+      "name": "Challenger's Lionmark Kit",
+      "level": 20,
+      "image": "/armor-set-previews/white-lion/6042.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 176621,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 368,
+        "y": 256,
+        "width": 297,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "13000066",
+          "name": "Mailcoat of the Challenger",
+          "slot": "BODY",
+          "modelId": 3595
+        },
+        {
+          "id": "13000114",
+          "name": "Shinsteels of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 3596
+        },
+        {
+          "id": "13000090",
+          "name": "Wristguards of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 3597
+        },
+        {
+          "id": "13000293",
+          "name": "Mane of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 3598
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3595],[\"BOOTS\",3596],[\"GLOVES\",3597],[\"SHOULDER\",3598]]}",
+      "status": "ready",
+      "sha256": "38890f25e0831181a6c57f1393904bba507da45c7e31741304a57311d275ca64"
+    },
+    {
+      "id": "6066",
+      "name": "Duelist's Lionmark Kit",
+      "level": 30,
+      "image": "/armor-set-previews/white-lion/4058.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 178453,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 249,
+        "width": 282,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "13000138",
+          "name": "Mailcoat of the Duelist",
+          "slot": "BODY",
+          "modelId": 3601
+        },
+        {
+          "id": "13000186",
+          "name": "Shinsteels of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 3602
+        },
+        {
+          "id": "13000162",
+          "name": "Wristguards of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 3603
+        },
+        {
+          "id": "13000210",
+          "name": "Steelhelm of the Duelist",
+          "slot": "HELM",
+          "modelId": 3605
+        },
+        {
+          "id": "13000234",
+          "name": "Mane of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 3604
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3601],[\"BOOTS\",3602],[\"GLOVES\",3603],[\"HELM\",3605],[\"SHOULDER\",3604]]}",
+      "status": "ready",
+      "reusedFromSetId": "4058",
+      "sha256": "60aaa9009d8cfe54fdf55eae7d0897c273b2eb6723c6ae8b187d38cbb4bf9d43",
+      "reusedFrom": {
+        "career": "WHITE_LION",
+        "setId": "4058",
+        "image": "/armor-set-previews/white-lion/4058.png"
+      }
+    },
+    {
+      "id": "6084",
+      "name": "Mercenary Lionmark Kit",
+      "level": 40,
+      "image": "/armor-set-previews/white-lion/4082.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 171124,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 376,
+        "y": 248,
+        "width": 282,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "437899",
+          "name": "Axebelt of the Mercenary",
+          "slot": "BELT",
+          "modelId": 3606
+        },
+        {
+          "id": "129837830",
+          "name": "Mailcoat of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837831",
+          "name": "Shinsteels of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837827",
+          "name": "Wristguards of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837828",
+          "name": "Steelhelm of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8267
+        },
+        {
+          "id": "129837829",
+          "name": "Mane of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3606],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8267],[\"SHOULDER\",8256]]}",
+      "status": "ready",
+      "reusedFromSetId": "4082",
+      "sha256": "4b2b3b708d7638216c6d06a3d1fa74ed99230349d075188d928bd4ce5431b1d1",
+      "reusedFrom": {
+        "career": "WHITE_LION",
+        "setId": "4082",
+        "image": "/armor-set-previews/white-lion/4082.png"
+      }
+    },
+    {
+      "id": "7055",
+      "name": "Onslaught Lionmark Kit",
+      "level": 60,
+      "image": "/armor-set-previews/white-lion/7055.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 189654,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 372,
+        "y": 251,
+        "width": 280,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2017154",
+          "name": "Onslaught Hide",
+          "slot": "BACK",
+          "modelId": 11003
+        },
+        {
+          "id": "2017130",
+          "name": "Onslaught Axebelt",
+          "slot": "BELT",
+          "modelId": 5896
+        },
+        {
+          "id": "2017092",
+          "name": "Onslaught Mailcoat",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017094",
+          "name": "Onslaught Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017093",
+          "name": "Onslaught Wristguards",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017090",
+          "name": "Onslaught Steelhelm",
+          "slot": "HELM",
+          "modelId": 8264
+        },
+        {
+          "id": "2017091",
+          "name": "Onslaught Mane",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11003],[\"BELT\",5896],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8264],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "sha256": "a7a1b9d864976ff1315445d1d2763644f50cf0f9465d3bf8b9048c82828308bf"
+    },
+    {
+      "id": "7118",
+      "name": "Vanquisher Lionmark Kit",
+      "level": 60,
+      "image": "/armor-set-previews/white-lion/7118.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 198836,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 373,
+        "y": 240,
+        "width": 278,
+        "height": 859
+      },
+      "normalizedScale": 0.7254947613504074,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "3347",
+          "name": "Vanquisher Hide",
+          "slot": "BACK",
+          "modelId": 11003
+        },
+        {
+          "id": "3330",
+          "name": "Vanquisher Axebelt",
+          "slot": "BELT",
+          "modelId": 8252
+        },
+        {
+          "id": "3210",
+          "name": "Vanquisher Mailcoat",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "3258",
+          "name": "Vanquisher Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "3234",
+          "name": "Vanquisher Wristguards",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "3282",
+          "name": "Vanquisher Steelhelm",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "3306",
+          "name": "Vanquisher Mane",
+          "slot": "SHOULDER",
+          "modelId": 8206
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11003],[\"BELT\",8252],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8215],[\"SHOULDER\",8206]]}",
+      "status": "ready",
+      "sha256": "a119f0a87313deb41ea4dc9ba8ead67371d85a5f213fb44e96a8ef0456a3dbd5"
+    },
+    {
+      "id": "7142",
+      "name": "Oppressor Lionmark Kit",
+      "level": 60,
+      "image": "/armor-set-previews/white-lion/7118.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 198836,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 373,
+        "y": 240,
+        "width": 278,
+        "height": 859
+      },
+      "normalizedScale": 0.7254947613504074,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "3371",
+          "name": "Oppressor Hide",
+          "slot": "BACK",
+          "modelId": 11003
+        },
+        {
+          "id": "3186",
+          "name": "Oppressor Axebelt",
+          "slot": "BELT",
+          "modelId": 8252
+        },
+        {
+          "id": "3066",
+          "name": "Oppressor Mailcoat",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "3114",
+          "name": "Oppressor Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "3090",
+          "name": "Oppressor Wristguards",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "3138",
+          "name": "Oppressor Steelhelm",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "3162",
+          "name": "Oppressor Mane",
+          "slot": "SHOULDER",
+          "modelId": 8206
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11003],[\"BELT\",8252],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8215],[\"SHOULDER\",8206]]}",
+      "status": "ready",
+      "reusedFromSetId": "7118",
+      "sha256": "a119f0a87313deb41ea4dc9ba8ead67371d85a5f213fb44e96a8ef0456a3dbd5",
+      "reusedFrom": {
+        "career": "WHITE_LION",
+        "setId": "7118",
+        "image": "/armor-set-previews/white-lion/7118.png"
+      }
+    },
+    {
+      "id": "7168",
+      "name": "Triumphant Lionmark Kit",
+      "level": 65,
+      "image": "/armor-set-previews/white-lion/7168.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 215279,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 355,
+        "y": 253,
+        "width": 305,
+        "height": 846
+      },
+      "normalizedScale": 0.7366430260047281,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "4731",
+          "name": "Triumphant Hide",
+          "slot": "BACK",
+          "modelId": 6285
+        },
+        {
+          "id": "4732",
+          "name": "Triumphant Axebelt",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4726",
+          "name": "Triumphant Mailcoat",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4728",
+          "name": "Triumphant Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4727",
+          "name": "Triumphant Wristguards",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4729",
+          "name": "Triumphant Steelhelm",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5129",
+          "name": "Triumphant Greathorn",
+          "slot": "JEWELLERY3",
+          "modelId": 967
+        },
+        {
+          "id": "4730",
+          "name": "Triumphant Mane",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6285],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",967],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "db4967d4490a1872ecf9b61bc22875275ffa14654baf4db336ee7ad9b73e13fb"
+    },
+    {
+      "id": "7192",
+      "name": "Victorious Lionmark Kit",
+      "level": 65,
+      "image": "/armor-set-previews/white-lion/7168.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 215279,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 355,
+        "y": 253,
+        "width": 305,
+        "height": 846
+      },
+      "normalizedScale": 0.7366430260047281,
+      "career": "WHITE_LION",
+      "race": "HIGH_ELF",
+      "characterId": "945154",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "4899",
+          "name": "Victorious Hide",
+          "slot": "BACK",
+          "modelId": 6285
+        },
+        {
+          "id": "4900",
+          "name": "Victorious Axebelt",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4894",
+          "name": "Victorious Mailcoat",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4896",
+          "name": "Victorious Shinsteels",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4895",
+          "name": "Victorious Wristguards",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4897",
+          "name": "Victorious Steelhelm",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5153",
+          "name": "Victorious Greathorn",
+          "slot": "JEWELLERY3",
+          "modelId": 967
+        },
+        {
+          "id": "4898",
+          "name": "Victorious Mane",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WHITE_LION\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6285],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",967],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7168",
+      "sha256": "db4967d4490a1872ecf9b61bc22875275ffa14654baf4db336ee7ad9b73e13fb",
+      "reusedFrom": {
+        "career": "WHITE_LION",
+        "setId": "7168",
+        "image": "/armor-set-previews/white-lion/7168.png"
+      }
+    }
+  ]
+}

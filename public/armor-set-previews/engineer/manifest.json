@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:04.595Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "ENGINEER",
+  "character": {
+    "id": "1093633",
+    "gender": "FEMALE",
+    "career": "ENGINEER",
+    "race": "DWARF"
+  },
+  "discoveredSetIds": [
+    "3003",
+    "3103",
+    "3189",
+    "3233",
+    "3257",
+    "3303",
+    "3327",
+    "3915",
+    "4003",
+    "4027",
+    "4051",
+    "4098",
+    "4102",
+    "4126",
+    "4150",
+    "4174",
+    "4315",
+    "4339",
+    "4363",
+    "4387",
+    "4411",
+    "4435",
+    "4459",
+    "4483",
+    "4903",
+    "4927",
+    "6003",
+    "6027",
+    "6051",
+    "6094",
+    "7040",
+    "7104",
+    "7127",
+    "7153",
+    "7177"
+  ],
+  "sets": [
+    {
+      "id": "3003",
+      "name": "Dominator's Work Kit",
+      "level": 50,
+      "image": "/armor-set-previews/engineer/3003.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 321125,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 315,
+        "y": 266,
+        "width": 473,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "1727",
+          "name": "Dominator Tool Belt",
+          "slot": "BELT",
+          "modelId": 6947
+        },
+        {
+          "id": "1763",
+          "name": "Dominator Bulwark",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "1703",
+          "name": "Dominator Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 6948
+        },
+        {
+          "id": "1715",
+          "name": "Dominator Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 6949
+        },
+        {
+          "id": "1751",
+          "name": "Dominator Hardhat",
+          "slot": "HELM",
+          "modelId": 2954
+        },
+        {
+          "id": "1739",
+          "name": "Dominator Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 5455
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6947],[\"BODY\",8258],[\"BOOTS\",6948],[\"GLOVES\",6949],[\"HELM\",2954],[\"SHOULDER\",5455]]}",
+      "status": "ready",
+      "sha256": "a42800a32de6ae5cdaf08396da84bd0b1026be1dcf61092102cf44a55a0103a4"
+    },
+    {
+      "id": "3103",
+      "name": "Work Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/engineer/3103.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 303293,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 247,
+        "width": 476,
+        "height": 858
+      },
+      "normalizedScale": 0.7263403263403263,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "1979",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1904",
+          "name": "Beastlord Bulwark",
+          "slot": "BODY",
+          "modelId": 5227
+        },
+        {
+          "id": "1928",
+          "name": "Beastlord Hardhat",
+          "slot": "HELM",
+          "modelId": 2954
+        },
+        {
+          "id": "2024",
+          "name": "Beastlord Band",
+          "slot": "JEWELLERY1",
+          "modelId": 963
+        },
+        {
+          "id": "2048",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 6706
+        },
+        {
+          "id": "1952",
+          "name": "Beastlord Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 8659
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6834],[\"BODY\",5227],[\"HELM\",2954],[\"JEWELLERY1\",963],[\"POCKET2\",6706],[\"SHOULDER\",8659]]}",
+      "status": "ready",
+      "sha256": "33790a7a9e69f6b6fb668c3289f388dab81d4cd65ef4688cbad92f50cf16bb4c"
+    },
+    {
+      "id": "3189",
+      "name": "Hunter's Work Kit",
+      "level": 10,
+      "image": "/armor-set-previews/engineer/3189.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 314643,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 299,
+        "width": 488,
+        "height": 769
+      },
+      "normalizedScale": 0.8104031209362808,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "2643",
+          "name": "Hunter's Bulwark",
+          "slot": "BODY",
+          "modelId": 6001
+        },
+        {
+          "id": "2667",
+          "name": "Hunter's Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 6861
+        },
+        {
+          "id": "7504",
+          "name": "Hunter's Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 6862
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6001],[\"BOOTS\",6861],[\"GLOVES\",6862]]}",
+      "status": "ready",
+      "sha256": "c5bd4ee068417fa1f16599d3633c91c98fb21b8b3d393237fb97858a6e444b2b"
+    },
+    {
+      "id": "3233",
+      "name": "Redeye Work Kit",
+      "level": 50,
+      "image": "/armor-set-previews/engineer/3233.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 404596,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 287,
+        "width": 497,
+        "height": 796
+      },
+      "normalizedScale": 0.7829145728643215,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "2017223",
+          "name": "Redeye Cape",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017656",
+          "name": "Redeye Tool-belt",
+          "slot": "BELT",
+          "modelId": 2024
+        },
+        {
+          "id": "2017218",
+          "name": "Redeye Bulwark",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "2017221",
+          "name": "Redeye Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "2017220",
+          "name": "Redeye Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "2017222",
+          "name": "Redeye Hardhat",
+          "slot": "HELM",
+          "modelId": 2029
+        },
+        {
+          "id": "2017219",
+          "name": "Redeye Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 2028
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10901],[\"BELT\",2024],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",2029],[\"SHOULDER\",2028]]}",
+      "status": "ready",
+      "sha256": "7e0f263ddc37adcd4aabe43b4aae3dc3a0da517260567b435a7b3ff40ff2d891"
+    },
+    {
+      "id": "3257",
+      "name": "Protector's Work Kit",
+      "level": 10,
+      "image": "/armor-set-previews/engineer/3257.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 305875,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 300,
+        "y": 291,
+        "width": 496,
+        "height": 799
+      },
+      "normalizedScale": 0.7799749687108886,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "182004",
+          "name": "Protector's Bulwark",
+          "slot": "BODY",
+          "modelId": 6001
+        },
+        {
+          "id": "182028",
+          "name": "Protector's Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 6861
+        },
+        {
+          "id": "182052",
+          "name": "Protector's Hardhat",
+          "slot": "HELM",
+          "modelId": 5251
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6001],[\"BOOTS\",6861],[\"HELM\",5251]]}",
+      "status": "ready",
+      "sha256": "16dd35d23b911849d0f605227241d8e1cb8305e1695c1266af2db95e209da560"
+    },
+    {
+      "id": "3303",
+      "name": "Work Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/engineer/3303.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 347424,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 281,
+        "width": 497,
+        "height": 807
+      },
+      "normalizedScale": 0.7722428748451052,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "5326",
+          "name": "Vale-Walker Tool Belt",
+          "slot": "BELT",
+          "modelId": 5976
+        },
+        {
+          "id": "5206",
+          "name": "Vale-Walker Bulwark",
+          "slot": "BODY",
+          "modelId": 5977
+        },
+        {
+          "id": "5254",
+          "name": "Vale-Walker Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 6957
+        },
+        {
+          "id": "5230",
+          "name": "Vale-Walker Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 6958
+        },
+        {
+          "id": "5278",
+          "name": "Vale-Walker Hardhat",
+          "slot": "HELM",
+          "modelId": 5980
+        },
+        {
+          "id": "5350",
+          "name": "Vale-Walker Gearwrench",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5302",
+          "name": "Vale-Walker Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 5978
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5976],[\"BODY\",5977],[\"BOOTS\",6957],[\"GLOVES\",6958],[\"HELM\",5980],[\"JEWELLERY1\",5139],[\"SHOULDER\",5978]]}",
+      "status": "ready",
+      "sha256": "fa23e879377631e215a7e2b92482ff1ad29150eee0ed89b5cf5ebfd88409e702"
+    },
+    {
+      "id": "3327",
+      "name": "Holdfast Work Kit",
+      "level": 30,
+      "image": "/armor-set-previews/engineer/3327.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 368851,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 306,
+        "y": 309,
+        "width": 487,
+        "height": 755
+      },
+      "normalizedScale": 0.8254304635761589,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "182628",
+          "name": "Holdfast Tool Belt",
+          "slot": "BELT",
+          "modelId": 5981
+        },
+        {
+          "id": "182556",
+          "name": "Holdfast Bulwark",
+          "slot": "BODY",
+          "modelId": 5982
+        },
+        {
+          "id": "182604",
+          "name": "Holdfast Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 6960
+        },
+        {
+          "id": "182580",
+          "name": "Holdfast Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 6961
+        },
+        {
+          "id": "182508",
+          "name": "Holdfast Hardhat",
+          "slot": "HELM",
+          "modelId": 7074
+        },
+        {
+          "id": "182532",
+          "name": "Holdfast Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 5983
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5981],[\"BODY\",5982],[\"BOOTS\",6960],[\"GLOVES\",6961],[\"HELM\",7074],[\"SHOULDER\",5983]]}",
+      "status": "ready",
+      "sha256": "f2925cf4ba10eec630ac77d06acb9f00992f6e2805b84d995a12f54c03419786"
+    },
+    {
+      "id": "3915",
+      "name": "City-Watch Work Kit",
+      "level": 20,
+      "image": "/armor-set-previews/engineer/3915.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 306642,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 301,
+        "y": 286,
+        "width": 499,
+        "height": 802
+      },
+      "normalizedScale": 0.7770573566084787,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "5424",
+          "name": "City-Watch Bulwark",
+          "slot": "BODY",
+          "modelId": 5993
+        },
+        {
+          "id": "5472",
+          "name": "City-Watch Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 6855
+        },
+        {
+          "id": "5448",
+          "name": "City-Watch Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 6853
+        },
+        {
+          "id": "5376",
+          "name": "City-Watch Hardhat",
+          "slot": "HELM",
+          "modelId": 7073
+        },
+        {
+          "id": "5400",
+          "name": "City-Watch Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 5994
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5993],[\"BOOTS\",6855],[\"GLOVES\",6853],[\"HELM\",7073],[\"SHOULDER\",5994]]}",
+      "status": "ready",
+      "sha256": "35182f32f599d32c9fb60ec718bd6271c45a53b0b25192d7814f3feaaa074781"
+    },
+    {
+      "id": "4003",
+      "name": "Decimator Work Kit",
+      "level": 10,
+      "image": "/armor-set-previews/engineer/4003.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 335869,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 299,
+        "y": 287,
+        "width": 498,
+        "height": 785
+      },
+      "normalizedScale": 0.7938853503184713,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "430123",
+          "name": "Decimator Tool Belt",
+          "slot": "BELT",
+          "modelId": 2000
+        },
+        {
+          "id": "430003",
+          "name": "Decimator Bulwark",
+          "slot": "BODY",
+          "modelId": 2001
+        },
+        {
+          "id": "430015",
+          "name": "Decimator Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 2002
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2000],[\"BODY\",2001],[\"BOOTS\",2002]]}",
+      "status": "ready",
+      "sha256": "98a3b77cb3501da6a27d31f16f766e5ae2787e82d26cae08e0aced41f98e529a"
+    },
+    {
+      "id": "4027",
+      "name": "Obliterator Work Kit",
+      "level": 20,
+      "image": "/armor-set-previews/engineer/4027.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 352979,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 300,
+        "y": 297,
+        "width": 502,
+        "height": 772
+      },
+      "normalizedScale": 0.8072538860103626,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "430051",
+          "name": "Obliterator Bulwark",
+          "slot": "BODY",
+          "modelId": 2007
+        },
+        {
+          "id": "430075",
+          "name": "Obliterator Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 2008
+        },
+        {
+          "id": "430063",
+          "name": "Obliterator Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 2009
+        },
+        {
+          "id": "430147",
+          "name": "Obliterator Hardhat",
+          "slot": "HELM",
+          "modelId": 2011
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2007],[\"BOOTS\",2008],[\"GLOVES\",2009],[\"HELM\",2011]]}",
+      "status": "ready",
+      "sha256": "b7459c28f203151f6500c663ad191b75ff9a1b81c3cc2284187578a989c2f983"
+    },
+    {
+      "id": "4051",
+      "name": "Devastator Work Kit",
+      "level": 30,
+      "image": "/armor-set-previews/engineer/4051.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 341545,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 282,
+        "width": 492,
+        "height": 790
+      },
+      "normalizedScale": 0.7888607594936708,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "434399",
+          "name": "Devastator Bulwark",
+          "slot": "BODY",
+          "modelId": 2019
+        },
+        {
+          "id": "434363",
+          "name": "Devastator Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 2020
+        },
+        {
+          "id": "434375",
+          "name": "Devastator Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 2021
+        },
+        {
+          "id": "435491",
+          "name": "Devastator Hardhat",
+          "slot": "HELM",
+          "modelId": 2023
+        },
+        {
+          "id": "434387",
+          "name": "Devastator Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 2022
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2019],[\"BOOTS\",2020],[\"GLOVES\",2021],[\"HELM\",2023],[\"SHOULDER\",2022]]}",
+      "status": "ready",
+      "sha256": "0c455b11a506fd10e064ba6e26977b183850c3cb5933d576c0d75a6959a7c887"
+    },
+    {
+      "id": "4098",
+      "name": "Annihilator Work Kit",
+      "level": 40,
+      "image": "/armor-set-previews/engineer/4098.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 384262,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 306,
+        "y": 308,
+        "width": 492,
+        "height": 756
+      },
+      "normalizedScale": 0.8243386243386243,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "437868",
+          "name": "Annihilator Tool Belt",
+          "slot": "BELT",
+          "modelId": 5973
+        },
+        {
+          "id": "434147",
+          "name": "Annihilator Bulwark",
+          "slot": "BODY",
+          "modelId": 5228
+        },
+        {
+          "id": "434099",
+          "name": "Annihilator Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "434111",
+          "name": "Annihilator Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "434123",
+          "name": "Annihilator Hardhat",
+          "slot": "HELM",
+          "modelId": 7076
+        },
+        {
+          "id": "434135",
+          "name": "Annihilator Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 5229
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5973],[\"BODY\",5228],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",7076],[\"SHOULDER\",5229]]}",
+      "status": "ready",
+      "sha256": "b2fc9d062d1c4b87b87a0be77bd8182394cd2d428b74f0c62a4a0d33c1c6b6a2"
+    },
+    {
+      "id": "4102",
+      "name": "Work Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/engineer/4102.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 304444,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 299,
+        "width": 487,
+        "height": 770
+      },
+      "normalizedScale": 0.8093506493506493,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "431003",
+          "name": "Bulwark of Carnage",
+          "slot": "BODY",
+          "modelId": 5998
+        },
+        {
+          "id": "431015",
+          "name": "Steeltoes of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6858
+        },
+        {
+          "id": "431123",
+          "name": "Work Gloves of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6859
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5998],[\"BOOTS\",6858],[\"GLOVES\",6859]]}",
+      "status": "ready",
+      "sha256": "c817e3eddab479f944543015b3be849ae751845b8e80fd1cd0498e000f4b4b4f"
+    },
+    {
+      "id": "4126",
+      "name": "Work Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/engineer/4126.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 369160,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 299,
+        "y": 300,
+        "width": 504,
+        "height": 771
+      },
+      "normalizedScale": 0.8083009079118028,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "431051",
+          "name": "Bulwark of Havoc",
+          "slot": "BODY",
+          "modelId": 2007
+        },
+        {
+          "id": "431063",
+          "name": "Steeltoes of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2008
+        },
+        {
+          "id": "431075",
+          "name": "Work Gloves of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2009
+        },
+        {
+          "id": "431147",
+          "name": "Sparkplate of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 5461
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2007],[\"BOOTS\",2008],[\"GLOVES\",2009],[\"SHOULDER\",5461]]}",
+      "status": "ready",
+      "sha256": "3727083dc26a972934b71b5f9889ea7c8dad3772879af65f2e48e48f61825c00"
+    },
+    {
+      "id": "4150",
+      "name": "Work Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/engineer/4150.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 330967,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 281,
+        "width": 492,
+        "height": 807
+      },
+      "normalizedScale": 0.7722428748451052,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "434495",
+          "name": "Bulwark of Mayhem",
+          "slot": "BODY",
+          "modelId": 2019
+        },
+        {
+          "id": "434459",
+          "name": "Steeltoes of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2020
+        },
+        {
+          "id": "434471",
+          "name": "Work Gloves of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2021
+        },
+        {
+          "id": "435539",
+          "name": "Hardhat of Mayhem",
+          "slot": "HELM",
+          "modelId": 2956
+        },
+        {
+          "id": "434483",
+          "name": "Sparkplate of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5459
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2019],[\"BOOTS\",2020],[\"GLOVES\",2021],[\"HELM\",2956],[\"SHOULDER\",5459]]}",
+      "status": "ready",
+      "sha256": "fdb066bb0f8915ffe15368b5f42625718f845d100012a94101c918febeab77ca"
+    },
+    {
+      "id": "4174",
+      "name": "Work Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/engineer/4174.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 365582,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 276,
+        "width": 497,
+        "height": 823
+      },
+      "normalizedScale": 0.7572296476306196,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "437916",
+          "name": "Tool Belt of Ruin",
+          "slot": "BELT",
+          "modelId": 5973
+        },
+        {
+          "id": "434843",
+          "name": "Bulwark of Ruin",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "434795",
+          "name": "Steeltoes of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "434807",
+          "name": "Work Gloves of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "434819",
+          "name": "Hardhat of Ruin",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "434831",
+          "name": "Sparkplate of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5973],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8213],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "1ffa1db33099c038f84cc5b65b4127c9fe42c1b28cebc6545e5662531e9eec95"
+    },
+    {
+      "id": "4315",
+      "name": "Keeper's Work Kit",
+      "level": 20,
+      "image": "/armor-set-previews/engineer/4315.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 375583,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 302,
+        "y": 308,
+        "width": 498,
+        "height": 757
+      },
+      "normalizedScale": 0.8232496697490091,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "433003",
+          "name": "Keeper's Bulwark",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433015",
+          "name": "Keeper's Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435515",
+          "name": "Keeper's Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 8245
+        },
+        {
+          "id": "432955",
+          "name": "Keeper's Hardhat",
+          "slot": "HELM",
+          "modelId": 7072
+        },
+        {
+          "id": "432979",
+          "name": "Keeper's Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8245],[\"HELM\",7072],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "200cd9271ec4b168a32328f80e054d35c6528479c84a3c3882ac0adfbba616f5"
+    },
+    {
+      "id": "4339",
+      "name": "Bloodlord Work Kit",
+      "level": 55,
+      "image": "/armor-set-previews/engineer/4339.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 385688,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 297,
+        "y": 258,
+        "width": 518,
+        "height": 837
+      },
+      "normalizedScale": 0.7445639187574671,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "10671",
+          "name": "Bloodlord Gearpack",
+          "slot": "BACK",
+          "modelId": 2945
+        },
+        {
+          "id": "10526",
+          "name": "Bloodlord Tool Belt",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "10521",
+          "name": "Bloodlord Bulwark",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "10523",
+          "name": "Bloodlord Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "10522",
+          "name": "Bloodlord Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "10524",
+          "name": "Bloodlord Hardhat",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "10525",
+          "name": "Bloodlord Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",2945],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "99f76783ba52a2340290c929a32b9685c957b8a0619f529e68de2ba577bd6f3d"
+    },
+    {
+      "id": "4363",
+      "name": "Sentinel's Work Kit",
+      "level": 60,
+      "image": "/armor-set-previews/engineer/4363.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 339085,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 281,
+        "width": 497,
+        "height": 807
+      },
+      "normalizedScale": 0.7722428748451052,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "434675",
+          "name": "Sentinel Tool Belt",
+          "slot": "BELT",
+          "modelId": 6947
+        },
+        {
+          "id": "434711",
+          "name": "Sentinel Bulwark",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "434651",
+          "name": "Sentinel Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 6948
+        },
+        {
+          "id": "434663",
+          "name": "Sentinel Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 6949
+        },
+        {
+          "id": "434699",
+          "name": "Sentinel Hardhat",
+          "slot": "HELM",
+          "modelId": 8268
+        },
+        {
+          "id": "499903",
+          "name": "Sentinel Band",
+          "slot": "JEWELLERY3",
+          "modelId": 963
+        },
+        {
+          "id": "434687",
+          "name": "Sentinel Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 8261
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6947],[\"BODY\",8258],[\"BOOTS\",6948],[\"GLOVES\",6949],[\"HELM\",8268],[\"JEWELLERY3\",963],[\"SHOULDER\",8261]]}",
+      "status": "ready",
+      "sha256": "02a0e77956c042ed30e7e25796b7d85dd816f5d4a87a953e0d2cacf15bc8db15"
+    },
+    {
+      "id": "4387",
+      "name": "Darkpromise Work Kit",
+      "level": 65,
+      "image": "/armor-set-previews/engineer/4387.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 382730,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 300,
+        "y": 312,
+        "width": 506,
+        "height": 791
+      },
+      "normalizedScale": 0.7878634639696586,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "421076",
+          "name": "Darkpromise Cape",
+          "slot": "BACK",
+          "modelId": 11930
+        },
+        {
+          "id": "421064",
+          "name": "Darkpromise Tool Belt",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "421004",
+          "name": "Darkpromise Bulwark",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "421040",
+          "name": "Darkpromise Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "421052",
+          "name": "Darkpromise Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "421028",
+          "name": "Darkpromise Hardhat",
+          "slot": "HELM",
+          "modelId": 2047
+        },
+        {
+          "id": "421016",
+          "name": "Darkpromise Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 2060
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11930],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",2047],[\"SHOULDER\",2060]]}",
+      "status": "ready",
+      "sha256": "59e08de2930372e20b1e308833031ed89e9ad9dc63affd284d8e1db4e9464730"
+    },
+    {
+      "id": "4411",
+      "name": "Conqueror's Work Kit",
+      "level": 50,
+      "image": "/armor-set-previews/engineer/3003.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 321125,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 315,
+        "y": 266,
+        "width": 473,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "434243",
+          "name": "Conqueror Tool Belt",
+          "slot": "BELT",
+          "modelId": 6947
+        },
+        {
+          "id": "434279",
+          "name": "Conqueror Bulwark",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "434219",
+          "name": "Conqueror Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 6948
+        },
+        {
+          "id": "434231",
+          "name": "Conqueror Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 6949
+        },
+        {
+          "id": "434267",
+          "name": "Conqueror Hardhat",
+          "slot": "HELM",
+          "modelId": 2954
+        },
+        {
+          "id": "434255",
+          "name": "Conqueror Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 5455
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6947],[\"BODY\",8258],[\"BOOTS\",6948],[\"GLOVES\",6949],[\"HELM\",2954],[\"SHOULDER\",5455]]}",
+      "status": "ready",
+      "reusedFromSetId": "3003",
+      "sha256": "a42800a32de6ae5cdaf08396da84bd0b1026be1dcf61092102cf44a55a0103a4",
+      "reusedFrom": {
+        "career": "ENGINEER",
+        "setId": "3003",
+        "image": "/armor-set-previews/engineer/3003.png"
+      }
+    },
+    {
+      "id": "4435",
+      "name": "Invader's Work Kit",
+      "level": 55,
+      "image": "/armor-set-previews/engineer/4435.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 396895,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 286,
+        "width": 496,
+        "height": 780
+      },
+      "normalizedScale": 0.7989743589743589,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "434939",
+          "name": "Invader Tool Belt",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434975",
+          "name": "Invader Bulwark",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434915",
+          "name": "Invader Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434927",
+          "name": "Invader Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434963",
+          "name": "Invader Hardhat",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "437003",
+          "name": "Invader Gearwrench",
+          "slot": "JEWELLERY4",
+          "modelId": 3941
+        },
+        {
+          "id": "434951",
+          "name": "Invader Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY4\",3941],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "89e66cf615ec918e9e43af7df4b6918c4d58ad565b4d19a5d37b7345f5ba320f"
+    },
+    {
+      "id": "4459",
+      "name": "Warlord's Work Kit",
+      "level": 70,
+      "image": "/armor-set-previews/engineer/4459.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 385557,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 301,
+        "y": 280,
+        "width": 500,
+        "height": 827
+      },
+      "normalizedScale": 0.7535671100362756,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "14029",
+          "name": "Warlord Cape",
+          "slot": "BACK",
+          "modelId": 1957
+        },
+        {
+          "id": "435107",
+          "name": "Warlord Tool Belt",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435131",
+          "name": "Warlord Bulwark",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435059",
+          "name": "Warlord Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435071",
+          "name": "Warlord Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435119",
+          "name": "Warlord Hardhat",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435083",
+          "name": "Warlord Band",
+          "slot": "JEWELLERY4",
+          "modelId": 963
+        },
+        {
+          "id": "435095",
+          "name": "Warlord Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",1957],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",963],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "e76326d05020e612eb79c509f73627ff237e765c9e134bc4bffb769e3f9c09c2"
+    },
+    {
+      "id": "4483",
+      "name": "King's Ransom Work Kit",
+      "level": 65,
+      "image": "/armor-set-previews/engineer/4483.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 347562,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 293,
+        "y": 301,
+        "width": 521,
+        "height": 807
+      },
+      "normalizedScale": 0.7722428748451052,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "435299",
+          "name": "Sovereign Gearpack of the Gadgetmaster",
+          "slot": "BACK",
+          "modelId": 1957
+        },
+        {
+          "id": "435275",
+          "name": "Sovereign Tool Belt of the Gadgetmaster",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435311",
+          "name": "Sovereign Bulwark of the Gadgetmaster",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435227",
+          "name": "Sovereign Steeltoes of the Gadgetmaster",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435239",
+          "name": "Sovereign Work Gloves of the Gadgetmaster",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435287",
+          "name": "Sovereign Hardhat of the Gadgetmaster",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435251",
+          "name": "Sovereign Gearwrench of the Gadgetmaster",
+          "slot": "JEWELLERY4",
+          "modelId": 3941
+        },
+        {
+          "id": "435263",
+          "name": "Sovereign Sparkplate of the Gadgetmaster",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",1957],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",3941],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "651618ee9e7da47adcd575722f175385ba98861d652d2d8b8665d866a7984cda"
+    },
+    {
+      "id": "4903",
+      "name": "Tracker's Work Kit",
+      "level": 20,
+      "image": "/armor-set-previews/engineer/4903.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 378484,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 299,
+        "y": 299,
+        "width": 504,
+        "height": 771
+      },
+      "normalizedScale": 0.8083009079118028,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "432003",
+          "name": "Tracker's Bulwark",
+          "slot": "BODY",
+          "modelId": 2007
+        },
+        {
+          "id": "432015",
+          "name": "Tracker's Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 2008
+        },
+        {
+          "id": "432027",
+          "name": "Tracker's Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 2009
+        },
+        {
+          "id": "432075",
+          "name": "Tracker's Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 2951
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2007],[\"BOOTS\",2008],[\"GLOVES\",2009],[\"SHOULDER\",2951]]}",
+      "status": "ready",
+      "sha256": "552700a83f7c3a2607d49ed5343e7295ab7d9f20f78b06eebe4be9ea0d432936"
+    },
+    {
+      "id": "4927",
+      "name": "Stalker's Work Kit",
+      "level": 30,
+      "image": "/armor-set-previews/engineer/4927.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 360546,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 297,
+        "width": 492,
+        "height": 773
+      },
+      "normalizedScale": 0.8062095730918498,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "434591",
+          "name": "Stalker's Bulwark",
+          "slot": "BODY",
+          "modelId": 2019
+        },
+        {
+          "id": "434555",
+          "name": "Stalker's Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 2020
+        },
+        {
+          "id": "434567",
+          "name": "Stalker's Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 2021
+        },
+        {
+          "id": "435563",
+          "name": "Stalker's Hardhat",
+          "slot": "HELM",
+          "modelId": 2957
+        },
+        {
+          "id": "434579",
+          "name": "Stalker's Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 5460
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2019],[\"BOOTS\",2020],[\"GLOVES\",2021],[\"HELM\",2957],[\"SHOULDER\",5460]]}",
+      "status": "ready",
+      "sha256": "09e9ee0f72d95b84d68aee0f8a342952404cbbbdd1fb19f8528a739c6a430b27"
+    },
+    {
+      "id": "6003",
+      "name": "Braggart's Work Kit",
+      "level": 10,
+      "image": "/armor-set-previews/engineer/4003.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 335869,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 299,
+        "y": 287,
+        "width": 498,
+        "height": 785
+      },
+      "normalizedScale": 0.7938853503184713,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "13000254",
+          "name": "Tool Belt of the Braggart",
+          "slot": "BELT",
+          "modelId": 2000
+        },
+        {
+          "id": "13000003",
+          "name": "Bulwark of the Braggart",
+          "slot": "BODY",
+          "modelId": 2001
+        },
+        {
+          "id": "13000027",
+          "name": "Steeltoes of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2002
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2000],[\"BODY\",2001],[\"BOOTS\",2002]]}",
+      "status": "ready",
+      "reusedFromSetId": "4003",
+      "sha256": "98a3b77cb3501da6a27d31f16f766e5ae2787e82d26cae08e0aced41f98e529a",
+      "reusedFrom": {
+        "career": "ENGINEER",
+        "setId": "4003",
+        "image": "/armor-set-previews/engineer/4003.png"
+      }
+    },
+    {
+      "id": "6027",
+      "name": "Challenger's Work Kit",
+      "level": 20,
+      "image": "/armor-set-previews/engineer/6027.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 362166,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 299,
+        "y": 299,
+        "width": 504,
+        "height": 771
+      },
+      "normalizedScale": 0.8083009079118028,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "13000051",
+          "name": "Bulwark of the Challenger",
+          "slot": "BODY",
+          "modelId": 2007
+        },
+        {
+          "id": "13000099",
+          "name": "Steeltoes of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2008
+        },
+        {
+          "id": "13000075",
+          "name": "Work Gloves of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2009
+        },
+        {
+          "id": "13000278",
+          "name": "Sparkplate of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2010
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2007],[\"BOOTS\",2008],[\"GLOVES\",2009],[\"SHOULDER\",2010]]}",
+      "status": "ready",
+      "sha256": "8935fbf1568ae7f81edcc665865941b195049b1ee03ebb5dc7bf8ff913503815"
+    },
+    {
+      "id": "6051",
+      "name": "Duelist's Work Kit",
+      "level": 30,
+      "image": "/armor-set-previews/engineer/4051.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 341545,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 282,
+        "width": 492,
+        "height": 790
+      },
+      "normalizedScale": 0.7888607594936708,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "13000123",
+          "name": "Bulwark of the Duelist",
+          "slot": "BODY",
+          "modelId": 2019
+        },
+        {
+          "id": "13000171",
+          "name": "Steeltoes of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2020
+        },
+        {
+          "id": "13000147",
+          "name": "Work Gloves of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2021
+        },
+        {
+          "id": "13000195",
+          "name": "Hardhat of the Duelist",
+          "slot": "HELM",
+          "modelId": 2023
+        },
+        {
+          "id": "13000219",
+          "name": "Sparkplate of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2022
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2019],[\"BOOTS\",2020],[\"GLOVES\",2021],[\"HELM\",2023],[\"SHOULDER\",2022]]}",
+      "status": "ready",
+      "reusedFromSetId": "4051",
+      "sha256": "0c455b11a506fd10e064ba6e26977b183850c3cb5933d576c0d75a6959a7c887",
+      "reusedFrom": {
+        "career": "ENGINEER",
+        "setId": "4051",
+        "image": "/armor-set-previews/engineer/4051.png"
+      }
+    },
+    {
+      "id": "6094",
+      "name": "Mercenary Work Kit",
+      "level": 40,
+      "image": "/armor-set-previews/engineer/4098.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 384262,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 306,
+        "y": 308,
+        "width": 492,
+        "height": 756
+      },
+      "normalizedScale": 0.8243386243386243,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "437892",
+          "name": "Tool Belt of the Mercenary",
+          "slot": "BELT",
+          "modelId": 5973
+        },
+        {
+          "id": "129838072",
+          "name": "Bulwark of the Mercenary",
+          "slot": "BODY",
+          "modelId": 5228
+        },
+        {
+          "id": "129838076",
+          "name": "Steeltoes of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "129838075",
+          "name": "Work Gloves of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "129838073",
+          "name": "Hardhat of the Mercenary",
+          "slot": "HELM",
+          "modelId": 7076
+        },
+        {
+          "id": "129838074",
+          "name": "Sparkplate of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 5229
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5973],[\"BODY\",5228],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",7076],[\"SHOULDER\",5229]]}",
+      "status": "ready",
+      "reusedFromSetId": "4098",
+      "sha256": "b2fc9d062d1c4b87b87a0be77bd8182394cd2d428b74f0c62a4a0d33c1c6b6a2",
+      "reusedFrom": {
+        "career": "ENGINEER",
+        "setId": "4098",
+        "image": "/armor-set-previews/engineer/4098.png"
+      }
+    },
+    {
+      "id": "7040",
+      "name": "Onslaught Work Kit",
+      "level": 60,
+      "image": "/armor-set-previews/engineer/7040.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 345482,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 278,
+        "width": 497,
+        "height": 821
+      },
+      "normalizedScale": 0.7590742996345918,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "2017147",
+          "name": "Onslaught Gearpack",
+          "slot": "BACK",
+          "modelId": 10996
+        },
+        {
+          "id": "2017123",
+          "name": "Onslaught Toolbelt",
+          "slot": "BELT",
+          "modelId": 5976
+        },
+        {
+          "id": "2017017",
+          "name": "Onslaught Bulwark",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017019",
+          "name": "Onslaught Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017018",
+          "name": "Onslaught Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017015",
+          "name": "Onslaught Hardhat",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "2017016",
+          "name": "Onslaught Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10996],[\"BELT\",5976],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8212],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "d558f8aec6e077d923f674a771bbfc6269213e5d0c23b8d46805b487985df92c"
+    },
+    {
+      "id": "7104",
+      "name": "Vanquisher Work Kit",
+      "level": 60,
+      "image": "/armor-set-previews/engineer/7104.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 376193,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 292,
+        "width": 504,
+        "height": 778
+      },
+      "normalizedScale": 0.8010282776349613,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "3340",
+          "name": "Vanquisher Gearpack",
+          "slot": "BACK",
+          "modelId": 10996
+        },
+        {
+          "id": "3315",
+          "name": "Vanquisher Tool Belt",
+          "slot": "BELT",
+          "modelId": 2043
+        },
+        {
+          "id": "3195",
+          "name": "Vanquisher Bulwark",
+          "slot": "BODY",
+          "modelId": 2044
+        },
+        {
+          "id": "3243",
+          "name": "Vanquisher Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 2045
+        },
+        {
+          "id": "3219",
+          "name": "Vanquisher Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 2046
+        },
+        {
+          "id": "3267",
+          "name": "Vanquisher Hardhat",
+          "slot": "HELM",
+          "modelId": 2041
+        },
+        {
+          "id": "3291",
+          "name": "Vanquisher Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 2036
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10996],[\"BELT\",2043],[\"BODY\",2044],[\"BOOTS\",2045],[\"GLOVES\",2046],[\"HELM\",2041],[\"SHOULDER\",2036]]}",
+      "status": "ready",
+      "sha256": "bdb97060ee5d6ed8301b28f8a23b9210f502f5d4b337d8d17adbb4c8ffbc1a37"
+    },
+    {
+      "id": "7127",
+      "name": "Oppressor Work Kit",
+      "level": 60,
+      "image": "/armor-set-previews/engineer/7104.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 376193,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 304,
+        "y": 292,
+        "width": 504,
+        "height": 778
+      },
+      "normalizedScale": 0.8010282776349613,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "3364",
+          "name": "Oppressor Gearpack",
+          "slot": "BACK",
+          "modelId": 10996
+        },
+        {
+          "id": "3171",
+          "name": "Oppressor Tool Belt",
+          "slot": "BELT",
+          "modelId": 2043
+        },
+        {
+          "id": "3051",
+          "name": "Oppressor Bulwark",
+          "slot": "BODY",
+          "modelId": 2044
+        },
+        {
+          "id": "3099",
+          "name": "Oppressor Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 2045
+        },
+        {
+          "id": "3075",
+          "name": "Oppressor Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 2046
+        },
+        {
+          "id": "3123",
+          "name": "Oppressor Hardhat",
+          "slot": "HELM",
+          "modelId": 2041
+        },
+        {
+          "id": "3147",
+          "name": "Oppressor Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 2036
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10996],[\"BELT\",2043],[\"BODY\",2044],[\"BOOTS\",2045],[\"GLOVES\",2046],[\"HELM\",2041],[\"SHOULDER\",2036]]}",
+      "status": "ready",
+      "reusedFromSetId": "7104",
+      "sha256": "bdb97060ee5d6ed8301b28f8a23b9210f502f5d4b337d8d17adbb4c8ffbc1a37",
+      "reusedFrom": {
+        "career": "ENGINEER",
+        "setId": "7104",
+        "image": "/armor-set-previews/engineer/7104.png"
+      }
+    },
+    {
+      "id": "7153",
+      "name": "Triumphant Work Kit",
+      "level": 65,
+      "image": "/armor-set-previews/engineer/7153.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 401446,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 297,
+        "y": 264,
+        "width": 513,
+        "height": 807
+      },
+      "normalizedScale": 0.7722428748451052,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "4626",
+          "name": "Triumphant Cape",
+          "slot": "BACK",
+          "modelId": 2945
+        },
+        {
+          "id": "4627",
+          "name": "Triumphant Tool Belt",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4621",
+          "name": "Triumphant Bulwark",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4623",
+          "name": "Triumphant Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4622",
+          "name": "Triumphant Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4624",
+          "name": "Triumphant Hardhat",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5114",
+          "name": "Triumphant Gearwrench",
+          "slot": "JEWELLERY3",
+          "modelId": 963
+        },
+        {
+          "id": "4625",
+          "name": "Triumphant Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",2945],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",963],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "9057c619d00aa48998adec4707013eec6ed0737e6e2aa74a1e7cdb2ce1adb030"
+    },
+    {
+      "id": "7177",
+      "name": "Victorious Work Kit",
+      "level": 65,
+      "image": "/armor-set-previews/engineer/7153.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 401446,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 297,
+        "y": 264,
+        "width": 513,
+        "height": 807
+      },
+      "normalizedScale": 0.7722428748451052,
+      "career": "ENGINEER",
+      "race": "DWARF",
+      "characterId": "1093633",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwf.glb",
+      "items": [
+        {
+          "id": "4794",
+          "name": "Victorious Cape",
+          "slot": "BACK",
+          "modelId": 2945
+        },
+        {
+          "id": "4795",
+          "name": "Victorious Tool Belt",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4789",
+          "name": "Victorious Bulwark",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4791",
+          "name": "Victorious Steeltoes",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4790",
+          "name": "Victorious Work Gloves",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4792",
+          "name": "Victorious Hardhat",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5138",
+          "name": "Victorious Gearwrench",
+          "slot": "JEWELLERY3",
+          "modelId": 963
+        },
+        {
+          "id": "4793",
+          "name": "Victorious Sparkplate",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ENGINEER\",\"race\":\"DWARF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",2945],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",963],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "7153",
+      "sha256": "9057c619d00aa48998adec4707013eec6ed0737e6e2aa74a1e7cdb2ce1adb030",
+      "reusedFrom": {
+        "career": "ENGINEER",
+        "setId": "7153",
+        "image": "/armor-set-previews/engineer/7153.png"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:23:47.028Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "SHAMAN",
+  "character": {
+    "id": "2339072",
+    "gender": "MALE",
+    "career": "SHAMAN",
+    "race": "GOBLIN"
+  },
+  "discoveredSetIds": [
+    "3014",
+    "3106",
+    "3176",
+    "3236",
+    "3268",
+    "3306",
+    "3338",
+    "3926",
+    "4014",
+    "4038",
+    "4062",
+    "4086",
+    "4113",
+    "4137",
+    "4161",
+    "4185",
+    "4302",
+    "4350",
+    "4374",
+    "4398",
+    "4422",
+    "4446",
+    "4470",
+    "4494",
+    "4906",
+    "4938",
+    "6006",
+    "6030",
+    "6054",
+    "6083",
+    "7043",
+    "7107",
+    "7130",
+    "7156",
+    "7180"
+  ],
+  "sets": [
+    {
+      "id": "3014",
+      "name": "Dominator's Waaaghbringa's Fings",
+      "level": 50,
+      "image": "/armor-set-previews/shaman/3014.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 281814,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 239,
+        "y": 280,
+        "width": 626,
+        "height": 826
+      },
+      "normalizedScale": 0.7544794188861985,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "1798",
+          "name": "Dominator Bitskeepa",
+          "slot": "BELT",
+          "modelId": 6983
+        },
+        {
+          "id": "1834",
+          "name": "Dominator Robefings",
+          "slot": "BODY",
+          "modelId": 5254
+        },
+        {
+          "id": "1774",
+          "name": "Dominator Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 6984
+        },
+        {
+          "id": "1786",
+          "name": "Dominator Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 6985
+        },
+        {
+          "id": "1822",
+          "name": "Dominator Waaaghat",
+          "slot": "HELM",
+          "modelId": 2347
+        },
+        {
+          "id": "1810",
+          "name": "Dominator Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 5779
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6983],[\"BODY\",5254],[\"BOOTS\",6984],[\"GLOVES\",6985],[\"HELM\",2347],[\"SHOULDER\",5779]]}",
+      "status": "ready",
+      "sha256": "443e639caa4b386e68b31a33eaf3a1971b80442f1546e31fd500d127cfd17d42"
+    },
+    {
+      "id": "3106",
+      "name": "Waaaghbringa's Fings of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/shaman/3106.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 360833,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 241,
+        "y": 269,
+        "width": 636,
+        "height": 846
+      },
+      "normalizedScale": 0.7366430260047281,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "1985",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1907",
+          "name": "Beastlord Robefings",
+          "slot": "BODY",
+          "modelId": 9723
+        },
+        {
+          "id": "1931",
+          "name": "Beastlord Waaaghat",
+          "slot": "HELM",
+          "modelId": 2329
+        },
+        {
+          "id": "2027",
+          "name": "Beastlord Waaagh Beads",
+          "slot": "JEWELLERY1",
+          "modelId": 959
+        },
+        {
+          "id": "2051",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1955",
+          "name": "Beastlord Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 8656
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",9723],[\"HELM\",2329],[\"JEWELLERY1\",959],[\"POCKET2\",3859],[\"SHOULDER\",8656]]}",
+      "status": "ready",
+      "sha256": "9c27520aefae8d18d3051bd6d897f226d70525eba5848166823db26d61495161"
+    },
+    {
+      "id": "3176",
+      "name": "Hunter's Waaaghbringa's Fings",
+      "level": 10,
+      "image": "/armor-set-previews/shaman/3176.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 343303,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 252,
+        "y": 332,
+        "width": 656,
+        "height": 704
+      },
+      "normalizedScale": 0.8195121951219513,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "2630",
+          "name": "Hunter's Robefings",
+          "slot": "BODY",
+          "modelId": 5275
+        },
+        {
+          "id": "2654",
+          "name": "Hunter's Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 6897
+        },
+        {
+          "id": "7507",
+          "name": "Hunter's Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 6898
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5275],[\"BOOTS\",6897],[\"GLOVES\",6898]]}",
+      "status": "ready",
+      "sha256": "33ebac3d142e88a6f85bbd5ece3d03af42deb6cfcb41a6b738bde489a3e37bdc"
+    },
+    {
+      "id": "3236",
+      "name": "Redeye Waaaghbringa's Fings",
+      "level": 50,
+      "image": "/armor-set-previews/shaman/3236.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 284098,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 267,
+        "y": 250,
+        "width": 608,
+        "height": 854
+      },
+      "normalizedScale": 0.7297423887587822,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "2017241",
+          "name": "Redeye Greencloak",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017659",
+          "name": "Redeye Bitskeepa",
+          "slot": "BELT",
+          "modelId": 6989
+        },
+        {
+          "id": "2017236",
+          "name": "Redeye Robefings",
+          "slot": "BODY",
+          "modelId": 5255
+        },
+        {
+          "id": "2017239",
+          "name": "Redeye Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017238",
+          "name": "Redeye Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017240",
+          "name": "Redeye Waaaghat",
+          "slot": "HELM",
+          "modelId": 5465
+        },
+        {
+          "id": "2017237",
+          "name": "Redeye Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 5045
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",6989],[\"BODY\",5255],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",5465],[\"SHOULDER\",5045]]}",
+      "status": "ready",
+      "sha256": "5cb96b653dd3701e557f1443f1dc6d02bec1ee71d22fdecc5b905fc0b09430dd"
+    },
+    {
+      "id": "3268",
+      "name": "Protector's Waaaghbringa's Fings",
+      "level": 10,
+      "image": "/armor-set-previews/shaman/3268.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 301281,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 273,
+        "y": 328,
+        "width": 601,
+        "height": 775
+      },
+      "normalizedScale": 0.8041290322580644,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "182015",
+          "name": "Protector's Robefings",
+          "slot": "BODY",
+          "modelId": 5275
+        },
+        {
+          "id": "182039",
+          "name": "Protector's Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 6897
+        },
+        {
+          "id": "182063",
+          "name": "Protector's Waaaghat",
+          "slot": "HELM",
+          "modelId": 5278
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5275],[\"BOOTS\",6897],[\"HELM\",5278]]}",
+      "status": "ready",
+      "sha256": "5a1465eb42128db38438a034f3ebf12ef5d5d34909439bf358bd7c204167c662"
+    },
+    {
+      "id": "3306",
+      "name": "Waaaghbringa's Fings of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/shaman/3306.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 303366,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 240,
+        "y": 241,
+        "width": 652,
+        "height": 866
+      },
+      "normalizedScale": 0.7196304849884526,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "5329",
+          "name": "Vale-Walker Bitskeepa",
+          "slot": "BELT",
+          "modelId": 6992
+        },
+        {
+          "id": "5209",
+          "name": "Vale-Walker Robefings",
+          "slot": "BODY",
+          "modelId": 5257
+        },
+        {
+          "id": "5257",
+          "name": "Vale-Walker Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 6993
+        },
+        {
+          "id": "5233",
+          "name": "Vale-Walker Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 6994
+        },
+        {
+          "id": "5281",
+          "name": "Vale-Walker Waaaghat",
+          "slot": "HELM",
+          "modelId": 5070
+        },
+        {
+          "id": "5353",
+          "name": "Vale-Walker Waaaghchain",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5305",
+          "name": "Vale-Walker Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 5044
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6992],[\"BODY\",5257],[\"BOOTS\",6993],[\"GLOVES\",6994],[\"HELM\",5070],[\"JEWELLERY1\",5139],[\"SHOULDER\",5044]]}",
+      "status": "ready",
+      "sha256": "5690e7a771da1b572dd01d8f803851ad1eecb26519dc83612061d6f2fe8c4e37"
+    },
+    {
+      "id": "3338",
+      "name": "Holdfast Waaaghbringa's Fings",
+      "level": 30,
+      "image": "/armor-set-previews/shaman/3338.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 257220,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 233,
+        "y": 256,
+        "width": 650,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "182639",
+          "name": "Holdfast Bitskeepa",
+          "slot": "BELT",
+          "modelId": 6995
+        },
+        {
+          "id": "182559",
+          "name": "Holdfast Robefings",
+          "slot": "BODY",
+          "modelId": 5261
+        },
+        {
+          "id": "182607",
+          "name": "Holdfast Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 6996
+        },
+        {
+          "id": "182583",
+          "name": "Holdfast Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 6997
+        },
+        {
+          "id": "182511",
+          "name": "Holdfast Waaaghat",
+          "slot": "HELM",
+          "modelId": 5267
+        },
+        {
+          "id": "182535",
+          "name": "Holdfast Shouldafings",
+          "slot": "SHOULDER",
+          "modelId": 5262
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6995],[\"BODY\",5261],[\"BOOTS\",6996],[\"GLOVES\",6997],[\"HELM\",5267],[\"SHOULDER\",5262]]}",
+      "status": "ready",
+      "sha256": "1b5c81c5044c6d39ad2faac7e22de0519a14ce343d3e5417eead257c8314ab3d"
+    },
+    {
+      "id": "3926",
+      "name": "City-Watch Waaaghbringa's Fings",
+      "level": 20,
+      "image": "/armor-set-previews/shaman/3926.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 324847,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 271,
+        "y": 324,
+        "width": 619,
+        "height": 778
+      },
+      "normalizedScale": 0.8010282776349613,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "5427",
+          "name": "City-Watch Robefings",
+          "slot": "BODY",
+          "modelId": 5271
+        },
+        {
+          "id": "5475",
+          "name": "City-Watch Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 6891
+        },
+        {
+          "id": "5451",
+          "name": "City-Watch Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 6892
+        },
+        {
+          "id": "5379",
+          "name": "City-Watch Waaaghat",
+          "slot": "HELM",
+          "modelId": 5266
+        },
+        {
+          "id": "5403",
+          "name": "City-Watch Shouldafings",
+          "slot": "SHOULDER",
+          "modelId": 5272
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5271],[\"BOOTS\",6891],[\"GLOVES\",6892],[\"HELM\",5266],[\"SHOULDER\",5272]]}",
+      "status": "ready",
+      "sha256": "64db286c12d6c9011c21ff03e699fcaf5f68adafd185475963a4f5deeb3d3c2c"
+    },
+    {
+      "id": "4014",
+      "name": "Decimator Waaaghbringa's Fings",
+      "level": 10,
+      "image": "/armor-set-previews/shaman/4014.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 296395,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 252,
+        "y": 332,
+        "width": 656,
+        "height": 704
+      },
+      "normalizedScale": 0.8195121951219513,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "430126",
+          "name": "Decimator Bits Keepa",
+          "slot": "BELT",
+          "modelId": 2306
+        },
+        {
+          "id": "430026",
+          "name": "Decimator Robefings",
+          "slot": "BODY",
+          "modelId": 2307
+        },
+        {
+          "id": "430038",
+          "name": "Decimator Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 2308
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2306],[\"BODY\",2307],[\"BOOTS\",2308]]}",
+      "status": "ready",
+      "sha256": "2eee8eb243e3c5a14f60655938ef5653ec06e225176d46cf604ea6ff9140fa5a"
+    },
+    {
+      "id": "4038",
+      "name": "Obliterator Waaaghbringa's Fings",
+      "level": 20,
+      "image": "/armor-set-previews/shaman/4038.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 327311,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 251,
+        "y": 301,
+        "width": 675,
+        "height": 736
+      },
+      "normalizedScale": 0.7964444444444445,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "430086",
+          "name": "Obliterator Robefings",
+          "slot": "BODY",
+          "modelId": 2313
+        },
+        {
+          "id": "430110",
+          "name": "Obliterator Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 2314
+        },
+        {
+          "id": "430098",
+          "name": "Obliterator Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 2315
+        },
+        {
+          "id": "430158",
+          "name": "Obliterator Waaaghat",
+          "slot": "HELM",
+          "modelId": 2317
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2313],[\"BOOTS\",2314],[\"GLOVES\",2315],[\"HELM\",2317]]}",
+      "status": "ready",
+      "sha256": "39d0fffb3e4ef23d4ba90e987876f185ffade8e73fac6f745d23683077dbede0"
+    },
+    {
+      "id": "4062",
+      "name": "Devastator Waaaghbringa's Fings",
+      "level": 30,
+      "image": "/armor-set-previews/shaman/4062.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 343450,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 203,
+        "y": 267,
+        "width": 726,
+        "height": 782
+      },
+      "normalizedScale": 0.7404958677685951,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "434446",
+          "name": "Devastator Robefings",
+          "slot": "BODY",
+          "modelId": 2319
+        },
+        {
+          "id": "434410",
+          "name": "Devastator Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 2320
+        },
+        {
+          "id": "434422",
+          "name": "Devastator Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 2321
+        },
+        {
+          "id": "435502",
+          "name": "Devastator Waaaghat",
+          "slot": "HELM",
+          "modelId": 2323
+        },
+        {
+          "id": "434434",
+          "name": "Devastator Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 2322
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2319],[\"BOOTS\",2320],[\"GLOVES\",2321],[\"HELM\",2323],[\"SHOULDER\",2322]]}",
+      "status": "ready",
+      "sha256": "cd715a5ad7a16768fafd9ceea205f740cb8813a597d9c7767c62a0132e7f04ca"
+    },
+    {
+      "id": "4086",
+      "name": "Annihilator Waaaghbringa's Fings",
+      "level": 40,
+      "image": "/armor-set-previews/shaman/4086.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 344717,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 247,
+        "y": 276,
+        "width": 645,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "437879",
+          "name": "Annihilator Bitskeepa",
+          "slot": "BELT",
+          "modelId": 2324
+        },
+        {
+          "id": "434206",
+          "name": "Annihilator Robefings",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434158",
+          "name": "Annihilator Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434170",
+          "name": "Annihilator Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434182",
+          "name": "Annihilator Waaaghat",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434194",
+          "name": "Annihilator Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2324],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "a4ee0cc73ecda1433aa1dc584e5b9c44dccf7a8cbaae6c59c107609131001ece"
+    },
+    {
+      "id": "4113",
+      "name": "Waaaghbringa’s Fings of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/shaman/4113.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 326035,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 252,
+        "y": 329,
+        "width": 658,
+        "height": 707
+      },
+      "normalizedScale": 0.8170212765957447,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "431026",
+          "name": "Robefings of Carnage",
+          "slot": "BODY",
+          "modelId": 5273
+        },
+        {
+          "id": "431038",
+          "name": "Morkyfeets of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6894
+        },
+        {
+          "id": "431126",
+          "name": "Greenbringas of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6895
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5273],[\"BOOTS\",6894],[\"GLOVES\",6895]]}",
+      "status": "ready",
+      "sha256": "899185e6669a0191ac821d31c288029369d54925bc1489934c10c91f323346ae"
+    },
+    {
+      "id": "4137",
+      "name": "Waaaghbringa’s Fings of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/shaman/4137.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 332570,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 251,
+        "y": 331,
+        "width": 674,
+        "height": 706
+      },
+      "normalizedScale": 0.7976261127596439,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "431086",
+          "name": "Robefings of Havoc",
+          "slot": "BODY",
+          "modelId": 2313
+        },
+        {
+          "id": "431098",
+          "name": "Morkyfeets of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2314
+        },
+        {
+          "id": "431110",
+          "name": "Greenbringas of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2315
+        },
+        {
+          "id": "431158",
+          "name": "Shouldafings of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 3324
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2313],[\"BOOTS\",2314],[\"GLOVES\",2315],[\"SHOULDER\",3324]]}",
+      "status": "ready",
+      "sha256": "41f4b86b6ed788f5776080f4df63fb165c62bfa8da27d6d485c83a0fa58fffa7"
+    },
+    {
+      "id": "4161",
+      "name": "Waaaghbringa's Fings of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/shaman/4161.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 295766,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 234,
+        "y": 265,
+        "width": 648,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "434542",
+          "name": "Robefings of Mayhem",
+          "slot": "BODY",
+          "modelId": 2319
+        },
+        {
+          "id": "434506",
+          "name": "Morkyfeets of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2320
+        },
+        {
+          "id": "434518",
+          "name": "Greenbringas of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2321
+        },
+        {
+          "id": "435550",
+          "name": "Waaaghat of Mayhem",
+          "slot": "HELM",
+          "modelId": 3322
+        },
+        {
+          "id": "434530",
+          "name": "Sholdafings of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5043
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2319],[\"BOOTS\",2320],[\"GLOVES\",2321],[\"HELM\",3322],[\"SHOULDER\",5043]]}",
+      "status": "ready",
+      "sha256": "7d6c683398310f382b945bf72dda9d5e9e590635504dae00d863790e279e67ff"
+    },
+    {
+      "id": "4185",
+      "name": "Waaaghbringa's Fings of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/shaman/4185.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 295516,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 242,
+        "y": 217,
+        "width": 673,
+        "height": 888
+      },
+      "normalizedScale": 0.7018018018018017,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "437927",
+          "name": "Bitskeepa of Ruin",
+          "slot": "BELT",
+          "modelId": 2324
+        },
+        {
+          "id": "434902",
+          "name": "Robefings of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434854",
+          "name": "Morkyfeets of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434866",
+          "name": "Greenbringas of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434878",
+          "name": "Waaaghat of Ruin",
+          "slot": "HELM",
+          "modelId": 8211
+        },
+        {
+          "id": "434890",
+          "name": "Sholdafings of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8203
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2324],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8211],[\"SHOULDER\",8203]]}",
+      "status": "ready",
+      "sha256": "36a42cf4f1f903f2b5460f4127b0c9ef10facb1859acb0291ddfdaa033612ac8"
+    },
+    {
+      "id": "4302",
+      "name": "Keeper's Waaaghbringa's Fings",
+      "level": 20,
+      "image": "/armor-set-previews/shaman/4302.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 281472,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 256,
+        "width": 633,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "433026",
+          "name": "Keeper's Robefings",
+          "slot": "BODY",
+          "modelId": 5269
+        },
+        {
+          "id": "433038",
+          "name": "Keeper's Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435526",
+          "name": "Keeper's Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432966",
+          "name": "Keeper's Waaaghat",
+          "slot": "HELM",
+          "modelId": 5265
+        },
+        {
+          "id": "432990",
+          "name": "Keeper's Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 5270
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5269],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",5265],[\"SHOULDER\",5270]]}",
+      "status": "ready",
+      "sha256": "76a34fccaac25c93140be66cad4d3f42d0159fbe7408b414dd8cf4077e29bd58"
+    },
+    {
+      "id": "4350",
+      "name": "Bloodlord Waaaghbringa's Fings",
+      "level": 55,
+      "image": "/armor-set-previews/shaman/4350.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 375788,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 167,
+        "y": 270,
+        "width": 739,
+        "height": 841
+      },
+      "normalizedScale": 0.7274695534506089,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "10674",
+          "name": "Bloodlord Greencloak",
+          "slot": "BACK",
+          "modelId": 10131
+        },
+        {
+          "id": "10547",
+          "name": "Bloodlord Bitskeepa",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "10542",
+          "name": "Bloodlord Robefings",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "10544",
+          "name": "Bloodlord Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "10543",
+          "name": "Bloodlord Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "10545",
+          "name": "Bloodlord Waaaghat",
+          "slot": "HELM",
+          "modelId": 2341
+        },
+        {
+          "id": "10546",
+          "name": "Bloodlord Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 8206
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10131],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",2341],[\"SHOULDER\",8206]]}",
+      "status": "ready",
+      "sha256": "fb9ecf1c13646469975c895d56b2c1966c7839dadc6a44d4d0cbfb2f0bfaf8c7"
+    },
+    {
+      "id": "4374",
+      "name": "Sentinel's Waaaghbringa's Fings",
+      "level": 60,
+      "image": "/armor-set-previews/shaman/4374.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 313717,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 239,
+        "y": 287,
+        "width": 653,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "434746",
+          "name": "Sentinel Bitskeepa",
+          "slot": "BELT",
+          "modelId": 6983
+        },
+        {
+          "id": "434782",
+          "name": "Sentinel Robefings",
+          "slot": "BODY",
+          "modelId": 5254
+        },
+        {
+          "id": "434722",
+          "name": "Sentinel Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 6984
+        },
+        {
+          "id": "434734",
+          "name": "Sentinel Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 6985
+        },
+        {
+          "id": "434770",
+          "name": "Sentinel Waaaghat",
+          "slot": "HELM",
+          "modelId": 5253
+        },
+        {
+          "id": "499906",
+          "name": "Sentinel Waaagh Beads",
+          "slot": "JEWELLERY3",
+          "modelId": 959
+        },
+        {
+          "id": "434758",
+          "name": "Sentinel Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 5252
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6983],[\"BODY\",5254],[\"BOOTS\",6984],[\"GLOVES\",6985],[\"HELM\",5253],[\"JEWELLERY3\",959],[\"SHOULDER\",5252]]}",
+      "status": "ready",
+      "sha256": "78261d1237dccf105afd62b06c48f08920ebf58f67a44056fe50eb6961b8f6e0"
+    },
+    {
+      "id": "4398",
+      "name": "Darkpromise Waaaghbringa's Fings",
+      "level": 65,
+      "image": "/armor-set-previews/shaman/4398.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 364944,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 255,
+        "y": 230,
+        "width": 664,
+        "height": 878
+      },
+      "normalizedScale": 0.7097949886104783,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "421207",
+          "name": "Darkpromise Greencloak",
+          "slot": "BACK",
+          "modelId": 11933
+        },
+        {
+          "id": "421195",
+          "name": "Darkpromise Bitskeepa",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "421135",
+          "name": "Darkpromise Robefings",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "421171",
+          "name": "Darkpromise Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "421183",
+          "name": "Darkpromise Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "421159",
+          "name": "Darkpromise Waaaghat",
+          "slot": "HELM",
+          "modelId": 3320
+        },
+        {
+          "id": "421147",
+          "name": "Darkpromise Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 15304
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11933],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",3320],[\"SHOULDER\",15304]]}",
+      "status": "ready",
+      "sha256": "56926d77653ab579f5291d3ec4ed839b77bb9abe5702b539229bc67101fc6a07"
+    },
+    {
+      "id": "4422",
+      "name": "Conqueror's Waaaghbringa's Fings",
+      "level": 50,
+      "image": "/armor-set-previews/shaman/3014.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 281814,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 239,
+        "y": 280,
+        "width": 626,
+        "height": 826
+      },
+      "normalizedScale": 0.7544794188861985,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "434314",
+          "name": "Conqueror Bitskeepa",
+          "slot": "BELT",
+          "modelId": 6983
+        },
+        {
+          "id": "434350",
+          "name": "Conqueror Robefings",
+          "slot": "BODY",
+          "modelId": 5254
+        },
+        {
+          "id": "434290",
+          "name": "Conqueror Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 6984
+        },
+        {
+          "id": "434302",
+          "name": "Conqueror Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 6985
+        },
+        {
+          "id": "434338",
+          "name": "Conqueror Waaaghat",
+          "slot": "HELM",
+          "modelId": 2347
+        },
+        {
+          "id": "434326",
+          "name": "Conqueror Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 5779
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6983],[\"BODY\",5254],[\"BOOTS\",6984],[\"GLOVES\",6985],[\"HELM\",2347],[\"SHOULDER\",5779]]}",
+      "status": "ready",
+      "reusedFromSetId": "3014",
+      "sha256": "443e639caa4b386e68b31a33eaf3a1971b80442f1546e31fd500d127cfd17d42",
+      "reusedFrom": {
+        "career": "SHAMAN",
+        "setId": "3014",
+        "image": "/armor-set-previews/shaman/3014.png"
+      }
+    },
+    {
+      "id": "4446",
+      "name": "Invader's Waaaghbringa's Fings",
+      "level": 55,
+      "image": "/armor-set-previews/shaman/4446.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 341752,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 276,
+        "y": 273,
+        "width": 614,
+        "height": 830
+      },
+      "normalizedScale": 0.7508433734939758,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "435010",
+          "name": "Invader Bitskeepa",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "435046",
+          "name": "Invader Robefings",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434986",
+          "name": "Invader Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434998",
+          "name": "Invader Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "435034",
+          "name": "Invader Waaaghat",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "437014",
+          "name": "Invader Waaaghchain",
+          "slot": "JEWELLERY4",
+          "modelId": 952
+        },
+        {
+          "id": "435022",
+          "name": "Invader Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY4\",952],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "589e64e3fe392558f8b32654dd4b64d76c818c8553e2b01b812a19102bd4ad75"
+    },
+    {
+      "id": "4470",
+      "name": "Warlord's Waaaghbringa's Fings",
+      "level": 70,
+      "image": "/armor-set-previews/shaman/4470.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 331273,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 255,
+        "y": 257,
+        "width": 615,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "14053",
+          "name": "Warlord Greencloak",
+          "slot": "BACK",
+          "modelId": 5464
+        },
+        {
+          "id": "435190",
+          "name": "Warlord Bitskeepa",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435214",
+          "name": "Warlord Robefings",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435142",
+          "name": "Warlord Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435154",
+          "name": "Warlord Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435202",
+          "name": "Warlord Waaaghat",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435166",
+          "name": "Warlord Waaagh Beads",
+          "slot": "JEWELLERY4",
+          "modelId": 959
+        },
+        {
+          "id": "435178",
+          "name": "Warlord Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",5464],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",959],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "18d313d1f98b9e3bccef7fe73127418fa90713f644e6e23060c4bff9d609c38e"
+    },
+    {
+      "id": "4494",
+      "name": "King's Ransom Waaaghbringa's Fings",
+      "level": 65,
+      "image": "/armor-set-previews/shaman/4494.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 380919,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 227,
+        "y": 280,
+        "width": 651,
+        "height": 828
+      },
+      "normalizedScale": 0.7526570048309178,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "435394",
+          "name": "Sovereign Waaaghfings of da Great Green",
+          "slot": "BACK",
+          "modelId": 5464
+        },
+        {
+          "id": "435370",
+          "name": "Sovereign Bitskeepa of da Great Green",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435406",
+          "name": "Sovereign Robefings of da Great Green",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435322",
+          "name": "Sovereign Morkyfeets of da Great Green",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435334",
+          "name": "Sovereign Greenbringas of da Great Green",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435382",
+          "name": "Sovereign Waaaghat of da Great Green",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435346",
+          "name": "Sovereign Waaaghchain of da Great Green",
+          "slot": "JEWELLERY4",
+          "modelId": 952
+        },
+        {
+          "id": "435358",
+          "name": "Sovereign Sholdafings of da Great Green",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",5464],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",952],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "1ada71bcdfa0962a6f208a180c51e1ce312604405e540bca3d8ad713f38be74e"
+    },
+    {
+      "id": "4906",
+      "name": "Tracker's Waaaghbringa's Fings",
+      "level": 20,
+      "image": "/armor-set-previews/shaman/4906.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 328925,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 251,
+        "y": 331,
+        "width": 674,
+        "height": 706
+      },
+      "normalizedScale": 0.7976261127596439,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "432038",
+          "name": "Tracker's Robefings",
+          "slot": "BODY",
+          "modelId": 2313
+        },
+        {
+          "id": "432050",
+          "name": "Tracker's Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 2314
+        },
+        {
+          "id": "432062",
+          "name": "Tracker's Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 2315
+        },
+        {
+          "id": "432086",
+          "name": "Tracker's Shouldafings",
+          "slot": "SHOULDER",
+          "modelId": 3325
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2313],[\"BOOTS\",2314],[\"GLOVES\",2315],[\"SHOULDER\",3325]]}",
+      "status": "ready",
+      "sha256": "499078ed12c8013f17d88f09ea60151b584d8d210be62fca8fa5462a57c6fe03"
+    },
+    {
+      "id": "4938",
+      "name": "Stalker's Waaaghbringa's Fings",
+      "level": 30,
+      "image": "/armor-set-previews/shaman/4938.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 400427,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 206,
+        "y": 251,
+        "width": 717,
+        "height": 826
+      },
+      "normalizedScale": 0.7497907949790795,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "434638",
+          "name": "Stalker's Robefings",
+          "slot": "BODY",
+          "modelId": 2319
+        },
+        {
+          "id": "434602",
+          "name": "Stalker's Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 2320
+        },
+        {
+          "id": "434614",
+          "name": "Stalker's Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 2321
+        },
+        {
+          "id": "435574",
+          "name": "Stalker's Waaaghat",
+          "slot": "HELM",
+          "modelId": 12082
+        },
+        {
+          "id": "434626",
+          "name": "Stalker's Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 12083
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2319],[\"BOOTS\",2320],[\"GLOVES\",2321],[\"HELM\",12082],[\"SHOULDER\",12083]]}",
+      "status": "ready",
+      "sha256": "55bd77c89139201fabf0b489d75cbdbaf11e1f84e8daf8f4da8174859c0263b0"
+    },
+    {
+      "id": "6006",
+      "name": "Braggart's Waaaghbringa's Fings",
+      "level": 10,
+      "image": "/armor-set-previews/shaman/4014.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 296395,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 252,
+        "y": 332,
+        "width": 656,
+        "height": 704
+      },
+      "normalizedScale": 0.8195121951219513,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "13000257",
+          "name": "Bits Keepa of the Braggart",
+          "slot": "BELT",
+          "modelId": 2306
+        },
+        {
+          "id": "13000006",
+          "name": "Robefings of the Braggart",
+          "slot": "BODY",
+          "modelId": 2307
+        },
+        {
+          "id": "13000030",
+          "name": "Morkyfeets of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2308
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2306],[\"BODY\",2307],[\"BOOTS\",2308]]}",
+      "status": "ready",
+      "reusedFromSetId": "4014",
+      "sha256": "2eee8eb243e3c5a14f60655938ef5653ec06e225176d46cf604ea6ff9140fa5a",
+      "reusedFrom": {
+        "career": "SHAMAN",
+        "setId": "4014",
+        "image": "/armor-set-previews/shaman/4014.png"
+      }
+    },
+    {
+      "id": "6030",
+      "name": "Challenger's Waaaghbringa's Fings",
+      "level": 20,
+      "image": "/armor-set-previews/shaman/6030.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 335345,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 251,
+        "y": 331,
+        "width": 674,
+        "height": 706
+      },
+      "normalizedScale": 0.7976261127596439,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "13000054",
+          "name": "Robefings of the Challenger",
+          "slot": "BODY",
+          "modelId": 2313
+        },
+        {
+          "id": "13000102",
+          "name": "Morkyfeets of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2314
+        },
+        {
+          "id": "13000078",
+          "name": "Greenbringas of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2315
+        },
+        {
+          "id": "13000281",
+          "name": "Shouldafings of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2316
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2313],[\"BOOTS\",2314],[\"GLOVES\",2315],[\"SHOULDER\",2316]]}",
+      "status": "ready",
+      "sha256": "281170843954e33acaedc4cbdb82246ec47b90e6ec2c17201b883937e89b62b9"
+    },
+    {
+      "id": "6054",
+      "name": "Duelist's Waaaghbringa's Fings",
+      "level": 30,
+      "image": "/armor-set-previews/shaman/4062.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 343450,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 203,
+        "y": 267,
+        "width": 726,
+        "height": 782
+      },
+      "normalizedScale": 0.7404958677685951,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "13000126",
+          "name": "Robefings of the Duelist",
+          "slot": "BODY",
+          "modelId": 2319
+        },
+        {
+          "id": "13000174",
+          "name": "Morkyfeets of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2320
+        },
+        {
+          "id": "13000150",
+          "name": "Greenbringas of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2321
+        },
+        {
+          "id": "13000198",
+          "name": "Waaaghat of the Duelist",
+          "slot": "HELM",
+          "modelId": 2323
+        },
+        {
+          "id": "13000222",
+          "name": "Sholdafings of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2322
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2319],[\"BOOTS\",2320],[\"GLOVES\",2321],[\"HELM\",2323],[\"SHOULDER\",2322]]}",
+      "status": "ready",
+      "reusedFromSetId": "4062",
+      "sha256": "cd715a5ad7a16768fafd9ceea205f740cb8813a597d9c7767c62a0132e7f04ca",
+      "reusedFrom": {
+        "career": "SHAMAN",
+        "setId": "4062",
+        "image": "/armor-set-previews/shaman/4062.png"
+      }
+    },
+    {
+      "id": "6083",
+      "name": "Mercenary Waaaghbringa's Fings",
+      "level": 40,
+      "image": "/armor-set-previews/shaman/4086.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 344717,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 247,
+        "y": 276,
+        "width": 645,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "437903",
+          "name": "Bitskeepa of the Mercenary",
+          "slot": "BELT",
+          "modelId": 2324
+        },
+        {
+          "id": "129838077",
+          "name": "Robefings of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129838081",
+          "name": "Morkyfeets of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129838080",
+          "name": "Greenbringas of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129838078",
+          "name": "Waaaghat of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129838079",
+          "name": "Sholdafings of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2324],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4086",
+      "sha256": "a4ee0cc73ecda1433aa1dc584e5b9c44dccf7a8cbaae6c59c107609131001ece",
+      "reusedFrom": {
+        "career": "SHAMAN",
+        "setId": "4086",
+        "image": "/armor-set-previews/shaman/4086.png"
+      }
+    },
+    {
+      "id": "7043",
+      "name": "Onslaught Waaaghbringa's Fings",
+      "level": 60,
+      "image": "/armor-set-previews/shaman/7043.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 317379,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 234,
+        "y": 228,
+        "width": 666,
+        "height": 882
+      },
+      "normalizedScale": 0.7065759637188208,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "2017158",
+          "name": "Onslaught Greencloak",
+          "slot": "BACK",
+          "modelId": 11001
+        },
+        {
+          "id": "2017134",
+          "name": "Onslaught Bitskeepa",
+          "slot": "BELT",
+          "modelId": 6992
+        },
+        {
+          "id": "2017032",
+          "name": "Onslaught Robefings",
+          "slot": "BODY",
+          "modelId": 5257
+        },
+        {
+          "id": "2017034",
+          "name": "Onslaught Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 6993
+        },
+        {
+          "id": "2017033",
+          "name": "Onslaught Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 6994
+        },
+        {
+          "id": "2017030",
+          "name": "Onslaught Waaaghat",
+          "slot": "HELM",
+          "modelId": 5260
+        },
+        {
+          "id": "2017031",
+          "name": "Onslaught Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 5258
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11001],[\"BELT\",6992],[\"BODY\",5257],[\"BOOTS\",6993],[\"GLOVES\",6994],[\"HELM\",5260],[\"SHOULDER\",5258]]}",
+      "status": "ready",
+      "sha256": "c59fcef30fa40fc9d5aa5f0529bc317995bc1722cdb287c9ed008eb778fb504e"
+    },
+    {
+      "id": "7107",
+      "name": "Vanquisher Waaaghbringa's Fings",
+      "level": 60,
+      "image": "/armor-set-previews/shaman/7107.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 375358,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 211,
+        "y": 221,
+        "width": 722,
+        "height": 892
+      },
+      "normalizedScale": 0.6986547085201793,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "3351",
+          "name": "Vanquisher Greencloak",
+          "slot": "BACK",
+          "modelId": 11001
+        },
+        {
+          "id": "3318",
+          "name": "Vanquisher Bitskeepa",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "3198",
+          "name": "Vanquisher Robefings",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "3246",
+          "name": "Vanquisher Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "3222",
+          "name": "Vanquisher Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "3270",
+          "name": "Vanquisher Waaaghat",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "3294",
+          "name": "Vanquisher Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11001],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "addf512032f8a4377567c62629772e8eec9e1ce5c66faea6830f7e2e4b41198b"
+    },
+    {
+      "id": "7130",
+      "name": "Oppressor Waaaghbringa's Fings",
+      "level": 60,
+      "image": "/armor-set-previews/shaman/7107.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 375358,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 211,
+        "y": 221,
+        "width": 722,
+        "height": 892
+      },
+      "normalizedScale": 0.6986547085201793,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "3375",
+          "name": "Oppressor Greencloak",
+          "slot": "BACK",
+          "modelId": 11001
+        },
+        {
+          "id": "3174",
+          "name": "Oppressor Bitskeepa",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "3054",
+          "name": "Oppressor Robefings",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "3102",
+          "name": "Oppressor Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "3078",
+          "name": "Oppressor Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "3126",
+          "name": "Oppressor Waaaghat",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "3150",
+          "name": "Oppressor Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11001],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7107",
+      "sha256": "addf512032f8a4377567c62629772e8eec9e1ce5c66faea6830f7e2e4b41198b",
+      "reusedFrom": {
+        "career": "SHAMAN",
+        "setId": "7107",
+        "image": "/armor-set-previews/shaman/7107.png"
+      }
+    },
+    {
+      "id": "7156",
+      "name": "Triumphant Waaaghbringa's Fings",
+      "level": 65,
+      "image": "/armor-set-previews/shaman/7156.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 362191,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 274,
+        "y": 265,
+        "width": 620,
+        "height": 838
+      },
+      "normalizedScale": 0.7436754176610978,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "4647",
+          "name": "Triumphant Greencloak",
+          "slot": "BACK",
+          "modelId": 10131
+        },
+        {
+          "id": "4648",
+          "name": "Triumphant Bitskeepa",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4642",
+          "name": "Triumphant Robefings",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4644",
+          "name": "Triumphant Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4643",
+          "name": "Triumphant Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4645",
+          "name": "Triumphant Waaaghat",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5117",
+          "name": "Triumphant Waaaghchain",
+          "slot": "JEWELLERY3",
+          "modelId": 959
+        },
+        {
+          "id": "4646",
+          "name": "Triumphant Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10131],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",959],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "86e883088b6b349ca68df2782074a35002df5cc4d76686df74d7af88499ff51d"
+    },
+    {
+      "id": "7180",
+      "name": "Victorious Waaaghbringa's Fings",
+      "level": 65,
+      "image": "/armor-set-previews/shaman/7156.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 362191,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 274,
+        "y": 265,
+        "width": 620,
+        "height": 838
+      },
+      "normalizedScale": 0.7436754176610978,
+      "career": "SHAMAN",
+      "race": "GOBLIN",
+      "characterId": "2339072",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "4815",
+          "name": "Victorious Greencloak",
+          "slot": "BACK",
+          "modelId": 10131
+        },
+        {
+          "id": "4816",
+          "name": "Victorious Bitskeepa",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4810",
+          "name": "Victorious Robefings",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4812",
+          "name": "Victorious Morkyfeets",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4811",
+          "name": "Victorious Greenbringas",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4813",
+          "name": "Victorious Waaaghat",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5141",
+          "name": "Victorious Waaaghchain",
+          "slot": "JEWELLERY3",
+          "modelId": 959
+        },
+        {
+          "id": "4814",
+          "name": "Victorious Sholdafings",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SHAMAN\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10131],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",959],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "7156",
+      "sha256": "86e883088b6b349ca68df2782074a35002df5cc4d76686df74d7af88499ff51d",
+      "reusedFrom": {
+        "career": "SHAMAN",
+        "setId": "7156",
+        "image": "/armor-set-previews/shaman/7156.png"
+      }
+    }
+  ]
+}

@@ -5,6 +5,8 @@ const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
 const apiUrl = 'https://production-api.waremu.com/graphql/';
 const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4184';
+const apiThrottleMs = 250;
+let lastProductionApiRequest = 0;
 const career = process.env.ARMOR_PREVIEW_CAREER ?? 'IRON_BREAKER';
 const characterId = process.env.ARMOR_PREVIEW_CHARACTER_ID;
 const background = process.env.ARMOR_PREVIEW_BACKGROUND ?? '#252525';
@@ -64,6 +66,12 @@ const toGearPreviewSlot = (slot) =>
   slot === 'EITHER_HAND' ? 'MAIN_HAND' : slot;
 
 const queryApi = async (query, variables) => {
+  const elapsed = Date.now() - lastProductionApiRequest;
+  if (elapsed < apiThrottleMs)
+    await new Promise((resolve) =>
+      setTimeout(resolve, apiThrottleMs - elapsed),
+    );
+  lastProductionApiRequest = Date.now();
   const response = await fetch(apiUrl, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -89,23 +97,67 @@ const getAuthoritativeSets = async () => {
   const sourceIds = getCatalogueSourceIds();
   const foundSets = new Map();
   const seedBySetId = new Map();
+  const priorSetsById = new Map(
+    (priorManifest?.sets ?? []).map((set) => [set.id, set]),
+  );
+  let setIds =
+    requestedSetIds ??
+    priorManifest?.discoveredSetIds ??
+    priorManifest?.sets?.map((record) => record.id);
+  if (Array.isArray(setIds) && setIds.length) {
+    for (const setId of setIds) {
+      const seed = priorSetsById.get(setId)?.items?.find((item) => item.id)?.id;
+      if (seed) seedBySetId.set(setId, seed);
+    }
+  } else {
+    setIds = undefined;
+  }
   const query = `query ArmorSetPreviewSourceItems($ids:[ID!]!,$first:Int!) {
     items(where:{id:{in:$ids}},first:$first) {
       nodes { id itemSet { id name level } }
     }
   }`;
-  for (let offset = 0; offset < sourceIds.length; offset += 50) {
-    const ids = sourceIds.slice(offset, offset + 50);
-    const data = await queryApi(query, { ids, first: ids.length });
-    for (const item of data.items?.nodes ?? [])
-      if (item.itemSet) {
-        seedBySetId.set(item.itemSet.id, item.id);
-        foundSets.set(item.itemSet.id, item.itemSet);
-      }
+  const needsSourceScan =
+    !setIds ||
+    setIds.some(
+      (setId) =>
+        !seedBySetId.has(setId) &&
+        !isValidCachedImage(
+          path.join(outputDirectory, `${setId}.png`),
+          priorSetsById.get(setId),
+        ),
+    );
+  if (needsSourceScan) {
+    for (let offset = 0; offset < sourceIds.length; offset += 50) {
+      const ids = sourceIds.slice(offset, offset + 50);
+      const data = await queryApi(query, { ids, first: ids.length });
+      for (const item of data.items?.nodes ?? [])
+        if (item.itemSet) {
+          seedBySetId.set(item.itemSet.id, item.id);
+          foundSets.set(item.itemSet.id, item.itemSet);
+        }
+    }
+    if (!setIds) setIds = [...foundSets.keys()].toSorted();
   }
-  const setIds = requestedSetIds ?? [...foundSets.keys()].toSorted();
   const missingSetIds = setIds.filter((id) => !foundSets.has(id));
-  if (missingSetIds.length)
+  const unresolvedSetIds = setIds.filter(
+    (id) =>
+      !isValidCachedImage(
+        path.join(outputDirectory, `${id}.png`),
+        priorSetsById.get(id),
+      ),
+  );
+  const missingSeeds = unresolvedSetIds.filter((id) => !seedBySetId.has(id));
+  if (missingSeeds.length && needsSourceScan)
+    throw new Error(
+      `The production API did not return source item IDs for sets: ${missingSeeds.join(', ')}`,
+    );
+  if (
+    !requestedSetIds &&
+    !priorManifest?.sets?.length &&
+    !priorManifest?.discoveredSetIds &&
+    missingSetIds.length
+  )
     throw new Error(
       `The production API did not return set IDs: ${missingSetIds.join(', ')}`,
     );
@@ -123,8 +175,8 @@ const getAuthoritativeSets = async () => {
       );
     foundSets.set(setId, itemSet);
   };
-  for (let offset = 0; offset < setIds.length; offset += 3) {
-    const batch = setIds.slice(offset, offset + 3);
+  for (let offset = 0; offset < unresolvedSetIds.length; offset += 3) {
+    const batch = unresolvedSetIds.slice(offset, offset + 3);
     if (batch.length === 1) {
       await fetchMembership(batch[0]);
       continue;
@@ -157,10 +209,20 @@ const getAuthoritativeSets = async () => {
       for (const setId of batch) await fetchMembership(setId);
     }
   }
-  return setIds.map((id) => foundSets.get(id));
+  return {
+    setIds,
+    sets: new Map(unresolvedSetIds.map((id) => [id, foundSets.get(id)])),
+  };
 };
 
 const getCharacter = async () => {
+  if (
+    !characterId &&
+    priorManifest?.career === career &&
+    priorManifest.character?.career === career
+  ) {
+    return priorManifest.character;
+  }
   const preferredCharacterId = characterId ?? priorManifest?.character?.id;
   const data = preferredCharacterId
     ? await queryApi(
@@ -521,8 +583,7 @@ const captureSet = async (browser, character, set) => {
 };
 
 (async () => {
-  const authoritativeSets = await getAuthoritativeSets();
-  const sets = new Map(authoritativeSets.map((set) => [set.id, set]));
+  const { setIds: targetSetIds, sets } = await getAuthoritativeSets();
   const character = await getCharacter();
   if (
     priorManifest &&
@@ -561,6 +622,9 @@ const captureSet = async (browser, character, set) => {
     },
     career,
     character,
+    discoveredSetIds:
+      priorManifest?.discoveredSetIds ??
+      (requestedSetIds ? undefined : targetSetIds),
     sets: priorManifest?.sets ?? [],
   };
   const manifestSetsById = new Map(manifest.sets.map((set) => [set.id, set]));
@@ -580,126 +644,143 @@ const captureSet = async (browser, character, set) => {
     manifest.generatedAt = new Date().toISOString();
     fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   };
-  await withGearPreviewBrowser(async (browser) => {
-    for (const id of sets.keys()) {
-      const set = sets.get(id);
-      const outputPath = path.join(outputDirectory, `${id}.png`);
-      const existingRecord = manifestSetsById.get(id);
-      let fingerprint;
-      try {
-        fingerprint = appearanceFingerprint(character, set);
-      } catch (error) {
-        const record = {
-          id,
-          name: set?.name ?? id,
-          level: set?.level ?? null,
-          status: 'unavailable',
-          unavailableReason: String(error?.message ?? error),
-          career,
-          characterId: character.id,
-          gender: character.gender,
-          race: character.race ?? null,
-          items: set?.items ?? [],
-          checkedAt: new Date().toISOString(),
-        };
-        manifestSetsById.set(id, record);
-        unavailable.push({
-          id,
-          name: record.name,
-          reason: record.unavailableReason,
-        });
-        saveManifest();
-        continue;
-      }
-      if (isValidCachedImage(outputPath, existingRecord)) {
-        if (
-          existingRecord.status !== 'ready' ||
-          existingRecord.appearanceFingerprint !== fingerprint
-        ) {
-          manifestSetsById.set(id, {
-            ...existingRecord,
-            status: 'ready',
-            appearanceFingerprint: fingerprint,
+  const allSetIds = targetSetIds;
+  const pendingSetIds = allSetIds.filter((id) => {
+    const record = manifestSetsById.get(id);
+    return !isValidCachedImage(path.join(outputDirectory, `${id}.png`), record);
+  });
+  const setsPerBrowserRun = 4;
+  for (
+    let offset = 0;
+    offset < pendingSetIds.length;
+    offset += setsPerBrowserRun
+  ) {
+    const browserSetIds = pendingSetIds.slice(
+      offset,
+      offset + setsPerBrowserRun,
+    );
+    await withGearPreviewBrowser(async (browser) => {
+      for (const id of browserSetIds) {
+        const set = sets.get(id);
+        const outputPath = path.join(outputDirectory, `${id}.png`);
+        const existingRecord = manifestSetsById.get(id);
+        if (isValidCachedImage(outputPath, existingRecord)) {
+          if (existingRecord.status !== 'ready') {
+            manifestSetsById.set(id, {
+              ...existingRecord,
+              status: 'ready',
+            });
+            saveManifest();
+          }
+          continue;
+        }
+        let fingerprint;
+        try {
+          fingerprint = appearanceFingerprint(character, set);
+        } catch (error) {
+          const captureError = String(error?.message ?? error);
+          const retryable =
+            /browser run exceeded|target page, context or browser has been closed|browser has been closed/i.test(
+              captureError,
+            );
+          const record = {
+            id,
+            name: set?.name ?? id,
+            level: set?.level ?? null,
+            status: retryable ? 'retryable' : 'unavailable',
+            ...(retryable
+              ? { retryReason: captureError }
+              : { unavailableReason: captureError }),
             career,
             characterId: character.id,
             gender: character.gender,
             race: character.race ?? null,
+            items: set?.items ?? [],
+            checkedAt: new Date().toISOString(),
+          };
+          manifestSetsById.set(id, record);
+          if (!retryable) {
+            unavailable.push({
+              id,
+              name: record.name,
+              reason: record.unavailableReason,
+            });
+          }
+          saveManifest();
+          continue;
+        }
+        const duplicate = validFingerprints.get(fingerprint);
+        if (
+          duplicate &&
+          isValidCachedImage(
+            path.join(outputDirectory, `${duplicate.id}.png`),
+            duplicate,
+          )
+        ) {
+          fs.copyFileSync(
+            path.join(outputDirectory, `${duplicate.id}.png`),
+            outputPath,
+          );
+          manifestSetsById.set(id, {
+            ...duplicate,
+            id,
+            name: set.name,
+            level: set.level,
+            image: `/armor-set-previews/${careerSlug}/${id}.png`,
+            bytes: fs.statSync(outputPath).size,
+            items: makeSetHash(character, set).items.map(
+              ({ id: itemId, name, slot, modelId }) => ({
+                id: itemId,
+                name,
+                slot,
+                modelId,
+              }),
+            ),
+            appearanceFingerprint: fingerprint,
+            reusedFromSetId: duplicate.id,
           });
           saveManifest();
+          continue;
         }
-        continue;
-      }
-      const duplicate = validFingerprints.get(fingerprint);
-      if (
-        duplicate &&
-        isValidCachedImage(
-          path.join(outputDirectory, `${duplicate.id}.png`),
-          duplicate,
-        )
-      ) {
-        fs.copyFileSync(
-          path.join(outputDirectory, `${duplicate.id}.png`),
-          outputPath,
-        );
-        manifestSetsById.set(id, {
-          ...duplicate,
-          id,
-          name: set.name,
-          level: set.level,
-          image: `/armor-set-previews/${careerSlug}/${id}.png`,
-          bytes: fs.statSync(outputPath).size,
-          items: makeSetHash(character, set).items.map(
-            ({ id: itemId, name, slot, modelId }) => ({
-              id: itemId,
-              name,
-              slot,
-              modelId,
-            }),
-          ),
-          appearanceFingerprint: fingerprint,
-          reusedFromSetId: duplicate.id,
-        });
+        try {
+          const record = await captureSet(browser, character, set);
+          manifestSetsById.set(id, { ...record, status: 'ready' });
+          validFingerprints.set(record.appearanceFingerprint, {
+            ...record,
+            status: 'ready',
+          });
+        } catch (error) {
+          const record = {
+            id,
+            name: set?.name ?? id,
+            level: set?.level ?? null,
+            status: 'unavailable',
+            unavailableReason: String(error?.message ?? error),
+            career,
+            characterId: character.id,
+            gender: character.gender,
+            race: character.race ?? null,
+            items: set?.items ?? [],
+            appearanceFingerprint: fingerprint,
+            checkedAt: new Date().toISOString(),
+          };
+          manifestSetsById.set(id, record);
+          unavailable.push({
+            id,
+            name: record.name,
+            reason: record.unavailableReason,
+          });
+        }
         saveManifest();
-        continue;
+        process.stdout.write(
+          `${career}: ${id} ${manifestSetsById.get(id)?.status}\n`,
+        );
       }
-      try {
-        const record = await captureSet(browser, character, set);
-        manifestSetsById.set(id, { ...record, status: 'ready' });
-        validFingerprints.set(record.appearanceFingerprint, {
-          ...record,
-          status: 'ready',
-        });
-      } catch (error) {
-        const record = {
-          id,
-          name: set?.name ?? id,
-          level: set?.level ?? null,
-          status: 'unavailable',
-          unavailableReason: String(error?.message ?? error),
-          career,
-          characterId: character.id,
-          gender: character.gender,
-          race: character.race ?? null,
-          items: set?.items ?? [],
-          appearanceFingerprint: fingerprint,
-          checkedAt: new Date().toISOString(),
-        };
-        manifestSetsById.set(id, record);
-        unavailable.push({
-          id,
-          name: record.name,
-          reason: record.unavailableReason,
-        });
-      }
-      saveManifest();
-      process.stdout.write(
-        `${career}: ${id} ${manifestSetsById.get(id)?.status}\n`,
-      );
-    }
-  });
+    });
+  }
   saveManifest();
   process.stdout.write(
-    `${JSON.stringify({ career, character, totalSets: sets.size, ready: [...manifestSetsById.values()].filter(({ status }) => status === 'ready').length, unavailable }, null, 2)}\n`,
+    `${JSON.stringify({ career, character, totalSets: targetSetIds.length, ready: [...manifestSetsById.values()].filter(({ status }) => status === 'ready').length, unavailable }, null, 2)}\n`,
   );
 })().catch((error) => {
   process.stderr.write(`${error.stack ?? error}\n`);

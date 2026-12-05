@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:08:38.127Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "BLACK_ORC",
+  "character": {
+    "id": "2984193",
+    "gender": "MALE",
+    "career": "BLACK_ORC",
+    "race": "ORC"
+  },
+  "discoveredSetIds": [
+    "3012",
+    "3104",
+    "3174",
+    "3234",
+    "3266",
+    "3304",
+    "3336",
+    "3924",
+    "4012",
+    "4036",
+    "4060",
+    "4084",
+    "4111",
+    "4135",
+    "4159",
+    "4183",
+    "4300",
+    "4348",
+    "4372",
+    "4396",
+    "4420",
+    "4444",
+    "4468",
+    "4492",
+    "4904",
+    "4936",
+    "6004",
+    "6028",
+    "6052",
+    "6081",
+    "7041",
+    "7105",
+    "7128",
+    "7154",
+    "7178"
+  ],
+  "sets": [
+    {
+      "id": "3012",
+      "name": "Dominator's War Boyz' Kit",
+      "level": 50,
+      "image": "/armor-set-previews/black-orc/3012.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 367591,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 273,
+        "y": 284,
+        "width": 516,
+        "height": 752
+      },
+      "normalizedScale": 0.8287234042553191,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "1796",
+          "name": "Dominator Gutstrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "1832",
+          "name": "Dominator Bodyplate",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "1772",
+          "name": "Dominator Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "1784",
+          "name": "Dominator Andsplate",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "1820",
+          "name": "Dominator Eadplate",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "1808",
+          "name": "Dominator Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "7cb1cddcac78ddbb26eed097344737dc411f28489307c47090679b595604d237"
+    },
+    {
+      "id": "3104",
+      "name": "War Boyz' Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/black-orc/3104.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 364522,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 205,
+        "y": 273,
+        "width": 708,
+        "height": 762
+      },
+      "normalizedScale": 0.7593220338983051,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "1981",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1905",
+          "name": "Beastlord Bodyplate",
+          "slot": "BODY",
+          "modelId": 8669
+        },
+        {
+          "id": "1929",
+          "name": "Beastlord Eadplate",
+          "slot": "HELM",
+          "modelId": 2395
+        },
+        {
+          "id": "2025",
+          "name": "Beastlord Boyz' Chain",
+          "slot": "JEWELLERY1",
+          "modelId": 471
+        },
+        {
+          "id": "2049",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1953",
+          "name": "Beastlord Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 8674
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8669],[\"HELM\",2395],[\"JEWELLERY1\",471],[\"POCKET2\",3859],[\"SHOULDER\",8674]]}",
+      "status": "ready",
+      "sha256": "645e31d4c7cc1dbbe1d5bab126895b44b755947bd19e98b519915861b23c6c78"
+    },
+    {
+      "id": "3174",
+      "name": "Hunter's War Boyz' Kit",
+      "level": 10,
+      "image": "/armor-set-previews/black-orc/3174.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 377733,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 290,
+        "y": 365,
+        "width": 447,
+        "height": 646
+      },
+      "normalizedScale": 0.9647058823529411,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "2628",
+          "name": "Hunter's Bodyplate",
+          "slot": "BODY",
+          "modelId": 6039
+        },
+        {
+          "id": "2652",
+          "name": "Hunter's Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 6909
+        },
+        {
+          "id": "7505",
+          "name": "Hunter's Andsplate",
+          "slot": "GLOVES",
+          "modelId": 6910
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6039],[\"BOOTS\",6909],[\"GLOVES\",6910]]}",
+      "status": "ready",
+      "sha256": "67096dac4b4e2c9c45c79aa4de5a308b356a88d3b1f0b3ff6ebaf2e17c9122d1"
+    },
+    {
+      "id": "3234",
+      "name": "Redeye War Boyz' Kit",
+      "level": 50,
+      "image": "/armor-set-previews/black-orc/3234.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 481557,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 278,
+        "y": 332,
+        "width": 538,
+        "height": 683
+      },
+      "normalizedScale": 0.9124450951683747,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "2017229",
+          "name": "Redeye Cuvva",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017657",
+          "name": "Redeye Gutstrap",
+          "slot": "BELT",
+          "modelId": 6014
+        },
+        {
+          "id": "2017224",
+          "name": "Redeye Bodyplate",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017227",
+          "name": "Redeye Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017226",
+          "name": "Redeye Andsplate",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017228",
+          "name": "Redeye Eadplate",
+          "slot": "HELM",
+          "modelId": 6018
+        },
+        {
+          "id": "2017225",
+          "name": "Redeye Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 6016
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",6014],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",6018],[\"SHOULDER\",6016]]}",
+      "status": "ready",
+      "sha256": "1df726826e4aa20d8e39fbff687b3f36b7d0807981fe82e02f5acb88cb0f91c3"
+    },
+    {
+      "id": "3266",
+      "name": "Protector's War Boyz' Kit",
+      "level": 10,
+      "image": "/armor-set-previews/black-orc/3266.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 358884,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 298,
+        "y": 366,
+        "width": 439,
+        "height": 646
+      },
+      "normalizedScale": 0.9647058823529411,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "182013",
+          "name": "Protector's Bodyplate",
+          "slot": "BODY",
+          "modelId": 6039
+        },
+        {
+          "id": "182037",
+          "name": "Protector's Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 6909
+        },
+        {
+          "id": "182061",
+          "name": "Protector's Eadplate",
+          "slot": "HELM",
+          "modelId": 5332
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6039],[\"BOOTS\",6909],[\"HELM\",5332]]}",
+      "status": "ready",
+      "sha256": "563ae57dbbd5433796debb009f1c71500f9e61f672017a9ad054152e8559d790"
+    },
+    {
+      "id": "3304",
+      "name": "War Boyz' Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/black-orc/3304.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 426909,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 280,
+        "y": 344,
+        "width": 532,
+        "height": 676
+      },
+      "normalizedScale": 0.9218934911242602,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "5327",
+          "name": "Vale-Walker Gutstrap",
+          "slot": "BELT",
+          "modelId": 6011
+        },
+        {
+          "id": "5207",
+          "name": "Vale-Walker Bodyplate",
+          "slot": "BODY",
+          "modelId": 6012
+        },
+        {
+          "id": "5255",
+          "name": "Vale-Walker Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 6972
+        },
+        {
+          "id": "5231",
+          "name": "Vale-Walker Andsplate",
+          "slot": "GLOVES",
+          "modelId": 6973
+        },
+        {
+          "id": "5279",
+          "name": "Vale-Walker Eadplate",
+          "slot": "HELM",
+          "modelId": 6010
+        },
+        {
+          "id": "5351",
+          "name": "Vale-Walker Tuff Chain",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5303",
+          "name": "Vale-Walker Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 6008
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6011],[\"BODY\",6012],[\"BOOTS\",6972],[\"GLOVES\",6973],[\"HELM\",6010],[\"JEWELLERY1\",5139],[\"SHOULDER\",6008]]}",
+      "status": "ready",
+      "sha256": "e7a6ec0cd4dbc211b6f999efa42aee8a8b6acf3dbe49415cd077ab56d11d08ef"
+    },
+    {
+      "id": "3336",
+      "name": "Holdfast War Boyz' Kit",
+      "level": 30,
+      "image": "/armor-set-previews/black-orc/3336.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 361920,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 209,
+        "y": 350,
+        "width": 697,
+        "height": 684
+      },
+      "normalizedScale": 0.7713055954088953,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "182637",
+          "name": "Holdfast Gutstrap",
+          "slot": "BELT",
+          "modelId": 2378
+        },
+        {
+          "id": "182557",
+          "name": "Holdfast Bodyplate",
+          "slot": "BODY",
+          "modelId": 2379
+        },
+        {
+          "id": "182605",
+          "name": "Holdfast Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 2380
+        },
+        {
+          "id": "182581",
+          "name": "Holdfast Andsplate",
+          "slot": "GLOVES",
+          "modelId": 2381
+        },
+        {
+          "id": "182509",
+          "name": "Holdfast Eadplate",
+          "slot": "HELM",
+          "modelId": 2383
+        },
+        {
+          "id": "182533",
+          "name": "Holdfast Shouldaplate",
+          "slot": "SHOULDER",
+          "modelId": 2382
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2378],[\"BODY\",2379],[\"BOOTS\",2380],[\"GLOVES\",2381],[\"HELM\",2383],[\"SHOULDER\",2382]]}",
+      "status": "ready",
+      "sha256": "8c5562dc49d314179912d1f1b8471b10803565bfdd9f7b3c9b8ca7d5587bc6b1"
+    },
+    {
+      "id": "3924",
+      "name": "City-Watch War Boyz' Kit",
+      "level": 20,
+      "image": "/armor-set-previews/black-orc/3924.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 417102,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 279,
+        "y": 351,
+        "width": 529,
+        "height": 667
+      },
+      "normalizedScale": 0.9343328335832083,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "5425",
+          "name": "City-Watch Bodyplate",
+          "slot": "BODY",
+          "modelId": 6031
+        },
+        {
+          "id": "5473",
+          "name": "City-Watch Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 6903
+        },
+        {
+          "id": "5449",
+          "name": "City-Watch Andsplate",
+          "slot": "GLOVES",
+          "modelId": 6904
+        },
+        {
+          "id": "5377",
+          "name": "City-Watch Eadplate",
+          "slot": "HELM",
+          "modelId": 6034
+        },
+        {
+          "id": "5401",
+          "name": "City-Watch Shouldaplate",
+          "slot": "SHOULDER",
+          "modelId": 6032
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6031],[\"BOOTS\",6903],[\"GLOVES\",6904],[\"HELM\",6034],[\"SHOULDER\",6032]]}",
+      "status": "ready",
+      "sha256": "af1df417d6aa9c35ccc0062c9df651ad7303de87eb8d366e18356de75927f48d"
+    },
+    {
+      "id": "4012",
+      "name": "Decimator War Boyz' Kit",
+      "level": 10,
+      "image": "/armor-set-previews/black-orc/4012.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 365924,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 296,
+        "y": 361,
+        "width": 443,
+        "height": 649
+      },
+      "normalizedScale": 0.960246533127889,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "430124",
+          "name": "Decimator Gutstrap",
+          "slot": "BELT",
+          "modelId": 2366
+        },
+        {
+          "id": "430024",
+          "name": "Decimator Bodyplate",
+          "slot": "BODY",
+          "modelId": 2367
+        },
+        {
+          "id": "430036",
+          "name": "Decimator Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 2368
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2366],[\"BODY\",2367],[\"BOOTS\",2368]]}",
+      "status": "ready",
+      "sha256": "1735a00895a869b60158ffe5619da2bfd9fb5003c428c90e77df883cf9893e0d"
+    },
+    {
+      "id": "4036",
+      "name": "Obliterator War Boyz' Kit",
+      "level": 20,
+      "image": "/armor-set-previews/black-orc/4036.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 342646,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 279,
+        "y": 297,
+        "width": 502,
+        "height": 715
+      },
+      "normalizedScale": 0.8716083916083915,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "430084",
+          "name": "Obliterator Bodyplate",
+          "slot": "BODY",
+          "modelId": 2373
+        },
+        {
+          "id": "430108",
+          "name": "Obliterator Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 2374
+        },
+        {
+          "id": "430096",
+          "name": "Obliterator Andsplate",
+          "slot": "GLOVES",
+          "modelId": 2375
+        },
+        {
+          "id": "430156",
+          "name": "Obliterator 'Eadplate",
+          "slot": "HELM",
+          "modelId": 2377
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2373],[\"BOOTS\",2374],[\"GLOVES\",2375],[\"HELM\",2377]]}",
+      "status": "ready",
+      "sha256": "ec334c9350c661aa3dbca8a9966f63e36baa92fc731fb4343633c720404cb05b"
+    },
+    {
+      "id": "4060",
+      "name": "Devastator War Boyz' Kit",
+      "level": 30,
+      "image": "/armor-set-previews/black-orc/4060.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 409422,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 278,
+        "y": 358,
+        "width": 481,
+        "height": 662
+      },
+      "normalizedScale": 0.9413897280966766,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "434444",
+          "name": "Devastator Bodyplate",
+          "slot": "BODY",
+          "modelId": 6020
+        },
+        {
+          "id": "434408",
+          "name": "Devastator Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 6978
+        },
+        {
+          "id": "434420",
+          "name": "Devastator Andsplate",
+          "slot": "GLOVES",
+          "modelId": 6979
+        },
+        {
+          "id": "435500",
+          "name": "Devastator Eadplate",
+          "slot": "HELM",
+          "modelId": 6025
+        },
+        {
+          "id": "434432",
+          "name": "Devastator Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 6021
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6020],[\"BOOTS\",6978],[\"GLOVES\",6979],[\"HELM\",6025],[\"SHOULDER\",6021]]}",
+      "status": "ready",
+      "sha256": "2c0763435b3b98b0c9518b723f7815af4748998f6ac8421c73f0957b730ec6f7"
+    },
+    {
+      "id": "4084",
+      "name": "Annihilator War Boyz' Kit",
+      "level": 40,
+      "image": "/armor-set-previews/black-orc/4084.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 403341,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 278,
+        "y": 343,
+        "width": 481,
+        "height": 677
+      },
+      "normalizedScale": 0.9205317577548005,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "437877",
+          "name": "Annihilator Gutstrap",
+          "slot": "BELT",
+          "modelId": 2384
+        },
+        {
+          "id": "434204",
+          "name": "Annihilator Bodyplate",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434156",
+          "name": "Annihilator Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434168",
+          "name": "Annihilator Andsplate",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434180",
+          "name": "Annihilator Eadplate",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434192",
+          "name": "Annihilator Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2384],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "a266d51b99ec6b84f087f624ddd11d20fb660650d649aadfba59e7590bb5e3c5"
+    },
+    {
+      "id": "4111",
+      "name": "War Boyz’ Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/black-orc/4111.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 353029,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 290,
+        "y": 367,
+        "width": 447,
+        "height": 645
+      },
+      "normalizedScale": 0.9662015503875968,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "431024",
+          "name": "Bodyplate of Carnage",
+          "slot": "BODY",
+          "modelId": 6036
+        },
+        {
+          "id": "431036",
+          "name": "Feetsplate of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6906
+        },
+        {
+          "id": "431124",
+          "name": "'Andsplate of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6907
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6036],[\"BOOTS\",6906],[\"GLOVES\",6907]]}",
+      "status": "ready",
+      "sha256": "0f85f4cbb9ef077e7edcc407c833481ffaf728ab8f85e88223c3c30811257b1c"
+    },
+    {
+      "id": "4135",
+      "name": "War Boyz’ Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/black-orc/4135.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 426114,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 280,
+        "y": 361,
+        "width": 501,
+        "height": 653
+      },
+      "normalizedScale": 0.9543644716692189,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "431084",
+          "name": "Bodyplate of Havoc",
+          "slot": "BODY",
+          "modelId": 2373
+        },
+        {
+          "id": "431096",
+          "name": "Feetsplate of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2374
+        },
+        {
+          "id": "431108",
+          "name": "Andsplate of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2375
+        },
+        {
+          "id": "431156",
+          "name": "Shouldaplate of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 3241
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2373],[\"BOOTS\",2374],[\"GLOVES\",2375],[\"SHOULDER\",3241]]}",
+      "status": "ready",
+      "sha256": "9bd8af687a06403c8e304998f478d4947e4ed613b205a55486fc1c0f217dba56"
+    },
+    {
+      "id": "4159",
+      "name": "War Boyz' Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/black-orc/4159.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 367249,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 278,
+        "y": 311,
+        "width": 460,
+        "height": 713
+      },
+      "normalizedScale": 0.8740532959326788,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "434540",
+          "name": "Bodyplate of Mayhem",
+          "slot": "BODY",
+          "modelId": 6020
+        },
+        {
+          "id": "434504",
+          "name": "Feetsplate of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 6978
+        },
+        {
+          "id": "434516",
+          "name": "Andsplate of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 6979
+        },
+        {
+          "id": "435548",
+          "name": "Eadplate of Mayhem",
+          "slot": "HELM",
+          "modelId": 3244
+        },
+        {
+          "id": "434528",
+          "name": "Sholdaplate of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 3239
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6020],[\"BOOTS\",6978],[\"GLOVES\",6979],[\"HELM\",3244],[\"SHOULDER\",3239]]}",
+      "status": "ready",
+      "sha256": "1476b785bd9b007e403b6156e0dffd6988f35dfa925d9e2b9338a59aedf57de6"
+    },
+    {
+      "id": "4183",
+      "name": "War Boyz' Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/black-orc/4183.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 406549,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 273,
+        "y": 341,
+        "width": 495,
+        "height": 682
+      },
+      "normalizedScale": 0.913782991202346,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "437925",
+          "name": "Gutstrap of Ruin",
+          "slot": "BELT",
+          "modelId": 2384
+        },
+        {
+          "id": "434900",
+          "name": "Bodyplate of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434852",
+          "name": "Feetsplate of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434864",
+          "name": "Andsplate of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434876",
+          "name": "Eadplate of Ruin",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "434888",
+          "name": "Sholdaplate of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2384],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8212],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "5c8b23126e53becb380db9cc44e03eda466500f98329e1abc246cea6b0b7accf"
+    },
+    {
+      "id": "4300",
+      "name": "Keeper's War Boyz' Kit",
+      "level": 20,
+      "image": "/armor-set-previews/black-orc/4300.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 416463,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 281,
+        "y": 365,
+        "width": 474,
+        "height": 656
+      },
+      "normalizedScale": 0.9499999999999998,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "433024",
+          "name": "Keeper's Bodyplate",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433036",
+          "name": "Keeper's Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435524",
+          "name": "Keeper's Andsplate",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432964",
+          "name": "Keeper's Eadplate",
+          "slot": "HELM",
+          "modelId": 8262
+        },
+        {
+          "id": "432988",
+          "name": "Keeper's Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",8262],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "fa6491aa87af72839d8fed48f3f042eea7157d35b7096742b58c12db6be59825"
+    },
+    {
+      "id": "4348",
+      "name": "Bloodlord War Boyz' Kit",
+      "level": 55,
+      "image": "/armor-set-previews/black-orc/4348.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 313056,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 269,
+        "y": 236,
+        "width": 508,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "10672",
+          "name": "Bloodlord Cuvva",
+          "slot": "BACK",
+          "modelId": 10132
+        },
+        {
+          "id": "10533",
+          "name": "Bloodlord Gutstrap",
+          "slot": "BELT",
+          "modelId": 6965
+        },
+        {
+          "id": "10528",
+          "name": "Bloodlord Bodyplate",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "10530",
+          "name": "Bloodlord Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 6966
+        },
+        {
+          "id": "10529",
+          "name": "Bloodlord Andsplate",
+          "slot": "GLOVES",
+          "modelId": 6967
+        },
+        {
+          "id": "10531",
+          "name": "Bloodlord Eadplate",
+          "slot": "HELM",
+          "modelId": 2401
+        },
+        {
+          "id": "10532",
+          "name": "Bloodlord Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 2396
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10132],[\"BELT\",6965],[\"BODY\",8258],[\"BOOTS\",6966],[\"GLOVES\",6967],[\"HELM\",2401],[\"SHOULDER\",2396]]}",
+      "status": "ready",
+      "sha256": "9ac9835339ff9e24e8cddaa7076ee21cca785d81851f32e94f74004c9272ca8f"
+    },
+    {
+      "id": "4372",
+      "name": "Sentinel's War Boyz Kit",
+      "level": 60,
+      "image": "/armor-set-previews/black-orc/4372.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 413310,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 273,
+        "y": 334,
+        "width": 515,
+        "height": 679
+      },
+      "normalizedScale": 0.9178203240058909,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "434744",
+          "name": "Sentinel Gutstrap",
+          "slot": "BELT",
+          "modelId": 2390
+        },
+        {
+          "id": "434780",
+          "name": "Sentinel Bodyplate",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434720",
+          "name": "Sentinel Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 2392
+        },
+        {
+          "id": "434732",
+          "name": "Sentinel Andsplate",
+          "slot": "GLOVES",
+          "modelId": 2393
+        },
+        {
+          "id": "434768",
+          "name": "Sentinel Eadplate",
+          "slot": "HELM",
+          "modelId": 4451
+        },
+        {
+          "id": "499904",
+          "name": "Sentinel Boyz' Chain",
+          "slot": "JEWELLERY3",
+          "modelId": 471
+        },
+        {
+          "id": "434756",
+          "name": "Sentinel Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 4991
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2390],[\"BODY\",8188],[\"BOOTS\",2392],[\"GLOVES\",2393],[\"HELM\",4451],[\"JEWELLERY3\",471],[\"SHOULDER\",4991]]}",
+      "status": "ready",
+      "sha256": "7855e5735a0bf82125a981dc4aaf1200ea974127ea8f411b3090763bcc9ae1ee"
+    },
+    {
+      "id": "4396",
+      "name": "Darkpromise War Boyz' Kit",
+      "level": 65,
+      "image": "/armor-set-previews/black-orc/4396.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 370222,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 261,
+        "y": 287,
+        "width": 597,
+        "height": 814
+      },
+      "normalizedScale": 0.7656019656019655,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "421205",
+          "name": "Darkpromise Cuvva",
+          "slot": "BACK",
+          "modelId": 11931
+        },
+        {
+          "id": "421193",
+          "name": "Darkpromise Gutstrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "421133",
+          "name": "Darkpromise Bodyplate",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "421169",
+          "name": "Darkpromise Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "421181",
+          "name": "Darkpromise Andsplate",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "421157",
+          "name": "Darkpromise Eadplate",
+          "slot": "HELM",
+          "modelId": 4450
+        },
+        {
+          "id": "421145",
+          "name": "Darkpromise Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 2941
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11931],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",4450],[\"SHOULDER\",2941]]}",
+      "status": "ready",
+      "sha256": "33a5d2d5385fc0baf73003d389470aed8f7433350bd6b3e574308451cc76a622"
+    },
+    {
+      "id": "4420",
+      "name": "Conqueror's War Boyz' Kit",
+      "level": 50,
+      "image": "/armor-set-previews/black-orc/3012.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 367591,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 273,
+        "y": 284,
+        "width": 516,
+        "height": 752
+      },
+      "normalizedScale": 0.8287234042553191,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "434312",
+          "name": "Conqueror Gutstrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "434348",
+          "name": "Conqueror Bodyplate",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434288",
+          "name": "Conqueror Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434300",
+          "name": "Conqueror Andsplate",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "434336",
+          "name": "Conqueror Eadplate",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "434324",
+          "name": "Conqueror Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "3012",
+      "sha256": "7cb1cddcac78ddbb26eed097344737dc411f28489307c47090679b595604d237",
+      "reusedFrom": {
+        "career": "BLACK_ORC",
+        "setId": "3012",
+        "image": "/armor-set-previews/black-orc/3012.png"
+      }
+    },
+    {
+      "id": "4444",
+      "name": "Invader's War Boyz' Kit",
+      "level": 55,
+      "image": "/armor-set-previews/black-orc/4444.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 400797,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 268,
+        "y": 341,
+        "width": 520,
+        "height": 714
+      },
+      "normalizedScale": 0.872829131652661,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "435008",
+          "name": "Invader Gutstrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "435044",
+          "name": "Invader Bodyplate",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434984",
+          "name": "Invader Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434996",
+          "name": "Invader Andsplate",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "435032",
+          "name": "Invader Eadplate",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "437012",
+          "name": "Invader Tuff Chain",
+          "slot": "JEWELLERY4",
+          "modelId": 471
+        },
+        {
+          "id": "435020",
+          "name": "Invader Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY4\",471],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "226ef4544a4f7157342776b0132f1690a13245bce17adc9f038088f0b0b4644d"
+    },
+    {
+      "id": "4468",
+      "name": "Warlord's War Boyz' Kit",
+      "level": 70,
+      "image": "/armor-set-previews/black-orc/4468.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 347285,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 271,
+        "y": 278,
+        "width": 549,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "14037",
+          "name": "Warlord Squigplate",
+          "slot": "BACK",
+          "modelId": 1954
+        },
+        {
+          "id": "435188",
+          "name": "Warlord Gutstrap",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435212",
+          "name": "Warlord Bodyplate",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435140",
+          "name": "Warlord Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435152",
+          "name": "Warlord Andsplate",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435200",
+          "name": "Warlord Eadplate",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435164",
+          "name": "Warlord Boyz' Chain",
+          "slot": "JEWELLERY4",
+          "modelId": 471
+        },
+        {
+          "id": "435176",
+          "name": "Warlord Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",1954],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",471],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "5714e343817b4fd2640f3ef3786f958616dd2cef676a9a9775ba9a38253c2c6a"
+    },
+    {
+      "id": "4492",
+      "name": "King's Ransom War Boyz' Kit",
+      "level": 65,
+      "image": "/armor-set-previews/black-orc/4492.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 339356,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 247,
+        "y": 297,
+        "width": 552,
+        "height": 813
+      },
+      "normalizedScale": 0.7665436654366543,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "435392",
+          "name": "Sovereign Squigplate of da Warboss",
+          "slot": "BACK",
+          "modelId": 1954
+        },
+        {
+          "id": "435368",
+          "name": "Sovereign Gutstrap of da Warboss",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435404",
+          "name": "Sovereign Bodyplate of da Warboss",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435320",
+          "name": "Sovereign Feetsplate of da Warboss",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435332",
+          "name": "Sovereign Andsplate of da Warboss",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435380",
+          "name": "Sovereign Eadplate of da Warboss",
+          "slot": "HELM",
+          "modelId": 2413
+        },
+        {
+          "id": "435344",
+          "name": "Sovereign Tuff Chain of da Warboss",
+          "slot": "JEWELLERY4",
+          "modelId": 471
+        },
+        {
+          "id": "435356",
+          "name": "Sovereign Sholdaplate of da Warboss",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",1954],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",2413],[\"JEWELLERY4\",471],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "8403637cf3b14cad1c27c30c2affa3fa4ac2f1759567ca74360187cb2fc59c5f"
+    },
+    {
+      "id": "4904",
+      "name": "Tracker's War Boyz' Kit",
+      "level": 20,
+      "image": "/armor-set-previews/black-orc/4904.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 405030,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 279,
+        "y": 346,
+        "width": 502,
+        "height": 674
+      },
+      "normalizedScale": 0.9246290801186943,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "432036",
+          "name": "Tracker's Bodyplate",
+          "slot": "BODY",
+          "modelId": 2373
+        },
+        {
+          "id": "432048",
+          "name": "Tracker's Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 2374
+        },
+        {
+          "id": "432060",
+          "name": "Tracker's Andsplate",
+          "slot": "GLOVES",
+          "modelId": 2375
+        },
+        {
+          "id": "432084",
+          "name": "Tracker's Shouldaplate",
+          "slot": "SHOULDER",
+          "modelId": 3242
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2373],[\"BOOTS\",2374],[\"GLOVES\",2375],[\"SHOULDER\",3242]]}",
+      "status": "ready",
+      "sha256": "72ebd3103203d193549895f420c900ad551618b7eecb9cba491692e525b18404"
+    },
+    {
+      "id": "4936",
+      "name": "Stalker's War Boyz' Kit",
+      "level": 30,
+      "image": "/armor-set-previews/black-orc/4936.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 367129,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 278,
+        "y": 318,
+        "width": 460,
+        "height": 700
+      },
+      "normalizedScale": 0.8902857142857142,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "434636",
+          "name": "Stalker's Bodyplate",
+          "slot": "BODY",
+          "modelId": 6020
+        },
+        {
+          "id": "434600",
+          "name": "Stalker's Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 6978
+        },
+        {
+          "id": "434612",
+          "name": "Stalker's Andsplate",
+          "slot": "GLOVES",
+          "modelId": 6979
+        },
+        {
+          "id": "435572",
+          "name": "Stalker's Eadplate",
+          "slot": "HELM",
+          "modelId": 3245
+        },
+        {
+          "id": "434624",
+          "name": "Stalker's Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 3240
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6020],[\"BOOTS\",6978],[\"GLOVES\",6979],[\"HELM\",3245],[\"SHOULDER\",3240]]}",
+      "status": "ready",
+      "sha256": "d209c2c7294b0835d4fb6abfeb3fad33953e73b266e25809bd02a5e73ed7f4fb"
+    },
+    {
+      "id": "6004",
+      "name": "Braggart's War Boyz' Kit",
+      "level": 10,
+      "image": "/armor-set-previews/black-orc/4012.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 365924,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 296,
+        "y": 361,
+        "width": 443,
+        "height": 649
+      },
+      "normalizedScale": 0.960246533127889,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "13000255",
+          "name": "Gutstrap of the Braggart",
+          "slot": "BELT",
+          "modelId": 2366
+        },
+        {
+          "id": "13000004",
+          "name": "Bodyplate of the Braggart",
+          "slot": "BODY",
+          "modelId": 2367
+        },
+        {
+          "id": "13000028",
+          "name": "Feetsplate of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2368
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2366],[\"BODY\",2367],[\"BOOTS\",2368]]}",
+      "status": "ready",
+      "reusedFromSetId": "4012",
+      "sha256": "1735a00895a869b60158ffe5619da2bfd9fb5003c428c90e77df883cf9893e0d",
+      "reusedFrom": {
+        "career": "BLACK_ORC",
+        "setId": "4012",
+        "image": "/armor-set-previews/black-orc/4012.png"
+      }
+    },
+    {
+      "id": "6028",
+      "name": "Challenger's War Boy Kit",
+      "level": 20,
+      "image": "/armor-set-previews/black-orc/6028.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 419253,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 275,
+        "y": 352,
+        "width": 506,
+        "height": 677
+      },
+      "normalizedScale": 0.9205317577548005,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "13000052",
+          "name": "Bodyplate of the Challenger",
+          "slot": "BODY",
+          "modelId": 2373
+        },
+        {
+          "id": "13000100",
+          "name": "Feetsplate of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2374
+        },
+        {
+          "id": "13000076",
+          "name": "Andsplate of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2375
+        },
+        {
+          "id": "13000279",
+          "name": "Shouldaplate of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2376
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2373],[\"BOOTS\",2374],[\"GLOVES\",2375],[\"SHOULDER\",2376]]}",
+      "status": "ready",
+      "sha256": "094a8ac5b837fe42990a077aad649e2cb23f61b1b240adae806746039d616b13"
+    },
+    {
+      "id": "6052",
+      "name": "Duelist's War Boy Kit",
+      "level": 30,
+      "image": "/armor-set-previews/black-orc/4060.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 409422,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 278,
+        "y": 358,
+        "width": 481,
+        "height": 662
+      },
+      "normalizedScale": 0.9413897280966766,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "13000124",
+          "name": "Bodyplate of the Duelist",
+          "slot": "BODY",
+          "modelId": 6020
+        },
+        {
+          "id": "13000172",
+          "name": "Feetsplate of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 6978
+        },
+        {
+          "id": "13000148",
+          "name": "Andsplate of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 6979
+        },
+        {
+          "id": "13000196",
+          "name": "Eadplate of the Duelist",
+          "slot": "HELM",
+          "modelId": 6025
+        },
+        {
+          "id": "13000220",
+          "name": "Sholdaplate of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 6021
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6020],[\"BOOTS\",6978],[\"GLOVES\",6979],[\"HELM\",6025],[\"SHOULDER\",6021]]}",
+      "status": "ready",
+      "reusedFromSetId": "4060",
+      "sha256": "2c0763435b3b98b0c9518b723f7815af4748998f6ac8421c73f0957b730ec6f7",
+      "reusedFrom": {
+        "career": "BLACK_ORC",
+        "setId": "4060",
+        "image": "/armor-set-previews/black-orc/4060.png"
+      }
+    },
+    {
+      "id": "6081",
+      "name": "Mercenary War Boyz' Kit",
+      "level": 40,
+      "image": "/armor-set-previews/black-orc/4084.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 403341,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 278,
+        "y": 343,
+        "width": 481,
+        "height": 677
+      },
+      "normalizedScale": 0.9205317577548005,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "437901",
+          "name": "Gutstrap of the Mercenary",
+          "slot": "BELT",
+          "modelId": 2384
+        },
+        {
+          "id": "129837981",
+          "name": "Bodyplate of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837983",
+          "name": "Feetsplate of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837982",
+          "name": "Andsplate of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837979",
+          "name": "Eadplate of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837980",
+          "name": "Sholdaplate of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2384],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4084",
+      "sha256": "a266d51b99ec6b84f087f624ddd11d20fb660650d649aadfba59e7590bb5e3c5",
+      "reusedFrom": {
+        "career": "BLACK_ORC",
+        "setId": "4084",
+        "image": "/armor-set-previews/black-orc/4084.png"
+      }
+    },
+    {
+      "id": "7041",
+      "name": "Onslaught War Boyz' Kit",
+      "level": 60,
+      "image": "/armor-set-previews/black-orc/7041.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 465348,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 274,
+        "y": 327,
+        "width": 526,
+        "height": 692
+      },
+      "normalizedScale": 0.9005780346820809,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "2017156",
+          "name": "Onslaught Cuvva",
+          "slot": "BACK",
+          "modelId": 11000
+        },
+        {
+          "id": "2017132",
+          "name": "Onslaught Gutstrap",
+          "slot": "BELT",
+          "modelId": 6011
+        },
+        {
+          "id": "2017022",
+          "name": "Onslaught Bodyplate",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017024",
+          "name": "Onslaught Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017023",
+          "name": "Onslaught Andsplate",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017020",
+          "name": "Onslaught Eadplate",
+          "slot": "HELM",
+          "modelId": 8264
+        },
+        {
+          "id": "2017021",
+          "name": "Onslaught Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11000],[\"BELT\",6011],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8264],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "sha256": "4da6cdcea24c6d9756abf38ea25a4eab84eb8418475ebde78ec067bcedde5a8a"
+    },
+    {
+      "id": "7105",
+      "name": "Vanquisher War Boyz' Kit",
+      "level": 60,
+      "image": "/armor-set-previews/black-orc/7105.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 354052,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 246,
+        "y": 239,
+        "width": 622,
+        "height": 854
+      },
+      "normalizedScale": 0.7297423887587822,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "3349",
+          "name": "Vanquisher Cuvva",
+          "slot": "BACK",
+          "modelId": 11000
+        },
+        {
+          "id": "3316",
+          "name": "Vanquisher Gutstrap",
+          "slot": "BELT",
+          "modelId": 6965
+        },
+        {
+          "id": "3196",
+          "name": "Vanquisher Bodyplate",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3244",
+          "name": "Vanquisher Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 6966
+        },
+        {
+          "id": "3220",
+          "name": "Vanquisher Andsplate",
+          "slot": "GLOVES",
+          "modelId": 6967
+        },
+        {
+          "id": "3268",
+          "name": "Vanquisher Eadplate",
+          "slot": "HELM",
+          "modelId": 5782
+        },
+        {
+          "id": "3292",
+          "name": "Vanquisher Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 5781
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11000],[\"BELT\",6965],[\"BODY\",8258],[\"BOOTS\",6966],[\"GLOVES\",6967],[\"HELM\",5782],[\"SHOULDER\",5781]]}",
+      "status": "ready",
+      "sha256": "3e9fbce6a2b1d51aede95e8544f7a733de15c067e9ee46d21ae0bcdc4e598d5c"
+    },
+    {
+      "id": "7128",
+      "name": "Oppressor War Boyz' Kit",
+      "level": 60,
+      "image": "/armor-set-previews/black-orc/7105.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 354052,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 246,
+        "y": 239,
+        "width": 622,
+        "height": 854
+      },
+      "normalizedScale": 0.7297423887587822,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "3373",
+          "name": "Oppressor Cuvva",
+          "slot": "BACK",
+          "modelId": 11000
+        },
+        {
+          "id": "3172",
+          "name": "Oppressor Gutstrap",
+          "slot": "BELT",
+          "modelId": 6965
+        },
+        {
+          "id": "3052",
+          "name": "Oppressor Bodyplate",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3100",
+          "name": "Oppressor Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 6966
+        },
+        {
+          "id": "3076",
+          "name": "Oppressor Andsplate",
+          "slot": "GLOVES",
+          "modelId": 6967
+        },
+        {
+          "id": "3124",
+          "name": "Oppressor Eadplate",
+          "slot": "HELM",
+          "modelId": 5782
+        },
+        {
+          "id": "3148",
+          "name": "Oppressor Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 5781
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11000],[\"BELT\",6965],[\"BODY\",8258],[\"BOOTS\",6966],[\"GLOVES\",6967],[\"HELM\",5782],[\"SHOULDER\",5781]]}",
+      "status": "ready",
+      "reusedFromSetId": "7105",
+      "sha256": "3e9fbce6a2b1d51aede95e8544f7a733de15c067e9ee46d21ae0bcdc4e598d5c",
+      "reusedFrom": {
+        "career": "BLACK_ORC",
+        "setId": "7105",
+        "image": "/armor-set-previews/black-orc/7105.png"
+      }
+    },
+    {
+      "id": "7154",
+      "name": "Triumphant War Boyz' Kit",
+      "level": 65,
+      "image": "/armor-set-previews/black-orc/7154.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 427536,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 264,
+        "y": 328,
+        "width": 528,
+        "height": 725
+      },
+      "normalizedScale": 0.8595862068965516,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "4633",
+          "name": "Triumphant Squigplate",
+          "slot": "BACK",
+          "modelId": 10132
+        },
+        {
+          "id": "4634",
+          "name": "Triumphant Gutstrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4628",
+          "name": "Triumphant Bodyplate",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4630",
+          "name": "Triumphant Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4629",
+          "name": "Triumphant Andsplate",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4631",
+          "name": "Triumphant Eadplate",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5115",
+          "name": "Triumphant Tuff Chain",
+          "slot": "JEWELLERY3",
+          "modelId": 471
+        },
+        {
+          "id": "4632",
+          "name": "Triumphant Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10132],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",471],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "decc936596fe4899c7fddcf40b59370a501f3997a32f96a41148d925dbc9d190"
+    },
+    {
+      "id": "7178",
+      "name": "Victorious War Boyz' Kit",
+      "level": 65,
+      "image": "/armor-set-previews/black-orc/7154.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 427536,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 264,
+        "y": 328,
+        "width": 528,
+        "height": 725
+      },
+      "normalizedScale": 0.8595862068965516,
+      "career": "BLACK_ORC",
+      "race": "ORC",
+      "characterId": "2984193",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/orm.glb",
+      "items": [
+        {
+          "id": "4801",
+          "name": "Victorious Squigplate",
+          "slot": "BACK",
+          "modelId": 10132
+        },
+        {
+          "id": "4802",
+          "name": "Victorious Gutstrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4796",
+          "name": "Victorious Bodyplate",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4798",
+          "name": "Victorious Feetsplate",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4797",
+          "name": "Victorious Andsplate",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4799",
+          "name": "Victorious Eadplate",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5139",
+          "name": "Victorious Tuff Chain",
+          "slot": "JEWELLERY3",
+          "modelId": 471
+        },
+        {
+          "id": "4800",
+          "name": "Victorious Sholdaplate",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_ORC\",\"race\":\"ORC\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10132],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",471],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "7154",
+      "sha256": "decc936596fe4899c7fddcf40b59370a501f3997a32f96a41148d925dbc9d190",
+      "reusedFrom": {
+        "career": "BLACK_ORC",
+        "setId": "7154",
+        "image": "/armor-set-previews/black-orc/7154.png"
+      }
+    }
+  ]
+}

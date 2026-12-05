@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawn } = require('node:child_process');
+const { spawn, spawnSync } = require('node:child_process');
 
 const root = process.cwd();
 const catalogue = JSON.parse(
@@ -12,14 +12,69 @@ const catalogue = JSON.parse(
 const careers = Object.keys(catalogue.sets[0]?.itemIdsByCareer ?? {});
 const batchManifestPath = path.join(
   root,
-  'public',
+  '.cache',
   'armor-set-previews',
   'batch-manifest.json',
 );
-const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4184';
+const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4186';
 const background = process.env.ARMOR_PREVIEW_BACKGROUND ?? '#252525';
 const facing = process.env.ARMOR_PREVIEW_FACING ?? 'front';
 const statuses = new Map();
+if (fs.existsSync(batchManifestPath)) {
+  const previous = JSON.parse(fs.readFileSync(batchManifestPath, 'utf8'));
+  for (const status of previous.careers ?? [])
+    statuses.set(status.career, status);
+}
+
+const readCareerManifest = (career) => {
+  const filename = path.join(
+    root,
+    'public',
+    'armor-set-previews',
+    career.toLowerCase().replaceAll('_', '-'),
+    'manifest.json',
+  );
+  if (!fs.existsSync(filename)) return undefined;
+  return JSON.parse(fs.readFileSync(filename, 'utf8'));
+};
+
+const hasValidPng = (career, record) => {
+  try {
+    const filename = path.join(
+      root,
+      'public',
+      'armor-set-previews',
+      career.toLowerCase().replaceAll('_', '-'),
+      `${record.id}.png`,
+    );
+    const png = fs.readFileSync(filename);
+    return (
+      png
+        .subarray(0, 8)
+        .equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) &&
+      png.readUInt32BE(16) === 640 &&
+      png.readUInt32BE(20) === 760 &&
+      png.length === record.bytes
+    );
+  } catch {
+    return false;
+  }
+};
+
+const canSkipCareer = (career) => {
+  const prior = statuses.get(career);
+  if (prior && prior.state !== 'completed') return false;
+  const manifest = readCareerManifest(career);
+  if (!manifest || manifest.career !== career) return false;
+  const expectedCount = prior?.totalSets ?? 35;
+  if (manifest.discoveredSetIds?.length !== expectedCount) return false;
+  if (manifest.sets.length !== expectedCount) return false;
+  return manifest.sets.every((record) =>
+    record.status === 'unavailable'
+      ? Boolean(record.unavailableReason)
+      : record.status === 'ready' && hasValidPng(career, record),
+  );
+};
 
 const saveBatchManifest = () => {
   const manifest = {
@@ -94,6 +149,12 @@ const runCareer = (career) =>
 
 (async () => {
   for (const career of careers) {
+    if (canSkipCareer(career)) {
+      process.stdout.write(
+        `\n=== ${career}: complete cache verified, skipping ===\n`,
+      );
+      continue;
+    }
     process.stdout.write(`\n=== ${career} ===\n`);
     await runCareer(career);
   }
@@ -103,7 +164,21 @@ const runCareer = (career) =>
   process.stdout.write(
     `\nBatch finished: ${careers.length - failed.length}/${careers.length} careers completed.\n`,
   );
-  if (failed.length) process.exitCode = 1;
+  if (failed.length) {
+    process.exitCode = 1;
+  } else {
+    const indexBuild = spawnSync(
+      process.execPath,
+      [path.join(root, 'scripts', 'build-armor-set-preview-index.cjs')],
+      { cwd: root, encoding: 'utf8' },
+    );
+    if (indexBuild.stdout) process.stdout.write(indexBuild.stdout);
+    if (indexBuild.stderr) process.stderr.write(indexBuild.stderr);
+    if (indexBuild.status !== 0)
+      throw new Error(
+        `Preview index generation failed with exit ${indexBuild.status}.`,
+      );
+  }
 })().catch((error) => {
   process.stderr.write(`${error.stack ?? error}\n`);
   process.exitCode = 1;
