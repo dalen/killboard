@@ -105,3 +105,21 @@ yarn-error.log*
 # Local Gear Preview verification evidence; curate only owner-approved images for Git.
 /verification/current/
 /verification/archive/
+
+# Internal development coordination records are archived in the private Emissary repository.
+.codex/internal/
+CONTINUOUS_IMPROVEMENT.md
+DALEN_API_REQUESTS.md
+DEPENDABOT_REVIEW.md
+EMISSARY_CONTRIBUTIONS.md
+GEAR_PREVIEW_AGENT_STATUS.md
+GEAR_PREVIEW_CURRENT_TASK.md
+GEAR_PREVIEW_HANDOFF.md
+GEAR_PREVIEW_REGRESSIONS.md
+GEAR_PREVIEW_ROLLBACK.md
+GEAR_PREVIEW_WORKLOAD.md
+KILLBOARD_CORE_CHECKPOINT.md
+KILLBOARD_CORE_MASTER_WORKLOAD.json
+REGRESSION_REGISTER.md
+RELEASE_SUMMARY.md
+WARTOOL_TECHNICAL_HANDOFF.md
