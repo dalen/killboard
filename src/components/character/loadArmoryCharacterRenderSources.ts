@@ -2,7 +2,10 @@ import type { ArmoryRenderSources } from './armoryCharacterRenderPreparation';
 import { parseAnimMatrix } from './wartool/npcAssets';
 import type { AnimSet } from './wartool/npcAssets';
 import type { MiscHeldMotionRow } from './gearPreviewHeldMotion';
-import type { WartoolTintSet } from './wartool/sourceData';
+import {
+  type WartoolTintSet,
+  mergeFigurePartSnapshots,
+} from './wartool/sourceData';
 
 const GAME_ASSET_ROOT = 'https://assets.warol.net/live';
 
@@ -152,7 +155,7 @@ export const loadArmoryCharacterRenderSources = async (
   return {
     appearance: {
       ...appearance,
-      parts: { ...appearance.parts, ...itemAppearance.parts },
+      parts: mergeFigurePartSnapshots(appearance.parts, itemAppearance.parts),
       switches: { ...appearance.switches, ...itemSwitches.switches },
     },
     dyes: { tintSets: [...tintSetsBySource.values()] },

@@ -73,6 +73,7 @@ import {
   prepareEquipmentAppearance,
 } from './wartool/characterPreparation';
 import { paperDollPlatform } from './paperDollPlatform';
+import { mergeFigurePartSnapshots } from './wartool/sourceData';
 import {
   mapImportedAppearanceTraits,
   profileGenderIndex,
@@ -2616,7 +2617,10 @@ export const GearPreview = ({ id }: { id: number }) => {
     if (!itemAppearanceData || !itemSwitchesData) return localAppearanceData;
     return {
       ...localAppearanceData,
-      parts: { ...localAppearanceData.parts, ...itemAppearanceData.parts },
+      parts: mergeFigurePartSnapshots(
+        localAppearanceData.parts,
+        itemAppearanceData.parts,
+      ),
       switches: {
         ...localAppearanceData.switches,
         ...itemSwitchesData.switches,

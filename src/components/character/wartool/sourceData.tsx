@@ -57,6 +57,12 @@ export type WartoolRecordProvider = {
   ) => Pick<WartoolAppearancePart, 'requestedVariants' | 'decals'> | undefined;
 };
 
+/** Item rows supplement the canonical CharacterArt FigureParts without replacing their IDs. */
+export const mergeFigurePartSnapshots = <Part,>(
+  characterParts: Record<string, Part>,
+  itemParts: Record<string, Part>,
+): Record<string, Part> => ({ ...itemParts, ...characterParts });
+
 const createProvider = (
   appearance: WartoolAppearanceSnapshot,
   dyes: WartoolDyeSnapshot,
