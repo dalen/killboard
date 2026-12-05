@@ -6,6 +6,7 @@ import { ArmoryCharacterViewer } from './ArmoryCharacterViewer';
 import type { ArmoryRenderSources } from './armoryCharacterRenderPreparation';
 import { prepareArmoryCharacterRender } from './armoryCharacterRenderPreparation';
 import { ArmoryViewerFallback } from './ArmoryViewerFallback';
+import { paperDollPlatform } from './paperDollPlatform';
 import { loadArmoryCharacterRenderSources } from './loadArmoryCharacterRenderSources';
 
 type ArmoryCharacter = NonNullable<GetCharacterArmoryQuery['character']>;
@@ -21,7 +22,7 @@ const ARMORY_BACKGROUNDS = {
   grey: '#2f2f2f',
   stone:
     'linear-gradient(180deg, rgba(26, 24, 21, .14), rgba(10, 9, 8, .5)), url("/images/ror.jpg") center / cover no-repeat, #27231e',
-  gold: 'url("/gear-preview/ui/paperdoll-backdrop.png") center bottom / 100% 100% no-repeat, #191817',
+  gold: paperDollPlatform.background,
 } as const;
 type ArmoryBackground = keyof typeof ARMORY_BACKGROUNDS;
 
@@ -151,6 +152,7 @@ export const ArmoryCharacterViewerPanel = ({
           data={prepared}
           character={character}
           locked={locked}
+          platformVisible={background === 'gold'}
           fitRef={fitRef}
           onReturnToBonuses={onReturnToBonuses}
         />
