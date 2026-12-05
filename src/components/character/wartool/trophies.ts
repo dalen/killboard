@@ -84,6 +84,7 @@ type TrophyBinding = { root: Object3D; socket: string };
 export class TrophySockets {
   private readonly bindings = new Map<string, Set<SocketBinding>>();
   private readonly models = new Map<string, TrophyBinding>();
+  private readonly armorSockets = new WeakSet<Object3D>();
 
   attachModel(trophy: Pick<ResolvedTrophy, 'key' | 'socket'>, root: Object3D) {
     const model = { root, socket: trophy.socket };
@@ -130,6 +131,9 @@ export class TrophySockets {
 
     const bindings: Array<{ key: string; binding: SocketBinding }> = [];
     source.traverse((node) => {
+      // Armor can mount before the base rig on a restored look. Its socket
+      // copies remain owned by that armor binding when the base scans the rig.
+      if (source === rig && this.armorSockets.has(node)) return;
       const socket = node.userData.war_socket as
         | { mesh: string; mesh_id: number; index: number }
         | undefined;
@@ -148,7 +152,10 @@ export class TrophySockets {
       if (owners == null) this.bindings.set(key, (owners = new Set()));
       owners.add(binding);
       bindings.push({ key, binding });
-      if (source !== rig) bone.add(binding.socket);
+      if (source !== rig) {
+        this.armorSockets.add(binding.socket);
+        bone.add(binding.socket);
+      }
     });
     this.updateModels();
 
@@ -178,6 +185,7 @@ export class TrophySockets {
     let selected: SocketBinding | undefined;
     for (const binding of this.bindings.get(name) ?? []) {
       if (
+        binding.socket.parent != null &&
         binding.mesh.visible &&
         (selected == null || binding.layer > selected.layer)
       ) {
