@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:02.719Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "SLAYER",
+  "character": {
+    "id": "816641",
+    "gender": "MALE",
+    "career": "SLAYER",
+    "race": "DWARF"
+  },
+  "discoveredSetIds": [
+    "3001",
+    "3101",
+    "3187",
+    "3231",
+    "3255",
+    "3301",
+    "3325",
+    "3913",
+    "4001",
+    "4025",
+    "4049",
+    "4097",
+    "4100",
+    "4124",
+    "4148",
+    "4172",
+    "4313",
+    "4337",
+    "4361",
+    "4385",
+    "4409",
+    "4433",
+    "4457",
+    "4481",
+    "4901",
+    "4925",
+    "6001",
+    "6025",
+    "6049",
+    "6095",
+    "7038",
+    "7102",
+    "7125",
+    "7151",
+    "7175"
+  ],
+  "sets": [
+    {
+      "id": "3001",
+      "name": "Dominator's Battle Kit",
+      "level": 50,
+      "image": "/armor-set-previews/slayer/3001.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 353562,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 566,
+        "height": 842
+      },
+      "normalizedScale": 0.7401425178147267,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "1725",
+          "name": "Dominator Girdle",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1761",
+          "name": "Dominator Leathers",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1701",
+          "name": "Dominator Chargers",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1713",
+          "name": "Dominator Armbraces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1749",
+          "name": "Dominator War Shroud",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1737",
+          "name": "Dominator Torc",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "d36a97b0398cd7a18c1fca5da3483af359331996c3a779ffc1b8f72848974409"
+    },
+    {
+      "id": "3101",
+      "name": "Battle Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/slayer/3101.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 345988,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 262,
+        "y": 250,
+        "width": 575,
+        "height": 859
+      },
+      "normalizedScale": 0.7254947613504074,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "1975",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1902",
+          "name": "Beastlord Leathers",
+          "slot": "BODY",
+          "modelId": 8669
+        },
+        {
+          "id": "1926",
+          "name": "Beastlord War Shroud",
+          "slot": "HELM",
+          "modelId": 7349
+        },
+        {
+          "id": "2022",
+          "name": "Beastlord Batter Ring",
+          "slot": "JEWELLERY1",
+          "modelId": 963
+        },
+        {
+          "id": "2046",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 6706
+        },
+        {
+          "id": "1950",
+          "name": "Beastlord Torc",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8669],[\"HELM\",7349],[\"JEWELLERY1\",963],[\"POCKET2\",6706],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "a2bd0441638cf4e84cf8a9509601162a4c38e184dfee9c0fdb9687440fce8457"
+    },
+    {
+      "id": "3187",
+      "name": "Hunter's Battle Kit",
+      "level": 10,
+      "image": "/armor-set-previews/slayer/3187.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 296283,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 267,
+        "y": 264,
+        "width": 564,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "2641",
+          "name": "Hunter's Leathers",
+          "slot": "BODY",
+          "modelId": 5923
+        },
+        {
+          "id": "2665",
+          "name": "Hunter's Chargers",
+          "slot": "BOOTS",
+          "modelId": 6873
+        },
+        {
+          "id": "7502",
+          "name": "Hunter's Armbraces",
+          "slot": "GLOVES",
+          "modelId": 6874
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5923],[\"BOOTS\",6873],[\"GLOVES\",6874]]}",
+      "status": "ready",
+      "sha256": "c5d51d1859246d4c6607727d34da0927ea3734ab5700f4bb077bf7be1a31850d"
+    },
+    {
+      "id": "3231",
+      "name": "Redeye Battle Kit",
+      "level": 50,
+      "image": "/armor-set-previews/slayer/3231.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 362546,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 566,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "2017211",
+          "name": "Redeye Vengercloak",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017654",
+          "name": "Redeye Girdle",
+          "slot": "BELT",
+          "modelId": 5899
+        },
+        {
+          "id": "2017206",
+          "name": "Redeye Leathers",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017209",
+          "name": "Redeye Chargers",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017208",
+          "name": "Redeye Armbraces",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017210",
+          "name": "Redeye War Shroud",
+          "slot": "HELM",
+          "modelId": 7355
+        },
+        {
+          "id": "2017207",
+          "name": "Redeye Torc",
+          "slot": "SHOULDER",
+          "modelId": 7353
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",5899],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",7355],[\"SHOULDER\",7353]]}",
+      "status": "ready",
+      "sha256": "1266e05d36ce9646ad20005a20ad1e27d129800c02b303fa8177893d4c2f264e"
+    },
+    {
+      "id": "3255",
+      "name": "Protector's Battle Kit",
+      "level": 10,
+      "image": "/armor-set-previews/slayer/3255.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 293182,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 267,
+        "y": 265,
+        "width": 564,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "182002",
+          "name": "Protector's Leathers",
+          "slot": "BODY",
+          "modelId": 5923
+        },
+        {
+          "id": "182026",
+          "name": "Protector's Chargers",
+          "slot": "BOOTS",
+          "modelId": 6873
+        },
+        {
+          "id": "182050",
+          "name": "Protector's War Shroud",
+          "slot": "HELM",
+          "modelId": 7213
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5923],[\"BOOTS\",6873],[\"HELM\",7213]]}",
+      "status": "ready",
+      "sha256": "1ca77c3154dc69a8f80de13dc3c840643e56670fbc08a529715bb188a9b018e7"
+    },
+    {
+      "id": "3301",
+      "name": "Battle Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/slayer/3301.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 347664,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 264,
+        "width": 566,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "5324",
+          "name": "Vale-Walker Girdle",
+          "slot": "BELT",
+          "modelId": 5896
+        },
+        {
+          "id": "5204",
+          "name": "Vale-Walker Leathers",
+          "slot": "BODY",
+          "modelId": 5897
+        },
+        {
+          "id": "5252",
+          "name": "Vale-Walker Chargers",
+          "slot": "BOOTS",
+          "modelId": 6918
+        },
+        {
+          "id": "5228",
+          "name": "Vale-Walker Armbraces",
+          "slot": "GLOVES",
+          "modelId": 6919
+        },
+        {
+          "id": "5276",
+          "name": "Vale-Walker War Shroud",
+          "slot": "HELM",
+          "modelId": 7253
+        },
+        {
+          "id": "5348",
+          "name": "Vale-Walker Vengering",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5300",
+          "name": "Vale-Walker Torc",
+          "slot": "SHOULDER",
+          "modelId": 5901
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5896],[\"BODY\",5897],[\"BOOTS\",6918],[\"GLOVES\",6919],[\"HELM\",7253],[\"JEWELLERY1\",5139],[\"SHOULDER\",5901]]}",
+      "status": "ready",
+      "sha256": "a106f9da5fa88001544825ec801c25e83f85e02eda67d7a9c5a882ab6216f02a"
+    },
+    {
+      "id": "3325",
+      "name": "Holdfast Battle Kit",
+      "level": 30,
+      "image": "/armor-set-previews/slayer/3325.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 335742,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 569,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "182626",
+          "name": "Holdfast Girdle",
+          "slot": "BELT",
+          "modelId": 5903
+        },
+        {
+          "id": "182554",
+          "name": "Holdfast Leathers",
+          "slot": "BODY",
+          "modelId": 5904
+        },
+        {
+          "id": "182602",
+          "name": "Holdfast Chargers",
+          "slot": "BOOTS",
+          "modelId": 6924
+        },
+        {
+          "id": "182578",
+          "name": "Holdfast Armbraces",
+          "slot": "GLOVES",
+          "modelId": 6925
+        },
+        {
+          "id": "182506",
+          "name": "Holdfast War Shroud",
+          "slot": "HELM",
+          "modelId": 7247
+        },
+        {
+          "id": "182530",
+          "name": "Holdfast Torc",
+          "slot": "SHOULDER",
+          "modelId": 5905
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5903],[\"BODY\",5904],[\"BOOTS\",6924],[\"GLOVES\",6925],[\"HELM\",7247],[\"SHOULDER\",5905]]}",
+      "status": "ready",
+      "sha256": "236cdb19ba3d5df07bb1e47c0b7c330962e8637a63c45700adfe8ec0f2d946ef"
+    },
+    {
+      "id": "3913",
+      "name": "City-Watch Battle Kit",
+      "level": 20,
+      "image": "/armor-set-previews/slayer/3913.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 319579,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 569,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "5422",
+          "name": "City-Watch Leathers",
+          "slot": "BODY",
+          "modelId": 5915
+        },
+        {
+          "id": "5470",
+          "name": "City-Watch Chargers",
+          "slot": "BOOTS",
+          "modelId": 6867
+        },
+        {
+          "id": "5446",
+          "name": "City-Watch Armbraces",
+          "slot": "GLOVES",
+          "modelId": 6868
+        },
+        {
+          "id": "5374",
+          "name": "City-Watch War Shroud",
+          "slot": "HELM",
+          "modelId": 7251
+        },
+        {
+          "id": "5398",
+          "name": "City-Watch Torc",
+          "slot": "SHOULDER",
+          "modelId": 5916
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5915],[\"BOOTS\",6867],[\"GLOVES\",6868],[\"HELM\",7251],[\"SHOULDER\",5916]]}",
+      "status": "ready",
+      "sha256": "84d982e5b5faec22b4238d533369bd501d988139ed989841ced6d46b557bc871"
+    },
+    {
+      "id": "4001",
+      "name": "Decimator Battle Kit",
+      "level": 10,
+      "image": "/armor-set-previews/slayer/4001.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 298831,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 267,
+        "y": 263,
+        "width": 564,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "430121",
+          "name": "Decimator Girdle",
+          "slot": "BELT",
+          "modelId": 7211
+        },
+        {
+          "id": "430001",
+          "name": "Decimator Leathers",
+          "slot": "BODY",
+          "modelId": 7208
+        },
+        {
+          "id": "430013",
+          "name": "Decimator Chargers",
+          "slot": "BOOTS",
+          "modelId": 7209
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",7211],[\"BODY\",7208],[\"BOOTS\",7209]]}",
+      "status": "ready",
+      "sha256": "98b70675f8862a361003c1e776afe81f19060898f34e00619b9eaeaa1bb6e783"
+    },
+    {
+      "id": "4025",
+      "name": "Obliterator Battle Kit",
+      "level": 20,
+      "image": "/armor-set-previews/slayer/4025.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 316266,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 569,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "430049",
+          "name": "Obliterator Leathers",
+          "slot": "BODY",
+          "modelId": 7214
+        },
+        {
+          "id": "430073",
+          "name": "Obliterator Chargers",
+          "slot": "BOOTS",
+          "modelId": 7215
+        },
+        {
+          "id": "430061",
+          "name": "Obliterator Armbraces",
+          "slot": "GLOVES",
+          "modelId": 7218
+        },
+        {
+          "id": "430145",
+          "name": "Obliterator War Shroud",
+          "slot": "HELM",
+          "modelId": 7219
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",7214],[\"BOOTS\",7215],[\"GLOVES\",7218],[\"HELM\",7219]]}",
+      "status": "ready",
+      "sha256": "261ea385df7f8d3d44c55338b820a7146d42f54cc22364b1f1742926b86379b7"
+    },
+    {
+      "id": "4049",
+      "name": "Devastator Battle Kit",
+      "level": 30,
+      "image": "/armor-set-previews/slayer/4049.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 334372,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 569,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434397",
+          "name": "Devastator Leathers",
+          "slot": "BODY",
+          "modelId": 7220
+        },
+        {
+          "id": "434361",
+          "name": "Devastator Chargers",
+          "slot": "BOOTS",
+          "modelId": 7221
+        },
+        {
+          "id": "434373",
+          "name": "Devastator Armbraces",
+          "slot": "GLOVES",
+          "modelId": 7224
+        },
+        {
+          "id": "435489",
+          "name": "Devastator War Shroud",
+          "slot": "HELM",
+          "modelId": 7225
+        },
+        {
+          "id": "434385",
+          "name": "Devastator Torc",
+          "slot": "SHOULDER",
+          "modelId": 7222
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",7220],[\"BOOTS\",7221],[\"GLOVES\",7224],[\"HELM\",7225],[\"SHOULDER\",7222]]}",
+      "status": "ready",
+      "sha256": "086b76af44570e40b8c5918143d1ffa2016a6a4d5bc2f8bbc911631c9eaaa1ad"
+    },
+    {
+      "id": "4097",
+      "name": "Annihilator Battle Kit",
+      "level": 40,
+      "image": "/armor-set-previews/slayer/4097.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 351187,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 264,
+        "width": 566,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "437866",
+          "name": "Annihilator Girdle",
+          "slot": "BELT",
+          "modelId": 7229
+        },
+        {
+          "id": "434145",
+          "name": "Annihilator Leathers",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434097",
+          "name": "Annihilator Chargers",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434109",
+          "name": "Annihilator Armbraces",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434121",
+          "name": "Annihilator War Shroud",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434133",
+          "name": "Annihilator Torc",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",7229],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "f0c21f111c3e486a306416bef713db14fcb330bc5531c50323ab64571b1763b8"
+    },
+    {
+      "id": "4100",
+      "name": "Battle Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/slayer/4100.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 301078,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 267,
+        "y": 264,
+        "width": 564,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "431001",
+          "name": "Leathers of Carnage",
+          "slot": "BODY",
+          "modelId": 5920
+        },
+        {
+          "id": "431013",
+          "name": "Chargers of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6870
+        },
+        {
+          "id": "431121",
+          "name": "Armbraces of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6871
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5920],[\"BOOTS\",6870],[\"GLOVES\",6871]]}",
+      "status": "ready",
+      "sha256": "4fe2715822ac318c8469ea2b173e441b1e1e86d5eb9623c20449467dad7f420d"
+    },
+    {
+      "id": "4124",
+      "name": "Battle Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/slayer/4124.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 318436,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 569,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "431049",
+          "name": "Leathers of Havoc",
+          "slot": "BODY",
+          "modelId": 7214
+        },
+        {
+          "id": "431061",
+          "name": "Chargers of Havoc",
+          "slot": "BOOTS",
+          "modelId": 7215
+        },
+        {
+          "id": "431073",
+          "name": "Armbraces of Havoc",
+          "slot": "GLOVES",
+          "modelId": 7218
+        },
+        {
+          "id": "431145",
+          "name": "Torc of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 7344
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",7214],[\"BOOTS\",7215],[\"GLOVES\",7218],[\"SHOULDER\",7344]]}",
+      "status": "ready",
+      "sha256": "d8287098a5567f09f881c6cd36998690e7b8d56ad9be41a2a0df626b945165db"
+    },
+    {
+      "id": "4148",
+      "name": "Battle Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/slayer/4148.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 341184,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 569,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434493",
+          "name": "Leathers of Mayhem",
+          "slot": "BODY",
+          "modelId": 7220
+        },
+        {
+          "id": "434457",
+          "name": "Chargers of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 7221
+        },
+        {
+          "id": "434469",
+          "name": "Armbraces of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 7224
+        },
+        {
+          "id": "435537",
+          "name": "Shroud of Mayhem",
+          "slot": "HELM",
+          "modelId": 7348
+        },
+        {
+          "id": "434481",
+          "name": "Torc of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 7346
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",7220],[\"BOOTS\",7221],[\"GLOVES\",7224],[\"HELM\",7348],[\"SHOULDER\",7346]]}",
+      "status": "ready",
+      "sha256": "fe5649e3259291c8cc7cac8ae2f4da56f5b7730b7116dde11754b3d6eb9e141b"
+    },
+    {
+      "id": "4172",
+      "name": "Battle Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/slayer/4172.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 356493,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 267,
+        "y": 263,
+        "width": 564,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "437914",
+          "name": "Girdle of Ruin",
+          "slot": "BELT",
+          "modelId": 7229
+        },
+        {
+          "id": "434841",
+          "name": "Leathers of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434793",
+          "name": "Chargers of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434805",
+          "name": "Armbraces of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434817",
+          "name": "War Shroud of Ruin",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "434829",
+          "name": "Torc of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",7229],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8213],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "b5f2f05dcac4dac27900dba70d2ddd277a618d1d094faa4fb1b3ce4830537dbc"
+    },
+    {
+      "id": "4313",
+      "name": "Keeper's Battle Kit",
+      "level": 20,
+      "image": "/armor-set-previews/slayer/4313.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 322098,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 569,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "433001",
+          "name": "Keeper's Leathers",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433013",
+          "name": "Keeper's Chargers",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435513",
+          "name": "Keeper's Armbraces",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432953",
+          "name": "Keeper's War Shroud",
+          "slot": "HELM",
+          "modelId": 7246
+        },
+        {
+          "id": "432977",
+          "name": "Keeper's Torc",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",7246],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "8e90e018fbb3bc9c99a6d72baab4c7241b7dd7c731859db9070ca5c6b02c6266"
+    },
+    {
+      "id": "4337",
+      "name": "Bloodlord Battle Kit",
+      "level": 55,
+      "image": "/armor-set-previews/slayer/4337.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 366496,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 264,
+        "width": 566,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "10669",
+          "name": "Bloodlord Warcloak",
+          "slot": "BACK",
+          "modelId": 6284
+        },
+        {
+          "id": "10512",
+          "name": "Bloodlord Girdle",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "10507",
+          "name": "Bloodlord Leathers",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "10509",
+          "name": "Bloodlord Chargers",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "10508",
+          "name": "Bloodlord Armbraces",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "10510",
+          "name": "Bloodlord War Shroud",
+          "slot": "HELM",
+          "modelId": 8268
+        },
+        {
+          "id": "10511",
+          "name": "Bloodlord Torc",
+          "slot": "SHOULDER",
+          "modelId": 8261
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6284],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8268],[\"SHOULDER\",8261]]}",
+      "status": "ready",
+      "sha256": "0db52003638a6bcde2169d08928700ebd1b1a3aba8f29450920e061f5e8e57a7"
+    },
+    {
+      "id": "4361",
+      "name": "Sentinel's Battle Kit",
+      "level": 60,
+      "image": "/armor-set-previews/slayer/4361.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 358141,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 265,
+        "y": 268,
+        "width": 568,
+        "height": 837
+      },
+      "normalizedScale": 0.7445639187574671,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434673",
+          "name": "Sentinel Girdle",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434709",
+          "name": "Sentinel Leathers",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434649",
+          "name": "Sentinel Chargers",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434661",
+          "name": "Sentinel Armbraces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434697",
+          "name": "Sentinel War Shroud",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "499901",
+          "name": "Sentinel Batter Ring",
+          "slot": "JEWELLERY3",
+          "modelId": 963
+        },
+        {
+          "id": "434685",
+          "name": "Sentinel Torc",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",8212],[\"JEWELLERY3\",963],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "e262e700e2512c054392f0469410fd22f634a3200850264f11c7d192ca6c0799"
+    },
+    {
+      "id": "4385",
+      "name": "Darkpromise Battle Kit",
+      "level": 65,
+      "image": "/armor-set-previews/slayer/4385.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 256542,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 336,
+        "y": 310,
+        "width": 406,
+        "height": 789
+      },
+      "normalizedScale": 0.7898605830164764,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "421074",
+          "name": "Darkpromise Warcloak",
+          "slot": "BACK",
+          "modelId": 11928
+        },
+        {
+          "id": "421062",
+          "name": "Darkpromise Girdle",
+          "slot": "BELT",
+          "modelId": 7235
+        },
+        {
+          "id": "421002",
+          "name": "Darkpromise Leathers",
+          "slot": "BODY",
+          "modelId": 7232
+        },
+        {
+          "id": "421038",
+          "name": "Darkpromise Chargers",
+          "slot": "BOOTS",
+          "modelId": 7233
+        },
+        {
+          "id": "421050",
+          "name": "Darkpromise Armbraces",
+          "slot": "GLOVES",
+          "modelId": 7236
+        },
+        {
+          "id": "421026",
+          "name": "Darkpromise War Shroud",
+          "slot": "HELM",
+          "modelId": 7356
+        },
+        {
+          "id": "421014",
+          "name": "Darkpromise Torc",
+          "slot": "SHOULDER",
+          "modelId": 7354
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11928],[\"BELT\",7235],[\"BODY\",7232],[\"BOOTS\",7233],[\"GLOVES\",7236],[\"HELM\",7356],[\"SHOULDER\",7354]]}",
+      "status": "ready",
+      "sha256": "b409646d78c4c96a883db25f264fa438d9f2a7953f4867fc905206d8eed3e608"
+    },
+    {
+      "id": "4409",
+      "name": "Conqueror's Battle Kit",
+      "level": 50,
+      "image": "/armor-set-previews/slayer/3001.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 353562,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 566,
+        "height": 842
+      },
+      "normalizedScale": 0.7401425178147267,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434241",
+          "name": "Conqueror Girdle",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434277",
+          "name": "Conqueror Leathers",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434217",
+          "name": "Conqueror Chargers",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434229",
+          "name": "Conqueror Armbraces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434265",
+          "name": "Conqueror War Shroud",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434253",
+          "name": "Conqueror Torc",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3001",
+      "sha256": "d36a97b0398cd7a18c1fca5da3483af359331996c3a779ffc1b8f72848974409",
+      "reusedFrom": {
+        "career": "SLAYER",
+        "setId": "3001",
+        "image": "/armor-set-previews/slayer/3001.png"
+      }
+    },
+    {
+      "id": "4433",
+      "name": "Invader's Battle Kit",
+      "level": 55,
+      "image": "/armor-set-previews/slayer/4433.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 352671,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 264,
+        "width": 566,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434937",
+          "name": "Invader Girdle",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "434973",
+          "name": "Invader Leathers",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434913",
+          "name": "Invader Chargers",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434925",
+          "name": "Invader Armbraces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "434961",
+          "name": "Invader War Shroud",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "437001",
+          "name": "Invader Vengering",
+          "slot": "JEWELLERY4",
+          "modelId": 963
+        },
+        {
+          "id": "434949",
+          "name": "Invader Torc",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY4\",963],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "b63e366317c91f96d88c253e30889e20aa6f6d2bc940f33c70a21f9dba5545ab"
+    },
+    {
+      "id": "4457",
+      "name": "Warlord's Battle Kit",
+      "level": 70,
+      "image": "/armor-set-previews/slayer/4457.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 336205,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 298,
+        "y": 276,
+        "width": 493,
+        "height": 824
+      },
+      "normalizedScale": 0.7563106796116504,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "14013",
+          "name": "Warlord Vengercloak",
+          "slot": "BACK",
+          "modelId": 7244
+        },
+        {
+          "id": "435105",
+          "name": "Warlord Girdle",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435129",
+          "name": "Warlord Leathers",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435057",
+          "name": "Warlord Chargers",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435069",
+          "name": "Warlord Armbraces",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435117",
+          "name": "Warlord War Shroud",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435081",
+          "name": "Warlord Batter Ring",
+          "slot": "JEWELLERY4",
+          "modelId": 963
+        },
+        {
+          "id": "435093",
+          "name": "Warlord Torc",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",7244],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",963],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "587df2f7e002de6f4b2ff4f34e04c4eda6fc8fb5a499a84fe7e571509b2a8cba"
+    },
+    {
+      "id": "4481",
+      "name": "King's Ransom Battle Kit",
+      "level": 65,
+      "image": "/armor-set-previews/slayer/4481.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 345209,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 277,
+        "y": 277,
+        "width": 534,
+        "height": 823
+      },
+      "normalizedScale": 0.7572296476306196,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "435297",
+          "name": "Sovereign Warcloak of the Grudgefury",
+          "slot": "BACK",
+          "modelId": 7244
+        },
+        {
+          "id": "435273",
+          "name": "Sovereign Girdle of the Grudgefury",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435309",
+          "name": "Sovereign Leathers of the Grudgefury",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435225",
+          "name": "Sovereign Chargers of the Grudgefury",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435237",
+          "name": "Sovereign Armbraces of the Grudgefury",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435285",
+          "name": "Sovereign War Shroud of the Grudgefury",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435249",
+          "name": "Sovereign Bitter Ring of the Grudgefury",
+          "slot": "JEWELLERY4",
+          "modelId": 963
+        },
+        {
+          "id": "435261",
+          "name": "Sovereign Torc of the Grudgefury",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",7244],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",963],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "1282e573b954124bc09fc07ad9e167fe37949e8a8cf6f1af1d6c0a7a63fa7993"
+    },
+    {
+      "id": "4901",
+      "name": "Tracker's Battle Kit",
+      "level": 20,
+      "image": "/armor-set-previews/slayer/4901.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 317038,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 569,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "432001",
+          "name": "Tracker's Leathers",
+          "slot": "BODY",
+          "modelId": 7214
+        },
+        {
+          "id": "432013",
+          "name": "Tracker's Chargers",
+          "slot": "BOOTS",
+          "modelId": 7215
+        },
+        {
+          "id": "432025",
+          "name": "Tracker's Armbraces",
+          "slot": "GLOVES",
+          "modelId": 7218
+        },
+        {
+          "id": "432073",
+          "name": "Tracker's Torc",
+          "slot": "SHOULDER",
+          "modelId": 7343
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",7214],[\"BOOTS\",7215],[\"GLOVES\",7218],[\"SHOULDER\",7343]]}",
+      "status": "ready",
+      "sha256": "21d2f5abbaa78568d95cd942727bd74b7d8d1a76e5a21d7fef30e11303814507"
+    },
+    {
+      "id": "4925",
+      "name": "Stalker's Battle Kit",
+      "level": 30,
+      "image": "/armor-set-previews/slayer/4925.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 337285,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 569,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434589",
+          "name": "Stalker's Leathers",
+          "slot": "BODY",
+          "modelId": 7220
+        },
+        {
+          "id": "434553",
+          "name": "Stalker's Chargers",
+          "slot": "BOOTS",
+          "modelId": 7221
+        },
+        {
+          "id": "434565",
+          "name": "Stalker's Armbraces",
+          "slot": "GLOVES",
+          "modelId": 7224
+        },
+        {
+          "id": "435561",
+          "name": "Stalker's War Shroud",
+          "slot": "HELM",
+          "modelId": 11094
+        },
+        {
+          "id": "434577",
+          "name": "Stalker's Torc",
+          "slot": "SHOULDER",
+          "modelId": 11093
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",7220],[\"BOOTS\",7221],[\"GLOVES\",7224],[\"HELM\",11094],[\"SHOULDER\",11093]]}",
+      "status": "ready",
+      "sha256": "4f0962f7aa16fffde3fe4aa5ff8be653e6780781a68079e226685a3af4238fbf"
+    },
+    {
+      "id": "6001",
+      "name": "Braggart's Battle Kit",
+      "level": 10,
+      "image": "/armor-set-previews/slayer/4001.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 298831,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 267,
+        "y": 263,
+        "width": 564,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "13000252",
+          "name": "Girdle of the Braggart",
+          "slot": "BELT",
+          "modelId": 7211
+        },
+        {
+          "id": "13000001",
+          "name": "Leathers of the Braggart",
+          "slot": "BODY",
+          "modelId": 7208
+        },
+        {
+          "id": "13000025",
+          "name": "Chargers of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 7209
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",7211],[\"BODY\",7208],[\"BOOTS\",7209]]}",
+      "status": "ready",
+      "reusedFromSetId": "4001",
+      "sha256": "98b70675f8862a361003c1e776afe81f19060898f34e00619b9eaeaa1bb6e783",
+      "reusedFrom": {
+        "career": "SLAYER",
+        "setId": "4001",
+        "image": "/armor-set-previews/slayer/4001.png"
+      }
+    },
+    {
+      "id": "6025",
+      "name": "Challenger's Battle Kit",
+      "level": 20,
+      "image": "/armor-set-previews/slayer/6025.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 317655,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 569,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "13000049",
+          "name": "Leathers of the Challenger",
+          "slot": "BODY",
+          "modelId": 7214
+        },
+        {
+          "id": "13000097",
+          "name": "Chargers of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 7215
+        },
+        {
+          "id": "13000073",
+          "name": "Armbraces of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 7218
+        },
+        {
+          "id": "13000276",
+          "name": "Torc of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 7216
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",7214],[\"BOOTS\",7215],[\"GLOVES\",7218],[\"SHOULDER\",7216]]}",
+      "status": "ready",
+      "sha256": "55c8e0e09942b1792227af339888ab2783d06eccc3e0aa8f5f1ed6ba41c62932"
+    },
+    {
+      "id": "6049",
+      "name": "Duelist's Battle Kit",
+      "level": 30,
+      "image": "/armor-set-previews/slayer/4049.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 334372,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 569,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "13000121",
+          "name": "Leathers of the Duelist",
+          "slot": "BODY",
+          "modelId": 7220
+        },
+        {
+          "id": "13000169",
+          "name": "Chargers of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 7221
+        },
+        {
+          "id": "13000145",
+          "name": "Armbraces of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 7224
+        },
+        {
+          "id": "13000193",
+          "name": "War Shroud of the Duelist",
+          "slot": "HELM",
+          "modelId": 7225
+        },
+        {
+          "id": "13000217",
+          "name": "Torc of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 7222
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",7220],[\"BOOTS\",7221],[\"GLOVES\",7224],[\"HELM\",7225],[\"SHOULDER\",7222]]}",
+      "status": "ready",
+      "reusedFromSetId": "4049",
+      "sha256": "086b76af44570e40b8c5918143d1ffa2016a6a4d5bc2f8bbc911631c9eaaa1ad",
+      "reusedFrom": {
+        "career": "SLAYER",
+        "setId": "4049",
+        "image": "/armor-set-previews/slayer/4049.png"
+      }
+    },
+    {
+      "id": "6095",
+      "name": "Mercenary Battle Kit",
+      "level": 40,
+      "image": "/armor-set-previews/slayer/4097.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 351187,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 264,
+        "width": 566,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "437890",
+          "name": "Girdle of the Mercenary",
+          "slot": "BELT",
+          "modelId": 7229
+        },
+        {
+          "id": "129837964",
+          "name": "Leathers of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837968",
+          "name": "Chargers of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837967",
+          "name": "Armbraces of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837965",
+          "name": "War Shroud of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837966",
+          "name": "Torc of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",7229],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4097",
+      "sha256": "f0c21f111c3e486a306416bef713db14fcb330bc5531c50323ab64571b1763b8",
+      "reusedFrom": {
+        "career": "SLAYER",
+        "setId": "4097",
+        "image": "/armor-set-previews/slayer/4097.png"
+      }
+    },
+    {
+      "id": "7038",
+      "name": "Onslaught Battle Kit",
+      "level": 60,
+      "image": "/armor-set-previews/slayer/7038.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 352043,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 263,
+        "width": 566,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "2017145",
+          "name": "Onslaught Warcloak",
+          "slot": "BACK",
+          "modelId": 10997
+        },
+        {
+          "id": "2017121",
+          "name": "Onslaught Girdle",
+          "slot": "BELT",
+          "modelId": 5896
+        },
+        {
+          "id": "2017007",
+          "name": "Onslaught Leathers",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017009",
+          "name": "Onslaught Chargers",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017008",
+          "name": "Onslaught Armbrace",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017005",
+          "name": "Onslaught War Shroud",
+          "slot": "HELM",
+          "modelId": 8264
+        },
+        {
+          "id": "2017006",
+          "name": "Onslaught Torc",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10997],[\"BELT\",5896],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8264],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "sha256": "04147ef0ac33d8ff0253356312ab4724f091442b711d603b4fa21c6823a279e7"
+    },
+    {
+      "id": "7102",
+      "name": "Vanquisher Battle Kit",
+      "level": 60,
+      "image": "/armor-set-previews/slayer/7102.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 379383,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 264,
+        "y": 265,
+        "width": 571,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "3338",
+          "name": "Vanquisher Warcloak",
+          "slot": "BACK",
+          "modelId": 10997
+        },
+        {
+          "id": "3313",
+          "name": "Vanquisher Girdle",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3193",
+          "name": "Vanquisher Leathers",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3241",
+          "name": "Vanquisher Chargers",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3217",
+          "name": "Vanquisher Armbraces",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3265",
+          "name": "Vanquisher War Shroud",
+          "slot": "HELM",
+          "modelId": 7349
+        },
+        {
+          "id": "3289",
+          "name": "Vanquisher Torc",
+          "slot": "SHOULDER",
+          "modelId": 7347
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10997],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",7349],[\"SHOULDER\",7347]]}",
+      "status": "ready",
+      "sha256": "6a4cdd7a6b06282b7d8aa78c1f23580b483bbf935a7ec233aff4e710586cae60"
+    },
+    {
+      "id": "7125",
+      "name": "Oppressor Battle Kit",
+      "level": 60,
+      "image": "/armor-set-previews/slayer/7102.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 379383,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 264,
+        "y": 265,
+        "width": 571,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "3362",
+          "name": "Oppressor Warcloak",
+          "slot": "BACK",
+          "modelId": 10997
+        },
+        {
+          "id": "3169",
+          "name": "Oppressor Girdle",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3049",
+          "name": "Oppressor Leathers",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3097",
+          "name": "Oppressor Chargers",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3073",
+          "name": "Oppressor Armbraces",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3121",
+          "name": "Oppressor War Shroud",
+          "slot": "HELM",
+          "modelId": 7349
+        },
+        {
+          "id": "3145",
+          "name": "Oppressor Torc",
+          "slot": "SHOULDER",
+          "modelId": 7347
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10997],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",7349],[\"SHOULDER\",7347]]}",
+      "status": "ready",
+      "reusedFromSetId": "7102",
+      "sha256": "6a4cdd7a6b06282b7d8aa78c1f23580b483bbf935a7ec233aff4e710586cae60",
+      "reusedFrom": {
+        "career": "SLAYER",
+        "setId": "7102",
+        "image": "/armor-set-previews/slayer/7102.png"
+      }
+    },
+    {
+      "id": "7151",
+      "name": "Triumphant Battle Kit",
+      "level": 65,
+      "image": "/armor-set-previews/slayer/7151.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 363253,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 264,
+        "width": 566,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "4612",
+          "name": "Triumphant Vengercloak",
+          "slot": "BACK",
+          "modelId": 6284
+        },
+        {
+          "id": "4613",
+          "name": "Triumphant Girdle",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4607",
+          "name": "Triumphant Leathers",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4609",
+          "name": "Triumphant Chargers",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4608",
+          "name": "Triumphant Armbraces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4610",
+          "name": "Triumphant War Shroud",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5112",
+          "name": "Triumphant Vengering",
+          "slot": "JEWELLERY3",
+          "modelId": 963
+        },
+        {
+          "id": "4611",
+          "name": "Triumphant Torc",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6284],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",963],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "5d00ecce02ed4bf8a22863c8704f5d1b78b4f5a1524d1b6875828f2dd8ee5a54"
+    },
+    {
+      "id": "7175",
+      "name": "Victorious Battle Kit",
+      "level": 65,
+      "image": "/armor-set-previews/slayer/7151.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 363253,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 266,
+        "y": 264,
+        "width": 566,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SLAYER",
+      "race": "DWARF",
+      "characterId": "816641",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "4780",
+          "name": "Victorious Vengercloak",
+          "slot": "BACK",
+          "modelId": 6284
+        },
+        {
+          "id": "4781",
+          "name": "Victorious Girdle",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4775",
+          "name": "Victorious Leathers",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4777",
+          "name": "Victorious Chargers",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4776",
+          "name": "Victorious Armbraces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4778",
+          "name": "Victorious War Shroud",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5136",
+          "name": "Victorious Vengering",
+          "slot": "JEWELLERY3",
+          "modelId": 963
+        },
+        {
+          "id": "4779",
+          "name": "Victorious Torc",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SLAYER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6284],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",963],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7151",
+      "sha256": "5d00ecce02ed4bf8a22863c8704f5d1b78b4f5a1524d1b6875828f2dd8ee5a54",
+      "reusedFrom": {
+        "career": "SLAYER",
+        "setId": "7151",
+        "image": "/armor-set-previews/slayer/7151.png"
+      }
+    }
+  ]
+}

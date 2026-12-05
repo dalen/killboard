@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:12:28.158Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "SWORD_MASTER",
+  "character": {
+    "id": "2819840",
+    "gender": "MALE",
+    "career": "SWORD_MASTER",
+    "race": "HIGH_ELF"
+  },
+  "discoveredSetIds": [
+    "3008",
+    "3116",
+    "3194",
+    "3246",
+    "3262",
+    "3316",
+    "3332",
+    "3920",
+    "4008",
+    "4032",
+    "4056",
+    "4080",
+    "4107",
+    "4131",
+    "4155",
+    "4179",
+    "4320",
+    "4344",
+    "4368",
+    "4392",
+    "4416",
+    "4440",
+    "4464",
+    "4488",
+    "4916",
+    "4932",
+    "6016",
+    "6040",
+    "6064",
+    "6089",
+    "7053",
+    "7116",
+    "7140",
+    "7166",
+    "7190"
+  ],
+  "sets": [
+    {
+      "id": "3008",
+      "name": "Dominator's Defender Kit",
+      "level": 50,
+      "image": "/armor-set-previews/sword-master/3008.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 224201,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 385,
+        "y": 268,
+        "width": 269,
+        "height": 828
+      },
+      "normalizedScale": 0.7526570048309178,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "1732",
+          "name": "Dominator Girdment",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1768",
+          "name": "Dominator Platecoat",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1708",
+          "name": "Dominator Solerets",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1720",
+          "name": "Dominator Vambraces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1756",
+          "name": "Dominator Taen",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1744",
+          "name": "Dominator Balancers",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "37d474fde1ad58b21d800573a71b927039dc3f25b29b8093ddafa5161320823f"
+    },
+    {
+      "id": "3116",
+      "name": "Defender's Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/sword-master/3116.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 226705,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 390,
+        "y": 260,
+        "width": 271,
+        "height": 839
+      },
+      "normalizedScale": 0.7427890345649582,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "2005",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1917",
+          "name": "Beastlord Platecoat",
+          "slot": "BODY",
+          "modelId": 8176
+        },
+        {
+          "id": "1941",
+          "name": "Beastlord Taen",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "2037",
+          "name": "Beastlord Bladed Amulet",
+          "slot": "JEWELLERY1",
+          "modelId": 791
+        },
+        {
+          "id": "2061",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 6706
+        },
+        {
+          "id": "1965",
+          "name": "Beastlord Balancers",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8176],[\"HELM\",8215],[\"JEWELLERY1\",791],[\"POCKET2\",6706],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "9f78ca8dd4c63e10ac98ff5b5490b42f4253898710390d1cb75f8de004f11d80"
+    },
+    {
+      "id": "3194",
+      "name": "Hunter's Defender's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/sword-master/3194.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 190716,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 377,
+        "y": 256,
+        "width": 299,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "2648",
+          "name": "Hunter's Platecoat",
+          "slot": "BODY",
+          "modelId": 6039
+        },
+        {
+          "id": "2672",
+          "name": "Hunter's Solerets",
+          "slot": "BOOTS",
+          "modelId": 6909
+        },
+        {
+          "id": "7517",
+          "name": "Hunter's Vambraces",
+          "slot": "GLOVES",
+          "modelId": 6910
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6039],[\"BOOTS\",6909],[\"GLOVES\",6910]]}",
+      "status": "ready",
+      "sha256": "47b68d6b9dec7ed21b2165b60c46ff23b3b8d5f10b9594e2a4eeb71392211b1f"
+    },
+    {
+      "id": "3246",
+      "name": "Redeye Defender Kit",
+      "level": 50,
+      "image": "/armor-set-previews/sword-master/3246.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 225030,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 390,
+        "y": 260,
+        "width": 271,
+        "height": 837
+      },
+      "normalizedScale": 0.7445639187574671,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "2017301",
+          "name": "Redeye Warcoat",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017669",
+          "name": "Redeye Girdment",
+          "slot": "BELT",
+          "modelId": 6011
+        },
+        {
+          "id": "2017296",
+          "name": "Redeye Platecoat",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017299",
+          "name": "Redeye Solerets",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017298",
+          "name": "Redeye Vambraces",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017300",
+          "name": "Redeye Taen",
+          "slot": "HELM",
+          "modelId": 4453
+        },
+        {
+          "id": "2017297",
+          "name": "Redeye Balancers",
+          "slot": "SHOULDER",
+          "modelId": 5050
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",6011],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",4453],[\"SHOULDER\",5050]]}",
+      "status": "ready",
+      "sha256": "508f79c7169d3e820b85218b5d2ff32fadad56b1355d90751f5ae17f5ec53d3d"
+    },
+    {
+      "id": "3262",
+      "name": "Protector's Defender's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/sword-master/3262.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 169544,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 389,
+        "y": 269,
+        "width": 273,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "182009",
+          "name": "Protector's Platecoat",
+          "slot": "BODY",
+          "modelId": 6039
+        },
+        {
+          "id": "182033",
+          "name": "Protector's Solerets",
+          "slot": "BOOTS",
+          "modelId": 6909
+        },
+        {
+          "id": "182057",
+          "name": "Protector's Taen",
+          "slot": "HELM",
+          "modelId": 3505
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6039],[\"BOOTS\",6909],[\"HELM\",3505]]}",
+      "status": "ready",
+      "sha256": "b08a8b89325a6af74d339d0535171ecb709bd5ffe687b24afad046ec942516f8"
+    },
+    {
+      "id": "3316",
+      "name": "Defender's Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/sword-master/3316.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 221749,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 266,
+        "width": 276,
+        "height": 831
+      },
+      "normalizedScale": 0.7499398315282791,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "5339",
+          "name": "Vale-Walker Girdment",
+          "slot": "BELT",
+          "modelId": 6014
+        },
+        {
+          "id": "5219",
+          "name": "Vale-Walker Platecoat",
+          "slot": "BODY",
+          "modelId": 6015
+        },
+        {
+          "id": "5267",
+          "name": "Vale-Walker Solerets",
+          "slot": "BOOTS",
+          "modelId": 6975
+        },
+        {
+          "id": "5243",
+          "name": "Vale-Walker Vambraces",
+          "slot": "GLOVES",
+          "modelId": 6976
+        },
+        {
+          "id": "5291",
+          "name": "Vale-Walker Taen",
+          "slot": "HELM",
+          "modelId": 6017
+        },
+        {
+          "id": "5363",
+          "name": "Vale-Walker Hoeth Medallion",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5315",
+          "name": "Vale-Walker Balancers",
+          "slot": "SHOULDER",
+          "modelId": 6013
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6014],[\"BODY\",6015],[\"BOOTS\",6975],[\"GLOVES\",6976],[\"HELM\",6017],[\"JEWELLERY1\",5139],[\"SHOULDER\",6013]]}",
+      "status": "ready",
+      "sha256": "17ff85ac360d428791987c9324f971b143750a489fc1f8c30ba49428554b2616"
+    },
+    {
+      "id": "3332",
+      "name": "Holdfast Defender's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/sword-master/3332.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 212240,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 267,
+        "width": 280,
+        "height": 830
+      },
+      "normalizedScale": 0.7508433734939758,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "182633",
+          "name": "Holdfast Girdment",
+          "slot": "BELT",
+          "modelId": 6019
+        },
+        {
+          "id": "182569",
+          "name": "Holdfast Platecoat",
+          "slot": "BODY",
+          "modelId": 6020
+        },
+        {
+          "id": "182617",
+          "name": "Holdfast Solerets",
+          "slot": "BOOTS",
+          "modelId": 6978
+        },
+        {
+          "id": "182593",
+          "name": "Holdfast Vambraces",
+          "slot": "GLOVES",
+          "modelId": 6979
+        },
+        {
+          "id": "182521",
+          "name": "Holdfast Taen",
+          "slot": "HELM",
+          "modelId": 6025
+        },
+        {
+          "id": "182545",
+          "name": "Holdfast Balancers",
+          "slot": "SHOULDER",
+          "modelId": 6021
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6019],[\"BODY\",6020],[\"BOOTS\",6978],[\"GLOVES\",6979],[\"HELM\",6025],[\"SHOULDER\",6021]]}",
+      "status": "ready",
+      "sha256": "128ea4cbeed39d6f9546badf1be7a48a95eb8c8809829eb0add830276779cdbd"
+    },
+    {
+      "id": "3920",
+      "name": "City-Watch Defender's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/sword-master/3920.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 198913,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 267,
+        "width": 276,
+        "height": 830
+      },
+      "normalizedScale": 0.7508433734939758,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "5437",
+          "name": "City-Watch Platecoat",
+          "slot": "BODY",
+          "modelId": 6031
+        },
+        {
+          "id": "5485",
+          "name": "City-Watch Solerets",
+          "slot": "BOOTS",
+          "modelId": 6903
+        },
+        {
+          "id": "5461",
+          "name": "City-Watch Vambraces",
+          "slot": "GLOVES",
+          "modelId": 6904
+        },
+        {
+          "id": "5389",
+          "name": "City-Watch Taen",
+          "slot": "HELM",
+          "modelId": 6034
+        },
+        {
+          "id": "5413",
+          "name": "City-Watch Balancers",
+          "slot": "SHOULDER",
+          "modelId": 6032
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6031],[\"BOOTS\",6903],[\"GLOVES\",6904],[\"HELM\",6034],[\"SHOULDER\",6032]]}",
+      "status": "ready",
+      "sha256": "372f507aaf0eb4144306e0793a5e860b1ac7ceaff17e7cce61a7b02916e6e7ba"
+    },
+    {
+      "id": "4008",
+      "name": "Decimator Defender's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/sword-master/4008.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 195896,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 257,
+        "width": 288,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "430136",
+          "name": "Decimator Girdment",
+          "slot": "BELT",
+          "modelId": 3500
+        },
+        {
+          "id": "430008",
+          "name": "Decimator Platecoat",
+          "slot": "BODY",
+          "modelId": 3501
+        },
+        {
+          "id": "430020",
+          "name": "Decimator Solerets",
+          "slot": "BOOTS",
+          "modelId": 3502
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",3500],[\"BODY\",3501],[\"BOOTS\",3502]]}",
+      "status": "ready",
+      "sha256": "e0e2b9d140790fb489ccc802512d4a163d4ac0a5baa535ed567e1e3bfaee3233"
+    },
+    {
+      "id": "4032",
+      "name": "Obliterator Defender's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/sword-master/4032.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 207283,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 389,
+        "y": 266,
+        "width": 273,
+        "height": 831
+      },
+      "normalizedScale": 0.7499398315282791,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "430056",
+          "name": "Obliterator Platecoat",
+          "slot": "BODY",
+          "modelId": 3507
+        },
+        {
+          "id": "430080",
+          "name": "Obliterator Solerets",
+          "slot": "BOOTS",
+          "modelId": 3508
+        },
+        {
+          "id": "430068",
+          "name": "Obliterator Vambraces",
+          "slot": "GLOVES",
+          "modelId": 3509
+        },
+        {
+          "id": "430152",
+          "name": "Obliterator Taen",
+          "slot": "HELM",
+          "modelId": 3511
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",3507],[\"BOOTS\",3508],[\"GLOVES\",3509],[\"HELM\",3511]]}",
+      "status": "ready",
+      "sha256": "cc2668af0d7be7f7f437fd1fe2e03dd230494a2972c543cdc89dc965736dee5e"
+    },
+    {
+      "id": "4056",
+      "name": "Devastator Defender's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/sword-master/4056.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 224835,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 386,
+        "y": 262,
+        "width": 276,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "434404",
+          "name": "Devastator Platecoat",
+          "slot": "BODY",
+          "modelId": 3513
+        },
+        {
+          "id": "434368",
+          "name": "Devastator Solerets",
+          "slot": "BOOTS",
+          "modelId": 3514
+        },
+        {
+          "id": "434380",
+          "name": "Devastator Vambraces",
+          "slot": "GLOVES",
+          "modelId": 3515
+        },
+        {
+          "id": "435496",
+          "name": "Devastator Taen",
+          "slot": "HELM",
+          "modelId": 3517
+        },
+        {
+          "id": "434392",
+          "name": "Devastator Balancers",
+          "slot": "SHOULDER",
+          "modelId": 3516
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",3513],[\"BOOTS\",3514],[\"GLOVES\",3515],[\"HELM\",3517],[\"SHOULDER\",3516]]}",
+      "status": "ready",
+      "sha256": "14dbc00c938bdd0a7af63e2e3c8a44ca6b29dcb63b0487875d436924d803ab8f"
+    },
+    {
+      "id": "4080",
+      "name": "Annihilator Defender's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/sword-master/4080.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 217962,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 264,
+        "width": 276,
+        "height": 833
+      },
+      "normalizedScale": 0.7481392557022808,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "437873",
+          "name": "Annihilator Girdment",
+          "slot": "BELT",
+          "modelId": 6003
+        },
+        {
+          "id": "434152",
+          "name": "Annihilator Platecoat",
+          "slot": "BODY",
+          "modelId": 6004
+        },
+        {
+          "id": "434104",
+          "name": "Annihilator Solerets",
+          "slot": "BOOTS",
+          "modelId": 6966
+        },
+        {
+          "id": "434116",
+          "name": "Annihilator Vambraces",
+          "slot": "GLOVES",
+          "modelId": 6967
+        },
+        {
+          "id": "434128",
+          "name": "Annihilator Taen",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "434140",
+          "name": "Annihilator Balancers",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6003],[\"BODY\",6004],[\"BOOTS\",6966],[\"GLOVES\",6967],[\"HELM\",8212],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "c251911ad2755ab51518400eeb10bb8f7c43e27a1118313957b59ef490c372c7"
+    },
+    {
+      "id": "4107",
+      "name": "Defender’s Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/sword-master/4107.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 186950,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 377,
+        "y": 256,
+        "width": 299,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "431008",
+          "name": "Platecoat of Carnage",
+          "slot": "BODY",
+          "modelId": 6036
+        },
+        {
+          "id": "431020",
+          "name": "Solerets of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6906
+        },
+        {
+          "id": "431136",
+          "name": "Vambraces of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6907
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6036],[\"BOOTS\",6906],[\"GLOVES\",6907]]}",
+      "status": "ready",
+      "sha256": "fa56a93b8ba9c19d49e4e872ee8c73e75402b9df727ecae96408909180cb0721"
+    },
+    {
+      "id": "4131",
+      "name": "Defender’s Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/sword-master/4131.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 232692,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 377,
+        "y": 256,
+        "width": 298,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "431056",
+          "name": "Platecoat of Havoc",
+          "slot": "BODY",
+          "modelId": 3507
+        },
+        {
+          "id": "431068",
+          "name": "Solerets of Havoc",
+          "slot": "BOOTS",
+          "modelId": 3508
+        },
+        {
+          "id": "431080",
+          "name": "Vambraces of Havoc",
+          "slot": "GLOVES",
+          "modelId": 3509
+        },
+        {
+          "id": "431152",
+          "name": "Balancers of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 5047
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",3507],[\"BOOTS\",3508],[\"GLOVES\",3509],[\"SHOULDER\",5047]]}",
+      "status": "ready",
+      "sha256": "94cb0a1b433fbbcb935df7b4b6943fecc6b2212f8bc06ad30753dab0ed939649"
+    },
+    {
+      "id": "4155",
+      "name": "Defender's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/sword-master/4155.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 232617,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 267,
+        "width": 284,
+        "height": 832
+      },
+      "normalizedScale": 0.7490384615384614,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "434500",
+          "name": "Platecoat of Mayhem",
+          "slot": "BODY",
+          "modelId": 3513
+        },
+        {
+          "id": "434464",
+          "name": "Solerets of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 3514
+        },
+        {
+          "id": "434476",
+          "name": "Vambraces of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 3515
+        },
+        {
+          "id": "435544",
+          "name": "Taen of Mayhem",
+          "slot": "HELM",
+          "modelId": 4458
+        },
+        {
+          "id": "434488",
+          "name": "Balancers of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5048
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",3513],[\"BOOTS\",3514],[\"GLOVES\",3515],[\"HELM\",4458],[\"SHOULDER\",5048]]}",
+      "status": "ready",
+      "sha256": "9008b41563b73b5651f7bf05c11750bfd6c779c749dde31de24b06d495428e36"
+    },
+    {
+      "id": "4179",
+      "name": "Defender's Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/sword-master/4179.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 214636,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 387,
+        "y": 257,
+        "width": 277,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "437921",
+          "name": "Girdment of Ruin",
+          "slot": "BELT",
+          "modelId": 6003
+        },
+        {
+          "id": "434848",
+          "name": "Platecoat of Ruin",
+          "slot": "BODY",
+          "modelId": 6004
+        },
+        {
+          "id": "434800",
+          "name": "Solerets of Ruin",
+          "slot": "BOOTS",
+          "modelId": 6966
+        },
+        {
+          "id": "434812",
+          "name": "Vambraces of Ruin",
+          "slot": "GLOVES",
+          "modelId": 6967
+        },
+        {
+          "id": "434824",
+          "name": "Taen of Ruin",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "434836",
+          "name": "Balancers of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6003],[\"BODY\",6004],[\"BOOTS\",6966],[\"GLOVES\",6967],[\"HELM\",8213],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "8fac58c01b6c84d6fe2de355d30dca6d20eff79ce093aa920f5a90467218ffcd"
+    },
+    {
+      "id": "4320",
+      "name": "Keeper's Defender's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/sword-master/4320.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 199515,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 268,
+        "width": 276,
+        "height": 830
+      },
+      "normalizedScale": 0.7508433734939758,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "433008",
+          "name": "Keeper's Platecoat",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433020",
+          "name": "Keeper's Solerets",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435520",
+          "name": "Keeper's Vambraces",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432960",
+          "name": "Keeper's Taen",
+          "slot": "HELM",
+          "modelId": 8262
+        },
+        {
+          "id": "432984",
+          "name": "Keeper's Balancers",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",8262],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "a66262f59d6b6193e16f4593304b824ff95fe7066c62ea1e4865d5c0c10f276b"
+    },
+    {
+      "id": "4344",
+      "name": "Bloodlord Defender Kit",
+      "level": 55,
+      "image": "/armor-set-previews/sword-master/4344.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 224316,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 386,
+        "y": 236,
+        "width": 271,
+        "height": 860
+      },
+      "normalizedScale": 0.7246511627906976,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "10684",
+          "name": "Bloodlord Warcoat",
+          "slot": "BACK",
+          "modelId": 6285
+        },
+        {
+          "id": "10617",
+          "name": "Bloodlord Girdment",
+          "slot": "BELT",
+          "modelId": 8181
+        },
+        {
+          "id": "10612",
+          "name": "Bloodlord Platecoat",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "10614",
+          "name": "Bloodlord Solerets",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "10613",
+          "name": "Bloodlord Vambraces",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "10615",
+          "name": "Bloodlord Taen",
+          "slot": "HELM",
+          "modelId": 3523
+        },
+        {
+          "id": "10616",
+          "name": "Bloodlord Balancers",
+          "slot": "SHOULDER",
+          "modelId": 3522
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6285],[\"BELT\",8181],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",3523],[\"SHOULDER\",3522]]}",
+      "status": "ready",
+      "sha256": "333b60de70c63c6d08170525723dab21b6297118ad66ef65051aba89ead511ef"
+    },
+    {
+      "id": "4368",
+      "name": "Sentinel's Defender Kit",
+      "level": 60,
+      "image": "/armor-set-previews/sword-master/4368.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 223524,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 247,
+        "width": 271,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "434680",
+          "name": "Sentinel Girdment",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434716",
+          "name": "Sentinel Platecoat",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434656",
+          "name": "Sentinel Solerets",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434668",
+          "name": "Sentinel Vambraces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434704",
+          "name": "Sentinel Taen",
+          "slot": "HELM",
+          "modelId": 4455
+        },
+        {
+          "id": "499916",
+          "name": "Sentinel Bladed Amulet",
+          "slot": "JEWELLERY3",
+          "modelId": 791
+        },
+        {
+          "id": "434692",
+          "name": "Sentinel Balancers",
+          "slot": "SHOULDER",
+          "modelId": 4764
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",4455],[\"JEWELLERY3\",791],[\"SHOULDER\",4764]]}",
+      "status": "ready",
+      "sha256": "eae97be6c5261d848e872e90c99a8058c37c3f1e3698af106f4cb6988dc48bb0"
+    },
+    {
+      "id": "4392",
+      "name": "Darkpromise Defender's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/sword-master/4392.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 247352,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 257,
+        "width": 268,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "421081",
+          "name": "Darkpromise Warcoat",
+          "slot": "BACK",
+          "modelId": 11942
+        },
+        {
+          "id": "421069",
+          "name": "Darkpromise Girdment",
+          "slot": "BELT",
+          "modelId": 3524
+        },
+        {
+          "id": "421009",
+          "name": "Darkpromise Platecoat",
+          "slot": "BODY",
+          "modelId": 3525
+        },
+        {
+          "id": "421045",
+          "name": "Darkpromise Solerets",
+          "slot": "BOOTS",
+          "modelId": 3526
+        },
+        {
+          "id": "421057",
+          "name": "Darkpromise Vambraces",
+          "slot": "GLOVES",
+          "modelId": 3527
+        },
+        {
+          "id": "421033",
+          "name": "Darkpromise Taen",
+          "slot": "HELM",
+          "modelId": 4454
+        },
+        {
+          "id": "421021",
+          "name": "Darkpromise Balancers",
+          "slot": "SHOULDER",
+          "modelId": 5052
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11942],[\"BELT\",3524],[\"BODY\",3525],[\"BOOTS\",3526],[\"GLOVES\",3527],[\"HELM\",4454],[\"SHOULDER\",5052]]}",
+      "status": "ready",
+      "sha256": "067e0d3bbf3946471fef8dcbab9e71eb41e7281dffd329ef32ff62da40d92626"
+    },
+    {
+      "id": "4416",
+      "name": "Conqueror's Defender Kit",
+      "level": 50,
+      "image": "/armor-set-previews/sword-master/3008.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 224201,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 385,
+        "y": 268,
+        "width": 269,
+        "height": 828
+      },
+      "normalizedScale": 0.7526570048309178,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "434248",
+          "name": "Conqueror Girdment",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434284",
+          "name": "Conqueror Platecoat",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434224",
+          "name": "Conqueror Solerets",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434236",
+          "name": "Conqueror Vambraces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434272",
+          "name": "Conqueror Taen",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434260",
+          "name": "Conqueror Balancers",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3008",
+      "sha256": "37d474fde1ad58b21d800573a71b927039dc3f25b29b8093ddafa5161320823f",
+      "reusedFrom": {
+        "career": "SWORD_MASTER",
+        "setId": "3008",
+        "image": "/armor-set-previews/sword-master/3008.png"
+      }
+    },
+    {
+      "id": "4440",
+      "name": "Invader's Defender Kit",
+      "level": 55,
+      "image": "/armor-set-previews/sword-master/4440.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 237898,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 390,
+        "y": 264,
+        "width": 261,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "434944",
+          "name": "Invader Girdment",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "434980",
+          "name": "Invader Platecoat",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434920",
+          "name": "Invader Solerets",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434932",
+          "name": "Invader Vambraces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "434968",
+          "name": "Invader Taen",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "437008",
+          "name": "Invader Hoeth Medallion",
+          "slot": "JEWELLERY4",
+          "modelId": 3917
+        },
+        {
+          "id": "434956",
+          "name": "Invader Balancers",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY4\",3917],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "b6acf50d7ad7e75e12f4c40bad1aba2ecacae43b26cf47f8cfde6b6ecf4b0dcd"
+    },
+    {
+      "id": "4464",
+      "name": "Warlord's Defender Kit",
+      "level": 70,
+      "image": "/armor-set-previews/sword-master/4464.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 261936,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 257,
+        "width": 339,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "14133",
+          "name": "Warlord Warcoat",
+          "slot": "BACK",
+          "modelId": 8155
+        },
+        {
+          "id": "435112",
+          "name": "Warlord Girdment",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435136",
+          "name": "Warlord Platecoat",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435064",
+          "name": "Warlord Solerets",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435076",
+          "name": "Warlord Vambraces",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435124",
+          "name": "Warlord Taen",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435088",
+          "name": "Warlord Bladed Amulet",
+          "slot": "JEWELLERY4",
+          "modelId": 791
+        },
+        {
+          "id": "435100",
+          "name": "Warlord Balancers",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",8155],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",791],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "6e4a2733d9060cf665095bfbd1e7beb457ffd791f237c148ccb48bced9e542a1"
+    },
+    {
+      "id": "4488",
+      "name": "King's Ransom Defender's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/sword-master/4488.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 234511,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 355,
+        "y": 249,
+        "width": 319,
+        "height": 845
+      },
+      "normalizedScale": 0.7375147928994082,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "435304",
+          "name": "Sovereign Warcoat of the Steelheart",
+          "slot": "BACK",
+          "modelId": 8155
+        },
+        {
+          "id": "435280",
+          "name": "Sovereign Girdment of the Steelheart",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435316",
+          "name": "Sovereign Platecoat of the Steelheart",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435232",
+          "name": "Sovereign Solerets of the Steelheart",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435244",
+          "name": "Sovereign Vambraces of the Steelheart",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435292",
+          "name": "Sovereign Taen of the Steelheart",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435256",
+          "name": "Sovereign Medallion of the Steelheart",
+          "slot": "JEWELLERY4",
+          "modelId": 3917
+        },
+        {
+          "id": "435268",
+          "name": "Sovereign Balancers of the Steelheart",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",8155],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",3917],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "9fdfd97e29072de2f57b39df6ed093853fdd6636d6fed6d805c5b2ccfcc668f5"
+    },
+    {
+      "id": "4916",
+      "name": "Tracker's Defender Kit",
+      "level": 20,
+      "image": "/armor-set-previews/sword-master/4916.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 232686,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 377,
+        "y": 255,
+        "width": 298,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "432008",
+          "name": "Tracker's Platecoat",
+          "slot": "BODY",
+          "modelId": 3507
+        },
+        {
+          "id": "432020",
+          "name": "Tracker's Solerets",
+          "slot": "BOOTS",
+          "modelId": 3508
+        },
+        {
+          "id": "432032",
+          "name": "Tracker's Vambraces",
+          "slot": "GLOVES",
+          "modelId": 3509
+        },
+        {
+          "id": "432080",
+          "name": "Tracker's Balancers",
+          "slot": "SHOULDER",
+          "modelId": 6175
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",3507],[\"BOOTS\",3508],[\"GLOVES\",3509],[\"SHOULDER\",6175]]}",
+      "status": "ready",
+      "sha256": "101016f20d5d6f4ac5e0fa72f093ca7760249d2d56bec76210e458c508cf8d4f"
+    },
+    {
+      "id": "4932",
+      "name": "Stalker's Defender Kit",
+      "level": 30,
+      "image": "/armor-set-previews/sword-master/4932.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 231071,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 265,
+        "width": 283,
+        "height": 833
+      },
+      "normalizedScale": 0.7481392557022808,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "434596",
+          "name": "Stalker's Platecoat",
+          "slot": "BODY",
+          "modelId": 3513
+        },
+        {
+          "id": "434560",
+          "name": "Stalker's Solerets",
+          "slot": "BOOTS",
+          "modelId": 3514
+        },
+        {
+          "id": "434572",
+          "name": "Stalker's Vambraces",
+          "slot": "GLOVES",
+          "modelId": 3515
+        },
+        {
+          "id": "435568",
+          "name": "Stalker's Taen",
+          "slot": "HELM",
+          "modelId": 6169
+        },
+        {
+          "id": "434584",
+          "name": "Stalker's Balancers",
+          "slot": "SHOULDER",
+          "modelId": 4767
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",3513],[\"BOOTS\",3514],[\"GLOVES\",3515],[\"HELM\",6169],[\"SHOULDER\",4767]]}",
+      "status": "ready",
+      "sha256": "a4eada326b4424e61aa6ac0358bf358ced06bba71eb109049ab3faed24e57b2c"
+    },
+    {
+      "id": "6016",
+      "name": "Braggart's Defender Kit",
+      "level": 10,
+      "image": "/armor-set-previews/sword-master/4008.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 195896,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 257,
+        "width": 288,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "13000267",
+          "name": "Girdment of the Braggart",
+          "slot": "BELT",
+          "modelId": 3500
+        },
+        {
+          "id": "13000016",
+          "name": "Platecoat of the Braggart",
+          "slot": "BODY",
+          "modelId": 3501
+        },
+        {
+          "id": "13000040",
+          "name": "Solerets of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 3502
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",3500],[\"BODY\",3501],[\"BOOTS\",3502]]}",
+      "status": "ready",
+      "reusedFromSetId": "4008",
+      "sha256": "e0e2b9d140790fb489ccc802512d4a163d4ac0a5baa535ed567e1e3bfaee3233",
+      "reusedFrom": {
+        "career": "SWORD_MASTER",
+        "setId": "4008",
+        "image": "/armor-set-previews/sword-master/4008.png"
+      }
+    },
+    {
+      "id": "6040",
+      "name": "Challenger's Defender Kit",
+      "level": 20,
+      "image": "/armor-set-previews/sword-master/6040.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 230182,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 377,
+        "y": 256,
+        "width": 298,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "13000064",
+          "name": "Platecoat of the Challenger",
+          "slot": "BODY",
+          "modelId": 3507
+        },
+        {
+          "id": "13000112",
+          "name": "Solerets of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 3508
+        },
+        {
+          "id": "13000088",
+          "name": "Vambraces of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 3509
+        },
+        {
+          "id": "13000291",
+          "name": "Balancers of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 3510
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",3507],[\"BOOTS\",3508],[\"GLOVES\",3509],[\"SHOULDER\",3510]]}",
+      "status": "ready",
+      "sha256": "ffb375259642c9d9c500b31d1468c09f017790cf66dd8fa2084ef92169e84590"
+    },
+    {
+      "id": "6064",
+      "name": "Duelist's Defender Kit",
+      "level": 30,
+      "image": "/armor-set-previews/sword-master/4056.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 224835,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 386,
+        "y": 262,
+        "width": 276,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "13000136",
+          "name": "Platecoat of the Duelist",
+          "slot": "BODY",
+          "modelId": 3513
+        },
+        {
+          "id": "13000184",
+          "name": "Solerets of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 3514
+        },
+        {
+          "id": "13000160",
+          "name": "Vambraces of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 3515
+        },
+        {
+          "id": "13000208",
+          "name": "Taen of the Duelist",
+          "slot": "HELM",
+          "modelId": 3517
+        },
+        {
+          "id": "13000232",
+          "name": "Balancers of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 3516
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",3513],[\"BOOTS\",3514],[\"GLOVES\",3515],[\"HELM\",3517],[\"SHOULDER\",3516]]}",
+      "status": "ready",
+      "reusedFromSetId": "4056",
+      "sha256": "14dbc00c938bdd0a7af63e2e3c8a44ca6b29dcb63b0487875d436924d803ab8f",
+      "reusedFrom": {
+        "career": "SWORD_MASTER",
+        "setId": "4056",
+        "image": "/armor-set-previews/sword-master/4056.png"
+      }
+    },
+    {
+      "id": "6089",
+      "name": "Mercenary Defender's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/sword-master/4080.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 217962,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 264,
+        "width": 276,
+        "height": 833
+      },
+      "normalizedScale": 0.7481392557022808,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "437897",
+          "name": "Girdment of the Mercenary",
+          "slot": "BELT",
+          "modelId": 6003
+        },
+        {
+          "id": "129837911",
+          "name": "Platecoat of the Mercenary",
+          "slot": "BODY",
+          "modelId": 6004
+        },
+        {
+          "id": "129837914",
+          "name": "Solerets of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 6966
+        },
+        {
+          "id": "129837913",
+          "name": "Vambraces of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 6967
+        },
+        {
+          "id": "129837910",
+          "name": "Taen of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "129837912",
+          "name": "Balancers of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6003],[\"BODY\",6004],[\"BOOTS\",6966],[\"GLOVES\",6967],[\"HELM\",8212],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "reusedFromSetId": "4080",
+      "sha256": "c251911ad2755ab51518400eeb10bb8f7c43e27a1118313957b59ef490c372c7",
+      "reusedFrom": {
+        "career": "SWORD_MASTER",
+        "setId": "4080",
+        "image": "/armor-set-previews/sword-master/4080.png"
+      }
+    },
+    {
+      "id": "7053",
+      "name": "Onslaught Defender Kit",
+      "level": 60,
+      "image": "/armor-set-previews/sword-master/7053.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 221567,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 386,
+        "y": 257,
+        "width": 280,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "2017152",
+          "name": "Onslaught Warcloak",
+          "slot": "BACK",
+          "modelId": 11003
+        },
+        {
+          "id": "2017128",
+          "name": "Onslaught Girdment",
+          "slot": "BELT",
+          "modelId": 6014
+        },
+        {
+          "id": "2017082",
+          "name": "Onslaught Platecoat",
+          "slot": "BODY",
+          "modelId": 6015
+        },
+        {
+          "id": "2017084",
+          "name": "Onslaught Solerets",
+          "slot": "BOOTS",
+          "modelId": 6975
+        },
+        {
+          "id": "2017083",
+          "name": "Onslaught Vambraces",
+          "slot": "GLOVES",
+          "modelId": 6976
+        },
+        {
+          "id": "2017080",
+          "name": "Onslaught Taen",
+          "slot": "HELM",
+          "modelId": 6018
+        },
+        {
+          "id": "2017081",
+          "name": "Onslaught Balancers",
+          "slot": "SHOULDER",
+          "modelId": 6016
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11003],[\"BELT\",6014],[\"BODY\",6015],[\"BOOTS\",6975],[\"GLOVES\",6976],[\"HELM\",6018],[\"SHOULDER\",6016]]}",
+      "status": "ready",
+      "sha256": "e5510c9e841522045628cdac60e22fc85246eba97ad929e6c5e6332a91dac0b9"
+    },
+    {
+      "id": "7116",
+      "name": "Vanquisher Defender Kit",
+      "level": 60,
+      "image": "/armor-set-previews/sword-master/7116.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 228655,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 390,
+        "y": 256,
+        "width": 266,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "3345",
+          "name": "Vanquisher Warcloak",
+          "slot": "BACK",
+          "modelId": 11003
+        },
+        {
+          "id": "3328",
+          "name": "Vanquisher Girdment",
+          "slot": "BELT",
+          "modelId": 8181
+        },
+        {
+          "id": "3208",
+          "name": "Vanquisher Platecoat",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "3256",
+          "name": "Vanquisher Solerets",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "3232",
+          "name": "Vanquisher Vambraces",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "3280",
+          "name": "Vanquisher Taen",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "3304",
+          "name": "Vanquisher Balancers",
+          "slot": "SHOULDER",
+          "modelId": 5051
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11003],[\"BELT\",8181],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8215],[\"SHOULDER\",5051]]}",
+      "status": "ready",
+      "sha256": "19e62cd23c39a8dd4b26ed88aa59589bbd818316b0b3135139b817b317c95b35"
+    },
+    {
+      "id": "7140",
+      "name": "Oppressor Defender Kit",
+      "level": 60,
+      "image": "/armor-set-previews/sword-master/7116.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 228655,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 390,
+        "y": 256,
+        "width": 266,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "3369",
+          "name": "Oppressor Warcloak",
+          "slot": "BACK",
+          "modelId": 11003
+        },
+        {
+          "id": "3184",
+          "name": "Oppressor Girdment",
+          "slot": "BELT",
+          "modelId": 8181
+        },
+        {
+          "id": "3064",
+          "name": "Oppressor Platecoat",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "3112",
+          "name": "Oppressor Solerets",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "3088",
+          "name": "Oppressor Vambraces",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "3136",
+          "name": "Oppressor Taen",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "3160",
+          "name": "Oppressor Balancers",
+          "slot": "SHOULDER",
+          "modelId": 5051
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11003],[\"BELT\",8181],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8215],[\"SHOULDER\",5051]]}",
+      "status": "ready",
+      "reusedFromSetId": "7116",
+      "sha256": "19e62cd23c39a8dd4b26ed88aa59589bbd818316b0b3135139b817b317c95b35",
+      "reusedFrom": {
+        "career": "SWORD_MASTER",
+        "setId": "7116",
+        "image": "/armor-set-previews/sword-master/7116.png"
+      }
+    },
+    {
+      "id": "7166",
+      "name": "Triumphant Defender Kit",
+      "level": 65,
+      "image": "/armor-set-previews/sword-master/7166.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 239545,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 252,
+        "width": 264,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "4717",
+          "name": "Triumphant Warcoat",
+          "slot": "BACK",
+          "modelId": 6285
+        },
+        {
+          "id": "4718",
+          "name": "Triumphant Girdment",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4712",
+          "name": "Triumphant Platecoat",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4714",
+          "name": "Triumphant Solerets",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4713",
+          "name": "Triumphant Vambraces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4715",
+          "name": "Triumphant Taen",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5127",
+          "name": "Triumphant Hoeth Medallion",
+          "slot": "JEWELLERY3",
+          "modelId": 787
+        },
+        {
+          "id": "4716",
+          "name": "Triumphant Balancers",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6285],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",787],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "f6db1bf98d0d2d0d879f3d873f6066120e0ef3bf05d6e7cf06e2ce5724e42c95"
+    },
+    {
+      "id": "7190",
+      "name": "Victorious Defender Kit",
+      "level": 65,
+      "image": "/armor-set-previews/sword-master/7166.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 239545,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 252,
+        "width": 264,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "SWORD_MASTER",
+      "race": "HIGH_ELF",
+      "characterId": "2819840",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hem.glb",
+      "items": [
+        {
+          "id": "4885",
+          "name": "Victorious Warcoat",
+          "slot": "BACK",
+          "modelId": 6285
+        },
+        {
+          "id": "4886",
+          "name": "Victorious Girdment",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4880",
+          "name": "Victorious Platecoat",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4882",
+          "name": "Victorious Solerets",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4881",
+          "name": "Victorious Vambraces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4883",
+          "name": "Victorious Taen",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5151",
+          "name": "Victorious Hoeth Medallion",
+          "slot": "JEWELLERY3",
+          "modelId": 787
+        },
+        {
+          "id": "4884",
+          "name": "Victorious Balancers",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SWORD_MASTER\",\"race\":\"HIGH_ELF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6285],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",787],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7166",
+      "sha256": "f6db1bf98d0d2d0d879f3d873f6066120e0ef3bf05d6e7cf06e2ce5724e42c95",
+      "reusedFrom": {
+        "career": "SWORD_MASTER",
+        "setId": "7166",
+        "image": "/armor-set-previews/sword-master/7166.png"
+      }
+    }
+  ]
+}

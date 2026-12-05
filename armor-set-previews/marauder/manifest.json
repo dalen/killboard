@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:20:30.138Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "MARAUDER",
+  "character": {
+    "id": "2985728",
+    "gender": "MALE",
+    "career": "MARAUDER",
+    "race": "CHAOS"
+  },
+  "discoveredSetIds": [
+    "3017",
+    "3113",
+    "3179",
+    "3243",
+    "3271",
+    "3313",
+    "3341",
+    "3929",
+    "4017",
+    "4041",
+    "4065",
+    "4089",
+    "4116",
+    "4140",
+    "4164",
+    "4188",
+    "4305",
+    "4353",
+    "4377",
+    "4401",
+    "4425",
+    "4449",
+    "4473",
+    "4497",
+    "4913",
+    "4941",
+    "6013",
+    "6037",
+    "6061",
+    "6074",
+    "7050",
+    "7114",
+    "7137",
+    "7163",
+    "7187"
+  ],
+  "sets": [
+    {
+      "id": "3017",
+      "name": "Dominator's Warped Ravager Kit",
+      "level": 50,
+      "image": "/armor-set-previews/marauder/3017.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 288476,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 320,
+        "y": 246,
+        "width": 421,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "1801",
+          "name": "Dominator Midstrap",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "1837",
+          "name": "Dominator Chestplate",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "1777",
+          "name": "Dominator Tramplers",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "1789",
+          "name": "Dominator Pummelers",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "1825",
+          "name": "Dominator Direhelm",
+          "slot": "HELM",
+          "modelId": 4263
+        },
+        {
+          "id": "1813",
+          "name": "Dominator Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 4578
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",4263],[\"SHOULDER\",4578]]}",
+      "status": "ready",
+      "sha256": "165a355950e83ba999784fbe63f9ec4ff7bcda08e07ee26e03c4030857c2f435"
+    },
+    {
+      "id": "3113",
+      "name": "Warped Ravager Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/marauder/3113.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 336429,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 224,
+        "y": 226,
+        "width": 525,
+        "height": 878
+      },
+      "normalizedScale": 0.7097949886104783,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "1999",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1914",
+          "name": "Beastlord Chestplate",
+          "slot": "BODY",
+          "modelId": 8652
+        },
+        {
+          "id": "1938",
+          "name": "Beastlord Direhelm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "2034",
+          "name": "Beastlord Rend Ring",
+          "slot": "JEWELLERY1",
+          "modelId": 966
+        },
+        {
+          "id": "2058",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1962",
+          "name": "Beastlord Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8652],[\"HELM\",9701],[\"JEWELLERY1\",966],[\"POCKET2\",3859],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "b87161ef3a785dfa68e0795e56ac677406b2fd37d388983ae6a43029a5f2f795"
+    },
+    {
+      "id": "3179",
+      "name": "Hunter's Warped Ravager Kit",
+      "level": 10,
+      "image": "/armor-set-previews/marauder/3179.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 242472,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 310,
+        "y": 248,
+        "width": 439,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "2633",
+          "name": "Hunter's Chestplate",
+          "slot": "BODY",
+          "modelId": 5923
+        },
+        {
+          "id": "2657",
+          "name": "Hunter's Tramplers",
+          "slot": "BOOTS",
+          "modelId": 6873
+        },
+        {
+          "id": "7514",
+          "name": "Hunter's Pummlers",
+          "slot": "GLOVES",
+          "modelId": 6874
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5923],[\"BOOTS\",6873],[\"GLOVES\",6874]]}",
+      "status": "ready",
+      "sha256": "9538b139caafa7deb08770ebf59bb0019edbe2e5277bdd12e3f36d6631105a45"
+    },
+    {
+      "id": "3243",
+      "name": "Redeye Warped Ravager Kit",
+      "level": 50,
+      "image": "/armor-set-previews/marauder/3243.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 323169,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 302,
+        "y": 231,
+        "width": 451,
+        "height": 867
+      },
+      "normalizedScale": 0.7188004613610149,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "2017283",
+          "name": "Redeye Shroud",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017666",
+          "name": "Redeye Midstrap",
+          "slot": "BELT",
+          "modelId": 5896
+        },
+        {
+          "id": "2017278",
+          "name": "Redeye Chestplate",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017281",
+          "name": "Redeye Tramplers",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017280",
+          "name": "Redeye Pummelers",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017282",
+          "name": "Redeye Direhelm",
+          "slot": "HELM",
+          "modelId": 5841
+        },
+        {
+          "id": "2017279",
+          "name": "Redeye Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 6723
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",5896],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",5841],[\"SHOULDER\",6723]]}",
+      "status": "ready",
+      "sha256": "550ad7f84042061015d2cd63e7951ecee9a5a2034c141b39b8ad23ae83902fd0"
+    },
+    {
+      "id": "3271",
+      "name": "Protector's Warped Ravager Kit",
+      "level": 10,
+      "image": "/armor-set-previews/marauder/3271.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 231841,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 314,
+        "y": 253,
+        "width": 430,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "182018",
+          "name": "Protector's Chestplate",
+          "slot": "BODY",
+          "modelId": 5923
+        },
+        {
+          "id": "182042",
+          "name": "Protector's Tramplers",
+          "slot": "BOOTS",
+          "modelId": 6873
+        },
+        {
+          "id": "182066",
+          "name": "Protector's Direhelm",
+          "slot": "HELM",
+          "modelId": 2506
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5923],[\"BOOTS\",6873],[\"HELM\",2506]]}",
+      "status": "ready",
+      "sha256": "04751e6e317f0f2990f1967c309aa2c5e84b6fafe2bb66131a04c52baf2883a3"
+    },
+    {
+      "id": "3313",
+      "name": "Warped Ravager Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/marauder/3313.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 301545,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 264,
+        "y": 244,
+        "width": 478,
+        "height": 854
+      },
+      "normalizedScale": 0.7297423887587822,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "5336",
+          "name": "Vale-Walker Midstrap",
+          "slot": "BELT",
+          "modelId": 5899
+        },
+        {
+          "id": "5216",
+          "name": "Vale-Walker Chestplate",
+          "slot": "BODY",
+          "modelId": 5900
+        },
+        {
+          "id": "5264",
+          "name": "Vale-Walker Tramplers",
+          "slot": "BOOTS",
+          "modelId": 6921
+        },
+        {
+          "id": "5240",
+          "name": "Vale-Walker Pummelers",
+          "slot": "GLOVES",
+          "modelId": 6922
+        },
+        {
+          "id": "5288",
+          "name": "Vale-Walker Direhelm",
+          "slot": "HELM",
+          "modelId": 5894
+        },
+        {
+          "id": "5360",
+          "name": "Vale-Walker Spikestrap",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5312",
+          "name": "Vale-Walker Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 5892
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5899],[\"BODY\",5900],[\"BOOTS\",6921],[\"GLOVES\",6922],[\"HELM\",5894],[\"JEWELLERY1\",5139],[\"SHOULDER\",5892]]}",
+      "status": "ready",
+      "sha256": "0c748b4f1eb20509ec27ab205f0f870011d0d73cacde98571f86c6426a801733"
+    },
+    {
+      "id": "3341",
+      "name": "Holdfast Warped Ravager Kit",
+      "level": 30,
+      "image": "/armor-set-previews/marauder/3341.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 300354,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 288,
+        "y": 242,
+        "width": 479,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "182642",
+          "name": "Holdfast Midstrap",
+          "slot": "BELT",
+          "modelId": 5903
+        },
+        {
+          "id": "182566",
+          "name": "Holdfast Chestplate",
+          "slot": "BODY",
+          "modelId": 5904
+        },
+        {
+          "id": "182614",
+          "name": "Holdfast Tramplers",
+          "slot": "BOOTS",
+          "modelId": 6924
+        },
+        {
+          "id": "182590",
+          "name": "Holdfast Pummlers",
+          "slot": "GLOVES",
+          "modelId": 6925
+        },
+        {
+          "id": "182518",
+          "name": "Holdfast Direhelm",
+          "slot": "HELM",
+          "modelId": 5909
+        },
+        {
+          "id": "182542",
+          "name": "Holdfast Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 5905
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5903],[\"BODY\",5904],[\"BOOTS\",6924],[\"GLOVES\",6925],[\"HELM\",5909],[\"SHOULDER\",5905]]}",
+      "status": "ready",
+      "sha256": "3bf3693929c2c678f53efcd4fae2a7c021f7ae76ec48085b00da15c2d66bd51e"
+    },
+    {
+      "id": "3929",
+      "name": "City-Watch Warped Ravager Kit",
+      "level": 20,
+      "image": "/armor-set-previews/marauder/3929.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 256343,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 321,
+        "y": 245,
+        "width": 413,
+        "height": 854
+      },
+      "normalizedScale": 0.7297423887587822,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "5434",
+          "name": "City-Watch Chestplate",
+          "slot": "BODY",
+          "modelId": 5915
+        },
+        {
+          "id": "5482",
+          "name": "City-Watch Tramplers",
+          "slot": "BOOTS",
+          "modelId": 6867
+        },
+        {
+          "id": "5458",
+          "name": "City-Watch Pummlers",
+          "slot": "GLOVES",
+          "modelId": 6868
+        },
+        {
+          "id": "5386",
+          "name": "City-Watch Direhelm",
+          "slot": "HELM",
+          "modelId": 5918
+        },
+        {
+          "id": "5410",
+          "name": "City-Watch Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 5916
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5915],[\"BOOTS\",6867],[\"GLOVES\",6868],[\"HELM\",5918],[\"SHOULDER\",5916]]}",
+      "status": "ready",
+      "sha256": "2add08bfefc42b850af2dbd45310a2ee95d2fa777314eafb16acfe3bccb9bc2f"
+    },
+    {
+      "id": "4017",
+      "name": "Decimator Warped Ravager Kit",
+      "level": 10,
+      "image": "/armor-set-previews/marauder/4017.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 258326,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 310,
+        "y": 248,
+        "width": 439,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "430133",
+          "name": "Decimator Midstrap",
+          "slot": "BELT",
+          "modelId": 5919
+        },
+        {
+          "id": "430029",
+          "name": "Decimator Chestplate",
+          "slot": "BODY",
+          "modelId": 5920
+        },
+        {
+          "id": "430041",
+          "name": "Decimator Tramplers",
+          "slot": "BOOTS",
+          "modelId": 6870
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5919],[\"BODY\",5920],[\"BOOTS\",6870]]}",
+      "status": "ready",
+      "sha256": "b395925a9c6529d14684ad3a52932c307386c08cc3b8102b7abf211eef82e443"
+    },
+    {
+      "id": "4041",
+      "name": "Obliterator Warped Ravager Kit",
+      "level": 20,
+      "image": "/armor-set-previews/marauder/4041.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 266319,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 296,
+        "y": 252,
+        "width": 475,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "430089",
+          "name": "Obliterator Chestplate",
+          "slot": "BODY",
+          "modelId": 2814
+        },
+        {
+          "id": "430113",
+          "name": "Obliterator Tramplers",
+          "slot": "BOOTS",
+          "modelId": 2815
+        },
+        {
+          "id": "430101",
+          "name": "Obliterator Pummelers",
+          "slot": "GLOVES",
+          "modelId": 2816
+        },
+        {
+          "id": "430161",
+          "name": "Obliterator Direhelm",
+          "slot": "HELM",
+          "modelId": 2818
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2814],[\"BOOTS\",2815],[\"GLOVES\",2816],[\"HELM\",2818]]}",
+      "status": "ready",
+      "sha256": "e36d711847cea0c7b9d7df3178302b5797f8d2f88f0814f4cbfc705eb67dc019"
+    },
+    {
+      "id": "4065",
+      "name": "Devastator Warped Ravager Kit",
+      "level": 30,
+      "image": "/armor-set-previews/marauder/4065.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 270456,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 295,
+        "y": 247,
+        "width": 463,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "434449",
+          "name": "Devastator Chestplate",
+          "slot": "BODY",
+          "modelId": 2820
+        },
+        {
+          "id": "434413",
+          "name": "Devastator Tramplers",
+          "slot": "BOOTS",
+          "modelId": 2821
+        },
+        {
+          "id": "434425",
+          "name": "Devastator Pummelers",
+          "slot": "GLOVES",
+          "modelId": 2822
+        },
+        {
+          "id": "435505",
+          "name": "Devastator Direhelm",
+          "slot": "HELM",
+          "modelId": 2824
+        },
+        {
+          "id": "434437",
+          "name": "Devastator Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 2823
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2820],[\"BOOTS\",2821],[\"GLOVES\",2822],[\"HELM\",2824],[\"SHOULDER\",2823]]}",
+      "status": "ready",
+      "sha256": "df3019c95f67468f2512dc62386523adc08f212d41189189d05f3df32b96ccb9"
+    },
+    {
+      "id": "4089",
+      "name": "Annihilator Warped Ravager Kit",
+      "level": 40,
+      "image": "/armor-set-previews/marauder/4089.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 304845,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 298,
+        "y": 268,
+        "width": 460,
+        "height": 831
+      },
+      "normalizedScale": 0.7499398315282791,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "437882",
+          "name": "Annihilator Midstrap",
+          "slot": "BELT",
+          "modelId": 2825
+        },
+        {
+          "id": "434209",
+          "name": "Annihilator Chestplate",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434161",
+          "name": "Annihilator Tramplers",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434173",
+          "name": "Annihilator Pummelers",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434185",
+          "name": "Annihilator Direhelm",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434197",
+          "name": "Annihilator Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2825],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "db9e8095b87b98a659556572356cfbec3fb26aea7487ab201058e5fcec0a664d"
+    },
+    {
+      "id": "4116",
+      "name": "Warped Ravager Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/marauder/4116.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 251962,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 310,
+        "y": 248,
+        "width": 439,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "431029",
+          "name": "Chestplate of Carnage",
+          "slot": "BODY",
+          "modelId": 2808
+        },
+        {
+          "id": "431041",
+          "name": "Tramplers of Carnage",
+          "slot": "BOOTS",
+          "modelId": 2809
+        },
+        {
+          "id": "431133",
+          "name": "Pummlers of Carnage",
+          "slot": "GLOVES",
+          "modelId": 2810
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2808],[\"BOOTS\",2809],[\"GLOVES\",2810]]}",
+      "status": "ready",
+      "sha256": "bdfefa4e252bfb219ae70adc815e619c7590fef69471f50f097732e1d4cb9ed3"
+    },
+    {
+      "id": "4140",
+      "name": "Warped Ravager Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/marauder/4140.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 276158,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 297,
+        "y": 255,
+        "width": 473,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "431089",
+          "name": "Chestplate of Havoc",
+          "slot": "BODY",
+          "modelId": 2814
+        },
+        {
+          "id": "431101",
+          "name": "Tramplers of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2815
+        },
+        {
+          "id": "431113",
+          "name": "Pummelers of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2816
+        },
+        {
+          "id": "431161",
+          "name": "Hardmantle of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 4995
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2814],[\"BOOTS\",2815],[\"GLOVES\",2816],[\"SHOULDER\",4995]]}",
+      "status": "ready",
+      "sha256": "2bbfc2174726d061f7d37356ba9205559fcc14e8bbf2c87b934fbbff6828ef70"
+    },
+    {
+      "id": "4164",
+      "name": "Warped Ravager Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/marauder/4164.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 286303,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 292,
+        "y": 259,
+        "width": 470,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "434545",
+          "name": "Chestplate of Mayhem",
+          "slot": "BODY",
+          "modelId": 2820
+        },
+        {
+          "id": "434509",
+          "name": "Tramplers of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2821
+        },
+        {
+          "id": "434521",
+          "name": "Pummelers of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2822
+        },
+        {
+          "id": "435553",
+          "name": "Direhelm of Mayhem",
+          "slot": "HELM",
+          "modelId": 6348
+        },
+        {
+          "id": "434533",
+          "name": "Hardmantle of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 6347
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2820],[\"BOOTS\",2821],[\"GLOVES\",2822],[\"HELM\",6348],[\"SHOULDER\",6347]]}",
+      "status": "ready",
+      "sha256": "7497da2cbaf4c187f6a03bf208dff62d2e0ebf7df08b0a7bc93c33b5fca1ed29"
+    },
+    {
+      "id": "4188",
+      "name": "Warped Ravager Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/marauder/4188.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 307291,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 286,
+        "y": 246,
+        "width": 484,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "437930",
+          "name": "Midstrap of Ruin",
+          "slot": "BELT",
+          "modelId": 2825
+        },
+        {
+          "id": "434905",
+          "name": "Chestplate of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434857",
+          "name": "Tramplers of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434869",
+          "name": "Pummelers of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434881",
+          "name": "Direhelm of Ruin",
+          "slot": "HELM",
+          "modelId": 8210
+        },
+        {
+          "id": "434893",
+          "name": "Hardmantle of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8202
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2825],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8210],[\"SHOULDER\",8202]]}",
+      "status": "ready",
+      "sha256": "fb4e57134c3acc949c00c9ec104e0b08b99f29aa05982ac8c65efe2e13034fce"
+    },
+    {
+      "id": "4305",
+      "name": "Keeper's Warped Ravager Kit",
+      "level": 20,
+      "image": "/armor-set-previews/marauder/4305.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 277064,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 302,
+        "y": 244,
+        "width": 454,
+        "height": 858
+      },
+      "normalizedScale": 0.7263403263403263,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "433029",
+          "name": "Keeper's Chestplate",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433041",
+          "name": "Keeper's Tramplers",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435529",
+          "name": "Keeper's Pummelers",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432969",
+          "name": "Keeper's Direhelm",
+          "slot": "HELM",
+          "modelId": 8262
+        },
+        {
+          "id": "432993",
+          "name": "Keeper's Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",8262],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "db376640351b3a5ffa6dfd9e9647d1b148daaff9502c9a9bdece0cca3112acc6"
+    },
+    {
+      "id": "4353",
+      "name": "Bloodlord Warped Ravager Kit",
+      "level": 55,
+      "image": "/armor-set-previews/marauder/4353.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 314331,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 313,
+        "y": 238,
+        "width": 436,
+        "height": 862
+      },
+      "normalizedScale": 0.7229698375870068,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "10681",
+          "name": "Bloodlord Shroud",
+          "slot": "BACK",
+          "modelId": 10133
+        },
+        {
+          "id": "10596",
+          "name": "Bloodlord Midstrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "10591",
+          "name": "Bloodlord Chestplate",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "10593",
+          "name": "Bloodlord Tramplers",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "10592",
+          "name": "Bloodlord Pummelers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "10594",
+          "name": "Bloodlord Direhelm",
+          "slot": "HELM",
+          "modelId": 8214
+        },
+        {
+          "id": "10595",
+          "name": "Bloodlord Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 6724
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10133],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8214],[\"SHOULDER\",6724]]}",
+      "status": "ready",
+      "sha256": "adb1e18a13ff20055f3aa96b56f74466a9e0b4098280ee8be9b5127b14af3c77"
+    },
+    {
+      "id": "4377",
+      "name": "Sentinel's Warped Ravager Kit",
+      "level": 60,
+      "image": "/armor-set-previews/marauder/4377.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 307268,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 300,
+        "y": 246,
+        "width": 464,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "434749",
+          "name": "Sentinel Midstrap",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "434785",
+          "name": "Sentinel Chestplate",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "434725",
+          "name": "Sentinel Tramplers",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "434737",
+          "name": "Sentinel Pummelers",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "434773",
+          "name": "Sentinel Direhelm",
+          "slot": "HELM",
+          "modelId": 3097
+        },
+        {
+          "id": "499913",
+          "name": "Sentinel Rend Ring",
+          "slot": "JEWELLERY3",
+          "modelId": 966
+        },
+        {
+          "id": "434761",
+          "name": "Sentinel Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 3099
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",3097],[\"JEWELLERY3\",966],[\"SHOULDER\",3099]]}",
+      "status": "ready",
+      "sha256": "05d4c2b810b421b93524d81d774da53fe8954fede1b7a0476d997aaa4ee387d7"
+    },
+    {
+      "id": "4401",
+      "name": "Darkpromise Warped Ravager Kit",
+      "level": 65,
+      "image": "/armor-set-previews/marauder/4401.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 305123,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 249,
+        "y": 239,
+        "width": 517,
+        "height": 862
+      },
+      "normalizedScale": 0.7229698375870068,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "421210",
+          "name": "Darkpromise Shroud",
+          "slot": "BACK",
+          "modelId": 11939
+        },
+        {
+          "id": "421198",
+          "name": "Darkpromise Midstrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "421138",
+          "name": "Darkpromise Chestplate",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "421174",
+          "name": "Darkpromise Tramplers",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "421186",
+          "name": "Darkpromise Pummelers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "421162",
+          "name": "Darkpromise Direhelm",
+          "slot": "HELM",
+          "modelId": 5842
+        },
+        {
+          "id": "421150",
+          "name": "Darkpromise Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 4264
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11939],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",5842],[\"SHOULDER\",4264]]}",
+      "status": "ready",
+      "sha256": "45d1cdcbee3dc2d1bd9a217537ce21d03d77acc88331be219a158768f05e7715"
+    },
+    {
+      "id": "4425",
+      "name": "Conqueror's Warped Ravager Kit",
+      "level": 50,
+      "image": "/armor-set-previews/marauder/3017.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 288476,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 320,
+        "y": 246,
+        "width": 421,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "434317",
+          "name": "Conqueror Midstrap",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "434353",
+          "name": "Conqueror Chestplate",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "434293",
+          "name": "Conqueror Tramplers",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "434305",
+          "name": "Conqueror Pummelers",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "434341",
+          "name": "Conqueror Direhelm",
+          "slot": "HELM",
+          "modelId": 4263
+        },
+        {
+          "id": "434329",
+          "name": "Conqueror Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 4578
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",4263],[\"SHOULDER\",4578]]}",
+      "status": "ready",
+      "reusedFromSetId": "3017",
+      "sha256": "165a355950e83ba999784fbe63f9ec4ff7bcda08e07ee26e03c4030857c2f435",
+      "reusedFrom": {
+        "career": "MARAUDER",
+        "setId": "3017",
+        "image": "/armor-set-previews/marauder/3017.png"
+      }
+    },
+    {
+      "id": "4449",
+      "name": "Invader's Warped Ravager Kit",
+      "level": 55,
+      "image": "/armor-set-previews/marauder/4449.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 305831,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 228,
+        "y": 233,
+        "width": 542,
+        "height": 867
+      },
+      "normalizedScale": 0.7188004613610149,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "435013",
+          "name": "Invader Midstrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "435049",
+          "name": "Invader Chestplate",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434989",
+          "name": "Invader Tramplers",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "435001",
+          "name": "Invader Pummelers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "435037",
+          "name": "Invader Direhelm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "437017",
+          "name": "Invader Spikestrap",
+          "slot": "JEWELLERY4",
+          "modelId": 398
+        },
+        {
+          "id": "435025",
+          "name": "Invader Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY4\",398],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "2f08d5451ea6396d515e9697da987a49c30f7c8d481c427187062a29029f66b8"
+    },
+    {
+      "id": "4473",
+      "name": "Warlord's Warped Ravager Kit",
+      "level": 70,
+      "image": "/armor-set-previews/marauder/4473.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 375417,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 228,
+        "y": 266,
+        "width": 596,
+        "height": 832
+      },
+      "normalizedScale": 0.7490384615384614,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "14109",
+          "name": "Warlord Shroud",
+          "slot": "BACK",
+          "modelId": 5501
+        },
+        {
+          "id": "435193",
+          "name": "Warlord Midstrap",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435217",
+          "name": "Warlord Chestplate",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435145",
+          "name": "Warlord Tramplers",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435157",
+          "name": "Warlord Pummelers",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435205",
+          "name": "Warlord Direhelm",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435169",
+          "name": "Warlord Rend Ring",
+          "slot": "JEWELLERY4",
+          "modelId": 966
+        },
+        {
+          "id": "435181",
+          "name": "Warlord Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",5501],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",966],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "4ab0d4612a0d3eceaedfdf8dc66af814a9238b99487beaac41ac8e968cd3c678"
+    },
+    {
+      "id": "4497",
+      "name": "King's Ransom Warped Ravager Kit",
+      "level": 65,
+      "image": "/armor-set-previews/marauder/4497.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 402998,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 226,
+        "y": 266,
+        "width": 598,
+        "height": 831
+      },
+      "normalizedScale": 0.7499398315282791,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "435397",
+          "name": "Sovereign Shroud of the Abomination",
+          "slot": "BACK",
+          "modelId": 5501
+        },
+        {
+          "id": "435373",
+          "name": "Sovereign Midstrap of the Abomination",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435409",
+          "name": "Sovereign Chestplate of the Abomination",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435325",
+          "name": "Sovereign Tramplers of the Abomination",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435337",
+          "name": "Sovereign Pummelers of the Abomination",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435385",
+          "name": "Sovereign Direhelm of the Abomination",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435349",
+          "name": "Sovereign Spikestrap of the Abomination",
+          "slot": "JEWELLERY4",
+          "modelId": 5564
+        },
+        {
+          "id": "435361",
+          "name": "Sovereign Hardmantle of the Abomination",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",5501],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",5564],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "4a6c7cfc8dc8591ba5aa8c49536472be7d58d55dff6b4b723559acc9c2068bd1"
+    },
+    {
+      "id": "4913",
+      "name": "Tracker's Warped Ravager Kit",
+      "level": 20,
+      "image": "/armor-set-previews/marauder/4913.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 283830,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 290,
+        "y": 243,
+        "width": 488,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "432041",
+          "name": "Tracker's Chestplate",
+          "slot": "BODY",
+          "modelId": 2814
+        },
+        {
+          "id": "432053",
+          "name": "Tracker's Tramplers",
+          "slot": "BOOTS",
+          "modelId": 2815
+        },
+        {
+          "id": "432065",
+          "name": "Tracker's Pummelers",
+          "slot": "GLOVES",
+          "modelId": 2816
+        },
+        {
+          "id": "432089",
+          "name": "Tracker's Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 4996
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2814],[\"BOOTS\",2815],[\"GLOVES\",2816],[\"SHOULDER\",4996]]}",
+      "status": "ready",
+      "sha256": "a53b36126a773aa4314196ef60e018489865c62835180dcab41ab7527e5cb678"
+    },
+    {
+      "id": "4941",
+      "name": "Stalker's Warped Ravager Kit",
+      "level": 30,
+      "image": "/armor-set-previews/marauder/4941.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 274113,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 296,
+        "y": 250,
+        "width": 460,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "434641",
+          "name": "Stalker's Chestplate",
+          "slot": "BODY",
+          "modelId": 2820
+        },
+        {
+          "id": "434605",
+          "name": "Stalker's Tramplers",
+          "slot": "BOOTS",
+          "modelId": 2821
+        },
+        {
+          "id": "434617",
+          "name": "Stalker's Pummelers",
+          "slot": "GLOVES",
+          "modelId": 2822
+        },
+        {
+          "id": "435577",
+          "name": "Stalker's Direhelm",
+          "slot": "HELM",
+          "modelId": 12084
+        },
+        {
+          "id": "434629",
+          "name": "Stalker's Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 12085
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2820],[\"BOOTS\",2821],[\"GLOVES\",2822],[\"HELM\",12084],[\"SHOULDER\",12085]]}",
+      "status": "ready",
+      "sha256": "a1779c5dde301b9edbd9b6e676ed2f22e1c577746c3bcf15328ae6b64d6ce8fc"
+    },
+    {
+      "id": "6013",
+      "name": "Braggart's Warped Ravager Kit",
+      "level": 10,
+      "image": "/armor-set-previews/marauder/4017.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 258326,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 310,
+        "y": 248,
+        "width": 439,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "13000264",
+          "name": "Midstrap of the Braggart",
+          "slot": "BELT",
+          "modelId": 5919
+        },
+        {
+          "id": "13000013",
+          "name": "Chestplate of the Braggart",
+          "slot": "BODY",
+          "modelId": 5920
+        },
+        {
+          "id": "13000037",
+          "name": "Tramplers of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 6870
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5919],[\"BODY\",5920],[\"BOOTS\",6870]]}",
+      "status": "ready",
+      "reusedFromSetId": "4017",
+      "sha256": "b395925a9c6529d14684ad3a52932c307386c08cc3b8102b7abf211eef82e443",
+      "reusedFrom": {
+        "career": "MARAUDER",
+        "setId": "4017",
+        "image": "/armor-set-previews/marauder/4017.png"
+      }
+    },
+    {
+      "id": "6037",
+      "name": "Challenger's Warped Ravager Kit",
+      "level": 20,
+      "image": "/armor-set-previews/marauder/6037.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 281966,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 291,
+        "y": 245,
+        "width": 487,
+        "height": 854
+      },
+      "normalizedScale": 0.7297423887587822,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "13000061",
+          "name": "Chestplate of the Challenger",
+          "slot": "BODY",
+          "modelId": 2814
+        },
+        {
+          "id": "13000109",
+          "name": "Tramplers of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2815
+        },
+        {
+          "id": "13000085",
+          "name": "Pummelers of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2816
+        },
+        {
+          "id": "13000288",
+          "name": "Hardmantle of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2817
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2814],[\"BOOTS\",2815],[\"GLOVES\",2816],[\"SHOULDER\",2817]]}",
+      "status": "ready",
+      "sha256": "0379106703e8479bb8955c656de31514830f06bd5918d05e82fb74f80f2cf1b1"
+    },
+    {
+      "id": "6061",
+      "name": "Duelist's Warped Ravager Kit",
+      "level": 30,
+      "image": "/armor-set-previews/marauder/4065.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 270456,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 295,
+        "y": 247,
+        "width": 463,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "13000133",
+          "name": "Chestplate of the Duelist",
+          "slot": "BODY",
+          "modelId": 2820
+        },
+        {
+          "id": "13000181",
+          "name": "Tramplers of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2821
+        },
+        {
+          "id": "13000157",
+          "name": "Pummelers of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2822
+        },
+        {
+          "id": "13000205",
+          "name": "Direhelm of the Duelist",
+          "slot": "HELM",
+          "modelId": 2824
+        },
+        {
+          "id": "13000229",
+          "name": "Hardmantle of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2823
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2820],[\"BOOTS\",2821],[\"GLOVES\",2822],[\"HELM\",2824],[\"SHOULDER\",2823]]}",
+      "status": "ready",
+      "reusedFromSetId": "4065",
+      "sha256": "df3019c95f67468f2512dc62386523adc08f212d41189189d05f3df32b96ccb9",
+      "reusedFrom": {
+        "career": "MARAUDER",
+        "setId": "4065",
+        "image": "/armor-set-previews/marauder/4065.png"
+      }
+    },
+    {
+      "id": "6074",
+      "name": "Mercenary Warped Ravager Kit",
+      "level": 40,
+      "image": "/armor-set-previews/marauder/4089.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 304845,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 298,
+        "y": 268,
+        "width": 460,
+        "height": 831
+      },
+      "normalizedScale": 0.7499398315282791,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "437906",
+          "name": "Midstrap of the Mercenary",
+          "slot": "BELT",
+          "modelId": 2825
+        },
+        {
+          "id": "129837944",
+          "name": "Chestplate of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837947",
+          "name": "Tramplers of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837946",
+          "name": "Pummelers of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837945",
+          "name": "Direhelm of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837948",
+          "name": "Hardmantle of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2825],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4089",
+      "sha256": "db9e8095b87b98a659556572356cfbec3fb26aea7487ab201058e5fcec0a664d",
+      "reusedFrom": {
+        "career": "MARAUDER",
+        "setId": "4089",
+        "image": "/armor-set-previews/marauder/4089.png"
+      }
+    },
+    {
+      "id": "7050",
+      "name": "Onslaught Warped Ravager Kit",
+      "level": 60,
+      "image": "/armor-set-previews/marauder/7050.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 304327,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 262,
+        "y": 236,
+        "width": 482,
+        "height": 862
+      },
+      "normalizedScale": 0.7229698375870068,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "2017161",
+          "name": "Onslaught Shroud",
+          "slot": "BACK",
+          "modelId": 10992
+        },
+        {
+          "id": "2017137",
+          "name": "Onslaught Midstrap",
+          "slot": "BELT",
+          "modelId": 5899
+        },
+        {
+          "id": "2017067",
+          "name": "Onslaught Chestplate",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017069",
+          "name": "Onslaught Tramplers",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017068",
+          "name": "Onslaught Pummelers",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017065",
+          "name": "Onslaught Direhelm",
+          "slot": "HELM",
+          "modelId": 8267
+        },
+        {
+          "id": "2017066",
+          "name": "Onslaught Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 8256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10992],[\"BELT\",5899],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8267],[\"SHOULDER\",8256]]}",
+      "status": "ready",
+      "sha256": "d10800d7cbd0030b290530f8e02fa58c710a6b81285ade80e6c17421d70f9a3f"
+    },
+    {
+      "id": "7114",
+      "name": "Vanquisher Warped Ravager Kit",
+      "level": 60,
+      "image": "/armor-set-previews/marauder/7114.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 275987,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 307,
+        "y": 231,
+        "width": 425,
+        "height": 867
+      },
+      "normalizedScale": 0.7188004613610149,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "3354",
+          "name": "Vanquisher Shroud",
+          "slot": "BACK",
+          "modelId": 10992
+        },
+        {
+          "id": "3325",
+          "name": "Vanquisher Midstrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "3205",
+          "name": "Vanquisher Chestplate",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "3253",
+          "name": "Vanquisher Tramplers",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "3229",
+          "name": "Vanquisher Pummelers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "3277",
+          "name": "Vanquisher Direhelm",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "3301",
+          "name": "Vanquisher Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10992],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "0fc7a351789e6dee02e2ddd0eb783b30d6f30a79ae5138ef29e5c7dd89170243"
+    },
+    {
+      "id": "7137",
+      "name": "Oppressor Warped Ravager Kit",
+      "level": 60,
+      "image": "/armor-set-previews/marauder/7114.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 275987,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 307,
+        "y": 231,
+        "width": 425,
+        "height": 867
+      },
+      "normalizedScale": 0.7188004613610149,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "3378",
+          "name": "Oppressor Shroud",
+          "slot": "BACK",
+          "modelId": 10992
+        },
+        {
+          "id": "3181",
+          "name": "Oppressor Midstrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "3061",
+          "name": "Oppressor Chestplate",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "3109",
+          "name": "Oppressor Tramplers",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "3085",
+          "name": "Oppressor Pummelers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "3133",
+          "name": "Oppressor Direhelm",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "3157",
+          "name": "Oppressor Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10992],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7114",
+      "sha256": "0fc7a351789e6dee02e2ddd0eb783b30d6f30a79ae5138ef29e5c7dd89170243",
+      "reusedFrom": {
+        "career": "MARAUDER",
+        "setId": "7114",
+        "image": "/armor-set-previews/marauder/7114.png"
+      }
+    },
+    {
+      "id": "7163",
+      "name": "Triumphant Warped Ravager Kit",
+      "level": 65,
+      "image": "/armor-set-previews/marauder/7163.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 328856,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 226,
+        "y": 226,
+        "width": 546,
+        "height": 875
+      },
+      "normalizedScale": 0.7122285714285713,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "4696",
+          "name": "Triumphant Shroud",
+          "slot": "BACK",
+          "modelId": 10133
+        },
+        {
+          "id": "4697",
+          "name": "Triumphant Midstrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4691",
+          "name": "Triumphant Chestplate",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4693",
+          "name": "Triumphant Tramplers",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4692",
+          "name": "Triumphant Pummelers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4694",
+          "name": "Triumphant Direhelm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5124",
+          "name": "Triumphant Spikestrap",
+          "slot": "JEWELLERY3",
+          "modelId": 966
+        },
+        {
+          "id": "4695",
+          "name": "Triumphant Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10133],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",966],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "e6ddee66a5a1b778f3e8a334ce71a97f279936d98308e21a0b846b5497875eab"
+    },
+    {
+      "id": "7187",
+      "name": "Victorious Warped Ravager Kit",
+      "level": 65,
+      "image": "/armor-set-previews/marauder/7163.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 328856,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 226,
+        "y": 226,
+        "width": 546,
+        "height": 875
+      },
+      "normalizedScale": 0.7122285714285713,
+      "career": "MARAUDER",
+      "race": "CHAOS",
+      "characterId": "2985728",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cwm.glb",
+      "items": [
+        {
+          "id": "4864",
+          "name": "Victorious Shroud",
+          "slot": "BACK",
+          "modelId": 10133
+        },
+        {
+          "id": "4865",
+          "name": "Victorious Midstrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "4859",
+          "name": "Victorious Chestplate",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "4861",
+          "name": "Victorious Tramplers",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "4860",
+          "name": "Victorious Pummelers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "4862",
+          "name": "Victorious Direhelm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "5148",
+          "name": "Victorious Spikestrap",
+          "slot": "JEWELLERY3",
+          "modelId": 966
+        },
+        {
+          "id": "4863",
+          "name": "Victorious Hardmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MARAUDER\",\"race\":\"CHAOS\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10133],[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"JEWELLERY3\",966],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "7163",
+      "sha256": "e6ddee66a5a1b778f3e8a334ce71a97f279936d98308e21a0b846b5497875eab",
+      "reusedFrom": {
+        "career": "MARAUDER",
+        "setId": "7163",
+        "image": "/armor-set-previews/marauder/7163.png"
+      }
+    }
+  ]
+}

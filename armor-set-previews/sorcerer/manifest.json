@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:15:50.900Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "SORCERER",
+  "character": {
+    "id": "3172355",
+    "gender": "FEMALE",
+    "career": "SORCERER",
+    "race": "DARK_ELF"
+  },
+  "discoveredSetIds": [
+    "3023",
+    "3123",
+    "3185",
+    "3253",
+    "3277",
+    "3323",
+    "3347",
+    "3935",
+    "4023",
+    "4047",
+    "4071",
+    "4095",
+    "4122",
+    "4146",
+    "4170",
+    "4194",
+    "4311",
+    "4359",
+    "4383",
+    "4407",
+    "4431",
+    "4455",
+    "4479",
+    "4503",
+    "4923",
+    "4947",
+    "6023",
+    "6047",
+    "6071",
+    "6080",
+    "7060",
+    "7123",
+    "7147",
+    "7173",
+    "7197"
+  ],
+  "sets": [
+    {
+      "id": "3023",
+      "name": "Dominator's Essence Devourer Kit",
+      "level": 50,
+      "image": "/armor-set-previews/sorcerer/3023.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 191182,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 244,
+        "width": 328,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "1807",
+          "name": "Dominator Sash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1843",
+          "name": "Dominator Gown",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1783",
+          "name": "Dominator Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1795",
+          "name": "Dominator Castbracers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1831",
+          "name": "Dominator Spellcrown",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1819",
+          "name": "Dominator Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "e1981f2773688a66a8801596d418f9b719d5e094ae3ae0ef97beab5d1667db52"
+    },
+    {
+      "id": "3123",
+      "name": "Essence Devourer Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/sorcerer/3123.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 171924,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 403,
+        "y": 243,
+        "width": 307,
+        "height": 858
+      },
+      "normalizedScale": 0.7263403263403263,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2019",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1924",
+          "name": "Beastlord Gown",
+          "slot": "BODY",
+          "modelId": 8652
+        },
+        {
+          "id": "1948",
+          "name": "Beastlord Spellcrown",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "2044",
+          "name": "Beastlord Essence Brooch",
+          "slot": "JEWELLERY1",
+          "modelId": 790
+        },
+        {
+          "id": "2068",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1972",
+          "name": "Beastlord Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 8044
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8652],[\"HELM\",8215],[\"JEWELLERY1\",790],[\"POCKET2\",3859],[\"SHOULDER\",8044]]}",
+      "status": "ready",
+      "sha256": "3521f82a9889689cf6f9ee2a5a9bb64b265b3c64ccc3e707fb33c17651d741a9"
+    },
+    {
+      "id": "3185",
+      "name": "Hunter's Essence Devourer Kit",
+      "level": 10,
+      "image": "/armor-set-previews/sorcerer/3185.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 173305,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 248,
+        "width": 337,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2639",
+          "name": "Hunter's Gown",
+          "slot": "BODY",
+          "modelId": 6077
+        },
+        {
+          "id": "2663",
+          "name": "Hunter's Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 6897
+        },
+        {
+          "id": "7524",
+          "name": "Hunter's Castbracers",
+          "slot": "GLOVES",
+          "modelId": 6898
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6077],[\"BOOTS\",6897],[\"GLOVES\",6898]]}",
+      "status": "ready",
+      "sha256": "1dabde199d52774721a8e32ac139ad4460d4a006cab1df8ea6c20b919934d916"
+    },
+    {
+      "id": "3253",
+      "name": "Redeye Essence Devourer Kit",
+      "level": 50,
+      "image": "/armor-set-previews/sorcerer/3253.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 188525,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 393,
+        "y": 250,
+        "width": 316,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2017343",
+          "name": "Redeye Charmcloak",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017676",
+          "name": "Redeye Sash",
+          "slot": "BELT",
+          "modelId": 6049
+        },
+        {
+          "id": "2017338",
+          "name": "Redeye Gown",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017341",
+          "name": "Redeye Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017340",
+          "name": "Redeye Castbracers",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017342",
+          "name": "Redeye Spellcrown",
+          "slot": "HELM",
+          "modelId": 5721
+        },
+        {
+          "id": "2017339",
+          "name": "Redeye Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 5708
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10901],[\"BELT\",6049],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",5721],[\"SHOULDER\",5708]]}",
+      "status": "ready",
+      "sha256": "8a1c9097d6c3de348f5b6e3516eb77bf9952d2b0d46af818563e641c7dbb49c1"
+    },
+    {
+      "id": "3277",
+      "name": "Protector's Essence Devourer Kit",
+      "level": 10,
+      "image": "/armor-set-previews/sorcerer/3277.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 171082,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 396,
+        "y": 259,
+        "width": 327,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "182024",
+          "name": "Protector's Gown",
+          "slot": "BODY",
+          "modelId": 6077
+        },
+        {
+          "id": "182048",
+          "name": "Protector's Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 6897
+        },
+        {
+          "id": "182072",
+          "name": "Protector's Spellcrown",
+          "slot": "HELM",
+          "modelId": 4165
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6077],[\"BOOTS\",6897],[\"HELM\",4165]]}",
+      "status": "ready",
+      "sha256": "957380eba92735f4db49903e3a4274efba556292545040345dbdf0520e76e46b"
+    },
+    {
+      "id": "3323",
+      "name": "Essence Devourer Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/sorcerer/3323.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 173265,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 256,
+        "width": 321,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "5346",
+          "name": "Vale-Walker Sash",
+          "slot": "BELT",
+          "modelId": 6052
+        },
+        {
+          "id": "5226",
+          "name": "Vale-Walker Gown",
+          "slot": "BODY",
+          "modelId": 6053
+        },
+        {
+          "id": "5274",
+          "name": "Vale-Walker Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 6993
+        },
+        {
+          "id": "5250",
+          "name": "Vale-Walker Castbracers",
+          "slot": "GLOVES",
+          "modelId": 6994
+        },
+        {
+          "id": "5298",
+          "name": "Vale-Walker Spellcrown",
+          "slot": "HELM",
+          "modelId": 7068
+        },
+        {
+          "id": "5370",
+          "name": "Vale-Walker Shadowgem",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5322",
+          "name": "Vale-Walker Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 6051
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6052],[\"BODY\",6053],[\"BOOTS\",6993],[\"GLOVES\",6994],[\"HELM\",7068],[\"JEWELLERY1\",5139],[\"SHOULDER\",6051]]}",
+      "status": "ready",
+      "sha256": "cbf960705923c7f1990445a837a080e74f03c4eac23d7593239e17e7b9155842"
+    },
+    {
+      "id": "3347",
+      "name": "Holdfast Essence Devourer Kit",
+      "level": 30,
+      "image": "/armor-set-previews/sorcerer/3347.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 189875,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 398,
+        "y": 255,
+        "width": 314,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "182648",
+          "name": "Holdfast Sash",
+          "slot": "BELT",
+          "modelId": 6057
+        },
+        {
+          "id": "182576",
+          "name": "Holdfast Gown",
+          "slot": "BODY",
+          "modelId": 6058
+        },
+        {
+          "id": "182624",
+          "name": "Holdfast Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 6996
+        },
+        {
+          "id": "182600",
+          "name": "Holdfast Castbracers",
+          "slot": "GLOVES",
+          "modelId": 6997
+        },
+        {
+          "id": "182528",
+          "name": "Holdfast Spellcrown",
+          "slot": "HELM",
+          "modelId": 7066
+        },
+        {
+          "id": "182552",
+          "name": "Holdfast Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 6059
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6057],[\"BODY\",6058],[\"BOOTS\",6996],[\"GLOVES\",6997],[\"HELM\",7066],[\"SHOULDER\",6059]]}",
+      "status": "ready",
+      "sha256": "f747ab23f58e9ba7c4c6360c63b899a661e3c5689847c4cda6e0dda741f93d23"
+    },
+    {
+      "id": "3935",
+      "name": "City-Watch Essence Devourer Kit",
+      "level": 20,
+      "image": "/armor-set-previews/sorcerer/3935.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 160885,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 401,
+        "y": 268,
+        "width": 306,
+        "height": 832
+      },
+      "normalizedScale": 0.7490384615384614,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "5444",
+          "name": "City-Watch Gown",
+          "slot": "BODY",
+          "modelId": 6069
+        },
+        {
+          "id": "5492",
+          "name": "City-Watch Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 6891
+        },
+        {
+          "id": "5468",
+          "name": "City-Watch Castbracers",
+          "slot": "GLOVES",
+          "modelId": 6892
+        },
+        {
+          "id": "5396",
+          "name": "City-Watch Spellcrown",
+          "slot": "HELM",
+          "modelId": 7065
+        },
+        {
+          "id": "5420",
+          "name": "City-Watch Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 6070
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6069],[\"BOOTS\",6891],[\"GLOVES\",6892],[\"HELM\",7065],[\"SHOULDER\",6070]]}",
+      "status": "ready",
+      "sha256": "4bf114037af57c7c2957b561a81d1199dfa7ff5a14bca5953c23db09549807b8"
+    },
+    {
+      "id": "4023",
+      "name": "Decimator Essence Devourer Kit",
+      "level": 10,
+      "image": "/armor-set-previews/sorcerer/4023.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 175771,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 393,
+        "y": 249,
+        "width": 335,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "430143",
+          "name": "Decimator Sash",
+          "slot": "BELT",
+          "modelId": 3808
+        },
+        {
+          "id": "430035",
+          "name": "Decimator Gown",
+          "slot": "BODY",
+          "modelId": 3809
+        },
+        {
+          "id": "430047",
+          "name": "Decimator Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 3810
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3808],[\"BODY\",3809],[\"BOOTS\",3810]]}",
+      "status": "ready",
+      "sha256": "513ed262b2d9877139f573169e9418e306ed0625f6e4776220bad19ddb9657a0"
+    },
+    {
+      "id": "4047",
+      "name": "Obliterator Essence Devourer Robes",
+      "level": 20,
+      "image": "/armor-set-previews/sorcerer/4047.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 176812,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 399,
+        "y": 256,
+        "width": 313,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "430095",
+          "name": "Obliterator Gown",
+          "slot": "BODY",
+          "modelId": 3815
+        },
+        {
+          "id": "430119",
+          "name": "Obliterator Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 3816
+        },
+        {
+          "id": "430107",
+          "name": "Obliterator Castbracers",
+          "slot": "GLOVES",
+          "modelId": 3817
+        },
+        {
+          "id": "430167",
+          "name": "Obliterator Spellcrown",
+          "slot": "HELM",
+          "modelId": 3819
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3815],[\"BOOTS\",3816],[\"GLOVES\",3817],[\"HELM\",3819]]}",
+      "status": "ready",
+      "sha256": "4e43f69e18d0997048c8936c98d407fd893d7762067093e55f7cbf2ad74447e9"
+    },
+    {
+      "id": "4071",
+      "name": "Devastator Essence Devourer Robes",
+      "level": 30,
+      "image": "/armor-set-previews/sorcerer/4071.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 202256,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 257,
+        "width": 320,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434455",
+          "name": "Devastator Gown",
+          "slot": "BODY",
+          "modelId": 3821
+        },
+        {
+          "id": "434419",
+          "name": "Devastator Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 3822
+        },
+        {
+          "id": "434431",
+          "name": "Devastator Castbracers",
+          "slot": "GLOVES",
+          "modelId": 3823
+        },
+        {
+          "id": "435511",
+          "name": "Devastator Spellcrown",
+          "slot": "HELM",
+          "modelId": 3825
+        },
+        {
+          "id": "434443",
+          "name": "Devastator Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 3824
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3821],[\"BOOTS\",3822],[\"GLOVES\",3823],[\"HELM\",3825],[\"SHOULDER\",3824]]}",
+      "status": "ready",
+      "sha256": "5fb5906e744fdbd95ec168472057525b8e32d18d26d831b5b071cf957e5cd15c"
+    },
+    {
+      "id": "4095",
+      "name": "Annihilator Essence Devourer Robes",
+      "level": 40,
+      "image": "/armor-set-previews/sorcerer/4095.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 200941,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 392,
+        "y": 246,
+        "width": 319,
+        "height": 854
+      },
+      "normalizedScale": 0.7297423887587822,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437888",
+          "name": "Annihilator Sash",
+          "slot": "BELT",
+          "modelId": 3826
+        },
+        {
+          "id": "434215",
+          "name": "Annihilator Gown",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434167",
+          "name": "Annihilator Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434179",
+          "name": "Annihilator Castbracers",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434191",
+          "name": "Annihilator Spellcrown",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434203",
+          "name": "Annihilator Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3826],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "c21af47f5cdc03f5d672f24e3f0d8d217b82a7b23329722effdfc7337e303382"
+    },
+    {
+      "id": "4122",
+      "name": "Essence Devourer Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/sorcerer/4122.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 192725,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 248,
+        "width": 337,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "431035",
+          "name": "Gown of Carnage",
+          "slot": "BODY",
+          "modelId": 6074
+        },
+        {
+          "id": "431047",
+          "name": "Wardshoes of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6894
+        },
+        {
+          "id": "431143",
+          "name": "Castbracers of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6895
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6074],[\"BOOTS\",6894],[\"GLOVES\",6895]]}",
+      "status": "ready",
+      "sha256": "98aea0cdca4aa6c2eaf9fcb1a70036e0c8895691d0f74b8dabe56940b1cb61d9"
+    },
+    {
+      "id": "4146",
+      "name": "Essence Devourer Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/sorcerer/4146.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 196256,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 389,
+        "y": 249,
+        "width": 338,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "431095",
+          "name": "Gown of Havoc",
+          "slot": "BODY",
+          "modelId": 3815
+        },
+        {
+          "id": "431107",
+          "name": "Wardshoes of Havoc",
+          "slot": "BOOTS",
+          "modelId": 3816
+        },
+        {
+          "id": "431119",
+          "name": "Castbracers of Havoc",
+          "slot": "GLOVES",
+          "modelId": 3817
+        },
+        {
+          "id": "431167",
+          "name": "Liegecollar of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 5706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3815],[\"BOOTS\",3816],[\"GLOVES\",3817],[\"SHOULDER\",5706]]}",
+      "status": "ready",
+      "sha256": "33e7bd4857bd85e0cedffb39284786308b87e01677255c0292d9107f835e49de"
+    },
+    {
+      "id": "4170",
+      "name": "Essence Devourer Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/sorcerer/4170.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 206232,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 393,
+        "y": 243,
+        "width": 327,
+        "height": 858
+      },
+      "normalizedScale": 0.7263403263403263,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434551",
+          "name": "Gown of Mayhem",
+          "slot": "BODY",
+          "modelId": 3821
+        },
+        {
+          "id": "434515",
+          "name": "Wardshoes of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 3822
+        },
+        {
+          "id": "434527",
+          "name": "Castbracers of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 3823
+        },
+        {
+          "id": "435559",
+          "name": "Spellcrown of Mayhem",
+          "slot": "HELM",
+          "modelId": 5719
+        },
+        {
+          "id": "434539",
+          "name": "Liegecollar of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5709
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3821],[\"BOOTS\",3822],[\"GLOVES\",3823],[\"HELM\",5719],[\"SHOULDER\",5709]]}",
+      "status": "ready",
+      "sha256": "e2fa7b07856e127fb5f530640c8ef813ba4dd10f71e0b92fdad829db1fc4b451"
+    },
+    {
+      "id": "4194",
+      "name": "Essence Devourer Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/sorcerer/4194.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 197042,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 244,
+        "width": 322,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437936",
+          "name": "Sash of Ruin",
+          "slot": "BELT",
+          "modelId": 3826
+        },
+        {
+          "id": "434911",
+          "name": "Gown of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434863",
+          "name": "Wardshoes of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434875",
+          "name": "Castbracers of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434887",
+          "name": "Spellcrown of Ruin",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "434899",
+          "name": "Liegecollar of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3826],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8212],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "4ecb3611016b795793ad9a900c9e734aada1ac2641382a36aadd94459e122d82"
+    },
+    {
+      "id": "4311",
+      "name": "Keeper's Essence Devourer Kit",
+      "level": 20,
+      "image": "/armor-set-previews/sorcerer/4311.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 188281,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 398,
+        "y": 255,
+        "width": 314,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "433035",
+          "name": "Keeper's Gown",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433047",
+          "name": "Keeper's Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435535",
+          "name": "Keeper's Castbracers",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432975",
+          "name": "Keeper's Spellcrown",
+          "slot": "HELM",
+          "modelId": 7064
+        },
+        {
+          "id": "432999",
+          "name": "Keeper's Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",7064],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "06df2ebaa666975c6f1d7354a07e3be7954c44e880a8daabc46881d28a1ab428"
+    },
+    {
+      "id": "4359",
+      "name": "Bloodlord Essence Devourer Kit",
+      "level": 55,
+      "image": "/armor-set-previews/sorcerer/4359.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 194739,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 393,
+        "y": 250,
+        "width": 315,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "10691",
+          "name": "Bloodlord Charmcloak",
+          "slot": "BACK",
+          "modelId": 6288
+        },
+        {
+          "id": "10666",
+          "name": "Bloodlord Sash",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "10661",
+          "name": "Bloodlord Gown",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "10663",
+          "name": "Bloodlord Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 6984
+        },
+        {
+          "id": "10662",
+          "name": "Bloodlord Castbracers",
+          "slot": "GLOVES",
+          "modelId": 6985
+        },
+        {
+          "id": "10664",
+          "name": "Bloodlord Spellcrown",
+          "slot": "HELM",
+          "modelId": 5798
+        },
+        {
+          "id": "10665",
+          "name": "Bloodlord Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 8261
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6288],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",6984],[\"GLOVES\",6985],[\"HELM\",5798],[\"SHOULDER\",8261]]}",
+      "status": "ready",
+      "sha256": "02b62b4e57d7e7bd1a657298eead3258ead487f9f5a563340a3cd9c6c0f049b1"
+    },
+    {
+      "id": "4383",
+      "name": "Sentinel's Essence Devourer Kit",
+      "level": 60,
+      "image": "/armor-set-previews/sorcerer/4383.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 193471,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 392,
+        "y": 257,
+        "width": 318,
+        "height": 842
+      },
+      "normalizedScale": 0.7401425178147267,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434755",
+          "name": "Sentinel Sash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434791",
+          "name": "Sentinel Gown",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434731",
+          "name": "Sentinel Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434743",
+          "name": "Sentinel Castbracers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434779",
+          "name": "Sentinel Spellcrown",
+          "slot": "HELM",
+          "modelId": 5800
+        },
+        {
+          "id": "499923",
+          "name": "Sentinel Essence Brooch",
+          "slot": "JEWELLERY3",
+          "modelId": 790
+        },
+        {
+          "id": "434767",
+          "name": "Sentinel Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",5800],[\"JEWELLERY3\",790],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "a26143f039a2c00039a1d5d8a9a688314e7f9acc1e10ec5fd4810912cb448008"
+    },
+    {
+      "id": "4407",
+      "name": "Darkpromise Essence Devourer Kit",
+      "level": 65,
+      "image": "/armor-set-previews/sorcerer/4407.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 210147,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 394,
+        "y": 265,
+        "width": 329,
+        "height": 833
+      },
+      "normalizedScale": 0.7481392557022808,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "421216",
+          "name": "Darkpromise Charmcloak",
+          "slot": "BACK",
+          "modelId": 11949
+        },
+        {
+          "id": "421204",
+          "name": "Darkpromise Sash",
+          "slot": "BELT",
+          "modelId": 3832
+        },
+        {
+          "id": "421144",
+          "name": "Darkpromise Gown",
+          "slot": "BODY",
+          "modelId": 3833
+        },
+        {
+          "id": "421180",
+          "name": "Darkpromise Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 3834
+        },
+        {
+          "id": "421192",
+          "name": "Darkpromise Castbracers",
+          "slot": "GLOVES",
+          "modelId": 3835
+        },
+        {
+          "id": "421168",
+          "name": "Darkpromise Spellcrown",
+          "slot": "HELM",
+          "modelId": 5799
+        },
+        {
+          "id": "421156",
+          "name": "Darkpromise Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 5795
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11949],[\"BELT\",3832],[\"BODY\",3833],[\"BOOTS\",3834],[\"GLOVES\",3835],[\"HELM\",5799],[\"SHOULDER\",5795]]}",
+      "status": "ready",
+      "sha256": "0efd784873f2193eac5560d40f944f032c4669204789d598d3826f41ca0aa772"
+    },
+    {
+      "id": "4431",
+      "name": "Conqueror's Essence Devourer Kit",
+      "level": 50,
+      "image": "/armor-set-previews/sorcerer/3023.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 191182,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 244,
+        "width": 328,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434323",
+          "name": "Conqueror Sash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434359",
+          "name": "Conqueror Gown",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434299",
+          "name": "Conqueror Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434311",
+          "name": "Conqueror Castbracers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434347",
+          "name": "Conqueror Spellcrown",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434335",
+          "name": "Conqueror Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3023",
+      "sha256": "e1981f2773688a66a8801596d418f9b719d5e094ae3ae0ef97beab5d1667db52",
+      "reusedFrom": {
+        "career": "SORCERER",
+        "setId": "3023",
+        "image": "/armor-set-previews/sorcerer/3023.png"
+      }
+    },
+    {
+      "id": "4455",
+      "name": "Invader's Essence Devourer Kit",
+      "level": 55,
+      "image": "/armor-set-previews/sorcerer/4455.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 204709,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 399,
+        "y": 259,
+        "width": 310,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "435019",
+          "name": "Invader Sash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "435055",
+          "name": "Invader Gown",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434995",
+          "name": "Invader Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "435007",
+          "name": "Invader Castbracers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "435043",
+          "name": "Invader Spellcrown",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "437023",
+          "name": "Invader Shadowgem",
+          "slot": "JEWELLERY4",
+          "modelId": 4044
+        },
+        {
+          "id": "435031",
+          "name": "Invader Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY4\",4044],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "734b1352803faa33352990b058eaa8a15db6db48230bd414d0e06c8b3fe0e1d6"
+    },
+    {
+      "id": "4479",
+      "name": "Warlord's Essence Devourer Kit",
+      "level": 70,
+      "image": "/armor-set-previews/sorcerer/4479.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 211503,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 249,
+        "width": 325,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "14189",
+          "name": "Warlord Charmcloak",
+          "slot": "BACK",
+          "modelId": 8156
+        },
+        {
+          "id": "435199",
+          "name": "Warlord Sash",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435223",
+          "name": "Warlord Gown",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435151",
+          "name": "Warlord Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435163",
+          "name": "Warlord Castbracers",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435211",
+          "name": "Warlord Spellcrown",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435175",
+          "name": "Warlord Essence Brooch",
+          "slot": "JEWELLERY4",
+          "modelId": 790
+        },
+        {
+          "id": "435187",
+          "name": "Warlord Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",8156],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",790],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "9598e76f07aa2c6e325b6765da1456cca55b75b1909cffc5237876582fdd24a2"
+    },
+    {
+      "id": "4503",
+      "name": "King's Ransom Essence Devourer Kit",
+      "level": 65,
+      "image": "/armor-set-previews/sorcerer/4503.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 216635,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 349,
+        "y": 249,
+        "width": 358,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "435403",
+          "name": "Sovereign Charmcloak of the Voidlord",
+          "slot": "BACK",
+          "modelId": 8156
+        },
+        {
+          "id": "435379",
+          "name": "Sovereign Sash of the Voidlord",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435415",
+          "name": "Sovereign Gown of the Voidlord",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435331",
+          "name": "Sovereign Wardshoes of the Voidlord",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435343",
+          "name": "Sovereign Castbracers of the Voidlord",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435391",
+          "name": "Sovereign Spellcrown of the Voidlord",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435355",
+          "name": "Sovereign Shadowgem of the Voidlord",
+          "slot": "JEWELLERY4",
+          "modelId": 3924
+        },
+        {
+          "id": "435367",
+          "name": "Sovereign Liegecollar of the Voidlord",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",8156],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",3924],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "94497077783ca097da941e837635e1fb070aaefed55e13d32389c46b55257787"
+    },
+    {
+      "id": "4923",
+      "name": "Tracker's Essence Devourer Kit",
+      "level": 20,
+      "image": "/armor-set-previews/sorcerer/4923.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 196230,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 389,
+        "y": 249,
+        "width": 338,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "432047",
+          "name": "Tracker's Gown",
+          "slot": "BODY",
+          "modelId": 3815
+        },
+        {
+          "id": "432059",
+          "name": "Tracker's Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 3816
+        },
+        {
+          "id": "432071",
+          "name": "Tracker's Castbracers",
+          "slot": "GLOVES",
+          "modelId": 3817
+        },
+        {
+          "id": "432095",
+          "name": "Tracker's Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 5707
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3815],[\"BOOTS\",3816],[\"GLOVES\",3817],[\"SHOULDER\",5707]]}",
+      "status": "ready",
+      "sha256": "bfbbb0f139f99be9d3ab339df4af07728f723f71d601f2e05fa3550c42b99035"
+    },
+    {
+      "id": "4947",
+      "name": "Stalker's Essence Devourer Kit",
+      "level": 30,
+      "image": "/armor-set-previews/sorcerer/4947.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 200814,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 396,
+        "y": 248,
+        "width": 320,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434647",
+          "name": "Stalker's Gown",
+          "slot": "BODY",
+          "modelId": 3821
+        },
+        {
+          "id": "434611",
+          "name": "Stalker's Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 3822
+        },
+        {
+          "id": "434623",
+          "name": "Stalker's Castbracers",
+          "slot": "GLOVES",
+          "modelId": 3823
+        },
+        {
+          "id": "435583",
+          "name": "Stalker's Spellcrown",
+          "slot": "HELM",
+          "modelId": 5718
+        },
+        {
+          "id": "434635",
+          "name": "Stalker's Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 5708
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3821],[\"BOOTS\",3822],[\"GLOVES\",3823],[\"HELM\",5718],[\"SHOULDER\",5708]]}",
+      "status": "ready",
+      "sha256": "5f3edac4df9349fe944e2c2e8007125ed8238591000ef67d8f28bb54e0cf1001"
+    },
+    {
+      "id": "6023",
+      "name": "Braggart's Essence Devourer Kit",
+      "level": 10,
+      "image": "/armor-set-previews/sorcerer/4023.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 175771,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 393,
+        "y": 249,
+        "width": 335,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000274",
+          "name": "Sash of the Braggart",
+          "slot": "BELT",
+          "modelId": 3808
+        },
+        {
+          "id": "13000023",
+          "name": "Gown of the Braggart",
+          "slot": "BODY",
+          "modelId": 3809
+        },
+        {
+          "id": "13000047",
+          "name": "Wardshoes of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 3810
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3808],[\"BODY\",3809],[\"BOOTS\",3810]]}",
+      "status": "ready",
+      "reusedFromSetId": "4023",
+      "sha256": "513ed262b2d9877139f573169e9418e306ed0625f6e4776220bad19ddb9657a0",
+      "reusedFrom": {
+        "career": "SORCERER",
+        "setId": "4023",
+        "image": "/armor-set-previews/sorcerer/4023.png"
+      }
+    },
+    {
+      "id": "6047",
+      "name": "Challenger's Essence Devourer Kit",
+      "level": 20,
+      "image": "/armor-set-previews/sorcerer/6047.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 198891,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 389,
+        "y": 249,
+        "width": 339,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000071",
+          "name": "Gown of the Challenger",
+          "slot": "BODY",
+          "modelId": 3815
+        },
+        {
+          "id": "13000119",
+          "name": "Wardshoes of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 3816
+        },
+        {
+          "id": "13000095",
+          "name": "Castbracers of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 3817
+        },
+        {
+          "id": "13000298",
+          "name": "Liegecollar of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 3818
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3815],[\"BOOTS\",3816],[\"GLOVES\",3817],[\"SHOULDER\",3818]]}",
+      "status": "ready",
+      "sha256": "346da8b0eb4a2dd5244ec7e3fa0a6512154b6701c751fac57f1812cb9bb79738"
+    },
+    {
+      "id": "6071",
+      "name": "Duelist's Essence Devourer Kit",
+      "level": 30,
+      "image": "/armor-set-previews/sorcerer/4071.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 202256,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 257,
+        "width": 320,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000143",
+          "name": "Gown of the Duelist",
+          "slot": "BODY",
+          "modelId": 3821
+        },
+        {
+          "id": "13000191",
+          "name": "Wardshoes of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 3822
+        },
+        {
+          "id": "13000167",
+          "name": "Castbracers of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 3823
+        },
+        {
+          "id": "13000215",
+          "name": "Spellcrown of the Duelist",
+          "slot": "HELM",
+          "modelId": 3825
+        },
+        {
+          "id": "13000239",
+          "name": "Liegecollar of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 3824
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3821],[\"BOOTS\",3822],[\"GLOVES\",3823],[\"HELM\",3825],[\"SHOULDER\",3824]]}",
+      "status": "ready",
+      "reusedFromSetId": "4071",
+      "sha256": "5fb5906e744fdbd95ec168472057525b8e32d18d26d831b5b071cf957e5cd15c",
+      "reusedFrom": {
+        "career": "SORCERER",
+        "setId": "4071",
+        "image": "/armor-set-previews/sorcerer/4071.png"
+      }
+    },
+    {
+      "id": "6080",
+      "name": "Mercenary Essence Devourer Robes",
+      "level": 40,
+      "image": "/armor-set-previews/sorcerer/4095.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 200941,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 392,
+        "y": 246,
+        "width": 319,
+        "height": 854
+      },
+      "normalizedScale": 0.7297423887587822,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437912",
+          "name": "Sash of the Mercenary",
+          "slot": "BELT",
+          "modelId": 3826
+        },
+        {
+          "id": "129838062",
+          "name": "Gown of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129838066",
+          "name": "Wardshoes of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129838065",
+          "name": "Castbracers of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129838063",
+          "name": "Spellcrown of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129838064",
+          "name": "Liegecollar of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3826],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4095",
+      "sha256": "c21af47f5cdc03f5d672f24e3f0d8d217b82a7b23329722effdfc7337e303382",
+      "reusedFrom": {
+        "career": "SORCERER",
+        "setId": "4095",
+        "image": "/armor-set-previews/sorcerer/4095.png"
+      }
+    },
+    {
+      "id": "7060",
+      "name": "Onslaught Essence Devourer Kit",
+      "level": 60,
+      "image": "/armor-set-previews/sorcerer/7060.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 179897,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 393,
+        "y": 245,
+        "width": 316,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2017167",
+          "name": "Onslaught Charmcloak",
+          "slot": "BACK",
+          "modelId": 10995
+        },
+        {
+          "id": "2017143",
+          "name": "Onslaught Sash",
+          "slot": "BELT",
+          "modelId": 6052
+        },
+        {
+          "id": "2017117",
+          "name": "Onslaught Gown",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017119",
+          "name": "Onslaught Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017118",
+          "name": "Onslaught Castbracers",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017115",
+          "name": "Onslaught Spellcrown",
+          "slot": "HELM",
+          "modelId": 8267
+        },
+        {
+          "id": "2017116",
+          "name": "Onslaught Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 8256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10995],[\"BELT\",6052],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8267],[\"SHOULDER\",8256]]}",
+      "status": "ready",
+      "sha256": "13916e22e2fce86ce2f67709c1114a16e6e6c8a5e2d15f0dfe7faf640b2a944f"
+    },
+    {
+      "id": "7123",
+      "name": "Vanquisher Essence Devourer Kit",
+      "level": 60,
+      "image": "/armor-set-previews/sorcerer/7123.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 204435,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 251,
+        "width": 320,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "3360",
+          "name": "Vanquisher Charmcloak",
+          "slot": "BACK",
+          "modelId": 10995
+        },
+        {
+          "id": "3335",
+          "name": "Vanquisher Sash",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3215",
+          "name": "Vanquisher Gown",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3263",
+          "name": "Vanquisher Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 6984
+        },
+        {
+          "id": "3239",
+          "name": "Vanquisher Castbracers",
+          "slot": "GLOVES",
+          "modelId": 6985
+        },
+        {
+          "id": "3287",
+          "name": "Vanquisher Spellcrown",
+          "slot": "HELM",
+          "modelId": 5797
+        },
+        {
+          "id": "3311",
+          "name": "Vanquisher Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 5794
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10995],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",6984],[\"GLOVES\",6985],[\"HELM\",5797],[\"SHOULDER\",5794]]}",
+      "status": "ready",
+      "sha256": "589f25ba26b82d3b0dfed3f0b66c98e0b0d0aba49e5fb59a3b6b21ddb76556f0"
+    },
+    {
+      "id": "7147",
+      "name": "Oppressor Essence Devourer Kit",
+      "level": 60,
+      "image": "/armor-set-previews/sorcerer/7123.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 204435,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 251,
+        "width": 320,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "3384",
+          "name": "Oppressor Charmcloak",
+          "slot": "BACK",
+          "modelId": 10995
+        },
+        {
+          "id": "3191",
+          "name": "Oppressor Sash",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3071",
+          "name": "Oppressor Gown",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3119",
+          "name": "Oppressor Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 6984
+        },
+        {
+          "id": "3095",
+          "name": "Oppressor Castbracers",
+          "slot": "GLOVES",
+          "modelId": 6985
+        },
+        {
+          "id": "3143",
+          "name": "Oppressor Spellcrown",
+          "slot": "HELM",
+          "modelId": 5797
+        },
+        {
+          "id": "3167",
+          "name": "Oppressor Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 5794
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10995],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",6984],[\"GLOVES\",6985],[\"HELM\",5797],[\"SHOULDER\",5794]]}",
+      "status": "ready",
+      "reusedFromSetId": "7123",
+      "sha256": "589f25ba26b82d3b0dfed3f0b66c98e0b0d0aba49e5fb59a3b6b21ddb76556f0",
+      "reusedFrom": {
+        "career": "SORCERER",
+        "setId": "7123",
+        "image": "/armor-set-previews/sorcerer/7123.png"
+      }
+    },
+    {
+      "id": "7173",
+      "name": "Triumphant Essence Devourer Kit",
+      "level": 65,
+      "image": "/armor-set-previews/sorcerer/7173.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 204591,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 399,
+        "y": 259,
+        "width": 310,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "4766",
+          "name": "Triumphant Charmcloak",
+          "slot": "BACK",
+          "modelId": 6288
+        },
+        {
+          "id": "4767",
+          "name": "Triumphant Sash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4761",
+          "name": "Triumphant Gown",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4763",
+          "name": "Triumphant Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4762",
+          "name": "Triumphant Castbracers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4764",
+          "name": "Triumphant Spellcrown",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5134",
+          "name": "Triumphant Shadowgem",
+          "slot": "JEWELLERY3",
+          "modelId": 786
+        },
+        {
+          "id": "4765",
+          "name": "Triumphant Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6288],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",786],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "3f8818b5a59146c4d74d192fbca06d7dff9ece0c4cc4199791167ea40ba82d8d"
+    },
+    {
+      "id": "7197",
+      "name": "Victorious Essence Devourer Kit",
+      "level": 65,
+      "image": "/armor-set-previews/sorcerer/7173.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 204591,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 399,
+        "y": 259,
+        "width": 310,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "SORCERER",
+      "race": "DARK_ELF",
+      "characterId": "3172355",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "4934",
+          "name": "Victorious Charmcloak",
+          "slot": "BACK",
+          "modelId": 6288
+        },
+        {
+          "id": "4935",
+          "name": "Victorious Sash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4929",
+          "name": "Victorious Gown",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4931",
+          "name": "Victorious Wardshoes",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4930",
+          "name": "Victorious Castbracers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4932",
+          "name": "Victorious Spellcrown",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5158",
+          "name": "Victorious Shadowgem",
+          "slot": "JEWELLERY3",
+          "modelId": 786
+        },
+        {
+          "id": "4933",
+          "name": "Victorious Liegecollar",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SORCERER\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6288],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",786],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7173",
+      "sha256": "3f8818b5a59146c4d74d192fbca06d7dff9ece0c4cc4199791167ea40ba82d8d",
+      "reusedFrom": {
+        "career": "SORCERER",
+        "setId": "7173",
+        "image": "/armor-set-previews/sorcerer/7173.png"
+      }
+    }
+  ]
+}

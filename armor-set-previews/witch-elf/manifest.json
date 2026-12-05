@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:06.044Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "WITCH_ELF",
+  "character": {
+    "id": "998913",
+    "gender": "FEMALE",
+    "career": "WITCH_ELF",
+    "race": "DARK_ELF"
+  },
+  "discoveredSetIds": [
+    "3021",
+    "3121",
+    "3183",
+    "3251",
+    "3275",
+    "3321",
+    "3345",
+    "3933",
+    "4021",
+    "4045",
+    "4069",
+    "4093",
+    "4120",
+    "4144",
+    "4168",
+    "4191",
+    "4309",
+    "4357",
+    "4381",
+    "4405",
+    "4429",
+    "4453",
+    "4477",
+    "4501",
+    "4921",
+    "4945",
+    "6021",
+    "6045",
+    "6069",
+    "6072",
+    "7058",
+    "7121",
+    "7145",
+    "7171",
+    "7195"
+  ],
+  "sets": [
+    {
+      "id": "3021",
+      "name": "Dominator's Painbringer Kit",
+      "level": 50,
+      "image": "/armor-set-previews/witch-elf/3021.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 182863,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 241,
+        "width": 297,
+        "height": 859
+      },
+      "normalizedScale": 0.7254947613504074,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "1805",
+          "name": "Dominator Vilecord",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1841",
+          "name": "Dominator Corset",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1781",
+          "name": "Dominator Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1793",
+          "name": "Dominator Embracers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1829",
+          "name": "Dominator Hexveil",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1817",
+          "name": "Dominator Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "85615e7cd8c62736423222a072313803bb85feeb9480a1f4ea626bc4c2996402"
+    },
+    {
+      "id": "3121",
+      "name": "Blood Offering Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/witch-elf/3121.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 189896,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 370,
+        "y": 240,
+        "width": 301,
+        "height": 864
+      },
+      "normalizedScale": 0.7212962962962962,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2015",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1922",
+          "name": "Beastlord Corset",
+          "slot": "BODY",
+          "modelId": 8669
+        },
+        {
+          "id": "1946",
+          "name": "Beastlord Hexveil",
+          "slot": "HELM",
+          "modelId": 8677
+        },
+        {
+          "id": "2042",
+          "name": "Beastlord Pain Link",
+          "slot": "JEWELLERY1",
+          "modelId": 8917
+        },
+        {
+          "id": "2066",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1970",
+          "name": "Beastlord Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 3748
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8669],[\"HELM\",8677],[\"JEWELLERY1\",8917],[\"POCKET2\",3859],[\"SHOULDER\",3748]]}",
+      "status": "ready",
+      "sha256": "7bea742dc6a67153ea4f3175c5a017350b85570027546bcbddd5bad54c537ae8"
+    },
+    {
+      "id": "3183",
+      "name": "Hunter's Painbringer's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/witch-elf/3183.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 145261,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 245,
+        "width": 300,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2637",
+          "name": "Hunter's Corset",
+          "slot": "BODY",
+          "modelId": 6001
+        },
+        {
+          "id": "2661",
+          "name": "Hunter's Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 6861
+        },
+        {
+          "id": "7522",
+          "name": "Hunter's Embracers",
+          "slot": "GLOVES",
+          "modelId": 6862
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6001],[\"BOOTS\",6861],[\"GLOVES\",6862]]}",
+      "status": "ready",
+      "sha256": "c5cfa6b439b3f5803fd53813b12fe06dd15d69f22f69c49746362048420d3afa"
+    },
+    {
+      "id": "3251",
+      "name": "Redeye Painbringer Kit",
+      "level": 50,
+      "image": "/armor-set-previews/witch-elf/3251.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 199392,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 247,
+        "width": 285,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2017331",
+          "name": "Redeye Fright Shawl",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017674",
+          "name": "Redeye Vilecord",
+          "slot": "BELT",
+          "modelId": 5973
+        },
+        {
+          "id": "2017326",
+          "name": "Redeye Corset",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017329",
+          "name": "Redeye Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017328",
+          "name": "Redeye Embracers",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017330",
+          "name": "Redeye Hexveil",
+          "slot": "HELM",
+          "modelId": 4491
+        },
+        {
+          "id": "2017327",
+          "name": "Redeye Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 5014
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10901],[\"BELT\",5973],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",4491],[\"SHOULDER\",5014]]}",
+      "status": "ready",
+      "sha256": "dbdad73b7559aa3c0227e31306f7e77fb70b0a36237dd53599fd0929b8f2158f"
+    },
+    {
+      "id": "3275",
+      "name": "Protector's Painbringer's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/witch-elf/3275.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 142719,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 244,
+        "width": 299,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "182022",
+          "name": "Protector's Corset",
+          "slot": "BODY",
+          "modelId": 6001
+        },
+        {
+          "id": "182046",
+          "name": "Protector's Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 6861
+        },
+        {
+          "id": "182070",
+          "name": "Protector's Hexveil",
+          "slot": "HELM",
+          "modelId": 7081
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6001],[\"BOOTS\",6861],[\"HELM\",7081]]}",
+      "status": "ready",
+      "sha256": "8c99e18b3f45eabad1120736183027b304f3e4f1333455caa8cce9a2241543a3"
+    },
+    {
+      "id": "3321",
+      "name": "Blood Offering Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/witch-elf/3321.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 162290,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 246,
+        "width": 285,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "5344",
+          "name": "Vale-Walker Vilecord",
+          "slot": "BELT",
+          "modelId": 5976
+        },
+        {
+          "id": "5224",
+          "name": "Vale-Walker Corset",
+          "slot": "BODY",
+          "modelId": 5977
+        },
+        {
+          "id": "5272",
+          "name": "Vale-Walker Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 6957
+        },
+        {
+          "id": "5248",
+          "name": "Vale-Walker Embracers",
+          "slot": "GLOVES",
+          "modelId": 6958
+        },
+        {
+          "id": "5296",
+          "name": "Vale-Walker Hexveil",
+          "slot": "HELM",
+          "modelId": 7054
+        },
+        {
+          "id": "5368",
+          "name": "Vale-Walker Lifeshard",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5320",
+          "name": "Vale-Walker Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 5975
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5976],[\"BODY\",5977],[\"BOOTS\",6957],[\"GLOVES\",6958],[\"HELM\",7054],[\"JEWELLERY1\",5139],[\"SHOULDER\",5975]]}",
+      "status": "ready",
+      "sha256": "5d2f46feb513b030d88548e9dbed9535f6bbdd35eb0afde274b3e93f7a126d69"
+    },
+    {
+      "id": "3345",
+      "name": "Holdfast Painbringer's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/witch-elf/3345.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 167957,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 297,
+        "width": 277,
+        "height": 802
+      },
+      "normalizedScale": 0.7770573566084787,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "182646",
+          "name": "Holdfast Vilecord",
+          "slot": "BELT",
+          "modelId": 5981
+        },
+        {
+          "id": "182574",
+          "name": "Holdfast Corset",
+          "slot": "BODY",
+          "modelId": 5982
+        },
+        {
+          "id": "182622",
+          "name": "Holdfast Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 6960
+        },
+        {
+          "id": "182598",
+          "name": "Holdfast Embracers",
+          "slot": "GLOVES",
+          "modelId": 6961
+        },
+        {
+          "id": "182526",
+          "name": "Holdfast Hexvail",
+          "slot": "HELM",
+          "modelId": 5987
+        },
+        {
+          "id": "182550",
+          "name": "Holdfast Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 5983
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5981],[\"BODY\",5982],[\"BOOTS\",6960],[\"GLOVES\",6961],[\"HELM\",5987],[\"SHOULDER\",5983]]}",
+      "status": "ready",
+      "sha256": "29fc948d6ad20c1a9e682d93ebbc0800265417fc7b6ff65966ca1530579788cd"
+    },
+    {
+      "id": "3933",
+      "name": "City-Watch Painbringer Kit",
+      "level": 20,
+      "image": "/armor-set-previews/witch-elf/3933.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 154812,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 291,
+        "width": 278,
+        "height": 807
+      },
+      "normalizedScale": 0.7722428748451052,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "5442",
+          "name": "City-Watch Corset",
+          "slot": "BODY",
+          "modelId": 5993
+        },
+        {
+          "id": "5490",
+          "name": "City-Watch Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 6855
+        },
+        {
+          "id": "5466",
+          "name": "City-Watch Embracers",
+          "slot": "GLOVES",
+          "modelId": 6856
+        },
+        {
+          "id": "5394",
+          "name": "City-Watch Hexvail",
+          "slot": "HELM",
+          "modelId": 5996
+        },
+        {
+          "id": "5418",
+          "name": "City-Watch Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 5994
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5993],[\"BOOTS\",6855],[\"GLOVES\",6856],[\"HELM\",5996],[\"SHOULDER\",5994]]}",
+      "status": "ready",
+      "sha256": "9574dfeb35e984bfe3a2f50389c56da1b9c89a4b06d8fef431804855047c7f54"
+    },
+    {
+      "id": "4021",
+      "name": "Decimator Painbringer's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/witch-elf/4021.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 149485,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 244,
+        "width": 299,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "430141",
+          "name": "Decimator Vilecord",
+          "slot": "BELT",
+          "modelId": 3720
+        },
+        {
+          "id": "430033",
+          "name": "Decimator Corset",
+          "slot": "BODY",
+          "modelId": 3721
+        },
+        {
+          "id": "430045",
+          "name": "Decimator Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 3722
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3720],[\"BODY\",3721],[\"BOOTS\",3722]]}",
+      "status": "ready",
+      "sha256": "5ce35c9167ae30da94aa23b538653481b1ac5c73beb671cbdce2277ece51593f"
+    },
+    {
+      "id": "4045",
+      "name": "Obliterator Painbringer's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/witch-elf/4045.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 156637,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 245,
+        "width": 300,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "430093",
+          "name": "Obliterator Corset",
+          "slot": "BODY",
+          "modelId": 3727
+        },
+        {
+          "id": "430117",
+          "name": "Obliterator Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 3728
+        },
+        {
+          "id": "430105",
+          "name": "Obliterator Embracers",
+          "slot": "GLOVES",
+          "modelId": 3729
+        },
+        {
+          "id": "430165",
+          "name": "Obliterator Hexveil",
+          "slot": "HELM",
+          "modelId": 3731
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3727],[\"BOOTS\",3728],[\"GLOVES\",3729],[\"HELM\",3731]]}",
+      "status": "ready",
+      "sha256": "ad7fbf14c0f47f872cf80aa66cd4634a0c5650718873892b582fcfbd70c35ffa"
+    },
+    {
+      "id": "4069",
+      "name": "Devastator Painbringer's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/witch-elf/4069.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 166689,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 249,
+        "width": 302,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434453",
+          "name": "Devastator Corset",
+          "slot": "BODY",
+          "modelId": 3733
+        },
+        {
+          "id": "434417",
+          "name": "Devastator Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 3734
+        },
+        {
+          "id": "434429",
+          "name": "Devastator Embracers",
+          "slot": "GLOVES",
+          "modelId": 3735
+        },
+        {
+          "id": "435509",
+          "name": "Devastator Hexveil",
+          "slot": "HELM",
+          "modelId": 3737
+        },
+        {
+          "id": "434441",
+          "name": "Devastator Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 3736
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3733],[\"BOOTS\",3734],[\"GLOVES\",3735],[\"HELM\",3737],[\"SHOULDER\",3736]]}",
+      "status": "ready",
+      "sha256": "cc3afabc637759285ffdc3e19294d1bc7425d97566faefa821c536bb7a25e0de"
+    },
+    {
+      "id": "4093",
+      "name": "Annihilator Painbringer's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/witch-elf/4093.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 166676,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 251,
+        "width": 289,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437886",
+          "name": "Annihilator Vilecord",
+          "slot": "BELT",
+          "modelId": 3738
+        },
+        {
+          "id": "434213",
+          "name": "Annihilator Corset",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434165",
+          "name": "Annihilator Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434177",
+          "name": "Annihilator Embracers",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434189",
+          "name": "Annihilator Hexveil",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434201",
+          "name": "Annihilator Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3738],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "03a9be3642524ce4bcce59ffd7b316c1aafbfc15ed9033b2ccf41fe32570662e"
+    },
+    {
+      "id": "4120",
+      "name": "Painbringer’s Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/witch-elf/4120.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 145419,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 245,
+        "width": 300,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "431033",
+          "name": "Corset of Carnage",
+          "slot": "BODY",
+          "modelId": 5998
+        },
+        {
+          "id": "431045",
+          "name": "Thighbinds of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6858
+        },
+        {
+          "id": "431141",
+          "name": "Embracers of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6859
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5998],[\"BOOTS\",6858],[\"GLOVES\",6859]]}",
+      "status": "ready",
+      "sha256": "12b47f47f6555a099ee10a75594de2e9e323cdb6eaa21133120098dc2d176262"
+    },
+    {
+      "id": "4144",
+      "name": "Painbringer’s Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/witch-elf/4144.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 161202,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 246,
+        "width": 300,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "431093",
+          "name": "Corset of Havoc",
+          "slot": "BODY",
+          "modelId": 3727
+        },
+        {
+          "id": "431105",
+          "name": "Thighbinds of Havoc",
+          "slot": "BOOTS",
+          "modelId": 3728
+        },
+        {
+          "id": "431117",
+          "name": "Embracers of Havoc",
+          "slot": "GLOVES",
+          "modelId": 3729
+        },
+        {
+          "id": "431165",
+          "name": "Throatlatch of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 5009
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3727],[\"BOOTS\",3728],[\"GLOVES\",3729],[\"SHOULDER\",5009]]}",
+      "status": "ready",
+      "sha256": "28603208136af577fbb70caecb4b85be1f78bae18987a44caf89b2d760cc7ee6"
+    },
+    {
+      "id": "4168",
+      "name": "Painbringer's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/witch-elf/4168.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 158595,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 385,
+        "y": 246,
+        "width": 291,
+        "height": 854
+      },
+      "normalizedScale": 0.7297423887587822,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434549",
+          "name": "Corset of Mayhem",
+          "slot": "BODY",
+          "modelId": 3733
+        },
+        {
+          "id": "434513",
+          "name": "Thighbinds of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 3734
+        },
+        {
+          "id": "434525",
+          "name": "Embracers of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 3735
+        },
+        {
+          "id": "435557",
+          "name": "Hexveil of Mayhem",
+          "slot": "HELM",
+          "modelId": 4493
+        },
+        {
+          "id": "434537",
+          "name": "Throatlatch of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5012
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3733],[\"BOOTS\",3734],[\"GLOVES\",3735],[\"HELM\",4493],[\"SHOULDER\",5012]]}",
+      "status": "ready",
+      "sha256": "28cbdb3524e7619083c758949588598b84a1a431927fabbf62488bba07b54a31"
+    },
+    {
+      "id": "4191",
+      "name": "Painbringer's Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/witch-elf/4191.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 169584,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 379,
+        "y": 244,
+        "width": 296,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437934",
+          "name": "Vilecord of Ruin",
+          "slot": "BELT",
+          "modelId": 3738
+        },
+        {
+          "id": "434909",
+          "name": "Corset of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434861",
+          "name": "Thighbinds of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434873",
+          "name": "Embracers of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434885",
+          "name": "Hexveil of Ruin",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "434897",
+          "name": "Throatlatch of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3738],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8212],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "a65d4efca1ef241001277a3db735e53e3a0d7ae416f909a7de80978b74c80db7"
+    },
+    {
+      "id": "4309",
+      "name": "Keeper's Painbringer Kit",
+      "level": 20,
+      "image": "/armor-set-previews/witch-elf/4309.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 162570,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 390,
+        "y": 293,
+        "width": 280,
+        "height": 806
+      },
+      "normalizedScale": 0.7732009925558312,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "433033",
+          "name": "Keeper's Corset",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433045",
+          "name": "Keeper's Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435533",
+          "name": "Keeper's Embracers",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432973",
+          "name": "Keeper's Hexveil",
+          "slot": "HELM",
+          "modelId": 8262
+        },
+        {
+          "id": "432997",
+          "name": "Keeper's Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",8262],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "d6f1e9bcddbcd88eca45cbd53aa124092f941a4a1bfd7066768a84a4c92220a8"
+    },
+    {
+      "id": "4357",
+      "name": "Bloodlord Painbringer Kit",
+      "level": 55,
+      "image": "/armor-set-previews/witch-elf/4357.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 167010,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 387,
+        "y": 247,
+        "width": 279,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "10689",
+          "name": "Bloodlord Adornment",
+          "slot": "BACK",
+          "modelId": 6288
+        },
+        {
+          "id": "10652",
+          "name": "Bloodlord Vilecord",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "10647",
+          "name": "Bloodlord Corset",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "10649",
+          "name": "Bloodlord Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "10648",
+          "name": "Bloodlord Embracers",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "10650",
+          "name": "Bloodlord Hexveil",
+          "slot": "HELM",
+          "modelId": 4488
+        },
+        {
+          "id": "10651",
+          "name": "Bloodlord Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 5016
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6288],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",4488],[\"SHOULDER\",5016]]}",
+      "status": "ready",
+      "sha256": "2352b0c8933f31d896890d95f0935db584bb1910e019db40c96a80c69a809624"
+    },
+    {
+      "id": "4381",
+      "name": "Sentinel's Painbringers Kit",
+      "level": 60,
+      "image": "/armor-set-previews/witch-elf/4381.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 178617,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 247,
+        "width": 290,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434753",
+          "name": "Sentinel Vilecord",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434789",
+          "name": "Sentinel Corset",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434729",
+          "name": "Sentinel Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434741",
+          "name": "Sentinel Embracers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434777",
+          "name": "Sentinel Hexveil",
+          "slot": "HELM",
+          "modelId": 4489
+        },
+        {
+          "id": "499921",
+          "name": "Sentinel Pain Link",
+          "slot": "JEWELLERY3",
+          "modelId": 954
+        },
+        {
+          "id": "434765",
+          "name": "Sentinel Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 8261
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",4489],[\"JEWELLERY3\",954],[\"SHOULDER\",8261]]}",
+      "status": "ready",
+      "sha256": "479634b5d77b5991fb222626aee0f1ede074d68685437ed71d2e04ceab9735c7"
+    },
+    {
+      "id": "4405",
+      "name": "Darkpromise Painbringer's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/witch-elf/4405.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 179660,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 377,
+        "y": 300,
+        "width": 284,
+        "height": 799
+      },
+      "normalizedScale": 0.7799749687108886,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "421214",
+          "name": "Darkpromise Fright Shawl",
+          "slot": "BACK",
+          "modelId": 11947
+        },
+        {
+          "id": "421202",
+          "name": "Darkpromise Vilecord",
+          "slot": "BELT",
+          "modelId": 3744
+        },
+        {
+          "id": "421142",
+          "name": "Darkpromise Corset",
+          "slot": "BODY",
+          "modelId": 3745
+        },
+        {
+          "id": "421178",
+          "name": "Darkpromise Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 3746
+        },
+        {
+          "id": "421190",
+          "name": "Darkpromise Embracers",
+          "slot": "GLOVES",
+          "modelId": 3747
+        },
+        {
+          "id": "421166",
+          "name": "Darkpromise Hexveil",
+          "slot": "HELM",
+          "modelId": 4486
+        },
+        {
+          "id": "421154",
+          "name": "Darkpromise Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 4775
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11947],[\"BELT\",3744],[\"BODY\",3745],[\"BOOTS\",3746],[\"GLOVES\",3747],[\"HELM\",4486],[\"SHOULDER\",4775]]}",
+      "status": "ready",
+      "sha256": "7695d84878db831e804c57e9e22bbb6376a5b5f25e3654c1cc5a57b56cee4c50"
+    },
+    {
+      "id": "4429",
+      "name": "Conqueror's Painbringer Kit",
+      "level": 50,
+      "image": "/armor-set-previews/witch-elf/3021.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 182863,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 241,
+        "width": 297,
+        "height": 859
+      },
+      "normalizedScale": 0.7254947613504074,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434321",
+          "name": "Conqueror Vilecord",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434357",
+          "name": "Conqueror Corset",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434297",
+          "name": "Conqueror Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434309",
+          "name": "Conqueror Embracers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434345",
+          "name": "Conqueror Hexveil",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434333",
+          "name": "Conqueror Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3021",
+      "sha256": "85615e7cd8c62736423222a072313803bb85feeb9480a1f4ea626bc4c2996402",
+      "reusedFrom": {
+        "career": "WITCH_ELF",
+        "setId": "3021",
+        "image": "/armor-set-previews/witch-elf/3021.png"
+      }
+    },
+    {
+      "id": "4453",
+      "name": "Invader's Painbringer Kit",
+      "level": 55,
+      "image": "/armor-set-previews/witch-elf/4453.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 161650,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 379,
+        "y": 252,
+        "width": 288,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "435017",
+          "name": "Invader Vilecord",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "435053",
+          "name": "Invader Corset",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434993",
+          "name": "Invader Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "435005",
+          "name": "Invader Embracers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "435041",
+          "name": "Invader Hexveil",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "437021",
+          "name": "Invader Lifeshard",
+          "slot": "JEWELLERY4",
+          "modelId": 3924
+        },
+        {
+          "id": "435029",
+          "name": "Invader Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY4\",3924],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "56493e25d0b87b4b493f8284115b9ce8fef4a4acd202fb073c6fade2e7d5759f"
+    },
+    {
+      "id": "4477",
+      "name": "Warlord's Painbringer Kit",
+      "level": 70,
+      "image": "/armor-set-previews/witch-elf/4477.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 195791,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 371,
+        "y": 254,
+        "width": 299,
+        "height": 845
+      },
+      "normalizedScale": 0.7375147928994082,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "14173",
+          "name": "Warlord Fright Shawl",
+          "slot": "BACK",
+          "modelId": 3248
+        },
+        {
+          "id": "435197",
+          "name": "Warlord Vilecord",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435221",
+          "name": "Warlord Corset",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435149",
+          "name": "Warlord Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435161",
+          "name": "Warlord Embracers",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435209",
+          "name": "Warlord Hexveil",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435173",
+          "name": "Warlord Pain Link",
+          "slot": "JEWELLERY4",
+          "modelId": 471
+        },
+        {
+          "id": "435185",
+          "name": "Warlord Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",3248],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",471],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "9ba89b0b540b418e527a37ae223289f74507143c842c601c3608708a7c0320af"
+    },
+    {
+      "id": "4501",
+      "name": "King's Ransom Painbringer's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/witch-elf/4501.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 191576,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 386,
+        "y": 243,
+        "width": 285,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "435401",
+          "name": "Sovereign Adornment of the Avatar",
+          "slot": "BACK",
+          "modelId": 3248
+        },
+        {
+          "id": "435377",
+          "name": "Sovereign Vilecord of the Avatar",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435413",
+          "name": "Sovereign Corset of the Avatar",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435329",
+          "name": "Sovereign Thighbinds of the Avatar",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435341",
+          "name": "Sovereign Embracers of the Avatar",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435389",
+          "name": "Sovereign Hexveil of the Avatar",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435353",
+          "name": "Sovereign Lifeshard of the Avatar",
+          "slot": "JEWELLERY4",
+          "modelId": 4044
+        },
+        {
+          "id": "435365",
+          "name": "Sovereign Throatlatch of the Avatar",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",3248],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",4044],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "93067305ba1f449c315c5dedb1a79da755acbec0f5b835f7ae41e1c937b02e0f"
+    },
+    {
+      "id": "4921",
+      "name": "Tracker's Painbringer Kit",
+      "level": 20,
+      "image": "/armor-set-previews/witch-elf/4921.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 160345,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 244,
+        "width": 300,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "432045",
+          "name": "Tracker's Corset",
+          "slot": "BODY",
+          "modelId": 3727
+        },
+        {
+          "id": "432057",
+          "name": "Tracker's Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 3728
+        },
+        {
+          "id": "432069",
+          "name": "Tracker's Embracers",
+          "slot": "GLOVES",
+          "modelId": 3729
+        },
+        {
+          "id": "432093",
+          "name": "Tracker's Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 5010
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3727],[\"BOOTS\",3728],[\"GLOVES\",3729],[\"SHOULDER\",5010]]}",
+      "status": "ready",
+      "sha256": "290894d962897491c035e7ff2b0c093ee276ae16eabee8586088c72d71db3f59"
+    },
+    {
+      "id": "4945",
+      "name": "Stalker's Painbringer Kit",
+      "level": 30,
+      "image": "/armor-set-previews/witch-elf/4945.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 159472,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 245,
+        "width": 298,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434645",
+          "name": "Stalker's Corset",
+          "slot": "BODY",
+          "modelId": 3733
+        },
+        {
+          "id": "434609",
+          "name": "Stalker's Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 3734
+        },
+        {
+          "id": "434621",
+          "name": "Stalker's Embracers",
+          "slot": "GLOVES",
+          "modelId": 3735
+        },
+        {
+          "id": "435581",
+          "name": "Stalker's Hexveil",
+          "slot": "HELM",
+          "modelId": 4492
+        },
+        {
+          "id": "434633",
+          "name": "Stalker's Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 5011
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3733],[\"BOOTS\",3734],[\"GLOVES\",3735],[\"HELM\",4492],[\"SHOULDER\",5011]]}",
+      "status": "ready",
+      "sha256": "1214c68a76663ffa190e0a7644d51d773fb523f72ee190858c402e065c10676d"
+    },
+    {
+      "id": "6021",
+      "name": "Braggart's Painbringer Kit",
+      "level": 10,
+      "image": "/armor-set-previews/witch-elf/4021.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 149485,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 381,
+        "y": 244,
+        "width": 299,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000272",
+          "name": "Vilecord of the Braggart",
+          "slot": "BELT",
+          "modelId": 3720
+        },
+        {
+          "id": "13000021",
+          "name": "Corset of the Braggart",
+          "slot": "BODY",
+          "modelId": 3721
+        },
+        {
+          "id": "13000045",
+          "name": "Thighbinds of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 3722
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3720],[\"BODY\",3721],[\"BOOTS\",3722]]}",
+      "status": "ready",
+      "reusedFromSetId": "4021",
+      "sha256": "5ce35c9167ae30da94aa23b538653481b1ac5c73beb671cbdce2277ece51593f",
+      "reusedFrom": {
+        "career": "WITCH_ELF",
+        "setId": "4021",
+        "image": "/armor-set-previews/witch-elf/4021.png"
+      }
+    },
+    {
+      "id": "6045",
+      "name": "Challenger's Painbringer Kit",
+      "level": 20,
+      "image": "/armor-set-previews/witch-elf/6045.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 160713,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 377,
+        "y": 246,
+        "width": 304,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000069",
+          "name": "Corset of the Challenger",
+          "slot": "BODY",
+          "modelId": 3727
+        },
+        {
+          "id": "13000117",
+          "name": "Thighbinds of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 3728
+        },
+        {
+          "id": "13000093",
+          "name": "Embracers of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 3729
+        },
+        {
+          "id": "13000296",
+          "name": "Throatlatch of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 3730
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3727],[\"BOOTS\",3728],[\"GLOVES\",3729],[\"SHOULDER\",3730]]}",
+      "status": "ready",
+      "sha256": "c4739d17381df314b6da2e5633a1fd79a44be7c3a7cea3d80b30499cbc2631f9"
+    },
+    {
+      "id": "6069",
+      "name": "Duelist's Painbringer Kit",
+      "level": 30,
+      "image": "/armor-set-previews/witch-elf/4069.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 166689,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 378,
+        "y": 249,
+        "width": 302,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000141",
+          "name": "Corset of the Duelist",
+          "slot": "BODY",
+          "modelId": 3733
+        },
+        {
+          "id": "13000189",
+          "name": "Thighbinds of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 3734
+        },
+        {
+          "id": "13000165",
+          "name": "Embracers of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 3735
+        },
+        {
+          "id": "13000213",
+          "name": "Hexveil of the Duelist",
+          "slot": "HELM",
+          "modelId": 3737
+        },
+        {
+          "id": "13000237",
+          "name": "Throatlatch of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 3736
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3733],[\"BOOTS\",3734],[\"GLOVES\",3735],[\"HELM\",3737],[\"SHOULDER\",3736]]}",
+      "status": "ready",
+      "reusedFromSetId": "4069",
+      "sha256": "cc3afabc637759285ffdc3e19294d1bc7425d97566faefa821c536bb7a25e0de",
+      "reusedFrom": {
+        "career": "WITCH_ELF",
+        "setId": "4069",
+        "image": "/armor-set-previews/witch-elf/4069.png"
+      }
+    },
+    {
+      "id": "6072",
+      "name": "Mercenary Painbringer's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/witch-elf/4093.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 166676,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 251,
+        "width": 289,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437910",
+          "name": "Vilecord of the Mercenary",
+          "slot": "BELT",
+          "modelId": 3738
+        },
+        {
+          "id": "129837851",
+          "name": "Corset of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837854",
+          "name": "Thighbinds of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837853",
+          "name": "Embracers of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837852",
+          "name": "Hexveil of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837855",
+          "name": "Throatlatch of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3738],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4093",
+      "sha256": "03a9be3642524ce4bcce59ffd7b316c1aafbfc15ed9033b2ccf41fe32570662e",
+      "reusedFrom": {
+        "career": "WITCH_ELF",
+        "setId": "4093",
+        "image": "/armor-set-previews/witch-elf/4093.png"
+      }
+    },
+    {
+      "id": "7058",
+      "name": "Onslaught Painbringer Kit",
+      "level": 60,
+      "image": "/armor-set-previews/witch-elf/7058.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 172271,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 263,
+        "width": 284,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2017165",
+          "name": "Onslaught Adornment",
+          "slot": "BACK",
+          "modelId": 10995
+        },
+        {
+          "id": "2017141",
+          "name": "Onslaught Vilecord",
+          "slot": "BELT",
+          "modelId": 5976
+        },
+        {
+          "id": "2017107",
+          "name": "Onslaught Corset",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017109",
+          "name": "Onslaught Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017108",
+          "name": "Onslaught Embracers",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017105",
+          "name": "Onslaught Hexveil",
+          "slot": "HELM",
+          "modelId": 8267
+        },
+        {
+          "id": "2017106",
+          "name": "Onslaught Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 8256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10995],[\"BELT\",5976],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8267],[\"SHOULDER\",8256]]}",
+      "status": "ready",
+      "sha256": "a3f295af2d2790bfd2481a4c78875b03906548fedd46b63301ddda9931d36b70"
+    },
+    {
+      "id": "7121",
+      "name": "Vanquisher Painbringer Kit",
+      "level": 60,
+      "image": "/armor-set-previews/witch-elf/7121.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 179319,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 256,
+        "width": 284,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "3358",
+          "name": "Vanquisher Adornment",
+          "slot": "BACK",
+          "modelId": 10995
+        },
+        {
+          "id": "3333",
+          "name": "Vanquisher Vilecord",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3213",
+          "name": "Vanquisher Corset",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3261",
+          "name": "Vanquisher Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3237",
+          "name": "Vanquisher Embracers",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3285",
+          "name": "Vanquisher Hexveil",
+          "slot": "HELM",
+          "modelId": 4487
+        },
+        {
+          "id": "3309",
+          "name": "Vanquisher Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 5015
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10995],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",4487],[\"SHOULDER\",5015]]}",
+      "status": "ready",
+      "sha256": "ca47e0f91398182917c43834de7bb8c161970f3e57e4e344572aa4dc8b4e15b7"
+    },
+    {
+      "id": "7145",
+      "name": "Oppressor Painbringer Kit",
+      "level": 60,
+      "image": "/armor-set-previews/witch-elf/7121.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 179319,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 256,
+        "width": 284,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "3382",
+          "name": "Oppressor Adornment",
+          "slot": "BACK",
+          "modelId": 10995
+        },
+        {
+          "id": "3189",
+          "name": "Oppressor Vilecord",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3069",
+          "name": "Oppressor Corset",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3117",
+          "name": "Oppressor Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3093",
+          "name": "Oppressor Embracers",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3141",
+          "name": "Oppressor Hexveil",
+          "slot": "HELM",
+          "modelId": 4487
+        },
+        {
+          "id": "3165",
+          "name": "Oppressor Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 5015
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10995],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",4487],[\"SHOULDER\",5015]]}",
+      "status": "ready",
+      "reusedFromSetId": "7121",
+      "sha256": "ca47e0f91398182917c43834de7bb8c161970f3e57e4e344572aa4dc8b4e15b7",
+      "reusedFrom": {
+        "career": "WITCH_ELF",
+        "setId": "7121",
+        "image": "/armor-set-previews/witch-elf/7121.png"
+      }
+    },
+    {
+      "id": "7171",
+      "name": "Triumphant Painbringer Kit",
+      "level": 65,
+      "image": "/armor-set-previews/witch-elf/7171.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 161179,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 379,
+        "y": 252,
+        "width": 288,
+        "height": 848
+      },
+      "normalizedScale": 0.7349056603773584,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "4752",
+          "name": "Triumphant Fright Shawl",
+          "slot": "BACK",
+          "modelId": 6288
+        },
+        {
+          "id": "4753",
+          "name": "Triumphant Vilecord",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4747",
+          "name": "Triumphant Corset",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4749",
+          "name": "Triumphant Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4748",
+          "name": "Triumphant Embracers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4750",
+          "name": "Triumphant Hexveil",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5132",
+          "name": "Triumphant Lifeshard",
+          "slot": "JEWELLERY3",
+          "modelId": 471
+        },
+        {
+          "id": "4751",
+          "name": "Triumphant Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6288],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",471],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "624d32ddde71b4e30822319258ab3ec9231ca50c9f1ca6fb71be874db213fa5d"
+    },
+    {
+      "id": "7195",
+      "name": "Victorious Painbringer Kit",
+      "level": 65,
+      "image": "/armor-set-previews/witch-elf/7171.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 161179,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 379,
+        "y": 252,
+        "width": 288,
+        "height": 848
+      },
+      "normalizedScale": 0.7349056603773584,
+      "career": "WITCH_ELF",
+      "race": "DARK_ELF",
+      "characterId": "998913",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "4920",
+          "name": "Victorious Fright Shawl",
+          "slot": "BACK",
+          "modelId": 6288
+        },
+        {
+          "id": "4921",
+          "name": "Victorious Vilecord",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4915",
+          "name": "Victorious Corset",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4917",
+          "name": "Victorious Thighbinds",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4916",
+          "name": "Victorious Embracers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4918",
+          "name": "Victorious Hexveil",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5156",
+          "name": "Victorious Lifeshard",
+          "slot": "JEWELLERY3",
+          "modelId": 471
+        },
+        {
+          "id": "4919",
+          "name": "Victorious Throatlatch",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_ELF\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6288],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",471],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7171",
+      "sha256": "624d32ddde71b4e30822319258ab3ec9231ca50c9f1ca6fb71be874db213fa5d",
+      "reusedFrom": {
+        "career": "WITCH_ELF",
+        "setId": "7171",
+        "image": "/armor-set-previews/witch-elf/7171.png"
+      }
+    }
+  ]
+}

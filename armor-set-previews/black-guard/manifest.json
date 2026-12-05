@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:03.077Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "BLACK_GUARD",
+  "character": {
+    "id": "206080",
+    "gender": "FEMALE",
+    "career": "BLACK_GUARD",
+    "race": "DARK_ELF"
+  },
+  "discoveredSetIds": [
+    "3020",
+    "3120",
+    "3182",
+    "3250",
+    "3274",
+    "3320",
+    "3344",
+    "3932",
+    "4020",
+    "4044",
+    "4068",
+    "4092",
+    "4119",
+    "4143",
+    "4167",
+    "4190",
+    "4308",
+    "4356",
+    "4380",
+    "4404",
+    "4428",
+    "4452",
+    "4476",
+    "4500",
+    "4920",
+    "4944",
+    "6020",
+    "6044",
+    "6068",
+    "6078",
+    "7057",
+    "7120",
+    "7144",
+    "7170",
+    "7194"
+  ],
+  "sets": [
+    {
+      "id": "3020",
+      "name": "Dominator's Dusk Warrior Kit",
+      "level": 50,
+      "image": "/armor-set-previews/black-guard/3020.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 205591,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 285,
+        "width": 288,
+        "height": 805
+      },
+      "normalizedScale": 0.7741614906832297,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "1804",
+          "name": "Dominator Bindings",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1840",
+          "name": "Dominator Hauberk",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1780",
+          "name": "Dominator Greaves",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1792",
+          "name": "Dominator Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1828",
+          "name": "Dominator Dreadhelm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1816",
+          "name": "Dominator Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "b2c33b8eaea4daf92667535db0e78afea66277c3bede6365faa4b044bf41f1b2"
+    },
+    {
+      "id": "3120",
+      "name": "Painbringer's Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/black-guard/3120.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 193252,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 389,
+        "y": 244,
+        "width": 265,
+        "height": 845
+      },
+      "normalizedScale": 0.7375147928994082,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2013",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1921",
+          "name": "Beastlord Hauberk",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1945",
+          "name": "Beastlord Dreadhelm",
+          "slot": "HELM",
+          "modelId": 5820
+        },
+        {
+          "id": "2041",
+          "name": "Beastlord Dark Band",
+          "slot": "JEWELLERY1",
+          "modelId": 964
+        },
+        {
+          "id": "2065",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1969",
+          "name": "Beastlord Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 5816
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6834],[\"BODY\",9704],[\"HELM\",5820],[\"JEWELLERY1\",964],[\"POCKET2\",3859],[\"SHOULDER\",5816]]}",
+      "status": "ready",
+      "sha256": "d9366c0c2ebcaf673974acd0ccc03aed4cf0cd9d58ef45034be3980e655767e5"
+    },
+    {
+      "id": "3182",
+      "name": "Hunter's Dusk Warrior's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/black-guard/3182.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 182741,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 274,
+        "width": 271,
+        "height": 814
+      },
+      "normalizedScale": 0.7656019656019655,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2636",
+          "name": "Hunter's Hauberk",
+          "slot": "BODY",
+          "modelId": 6039
+        },
+        {
+          "id": "2660",
+          "name": "Hunter's Greaves",
+          "slot": "BOOTS",
+          "modelId": 6909
+        },
+        {
+          "id": "7521",
+          "name": "Hunter's Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 6910
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6039],[\"BOOTS\",6909],[\"GLOVES\",6910]]}",
+      "status": "ready",
+      "sha256": "09ff48cc06952002d641718397e3f9bb455c07b4fce9b988ec2100ce1d31db19"
+    },
+    {
+      "id": "3250",
+      "name": "Redeye Dusk Warrior Kit",
+      "level": 50,
+      "image": "/armor-set-previews/black-guard/3250.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 208688,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 267,
+        "width": 286,
+        "height": 822
+      },
+      "normalizedScale": 0.7581508515815084,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2017325",
+          "name": "Redeye Greatcloak",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017673",
+          "name": "Redeye Bindings",
+          "slot": "BELT",
+          "modelId": 6011
+        },
+        {
+          "id": "2017320",
+          "name": "Redeye Hauberk",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017323",
+          "name": "Redeye Greaves",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017322",
+          "name": "Redeye Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017324",
+          "name": "Redeye Dreadhelm",
+          "slot": "HELM",
+          "modelId": 5825
+        },
+        {
+          "id": "2017321",
+          "name": "Redeye Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 5823
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10901],[\"BELT\",6011],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",5825],[\"SHOULDER\",5823]]}",
+      "status": "ready",
+      "sha256": "8d50a5a74a3680a6d825686f596494e9303e1121ec44e48612c38864f5eee3b4"
+    },
+    {
+      "id": "3274",
+      "name": "Protector's Dusk Warrior's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/black-guard/3274.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 179644,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 267,
+        "width": 262,
+        "height": 821
+      },
+      "normalizedScale": 0.7590742996345918,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "182021",
+          "name": "Protector's Hauberk",
+          "slot": "BODY",
+          "modelId": 6039
+        },
+        {
+          "id": "182045",
+          "name": "Protector's Greaves",
+          "slot": "BOOTS",
+          "modelId": 6909
+        },
+        {
+          "id": "182069",
+          "name": "Protector's Dreadhelm",
+          "slot": "HELM",
+          "modelId": 2520
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6039],[\"BOOTS\",6909],[\"HELM\",2520]]}",
+      "status": "ready",
+      "sha256": "f8b411b60eb8a65ff62657259c837e18625330ab7dd9a69d0f1576b55b74491d"
+    },
+    {
+      "id": "3320",
+      "name": "Painbringer's Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/black-guard/3320.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 213782,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 390,
+        "y": 276,
+        "width": 282,
+        "height": 813
+      },
+      "normalizedScale": 0.7665436654366543,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "5343",
+          "name": "Vale-Walker Bindings",
+          "slot": "BELT",
+          "modelId": 6014
+        },
+        {
+          "id": "5223",
+          "name": "Vale-Walker Hauberk",
+          "slot": "BODY",
+          "modelId": 6015
+        },
+        {
+          "id": "5271",
+          "name": "Vale-Walker Greaves",
+          "slot": "BOOTS",
+          "modelId": 6975
+        },
+        {
+          "id": "5247",
+          "name": "Vale-Walker Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 6976
+        },
+        {
+          "id": "5295",
+          "name": "Vale-Walker Dreadhelm",
+          "slot": "HELM",
+          "modelId": 6018
+        },
+        {
+          "id": "5367",
+          "name": "Vale-Walker Dread Seal",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5319",
+          "name": "Vale-Walker Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 6016
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6014],[\"BODY\",6015],[\"BOOTS\",6975],[\"GLOVES\",6976],[\"HELM\",6018],[\"JEWELLERY1\",5139],[\"SHOULDER\",6016]]}",
+      "status": "ready",
+      "sha256": "a3f1faeb1ba258c3cb5be0151a3ece94cc847065b9bfdf7e391f7ef64153b72f"
+    },
+    {
+      "id": "3344",
+      "name": "Holdfast Dusk Warrior's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/black-guard/3344.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 187627,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 266,
+        "width": 260,
+        "height": 820
+      },
+      "normalizedScale": 0.7599999999999999,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "182645",
+          "name": "Holdfast Bindings",
+          "slot": "BELT",
+          "modelId": 6019
+        },
+        {
+          "id": "182573",
+          "name": "Holdfast Hauberk",
+          "slot": "BODY",
+          "modelId": 6020
+        },
+        {
+          "id": "182621",
+          "name": "Holdfast Greaves",
+          "slot": "BOOTS",
+          "modelId": 6978
+        },
+        {
+          "id": "182597",
+          "name": "Holdfast Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 6979
+        },
+        {
+          "id": "182525",
+          "name": "Holdfast Dreadhelm",
+          "slot": "HELM",
+          "modelId": 6025
+        },
+        {
+          "id": "182549",
+          "name": "Holdfast Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 6021
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6019],[\"BODY\",6020],[\"BOOTS\",6978],[\"GLOVES\",6979],[\"HELM\",6025],[\"SHOULDER\",6021]]}",
+      "status": "ready",
+      "sha256": "f6247fceae1b648ae64ec17e79f2b2a39da8d775befab438e544c9f6825ccdd8"
+    },
+    {
+      "id": "3932",
+      "name": "City-Watch Dusk Warrior's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/black-guard/3932.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 169957,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 271,
+        "width": 282,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "5441",
+          "name": "City-Watch Hauberk",
+          "slot": "BODY",
+          "modelId": 6031
+        },
+        {
+          "id": "5489",
+          "name": "City-Watch Greaves",
+          "slot": "BOOTS",
+          "modelId": 6903
+        },
+        {
+          "id": "5465",
+          "name": "City-Watch Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 6904
+        },
+        {
+          "id": "5393",
+          "name": "City-Watch Dreadhelm",
+          "slot": "HELM",
+          "modelId": 6034
+        },
+        {
+          "id": "5417",
+          "name": "City-Watch Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 6032
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6031],[\"BOOTS\",6903],[\"GLOVES\",6904],[\"HELM\",6034],[\"SHOULDER\",6032]]}",
+      "status": "ready",
+      "sha256": "bc9cc9900bbc0fb576843ec82052e1710c77a29dc9d1ca6db0047ea242ff2f32"
+    },
+    {
+      "id": "4020",
+      "name": "Decimator Dusk Warrior's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/black-guard/4020.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 179322,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 269,
+        "width": 265,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "430140",
+          "name": "Decimator Bindings",
+          "slot": "BELT",
+          "modelId": 6035
+        },
+        {
+          "id": "430032",
+          "name": "Decimator Hauberk",
+          "slot": "BODY",
+          "modelId": 6036
+        },
+        {
+          "id": "430044",
+          "name": "Decimator Greaves",
+          "slot": "BOOTS",
+          "modelId": 6906
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6035],[\"BODY\",6036],[\"BOOTS\",6906]]}",
+      "status": "ready",
+      "sha256": "aad68228a10f8e90488cae6a83b59f0b101f22235037a57530119641b987c02f"
+    },
+    {
+      "id": "4044",
+      "name": "Obliterator Dusk Warrior's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/black-guard/4044.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 176034,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 268,
+        "width": 282,
+        "height": 821
+      },
+      "normalizedScale": 0.7590742996345918,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "430092",
+          "name": "Obliterator Hauberk",
+          "slot": "BODY",
+          "modelId": 3683
+        },
+        {
+          "id": "430116",
+          "name": "Obliterator Greaves",
+          "slot": "BOOTS",
+          "modelId": 3684
+        },
+        {
+          "id": "430104",
+          "name": "Obliterator Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 3685
+        },
+        {
+          "id": "430164",
+          "name": "Obliterator Dreadhelm",
+          "slot": "HELM",
+          "modelId": 3687
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3683],[\"BOOTS\",3684],[\"GLOVES\",3685],[\"HELM\",3687]]}",
+      "status": "ready",
+      "sha256": "28e14b4ba641da5509fc456b6ff6a4cfe6a4589b36d36f6d7155ffc3a91f6c34"
+    },
+    {
+      "id": "4068",
+      "name": "Devastator Dusk Warrior's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/black-guard/4068.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 188081,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 268,
+        "width": 258,
+        "height": 818
+      },
+      "normalizedScale": 0.7618581907090464,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434452",
+          "name": "Devastator Hauberk",
+          "slot": "BODY",
+          "modelId": 3689
+        },
+        {
+          "id": "434416",
+          "name": "Devastator Greaves",
+          "slot": "BOOTS",
+          "modelId": 3690
+        },
+        {
+          "id": "434428",
+          "name": "Devastator Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 3691
+        },
+        {
+          "id": "435508",
+          "name": "Devastator Dreadhelm",
+          "slot": "HELM",
+          "modelId": 3693
+        },
+        {
+          "id": "434440",
+          "name": "Devastator Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 3692
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3689],[\"BOOTS\",3690],[\"GLOVES\",3691],[\"HELM\",3693],[\"SHOULDER\",3692]]}",
+      "status": "ready",
+      "sha256": "f199f36c3311ffec10e3a7c2a33fbfc172153501bdd74e3faa3ef2c30a764274"
+    },
+    {
+      "id": "4092",
+      "name": "Annihilator Dusk Warrior's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/black-guard/4092.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 206984,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 281,
+        "width": 280,
+        "height": 809
+      },
+      "normalizedScale": 0.7703337453646476,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437885",
+          "name": "Annihilator Bindings",
+          "slot": "BELT",
+          "modelId": 3694
+        },
+        {
+          "id": "434212",
+          "name": "Annihilator Hauberk",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434164",
+          "name": "Annihilator Greaves",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434176",
+          "name": "Annihilator Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434188",
+          "name": "Annihilator Dreadhelm",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434200",
+          "name": "Annihilator Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3694],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "25cbe36af7e52de3428de8c6610d666cecadc7667d88b3eac53edc58b1828494"
+    },
+    {
+      "id": "4119",
+      "name": "Dusk Warrior’s Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/black-guard/4119.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 189225,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 274,
+        "width": 271,
+        "height": 814
+      },
+      "normalizedScale": 0.7656019656019655,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "431032",
+          "name": "Hauberk of Carnage",
+          "slot": "BODY",
+          "modelId": 3677
+        },
+        {
+          "id": "431044",
+          "name": "Greaves of Carnage",
+          "slot": "BOOTS",
+          "modelId": 3678
+        },
+        {
+          "id": "431140",
+          "name": "Grimbraces of Carnage",
+          "slot": "GLOVES",
+          "modelId": 3679
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3677],[\"BOOTS\",3678],[\"GLOVES\",3679]]}",
+      "status": "ready",
+      "sha256": "7e6b50dc803aa1c4829226783c10b214a7fbc7e6e096a44ce6db92720b276bc3"
+    },
+    {
+      "id": "4143",
+      "name": "Dusk Warrior’s Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/black-guard/4143.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 194355,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 271,
+        "width": 295,
+        "height": 818
+      },
+      "normalizedScale": 0.7618581907090464,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "431092",
+          "name": "Hauberk of Havoc",
+          "slot": "BODY",
+          "modelId": 3683
+        },
+        {
+          "id": "431104",
+          "name": "Greaves of Havoc",
+          "slot": "BOOTS",
+          "modelId": 3684
+        },
+        {
+          "id": "431116",
+          "name": "Grimbraces of Havoc",
+          "slot": "GLOVES",
+          "modelId": 3685
+        },
+        {
+          "id": "431164",
+          "name": "Pauldrons of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 5831
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3683],[\"BOOTS\",3684],[\"GLOVES\",3685],[\"SHOULDER\",5831]]}",
+      "status": "ready",
+      "sha256": "8d281f02317178090f6086e5b9b5d641942cf859bc3850031266ec75e6797133"
+    },
+    {
+      "id": "4167",
+      "name": "Dusk Warrior's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/black-guard/4167.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 183126,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 268,
+        "width": 252,
+        "height": 818
+      },
+      "normalizedScale": 0.7618581907090464,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434548",
+          "name": "Hauberk of Mayhem",
+          "slot": "BODY",
+          "modelId": 3689
+        },
+        {
+          "id": "434512",
+          "name": "Greaves of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 3690
+        },
+        {
+          "id": "434524",
+          "name": "Grimbraces of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 3691
+        },
+        {
+          "id": "435556",
+          "name": "Dreadhelm of Mayhem",
+          "slot": "HELM",
+          "modelId": 5829
+        },
+        {
+          "id": "434536",
+          "name": "Pauldrons of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5812
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3689],[\"BOOTS\",3690],[\"GLOVES\",3691],[\"HELM\",5829],[\"SHOULDER\",5812]]}",
+      "status": "ready",
+      "sha256": "325e842c15dd407a6ade00804b2535308880dfa7ac747b929697b86d1b68ba51"
+    },
+    {
+      "id": "4190",
+      "name": "Dusk Warrior's Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/black-guard/4190.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 209680,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 389,
+        "y": 271,
+        "width": 285,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437933",
+          "name": "Bindings of Ruin",
+          "slot": "BELT",
+          "modelId": 3694
+        },
+        {
+          "id": "434908",
+          "name": "Hauberk of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434860",
+          "name": "Greaves of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434872",
+          "name": "Grimbraces of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434884",
+          "name": "Dreadhelm of Ruin",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "434896",
+          "name": "Pauldrons of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3694],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8213],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "e9327a0af0b39e8b80de2d0278342ea3850b6c1cb003e79acd0360422d758ea9"
+    },
+    {
+      "id": "4308",
+      "name": "Keeper's Dusk Warrior's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/black-guard/4308.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 173834,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 272,
+        "width": 282,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "433032",
+          "name": "Keeper's Hauberk",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433044",
+          "name": "Keeper's Greaves",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435532",
+          "name": "Keeper's Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432972",
+          "name": "Keeper's Dreadhelm",
+          "slot": "HELM",
+          "modelId": 8262
+        },
+        {
+          "id": "432996",
+          "name": "Keeper's Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",8262],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "024d99ad4cf80f6f061ad15922e845baa2d83912c24cf6be93febf72d996ca9a"
+    },
+    {
+      "id": "4356",
+      "name": "Bloodlord Dusk Warrior Kit",
+      "level": 55,
+      "image": "/armor-set-previews/black-guard/4356.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 216346,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 273,
+        "width": 289,
+        "height": 816
+      },
+      "normalizedScale": 0.7637254901960784,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "10688",
+          "name": "Bloodlord Greatcloak",
+          "slot": "BACK",
+          "modelId": 6287
+        },
+        {
+          "id": "10645",
+          "name": "Bloodlord Bindings",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "10640",
+          "name": "Bloodlord Hauberk",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "10642",
+          "name": "Bloodlord Greaves",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "10641",
+          "name": "Bloodlord Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "10643",
+          "name": "Bloodlord Dreadhelm",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "10644",
+          "name": "Bloodlord Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6287],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "4d1de8360554ae9adace80ab634756fa5e805d3a05492451a8f43f7f26db0d75"
+    },
+    {
+      "id": "4380",
+      "name": "Sentinel's Dusk Warrior Kit",
+      "level": 60,
+      "image": "/armor-set-previews/black-guard/4380.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 201561,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 392,
+        "y": 270,
+        "width": 278,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434752",
+          "name": "Sentinel Bindings",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434788",
+          "name": "Sentinel Hauberk",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434728",
+          "name": "Sentinel Greaves",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434740",
+          "name": "Sentinel Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434776",
+          "name": "Sentinel Dreadhelm",
+          "slot": "HELM",
+          "modelId": 8214
+        },
+        {
+          "id": "499920",
+          "name": "Sentinel Dark Band",
+          "slot": "JEWELLERY3",
+          "modelId": 964
+        },
+        {
+          "id": "434764",
+          "name": "Sentinel Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 8206
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",8214],[\"JEWELLERY3\",964],[\"SHOULDER\",8206]]}",
+      "status": "ready",
+      "sha256": "489318f79a003d4b76f9bc4d13f052946b42788da6a4b7f660f0200c4148f99a"
+    },
+    {
+      "id": "4404",
+      "name": "Darkpromise Dusk Warrior's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/black-guard/4404.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 224044,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 386,
+        "y": 265,
+        "width": 276,
+        "height": 825
+      },
+      "normalizedScale": 0.7553939393939393,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "421213",
+          "name": "Darkpromise Greatcloak",
+          "slot": "BACK",
+          "modelId": 11946
+        },
+        {
+          "id": "421201",
+          "name": "Darkpromise Bindings",
+          "slot": "BELT",
+          "modelId": 6003
+        },
+        {
+          "id": "421141",
+          "name": "Darkpromise Hauberk",
+          "slot": "BODY",
+          "modelId": 6004
+        },
+        {
+          "id": "421177",
+          "name": "Darkpromise Greaves",
+          "slot": "BOOTS",
+          "modelId": 6966
+        },
+        {
+          "id": "421189",
+          "name": "Darkpromise Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 6967
+        },
+        {
+          "id": "421165",
+          "name": "Darkpromise Dreadhelm",
+          "slot": "HELM",
+          "modelId": 5821
+        },
+        {
+          "id": "421153",
+          "name": "Darkpromise Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 5817
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11946],[\"BELT\",6003],[\"BODY\",6004],[\"BOOTS\",6966],[\"GLOVES\",6967],[\"HELM\",5821],[\"SHOULDER\",5817]]}",
+      "status": "ready",
+      "sha256": "cf5645408fc66860dc839958d087691b4138a475dcc4e6f2f1ecc52250abecc3"
+    },
+    {
+      "id": "4428",
+      "name": "Conqueror's Dusk Warrior Kit",
+      "level": 50,
+      "image": "/armor-set-previews/black-guard/3020.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 205591,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 383,
+        "y": 285,
+        "width": 288,
+        "height": 805
+      },
+      "normalizedScale": 0.7741614906832297,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434320",
+          "name": "Conqueror Bindings",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434356",
+          "name": "Conqueror Hauberk",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434296",
+          "name": "Conqueror Greaves",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434308",
+          "name": "Conqueror Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434344",
+          "name": "Conqueror Dreadhelm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434332",
+          "name": "Conqueror Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3020",
+      "sha256": "b2c33b8eaea4daf92667535db0e78afea66277c3bede6365faa4b044bf41f1b2",
+      "reusedFrom": {
+        "career": "BLACK_GUARD",
+        "setId": "3020",
+        "image": "/armor-set-previews/black-guard/3020.png"
+      }
+    },
+    {
+      "id": "4452",
+      "name": "Invader's Dusk Warrior Kit",
+      "level": 55,
+      "image": "/armor-set-previews/black-guard/4452.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 224717,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 270,
+        "width": 289,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "435016",
+          "name": "Invader Bindings",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "435052",
+          "name": "Invader Hauberk",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "434992",
+          "name": "Invader Greaves",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "435004",
+          "name": "Invader Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "435040",
+          "name": "Invader Dreadhelm",
+          "slot": "HELM",
+          "modelId": 8268
+        },
+        {
+          "id": "437020",
+          "name": "Invader Dread Seal",
+          "slot": "JEWELLERY4",
+          "modelId": 3973
+        },
+        {
+          "id": "435028",
+          "name": "Invader Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 8261
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8268],[\"JEWELLERY4\",3973],[\"SHOULDER\",8261]]}",
+      "status": "ready",
+      "sha256": "490ad9cb4ae6215d195e4f02315c1a2c7fafa8e512ad62a09b4b67ff8e8f3509"
+    },
+    {
+      "id": "4476",
+      "name": "Warlord's Dusk Warrior Kit",
+      "level": 70,
+      "image": "/armor-set-previews/black-guard/4476.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 220453,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 337,
+        "y": 225,
+        "width": 331,
+        "height": 861
+      },
+      "normalizedScale": 0.7238095238095237,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "14165",
+          "name": "Warlord Greatcloak",
+          "slot": "BACK",
+          "modelId": 7183
+        },
+        {
+          "id": "435196",
+          "name": "Warlord Bindings",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435220",
+          "name": "Warlord Hauberk",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435148",
+          "name": "Warlord Greaves",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435160",
+          "name": "Warlord Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435208",
+          "name": "Warlord Dreadhelm",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435172",
+          "name": "Warlord Dark Band",
+          "slot": "JEWELLERY4",
+          "modelId": 964
+        },
+        {
+          "id": "435184",
+          "name": "Warlord Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7183],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",964],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "61c238caa65f95bb763a523ee3696a9660f04d656aef213b211919307f52260c"
+    },
+    {
+      "id": "4500",
+      "name": "King's Ransom Dusk Warrior's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/black-guard/4500.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 241271,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 332,
+        "y": 259,
+        "width": 340,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "435400",
+          "name": "Sovereign Greatcloak of the Vanguard",
+          "slot": "BACK",
+          "modelId": 7183
+        },
+        {
+          "id": "435376",
+          "name": "Sovereign Bindings of the Vanguard",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435412",
+          "name": "Sovereign Hauberk of the Vanguard",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435328",
+          "name": "Sovereign Greaves of the Vanguard",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435340",
+          "name": "Sovereign Grimbraces of the Vanguard",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435388",
+          "name": "Sovereign Dreadhelm of the Vanguard",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435352",
+          "name": "Sovereign Seal of the Vanguard",
+          "slot": "JEWELLERY4",
+          "modelId": 964
+        },
+        {
+          "id": "435364",
+          "name": "Sovereign Pauldrons of the Vanguard",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7183],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",964],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "09e494f0903f156aeb082da3f4f44e437cb05c390e9d155d48e7b6a72601d79f"
+    },
+    {
+      "id": "4920",
+      "name": "Tracker's Dusk Warrior Kit",
+      "level": 20,
+      "image": "/armor-set-previews/black-guard/4920.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 196134,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 271,
+        "width": 295,
+        "height": 818
+      },
+      "normalizedScale": 0.7618581907090464,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "432044",
+          "name": "Tracker's Hauberk",
+          "slot": "BODY",
+          "modelId": 3683
+        },
+        {
+          "id": "432056",
+          "name": "Tracker's Greaves",
+          "slot": "BOOTS",
+          "modelId": 3684
+        },
+        {
+          "id": "432068",
+          "name": "Tracker's Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 3685
+        },
+        {
+          "id": "432092",
+          "name": "Tracker's Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 5832
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3683],[\"BOOTS\",3684],[\"GLOVES\",3685],[\"SHOULDER\",5832]]}",
+      "status": "ready",
+      "sha256": "3334c83605e998bf1a15330b8c0a7702d90a89e9acc3e21f0467339710d7d1f1"
+    },
+    {
+      "id": "4944",
+      "name": "Stalker's Dusk Warrior Kit",
+      "level": 30,
+      "image": "/armor-set-previews/black-guard/4944.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 185684,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 275,
+        "width": 251,
+        "height": 811
+      },
+      "normalizedScale": 0.7684340320591861,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "434644",
+          "name": "Stalker's Hauberk",
+          "slot": "BODY",
+          "modelId": 3689
+        },
+        {
+          "id": "434608",
+          "name": "Stalker's Greaves",
+          "slot": "BOOTS",
+          "modelId": 3690
+        },
+        {
+          "id": "434620",
+          "name": "Stalker's Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 3691
+        },
+        {
+          "id": "435580",
+          "name": "Stalker's Dreadhelm",
+          "slot": "HELM",
+          "modelId": 5830
+        },
+        {
+          "id": "434632",
+          "name": "Stalker's Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 5828
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3689],[\"BOOTS\",3690],[\"GLOVES\",3691],[\"HELM\",5830],[\"SHOULDER\",5828]]}",
+      "status": "ready",
+      "sha256": "158e8af7e2f8bfdb13b0747c23f1b79e7cf37a9055effece82cc2995f546af43"
+    },
+    {
+      "id": "6020",
+      "name": "Braggart's Dusk Warrior Kit",
+      "level": 10,
+      "image": "/armor-set-previews/black-guard/4020.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 179322,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 269,
+        "width": 265,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000271",
+          "name": "Bindings of the Braggart",
+          "slot": "BELT",
+          "modelId": 6035
+        },
+        {
+          "id": "13000020",
+          "name": "Hauberk of the Braggart",
+          "slot": "BODY",
+          "modelId": 6036
+        },
+        {
+          "id": "13000044",
+          "name": "Greaves of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 6906
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6035],[\"BODY\",6036],[\"BOOTS\",6906]]}",
+      "status": "ready",
+      "reusedFromSetId": "4020",
+      "sha256": "aad68228a10f8e90488cae6a83b59f0b101f22235037a57530119641b987c02f",
+      "reusedFrom": {
+        "career": "BLACK_GUARD",
+        "setId": "4020",
+        "image": "/armor-set-previews/black-guard/4020.png"
+      }
+    },
+    {
+      "id": "6044",
+      "name": "Challenger's Dusk Warrior Kit",
+      "level": 20,
+      "image": "/armor-set-previews/black-guard/6044.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 194673,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 382,
+        "y": 272,
+        "width": 295,
+        "height": 818
+      },
+      "normalizedScale": 0.7618581907090464,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000068",
+          "name": "Hauberk of the Challenger",
+          "slot": "BODY",
+          "modelId": 3683
+        },
+        {
+          "id": "13000116",
+          "name": "Greaves of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 3684
+        },
+        {
+          "id": "13000092",
+          "name": "Grimbraces of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 3685
+        },
+        {
+          "id": "13000295",
+          "name": "Pauldrons of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 3686
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3683],[\"BOOTS\",3684],[\"GLOVES\",3685],[\"SHOULDER\",3686]]}",
+      "status": "ready",
+      "sha256": "78d1bec1efb1f5971f035d013ce3fa1f7fd69d98f6f9a423211822bb3f20ef87"
+    },
+    {
+      "id": "6068",
+      "name": "Duelist's Dusk Warrior Kit",
+      "level": 30,
+      "image": "/armor-set-previews/black-guard/4068.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 188081,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 384,
+        "y": 268,
+        "width": 258,
+        "height": 818
+      },
+      "normalizedScale": 0.7618581907090464,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "13000140",
+          "name": "Hauberk of the Duelist",
+          "slot": "BODY",
+          "modelId": 3689
+        },
+        {
+          "id": "13000188",
+          "name": "Greaves of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 3690
+        },
+        {
+          "id": "13000164",
+          "name": "Grimbraces of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 3691
+        },
+        {
+          "id": "13000212",
+          "name": "Dreadhelm of the Duelist",
+          "slot": "HELM",
+          "modelId": 3693
+        },
+        {
+          "id": "13000236",
+          "name": "Pauldrons of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 3692
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3689],[\"BOOTS\",3690],[\"GLOVES\",3691],[\"HELM\",3693],[\"SHOULDER\",3692]]}",
+      "status": "ready",
+      "reusedFromSetId": "4068",
+      "sha256": "f199f36c3311ffec10e3a7c2a33fbfc172153501bdd74e3faa3ef2c30a764274",
+      "reusedFrom": {
+        "career": "BLACK_GUARD",
+        "setId": "4068",
+        "image": "/armor-set-previews/black-guard/4068.png"
+      }
+    },
+    {
+      "id": "6078",
+      "name": "Mercenary Dusk Warrior's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/black-guard/4092.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 206984,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 391,
+        "y": 281,
+        "width": 280,
+        "height": 809
+      },
+      "normalizedScale": 0.7703337453646476,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "437909",
+          "name": "Bindings of the Mercenary",
+          "slot": "BELT",
+          "modelId": 3694
+        },
+        {
+          "id": "129837950",
+          "name": "Hauberk of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837952",
+          "name": "Greaves of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837951",
+          "name": "Grimbraces of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837949",
+          "name": "Dreadhelm of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837953",
+          "name": "Pauldrons of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3694],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4092",
+      "sha256": "25cbe36af7e52de3428de8c6610d666cecadc7667d88b3eac53edc58b1828494",
+      "reusedFrom": {
+        "career": "BLACK_GUARD",
+        "setId": "4092",
+        "image": "/armor-set-previews/black-guard/4092.png"
+      }
+    },
+    {
+      "id": "7057",
+      "name": "Onslaught Dusk Warrior Kit",
+      "level": 60,
+      "image": "/armor-set-previews/black-guard/7057.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 220281,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 387,
+        "y": 269,
+        "width": 288,
+        "height": 820
+      },
+      "normalizedScale": 0.7599999999999999,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "2017164",
+          "name": "Onslaught Greatcloak",
+          "slot": "BACK",
+          "modelId": 10994
+        },
+        {
+          "id": "2017140",
+          "name": "Onslaught Bindings",
+          "slot": "BELT",
+          "modelId": 6014
+        },
+        {
+          "id": "2017102",
+          "name": "Onslaught Hauberk",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017104",
+          "name": "Onslaught Greaves",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017103",
+          "name": "Onslaught Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017100",
+          "name": "Onslaught Dreadhelm",
+          "slot": "HELM",
+          "modelId": 5822
+        },
+        {
+          "id": "2017101",
+          "name": "Onslaught Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 5818
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10994],[\"BELT\",6014],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",5822],[\"SHOULDER\",5818]]}",
+      "status": "ready",
+      "sha256": "0e9f383098c969eac44de7ea612d089ae2cd48c8eeb02cf98025f4147db2ef81"
+    },
+    {
+      "id": "7120",
+      "name": "Vanquisher Dusk Warrior Kit",
+      "level": 60,
+      "image": "/armor-set-previews/black-guard/7120.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 203879,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 242,
+        "width": 273,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "3357",
+          "name": "Vanquisher Greatcloak",
+          "slot": "BACK",
+          "modelId": 10994
+        },
+        {
+          "id": "3332",
+          "name": "Vanquisher Bindings",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "3212",
+          "name": "Vanquisher Hauberk",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "3260",
+          "name": "Vanquisher Greaves",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "3236",
+          "name": "Vanquisher Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "3284",
+          "name": "Vanquisher Dreadhelm",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "3308",
+          "name": "Vanquisher Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 8207
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10994],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8215],[\"SHOULDER\",8207]]}",
+      "status": "ready",
+      "sha256": "b41712d2f57a60613b83a608b32ffd7f246a59171ff5ad27ddc4af2da465ad3c"
+    },
+    {
+      "id": "7144",
+      "name": "Oppressor Dusk Warrior Kit",
+      "level": 60,
+      "image": "/armor-set-previews/black-guard/7120.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 203879,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 388,
+        "y": 242,
+        "width": 273,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "3381",
+          "name": "Oppressor Greatcloak",
+          "slot": "BACK",
+          "modelId": 10994
+        },
+        {
+          "id": "3188",
+          "name": "Oppressor Bindings",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "3068",
+          "name": "Oppressor Hauberk",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "3116",
+          "name": "Oppressor Greaves",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "3092",
+          "name": "Oppressor Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "3140",
+          "name": "Oppressor Dreadhelm",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "3336",
+          "name": "Oppressor Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 8207
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10994],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8215],[\"SHOULDER\",8207]]}",
+      "status": "ready",
+      "reusedFromSetId": "7120",
+      "sha256": "b41712d2f57a60613b83a608b32ffd7f246a59171ff5ad27ddc4af2da465ad3c",
+      "reusedFrom": {
+        "career": "BLACK_GUARD",
+        "setId": "7120",
+        "image": "/armor-set-previews/black-guard/7120.png"
+      }
+    },
+    {
+      "id": "7170",
+      "name": "Triumphant Dusk Warrior Kit",
+      "level": 65,
+      "image": "/armor-set-previews/black-guard/7170.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 224653,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 271,
+        "width": 289,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "4745",
+          "name": "Triumphant Greatcloak",
+          "slot": "BACK",
+          "modelId": 6287
+        },
+        {
+          "id": "4746",
+          "name": "Triumphant Bindings",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "4740",
+          "name": "Triumphant Hauberk",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "4742",
+          "name": "Triumphant Greaves",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "4741",
+          "name": "Triumphant Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "4743",
+          "name": "Triumphant Dreadhelm",
+          "slot": "HELM",
+          "modelId": 8268
+        },
+        {
+          "id": "5131",
+          "name": "Triumphant Dread Seal",
+          "slot": "JEWELLERY3",
+          "modelId": 966
+        },
+        {
+          "id": "4744",
+          "name": "Triumphant Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 8261
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6287],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8268],[\"JEWELLERY3\",966],[\"SHOULDER\",8261]]}",
+      "status": "ready",
+      "sha256": "9bd1c7b57831f50eb4a3b4075f0abafe85f144954cde723a4306da1456bf5612"
+    },
+    {
+      "id": "7194",
+      "name": "Victorious Dusk Warrior Kit",
+      "level": 65,
+      "image": "/armor-set-previews/black-guard/7170.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 224653,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 374,
+        "y": 271,
+        "width": 289,
+        "height": 819
+      },
+      "normalizedScale": 0.7609279609279609,
+      "career": "BLACK_GUARD",
+      "race": "DARK_ELF",
+      "characterId": "206080",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/def.glb",
+      "items": [
+        {
+          "id": "4913",
+          "name": "Victorious Greatcloak",
+          "slot": "BACK",
+          "modelId": 6287
+        },
+        {
+          "id": "4914",
+          "name": "Victorious Bindings",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "4908",
+          "name": "Victorious Hauberk",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "4910",
+          "name": "Victorious Greaves",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "4909",
+          "name": "Victorious Grimbraces",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "4911",
+          "name": "Victorious Dreadhelm",
+          "slot": "HELM",
+          "modelId": 8268
+        },
+        {
+          "id": "5155",
+          "name": "Victorious Dread Seal",
+          "slot": "JEWELLERY3",
+          "modelId": 966
+        },
+        {
+          "id": "4912",
+          "name": "Victorious Pauldrons",
+          "slot": "SHOULDER",
+          "modelId": 8261
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BLACK_GUARD\",\"race\":\"DARK_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6287],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8268],[\"JEWELLERY3\",966],[\"SHOULDER\",8261]]}",
+      "status": "ready",
+      "reusedFromSetId": "7170",
+      "sha256": "9bd1c7b57831f50eb4a3b4075f0abafe85f144954cde723a4306da1456bf5612",
+      "reusedFrom": {
+        "career": "BLACK_GUARD",
+        "setId": "7170",
+        "image": "/armor-set-previews/black-guard/7170.png"
+      }
+    }
+  ]
+}

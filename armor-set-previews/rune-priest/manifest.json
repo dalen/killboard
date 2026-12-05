@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:04.955Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "RUNE_PRIEST",
+  "character": {
+    "id": "1460993",
+    "gender": "MALE",
+    "career": "RUNE_PRIEST",
+    "race": "DWARF"
+  },
+  "discoveredSetIds": [
+    "3002",
+    "3102",
+    "3188",
+    "3232",
+    "3256",
+    "3302",
+    "3326",
+    "3914",
+    "4002",
+    "4026",
+    "4050",
+    "4074",
+    "4101",
+    "4125",
+    "4149",
+    "4173",
+    "4314",
+    "4338",
+    "4362",
+    "4386",
+    "4410",
+    "4434",
+    "4458",
+    "4482",
+    "4902",
+    "4926",
+    "6002",
+    "6026",
+    "6050",
+    "6093",
+    "7039",
+    "7103",
+    "7126",
+    "7152",
+    "7176"
+  ],
+  "sets": [
+    {
+      "id": "3002",
+      "name": "Dominator's Runerobes",
+      "level": 50,
+      "image": "/armor-set-previews/rune-priest/3002.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 390992,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 303,
+        "width": 726,
+        "height": 760
+      },
+      "normalizedScale": 0.7404958677685951,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "1726",
+          "name": "Dominator Runesash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1762",
+          "name": "Dominator Vestments",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1702",
+          "name": "Dominator Clogs",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1714",
+          "name": "Dominator Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1750",
+          "name": "Dominator Skullcap",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1738",
+          "name": "Dominator Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "dead696671a74dc5da0825e86371f7d7d07d8f814812b023d09df6c3aa38ca6a"
+    },
+    {
+      "id": "3102",
+      "name": "Runerobes of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/rune-priest/3102.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 383009,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 215,
+        "y": 256,
+        "width": 739,
+        "height": 831
+      },
+      "normalizedScale": 0.7274695534506089,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "1977",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1903",
+          "name": "Beastlord Vestments",
+          "slot": "BODY",
+          "modelId": 8668
+        },
+        {
+          "id": "1927",
+          "name": "Beastlord Skullcap",
+          "slot": "HELM",
+          "modelId": 2161
+        },
+        {
+          "id": "2023",
+          "name": "Beastlord Runed Beads",
+          "slot": "JEWELLERY1",
+          "modelId": 953
+        },
+        {
+          "id": "2047",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 6706
+        },
+        {
+          "id": "1951",
+          "name": "Beastlord Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 8673
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8668],[\"HELM\",2161],[\"JEWELLERY1\",953],[\"POCKET2\",6706],[\"SHOULDER\",8673]]}",
+      "status": "ready",
+      "sha256": "19b238db35a3951a2aa8f7d95bfbc7087d4543abe628e0e30ed815fe26838df3"
+    },
+    {
+      "id": "3188",
+      "name": "Hunter's Runerobes",
+      "level": 10,
+      "image": "/armor-set-previews/rune-priest/3188.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 328464,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 310,
+        "width": 727,
+        "height": 740
+      },
+      "normalizedScale": 0.7394773039889959,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "2642",
+          "name": "Hunter's Vestments",
+          "slot": "BODY",
+          "modelId": 6074
+        },
+        {
+          "id": "2666",
+          "name": "Hunter's Clogs",
+          "slot": "BOOTS",
+          "modelId": 6894
+        },
+        {
+          "id": "7503",
+          "name": "Hunter's Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 6895
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6074],[\"BOOTS\",6894],[\"GLOVES\",6895]]}",
+      "status": "ready",
+      "sha256": "6086b620eb8c9fc9c95e08da41e9a3d09d51c61029b786c538aa5ca605187ee8"
+    },
+    {
+      "id": "3232",
+      "name": "Redeye Runerobes",
+      "level": 50,
+      "image": "/armor-set-previews/rune-priest/3232.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 379909,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 217,
+        "y": 293,
+        "width": 734,
+        "height": 766
+      },
+      "normalizedScale": 0.732425068119891,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "2017217",
+          "name": "Redeye Veil",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017655",
+          "name": "Redeye Runesash",
+          "slot": "BELT",
+          "modelId": 2144
+        },
+        {
+          "id": "2017212",
+          "name": "Redeye Vestments",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "2017215",
+          "name": "Redeye Clogs",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "2017214",
+          "name": "Redeye Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "2017216",
+          "name": "Redeye Skullcap",
+          "slot": "HELM",
+          "modelId": 1692
+        },
+        {
+          "id": "2017213",
+          "name": "Redeye Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 3340
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",2144],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",1692],[\"SHOULDER\",3340]]}",
+      "status": "ready",
+      "sha256": "f12da0cc7cb6214a33c163d598f8e52d75437e952dd26cb9d0b2d29bde037adc"
+    },
+    {
+      "id": "3256",
+      "name": "Protector's Runerobes",
+      "level": 10,
+      "image": "/armor-set-previews/rune-priest/3256.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 326818,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 302,
+        "width": 727,
+        "height": 761
+      },
+      "normalizedScale": 0.7394773039889959,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "182003",
+          "name": "Protector's Vestments",
+          "slot": "BODY",
+          "modelId": 6074
+        },
+        {
+          "id": "182027",
+          "name": "Protector's Clogs",
+          "slot": "BOOTS",
+          "modelId": 6894
+        },
+        {
+          "id": "182051",
+          "name": "Protector's Skullcap",
+          "slot": "HELM",
+          "modelId": 2534
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6074],[\"BOOTS\",6894],[\"HELM\",2534]]}",
+      "status": "ready",
+      "sha256": "2244385b7df158fc4fa60d37414830b418d225cf8e9be5512b77b0b1964cc3d9"
+    },
+    {
+      "id": "3302",
+      "name": "Runerobes of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/rune-priest/3302.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 374867,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 219,
+        "y": 311,
+        "width": 728,
+        "height": 753
+      },
+      "normalizedScale": 0.7384615384615385,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "5325",
+          "name": "Vale-Walker Runesash",
+          "slot": "BELT",
+          "modelId": 6041
+        },
+        {
+          "id": "5205",
+          "name": "Vale-Walker Vestments",
+          "slot": "BODY",
+          "modelId": 6042
+        },
+        {
+          "id": "5253",
+          "name": "Vale-Walker Clogs",
+          "slot": "BOOTS",
+          "modelId": 6984
+        },
+        {
+          "id": "5229",
+          "name": "Vale-Walker Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 6985
+        },
+        {
+          "id": "5277",
+          "name": "Vale-Walker Skullcap",
+          "slot": "HELM",
+          "modelId": 6047
+        },
+        {
+          "id": "5349",
+          "name": "Vale-Walker Runestone",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5301",
+          "name": "Vale-Walker Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 6043
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6041],[\"BODY\",6042],[\"BOOTS\",6984],[\"GLOVES\",6985],[\"HELM\",6047],[\"JEWELLERY1\",5139],[\"SHOULDER\",6043]]}",
+      "status": "ready",
+      "sha256": "ae5e199574fe2fbbcb7cd3ef169cdeec5ea75fa8fc42f7b0d4d39d6d976f073f"
+    },
+    {
+      "id": "3326",
+      "name": "Holdfast Runerobes",
+      "level": 30,
+      "image": "/armor-set-previews/rune-priest/3326.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 366755,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 219,
+        "y": 311,
+        "width": 728,
+        "height": 753
+      },
+      "normalizedScale": 0.7384615384615385,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "182627",
+          "name": "Holdfast Runesash",
+          "slot": "BELT",
+          "modelId": 6057
+        },
+        {
+          "id": "182555",
+          "name": "Holdfast Vestments",
+          "slot": "BODY",
+          "modelId": 6058
+        },
+        {
+          "id": "182603",
+          "name": "Holdfast Clogs",
+          "slot": "BOOTS",
+          "modelId": 6996
+        },
+        {
+          "id": "182579",
+          "name": "Holdfast Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 6997
+        },
+        {
+          "id": "182507",
+          "name": "Holdfast Skullcap",
+          "slot": "HELM",
+          "modelId": 6063
+        },
+        {
+          "id": "182531",
+          "name": "Holdfast Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 6059
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6057],[\"BODY\",6058],[\"BOOTS\",6996],[\"GLOVES\",6997],[\"HELM\",6063],[\"SHOULDER\",6059]]}",
+      "status": "ready",
+      "sha256": "7c0d969b25f412a8fdfc39c27b3f1057cc09426e3e8be46072f3d6d34256307b"
+    },
+    {
+      "id": "3914",
+      "name": "City-Watch Runerobes",
+      "level": 20,
+      "image": "/armor-set-previews/rune-priest/3914.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 383291,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 219,
+        "y": 311,
+        "width": 728,
+        "height": 751
+      },
+      "normalizedScale": 0.7384615384615385,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "5423",
+          "name": "City-Watch Vestments",
+          "slot": "BODY",
+          "modelId": 6066
+        },
+        {
+          "id": "5471",
+          "name": "City-Watch Clogs",
+          "slot": "BOOTS",
+          "modelId": 6888
+        },
+        {
+          "id": "5447",
+          "name": "City-Watch Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 6889
+        },
+        {
+          "id": "5375",
+          "name": "City-Watch Skullcap",
+          "slot": "HELM",
+          "modelId": 6071
+        },
+        {
+          "id": "5399",
+          "name": "City-Watch Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 6067
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6066],[\"BOOTS\",6888],[\"GLOVES\",6889],[\"HELM\",6071],[\"SHOULDER\",6067]]}",
+      "status": "ready",
+      "sha256": "e24bc4f28f8b3460488ccdb0c9072835f2631300720b5133ed9ecd1dac242cd1"
+    },
+    {
+      "id": "4002",
+      "name": "Decimator Runerobes",
+      "level": 10,
+      "image": "/armor-set-previews/rune-priest/4002.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 297366,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 311,
+        "width": 726,
+        "height": 739
+      },
+      "normalizedScale": 0.7404958677685951,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "430122",
+          "name": "Decimator Runesash",
+          "slot": "BELT",
+          "modelId": 2126
+        },
+        {
+          "id": "430002",
+          "name": "Decimator Vestments",
+          "slot": "BODY",
+          "modelId": 2127
+        },
+        {
+          "id": "430014",
+          "name": "Decimator Clogs",
+          "slot": "BOOTS",
+          "modelId": 2128
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2126],[\"BODY\",2127],[\"BOOTS\",2128]]}",
+      "status": "ready",
+      "sha256": "0a2af926656a7aa920d2f0d91a2fa65d9da43e92e15a87df7014753413b86899"
+    },
+    {
+      "id": "4026",
+      "name": "Obliterator Runerobes",
+      "level": 20,
+      "image": "/armor-set-previews/rune-priest/4026.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 350680,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 305,
+        "width": 727,
+        "height": 750
+      },
+      "normalizedScale": 0.7394773039889959,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "430050",
+          "name": "Obliterator Vestments",
+          "slot": "BODY",
+          "modelId": 2133
+        },
+        {
+          "id": "430074",
+          "name": "Obliterator Clogs",
+          "slot": "BOOTS",
+          "modelId": 2134
+        },
+        {
+          "id": "430062",
+          "name": "Obliterator Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 2135
+        },
+        {
+          "id": "430146",
+          "name": "Obliterator Skullcap",
+          "slot": "HELM",
+          "modelId": 2137
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2133],[\"BOOTS\",2134],[\"GLOVES\",2135],[\"HELM\",2137]]}",
+      "status": "ready",
+      "sha256": "4aed5b74b48271ae77a535803734f643efe0a924b4c062b7f992ba44f6da4f93"
+    },
+    {
+      "id": "4050",
+      "name": "Devastator Runerobes",
+      "level": 30,
+      "image": "/armor-set-previews/rune-priest/4050.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 355162,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 299,
+        "width": 727,
+        "height": 761
+      },
+      "normalizedScale": 0.7394773039889959,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434398",
+          "name": "Devastator Vestments",
+          "slot": "BODY",
+          "modelId": 2139
+        },
+        {
+          "id": "434362",
+          "name": "Devastator Clogs",
+          "slot": "BOOTS",
+          "modelId": 2140
+        },
+        {
+          "id": "434374",
+          "name": "Devastator Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 2141
+        },
+        {
+          "id": "435490",
+          "name": "Devastator Skullcap",
+          "slot": "HELM",
+          "modelId": 2143
+        },
+        {
+          "id": "434386",
+          "name": "Devastator Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 2142
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2139],[\"BOOTS\",2140],[\"GLOVES\",2141],[\"HELM\",2143],[\"SHOULDER\",2142]]}",
+      "status": "ready",
+      "sha256": "0cf1d85b3efca3c616c6f32996fc22b91e0027d0261dc46f6992d1e317cb302a"
+    },
+    {
+      "id": "4074",
+      "name": "Annihilator Runerobes",
+      "level": 40,
+      "image": "/armor-set-previews/rune-priest/4074.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 406592,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 299,
+        "width": 727,
+        "height": 761
+      },
+      "normalizedScale": 0.7394773039889959,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "437867",
+          "name": "Annihilator Runesash",
+          "slot": "BELT",
+          "modelId": 6052
+        },
+        {
+          "id": "434146",
+          "name": "Annihilator Vestments",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "434098",
+          "name": "Annihilator Clogs",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "434110",
+          "name": "Annihilator Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "434122",
+          "name": "Annihilator Skullcap",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434134",
+          "name": "Annihilator Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6052],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "5284566b8fbccf69781bb4485bba26f1bb82a1450f15d32814d1a9dbf3bbfefb"
+    },
+    {
+      "id": "4101",
+      "name": "Runerobes of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/rune-priest/4101.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 298120,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 311,
+        "width": 726,
+        "height": 739
+      },
+      "normalizedScale": 0.7404958677685951,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "431002",
+          "name": "Vestments of Carnage",
+          "slot": "BODY",
+          "modelId": 6077
+        },
+        {
+          "id": "431014",
+          "name": "Clogs of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6897
+        },
+        {
+          "id": "431122",
+          "name": "Runecuffs of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6898
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6077],[\"BOOTS\",6897],[\"GLOVES\",6898]]}",
+      "status": "ready",
+      "sha256": "9133ee84ebc9767de49777a1657e7c9b866f71ff94452a6f1c55d7b2ad000d00"
+    },
+    {
+      "id": "4125",
+      "name": "Runerobes of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/rune-priest/4125.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 357116,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 311,
+        "width": 726,
+        "height": 735
+      },
+      "normalizedScale": 0.7404958677685951,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "431050",
+          "name": "Vestments of Havoc",
+          "slot": "BODY",
+          "modelId": 2133
+        },
+        {
+          "id": "431062",
+          "name": "Clogs of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2134
+        },
+        {
+          "id": "431074",
+          "name": "Runecuffs of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2135
+        },
+        {
+          "id": "431146",
+          "name": "Runemantle of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 5018
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2133],[\"BOOTS\",2134],[\"GLOVES\",2135],[\"SHOULDER\",5018]]}",
+      "status": "ready",
+      "sha256": "c9032983004a55cc6eedb328ecd85690773105c0d91008b327d59532e1b83591"
+    },
+    {
+      "id": "4149",
+      "name": "Runerobes of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/rune-priest/4149.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 347395,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 219,
+        "y": 304,
+        "width": 729,
+        "height": 749
+      },
+      "normalizedScale": 0.7374485596707819,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434494",
+          "name": "Vestments of Mayhem",
+          "slot": "BODY",
+          "modelId": 2139
+        },
+        {
+          "id": "434458",
+          "name": "Clogs of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2140
+        },
+        {
+          "id": "434470",
+          "name": "Runecuffs of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2141
+        },
+        {
+          "id": "435538",
+          "name": "Skullcap of Mayhem",
+          "slot": "HELM",
+          "modelId": 2960
+        },
+        {
+          "id": "434482",
+          "name": "Runemantle of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 3341
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2139],[\"BOOTS\",2140],[\"GLOVES\",2141],[\"HELM\",2960],[\"SHOULDER\",3341]]}",
+      "status": "ready",
+      "sha256": "faeab8456b17da3b5b8b87e4d394adb676b28b45f72d71116e05c4b0b2ac0b61"
+    },
+    {
+      "id": "4173",
+      "name": "Runerobes of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/rune-priest/4173.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 381543,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 301,
+        "width": 727,
+        "height": 760
+      },
+      "normalizedScale": 0.7394773039889959,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "437915",
+          "name": "Runesash of Ruin",
+          "slot": "BELT",
+          "modelId": 6052
+        },
+        {
+          "id": "434842",
+          "name": "Vestments of Ruin",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "434794",
+          "name": "Clogs of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "434806",
+          "name": "Runecuffs of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "434818",
+          "name": "Skullcap of Ruin",
+          "slot": "HELM",
+          "modelId": 8267
+        },
+        {
+          "id": "434830",
+          "name": "Runemantle of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6052],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8267],[\"SHOULDER\",8256]]}",
+      "status": "ready",
+      "sha256": "2c61ea488baef18a186f66362afef33436066bb3ada2219561db48193d5219ba"
+    },
+    {
+      "id": "4314",
+      "name": "Keeper's Runerobes",
+      "level": 20,
+      "image": "/armor-set-previews/rune-priest/4314.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 336653,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 300,
+        "width": 726,
+        "height": 759
+      },
+      "normalizedScale": 0.7404958677685951,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "433002",
+          "name": "Keeper's Vestments",
+          "slot": "BODY",
+          "modelId": 8243
+        },
+        {
+          "id": "433014",
+          "name": "Keeper's Clogs",
+          "slot": "BOOTS",
+          "modelId": 8244
+        },
+        {
+          "id": "435514",
+          "name": "Keeper's Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 8245
+        },
+        {
+          "id": "432954",
+          "name": "Keeper's Skullcap",
+          "slot": "HELM",
+          "modelId": 8265
+        },
+        {
+          "id": "432978",
+          "name": "Keeper's Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 8246
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",8243],[\"BOOTS\",8244],[\"GLOVES\",8245],[\"HELM\",8265],[\"SHOULDER\",8246]]}",
+      "status": "ready",
+      "sha256": "a4348c9e4bae807820cb57aa6a16728e6c8e58ad2522511d4cb8e075b883dbba"
+    },
+    {
+      "id": "4338",
+      "name": "Bloodlord Runerobes",
+      "level": 55,
+      "image": "/armor-set-previews/rune-priest/4338.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 409776,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 267,
+        "y": 319,
+        "width": 606,
+        "height": 782
+      },
+      "normalizedScale": 0.79693094629156,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "10670",
+          "name": "Bloodlord Veil",
+          "slot": "BACK",
+          "modelId": 6284
+        },
+        {
+          "id": "10519",
+          "name": "Bloodlord Runesash",
+          "slot": "BELT",
+          "modelId": 8232
+        },
+        {
+          "id": "10514",
+          "name": "Bloodlord Vestments",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "10516",
+          "name": "Bloodlord Clogs",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "10515",
+          "name": "Bloodlord Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "10517",
+          "name": "Bloodlord Skullcap",
+          "slot": "HELM",
+          "modelId": 2125
+        },
+        {
+          "id": "10518",
+          "name": "Bloodlord Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 2180
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6284],[\"BELT\",8232],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",2125],[\"SHOULDER\",2180]]}",
+      "status": "ready",
+      "sha256": "5fd5b7d263f719afb4791b4a1e8326d0b356bfb0a1b88876cc951d73cea7fa42"
+    },
+    {
+      "id": "4362",
+      "name": "Sentinel's Runerobes",
+      "level": 60,
+      "image": "/armor-set-previews/rune-priest/4362.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 417230,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 219,
+        "y": 298,
+        "width": 729,
+        "height": 759
+      },
+      "normalizedScale": 0.7374485596707819,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434674",
+          "name": "Sentinel Runesash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434710",
+          "name": "Sentinel Vestments",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434650",
+          "name": "Sentinel Clogs",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434662",
+          "name": "Sentinel Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434698",
+          "name": "Sentinel Skullcap",
+          "slot": "HELM",
+          "modelId": 1690
+        },
+        {
+          "id": "499902",
+          "name": "Sentinel Runed Beads",
+          "slot": "JEWELLERY3",
+          "modelId": 953
+        },
+        {
+          "id": "434686",
+          "name": "Sentinel Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 2162
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",1690],[\"JEWELLERY3\",953],[\"SHOULDER\",2162]]}",
+      "status": "ready",
+      "sha256": "c2d0e52cea2e97684fd09bdee864676d1a791456eb0d639855fc710dffbcd5ce"
+    },
+    {
+      "id": "4386",
+      "name": "Darkpromise Runerobes",
+      "level": 65,
+      "image": "/armor-set-previews/rune-priest/4386.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 368806,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 296,
+        "y": 307,
+        "width": 534,
+        "height": 791
+      },
+      "normalizedScale": 0.7878634639696586,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "421075",
+          "name": "Darkpromise Veil",
+          "slot": "BACK",
+          "modelId": 11929
+        },
+        {
+          "id": "421063",
+          "name": "Darkpromise Runesash",
+          "slot": "BELT",
+          "modelId": 2150
+        },
+        {
+          "id": "421003",
+          "name": "Darkpromise Vestments",
+          "slot": "BODY",
+          "modelId": 2151
+        },
+        {
+          "id": "421039",
+          "name": "Darkpromise Clogs",
+          "slot": "BOOTS",
+          "modelId": 2152
+        },
+        {
+          "id": "421051",
+          "name": "Darkpromise Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 2153
+        },
+        {
+          "id": "421027",
+          "name": "Darkpromise Skullcap",
+          "slot": "HELM",
+          "modelId": 15308
+        },
+        {
+          "id": "421015",
+          "name": "Darkpromise Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 2174
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11929],[\"BELT\",2150],[\"BODY\",2151],[\"BOOTS\",2152],[\"GLOVES\",2153],[\"HELM\",15308],[\"SHOULDER\",2174]]}",
+      "status": "ready",
+      "sha256": "66b52bd792a6be619fe16045cf6eeb26b92ecdea56b6b19ea7800e66db99a676"
+    },
+    {
+      "id": "4410",
+      "name": "Conqueror's Runerobes",
+      "level": 50,
+      "image": "/armor-set-previews/rune-priest/3002.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 390992,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 303,
+        "width": 726,
+        "height": 760
+      },
+      "normalizedScale": 0.7404958677685951,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434242",
+          "name": "Conqueror Runesash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434278",
+          "name": "Conqueror Vestments",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434218",
+          "name": "Conqueror Clogs",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434230",
+          "name": "Conqueror Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434266",
+          "name": "Conqueror Skullcap",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434254",
+          "name": "Conqueror Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3002",
+      "sha256": "dead696671a74dc5da0825e86371f7d7d07d8f814812b023d09df6c3aa38ca6a",
+      "reusedFrom": {
+        "career": "RUNE_PRIEST",
+        "setId": "3002",
+        "image": "/armor-set-previews/rune-priest/3002.png"
+      }
+    },
+    {
+      "id": "4434",
+      "name": "Invader's Runerobes",
+      "level": 55,
+      "image": "/armor-set-previews/rune-priest/4434.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 421157,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 219,
+        "y": 266,
+        "width": 729,
+        "height": 819
+      },
+      "normalizedScale": 0.7374485596707819,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434938",
+          "name": "Invader Runesash",
+          "slot": "BELT",
+          "modelId": 2150
+        },
+        {
+          "id": "434974",
+          "name": "Invader Vestments",
+          "slot": "BODY",
+          "modelId": 2151
+        },
+        {
+          "id": "434914",
+          "name": "Invader Clogs",
+          "slot": "BOOTS",
+          "modelId": 2152
+        },
+        {
+          "id": "434926",
+          "name": "Invader Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 2153
+        },
+        {
+          "id": "434962",
+          "name": "Invader Skullcap",
+          "slot": "HELM",
+          "modelId": 2161
+        },
+        {
+          "id": "437002",
+          "name": "Invader Runestone",
+          "slot": "JEWELLERY4",
+          "modelId": 405
+        },
+        {
+          "id": "434950",
+          "name": "Invader Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 2154
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2150],[\"BODY\",2151],[\"BOOTS\",2152],[\"GLOVES\",2153],[\"HELM\",2161],[\"JEWELLERY4\",405],[\"SHOULDER\",2154]]}",
+      "status": "ready",
+      "sha256": "3880c7805b2d2eb17a86f7df6be079557498ae3a3369f8d6ab200c6e820b821a"
+    },
+    {
+      "id": "4458",
+      "name": "Warlord Runerobes",
+      "level": 70,
+      "image": "/armor-set-previews/rune-priest/4458.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 367786,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 292,
+        "y": 297,
+        "width": 543,
+        "height": 800
+      },
+      "normalizedScale": 0.7789999999999999,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "14021",
+          "name": "Warlord Veil",
+          "slot": "BACK",
+          "modelId": 1955
+        },
+        {
+          "id": "435106",
+          "name": "Warlord Runesash",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435130",
+          "name": "Warlord Vestments",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435058",
+          "name": "Warlord Clogs",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435070",
+          "name": "Warlord Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435118",
+          "name": "Warlord Skullcap",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435082",
+          "name": "Warlord Runed Beads",
+          "slot": "JEWELLERY4",
+          "modelId": 953
+        },
+        {
+          "id": "435094",
+          "name": "Warlord Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",1955],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",953],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "0eae860997a93273dc98b63491f5521c56fc84afff0cdcf6d270c311efa05e12"
+    },
+    {
+      "id": "4482",
+      "name": "King's Ransom Runerobes",
+      "level": 65,
+      "image": "/armor-set-previews/rune-priest/4482.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 365100,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 292,
+        "y": 298,
+        "width": 544,
+        "height": 800
+      },
+      "normalizedScale": 0.7789999999999999,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "435298",
+          "name": "Sovereign Veil of the Anvilmaster",
+          "slot": "BACK",
+          "modelId": 1955
+        },
+        {
+          "id": "435274",
+          "name": "Sovereign Runesash of the Anvilmaster",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435310",
+          "name": "Sovereign Vestments of the Anvilmaster",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435226",
+          "name": "Sovereign Clogs of the Anvilmaster",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435238",
+          "name": "Sovereign Runecuffs of the Anvilmaster",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435286",
+          "name": "Sovereign Skullcap of the Anvilmaster",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435250",
+          "name": "Sovereign Runestone of the Anvilmaster",
+          "slot": "JEWELLERY4",
+          "modelId": 405
+        },
+        {
+          "id": "435262",
+          "name": "Sovereign Runemantle of the Anvilmaster",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",1955],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",405],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "4002e2c01ebb3fb51a40c1d540b7f5f1f0655bcad433cbdcefc3ef1807a0a45c"
+    },
+    {
+      "id": "4902",
+      "name": "Tracker's Runerobes",
+      "level": 20,
+      "image": "/armor-set-previews/rune-priest/4902.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 342693,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 311,
+        "width": 726,
+        "height": 734
+      },
+      "normalizedScale": 0.7404958677685951,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "432002",
+          "name": "Tracker's Vestments",
+          "slot": "BODY",
+          "modelId": 2133
+        },
+        {
+          "id": "432014",
+          "name": "Tracker's Clogs",
+          "slot": "BOOTS",
+          "modelId": 2134
+        },
+        {
+          "id": "432026",
+          "name": "Tracker's Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 2135
+        },
+        {
+          "id": "432074",
+          "name": "Tracker's Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 3342
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2133],[\"BOOTS\",2134],[\"GLOVES\",2135],[\"SHOULDER\",3342]]}",
+      "status": "ready",
+      "sha256": "d04f20b300ee232b7289075898296aaa600e3097c625f053168ec1f1b04f3831"
+    },
+    {
+      "id": "4926",
+      "name": "Stalker's Runerobes",
+      "level": 30,
+      "image": "/armor-set-previews/rune-priest/4926.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 357637,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 313,
+        "width": 726,
+        "height": 751
+      },
+      "normalizedScale": 0.7404958677685951,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434590",
+          "name": "Stalker's Vestments",
+          "slot": "BODY",
+          "modelId": 2139
+        },
+        {
+          "id": "434554",
+          "name": "Stalker's Clogs",
+          "slot": "BOOTS",
+          "modelId": 2140
+        },
+        {
+          "id": "434566",
+          "name": "Stalker's Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 2141
+        },
+        {
+          "id": "435562",
+          "name": "Stalker's Skullcap",
+          "slot": "HELM",
+          "modelId": 1693
+        },
+        {
+          "id": "434578",
+          "name": "Stalker's Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 5019
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2139],[\"BOOTS\",2140],[\"GLOVES\",2141],[\"HELM\",1693],[\"SHOULDER\",5019]]}",
+      "status": "ready",
+      "sha256": "b9088c2e89e8346b2ba9cd439314a078446100f36e92e9740859ee2fc667d965"
+    },
+    {
+      "id": "6002",
+      "name": "Braggart's Runerobes",
+      "level": 10,
+      "image": "/armor-set-previews/rune-priest/4002.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 297366,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 311,
+        "width": 726,
+        "height": 739
+      },
+      "normalizedScale": 0.7404958677685951,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "13000253",
+          "name": "Runesash of the Braggart",
+          "slot": "BELT",
+          "modelId": 2126
+        },
+        {
+          "id": "13000002",
+          "name": "Vestments of the Braggart",
+          "slot": "BODY",
+          "modelId": 2127
+        },
+        {
+          "id": "13000026",
+          "name": "Clogs of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2128
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2126],[\"BODY\",2127],[\"BOOTS\",2128]]}",
+      "status": "ready",
+      "reusedFromSetId": "4002",
+      "sha256": "0a2af926656a7aa920d2f0d91a2fa65d9da43e92e15a87df7014753413b86899",
+      "reusedFrom": {
+        "career": "RUNE_PRIEST",
+        "setId": "4002",
+        "image": "/armor-set-previews/rune-priest/4002.png"
+      }
+    },
+    {
+      "id": "6026",
+      "name": "Challenger's Runerobes",
+      "level": 20,
+      "image": "/armor-set-previews/rune-priest/6026.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 357370,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 312,
+        "width": 727,
+        "height": 735
+      },
+      "normalizedScale": 0.7394773039889959,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "13000050",
+          "name": "Vestments of the Challenger",
+          "slot": "BODY",
+          "modelId": 2133
+        },
+        {
+          "id": "13000098",
+          "name": "Clogs of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2134
+        },
+        {
+          "id": "13000074",
+          "name": "Runecuffs of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2135
+        },
+        {
+          "id": "13000277",
+          "name": "Runemantle of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2136
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2133],[\"BOOTS\",2134],[\"GLOVES\",2135],[\"SHOULDER\",2136]]}",
+      "status": "ready",
+      "sha256": "c17426be50a812c1040fc0b2591e1c3bb1903c08cce0c9d187f11ad407729def"
+    },
+    {
+      "id": "6050",
+      "name": "Duelist's Runerobes",
+      "level": 30,
+      "image": "/armor-set-previews/rune-priest/4050.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 355162,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 299,
+        "width": 727,
+        "height": 761
+      },
+      "normalizedScale": 0.7394773039889959,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "13000122",
+          "name": "Vestments of the Duelist",
+          "slot": "BODY",
+          "modelId": 2139
+        },
+        {
+          "id": "13000170",
+          "name": "Clogs of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2140
+        },
+        {
+          "id": "13000146",
+          "name": "Runecuffs of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2141
+        },
+        {
+          "id": "13000194",
+          "name": "Skullcap of the Duelist",
+          "slot": "HELM",
+          "modelId": 2143
+        },
+        {
+          "id": "13000218",
+          "name": "Runemantle of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2142
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2139],[\"BOOTS\",2140],[\"GLOVES\",2141],[\"HELM\",2143],[\"SHOULDER\",2142]]}",
+      "status": "ready",
+      "reusedFromSetId": "4050",
+      "sha256": "0cf1d85b3efca3c616c6f32996fc22b91e0027d0261dc46f6992d1e317cb302a",
+      "reusedFrom": {
+        "career": "RUNE_PRIEST",
+        "setId": "4050",
+        "image": "/armor-set-previews/rune-priest/4050.png"
+      }
+    },
+    {
+      "id": "6093",
+      "name": "Mercenary Runerobes",
+      "level": 40,
+      "image": "/armor-set-previews/rune-priest/4074.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 406592,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 299,
+        "width": 727,
+        "height": 761
+      },
+      "normalizedScale": 0.7394773039889959,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "437891",
+          "name": "Runesash of the Mercenary",
+          "slot": "BELT",
+          "modelId": 6052
+        },
+        {
+          "id": "129838067",
+          "name": "Vestments of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "129838071",
+          "name": "Clogs of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "129838070",
+          "name": "Runecuffs of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "129838068",
+          "name": "Skullcap of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129838069",
+          "name": "Runemantle of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6052],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4074",
+      "sha256": "5284566b8fbccf69781bb4485bba26f1bb82a1450f15d32814d1a9dbf3bbfefb",
+      "reusedFrom": {
+        "career": "RUNE_PRIEST",
+        "setId": "4074",
+        "image": "/armor-set-previews/rune-priest/4074.png"
+      }
+    },
+    {
+      "id": "7039",
+      "name": "Onslaught Runerobes",
+      "level": 60,
+      "image": "/armor-set-previews/rune-priest/7039.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 387786,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 217,
+        "y": 293,
+        "width": 734,
+        "height": 767
+      },
+      "normalizedScale": 0.732425068119891,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "2017146",
+          "name": "Onslaught Veil",
+          "slot": "BACK",
+          "modelId": 10997
+        },
+        {
+          "id": "2017122",
+          "name": "Onslaught Runesash",
+          "slot": "BELT",
+          "modelId": 6041
+        },
+        {
+          "id": "2017012",
+          "name": "Onslaught Vestments",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "2017014",
+          "name": "Onslaught Clogs",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "2017013",
+          "name": "Onslaught Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "2017010",
+          "name": "Onslaught Skullcap",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "2017011",
+          "name": "Onslaught Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10997],[\"BELT\",6041],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8213],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "073604f5e9513506173287329054c910c47220a8dfaa453a2521ebd4e24643f6"
+    },
+    {
+      "id": "7103",
+      "name": "Vanquisher Runerobes",
+      "level": 60,
+      "image": "/armor-set-previews/rune-priest/7103.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 436713,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 217,
+        "y": 265,
+        "width": 734,
+        "height": 815
+      },
+      "normalizedScale": 0.732425068119891,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "3339",
+          "name": "Vanquisher Veil",
+          "slot": "BACK",
+          "modelId": 10997
+        },
+        {
+          "id": "3314",
+          "name": "Vanquisher Runesash",
+          "slot": "BELT",
+          "modelId": 8232
+        },
+        {
+          "id": "3194",
+          "name": "Vanquisher Vestments",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "3242",
+          "name": "Vanquisher Clogs",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "3218",
+          "name": "Vanquisher Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "3266",
+          "name": "Vanquisher Skullcap",
+          "slot": "HELM",
+          "modelId": 2959
+        },
+        {
+          "id": "3290",
+          "name": "Vanquisher Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 3339
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10997],[\"BELT\",8232],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",2959],[\"SHOULDER\",3339]]}",
+      "status": "ready",
+      "sha256": "afb35d06e83b301cc3c6525a0573f9a57a41f0d19d4e53a60b398baabbb7bc17"
+    },
+    {
+      "id": "7126",
+      "name": "Oppressor Runerobes",
+      "level": 60,
+      "image": "/armor-set-previews/rune-priest/7103.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 436713,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 217,
+        "y": 265,
+        "width": 734,
+        "height": 815
+      },
+      "normalizedScale": 0.732425068119891,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "3363",
+          "name": "Oppressor Veil",
+          "slot": "BACK",
+          "modelId": 10997
+        },
+        {
+          "id": "3170",
+          "name": "Oppressor Runesash",
+          "slot": "BELT",
+          "modelId": 8232
+        },
+        {
+          "id": "3050",
+          "name": "Oppressor Vestments",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "3098",
+          "name": "Oppressor Clogs",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "3074",
+          "name": "Oppressor Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "3122",
+          "name": "Oppressor Skullcap",
+          "slot": "HELM",
+          "modelId": 2959
+        },
+        {
+          "id": "3146",
+          "name": "Oppressor Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 3339
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10997],[\"BELT\",8232],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",2959],[\"SHOULDER\",3339]]}",
+      "status": "ready",
+      "reusedFromSetId": "7103",
+      "sha256": "afb35d06e83b301cc3c6525a0573f9a57a41f0d19d4e53a60b398baabbb7bc17",
+      "reusedFrom": {
+        "career": "RUNE_PRIEST",
+        "setId": "7103",
+        "image": "/armor-set-previews/rune-priest/7103.png"
+      }
+    },
+    {
+      "id": "7152",
+      "name": "Triumphant Runerobes",
+      "level": 65,
+      "image": "/armor-set-previews/rune-priest/7152.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 425632,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 216,
+        "y": 260,
+        "width": 735,
+        "height": 826
+      },
+      "normalizedScale": 0.7314285714285714,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "4619",
+          "name": "Triumphant Veil",
+          "slot": "BACK",
+          "modelId": 6284
+        },
+        {
+          "id": "4620",
+          "name": "Triumphant Runesash",
+          "slot": "BELT",
+          "modelId": 2150
+        },
+        {
+          "id": "4614",
+          "name": "Triumphant Vestments",
+          "slot": "BODY",
+          "modelId": 2151
+        },
+        {
+          "id": "4616",
+          "name": "Triumphant Clogs",
+          "slot": "BOOTS",
+          "modelId": 2152
+        },
+        {
+          "id": "4615",
+          "name": "Triumphant Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 2153
+        },
+        {
+          "id": "4617",
+          "name": "Triumphant Skullcap",
+          "slot": "HELM",
+          "modelId": 2161
+        },
+        {
+          "id": "5113",
+          "name": "Triumphant Runestone",
+          "slot": "JEWELLERY3",
+          "modelId": 953
+        },
+        {
+          "id": "4618",
+          "name": "Triumphant Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 2154
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6284],[\"BELT\",2150],[\"BODY\",2151],[\"BOOTS\",2152],[\"GLOVES\",2153],[\"HELM\",2161],[\"JEWELLERY3\",953],[\"SHOULDER\",2154]]}",
+      "status": "ready",
+      "sha256": "9302b1a39fe5738377e5d46492697293369c4509fc95b8a4a3f2ce7b74b5ee83"
+    },
+    {
+      "id": "7176",
+      "name": "Victorious Runerobes",
+      "level": 65,
+      "image": "/armor-set-previews/rune-priest/7152.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 425632,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 216,
+        "y": 260,
+        "width": 735,
+        "height": 826
+      },
+      "normalizedScale": 0.7314285714285714,
+      "career": "RUNE_PRIEST",
+      "race": "DWARF",
+      "characterId": "1460993",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "4787",
+          "name": "Victorious Veil",
+          "slot": "BACK",
+          "modelId": 6284
+        },
+        {
+          "id": "4788",
+          "name": "Victorious Runesash",
+          "slot": "BELT",
+          "modelId": 2150
+        },
+        {
+          "id": "4782",
+          "name": "Victorious Vestments",
+          "slot": "BODY",
+          "modelId": 2151
+        },
+        {
+          "id": "4784",
+          "name": "Victorious Clogs",
+          "slot": "BOOTS",
+          "modelId": 2152
+        },
+        {
+          "id": "4783",
+          "name": "Victorious Runecuffs",
+          "slot": "GLOVES",
+          "modelId": 2153
+        },
+        {
+          "id": "4785",
+          "name": "Victorious Skullcap",
+          "slot": "HELM",
+          "modelId": 2161
+        },
+        {
+          "id": "5137",
+          "name": "Victorious Runestone",
+          "slot": "JEWELLERY3",
+          "modelId": 953
+        },
+        {
+          "id": "4786",
+          "name": "Victorious Runemantle",
+          "slot": "SHOULDER",
+          "modelId": 2154
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"RUNE_PRIEST\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6284],[\"BELT\",2150],[\"BODY\",2151],[\"BOOTS\",2152],[\"GLOVES\",2153],[\"HELM\",2161],[\"JEWELLERY3\",953],[\"SHOULDER\",2154]]}",
+      "status": "ready",
+      "reusedFromSetId": "7152",
+      "sha256": "9302b1a39fe5738377e5d46492697293369c4509fc95b8a4a3f2ce7b74b5ee83",
+      "reusedFrom": {
+        "career": "RUNE_PRIEST",
+        "setId": "7152",
+        "image": "/armor-set-previews/rune-priest/7152.png"
+      }
+    }
+  ]
+}

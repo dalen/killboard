@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:01.613Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "WARRIOR_PRIEST",
+  "character": {
+    "id": "2237440",
+    "gender": "MALE",
+    "career": "WARRIOR_PRIEST",
+    "race": "EMPIRE"
+  },
+  "discoveredSetIds": [
+    "3007",
+    "3111",
+    "3193",
+    "3241",
+    "3261",
+    "3311",
+    "3331",
+    "3919",
+    "4007",
+    "4031",
+    "4055",
+    "4079",
+    "4106",
+    "4130",
+    "4154",
+    "4178",
+    "4319",
+    "4343",
+    "4367",
+    "4391",
+    "4415",
+    "4439",
+    "4463",
+    "4487",
+    "4911",
+    "4931",
+    "6011",
+    "6035",
+    "6059",
+    "6087",
+    "7048",
+    "7112",
+    "7135",
+    "7161",
+    "7185"
+  ],
+  "sets": [
+    {
+      "id": "3007",
+      "name": "Dominator's Sigmarite Kit",
+      "level": 50,
+      "image": "/armor-set-previews/warrior-priest/3007.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 299703,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 308,
+        "y": 265,
+        "width": 382,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "1731",
+          "name": "Dominator Bookstrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1767",
+          "name": "Dominator Cassock",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1707",
+          "name": "Dominator Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1719",
+          "name": "Dominator Fists",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1755",
+          "name": "Dominator Helm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1743",
+          "name": "Dominator Mantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "6ccf8b8c10b9ae2a547e579f847abaee870a9d4fb27241058c2403966bf72b4b"
+    },
+    {
+      "id": "3111",
+      "name": "Sigmarite Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/warrior-priest/3111.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 290555,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 300,
+        "y": 238,
+        "width": 402,
+        "height": 868
+      },
+      "normalizedScale": 0.7179723502304146,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "1995",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1912",
+          "name": "Beastlord Cassock",
+          "slot": "BODY",
+          "modelId": 9729
+        },
+        {
+          "id": "1936",
+          "name": "Beastlord Helm",
+          "slot": "HELM",
+          "modelId": 8661
+        },
+        {
+          "id": "2032",
+          "name": "Beastlord Sigmarite Sigil",
+          "slot": "JEWELLERY1",
+          "modelId": 967
+        },
+        {
+          "id": "2056",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 6706
+        },
+        {
+          "id": "1960",
+          "name": "Beastlord Mantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",9729],[\"HELM\",8661],[\"JEWELLERY1\",967],[\"POCKET2\",6706],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "d215f02a8ec861915211947b7261db51aee3c18846af3bc5d88c08407e635024"
+    },
+    {
+      "id": "3193",
+      "name": "Hunter's Sigmarite Kit",
+      "level": 10,
+      "image": "/armor-set-previews/warrior-priest/3193.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 223440,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 308,
+        "y": 264,
+        "width": 383,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "2647",
+          "name": "Hunter's Cassock",
+          "slot": "BODY",
+          "modelId": 5963
+        },
+        {
+          "id": "2671",
+          "name": "Hunter's Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 6885
+        },
+        {
+          "id": "7512",
+          "name": "Hunter's Fists",
+          "slot": "GLOVES",
+          "modelId": 6886
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5963],[\"BOOTS\",6885],[\"GLOVES\",6886]]}",
+      "status": "ready",
+      "sha256": "99b81dfb771ba44db9d7c94951f8317d01a08ee9a221b5b96f1694aaf779216e"
+    },
+    {
+      "id": "3241",
+      "name": "Redeye Sigmarite Kit",
+      "level": 50,
+      "image": "/armor-set-previews/warrior-priest/3241.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 307078,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 297,
+        "y": 244,
+        "width": 404,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "2017271",
+          "name": "Redeye Battlecoat",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017664",
+          "name": "Redeye Bookstrap",
+          "slot": "BELT",
+          "modelId": 5928
+        },
+        {
+          "id": "2017266",
+          "name": "Redeye Cassock",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "2017269",
+          "name": "Redeye Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "2017268",
+          "name": "Redeye Fists",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "2017270",
+          "name": "Redeye Helm",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "2017267",
+          "name": "Redeye Mantle",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",5928],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8212],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "7c441d400486ce8ec86492fa232a4face2d3663c3b816fc2633331daa186300a"
+    },
+    {
+      "id": "3261",
+      "name": "Protector's Sigmarite Kit",
+      "level": 10,
+      "image": "/armor-set-previews/warrior-priest/3261.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 222226,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 305,
+        "y": 251,
+        "width": 387,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "182008",
+          "name": "Protector's Cassock",
+          "slot": "BODY",
+          "modelId": 5963
+        },
+        {
+          "id": "182032",
+          "name": "Protector's Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 6885
+        },
+        {
+          "id": "182056",
+          "name": "Protector's Helm",
+          "slot": "HELM",
+          "modelId": 4186
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5963],[\"BOOTS\",6885],[\"HELM\",4186]]}",
+      "status": "ready",
+      "sha256": "6a9050d44703a9619e8416b7827f75b0b80159e37cda542277a1d0f3ccb73316"
+    },
+    {
+      "id": "3311",
+      "name": "Sigmarite Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/warrior-priest/3311.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 273877,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 266,
+        "width": 386,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "5334",
+          "name": "Vale-Walker Bookstrap",
+          "slot": "BELT",
+          "modelId": 5933
+        },
+        {
+          "id": "5214",
+          "name": "Vale-Walker Cassock",
+          "slot": "BODY",
+          "modelId": 5934
+        },
+        {
+          "id": "5262",
+          "name": "Vale-Walker Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 6936
+        },
+        {
+          "id": "5238",
+          "name": "Vale-Walker Fists",
+          "slot": "GLOVES",
+          "modelId": 6937
+        },
+        {
+          "id": "5286",
+          "name": "Vale-Walker Helm",
+          "slot": "HELM",
+          "modelId": 7063
+        },
+        {
+          "id": "5358",
+          "name": "Vale-Walker Sigmarite Mark",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5310",
+          "name": "Vale-Walker Mantle",
+          "slot": "SHOULDER",
+          "modelId": 5930
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5933],[\"BODY\",5934],[\"BOOTS\",6936],[\"GLOVES\",6937],[\"HELM\",7063],[\"JEWELLERY1\",5139],[\"SHOULDER\",5930]]}",
+      "status": "ready",
+      "sha256": "cd6478f2ac914b7047612e7ed956a83e1be54310eb9c9b9aa56a6ee547312f96"
+    },
+    {
+      "id": "3331",
+      "name": "Holdfast Sigmarite Kit",
+      "level": 30,
+      "image": "/armor-set-previews/warrior-priest/3331.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 266198,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 308,
+        "y": 266,
+        "width": 382,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "182632",
+          "name": "Holdfast Bookstrap",
+          "slot": "BELT",
+          "modelId": 5941
+        },
+        {
+          "id": "182564",
+          "name": "Holdfast Cassock",
+          "slot": "BODY",
+          "modelId": 5942
+        },
+        {
+          "id": "182612",
+          "name": "Holdfast Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 6942
+        },
+        {
+          "id": "182588",
+          "name": "Holdfast Fists",
+          "slot": "GLOVES",
+          "modelId": 6943
+        },
+        {
+          "id": "182516",
+          "name": "Holdfast Helm",
+          "slot": "HELM",
+          "modelId": 7059
+        },
+        {
+          "id": "182540",
+          "name": "Holdfast Mantle",
+          "slot": "SHOULDER",
+          "modelId": 5943
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5941],[\"BODY\",5942],[\"BOOTS\",6942],[\"GLOVES\",6943],[\"HELM\",7059],[\"SHOULDER\",5943]]}",
+      "status": "ready",
+      "sha256": "e66ff1dc0f78edacc36d59209bb587649f041a2f5f3a43c65b6f30fcafd1559e"
+    },
+    {
+      "id": "3919",
+      "name": "City-Watch Sigmarite Kit",
+      "level": 20,
+      "image": "/armor-set-previews/warrior-priest/3919.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 236150,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 264,
+        "width": 386,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "5432",
+          "name": "City-Watch Cassock",
+          "slot": "BODY",
+          "modelId": 5955
+        },
+        {
+          "id": "5480",
+          "name": "City-Watch Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 6879
+        },
+        {
+          "id": "5456",
+          "name": "City-Watch Fists",
+          "slot": "GLOVES",
+          "modelId": 6880
+        },
+        {
+          "id": "5384",
+          "name": "City-Watch Helm",
+          "slot": "HELM",
+          "modelId": 7058
+        },
+        {
+          "id": "5408",
+          "name": "City-Watch Mantle",
+          "slot": "SHOULDER",
+          "modelId": 5956
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5955],[\"BOOTS\",6879],[\"GLOVES\",6880],[\"HELM\",7058],[\"SHOULDER\",5956]]}",
+      "status": "ready",
+      "sha256": "8d55a12e00e1c4a86ac2e9c451072c1d99a5ae235f196293b555f54ca1b8f986"
+    },
+    {
+      "id": "4007",
+      "name": "Decimator Sigmarite Kit",
+      "level": 10,
+      "image": "/armor-set-previews/warrior-priest/4007.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 228821,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 306,
+        "y": 255,
+        "width": 387,
+        "height": 845
+      },
+      "normalizedScale": 0.7375147928994082,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "430131",
+          "name": "Decimator Bookstrap",
+          "slot": "BELT",
+          "modelId": 2542
+        },
+        {
+          "id": "430007",
+          "name": "Decimator Cassock",
+          "slot": "BODY",
+          "modelId": 2543
+        },
+        {
+          "id": "430019",
+          "name": "Decimator Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 2544
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2542],[\"BODY\",2543],[\"BOOTS\",2544]]}",
+      "status": "ready",
+      "sha256": "192084d8d0eadfb9e059677590a644cba49676f794fce3854d617c677f032c2d"
+    },
+    {
+      "id": "4031",
+      "name": "Obliterator Sigmarite Kit",
+      "level": 20,
+      "image": "/armor-set-previews/warrior-priest/4031.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 234755,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 263,
+        "width": 383,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "430055",
+          "name": "Obliterator Cassock",
+          "slot": "BODY",
+          "modelId": 2549
+        },
+        {
+          "id": "430079",
+          "name": "Obliterator Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 2550
+        },
+        {
+          "id": "430067",
+          "name": "Obliterator Fists",
+          "slot": "GLOVES",
+          "modelId": 2551
+        },
+        {
+          "id": "430151",
+          "name": "Obliterator Helm",
+          "slot": "HELM",
+          "modelId": 2553
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2549],[\"BOOTS\",2550],[\"GLOVES\",2551],[\"HELM\",2553]]}",
+      "status": "ready",
+      "sha256": "fd89c9d25f315eb6787901af2f61ff399dfa6e6d2dad87fc0b73dc140533bcf8"
+    },
+    {
+      "id": "4055",
+      "name": "Devastator Sigmarite Kit",
+      "level": 30,
+      "image": "/armor-set-previews/warrior-priest/4055.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 258856,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 308,
+        "y": 265,
+        "width": 381,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434403",
+          "name": "Devastator Cassock",
+          "slot": "BODY",
+          "modelId": 2555
+        },
+        {
+          "id": "434367",
+          "name": "Devastator Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 2556
+        },
+        {
+          "id": "434379",
+          "name": "Devastator Fists",
+          "slot": "GLOVES",
+          "modelId": 2557
+        },
+        {
+          "id": "435495",
+          "name": "Devastator Helm",
+          "slot": "HELM",
+          "modelId": 2559
+        },
+        {
+          "id": "434391",
+          "name": "Devastator Mantle",
+          "slot": "SHOULDER",
+          "modelId": 2558
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2555],[\"BOOTS\",2556],[\"GLOVES\",2557],[\"HELM\",2559],[\"SHOULDER\",2558]]}",
+      "status": "ready",
+      "sha256": "84612653ff27e3a2e7691dd724b2660c25394e046750e5f1550e5021af8332c2"
+    },
+    {
+      "id": "4079",
+      "name": "Annihilator Sigmarite Kit",
+      "level": 40,
+      "image": "/armor-set-previews/warrior-priest/4079.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 304338,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 266,
+        "width": 385,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "437872",
+          "name": "Annihilator Bookstrap",
+          "slot": "BELT",
+          "modelId": 2560
+        },
+        {
+          "id": "434151",
+          "name": "Annihilator Cassock",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434103",
+          "name": "Annihilator Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434115",
+          "name": "Annihilator Fists",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434127",
+          "name": "Annihilator Helm",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434139",
+          "name": "Annihilator Mantle",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2560],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "0b1207d0ca78221f003da18341b47b7f43be84c6907706bc7dbc3e9fa6896c9c"
+    },
+    {
+      "id": "4106",
+      "name": "Sigmarite Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/warrior-priest/4106.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 225678,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 264,
+        "width": 381,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "431007",
+          "name": "Cassock of Carnage",
+          "slot": "BODY",
+          "modelId": 5960
+        },
+        {
+          "id": "431019",
+          "name": "Spatterguards of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6882
+        },
+        {
+          "id": "431131",
+          "name": "Fists of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6883
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5960],[\"BOOTS\",6882],[\"GLOVES\",6883]]}",
+      "status": "ready",
+      "sha256": "d06d2b9d8df35ce825774eee845edcb534887ff6624d1a346b7bbec8acaff2d2"
+    },
+    {
+      "id": "4130",
+      "name": "Sigmarite Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/warrior-priest/4130.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 238828,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 264,
+        "width": 386,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "431055",
+          "name": "Cassock of Havoc",
+          "slot": "BODY",
+          "modelId": 2549
+        },
+        {
+          "id": "431067",
+          "name": "Spatterguards of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2550
+        },
+        {
+          "id": "431079",
+          "name": "Fists of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2551
+        },
+        {
+          "id": "431151",
+          "name": "Mantle  of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 5038
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2549],[\"BOOTS\",2550],[\"GLOVES\",2551],[\"SHOULDER\",5038]]}",
+      "status": "ready",
+      "sha256": "ca56633faad8e0775b1089921920000c4541cb980d1908d9a592f1eda0dc3d3a"
+    },
+    {
+      "id": "4154",
+      "name": "Sigmarite Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/warrior-priest/4154.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 260177,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 308,
+        "y": 264,
+        "width": 381,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434499",
+          "name": "Cassock of Mayhem",
+          "slot": "BODY",
+          "modelId": 2555
+        },
+        {
+          "id": "434463",
+          "name": "Spatterguards of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2556
+        },
+        {
+          "id": "434475",
+          "name": "Fists of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2557
+        },
+        {
+          "id": "435543",
+          "name": "Helm of Mayhem",
+          "slot": "HELM",
+          "modelId": 4475
+        },
+        {
+          "id": "434487",
+          "name": "Mantle of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5040
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2555],[\"BOOTS\",2556],[\"GLOVES\",2557],[\"HELM\",4475],[\"SHOULDER\",5040]]}",
+      "status": "ready",
+      "sha256": "b155cb2b1eaeee75ff610039d47b4d5967d626c40df092d31232d9bb50590ed3"
+    },
+    {
+      "id": "4178",
+      "name": "Sigmarite Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/warrior-priest/4178.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 306789,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 308,
+        "y": 265,
+        "width": 382,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "437920",
+          "name": "Bookstrap of Ruin",
+          "slot": "BELT",
+          "modelId": 2560
+        },
+        {
+          "id": "434847",
+          "name": "Cassock of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434799",
+          "name": "Spatterguards of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434811",
+          "name": "Fists of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434823",
+          "name": "Helm of Ruin",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "434835",
+          "name": "Mantle of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2560],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8213],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "bd7cceeed083467c2e23d1345f099d8939a11d5734965778d8a11bd6e9b759b1"
+    },
+    {
+      "id": "4319",
+      "name": "Keeper's Sigmarite Kit",
+      "level": 20,
+      "image": "/armor-set-previews/warrior-priest/4319.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 271028,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 266,
+        "width": 383,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "433007",
+          "name": "Keeper's Cassock",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433019",
+          "name": "Keeper's Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435519",
+          "name": "Keeper's Fists",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432959",
+          "name": "Keeper's Helm",
+          "slot": "HELM",
+          "modelId": 8262
+        },
+        {
+          "id": "432983",
+          "name": "Keeper's Mantle",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",8262],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "60ef3fb6325eef7d2cc102df11767a3a2938d6eaa9338ecde7377c5518264cf1"
+    },
+    {
+      "id": "4343",
+      "name": "Bloodlord Sigmarite Kit",
+      "level": 55,
+      "image": "/armor-set-previews/warrior-priest/4343.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 321597,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 297,
+        "y": 244,
+        "width": 403,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "10679",
+          "name": "Bloodlord Battlecoat",
+          "slot": "BACK",
+          "modelId": 7092
+        },
+        {
+          "id": "10582",
+          "name": "Bloodlord Bookstrap",
+          "slot": "BELT",
+          "modelId": 8252
+        },
+        {
+          "id": "10577",
+          "name": "Bloodlord Cassock",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "10579",
+          "name": "Bloodlord Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "10578",
+          "name": "Bloodlord Fists",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "10580",
+          "name": "Bloodlord Helm",
+          "slot": "HELM",
+          "modelId": 8267
+        },
+        {
+          "id": "10581",
+          "name": "Bloodlord Mantle",
+          "slot": "SHOULDER",
+          "modelId": 8256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",7092],[\"BELT\",8252],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8267],[\"SHOULDER\",8256]]}",
+      "status": "ready",
+      "sha256": "8656bc842ee7fa529751760c29ba4d11e749e6b1d8e41e1ae09749b7dbfe9b5c"
+    },
+    {
+      "id": "4367",
+      "name": "Sentinel's Sigmarite Kit",
+      "level": 60,
+      "image": "/armor-set-previews/warrior-priest/4367.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 289600,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 308,
+        "y": 265,
+        "width": 382,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434679",
+          "name": "Sentinel Bookstrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434715",
+          "name": "Sentinel Cassock",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434655",
+          "name": "Sentinel Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434667",
+          "name": "Sentinel Fists",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434703",
+          "name": "Sentinel Helm",
+          "slot": "HELM",
+          "modelId": 8210
+        },
+        {
+          "id": "499911",
+          "name": "Sentinel Sigmarite Sigil",
+          "slot": "JEWELLERY3",
+          "modelId": 967
+        },
+        {
+          "id": "434691",
+          "name": "Sentinel Mantle",
+          "slot": "SHOULDER",
+          "modelId": 8203
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",8210],[\"JEWELLERY3\",967],[\"SHOULDER\",8203]]}",
+      "status": "ready",
+      "sha256": "63c33990307ae2e30fdfd9069692d4f988247b2af0ce4e1366a2c812d57b2f66"
+    },
+    {
+      "id": "4391",
+      "name": "Darkpromise Sigmarite Kit",
+      "level": 65,
+      "image": "/armor-set-previews/warrior-priest/4391.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 290320,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 300,
+        "y": 255,
+        "width": 410,
+        "height": 846
+      },
+      "normalizedScale": 0.7366430260047281,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "421080",
+          "name": "Darkpromise Battlecoat",
+          "slot": "BACK",
+          "modelId": 11937
+        },
+        {
+          "id": "421068",
+          "name": "Darkpromise Bookstrap",
+          "slot": "BELT",
+          "modelId": 2566
+        },
+        {
+          "id": "421008",
+          "name": "Darkpromise Cassock",
+          "slot": "BODY",
+          "modelId": 2567
+        },
+        {
+          "id": "421044",
+          "name": "Darkpromise Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 2568
+        },
+        {
+          "id": "421056",
+          "name": "Darkpromise Fists",
+          "slot": "GLOVES",
+          "modelId": 2569
+        },
+        {
+          "id": "421032",
+          "name": "Darkpromise Helm",
+          "slot": "HELM",
+          "modelId": 2571
+        },
+        {
+          "id": "421020",
+          "name": "Darkpromise Mantle",
+          "slot": "SHOULDER",
+          "modelId": 2570
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11937],[\"BELT\",2566],[\"BODY\",2567],[\"BOOTS\",2568],[\"GLOVES\",2569],[\"HELM\",2571],[\"SHOULDER\",2570]]}",
+      "status": "ready",
+      "sha256": "ed1b8adb343a1dad8d5a6800123eab4b8c21e796bb42d416a04b1ae609f38ea0"
+    },
+    {
+      "id": "4415",
+      "name": "Conqueror's Sigmarite Kit",
+      "level": 50,
+      "image": "/armor-set-previews/warrior-priest/3007.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 299703,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 308,
+        "y": 265,
+        "width": 382,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434247",
+          "name": "Conqueror Bookstrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434283",
+          "name": "Conqueror Cassock",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434223",
+          "name": "Conqueror Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434235",
+          "name": "Conqueror Fists",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434271",
+          "name": "Conqueror Helm",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434259",
+          "name": "Conqueror Mantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3007",
+      "sha256": "6ccf8b8c10b9ae2a547e579f847abaee870a9d4fb27241058c2403966bf72b4b",
+      "reusedFrom": {
+        "career": "WARRIOR_PRIEST",
+        "setId": "3007",
+        "image": "/armor-set-previews/warrior-priest/3007.png"
+      }
+    },
+    {
+      "id": "4439",
+      "name": "Invader's Sigmarite Kit",
+      "level": 55,
+      "image": "/armor-set-previews/warrior-priest/4439.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 287210,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 303,
+        "y": 264,
+        "width": 389,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434943",
+          "name": "Invader Bookstrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "434979",
+          "name": "Invader Cassock",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434919",
+          "name": "Invader Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434931",
+          "name": "Invader Fists",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "434967",
+          "name": "Invader Helm",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "437007",
+          "name": "Invader Sigmarite Mark",
+          "slot": "JEWELLERY4",
+          "modelId": 967
+        },
+        {
+          "id": "434955",
+          "name": "Invader Mantle",
+          "slot": "SHOULDER",
+          "modelId": 8207
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8215],[\"JEWELLERY4\",967],[\"SHOULDER\",8207]]}",
+      "status": "ready",
+      "sha256": "627b382c81a7aa86f32d326f82708ae6d34187dba29fb033f58347e419d88b59"
+    },
+    {
+      "id": "4463",
+      "name": "Warlord's Sigmarite Kit",
+      "level": 70,
+      "image": "/armor-set-previews/warrior-priest/4463.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 317087,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 303,
+        "y": 265,
+        "width": 402,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "14093",
+          "name": "Warlord Battlecoat",
+          "slot": "BACK",
+          "modelId": 8153
+        },
+        {
+          "id": "435111",
+          "name": "Warlord Bookstrap",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435135",
+          "name": "Warlord Cassock",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435063",
+          "name": "Warlord Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435075",
+          "name": "Warlord Fists",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435123",
+          "name": "Warlord Helm",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435087",
+          "name": "Warlord Sigmarite Sigil",
+          "slot": "JEWELLERY4",
+          "modelId": 967
+        },
+        {
+          "id": "435099",
+          "name": "Warlord Mantle",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",8153],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",967],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "c25fe3ff99c754fdf28694d2cc1270cd8fd9200d66103c73e03c037ad392b7e6"
+    },
+    {
+      "id": "4487",
+      "name": "King's Ransom Sigmarite Kit",
+      "level": 65,
+      "image": "/armor-set-previews/warrior-priest/4487.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 319608,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 317,
+        "y": 309,
+        "width": 408,
+        "height": 791
+      },
+      "normalizedScale": 0.7878634639696586,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "435303",
+          "name": "Sovereign Battlecoat of the Sanctifier",
+          "slot": "BACK",
+          "modelId": 8153
+        },
+        {
+          "id": "435279",
+          "name": "Sovereign Bookstrap of the Sanctifier",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435315",
+          "name": "Sovereign Cassock of the Sanctifier",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435231",
+          "name": "Sovereign Spatterguards of the Sanctifier",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435243",
+          "name": "Sovereign Fists of the Sanctifier",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435291",
+          "name": "Sovereign Helm of the Sanctifier",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435255",
+          "name": "Sovereign Sigil of the Sanctifier",
+          "slot": "JEWELLERY4",
+          "modelId": 5619
+        },
+        {
+          "id": "435267",
+          "name": "Sovereign Mantle of the Sanctifier",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",8153],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",5619],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "ce570a1a84c245723f16c7a4c108fe3b3165d249ad3105cb4889c59576b64d63"
+    },
+    {
+      "id": "4911",
+      "name": "Tracker's Sigmarite Kit",
+      "level": 20,
+      "image": "/armor-set-previews/warrior-priest/4911.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 239233,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 264,
+        "width": 383,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "432007",
+          "name": "Tracker's Cassock",
+          "slot": "BODY",
+          "modelId": 2549
+        },
+        {
+          "id": "432019",
+          "name": "Tracker's Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 2550
+        },
+        {
+          "id": "432031",
+          "name": "Tracker's Fists",
+          "slot": "GLOVES",
+          "modelId": 2551
+        },
+        {
+          "id": "432079",
+          "name": "Tracker's Mantle",
+          "slot": "SHOULDER",
+          "modelId": 5039
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2549],[\"BOOTS\",2550],[\"GLOVES\",2551],[\"SHOULDER\",5039]]}",
+      "status": "ready",
+      "sha256": "a26557e2eb0a7d14a695f6409d203cd81e49c705bd7e675767e21b5214eb627e"
+    },
+    {
+      "id": "4931",
+      "name": "Stalker's Sigmarite Kit",
+      "level": 30,
+      "image": "/armor-set-previews/warrior-priest/4931.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 265783,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 308,
+        "y": 264,
+        "width": 381,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434595",
+          "name": "Stalker's Cassock",
+          "slot": "BODY",
+          "modelId": 2555
+        },
+        {
+          "id": "434559",
+          "name": "Stalker's Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 2556
+        },
+        {
+          "id": "434571",
+          "name": "Stalker's Fists",
+          "slot": "GLOVES",
+          "modelId": 2557
+        },
+        {
+          "id": "435567",
+          "name": "Stalker's Helm",
+          "slot": "HELM",
+          "modelId": 12096
+        },
+        {
+          "id": "434583",
+          "name": "Stalker's Mantle",
+          "slot": "SHOULDER",
+          "modelId": 12097
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2555],[\"BOOTS\",2556],[\"GLOVES\",2557],[\"HELM\",12096],[\"SHOULDER\",12097]]}",
+      "status": "ready",
+      "sha256": "2958108eb76c5cc6902a33fcbca621653bc7fe293da5ba47fcb9e7f924286e65"
+    },
+    {
+      "id": "6011",
+      "name": "Braggart's Sigmarite Kit",
+      "level": 10,
+      "image": "/armor-set-previews/warrior-priest/4007.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 228821,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 306,
+        "y": 255,
+        "width": 387,
+        "height": 845
+      },
+      "normalizedScale": 0.7375147928994082,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "13000262",
+          "name": "Bookstrap of the Braggart",
+          "slot": "BELT",
+          "modelId": 2542
+        },
+        {
+          "id": "13000011",
+          "name": "Cassock of the Braggart",
+          "slot": "BODY",
+          "modelId": 2543
+        },
+        {
+          "id": "13000035",
+          "name": "Spatterguards of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2544
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2542],[\"BODY\",2543],[\"BOOTS\",2544]]}",
+      "status": "ready",
+      "reusedFromSetId": "4007",
+      "sha256": "192084d8d0eadfb9e059677590a644cba49676f794fce3854d617c677f032c2d",
+      "reusedFrom": {
+        "career": "WARRIOR_PRIEST",
+        "setId": "4007",
+        "image": "/armor-set-previews/warrior-priest/4007.png"
+      }
+    },
+    {
+      "id": "6035",
+      "name": "Challenger's Sigmarite Kit",
+      "level": 20,
+      "image": "/armor-set-previews/warrior-priest/6035.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 237012,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 264,
+        "width": 383,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "13000059",
+          "name": "Cassock of the Challenger",
+          "slot": "BODY",
+          "modelId": 2549
+        },
+        {
+          "id": "13000107",
+          "name": "Spatterguards of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2550
+        },
+        {
+          "id": "13000083",
+          "name": "Fists of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2551
+        },
+        {
+          "id": "13000286",
+          "name": "Mantle of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2552
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2549],[\"BOOTS\",2550],[\"GLOVES\",2551],[\"SHOULDER\",2552]]}",
+      "status": "ready",
+      "sha256": "2537f76a31f0e1a14996f4efb3cc22df1b1a7257ae74c7abb224bfd88784a28a"
+    },
+    {
+      "id": "6059",
+      "name": "Duelist's Sigmarite Kit",
+      "level": 30,
+      "image": "/armor-set-previews/warrior-priest/4055.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 258856,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 308,
+        "y": 265,
+        "width": 381,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "13000131",
+          "name": "Cassock of the Duelist",
+          "slot": "BODY",
+          "modelId": 2555
+        },
+        {
+          "id": "13000179",
+          "name": "Spatterguards of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2556
+        },
+        {
+          "id": "13000155",
+          "name": "Fists of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2557
+        },
+        {
+          "id": "13000203",
+          "name": "Helm of the Duelist",
+          "slot": "HELM",
+          "modelId": 2559
+        },
+        {
+          "id": "13000227",
+          "name": "Mantle of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2558
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2555],[\"BOOTS\",2556],[\"GLOVES\",2557],[\"HELM\",2559],[\"SHOULDER\",2558]]}",
+      "status": "ready",
+      "reusedFromSetId": "4055",
+      "sha256": "84612653ff27e3a2e7691dd724b2660c25394e046750e5f1550e5021af8332c2",
+      "reusedFrom": {
+        "career": "WARRIOR_PRIEST",
+        "setId": "4055",
+        "image": "/armor-set-previews/warrior-priest/4055.png"
+      }
+    },
+    {
+      "id": "6087",
+      "name": "Mercenary Sigmarite Kit",
+      "level": 40,
+      "image": "/armor-set-previews/warrior-priest/4079.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 304338,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 266,
+        "width": 385,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "437896",
+          "name": "Bookstrap of the Mercenary",
+          "slot": "BELT",
+          "modelId": 2560
+        },
+        {
+          "id": "129837922",
+          "name": "Cassock of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837925",
+          "name": "Spatterguards of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837924",
+          "name": "Fists of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837921",
+          "name": "Helm of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837923",
+          "name": "Mantle of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2560],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4079",
+      "sha256": "0b1207d0ca78221f003da18341b47b7f43be84c6907706bc7dbc3e9fa6896c9c",
+      "reusedFrom": {
+        "career": "WARRIOR_PRIEST",
+        "setId": "4079",
+        "image": "/armor-set-previews/warrior-priest/4079.png"
+      }
+    },
+    {
+      "id": "7048",
+      "name": "Onslaught Sigmarite Kit",
+      "level": 60,
+      "image": "/armor-set-previews/warrior-priest/7048.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 286424,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 302,
+        "y": 243,
+        "width": 393,
+        "height": 858
+      },
+      "normalizedScale": 0.7263403263403263,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "2017151",
+          "name": "Onslaught Battlecoat",
+          "slot": "BACK",
+          "modelId": 10999
+        },
+        {
+          "id": "2017127",
+          "name": "Onslaught Bookstrap",
+          "slot": "BELT",
+          "modelId": 5933
+        },
+        {
+          "id": "2017057",
+          "name": "Onslaught Cassock",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017059",
+          "name": "Onslaught Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017058",
+          "name": "Onslaught Fists",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017055",
+          "name": "Onslaught Helm",
+          "slot": "HELM",
+          "modelId": 8264
+        },
+        {
+          "id": "2017056",
+          "name": "Onslaught Mantle",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10999],[\"BELT\",5933],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8264],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "sha256": "9869b47022cd21e09a45271cad40e8196517a965c420f81fec40eaec5fd6df26"
+    },
+    {
+      "id": "7112",
+      "name": "Vanquisher Sigmarite Kit",
+      "level": 60,
+      "image": "/armor-set-previews/warrior-priest/7112.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 332361,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 297,
+        "y": 244,
+        "width": 408,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "3344",
+          "name": "Vanquisher Battlecoat",
+          "slot": "BACK",
+          "modelId": 10999
+        },
+        {
+          "id": "3323",
+          "name": "Vanquisher Bookstrap",
+          "slot": "BELT",
+          "modelId": 8252
+        },
+        {
+          "id": "3203",
+          "name": "Vanquisher Cassock",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "3251",
+          "name": "Vanquisher Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "3227",
+          "name": "Vanquisher Fists",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "3275",
+          "name": "Vanquisher Helm",
+          "slot": "HELM",
+          "modelId": 4470
+        },
+        {
+          "id": "3299",
+          "name": "Vanquisher Mantle",
+          "slot": "SHOULDER",
+          "modelId": 3328
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10999],[\"BELT\",8252],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",4470],[\"SHOULDER\",3328]]}",
+      "status": "ready",
+      "sha256": "6a3f2ead5cd0e6a35ed36ba3caa16540f299b134421dcc18e7d4728fce758a37"
+    },
+    {
+      "id": "7135",
+      "name": "Oppressor Sigmarite Kit",
+      "level": 60,
+      "image": "/armor-set-previews/warrior-priest/7112.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 332361,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 297,
+        "y": 244,
+        "width": 408,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "3368",
+          "name": "Oppressor Battlecoat",
+          "slot": "BACK",
+          "modelId": 10999
+        },
+        {
+          "id": "3179",
+          "name": "Oppressor Bookstrap",
+          "slot": "BELT",
+          "modelId": 8252
+        },
+        {
+          "id": "3059",
+          "name": "Oppressor Cassock",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "3107",
+          "name": "Oppressor Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "3083",
+          "name": "Oppressor Fists",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "3131",
+          "name": "Oppressor Helm",
+          "slot": "HELM",
+          "modelId": 4470
+        },
+        {
+          "id": "3155",
+          "name": "Oppressor Mantle",
+          "slot": "SHOULDER",
+          "modelId": 3328
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10999],[\"BELT\",8252],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",4470],[\"SHOULDER\",3328]]}",
+      "status": "ready",
+      "reusedFromSetId": "7112",
+      "sha256": "6a3f2ead5cd0e6a35ed36ba3caa16540f299b134421dcc18e7d4728fce758a37",
+      "reusedFrom": {
+        "career": "WARRIOR_PRIEST",
+        "setId": "7112",
+        "image": "/armor-set-previews/warrior-priest/7112.png"
+      }
+    },
+    {
+      "id": "7161",
+      "name": "Triumphant Sigmarite Kit",
+      "level": 65,
+      "image": "/armor-set-previews/warrior-priest/7161.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 293792,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 297,
+        "y": 244,
+        "width": 403,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "4682",
+          "name": "Triumphant Battlecoat",
+          "slot": "BACK",
+          "modelId": 7092
+        },
+        {
+          "id": "4683",
+          "name": "Triumphant Bookstrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4677",
+          "name": "Triumphant Cassock",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4679",
+          "name": "Triumphant Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4678",
+          "name": "Triumphant Fists",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4680",
+          "name": "Triumphant Helm",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "5122",
+          "name": "Triumphant Sigmarite Mark",
+          "slot": "JEWELLERY3",
+          "modelId": 965
+        },
+        {
+          "id": "4681",
+          "name": "Triumphant Mantle",
+          "slot": "SHOULDER",
+          "modelId": 8207
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",7092],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8215],[\"JEWELLERY3\",965],[\"SHOULDER\",8207]]}",
+      "status": "ready",
+      "sha256": "968825bbdda3771ddf00cefc4a9c421117f628aa4f08f420a9fa7e91323c3715"
+    },
+    {
+      "id": "7185",
+      "name": "Victorious Sigmarite Kit",
+      "level": 65,
+      "image": "/armor-set-previews/warrior-priest/7161.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 293792,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 297,
+        "y": 244,
+        "width": 403,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "WARRIOR_PRIEST",
+      "race": "EMPIRE",
+      "characterId": "2237440",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "4850",
+          "name": "Victorious Battlecoat",
+          "slot": "BACK",
+          "modelId": 7092
+        },
+        {
+          "id": "4851",
+          "name": "Victorious Bookstrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4845",
+          "name": "Victorious Cassock",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4847",
+          "name": "Victorious Spatterguards",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4846",
+          "name": "Victorious Fists",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4848",
+          "name": "Victorious Helm",
+          "slot": "HELM",
+          "modelId": 8215
+        },
+        {
+          "id": "5146",
+          "name": "Victorious Sigmarite Mark",
+          "slot": "JEWELLERY3",
+          "modelId": 965
+        },
+        {
+          "id": "4849",
+          "name": "Victorious Mantle",
+          "slot": "SHOULDER",
+          "modelId": 8207
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WARRIOR_PRIEST\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",7092],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8215],[\"JEWELLERY3\",965],[\"SHOULDER\",8207]]}",
+      "status": "ready",
+      "reusedFromSetId": "7161",
+      "sha256": "968825bbdda3771ddf00cefc4a9c421117f628aa4f08f420a9fa7e91323c3715",
+      "reusedFrom": {
+        "career": "WARRIOR_PRIEST",
+        "setId": "7161",
+        "image": "/armor-set-previews/warrior-priest/7161.png"
+      }
+    }
+  ]
+}

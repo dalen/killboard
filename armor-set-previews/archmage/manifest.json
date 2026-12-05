@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:31:05.948Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "ARCHMAGE",
+  "character": {
+    "id": "860416",
+    "gender": "FEMALE",
+    "career": "ARCHMAGE",
+    "race": "HIGH_ELF"
+  },
+  "discoveredSetIds": [
+    "3011",
+    "3119",
+    "3197",
+    "3249",
+    "3265",
+    "3319",
+    "3335",
+    "3923",
+    "4011",
+    "4035",
+    "4059",
+    "4083",
+    "4110",
+    "4134",
+    "4158",
+    "4182",
+    "4323",
+    "4347",
+    "4371",
+    "4395",
+    "4419",
+    "4443",
+    "4467",
+    "4491",
+    "4919",
+    "4935",
+    "6019",
+    "6043",
+    "6067",
+    "6091",
+    "7056",
+    "7119",
+    "7143",
+    "7169",
+    "7193"
+  ],
+  "sets": [
+    {
+      "id": "3011",
+      "name": "Dominator's High Mage Robes",
+      "level": 50,
+      "image": "/armor-set-previews/archmage/3011.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 227881,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 256,
+        "width": 349,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "1735",
+          "name": "Dominator Silkenwrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1771",
+          "name": "Dominator Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1711",
+          "name": "Dominator Slippers",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1723",
+          "name": "Dominator Braces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1759",
+          "name": "Dominator Circlet",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1747",
+          "name": "Dominator Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "7047b4f62ccff0fa0177b0776ddd262c2b86622e4f79025e644ea9dca4d31b5a"
+    },
+    {
+      "id": "3119",
+      "name": "High Mage's Robes of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/archmage/3119.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 243062,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 357,
+        "y": 270,
+        "width": 334,
+        "height": 830
+      },
+      "normalizedScale": 0.7508433734939758,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2011",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1920",
+          "name": "Beastlord Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 8653
+        },
+        {
+          "id": "1944",
+          "name": "Beastlord Circlet",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "2040",
+          "name": "Beastlord Wind Ring",
+          "slot": "JEWELLERY1",
+          "modelId": 968
+        },
+        {
+          "id": "2064",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 6706
+        },
+        {
+          "id": "1968",
+          "name": "Beastlord Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8653],[\"HELM\",8213],[\"JEWELLERY1\",968],[\"POCKET2\",6706],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "b07aeb2906a5e739959e11f7afdf73bbe18f75becad236b3dd91ac82cb14d010"
+    },
+    {
+      "id": "3197",
+      "name": "Hunter's High Mage's Robes",
+      "level": 10,
+      "image": "/armor-set-previews/archmage/3197.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 180168,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 280,
+        "width": 360,
+        "height": 821
+      },
+      "normalizedScale": 0.7590742996345918,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2651",
+          "name": "Hunter's Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 6077
+        },
+        {
+          "id": "2675",
+          "name": "Hunter's Slippers",
+          "slot": "BOOTS",
+          "modelId": 6897
+        },
+        {
+          "id": "7520",
+          "name": "Hunter's Braces",
+          "slot": "GLOVES",
+          "modelId": 6898
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6077],[\"BOOTS\",6897],[\"GLOVES\",6898]]}",
+      "status": "ready",
+      "sha256": "7c0bc89a408b59271138416b5303298b0d97388f38e7f2ad2108814da3cd9875"
+    },
+    {
+      "id": "3249",
+      "name": "Redeye High Mage Robes",
+      "level": 50,
+      "image": "/armor-set-previews/archmage/3249.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 217194,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 352,
+        "y": 256,
+        "width": 344,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2017319",
+          "name": "Redeye Wrap",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017672",
+          "name": "Redeye Silkenwrap",
+          "slot": "BELT",
+          "modelId": 6052
+        },
+        {
+          "id": "2017314",
+          "name": "Redeye Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017317",
+          "name": "Redeye Slippers",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017316",
+          "name": "Redeye Braces",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017318",
+          "name": "Redeye Circlet",
+          "slot": "HELM",
+          "modelId": 4465
+        },
+        {
+          "id": "2017315",
+          "name": "Redeye Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 6179
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10901],[\"BELT\",6052],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",4465],[\"SHOULDER\",6179]]}",
+      "status": "ready",
+      "sha256": "7fadc3fde7e85cc36b23d6846d9a47ca572b1639d5ce558bcd7edfcb7dbae015"
+    },
+    {
+      "id": "3265",
+      "name": "Protector's High Mage's Robes",
+      "level": 10,
+      "image": "/armor-set-previews/archmage/3265.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 178267,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 343,
+        "y": 270,
+        "width": 364,
+        "height": 830
+      },
+      "normalizedScale": 0.7508433734939758,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "182012",
+          "name": "Protector's Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 6077
+        },
+        {
+          "id": "182036",
+          "name": "Protector's Slippers",
+          "slot": "BOOTS",
+          "modelId": 6897
+        },
+        {
+          "id": "182060",
+          "name": "Protector's Circlet",
+          "slot": "HELM",
+          "modelId": 4186
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6077],[\"BOOTS\",6897],[\"HELM\",4186]]}",
+      "status": "ready",
+      "sha256": "01e799a0908be70edb90796294a7453fac5b818b7a0fdaff6582047ac54d0093"
+    },
+    {
+      "id": "3319",
+      "name": "High Mage's Robes of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/archmage/3319.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 202788,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 354,
+        "y": 255,
+        "width": 348,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "5342",
+          "name": "Vale-Walker Silkenwrap",
+          "slot": "BELT",
+          "modelId": 6049
+        },
+        {
+          "id": "5222",
+          "name": "Vale-Walker Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 6050
+        },
+        {
+          "id": "5270",
+          "name": "Vale-Walker Slippers",
+          "slot": "BOOTS",
+          "modelId": 6990
+        },
+        {
+          "id": "5246",
+          "name": "Vale-Walker Braces",
+          "slot": "GLOVES",
+          "modelId": 6991
+        },
+        {
+          "id": "5294",
+          "name": "Vale-Walker Circlet",
+          "slot": "HELM",
+          "modelId": 7068
+        },
+        {
+          "id": "5366",
+          "name": "Vale-Walker Wind Crystal",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5318",
+          "name": "Vale-Walker Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 6051
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6049],[\"BODY\",6050],[\"BOOTS\",6990],[\"GLOVES\",6991],[\"HELM\",7068],[\"JEWELLERY1\",5139],[\"SHOULDER\",6051]]}",
+      "status": "ready",
+      "sha256": "658adc3ea41fad831723388a2f410af178dfe52f9105fb96dc99caa1654390df"
+    },
+    {
+      "id": "3335",
+      "name": "Holdfast High Mage's Robes",
+      "level": 30,
+      "image": "/armor-set-previews/archmage/3335.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 197501,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 354,
+        "y": 255,
+        "width": 348,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "182636",
+          "name": "Holdfast Silkenwrap",
+          "slot": "BELT",
+          "modelId": 6057
+        },
+        {
+          "id": "182572",
+          "name": "Holdfast Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 6058
+        },
+        {
+          "id": "182620",
+          "name": "Holdfast Slippers",
+          "slot": "BOOTS",
+          "modelId": 6996
+        },
+        {
+          "id": "182596",
+          "name": "Holdfast Braces",
+          "slot": "GLOVES",
+          "modelId": 6997
+        },
+        {
+          "id": "182524",
+          "name": "Holdfast Circlet",
+          "slot": "HELM",
+          "modelId": 7066
+        },
+        {
+          "id": "182548",
+          "name": "Holdfast Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 6059
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",6057],[\"BODY\",6058],[\"BOOTS\",6996],[\"GLOVES\",6997],[\"HELM\",7066],[\"SHOULDER\",6059]]}",
+      "status": "ready",
+      "sha256": "d79bc06d27365783dd4d21480b43ecb1124b167c7f7a5824793f925df2aa4ebf"
+    },
+    {
+      "id": "3923",
+      "name": "City-Watch High Mage's Robes",
+      "level": 20,
+      "image": "/armor-set-previews/archmage/3923.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 194409,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 351,
+        "y": 264,
+        "width": 347,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "5440",
+          "name": "City-Watch Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 6069
+        },
+        {
+          "id": "5488",
+          "name": "City-Watch Slippers",
+          "slot": "BOOTS",
+          "modelId": 6891
+        },
+        {
+          "id": "5464",
+          "name": "City-Watch Braces",
+          "slot": "GLOVES",
+          "modelId": 6892
+        },
+        {
+          "id": "5392",
+          "name": "City-Watch Circlet",
+          "slot": "HELM",
+          "modelId": 7065
+        },
+        {
+          "id": "5416",
+          "name": "City-Watch Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 6070
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6069],[\"BOOTS\",6891],[\"GLOVES\",6892],[\"HELM\",7065],[\"SHOULDER\",6070]]}",
+      "status": "ready",
+      "sha256": "71e68f81a5045323738afbf9faa0800b5a0d5a9f6bc3d8150d0220e2aa214411"
+    },
+    {
+      "id": "4011",
+      "name": "Decimator High Mage's Robes",
+      "level": 10,
+      "image": "/armor-set-previews/archmage/4011.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 220828,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 271,
+        "width": 362,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "430139",
+          "name": "Decimator Silkenwrap",
+          "slot": "BELT",
+          "modelId": 3632
+        },
+        {
+          "id": "430011",
+          "name": "Decimator Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 3633
+        },
+        {
+          "id": "430023",
+          "name": "Decimator Slippers",
+          "slot": "BOOTS",
+          "modelId": 3634
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3632],[\"BODY\",3633],[\"BOOTS\",3634]]}",
+      "status": "ready",
+      "sha256": "760c3e3d4f5554959cbb5d321dd3277c625254fa19cf6575db09ce48188e19eb"
+    },
+    {
+      "id": "4035",
+      "name": "Obliterator High Mage's Robes",
+      "level": 20,
+      "image": "/armor-set-previews/archmage/4035.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 212688,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 351,
+        "y": 264,
+        "width": 347,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "430059",
+          "name": "Obliterator Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 3639
+        },
+        {
+          "id": "430083",
+          "name": "Obliterator Slippers",
+          "slot": "BOOTS",
+          "modelId": 3640
+        },
+        {
+          "id": "430071",
+          "name": "Obliterator Braces",
+          "slot": "GLOVES",
+          "modelId": 3641
+        },
+        {
+          "id": "430155",
+          "name": "Obliterator Circlet",
+          "slot": "HELM",
+          "modelId": 3643
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3639],[\"BOOTS\",3640],[\"GLOVES\",3641],[\"HELM\",3643]]}",
+      "status": "ready",
+      "sha256": "87c5b01123d324b5594e39ce42744b04ae24346ca673405ace15572100b080ce"
+    },
+    {
+      "id": "4059",
+      "name": "Devastator High Mage's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/archmage/4059.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 201502,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 354,
+        "y": 256,
+        "width": 349,
+        "height": 845
+      },
+      "normalizedScale": 0.7375147928994082,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434407",
+          "name": "Devastator Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 3645
+        },
+        {
+          "id": "434371",
+          "name": "Devastator Slippers",
+          "slot": "BOOTS",
+          "modelId": 3646
+        },
+        {
+          "id": "434383",
+          "name": "Devastator Braces",
+          "slot": "GLOVES",
+          "modelId": 3647
+        },
+        {
+          "id": "435499",
+          "name": "Devastator Circlet",
+          "slot": "HELM",
+          "modelId": 3649
+        },
+        {
+          "id": "434395",
+          "name": "Devastator Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 3648
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3645],[\"BOOTS\",3646],[\"GLOVES\",3647],[\"HELM\",3649],[\"SHOULDER\",3648]]}",
+      "status": "ready",
+      "sha256": "39b3e40f84483066961c84403aae2a3c61a9ba0584b7db58b1a39818eb840b4c"
+    },
+    {
+      "id": "4083",
+      "name": "Annihilator High Mage's Robes",
+      "level": 40,
+      "image": "/armor-set-previews/archmage/4083.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 217953,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 351,
+        "y": 260,
+        "width": 346,
+        "height": 839
+      },
+      "normalizedScale": 0.7427890345649582,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "437876",
+          "name": "Annihilator Silkenwrap",
+          "slot": "BELT",
+          "modelId": 3650
+        },
+        {
+          "id": "434155",
+          "name": "Annihilator Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434107",
+          "name": "Annihilator Slippers",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434119",
+          "name": "Annihilator Braces",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434131",
+          "name": "Annihilator Circlet",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434143",
+          "name": "Annihilator Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3650],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "78a655649c3c212fd5e98f2f952c1bc0d866de7c7b7a3ee8ad55824a25908d20"
+    },
+    {
+      "id": "4110",
+      "name": "High Mage’s Robes of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/archmage/4110.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 190333,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 351,
+        "y": 279,
+        "width": 354,
+        "height": 820
+      },
+      "normalizedScale": 0.7599999999999999,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "431011",
+          "name": "Hoeth Robe of Carnage",
+          "slot": "BODY",
+          "modelId": 6074
+        },
+        {
+          "id": "431023",
+          "name": "Slippers of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6894
+        },
+        {
+          "id": "431139",
+          "name": "Braces of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6895
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",6074],[\"BOOTS\",6894],[\"GLOVES\",6895]]}",
+      "status": "ready",
+      "sha256": "0431723c9bad08d8b36bb4126ae21fdbb1fa16a4f36d392454447d5def9dd950"
+    },
+    {
+      "id": "4134",
+      "name": "High Mage's Robes of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/archmage/4134.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 233137,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 344,
+        "y": 277,
+        "width": 362,
+        "height": 822
+      },
+      "normalizedScale": 0.7581508515815084,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "431059",
+          "name": "Hoeth Robe of Havoc",
+          "slot": "BODY",
+          "modelId": 3639
+        },
+        {
+          "id": "431071",
+          "name": "Slippers of Havoc",
+          "slot": "BOOTS",
+          "modelId": 3640
+        },
+        {
+          "id": "431083",
+          "name": "Braces of Havoc",
+          "slot": "GLOVES",
+          "modelId": 3641
+        },
+        {
+          "id": "431155",
+          "name": "Highmantle of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 6185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3639],[\"BOOTS\",3640],[\"GLOVES\",3641],[\"SHOULDER\",6185]]}",
+      "status": "ready",
+      "sha256": "dc6148e3f41634a1bcc386f74b7482cafca530801802cdefb4eef72cd87f2cde"
+    },
+    {
+      "id": "4158",
+      "name": "High Mage's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/archmage/4158.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 190674,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 360,
+        "y": 251,
+        "width": 335,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434503",
+          "name": "Hoeth Robe of Mayhem",
+          "slot": "BODY",
+          "modelId": 3645
+        },
+        {
+          "id": "434467",
+          "name": "Slippers of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 3646
+        },
+        {
+          "id": "434479",
+          "name": "Braces of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 3647
+        },
+        {
+          "id": "435547",
+          "name": "Circlet of Mayhem",
+          "slot": "HELM",
+          "modelId": 6184
+        },
+        {
+          "id": "434491",
+          "name": "Highmantle of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 6182
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3645],[\"BOOTS\",3646],[\"GLOVES\",3647],[\"HELM\",6184],[\"SHOULDER\",6182]]}",
+      "status": "ready",
+      "sha256": "707cfca5ccce50afb0e7449c18eda465f28ebd97dfe92f6b0b5be274145687cf"
+    },
+    {
+      "id": "4182",
+      "name": "High Mage's Robes of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/archmage/4182.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 218714,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 264,
+        "width": 348,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "437924",
+          "name": "Silkenwrap of Ruin",
+          "slot": "BELT",
+          "modelId": 3650
+        },
+        {
+          "id": "434851",
+          "name": "Hoeth Robe of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434803",
+          "name": "Slippers of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434815",
+          "name": "Braces of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434827",
+          "name": "Circlet of Ruin",
+          "slot": "HELM",
+          "modelId": 8267
+        },
+        {
+          "id": "434839",
+          "name": "Highmantle of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3650],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8267],[\"SHOULDER\",8256]]}",
+      "status": "ready",
+      "sha256": "16b2f25b30bbf64802e6c9ba4d5ff9054d77f0a5ecc609090627960ba2b77882"
+    },
+    {
+      "id": "4323",
+      "name": "Keeper's High Mage's Robes",
+      "level": 20,
+      "image": "/armor-set-previews/archmage/4323.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 207557,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 354,
+        "y": 255,
+        "width": 348,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "433011",
+          "name": "Keeper's Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433023",
+          "name": "Keeper's Slippers",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435523",
+          "name": "Keeper's Braces",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432963",
+          "name": "Keeper's Circlet",
+          "slot": "HELM",
+          "modelId": 7064
+        },
+        {
+          "id": "432987",
+          "name": "Keeper's Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",7064],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "5c630b07e21ba984c4341460fb742358e244bfe6a03bdf11bf9c57b97a5accd8"
+    },
+    {
+      "id": "4347",
+      "name": "Bloodlord High Mage Robes",
+      "level": 55,
+      "image": "/armor-set-previews/archmage/4347.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 189454,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 353,
+        "y": 257,
+        "width": 342,
+        "height": 827
+      },
+      "normalizedScale": 0.7535671100362756,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "10687",
+          "name": "Bloodlord Wrap",
+          "slot": "BACK",
+          "modelId": 10134
+        },
+        {
+          "id": "10638",
+          "name": "Bloodlord Silkenwrap",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "10633",
+          "name": "Bloodlord Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "10635",
+          "name": "Bloodlord Slippers",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "10634",
+          "name": "Bloodlord Braces",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "10636",
+          "name": "Bloodlord Circlet",
+          "slot": "HELM",
+          "modelId": 3661
+        },
+        {
+          "id": "10637",
+          "name": "Bloodlord Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 3660
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10134],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",3661],[\"SHOULDER\",3660]]}",
+      "status": "ready",
+      "sha256": "c6027d3c7174e2843cbd1eecfe163ec588b2cfc4f56d79c6b7b7818745a2ca01"
+    },
+    {
+      "id": "4371",
+      "name": "Sentinel's High Mage Robes",
+      "level": 60,
+      "image": "/armor-set-previews/archmage/4371.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 218709,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 357,
+        "y": 264,
+        "width": 334,
+        "height": 833
+      },
+      "normalizedScale": 0.7481392557022808,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434683",
+          "name": "Sentinel Silkenwrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434719",
+          "name": "Sentinel Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434659",
+          "name": "Sentinel Slippers",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434671",
+          "name": "Sentinel Braces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434707",
+          "name": "Sentinel Circlet",
+          "slot": "HELM",
+          "modelId": 8214
+        },
+        {
+          "id": "499919",
+          "name": "Sentinel Wind Ring",
+          "slot": "JEWELLERY3",
+          "modelId": 968
+        },
+        {
+          "id": "434695",
+          "name": "Sentinel Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 8206
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",8214],[\"JEWELLERY3\",968],[\"SHOULDER\",8206]]}",
+      "status": "ready",
+      "sha256": "bc41c81e907d93bd1aeb49fda477f5794bb6e974849a27a0b484f32aff67ee60"
+    },
+    {
+      "id": "4395",
+      "name": "Darkpromise High Mage Robes",
+      "level": 65,
+      "image": "/armor-set-previews/archmage/4395.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 224629,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 353,
+        "y": 251,
+        "width": 342,
+        "height": 848
+      },
+      "normalizedScale": 0.7349056603773584,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "421084",
+          "name": "Darkpromise Wrap",
+          "slot": "BACK",
+          "modelId": 11945
+        },
+        {
+          "id": "421072",
+          "name": "Darkpromise Silkenwrap",
+          "slot": "BELT",
+          "modelId": 3656
+        },
+        {
+          "id": "421012",
+          "name": "Darkpromise Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 3657
+        },
+        {
+          "id": "421048",
+          "name": "Darkpromise Slippers",
+          "slot": "BOOTS",
+          "modelId": 3658
+        },
+        {
+          "id": "421060",
+          "name": "Darkpromise Braces",
+          "slot": "GLOVES",
+          "modelId": 3659
+        },
+        {
+          "id": "421036",
+          "name": "Darkpromise Circlet",
+          "slot": "HELM",
+          "modelId": 4464
+        },
+        {
+          "id": "421024",
+          "name": "Darkpromise Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 5046
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11945],[\"BELT\",3656],[\"BODY\",3657],[\"BOOTS\",3658],[\"GLOVES\",3659],[\"HELM\",4464],[\"SHOULDER\",5046]]}",
+      "status": "ready",
+      "sha256": "dd0d16305d2c0384b73757d411c2859d9c1c5c3d04b9b5a8ccbb96949d89c51a"
+    },
+    {
+      "id": "4419",
+      "name": "Conqueror's High Mage Robes",
+      "level": 50,
+      "image": "/armor-set-previews/archmage/3011.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 227881,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 256,
+        "width": 349,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434251",
+          "name": "Conqueror Silkenwrap",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434287",
+          "name": "Conqueror Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434227",
+          "name": "Conqueror Slippers",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434239",
+          "name": "Conqueror Braces",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434275",
+          "name": "Conqueror Circlet",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434263",
+          "name": "Conqueror Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3011",
+      "sha256": "7047b4f62ccff0fa0177b0776ddd262c2b86622e4f79025e644ea9dca4d31b5a",
+      "reusedFrom": {
+        "career": "ARCHMAGE",
+        "setId": "3011",
+        "image": "/armor-set-previews/archmage/3011.png"
+      }
+    },
+    {
+      "id": "4443",
+      "name": "Invader's High Mage Robes",
+      "level": 55,
+      "image": "/armor-set-previews/archmage/4443.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 218854,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 355,
+        "y": 263,
+        "width": 338,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434947",
+          "name": "Invader Silkenwrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "434983",
+          "name": "Invader Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434923",
+          "name": "Invader Slippers",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434935",
+          "name": "Invader Braces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "434971",
+          "name": "Invader Circlet",
+          "slot": "HELM",
+          "modelId": 4463
+        },
+        {
+          "id": "437011",
+          "name": "Invader Wind Crystal",
+          "slot": "JEWELLERY4",
+          "modelId": 3902
+        },
+        {
+          "id": "434959",
+          "name": "Invader Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 4768
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",4463],[\"JEWELLERY4\",3902],[\"SHOULDER\",4768]]}",
+      "status": "ready",
+      "sha256": "21cb130686316b89c51412e1d46466bda6a7ed6303652ccd3c8a7e80ab59c914"
+    },
+    {
+      "id": "4467",
+      "name": "Warlord's High Mage Robes",
+      "level": 70,
+      "image": "/armor-set-previews/archmage/4467.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 258313,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 331,
+        "y": 246,
+        "width": 363,
+        "height": 854
+      },
+      "normalizedScale": 0.7297423887587822,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "14157",
+          "name": "Warlord Wrap",
+          "slot": "BACK",
+          "modelId": 7305
+        },
+        {
+          "id": "435115",
+          "name": "Warlord Silkenwrap",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435139",
+          "name": "Warlord Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435067",
+          "name": "Warlord Slippers",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435079",
+          "name": "Warlord Braces",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435127",
+          "name": "Warlord Circlet",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435091",
+          "name": "Warlord Wind Ring",
+          "slot": "JEWELLERY4",
+          "modelId": 968
+        },
+        {
+          "id": "435103",
+          "name": "Warlord Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7305],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",968],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "641f2c84263bff46bac87bd9fa5d55b9887ec7bdfd59fc98df60f3c134267fca"
+    },
+    {
+      "id": "4491",
+      "name": "King's Ransom High Mage's Robes",
+      "level": 65,
+      "image": "/armor-set-previews/archmage/4491.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 279970,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 331,
+        "y": 251,
+        "width": 363,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "435307",
+          "name": "Sovereign Wrap of the Greatsage",
+          "slot": "BACK",
+          "modelId": 7305
+        },
+        {
+          "id": "435283",
+          "name": "Sovereign Silkenwrap of the Greatsage",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435319",
+          "name": "Sovereign Hoeth Robe of the Greatsage",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435235",
+          "name": "Sovereign Slippers of the Greatsage",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435247",
+          "name": "Sovereign Braces of the Greatsage",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435295",
+          "name": "Sovereign Circlet of the Greatsage",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435259",
+          "name": "Sovereign Windcrystal of the Greatsage",
+          "slot": "JEWELLERY4",
+          "modelId": 3902
+        },
+        {
+          "id": "435271",
+          "name": "Sovereign Highmantle of the Greatsage",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7305],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",3902],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "3603b44a14ceca32ccb78c00d3bf77f4fa3b10c04525497eee7d993a07d44f51"
+    },
+    {
+      "id": "4919",
+      "name": "Tracker's High Mage Robes",
+      "level": 20,
+      "image": "/armor-set-previews/archmage/4919.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 233958,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 344,
+        "y": 278,
+        "width": 361,
+        "height": 822
+      },
+      "normalizedScale": 0.7581508515815084,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "432011",
+          "name": "Tracker's Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 3639
+        },
+        {
+          "id": "432023",
+          "name": "Tracker's Slippers",
+          "slot": "BOOTS",
+          "modelId": 3640
+        },
+        {
+          "id": "432035",
+          "name": "Tracker's Braces",
+          "slot": "GLOVES",
+          "modelId": 3641
+        },
+        {
+          "id": "432083",
+          "name": "Tracker's Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 6186
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3639],[\"BOOTS\",3640],[\"GLOVES\",3641],[\"SHOULDER\",6186]]}",
+      "status": "ready",
+      "sha256": "ea2779f32aded5facf5dc3b6e1e620c7d244ce016a44a69e525338088ec0f341"
+    },
+    {
+      "id": "4935",
+      "name": "Stalker's High Mage Robes",
+      "level": 30,
+      "image": "/armor-set-previews/archmage/4935.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 199668,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 354,
+        "y": 255,
+        "width": 348,
+        "height": 846
+      },
+      "normalizedScale": 0.7366430260047281,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "434599",
+          "name": "Stalker's Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 3645
+        },
+        {
+          "id": "434563",
+          "name": "Stalker's Slippers",
+          "slot": "BOOTS",
+          "modelId": 3646
+        },
+        {
+          "id": "434575",
+          "name": "Stalker's Braces",
+          "slot": "GLOVES",
+          "modelId": 3647
+        },
+        {
+          "id": "435571",
+          "name": "Stalker's Circlet",
+          "slot": "HELM",
+          "modelId": 6183
+        },
+        {
+          "id": "434587",
+          "name": "Stalker's Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 6181
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3645],[\"BOOTS\",3646],[\"GLOVES\",3647],[\"HELM\",6183],[\"SHOULDER\",6181]]}",
+      "status": "ready",
+      "sha256": "082c398ef64f10831ed70eb4dbe83c35bd8e45eaa6c57ccf16f92ba100f856b8"
+    },
+    {
+      "id": "6019",
+      "name": "Braggart's High Mage Robes",
+      "level": 10,
+      "image": "/armor-set-previews/archmage/4011.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 220828,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 271,
+        "width": 362,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "13000270",
+          "name": "Silkenwrap of the Braggart",
+          "slot": "BELT",
+          "modelId": 3632
+        },
+        {
+          "id": "13000019",
+          "name": "Hoeth Robe of the Braggart",
+          "slot": "BODY",
+          "modelId": 3633
+        },
+        {
+          "id": "13000043",
+          "name": "Slippers of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 3634
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3632],[\"BODY\",3633],[\"BOOTS\",3634]]}",
+      "status": "ready",
+      "reusedFromSetId": "4011",
+      "sha256": "760c3e3d4f5554959cbb5d321dd3277c625254fa19cf6575db09ce48188e19eb",
+      "reusedFrom": {
+        "career": "ARCHMAGE",
+        "setId": "4011",
+        "image": "/armor-set-previews/archmage/4011.png"
+      }
+    },
+    {
+      "id": "6043",
+      "name": "Challenger's High Mage Robes",
+      "level": 20,
+      "image": "/armor-set-previews/archmage/6043.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 233548,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 344,
+        "y": 279,
+        "width": 362,
+        "height": 822
+      },
+      "normalizedScale": 0.7581508515815084,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "13000067",
+          "name": "Hoeth Robe of the Challenger",
+          "slot": "BODY",
+          "modelId": 3639
+        },
+        {
+          "id": "13000115",
+          "name": "Slippers of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 3640
+        },
+        {
+          "id": "13000091",
+          "name": "Braces of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 3641
+        },
+        {
+          "id": "13000294",
+          "name": "Highmantle of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 3642
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3639],[\"BOOTS\",3640],[\"GLOVES\",3641],[\"SHOULDER\",3642]]}",
+      "status": "ready",
+      "sha256": "393313fbc1804487396b3963cfbad042d409462639b6db57d9bdac7c0506d040"
+    },
+    {
+      "id": "6067",
+      "name": "Duelist's High Mage Robes",
+      "level": 30,
+      "image": "/armor-set-previews/archmage/4059.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 201502,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 354,
+        "y": 256,
+        "width": 349,
+        "height": 845
+      },
+      "normalizedScale": 0.7375147928994082,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "13000139",
+          "name": "Hoeth Robe of the Duelist",
+          "slot": "BODY",
+          "modelId": 3645
+        },
+        {
+          "id": "13000187",
+          "name": "Slippers of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 3646
+        },
+        {
+          "id": "13000163",
+          "name": "Braces of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 3647
+        },
+        {
+          "id": "13000211",
+          "name": "Circlet of the Duelist",
+          "slot": "HELM",
+          "modelId": 3649
+        },
+        {
+          "id": "13000235",
+          "name": "Highmantle of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 3648
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",3645],[\"BOOTS\",3646],[\"GLOVES\",3647],[\"HELM\",3649],[\"SHOULDER\",3648]]}",
+      "status": "ready",
+      "reusedFromSetId": "4059",
+      "sha256": "39b3e40f84483066961c84403aae2a3c61a9ba0584b7db58b1a39818eb840b4c",
+      "reusedFrom": {
+        "career": "ARCHMAGE",
+        "setId": "4059",
+        "image": "/armor-set-previews/archmage/4059.png"
+      }
+    },
+    {
+      "id": "6091",
+      "name": "Mercenary High Mage's Robes",
+      "level": 40,
+      "image": "/armor-set-previews/archmage/4083.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 217953,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 351,
+        "y": 260,
+        "width": 346,
+        "height": 839
+      },
+      "normalizedScale": 0.7427890345649582,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "437900",
+          "name": "Silkenwrap of the Mercenary",
+          "slot": "BELT",
+          "modelId": 3650
+        },
+        {
+          "id": "129837976",
+          "name": "Hoeth Robe of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837978",
+          "name": "Slippers of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837977",
+          "name": "Braces of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837974",
+          "name": "Circlet of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837975",
+          "name": "Highmantle of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",3650],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4083",
+      "sha256": "78a655649c3c212fd5e98f2f952c1bc0d866de7c7b7a3ee8ad55824a25908d20",
+      "reusedFrom": {
+        "career": "ARCHMAGE",
+        "setId": "4083",
+        "image": "/armor-set-previews/archmage/4083.png"
+      }
+    },
+    {
+      "id": "7056",
+      "name": "Onslaught High Mage Robes",
+      "level": 60,
+      "image": "/armor-set-previews/archmage/7056.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 213722,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 358,
+        "y": 258,
+        "width": 339,
+        "height": 827
+      },
+      "normalizedScale": 0.7535671100362756,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "2017155",
+          "name": "Onslaught Wrap",
+          "slot": "BACK",
+          "modelId": 11002
+        },
+        {
+          "id": "2017131",
+          "name": "Onslaught Silkenwrap",
+          "slot": "BELT",
+          "modelId": 6049
+        },
+        {
+          "id": "2017097",
+          "name": "Onslaught Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017099",
+          "name": "Onslaught Slippers",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017098",
+          "name": "Onslaught Braces",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017095",
+          "name": "Onslaught Circlet",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "2017096",
+          "name": "Onslaught Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11002],[\"BELT\",6049],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8213],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "8f47fad322834195d4f62cafb584e596b1063eb5b8a0fbcaff3dc48d89338aa2"
+    },
+    {
+      "id": "7119",
+      "name": "Vanquisher High Mage Robes",
+      "level": 60,
+      "image": "/armor-set-previews/archmage/7119.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 190329,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 360,
+        "y": 278,
+        "width": 327,
+        "height": 806
+      },
+      "normalizedScale": 0.7732009925558312,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "3348",
+          "name": "Vanquisher Wrap",
+          "slot": "BACK",
+          "modelId": 11002
+        },
+        {
+          "id": "3331",
+          "name": "Vanquisher Silkenwrap",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3211",
+          "name": "Vanquisher Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3259",
+          "name": "Vanquisher Slippers",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3235",
+          "name": "Vanquisher Braces",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3283",
+          "name": "Vanquisher Circlet",
+          "slot": "HELM",
+          "modelId": 4462
+        },
+        {
+          "id": "3307",
+          "name": "Vanquisher Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 6178
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11002],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",4462],[\"SHOULDER\",6178]]}",
+      "status": "ready",
+      "sha256": "8b7aa7c15c09ee17f51faa28dc277eb3bdbc38e9f6e5908d38458a9b08c13be4"
+    },
+    {
+      "id": "7143",
+      "name": "Oppressor High Mage Robes",
+      "level": 60,
+      "image": "/armor-set-previews/archmage/7119.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 190329,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 360,
+        "y": 278,
+        "width": 327,
+        "height": 806
+      },
+      "normalizedScale": 0.7732009925558312,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "3372",
+          "name": "Oppressor Wrap",
+          "slot": "BACK",
+          "modelId": 11002
+        },
+        {
+          "id": "3187",
+          "name": "Oppressor Silkenwrap",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3067",
+          "name": "Oppressor Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3115",
+          "name": "Oppressor Slippers",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3091",
+          "name": "Oppressor Braces",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3139",
+          "name": "Oppressor Circlet",
+          "slot": "HELM",
+          "modelId": 4462
+        },
+        {
+          "id": "3163",
+          "name": "Oppressor Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 6178
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11002],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",4462],[\"SHOULDER\",6178]]}",
+      "status": "ready",
+      "reusedFromSetId": "7119",
+      "sha256": "8b7aa7c15c09ee17f51faa28dc277eb3bdbc38e9f6e5908d38458a9b08c13be4",
+      "reusedFrom": {
+        "career": "ARCHMAGE",
+        "setId": "7119",
+        "image": "/armor-set-previews/archmage/7119.png"
+      }
+    },
+    {
+      "id": "7169",
+      "name": "Triumphant High Mage Robes",
+      "level": 65,
+      "image": "/armor-set-previews/archmage/7169.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 223236,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 356,
+        "y": 256,
+        "width": 335,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "4738",
+          "name": "Triumphant Wrap",
+          "slot": "BACK",
+          "modelId": 10134
+        },
+        {
+          "id": "4739",
+          "name": "Triumphant Silkenwrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4733",
+          "name": "Triumphant Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4735",
+          "name": "Triumphant Slippers",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4734",
+          "name": "Triumphant Braces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4736",
+          "name": "Triumphant Circlet",
+          "slot": "HELM",
+          "modelId": 4463
+        },
+        {
+          "id": "5130",
+          "name": "Triumphant Wind Crystal",
+          "slot": "JEWELLERY3",
+          "modelId": 964
+        },
+        {
+          "id": "4737",
+          "name": "Triumphant Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 4768
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10134],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",4463],[\"JEWELLERY3\",964],[\"SHOULDER\",4768]]}",
+      "status": "ready",
+      "sha256": "29d0af4e2a6420a1be52bdd456fb9ac7f7e0f479f785a0ef5f112dc990507951"
+    },
+    {
+      "id": "7193",
+      "name": "Victorious High Mage Robes",
+      "level": 65,
+      "image": "/armor-set-previews/archmage/7169.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 223236,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 356,
+        "y": 256,
+        "width": 335,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "ARCHMAGE",
+      "race": "HIGH_ELF",
+      "characterId": "860416",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/hef.glb",
+      "items": [
+        {
+          "id": "4906",
+          "name": "Victorious Wrap",
+          "slot": "BACK",
+          "modelId": 10134
+        },
+        {
+          "id": "4907",
+          "name": "Victorious Silkenwrap",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4901",
+          "name": "Victorious Hoeth Robe",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4903",
+          "name": "Victorious Slippers",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4902",
+          "name": "Victorious Braces",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4904",
+          "name": "Victorious Circlet",
+          "slot": "HELM",
+          "modelId": 4463
+        },
+        {
+          "id": "5154",
+          "name": "Victorious Wind Crystal",
+          "slot": "JEWELLERY3",
+          "modelId": 964
+        },
+        {
+          "id": "4905",
+          "name": "Victorious Highmantle",
+          "slot": "SHOULDER",
+          "modelId": 4768
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"ARCHMAGE\",\"race\":\"HIGH_ELF\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10134],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",4463],[\"JEWELLERY3\",964],[\"SHOULDER\",4768]]}",
+      "status": "ready",
+      "reusedFromSetId": "7169",
+      "sha256": "29d0af4e2a6420a1be52bdd456fb9ac7f7e0f479f785a0ef5f112dc990507951",
+      "reusedFrom": {
+        "career": "ARCHMAGE",
+        "setId": "7169",
+        "image": "/armor-set-previews/archmage/7169.png"
+      }
+    }
+  ]
+}

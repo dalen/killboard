@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:01.977Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "BRIGHT_WIZARD",
+  "character": {
+    "id": "3147008",
+    "gender": "MALE",
+    "career": "BRIGHT_WIZARD",
+    "race": "EMPIRE"
+  },
+  "discoveredSetIds": [
+    "3006",
+    "3110",
+    "3192",
+    "3240",
+    "3260",
+    "3310",
+    "3330",
+    "3918",
+    "4006",
+    "4030",
+    "4054",
+    "4078",
+    "4105",
+    "4129",
+    "4153",
+    "4177",
+    "4318",
+    "4342",
+    "4366",
+    "4390",
+    "4414",
+    "4438",
+    "4462",
+    "4486",
+    "4910",
+    "4930",
+    "6010",
+    "6034",
+    "6058",
+    "6088",
+    "7047",
+    "7111",
+    "7134",
+    "7160",
+    "7184"
+  ],
+  "sets": [
+    {
+      "id": "3006",
+      "name": "Dominator's Firecaller Robes",
+      "level": 50,
+      "image": "/armor-set-previews/bright-wizard/3006.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 258579,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 329,
+        "y": 288,
+        "width": 430,
+        "height": 810
+      },
+      "normalizedScale": 0.7693827160493827,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "1730",
+          "name": "Dominator Keysash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1766",
+          "name": "Dominator Flamerobe",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1706",
+          "name": "Dominator Ashboots",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1718",
+          "name": "Dominator Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1754",
+          "name": "Dominator Grille",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1742",
+          "name": "Dominator Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "5689a9f2679a364996b66dcdfd16e38e4fd84689c8a41e0aa1e41564403993a7"
+    },
+    {
+      "id": "3110",
+      "name": "Firecaller's Robes of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/bright-wizard/3110.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 270129,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 327,
+        "y": 234,
+        "width": 436,
+        "height": 865
+      },
+      "normalizedScale": 0.7204624277456647,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "1993",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1911",
+          "name": "Beastlord Flamerobe",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "1935",
+          "name": "Beastlord Grille",
+          "slot": "HELM",
+          "modelId": 8216
+        },
+        {
+          "id": "2031",
+          "name": "Beastlord Ember Ring",
+          "slot": "JEWELLERY1",
+          "modelId": 967
+        },
+        {
+          "id": "2055",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 6706
+        },
+        {
+          "id": "1959",
+          "name": "Beastlord Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 8203
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",8253],[\"HELM\",8216],[\"JEWELLERY1\",967],[\"POCKET2\",6706],[\"SHOULDER\",8203]]}",
+      "status": "ready",
+      "sha256": "5cca1d8bc644b2b32309745778480d85a268c2dbff0e64b1a741b0736e91b030"
+    },
+    {
+      "id": "3192",
+      "name": "Hunter's Firecaller's Robes",
+      "level": 10,
+      "image": "/armor-set-previews/bright-wizard/3192.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 178958,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 259,
+        "width": 410,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "2646",
+          "name": "Hunter's Flamerobe",
+          "slot": "BODY",
+          "modelId": 6077
+        },
+        {
+          "id": "2670",
+          "name": "Hunter's Ashboots",
+          "slot": "BOOTS",
+          "modelId": 6897
+        },
+        {
+          "id": "7511",
+          "name": "Hunter's Scoarchguards",
+          "slot": "GLOVES",
+          "modelId": 6898
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6077],[\"BOOTS\",6897],[\"GLOVES\",6898]]}",
+      "status": "ready",
+      "sha256": "f7c9b4c5532c51e642908cdef1930827e62d933366417e16a3b5f224823983c7"
+    },
+    {
+      "id": "3240",
+      "name": "Redeye Firecaller Robes",
+      "level": 50,
+      "image": "/armor-set-previews/bright-wizard/3240.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 275137,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 306,
+        "y": 284,
+        "width": 512,
+        "height": 814
+      },
+      "normalizedScale": 0.7656019656019655,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "2017265",
+          "name": "Redeye Keymantle",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017663",
+          "name": "Redeye Keysash",
+          "slot": "BELT",
+          "modelId": 6041
+        },
+        {
+          "id": "2017260",
+          "name": "Redeye Flamerobe",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "2017263",
+          "name": "Redeye Ashboots",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "2017262",
+          "name": "Redeye Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "2017264",
+          "name": "Redeye Grille",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "2017261",
+          "name": "Redeye Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",6041],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8212],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "3ec77b6c3812b1cb8d54cb6e1b5d43018bcdca5e36334c3c47cec05e7df6be59"
+    },
+    {
+      "id": "3260",
+      "name": "Protector's Firecaller's Robes",
+      "level": 10,
+      "image": "/armor-set-previews/bright-wizard/3260.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 181200,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 252,
+        "width": 410,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "182007",
+          "name": "Protector's Flamerobe",
+          "slot": "BODY",
+          "modelId": 6077
+        },
+        {
+          "id": "182031",
+          "name": "Protector's Ashboots",
+          "slot": "BOOTS",
+          "modelId": 6897
+        },
+        {
+          "id": "182055",
+          "name": "Protector's Grille",
+          "slot": "HELM",
+          "modelId": 2591
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6077],[\"BOOTS\",6897],[\"HELM\",2591]]}",
+      "status": "ready",
+      "sha256": "4863f220909d8afd9d6fc282216370079366d3fa649310836d366d1de6b3c912"
+    },
+    {
+      "id": "3310",
+      "name": "Firecaller's Robes of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/bright-wizard/3310.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 246293,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 323,
+        "y": 263,
+        "width": 442,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "5333",
+          "name": "Vale-Walker Keysash",
+          "slot": "BELT",
+          "modelId": 6049
+        },
+        {
+          "id": "5213",
+          "name": "Vale-Walker Flamerobe",
+          "slot": "BODY",
+          "modelId": 6050
+        },
+        {
+          "id": "5261",
+          "name": "Vale-Walker Ashboots",
+          "slot": "BOOTS",
+          "modelId": 6990
+        },
+        {
+          "id": "5237",
+          "name": "Vale-Walker Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 6991
+        },
+        {
+          "id": "5285",
+          "name": "Vale-Walker Grille",
+          "slot": "HELM",
+          "modelId": 7070
+        },
+        {
+          "id": "5357",
+          "name": "Vale-Walker Flamestone",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5309",
+          "name": "Vale-Walker Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 6043
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6049],[\"BODY\",6050],[\"BOOTS\",6990],[\"GLOVES\",6991],[\"HELM\",7070],[\"JEWELLERY1\",5139],[\"SHOULDER\",6043]]}",
+      "status": "ready",
+      "sha256": "572088279897c2cd95146ba8a271e0313345d883bf24f9df9ed374c46bd8e5a2"
+    },
+    {
+      "id": "3330",
+      "name": "Holdfast Firecaller's Robes",
+      "level": 30,
+      "image": "/armor-set-previews/bright-wizard/3330.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 235354,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 349,
+        "y": 263,
+        "width": 405,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "182631",
+          "name": "Holdfast Keysash",
+          "slot": "BELT",
+          "modelId": 6057
+        },
+        {
+          "id": "182563",
+          "name": "Holdfast Flamerobe",
+          "slot": "BODY",
+          "modelId": 6058
+        },
+        {
+          "id": "182611",
+          "name": "Holdfast Ashboots",
+          "slot": "BOOTS",
+          "modelId": 6996
+        },
+        {
+          "id": "182587",
+          "name": "Holdfast Scoarchguards",
+          "slot": "GLOVES",
+          "modelId": 6997
+        },
+        {
+          "id": "182515",
+          "name": "Holdfast Grille",
+          "slot": "HELM",
+          "modelId": 7066
+        },
+        {
+          "id": "182539",
+          "name": "Holdfast Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 6059
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6057],[\"BODY\",6058],[\"BOOTS\",6996],[\"GLOVES\",6997],[\"HELM\",7066],[\"SHOULDER\",6059]]}",
+      "status": "ready",
+      "sha256": "563ba70fbbeb89e9df89f2136c54671f32169df04b7fc6aac7b09e2fa8d2e371"
+    },
+    {
+      "id": "3918",
+      "name": "City-Watch Firecaller's Robes",
+      "level": 20,
+      "image": "/armor-set-previews/bright-wizard/3918.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 196772,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 352,
+        "y": 289,
+        "width": 395,
+        "height": 810
+      },
+      "normalizedScale": 0.7693827160493827,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "5431",
+          "name": "City-Watch Flamerobe",
+          "slot": "BODY",
+          "modelId": 6069
+        },
+        {
+          "id": "5479",
+          "name": "City-Watch Ashboots",
+          "slot": "BOOTS",
+          "modelId": 6891
+        },
+        {
+          "id": "5455",
+          "name": "City-Watch Scoarchguards",
+          "slot": "GLOVES",
+          "modelId": 6892
+        },
+        {
+          "id": "5383",
+          "name": "City-Watch Grille",
+          "slot": "HELM",
+          "modelId": 7065
+        },
+        {
+          "id": "5407",
+          "name": "City-Watch Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 6070
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6069],[\"BOOTS\",6891],[\"GLOVES\",6892],[\"HELM\",7065],[\"SHOULDER\",6070]]}",
+      "status": "ready",
+      "sha256": "a59ed50cd6d32c84bbdeb9301bee63a96934d2e4d18432ed2efb668f4506ad26"
+    },
+    {
+      "id": "4006",
+      "name": "Decimator Firecaller's Robes",
+      "level": 10,
+      "image": "/armor-set-previews/bright-wizard/4006.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 196610,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 252,
+        "width": 410,
+        "height": 848
+      },
+      "normalizedScale": 0.7349056603773584,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "430130",
+          "name": "Decimator Keysash",
+          "slot": "BELT",
+          "modelId": 2586
+        },
+        {
+          "id": "430006",
+          "name": "Decimator Flamerobe",
+          "slot": "BODY",
+          "modelId": 2587
+        },
+        {
+          "id": "430018",
+          "name": "Decimator Ashboots",
+          "slot": "BOOTS",
+          "modelId": 2588
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2586],[\"BODY\",2587],[\"BOOTS\",2588]]}",
+      "status": "ready",
+      "sha256": "230a4679fa607552720acab184d1924e7ef8a749c9b724f2b75964b930d2aafb"
+    },
+    {
+      "id": "4030",
+      "name": "Obliterator Firecaller's Robes",
+      "level": 20,
+      "image": "/armor-set-previews/bright-wizard/4030.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 191726,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 259,
+        "width": 410,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "430054",
+          "name": "Obliterator Flamerobe",
+          "slot": "BODY",
+          "modelId": 2593
+        },
+        {
+          "id": "430078",
+          "name": "Obliterator Ashboots",
+          "slot": "BOOTS",
+          "modelId": 2594
+        },
+        {
+          "id": "430066",
+          "name": "Obliterator Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 2595
+        },
+        {
+          "id": "430150",
+          "name": "Obliterator Grille",
+          "slot": "HELM",
+          "modelId": 2597
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2593],[\"BOOTS\",2594],[\"GLOVES\",2595],[\"HELM\",2597]]}",
+      "status": "ready",
+      "sha256": "3b9616b0cbe61bfd793c779713a99d66d918fada052c3964327ecc0c67e9692f"
+    },
+    {
+      "id": "4054",
+      "name": "Devastator Firecaller's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/bright-wizard/4054.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 210313,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 263,
+        "width": 406,
+        "height": 837
+      },
+      "normalizedScale": 0.7445639187574671,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434402",
+          "name": "Devastator Flamerobe",
+          "slot": "BODY",
+          "modelId": 2599
+        },
+        {
+          "id": "434366",
+          "name": "Devastator Ashboots",
+          "slot": "BOOTS",
+          "modelId": 2600
+        },
+        {
+          "id": "434378",
+          "name": "Devastator Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 2601
+        },
+        {
+          "id": "435494",
+          "name": "Devastator Grille",
+          "slot": "HELM",
+          "modelId": 2603
+        },
+        {
+          "id": "434390",
+          "name": "Devastator Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 2602
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2599],[\"BOOTS\",2600],[\"GLOVES\",2601],[\"HELM\",2603],[\"SHOULDER\",2602]]}",
+      "status": "ready",
+      "sha256": "3a01ebc563f5b1c0ec03768f359bc8f538913f551a606f444377a870415cc123"
+    },
+    {
+      "id": "4078",
+      "name": "Annihilator Firecaller's Robes",
+      "level": 40,
+      "image": "/armor-set-previews/bright-wizard/4078.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 240471,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 328,
+        "y": 273,
+        "width": 430,
+        "height": 825
+      },
+      "normalizedScale": 0.7553939393939393,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "437871",
+          "name": "Annihilator Keysash",
+          "slot": "BELT",
+          "modelId": 2604
+        },
+        {
+          "id": "434150",
+          "name": "Annihilator Flamerobe",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434102",
+          "name": "Annihilator Ashboots",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434114",
+          "name": "Annihilator Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434126",
+          "name": "Annihilator Grille",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434138",
+          "name": "Annihilator Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2604],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "89a576bf9c93ee5325eb6df3b8aa88b9880635322d630aaeb1292bfe96c727cb"
+    },
+    {
+      "id": "4105",
+      "name": "Firecaller’s Robes of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/bright-wizard/4105.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 178662,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 257,
+        "width": 411,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "431006",
+          "name": "Flamerobe of Carnage",
+          "slot": "BODY",
+          "modelId": 6074
+        },
+        {
+          "id": "431018",
+          "name": "Ashboots of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6894
+        },
+        {
+          "id": "431130",
+          "name": "Scoarchguards of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6895
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6074],[\"BOOTS\",6894],[\"GLOVES\",6895]]}",
+      "status": "ready",
+      "sha256": "5869508dd47858cbc8c11d1dc59c04a85ba693683244a9ede08043e80113e685"
+    },
+    {
+      "id": "4129",
+      "name": "Firecaller’s Robes of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/bright-wizard/4129.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 193526,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 256,
+        "width": 411,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "431054",
+          "name": "Flamerobe of Havoc",
+          "slot": "BODY",
+          "modelId": 2593
+        },
+        {
+          "id": "431066",
+          "name": "Ashboots of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2594
+        },
+        {
+          "id": "431078",
+          "name": "Scorchguards of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2595
+        },
+        {
+          "id": "431150",
+          "name": "Illuminations of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 5022
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2593],[\"BOOTS\",2594],[\"GLOVES\",2595],[\"SHOULDER\",5022]]}",
+      "status": "ready",
+      "sha256": "27c7bc400a8dc6cf5e197d2f7598aeeb48ba224a26553c84853d9eaf2941ed16"
+    },
+    {
+      "id": "4153",
+      "name": "Firecaller's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/bright-wizard/4153.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 219156,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 332,
+        "y": 257,
+        "width": 424,
+        "height": 843
+      },
+      "normalizedScale": 0.7392645314353499,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434498",
+          "name": "Flamerobe of Mayhem",
+          "slot": "BODY",
+          "modelId": 2599
+        },
+        {
+          "id": "434462",
+          "name": "Ashboots of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2600
+        },
+        {
+          "id": "434474",
+          "name": "Scorchguards of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2601
+        },
+        {
+          "id": "435542",
+          "name": "Grille of Mayhem",
+          "slot": "HELM",
+          "modelId": 4894
+        },
+        {
+          "id": "434486",
+          "name": "Illuminations of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5025
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2599],[\"BOOTS\",2600],[\"GLOVES\",2601],[\"HELM\",4894],[\"SHOULDER\",5025]]}",
+      "status": "ready",
+      "sha256": "753133eacbe3d96e064933d6a57a49a7156acbf6bb279d574b4dba679f9d049e"
+    },
+    {
+      "id": "4177",
+      "name": "Firecaller's Robes of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/bright-wizard/4177.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 241733,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 321,
+        "y": 256,
+        "width": 447,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "437919",
+          "name": "Keysash of Ruin",
+          "slot": "BELT",
+          "modelId": 2604
+        },
+        {
+          "id": "434846",
+          "name": "Flamerobe of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434798",
+          "name": "Ashboots of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434810",
+          "name": "Scorchguards of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434822",
+          "name": "Grille of Ruin",
+          "slot": "HELM",
+          "modelId": 8211
+        },
+        {
+          "id": "434834",
+          "name": "Illuminations of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8202
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2604],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8211],[\"SHOULDER\",8202]]}",
+      "status": "ready",
+      "sha256": "7f4a1656f54e41fc797e1db839d7c5a06847986769b5d70b50b9980f2695efb9"
+    },
+    {
+      "id": "4318",
+      "name": "Keeper's Firecaller's Robes",
+      "level": 20,
+      "image": "/armor-set-previews/bright-wizard/4318.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 208848,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 347,
+        "y": 262,
+        "width": 407,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "433006",
+          "name": "Keeper's Flamerobe",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433018",
+          "name": "Keeper's Ashboots",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435518",
+          "name": "Keeper's Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432958",
+          "name": "Keeper's Grille",
+          "slot": "HELM",
+          "modelId": 7064
+        },
+        {
+          "id": "432982",
+          "name": "Keeper's Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",7064],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "3cc6f77ac53e71e86d64b29195c9385281cce6eb210244f489cb83570302f280"
+    },
+    {
+      "id": "4342",
+      "name": "Bloodlord Firecaller Robes",
+      "level": 55,
+      "image": "/armor-set-previews/bright-wizard/4342.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 259565,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 297,
+        "y": 248,
+        "width": 533,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "10678",
+          "name": "Bloodlord Keymantle",
+          "slot": "BACK",
+          "modelId": 6286
+        },
+        {
+          "id": "10575",
+          "name": "Bloodlord Keysash",
+          "slot": "BELT",
+          "modelId": 8252
+        },
+        {
+          "id": "10570",
+          "name": "Bloodlord Flamerobe",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "10572",
+          "name": "Bloodlord Ashboots",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "10571",
+          "name": "Bloodlord Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "10573",
+          "name": "Bloodlord Grille",
+          "slot": "HELM",
+          "modelId": 4892
+        },
+        {
+          "id": "10574",
+          "name": "Bloodlord Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 5027
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6286],[\"BELT\",8252],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",4892],[\"SHOULDER\",5027]]}",
+      "status": "ready",
+      "sha256": "25e499227a264ce42a920fed2ad7ec7ceb5d92b873bdf9faa6dd00a5904fcf57"
+    },
+    {
+      "id": "4366",
+      "name": "Sentinel's Firecaller Robes",
+      "level": 60,
+      "image": "/armor-set-previews/bright-wizard/4366.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 249989,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 328,
+        "y": 272,
+        "width": 430,
+        "height": 826
+      },
+      "normalizedScale": 0.7544794188861985,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434678",
+          "name": "Sentinel Keysash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434714",
+          "name": "Sentinel Flamerobe",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434654",
+          "name": "Sentinel Ashboots",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434666",
+          "name": "Sentinel Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434702",
+          "name": "Sentinel Grille",
+          "slot": "HELM",
+          "modelId": 8267
+        },
+        {
+          "id": "499910",
+          "name": "Sentinel Ember Ring",
+          "slot": "JEWELLERY3",
+          "modelId": 967
+        },
+        {
+          "id": "434690",
+          "name": "Sentinel Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 8256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",8267],[\"JEWELLERY3\",967],[\"SHOULDER\",8256]]}",
+      "status": "ready",
+      "sha256": "da23e3acb9eefd61853768e7a9178b3eceb3bb91e87e64a43ff7eb4faa8287c9"
+    },
+    {
+      "id": "4390",
+      "name": "Darkpromise Firecaller Robes",
+      "level": 65,
+      "image": "/armor-set-previews/bright-wizard/4390.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 270930,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 303,
+        "y": 258,
+        "width": 520,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "421079",
+          "name": "Darkpromise Keymantle",
+          "slot": "BACK",
+          "modelId": 11936
+        },
+        {
+          "id": "421067",
+          "name": "Darkpromise Keysash",
+          "slot": "BELT",
+          "modelId": 2610
+        },
+        {
+          "id": "421007",
+          "name": "Darkpromise Flamerobe",
+          "slot": "BODY",
+          "modelId": 2611
+        },
+        {
+          "id": "421043",
+          "name": "Darkpromise Ashboots",
+          "slot": "BOOTS",
+          "modelId": 2612
+        },
+        {
+          "id": "421055",
+          "name": "Darkpromise Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 2613
+        },
+        {
+          "id": "421031",
+          "name": "Darkpromise Grille",
+          "slot": "HELM",
+          "modelId": 2615
+        },
+        {
+          "id": "421019",
+          "name": "Darkpromise Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 2614
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11936],[\"BELT\",2610],[\"BODY\",2611],[\"BOOTS\",2612],[\"GLOVES\",2613],[\"HELM\",2615],[\"SHOULDER\",2614]]}",
+      "status": "ready",
+      "sha256": "830b5d42acc0b3325a52a7d93a2089acfb0f43bce5e52a7c047b08ae517a5ec9"
+    },
+    {
+      "id": "4414",
+      "name": "Conqueror's Firecaller Robes",
+      "level": 50,
+      "image": "/armor-set-previews/bright-wizard/3006.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 258579,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 329,
+        "y": 288,
+        "width": 430,
+        "height": 810
+      },
+      "normalizedScale": 0.7693827160493827,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434246",
+          "name": "Conqueror Keysash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434282",
+          "name": "Conqueror Flamerobe",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434222",
+          "name": "Conqueror Ashboots",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434234",
+          "name": "Conqueror Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434270",
+          "name": "Conqueror Grille",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434258",
+          "name": "Conqueror Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3006",
+      "sha256": "5689a9f2679a364996b66dcdfd16e38e4fd84689c8a41e0aa1e41564403993a7",
+      "reusedFrom": {
+        "career": "BRIGHT_WIZARD",
+        "setId": "3006",
+        "image": "/armor-set-previews/bright-wizard/3006.png"
+      }
+    },
+    {
+      "id": "4438",
+      "name": "Invader's Firecaller Robes",
+      "level": 55,
+      "image": "/armor-set-previews/bright-wizard/4438.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 273678,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 298,
+        "y": 254,
+        "width": 531,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434942",
+          "name": "Invader Keysash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "434978",
+          "name": "Invader Flamerobe",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434918",
+          "name": "Invader Ashboots",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434930",
+          "name": "Invader Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "434966",
+          "name": "Invader Grille",
+          "slot": "HELM",
+          "modelId": 8214
+        },
+        {
+          "id": "437006",
+          "name": "Invader Flamestone",
+          "slot": "JEWELLERY4",
+          "modelId": 4523
+        },
+        {
+          "id": "434954",
+          "name": "Invader Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 8206
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8214],[\"JEWELLERY4\",4523],[\"SHOULDER\",8206]]}",
+      "status": "ready",
+      "sha256": "ad12ca72c24628cfcbaf49851aef813a94b2ee9b94a29894a1ae75ac20376bd4"
+    },
+    {
+      "id": "4462",
+      "name": "Warlord's Firecaller Robes",
+      "level": 70,
+      "image": "/armor-set-previews/bright-wizard/4462.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 310356,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 327,
+        "y": 296,
+        "width": 428,
+        "height": 801
+      },
+      "normalizedScale": 0.778027465667915,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "14085",
+          "name": "Warlord Keymantle",
+          "slot": "BACK",
+          "modelId": 8152
+        },
+        {
+          "id": "435110",
+          "name": "Warlord Keysash",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435134",
+          "name": "Warlord Flamerobe",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435062",
+          "name": "Warlord Ashboots",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435074",
+          "name": "Warlord Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435122",
+          "name": "Warlord Grille",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435086",
+          "name": "Warlord Ember Ring",
+          "slot": "JEWELLERY4",
+          "modelId": 967
+        },
+        {
+          "id": "435098",
+          "name": "Warlord Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",8152],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",967],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "eecf22ca330d4735da9f175e8fc8da47dad424f1b83930a37cb5a838d590b175"
+    },
+    {
+      "id": "4486",
+      "name": "King's Ransom Firecaller's Robes",
+      "level": 65,
+      "image": "/armor-set-previews/bright-wizard/4486.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 298175,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 314,
+        "y": 267,
+        "width": 495,
+        "height": 831
+      },
+      "normalizedScale": 0.7499398315282791,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "435302",
+          "name": "Sovereign Keymantle of the Inferno",
+          "slot": "BACK",
+          "modelId": 8152
+        },
+        {
+          "id": "435278",
+          "name": "Sovereign Keysash of the Inferno",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435314",
+          "name": "Sovereign Flamerobe of the Inferno",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435230",
+          "name": "Sovereign Ashboots of the Inferno",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435242",
+          "name": "Sovereign Scorchguards of the Inferno",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435290",
+          "name": "Sovereign Grille of the Inferno",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435254",
+          "name": "Sovereign Flamestone of the Inferno",
+          "slot": "JEWELLERY4",
+          "modelId": 4523
+        },
+        {
+          "id": "435266",
+          "name": "Sovereign Illuminations of the Inferno",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",8152],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",4523],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "66a752001600e117e7a83e2be5bb44842a936a31e2875927ac9d327ff0090cbc"
+    },
+    {
+      "id": "4910",
+      "name": "Tracker's Firecaller Robes",
+      "level": 20,
+      "image": "/armor-set-previews/bright-wizard/4910.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 195679,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 309,
+        "y": 259,
+        "width": 447,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "432006",
+          "name": "Tracker's Flamerobe",
+          "slot": "BODY",
+          "modelId": 2593
+        },
+        {
+          "id": "432018",
+          "name": "Tracker's Ashboots",
+          "slot": "BOOTS",
+          "modelId": 2594
+        },
+        {
+          "id": "432030",
+          "name": "Tracker's Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 2595
+        },
+        {
+          "id": "432078",
+          "name": "Tracker's Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 5023
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2593],[\"BOOTS\",2594],[\"GLOVES\",2595],[\"SHOULDER\",5023]]}",
+      "status": "ready",
+      "sha256": "c5678244e98ec0b45e6266883ec136ddc3406cdea45d46cc7a2e57ec9628f802"
+    },
+    {
+      "id": "4930",
+      "name": "Stalker's Firecaller Robes",
+      "level": 30,
+      "image": "/armor-set-previews/bright-wizard/4930.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 218025,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 251,
+        "width": 412,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434594",
+          "name": "Stalker's Flamerobe",
+          "slot": "BODY",
+          "modelId": 2599
+        },
+        {
+          "id": "434558",
+          "name": "Stalker's Ashboots",
+          "slot": "BOOTS",
+          "modelId": 2600
+        },
+        {
+          "id": "434570",
+          "name": "Stalker's Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 2601
+        },
+        {
+          "id": "435566",
+          "name": "Stalker's Grille",
+          "slot": "HELM",
+          "modelId": 12094
+        },
+        {
+          "id": "434582",
+          "name": "Stalker's Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 12095
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2599],[\"BOOTS\",2600],[\"GLOVES\",2601],[\"HELM\",12094],[\"SHOULDER\",12095]]}",
+      "status": "ready",
+      "sha256": "88b58e9c6955e611d4f89b5adfcab14e101f95c2ce99d86ded922da62977b089"
+    },
+    {
+      "id": "6010",
+      "name": "Braggart's Firecaller Robes",
+      "level": 10,
+      "image": "/armor-set-previews/bright-wizard/4006.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 196610,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 252,
+        "width": 410,
+        "height": 848
+      },
+      "normalizedScale": 0.7349056603773584,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "13000261",
+          "name": "Keysash of the Braggart",
+          "slot": "BELT",
+          "modelId": 2586
+        },
+        {
+          "id": "13000010",
+          "name": "Flamerobe of the Braggart",
+          "slot": "BODY",
+          "modelId": 2587
+        },
+        {
+          "id": "13000034",
+          "name": "Ashboots of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2588
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2586],[\"BODY\",2587],[\"BOOTS\",2588]]}",
+      "status": "ready",
+      "reusedFromSetId": "4006",
+      "sha256": "230a4679fa607552720acab184d1924e7ef8a749c9b724f2b75964b930d2aafb",
+      "reusedFrom": {
+        "career": "BRIGHT_WIZARD",
+        "setId": "4006",
+        "image": "/armor-set-previews/bright-wizard/4006.png"
+      }
+    },
+    {
+      "id": "6034",
+      "name": "Challenger's Firecaller Robes",
+      "level": 20,
+      "image": "/armor-set-previews/bright-wizard/6034.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 193688,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 259,
+        "width": 410,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "13000058",
+          "name": "Flamerobe of the Challenger",
+          "slot": "BODY",
+          "modelId": 2593
+        },
+        {
+          "id": "13000106",
+          "name": "Ashboots of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2594
+        },
+        {
+          "id": "13000082",
+          "name": "Scorchguards of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2595
+        },
+        {
+          "id": "13000285",
+          "name": "Illuminations of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2596
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2593],[\"BOOTS\",2594],[\"GLOVES\",2595],[\"SHOULDER\",2596]]}",
+      "status": "ready",
+      "sha256": "36c4815ce1103ae7e4374f6d42204bfe20d9230014a8cbd9341da887b16a132e"
+    },
+    {
+      "id": "6058",
+      "name": "Duelist's Firecaller Robes",
+      "level": 30,
+      "image": "/armor-set-previews/bright-wizard/4054.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 210313,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 263,
+        "width": 406,
+        "height": 837
+      },
+      "normalizedScale": 0.7445639187574671,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "13000130",
+          "name": "Flamerobe of the Duelist",
+          "slot": "BODY",
+          "modelId": 2599
+        },
+        {
+          "id": "13000178",
+          "name": "Ashboots of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2600
+        },
+        {
+          "id": "13000154",
+          "name": "Scorchguards of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2601
+        },
+        {
+          "id": "13000202",
+          "name": "Grille of the Duelist",
+          "slot": "HELM",
+          "modelId": 2603
+        },
+        {
+          "id": "13000226",
+          "name": "Illuminations of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2602
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2599],[\"BOOTS\",2600],[\"GLOVES\",2601],[\"HELM\",2603],[\"SHOULDER\",2602]]}",
+      "status": "ready",
+      "reusedFromSetId": "4054",
+      "sha256": "3a01ebc563f5b1c0ec03768f359bc8f538913f551a606f444377a870415cc123",
+      "reusedFrom": {
+        "career": "BRIGHT_WIZARD",
+        "setId": "4054",
+        "image": "/armor-set-previews/bright-wizard/4054.png"
+      }
+    },
+    {
+      "id": "6088",
+      "name": "Mercenary Firecaller's Robes",
+      "level": 40,
+      "image": "/armor-set-previews/bright-wizard/4078.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 240471,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 328,
+        "y": 273,
+        "width": 430,
+        "height": 825
+      },
+      "normalizedScale": 0.7553939393939393,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "437895",
+          "name": "Keysash of the Mercenary",
+          "slot": "BELT",
+          "modelId": 2604
+        },
+        {
+          "id": "129837905",
+          "name": "Flamerobe of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837908",
+          "name": "Ashboots of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837909",
+          "name": "Scorchguards of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837906",
+          "name": "Grille of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837907",
+          "name": "Illuminations of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2604],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4078",
+      "sha256": "89a576bf9c93ee5325eb6df3b8aa88b9880635322d630aaeb1292bfe96c727cb",
+      "reusedFrom": {
+        "career": "BRIGHT_WIZARD",
+        "setId": "4078",
+        "image": "/armor-set-previews/bright-wizard/4078.png"
+      }
+    },
+    {
+      "id": "7047",
+      "name": "Onslaught Firecaller Robes",
+      "level": 60,
+      "image": "/armor-set-previews/bright-wizard/7047.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 249138,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 320,
+        "y": 252,
+        "width": 450,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "2017150",
+          "name": "Onslaught Keymantle",
+          "slot": "BACK",
+          "modelId": 10998
+        },
+        {
+          "id": "2017126",
+          "name": "Onslaught Keysash",
+          "slot": "BELT",
+          "modelId": 6049
+        },
+        {
+          "id": "2017052",
+          "name": "Onslaught Flamerobe",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017054",
+          "name": "Onslaught Ashboots",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017053",
+          "name": "Onslaught Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017050",
+          "name": "Onslaught Grille",
+          "slot": "HELM",
+          "modelId": 8264
+        },
+        {
+          "id": "2017051",
+          "name": "Onslaught Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10998],[\"BELT\",6049],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8264],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "sha256": "eadf5a91f3da32214ed973d2105c9b8bf5474c4a6a11f789e06de1d39d25553a"
+    },
+    {
+      "id": "7111",
+      "name": "Vanquisher Firecaller Robes",
+      "level": 60,
+      "image": "/armor-set-previews/bright-wizard/7111.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 260696,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 294,
+        "y": 242,
+        "width": 540,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "3343",
+          "name": "Vanquisher Keymantle",
+          "slot": "BACK",
+          "modelId": 10998
+        },
+        {
+          "id": "3322",
+          "name": "Vanquisher Keysash",
+          "slot": "BELT",
+          "modelId": 8252
+        },
+        {
+          "id": "3202",
+          "name": "Vanquisher Flamerobe",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "3250",
+          "name": "Vanquisher Ashboots",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "3226",
+          "name": "Vanquisher Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "3274",
+          "name": "Vanquisher Grille",
+          "slot": "HELM",
+          "modelId": 4891
+        },
+        {
+          "id": "3298",
+          "name": "Vanquisher Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 5029
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10998],[\"BELT\",8252],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",4891],[\"SHOULDER\",5029]]}",
+      "status": "ready",
+      "sha256": "95463ab2d06e5c3e58f08e0c88c9f0fd74449e796c0c726d0a15dd7c499bfa35"
+    },
+    {
+      "id": "7134",
+      "name": "Oppressor Firecaller Robes",
+      "level": 60,
+      "image": "/armor-set-previews/bright-wizard/7111.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 260696,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 294,
+        "y": 242,
+        "width": 540,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "3367",
+          "name": "Oppressor Keymantle",
+          "slot": "BACK",
+          "modelId": 10998
+        },
+        {
+          "id": "3178",
+          "name": "Oppressor Keysash",
+          "slot": "BELT",
+          "modelId": 8252
+        },
+        {
+          "id": "3058",
+          "name": "Oppressor Flamerobe",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "3106",
+          "name": "Oppressor Ashboots",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "3082",
+          "name": "Oppressor Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "3130",
+          "name": "Oppressor Grille",
+          "slot": "HELM",
+          "modelId": 4891
+        },
+        {
+          "id": "3154",
+          "name": "Oppressor Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 5029
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10998],[\"BELT\",8252],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",4891],[\"SHOULDER\",5029]]}",
+      "status": "ready",
+      "reusedFromSetId": "7111",
+      "sha256": "95463ab2d06e5c3e58f08e0c88c9f0fd74449e796c0c726d0a15dd7c499bfa35",
+      "reusedFrom": {
+        "career": "BRIGHT_WIZARD",
+        "setId": "7111",
+        "image": "/armor-set-previews/bright-wizard/7111.png"
+      }
+    },
+    {
+      "id": "7160",
+      "name": "Triumphant Firecaller Robes",
+      "level": 65,
+      "image": "/armor-set-previews/bright-wizard/7160.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 277519,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 294,
+        "y": 242,
+        "width": 540,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "4675",
+          "name": "Triumphant Keymantle",
+          "slot": "BACK",
+          "modelId": 6286
+        },
+        {
+          "id": "4676",
+          "name": "Triumphant Keysash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4670",
+          "name": "Triumphant Flamerobe",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4672",
+          "name": "Triumphant Ashboots",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4671",
+          "name": "Triumphant Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4673",
+          "name": "Triumphant Grille",
+          "slot": "HELM",
+          "modelId": 8214
+        },
+        {
+          "id": "5121",
+          "name": "Triumphant Flamestone",
+          "slot": "JEWELLERY3",
+          "modelId": 965
+        },
+        {
+          "id": "4674",
+          "name": "Triumphant Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 8206
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6286],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8214],[\"JEWELLERY3\",965],[\"SHOULDER\",8206]]}",
+      "status": "ready",
+      "sha256": "4811dc2322697646a9d151ec3c0d968e20221f561d6ae5c77d0f46e92468f4a6"
+    },
+    {
+      "id": "7184",
+      "name": "Victorious Firecaller Robes",
+      "level": 65,
+      "image": "/armor-set-previews/bright-wizard/7160.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 277519,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 294,
+        "y": 242,
+        "width": 540,
+        "height": 857
+      },
+      "normalizedScale": 0.7271878646441072,
+      "career": "BRIGHT_WIZARD",
+      "race": "EMPIRE",
+      "characterId": "3147008",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "4843",
+          "name": "Victorious Keymantle",
+          "slot": "BACK",
+          "modelId": 6286
+        },
+        {
+          "id": "4844",
+          "name": "Victorious Keysash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4838",
+          "name": "Victorious Flamerobe",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4840",
+          "name": "Victorious Ashboots",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4839",
+          "name": "Victorious Scorchguards",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4841",
+          "name": "Victorious Grille",
+          "slot": "HELM",
+          "modelId": 8214
+        },
+        {
+          "id": "5145",
+          "name": "Victorious Flamestone",
+          "slot": "JEWELLERY3",
+          "modelId": 965
+        },
+        {
+          "id": "4842",
+          "name": "Victorious Illuminations",
+          "slot": "SHOULDER",
+          "modelId": 8206
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"BRIGHT_WIZARD\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6286],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8214],[\"JEWELLERY3\",965],[\"SHOULDER\",8206]]}",
+      "status": "ready",
+      "reusedFromSetId": "7160",
+      "sha256": "4811dc2322697646a9d151ec3c0d968e20221f561d6ae5c77d0f46e92468f4a6",
+      "reusedFrom": {
+        "career": "BRIGHT_WIZARD",
+        "setId": "7160",
+        "image": "/armor-set-previews/bright-wizard/7160.png"
+      }
+    }
+  ]
+}

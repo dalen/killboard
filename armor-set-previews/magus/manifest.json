@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:39:37.924Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "MAGUS",
+  "character": {
+    "id": "140033",
+    "gender": "FEMALE",
+    "career": "MAGUS",
+    "race": "CHAOS"
+  },
+  "discoveredSetIds": [
+    "3019",
+    "3115",
+    "3181",
+    "3245",
+    "3273",
+    "3315",
+    "3343",
+    "3931",
+    "4019",
+    "4043",
+    "4067",
+    "4091",
+    "4118",
+    "4142",
+    "4166",
+    "4189",
+    "4307",
+    "4355",
+    "4379",
+    "4403",
+    "4427",
+    "4451",
+    "4475",
+    "4499",
+    "4915",
+    "4943",
+    "6015",
+    "6039",
+    "6063",
+    "6073",
+    "7052",
+    "7100",
+    "7139",
+    "7165",
+    "7189"
+  ],
+  "sets": [
+    {
+      "id": "3019",
+      "name": "Dominator's Warped Daemoncaller Robes",
+      "level": 50,
+      "image": "/armor-set-previews/magus/3019.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 279859,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 333,
+        "y": 272,
+        "width": 401,
+        "height": 828
+      },
+      "normalizedScale": 0.7526570048309178,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "1803",
+          "name": "Dominator Whipsash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1839",
+          "name": "Dominator Nightrobe",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1779",
+          "name": "Dominator Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1791",
+          "name": "Dominator Bracers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1827",
+          "name": "Dominator Barbute",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1815",
+          "name": "Dominator Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "51f82cdfcb50923006dc0e5acc7c8a7ee2163c31a575d06db936645dd1d8236b"
+    },
+    {
+      "id": "3115",
+      "name": "Daemoncaller's Robes of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/magus/3115.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 253971,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 353,
+        "y": 250,
+        "width": 377,
+        "height": 853
+      },
+      "normalizedScale": 0.7305978898007033,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "2003",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1916",
+          "name": "Beastlord Nightrobe",
+          "slot": "BODY",
+          "modelId": 9750
+        },
+        {
+          "id": "1940",
+          "name": "Beastlord Barbute",
+          "slot": "HELM",
+          "modelId": 5872
+        },
+        {
+          "id": "2036",
+          "name": "Beastlord Warp Pendant",
+          "slot": "JEWELLERY1",
+          "modelId": 786
+        },
+        {
+          "id": "2060",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1964",
+          "name": "Beastlord Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 5879
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6834],[\"BODY\",9750],[\"HELM\",5872],[\"JEWELLERY1\",786],[\"POCKET2\",3859],[\"SHOULDER\",5879]]}",
+      "status": "ready",
+      "sha256": "f30cf1980cae47c0bd75708672345d36fb63f0a7e6679602933f4d4fe4c887f9"
+    },
+    {
+      "id": "3181",
+      "name": "Hunter's Warped Daemoncaller's Robes",
+      "level": 10,
+      "image": "/armor-set-previews/magus/3181.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 174559,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 246,
+        "width": 381,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "2635",
+          "name": "Hunter's Nightrobe",
+          "slot": "BODY",
+          "modelId": 5960
+        },
+        {
+          "id": "2659",
+          "name": "Hunter's Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 6882
+        },
+        {
+          "id": "7516",
+          "name": "Hunter's Bracers",
+          "slot": "GLOVES",
+          "modelId": 6883
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5960],[\"BOOTS\",6882],[\"GLOVES\",6883]]}",
+      "status": "ready",
+      "sha256": "534bd342104b4e5a7ffbbd8ed319166fe3ac5413b05f895399d7a0abaf31e886"
+    },
+    {
+      "id": "3245",
+      "name": "Redeye Warped Daemoncaller Robes",
+      "level": 50,
+      "image": "/armor-set-previews/magus/3245.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 230361,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 234,
+        "width": 375,
+        "height": 867
+      },
+      "normalizedScale": 0.7188004613610149,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "2017295",
+          "name": "Redeye Voidcloak",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017668",
+          "name": "Redeye Whipsash",
+          "slot": "BELT",
+          "modelId": 5936
+        },
+        {
+          "id": "2017290",
+          "name": "Redeye Nightrobe",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017293",
+          "name": "Redeye Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017292",
+          "name": "Redeye Bracers",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017294",
+          "name": "Redeye Barbute",
+          "slot": "HELM",
+          "modelId": 5931
+        },
+        {
+          "id": "2017291",
+          "name": "Redeye Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 5927
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10901],[\"BELT\",5936],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",5931],[\"SHOULDER\",5927]]}",
+      "status": "ready",
+      "sha256": "cf546e835a6a98adff6d67113af595a54e027081da8d8ad9ab8e90676b0dffe7"
+    },
+    {
+      "id": "3273",
+      "name": "Protector's Warped Daemoncaller's Robes",
+      "level": 10,
+      "image": "/armor-set-previews/magus/3273.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 172115,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 260,
+        "width": 374,
+        "height": 841
+      },
+      "normalizedScale": 0.7410225921521997,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "182020",
+          "name": "Protector's Nightrobe",
+          "slot": "BODY",
+          "modelId": 5960
+        },
+        {
+          "id": "182044",
+          "name": "Protector's Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 6882
+        },
+        {
+          "id": "182068",
+          "name": "Protector's Barbute",
+          "slot": "HELM",
+          "modelId": 2724
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5960],[\"BOOTS\",6882],[\"HELM\",2724]]}",
+      "status": "ready",
+      "sha256": "17bfe75569263ec8830c8055e4c5c1c27b8352c0a4ae0495b84c68575c7b7bf2"
+    },
+    {
+      "id": "3315",
+      "name": "Daemoncaller's Robes of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/magus/3315.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 226556,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 372,
+        "y": 253,
+        "width": 338,
+        "height": 846
+      },
+      "normalizedScale": 0.7366430260047281,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "5338",
+          "name": "Vale-Walker Whipsash",
+          "slot": "BELT",
+          "modelId": 5933
+        },
+        {
+          "id": "5218",
+          "name": "Vale-Walker Nightrobe",
+          "slot": "BODY",
+          "modelId": 5934
+        },
+        {
+          "id": "5266",
+          "name": "Vale-Walker Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 6936
+        },
+        {
+          "id": "5242",
+          "name": "Vale-Walker Bracers",
+          "slot": "GLOVES",
+          "modelId": 6937
+        },
+        {
+          "id": "5290",
+          "name": "Vale-Walker Barbute",
+          "slot": "HELM",
+          "modelId": 5940
+        },
+        {
+          "id": "5362",
+          "name": "Vale-Walker Warp Orb",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5314",
+          "name": "Vale-Walker Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 5938
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5933],[\"BODY\",5934],[\"BOOTS\",6936],[\"GLOVES\",6937],[\"HELM\",5940],[\"JEWELLERY1\",5139],[\"SHOULDER\",5938]]}",
+      "status": "ready",
+      "sha256": "341403cf61ae21562bd61c6ab57a4d108c8981c666ca386a711ddd21df9a20c4"
+    },
+    {
+      "id": "3343",
+      "name": "Holdfast Warped Daemoncaller's Robes",
+      "level": 30,
+      "image": "/armor-set-previews/magus/3343.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 238029,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 367,
+        "y": 253,
+        "width": 347,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "182644",
+          "name": "Holdfast Whipsash",
+          "slot": "BELT",
+          "modelId": 5941
+        },
+        {
+          "id": "182568",
+          "name": "Holdfast Nightrobe",
+          "slot": "BODY",
+          "modelId": 5942
+        },
+        {
+          "id": "182616",
+          "name": "Holdfast Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 6942
+        },
+        {
+          "id": "182592",
+          "name": "Holdfast Bracers",
+          "slot": "GLOVES",
+          "modelId": 6943
+        },
+        {
+          "id": "182520",
+          "name": "Holdfast Barbute",
+          "slot": "HELM",
+          "modelId": 5949
+        },
+        {
+          "id": "182544",
+          "name": "Holdfast Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 5943
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",5941],[\"BODY\",5942],[\"BOOTS\",6942],[\"GLOVES\",6943],[\"HELM\",5949],[\"SHOULDER\",5943]]}",
+      "status": "ready",
+      "sha256": "5bc9ff53c1615c9df28f2f74b10c58a8e74c6b780b593cb892ec0c6ea76babab"
+    },
+    {
+      "id": "3931",
+      "name": "City-Watch Warped Daemoncaller's Robes",
+      "level": 20,
+      "image": "/armor-set-previews/magus/3931.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 192831,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 248,
+        "width": 374,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "5436",
+          "name": "City-Watch Nightrobe",
+          "slot": "BODY",
+          "modelId": 5955
+        },
+        {
+          "id": "5484",
+          "name": "City-Watch Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 6879
+        },
+        {
+          "id": "5460",
+          "name": "City-Watch Bracers",
+          "slot": "GLOVES",
+          "modelId": 6880
+        },
+        {
+          "id": "5388",
+          "name": "City-Watch Barbute",
+          "slot": "HELM",
+          "modelId": 5958
+        },
+        {
+          "id": "5412",
+          "name": "City-Watch Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 5956
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5955],[\"BOOTS\",6879],[\"GLOVES\",6880],[\"HELM\",5958],[\"SHOULDER\",5956]]}",
+      "status": "ready",
+      "sha256": "bfee401c1985140162bf7ccd5306bf4d2db4f43b7540bb76d77cccc2caa57280"
+    },
+    {
+      "id": "4019",
+      "name": "Decimator Warped Daemoncaller's Robes",
+      "level": 10,
+      "image": "/armor-set-previews/magus/4019.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 188434,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 364,
+        "y": 249,
+        "width": 355,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "430135",
+          "name": "Decimator Whipsash",
+          "slot": "BELT",
+          "modelId": 2719
+        },
+        {
+          "id": "430031",
+          "name": "Decimator Nightrobe",
+          "slot": "BODY",
+          "modelId": 2720
+        },
+        {
+          "id": "430043",
+          "name": "Decimator Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 2721
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2719],[\"BODY\",2720],[\"BOOTS\",2721]]}",
+      "status": "ready",
+      "sha256": "17a244263c6a7aa44c00617fd15465a82310a50ebcd12e89922ee52ada974541"
+    },
+    {
+      "id": "4043",
+      "name": "Obliterator Warped Daemoncaller's Robes",
+      "level": 20,
+      "image": "/armor-set-previews/magus/4043.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 201668,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 248,
+        "width": 374,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "430091",
+          "name": "Obliterator Nightrobe",
+          "slot": "BODY",
+          "modelId": 2726
+        },
+        {
+          "id": "430115",
+          "name": "Obliterator Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 2727
+        },
+        {
+          "id": "430103",
+          "name": "Obliterator Bracers",
+          "slot": "GLOVES",
+          "modelId": 2728
+        },
+        {
+          "id": "430163",
+          "name": "Obliterator Barbute",
+          "slot": "HELM",
+          "modelId": 2730
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2726],[\"BOOTS\",2727],[\"GLOVES\",2728],[\"HELM\",2730]]}",
+      "status": "ready",
+      "sha256": "aa72b30f8f73993b07e57f45826fa61700322967fe0c4ffe224c7f7b64d910c4"
+    },
+    {
+      "id": "4067",
+      "name": "Devastator Warped Daemoncaller's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/magus/4067.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 236531,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 344,
+        "y": 234,
+        "width": 399,
+        "height": 867
+      },
+      "normalizedScale": 0.7188004613610149,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "434451",
+          "name": "Devastator Nightrobe",
+          "slot": "BODY",
+          "modelId": 2732
+        },
+        {
+          "id": "434415",
+          "name": "Devastator Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 2733
+        },
+        {
+          "id": "434427",
+          "name": "Devastator Bracers",
+          "slot": "GLOVES",
+          "modelId": 2734
+        },
+        {
+          "id": "435507",
+          "name": "Devastator Barbute",
+          "slot": "HELM",
+          "modelId": 2736
+        },
+        {
+          "id": "434439",
+          "name": "Devastator Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 2735
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2732],[\"BOOTS\",2733],[\"GLOVES\",2734],[\"HELM\",2736],[\"SHOULDER\",2735]]}",
+      "status": "ready",
+      "sha256": "e67efb0b30bb2b4212429c9e3700b74bc83724d13d9ab61a51585021f5ad46cd"
+    },
+    {
+      "id": "4091",
+      "name": "Annihilator Warped Daemoncaller's Robes",
+      "level": 40,
+      "image": "/armor-set-previews/magus/4091.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 230045,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 227,
+        "width": 378,
+        "height": 873
+      },
+      "normalizedScale": 0.7138602520045818,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "437884",
+          "name": "Annihilator Whipsash",
+          "slot": "BELT",
+          "modelId": 2737
+        },
+        {
+          "id": "434211",
+          "name": "Annihilator Nightrobe",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434163",
+          "name": "Annihilator Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434175",
+          "name": "Annihilator Bracers",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434187",
+          "name": "Annihilator Barbute",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434199",
+          "name": "Annihilator Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2737],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "8e83a1f60bad6adb2805920d6a87f4131706f28d2230d6288df818dd388a07bd"
+    },
+    {
+      "id": "4118",
+      "name": "Warped Daemoncaller’s Robes of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/magus/4118.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 171177,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 246,
+        "width": 381,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "431031",
+          "name": "Nightrobe of Carnage",
+          "slot": "BODY",
+          "modelId": 5963
+        },
+        {
+          "id": "431043",
+          "name": "Daemonspurs of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6885
+        },
+        {
+          "id": "431135",
+          "name": "Bracers of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6886
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",5963],[\"BOOTS\",6885],[\"GLOVES\",6886]]}",
+      "status": "ready",
+      "sha256": "d650daebf5113a4ab9d1f56e42782f4abab20ae3e87f0db5be2e2e75a9efd024"
+    },
+    {
+      "id": "4142",
+      "name": "Warped Daemoncaller’s Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/magus/4142.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 213505,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 246,
+        "width": 381,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "431091",
+          "name": "Nightrobe of Havoc",
+          "slot": "BODY",
+          "modelId": 2726
+        },
+        {
+          "id": "431103",
+          "name": "Daemonspurs of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2727
+        },
+        {
+          "id": "431115",
+          "name": "Bracers of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2728
+        },
+        {
+          "id": "431163",
+          "name": "Warpmantle of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 5885
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2726],[\"BOOTS\",2727],[\"GLOVES\",2728],[\"SHOULDER\",5885]]}",
+      "status": "ready",
+      "sha256": "42c2dee9374cc77129c71f5911618d53779d2363c9f25dfc185c538590d1bd1b"
+    },
+    {
+      "id": "4166",
+      "name": "Warped Daemoncaller's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/magus/4166.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 240413,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 252,
+        "width": 389,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "434547",
+          "name": "Nightrobe of Mayhem",
+          "slot": "BODY",
+          "modelId": 2732
+        },
+        {
+          "id": "434511",
+          "name": "Daemonspurs of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2733
+        },
+        {
+          "id": "434523",
+          "name": "Bracers of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2734
+        },
+        {
+          "id": "435555",
+          "name": "Barbute of Mayhem",
+          "slot": "HELM",
+          "modelId": 5880
+        },
+        {
+          "id": "434535",
+          "name": "Warpmantle of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5882
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2732],[\"BOOTS\",2733],[\"GLOVES\",2734],[\"HELM\",5880],[\"SHOULDER\",5882]]}",
+      "status": "ready",
+      "sha256": "2380011992f3e70eaa88f1ed9eea030b716a0986488e3e815be903dbb20422d2"
+    },
+    {
+      "id": "4189",
+      "name": "Warped Daemoncaller's Robes of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/magus/4189.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 267724,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 342,
+        "y": 269,
+        "width": 395,
+        "height": 832
+      },
+      "normalizedScale": 0.7490384615384614,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "437932",
+          "name": "Whipsash of Ruin",
+          "slot": "BELT",
+          "modelId": 2737
+        },
+        {
+          "id": "434907",
+          "name": "Nightrobe of Ruin",
+          "slot": "BODY",
+          "modelId": 2738
+        },
+        {
+          "id": "434859",
+          "name": "Daemonspurs of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434871",
+          "name": "Bracers of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434883",
+          "name": "Barbute of Ruin",
+          "slot": "HELM",
+          "modelId": 5881
+        },
+        {
+          "id": "434895",
+          "name": "Warpmantle of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8203
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2737],[\"BODY\",2738],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",5881],[\"SHOULDER\",8203]]}",
+      "status": "ready",
+      "sha256": "00b12c609bad0e26ad37a98c43c0d740756e7cbd58635ea7bb6a9249583efb57"
+    },
+    {
+      "id": "4307",
+      "name": "Keeper's Warped Daemoncaller's Robes",
+      "level": 20,
+      "image": "/armor-set-previews/magus/4307.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 217264,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 367,
+        "y": 253,
+        "width": 345,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "433031",
+          "name": "Keeper's Nightrobe",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433043",
+          "name": "Keeper's Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435531",
+          "name": "Keeper's Bracers",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432971",
+          "name": "Keeper's Barbute",
+          "slot": "HELM",
+          "modelId": 8262
+        },
+        {
+          "id": "432995",
+          "name": "Keeper's Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",8262],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "e895959f4032b1fa7113b2064c78927eb129bfba7d6435b41c9d36aa4d94dd17"
+    },
+    {
+      "id": "4355",
+      "name": "Bloodlord Warped Daemoncaller Robes",
+      "level": 55,
+      "image": "/armor-set-previews/magus/4355.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 236702,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 371,
+        "y": 254,
+        "width": 342,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "10683",
+          "name": "Bloodlord Voidcloak",
+          "slot": "BACK",
+          "modelId": 7042
+        },
+        {
+          "id": "10610",
+          "name": "Bloodlord Whipsash",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "10605",
+          "name": "Bloodlord Nightrobe",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "10607",
+          "name": "Bloodlord Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "10606",
+          "name": "Bloodlord Bracers",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "10608",
+          "name": "Bloodlord Barbute",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "10609",
+          "name": "Bloodlord Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7042],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",8212],[\"SHOULDER\",8204]]}",
+      "status": "ready",
+      "sha256": "1cb2b11e123fd824823d738cce8298be532219bc0bf4fecc7ac0e4e341a9807b"
+    },
+    {
+      "id": "4379",
+      "name": "Sentinel's Warped Daemoncaller's Robes",
+      "level": 60,
+      "image": "/armor-set-previews/magus/4379.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 262686,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 342,
+        "y": 242,
+        "width": 395,
+        "height": 859
+      },
+      "normalizedScale": 0.7254947613504074,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "434751",
+          "name": "Sentinel Whipsash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434787",
+          "name": "Sentinel Nightrobe",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434727",
+          "name": "Sentinel Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434739",
+          "name": "Sentinel Bracers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434775",
+          "name": "Sentinel Barbute",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "499915",
+          "name": "Sentinel Warp Pendant",
+          "slot": "JEWELLERY3",
+          "modelId": 786
+        },
+        {
+          "id": "434763",
+          "name": "Sentinel Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",8213],[\"JEWELLERY3\",786],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "bac28019dd18aef1fdb162ec1eab2c2e54c3ba746208da09ccf320efb97a29c1"
+    },
+    {
+      "id": "4403",
+      "name": "Darkpromise Warped Daemoncaller's Robes",
+      "level": 65,
+      "image": "/armor-set-previews/magus/4403.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 267441,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 344,
+        "y": 279,
+        "width": 393,
+        "height": 820
+      },
+      "normalizedScale": 0.7599999999999999,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "421212",
+          "name": "Darkpromise Voidcloak",
+          "slot": "BACK",
+          "modelId": 11941
+        },
+        {
+          "id": "421200",
+          "name": "Darkpromise Whipsash",
+          "slot": "BELT",
+          "modelId": 2743
+        },
+        {
+          "id": "421140",
+          "name": "Darkpromise Nightrobe",
+          "slot": "BODY",
+          "modelId": 2744
+        },
+        {
+          "id": "421176",
+          "name": "Darkpromise Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 2745
+        },
+        {
+          "id": "421188",
+          "name": "Darkpromise Bracers",
+          "slot": "GLOVES",
+          "modelId": 2746
+        },
+        {
+          "id": "421164",
+          "name": "Darkpromise Barbute",
+          "slot": "HELM",
+          "modelId": 5872
+        },
+        {
+          "id": "421152",
+          "name": "Darkpromise Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 5874
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",11941],[\"BELT\",2743],[\"BODY\",2744],[\"BOOTS\",2745],[\"GLOVES\",2746],[\"HELM\",5872],[\"SHOULDER\",5874]]}",
+      "status": "ready",
+      "sha256": "83db0685ed6368a63754fb782c24a5d34c61ba61b9e0ce44de47f9a631f28c06"
+    },
+    {
+      "id": "4427",
+      "name": "Conqueror's Warped Daemoncaller Robes",
+      "level": 50,
+      "image": "/armor-set-previews/magus/3019.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 279859,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 333,
+        "y": 272,
+        "width": 401,
+        "height": 828
+      },
+      "normalizedScale": 0.7526570048309178,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "434319",
+          "name": "Conqueror Whipsash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434355",
+          "name": "Conqueror Nightrobe",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434295",
+          "name": "Conqueror Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434307",
+          "name": "Conqueror Bracers",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434343",
+          "name": "Conqueror Barbute",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434331",
+          "name": "Conqueror Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3019",
+      "sha256": "51f82cdfcb50923006dc0e5acc7c8a7ee2163c31a575d06db936645dd1d8236b",
+      "reusedFrom": {
+        "career": "MAGUS",
+        "setId": "3019",
+        "image": "/armor-set-previews/magus/3019.png"
+      }
+    },
+    {
+      "id": "4451",
+      "name": "Invader's Warped Daemoncaller Robes",
+      "level": 55,
+      "image": "/armor-set-previews/magus/4451.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 256804,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 322,
+        "y": 253,
+        "width": 404,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "435015",
+          "name": "Invader Whipsash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "435051",
+          "name": "Invader Nightrobe",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434991",
+          "name": "Invader Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "435003",
+          "name": "Invader Bracers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "435039",
+          "name": "Invader Barbute",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "437019",
+          "name": "Invader Warp Orb",
+          "slot": "JEWELLERY4",
+          "modelId": 5611
+        },
+        {
+          "id": "435027",
+          "name": "Invader Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY4\",5611],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "c82b4148c3f3fd2f157ca58dbeb72d6c35f149e9f71bb3e51a2b9f5562b899a0"
+    },
+    {
+      "id": "4475",
+      "name": "Warlord's Warped Daemoncaller Robes",
+      "level": 70,
+      "image": "/armor-set-previews/magus/4475.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 267529,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 349,
+        "y": 261,
+        "width": 376,
+        "height": 838
+      },
+      "normalizedScale": 0.7436754176610978,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "14125",
+          "name": "Warlord Voidcloak",
+          "slot": "BACK",
+          "modelId": 6268
+        },
+        {
+          "id": "435195",
+          "name": "Warlord Whipsash",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435219",
+          "name": "Warlord Nightrobe",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435147",
+          "name": "Warlord Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435159",
+          "name": "Warlord Bracers",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435207",
+          "name": "Warlord Barbute",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435171",
+          "name": "Warlord Warp Pendant",
+          "slot": "JEWELLERY4",
+          "modelId": 786
+        },
+        {
+          "id": "435183",
+          "name": "Warlord Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6268],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",786],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "d976cec6a94361c12977e43b242087ee8e90341db0206b18b3e33c32e76ab0e0"
+    },
+    {
+      "id": "4499",
+      "name": "King's Ransom Warped Daemoncaller's Robes",
+      "level": 65,
+      "image": "/armor-set-previews/magus/4499.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 254036,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 335,
+        "y": 260,
+        "width": 385,
+        "height": 840
+      },
+      "normalizedScale": 0.7419047619047618,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "435399",
+          "name": "Sovereign Voidcloak of the Daemonlord",
+          "slot": "BACK",
+          "modelId": 6268
+        },
+        {
+          "id": "435375",
+          "name": "Sovereign Whipsash of the Daemonlord",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435411",
+          "name": "Sovereign Nightrobe of the Daemonlord",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435327",
+          "name": "Sovereign Daemonspurs of the Daemonlord",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435339",
+          "name": "Sovereign Bracers of the Daemonlord",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435387",
+          "name": "Sovereign Barbute of the Daemonlord",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435351",
+          "name": "Sovereign Warp Orb of the Daemonlord",
+          "slot": "JEWELLERY4",
+          "modelId": 5611
+        },
+        {
+          "id": "435363",
+          "name": "Sovereign Warpmantle of the Daemonlord",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",6268],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",5611],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "0671ef6238f2e754a8bc70ec3b6a7243dbd12bcc191d6c5a0239a0f6d0783feb"
+    },
+    {
+      "id": "4915",
+      "name": "Tracker's Warped Daemoncaller Kit",
+      "level": 20,
+      "image": "/armor-set-previews/magus/4915.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 213101,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 246,
+        "width": 381,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "432043",
+          "name": "Tracker's Nightrobe",
+          "slot": "BODY",
+          "modelId": 2726
+        },
+        {
+          "id": "432055",
+          "name": "Tracker's Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 2727
+        },
+        {
+          "id": "432067",
+          "name": "Tracker's Bracers",
+          "slot": "GLOVES",
+          "modelId": 2728
+        },
+        {
+          "id": "432091",
+          "name": "Tracker's Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 5886
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2726],[\"BOOTS\",2727],[\"GLOVES\",2728],[\"SHOULDER\",5886]]}",
+      "status": "ready",
+      "sha256": "bbd4df0a08c6ac60c02d946306e6c88a91fc62a0231322f85ab421c0dd662dbf"
+    },
+    {
+      "id": "4943",
+      "name": "Stalker's Warped Daemoncaller Kit",
+      "level": 30,
+      "image": "/armor-set-previews/magus/4943.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 249394,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 344,
+        "y": 250,
+        "width": 398,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "434643",
+          "name": "Stalker's Nightrobe",
+          "slot": "BODY",
+          "modelId": 2732
+        },
+        {
+          "id": "434607",
+          "name": "Stalker's Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 2733
+        },
+        {
+          "id": "434619",
+          "name": "Stalker's Bracers",
+          "slot": "GLOVES",
+          "modelId": 2734
+        },
+        {
+          "id": "435579",
+          "name": "Stalker's Barbute",
+          "slot": "HELM",
+          "modelId": 5881
+        },
+        {
+          "id": "434631",
+          "name": "Stalker's Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 5883
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2732],[\"BOOTS\",2733],[\"GLOVES\",2734],[\"HELM\",5881],[\"SHOULDER\",5883]]}",
+      "status": "ready",
+      "sha256": "2ddbe9ab90a0844143e44dd650da27def16d2ca32ea009ca9d4e33cfcdf95c36"
+    },
+    {
+      "id": "6015",
+      "name": "Braggart's Warped Daemoncaller Kit",
+      "level": 10,
+      "image": "/armor-set-previews/magus/4019.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 188434,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 364,
+        "y": 249,
+        "width": 355,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "13000266",
+          "name": "Whipsash of the Braggart",
+          "slot": "BELT",
+          "modelId": 2719
+        },
+        {
+          "id": "13000015",
+          "name": "Nightrobe of the Braggart",
+          "slot": "BODY",
+          "modelId": 2720
+        },
+        {
+          "id": "13000039",
+          "name": "Daemonspurs of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2721
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2719],[\"BODY\",2720],[\"BOOTS\",2721]]}",
+      "status": "ready",
+      "reusedFromSetId": "4019",
+      "sha256": "17a244263c6a7aa44c00617fd15465a82310a50ebcd12e89922ee52ada974541",
+      "reusedFrom": {
+        "career": "MAGUS",
+        "setId": "4019",
+        "image": "/armor-set-previews/magus/4019.png"
+      }
+    },
+    {
+      "id": "6039",
+      "name": "Challenger's Warped Daemoncaller Kit",
+      "level": 20,
+      "image": "/armor-set-previews/magus/6039.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 213445,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 246,
+        "width": 381,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "13000063",
+          "name": "Nightrobe of the Challenger",
+          "slot": "BODY",
+          "modelId": 2726
+        },
+        {
+          "id": "13000111",
+          "name": "Daemonspurs of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2727
+        },
+        {
+          "id": "13000087",
+          "name": "Bracers of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2728
+        },
+        {
+          "id": "13000290",
+          "name": "Warpmantle of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2729
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2726],[\"BOOTS\",2727],[\"GLOVES\",2728],[\"SHOULDER\",2729]]}",
+      "status": "ready",
+      "sha256": "5c8b4f44c160be9a7b591549053e3ee209d9fdebdb52e9fff7cf41faeeefd012"
+    },
+    {
+      "id": "6063",
+      "name": "Duelist's Warped Daemoncaller Kit",
+      "level": 30,
+      "image": "/armor-set-previews/magus/4067.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 236531,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 344,
+        "y": 234,
+        "width": 399,
+        "height": 867
+      },
+      "normalizedScale": 0.7188004613610149,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "13000135",
+          "name": "Nightrobe of the Duelist",
+          "slot": "BODY",
+          "modelId": 2732
+        },
+        {
+          "id": "13000183",
+          "name": "Daemonspurs of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2733
+        },
+        {
+          "id": "13000159",
+          "name": "Bracers of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2734
+        },
+        {
+          "id": "13000207",
+          "name": "Barbute of the Duelist",
+          "slot": "HELM",
+          "modelId": 2736
+        },
+        {
+          "id": "13000231",
+          "name": "Warpmantle of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2735
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BODY\",2732],[\"BOOTS\",2733],[\"GLOVES\",2734],[\"HELM\",2736],[\"SHOULDER\",2735]]}",
+      "status": "ready",
+      "reusedFromSetId": "4067",
+      "sha256": "e67efb0b30bb2b4212429c9e3700b74bc83724d13d9ab61a51585021f5ad46cd",
+      "reusedFrom": {
+        "career": "MAGUS",
+        "setId": "4067",
+        "image": "/armor-set-previews/magus/4067.png"
+      }
+    },
+    {
+      "id": "6073",
+      "name": "Mercenary Warped Daemoncaller's Robes",
+      "level": 40,
+      "image": "/armor-set-previews/magus/4091.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 230045,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 227,
+        "width": 378,
+        "height": 873
+      },
+      "normalizedScale": 0.7138602520045818,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "437908",
+          "name": "Whipsash of the Mercenary",
+          "slot": "BELT",
+          "modelId": 2737
+        },
+        {
+          "id": "129837875",
+          "name": "Nightrobe of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837877",
+          "name": "Daemonspurs of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837878",
+          "name": "Bracers of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837874",
+          "name": "Barbute of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837876",
+          "name": "Warpmantle of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BELT\",2737],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4091",
+      "sha256": "8e83a1f60bad6adb2805920d6a87f4131706f28d2230d6288df818dd388a07bd",
+      "reusedFrom": {
+        "career": "MAGUS",
+        "setId": "4091",
+        "image": "/armor-set-previews/magus/4091.png"
+      }
+    },
+    {
+      "id": "7052",
+      "name": "Onslaught Warped Daemoncaller Robes",
+      "level": 60,
+      "image": "/armor-set-previews/magus/7052.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 228679,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 367,
+        "y": 253,
+        "width": 343,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "2017163",
+          "name": "Onslaught Voidcloak",
+          "slot": "BACK",
+          "modelId": 10993
+        },
+        {
+          "id": "2017139",
+          "name": "Onslaught Whipsash",
+          "slot": "BELT",
+          "modelId": 5933
+        },
+        {
+          "id": "2017077",
+          "name": "Onslaught Nightrobe",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017079",
+          "name": "Onslaught Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017078",
+          "name": "Onslaught Bracers",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017075",
+          "name": "Onslaught Barbute",
+          "slot": "HELM",
+          "modelId": 8264
+        },
+        {
+          "id": "2017076",
+          "name": "Onslaught Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10993],[\"BELT\",5933],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",8264],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "sha256": "5952c5fc4e95ed1c73fa1adad1cd40ed57e24f6b69b669b2604a527e5f2c9798"
+    },
+    {
+      "id": "7100",
+      "name": "Vanquisher Warped Daemoncaller Robes",
+      "level": 60,
+      "image": "/armor-set-previews/magus/7100.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 233632,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 361,
+        "y": 251,
+        "width": 347,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "3356",
+          "name": "Vanquisher Voidcloak",
+          "slot": "BACK",
+          "modelId": 10993
+        },
+        {
+          "id": "3327",
+          "name": "Vanquisher Whipsash",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3207",
+          "name": "Vanquisher Nightrobe",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3255",
+          "name": "Vanquisher Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3231",
+          "name": "Vanquisher Bracers",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3279",
+          "name": "Vanquisher Barbute",
+          "slot": "HELM",
+          "modelId": 5873
+        },
+        {
+          "id": "3303",
+          "name": "Vanquisher Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 8207
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10993],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",5873],[\"SHOULDER\",8207]]}",
+      "status": "ready",
+      "sha256": "d7b12c5fbddb936f096eb2bf0309a078045febe22123b8d053552c031ecdf774"
+    },
+    {
+      "id": "7139",
+      "name": "Oppressor Warped Daemoncaller Robes",
+      "level": 60,
+      "image": "/armor-set-previews/magus/7100.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 233632,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 361,
+        "y": 251,
+        "width": 347,
+        "height": 849
+      },
+      "normalizedScale": 0.734040047114252,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "3380",
+          "name": "Oppressor Voidcloak",
+          "slot": "BACK",
+          "modelId": 10993
+        },
+        {
+          "id": "3183",
+          "name": "Oppressor Whipsash",
+          "slot": "BELT",
+          "modelId": 8257
+        },
+        {
+          "id": "3063",
+          "name": "Oppressor Nightrobe",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3111",
+          "name": "Oppressor Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3087",
+          "name": "Oppressor Bracers",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3135",
+          "name": "Oppressor Barbute",
+          "slot": "HELM",
+          "modelId": 5873
+        },
+        {
+          "id": "3159",
+          "name": "Oppressor Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 8207
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",10993],[\"BELT\",8257],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",5873],[\"SHOULDER\",8207]]}",
+      "status": "ready",
+      "reusedFromSetId": "7100",
+      "sha256": "d7b12c5fbddb936f096eb2bf0309a078045febe22123b8d053552c031ecdf774",
+      "reusedFrom": {
+        "career": "MAGUS",
+        "setId": "7100",
+        "image": "/armor-set-previews/magus/7100.png"
+      }
+    },
+    {
+      "id": "7165",
+      "name": "Triumphant Warped Daemoncaller Robes",
+      "level": 65,
+      "image": "/armor-set-previews/magus/7165.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 262250,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 322,
+        "y": 251,
+        "width": 404,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "4710",
+          "name": "Triumphant Voidcloak",
+          "slot": "BACK",
+          "modelId": 7042
+        },
+        {
+          "id": "4711",
+          "name": "Triumphant Whipsash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4705",
+          "name": "Triumphant Nightrobe",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4707",
+          "name": "Triumphant Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4706",
+          "name": "Triumphant Bracers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4708",
+          "name": "Triumphant Barbute",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5126",
+          "name": "Triumphant Warp Orb",
+          "slot": "JEWELLERY3",
+          "modelId": 786
+        },
+        {
+          "id": "4709",
+          "name": "Triumphant Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7042],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",786],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "a911f0756d3ec2e4815ca83a08329bc840cf4be1b19b49670b4abc3fe67c7b1a"
+    },
+    {
+      "id": "7189",
+      "name": "Victorious Warped Daemoncaller Robes",
+      "level": 65,
+      "image": "/armor-set-previews/magus/7165.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 262250,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 322,
+        "y": 251,
+        "width": 404,
+        "height": 847
+      },
+      "normalizedScale": 0.7357733175914993,
+      "career": "MAGUS",
+      "race": "CHAOS",
+      "characterId": "140033",
+      "gender": "FEMALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/cmf.glb",
+      "items": [
+        {
+          "id": "4878",
+          "name": "Victorious Voidcloak",
+          "slot": "BACK",
+          "modelId": 7042
+        },
+        {
+          "id": "4879",
+          "name": "Victorious Whipsash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4873",
+          "name": "Victorious Nightrobe",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4875",
+          "name": "Victorious Daemonspurs",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4874",
+          "name": "Victorious Bracers",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4876",
+          "name": "Victorious Barbute",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5150",
+          "name": "Victorious Warp Orb",
+          "slot": "JEWELLERY3",
+          "modelId": 786
+        },
+        {
+          "id": "4877",
+          "name": "Victorious Warpmantle",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"MAGUS\",\"race\":\"CHAOS\",\"gender\":\"FEMALE\",\"items\":[[\"BACK\",7042],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",786],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7165",
+      "sha256": "a911f0756d3ec2e4815ca83a08329bc840cf4be1b19b49670b4abc3fe67c7b1a",
+      "reusedFrom": {
+        "career": "MAGUS",
+        "setId": "7165",
+        "image": "/armor-set-previews/magus/7165.png"
+      }
+    }
+  ]
+}

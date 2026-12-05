@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:27:12.273Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "SQUIG_HERDER",
+  "character": {
+    "id": "2491392",
+    "gender": "MALE",
+    "career": "SQUIG_HERDER",
+    "race": "GOBLIN"
+  },
+  "discoveredSetIds": [
+    "3015",
+    "3107",
+    "3177",
+    "3237",
+    "3269",
+    "3307",
+    "3339",
+    "3927",
+    "4015",
+    "4039",
+    "4063",
+    "4087",
+    "4114",
+    "4138",
+    "4162",
+    "4186",
+    "4303",
+    "4351",
+    "4375",
+    "4399",
+    "4423",
+    "4447",
+    "4471",
+    "4495",
+    "4907",
+    "4939",
+    "6007",
+    "6031",
+    "6055",
+    "6082",
+    "7044",
+    "7108",
+    "7131",
+    "7157",
+    "7181"
+  ],
+  "sets": [
+    {
+      "id": "3015",
+      "name": "Dominator's Squig Calla Kit",
+      "level": 50,
+      "image": "/armor-set-previews/squig-herder/3015.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 351129,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 223,
+        "y": 210,
+        "width": 632,
+        "height": 892
+      },
+      "normalizedScale": 0.6986547085201793,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "1799",
+          "name": "Dominator Pouch Holda",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1835",
+          "name": "Dominator Chewtop",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1775",
+          "name": "Dominator Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1787",
+          "name": "Dominator Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1823",
+          "name": "Dominator Squignoggin",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1811",
+          "name": "Dominator Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "9216d078e2614f7fe4df1195699421c1c8a4ff6672ce198b082015220b6689cb"
+    },
+    {
+      "id": "3107",
+      "name": "Squig Calla's Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/squig-herder/3107.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 366444,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 228,
+        "y": 238,
+        "width": 583,
+        "height": 867
+      },
+      "normalizedScale": 0.7188004613610149,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "1987",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1908",
+          "name": "Beastlord Chewtop",
+          "slot": "BODY",
+          "modelId": 9729
+        },
+        {
+          "id": "1932",
+          "name": "Beastlord Squignoggin",
+          "slot": "HELM",
+          "modelId": 2962
+        },
+        {
+          "id": "2028",
+          "name": "Beastlord Squig Teef",
+          "slot": "JEWELLERY1",
+          "modelId": 429
+        },
+        {
+          "id": "2052",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 3859
+        },
+        {
+          "id": "1956",
+          "name": "Beastlord Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 8672
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",9729],[\"HELM\",2962],[\"JEWELLERY1\",429],[\"POCKET2\",3859],[\"SHOULDER\",8672]]}",
+      "status": "ready",
+      "sha256": "38949ca9bc346ad3c3a67f7078ab908d57e050d63ff97e6f69287553fc5dcb32"
+    },
+    {
+      "id": "3177",
+      "name": "Hunter's Squig Calla's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/squig-herder/3177.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 336007,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 235,
+        "y": 290,
+        "width": 569,
+        "height": 760
+      },
+      "normalizedScale": 0.82,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "2631",
+          "name": "Hunter's Chewtop",
+          "slot": "BODY",
+          "modelId": 5300
+        },
+        {
+          "id": "2655",
+          "name": "Hunter's Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 6858
+        },
+        {
+          "id": "7508",
+          "name": "Hunter's Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 6859
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5300],[\"BOOTS\",6858],[\"GLOVES\",6859]]}",
+      "status": "ready",
+      "sha256": "3d407f983506c0610294dfd175c729d794d6a0aa7e953c8e7ddccde7fc99c5ea"
+    },
+    {
+      "id": "3237",
+      "name": "Redeye Squig Calla Kit",
+      "level": 50,
+      "image": "/armor-set-previews/squig-herder/3237.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 405359,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 218,
+        "y": 241,
+        "width": 649,
+        "height": 870
+      },
+      "normalizedScale": 0.7163218390804597,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "2017247",
+          "name": "Redeye Backcuvva",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017660",
+          "name": "Redeye Pouch Holda",
+          "slot": "BELT",
+          "modelId": 6953
+        },
+        {
+          "id": "2017242",
+          "name": "Redeye Chewtop",
+          "slot": "BODY",
+          "modelId": 5282
+        },
+        {
+          "id": "2017245",
+          "name": "Redeye Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017244",
+          "name": "Redeye Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017246",
+          "name": "Redeye Squignoggin",
+          "slot": "HELM",
+          "modelId": 2966
+        },
+        {
+          "id": "2017243",
+          "name": "Redeye Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 2964
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",6953],[\"BODY\",5282],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",2966],[\"SHOULDER\",2964]]}",
+      "status": "ready",
+      "sha256": "2d25f27fafa5f499c5b4b374c791f65caef351377421f1cc323ade95561b29a9"
+    },
+    {
+      "id": "3269",
+      "name": "Protector's Squig Calla's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/squig-herder/3269.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 313096,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 234,
+        "y": 286,
+        "width": 570,
+        "height": 785
+      },
+      "normalizedScale": 0.7938853503184713,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "182016",
+          "name": "Protector's Chewtop",
+          "slot": "BODY",
+          "modelId": 5300
+        },
+        {
+          "id": "182040",
+          "name": "Protector's Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 6858
+        },
+        {
+          "id": "182064",
+          "name": "Protector's Squignoggin",
+          "slot": "HELM",
+          "modelId": 5304
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5300],[\"BOOTS\",6858],[\"HELM\",5304]]}",
+      "status": "ready",
+      "sha256": "78da0ebebc03205d2e9356969ca594b55d6812ebb15b36ae7eafbb9a9d48f0de"
+    },
+    {
+      "id": "3307",
+      "name": "Squig Calla's Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/squig-herder/3307.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 367570,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 218,
+        "y": 257,
+        "width": 638,
+        "height": 834
+      },
+      "normalizedScale": 0.7472422062350119,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "5330",
+          "name": "Vale-Walker Pouch Holda",
+          "slot": "BELT",
+          "modelId": 6956
+        },
+        {
+          "id": "5210",
+          "name": "Vale-Walker Chewtop",
+          "slot": "BODY",
+          "modelId": 5977
+        },
+        {
+          "id": "5258",
+          "name": "Vale-Walker Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 6957
+        },
+        {
+          "id": "5234",
+          "name": "Vale-Walker Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 6958
+        },
+        {
+          "id": "5282",
+          "name": "Vale-Walker Squignoggin",
+          "slot": "HELM",
+          "modelId": 5972
+        },
+        {
+          "id": "5354",
+          "name": "Vale-Walker Squig Horns",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5306",
+          "name": "Vale-Walker Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 5970
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6956],[\"BODY\",5977],[\"BOOTS\",6957],[\"GLOVES\",6958],[\"HELM\",5972],[\"JEWELLERY1\",5139],[\"SHOULDER\",5970]]}",
+      "status": "ready",
+      "sha256": "6cbd166bab4cd9f09ec124afbdb4045709abbf41694c9cffd1189a6cb1ce9f8e"
+    },
+    {
+      "id": "3339",
+      "name": "Holdfast Squig Calla's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/squig-herder/3339.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 368625,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 229,
+        "y": 284,
+        "width": 589,
+        "height": 786
+      },
+      "normalizedScale": 0.7928753180661576,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "182640",
+          "name": "Holdfast Pouch Holda",
+          "slot": "BELT",
+          "modelId": 6959
+        },
+        {
+          "id": "182560",
+          "name": "Holdfast Chewtop",
+          "slot": "BODY",
+          "modelId": 5288
+        },
+        {
+          "id": "182608",
+          "name": "Holdfast Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 6960
+        },
+        {
+          "id": "182584",
+          "name": "Holdfast Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 6961
+        },
+        {
+          "id": "182512",
+          "name": "Holdfast Squignoggin",
+          "slot": "HELM",
+          "modelId": 5292
+        },
+        {
+          "id": "182536",
+          "name": "Holdfast Shouldateef",
+          "slot": "SHOULDER",
+          "modelId": 5289
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6959],[\"BODY\",5288],[\"BOOTS\",6960],[\"GLOVES\",6961],[\"HELM\",5292],[\"SHOULDER\",5289]]}",
+      "status": "ready",
+      "sha256": "9acec6748dbf3e587213c7f2714f25767c4f2940b28cbeafe75859b22b8ef64c"
+    },
+    {
+      "id": "3927",
+      "name": "City-Watch Squig Calla Kit",
+      "level": 20,
+      "image": "/armor-set-previews/squig-herder/3927.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 336719,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 235,
+        "y": 256,
+        "width": 568,
+        "height": 836
+      },
+      "normalizedScale": 0.7454545454545454,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "5428",
+          "name": "City-Watch Chewtop",
+          "slot": "BODY",
+          "modelId": 5993
+        },
+        {
+          "id": "5476",
+          "name": "City-Watch Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 6855
+        },
+        {
+          "id": "5452",
+          "name": "City-Watch Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 6856
+        },
+        {
+          "id": "5380",
+          "name": "City-Watch Squignoggin",
+          "slot": "HELM",
+          "modelId": 5299
+        },
+        {
+          "id": "5404",
+          "name": "City-Watch Shouldateef",
+          "slot": "SHOULDER",
+          "modelId": 5994
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5993],[\"BOOTS\",6855],[\"GLOVES\",6856],[\"HELM\",5299],[\"SHOULDER\",5994]]}",
+      "status": "ready",
+      "sha256": "dc6b69706bb3e0050d4bdf3a0b6fa2284673ddcdb11bb0dc255662c942263b52"
+    },
+    {
+      "id": "4015",
+      "name": "Decimator Squig Calla's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/squig-herder/4015.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 347860,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 235,
+        "y": 290,
+        "width": 568,
+        "height": 759
+      },
+      "normalizedScale": 0.8210803689064557,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "430127",
+          "name": "Decimator Pouch Holda",
+          "slot": "BELT",
+          "modelId": 2246
+        },
+        {
+          "id": "430027",
+          "name": "Decimator Chewtop",
+          "slot": "BODY",
+          "modelId": 2247
+        },
+        {
+          "id": "430039",
+          "name": "Decimator Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 2248
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2246],[\"BODY\",2247],[\"BOOTS\",2248]]}",
+      "status": "ready",
+      "sha256": "2e6363c8817c163c2c28d74cf5010fb95345df946cc0762e63140b12e9898e8b"
+    },
+    {
+      "id": "4039",
+      "name": "Obliterator Squig Calla's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/squig-herder/4039.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 304149,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 234,
+        "y": 256,
+        "width": 570,
+        "height": 842
+      },
+      "normalizedScale": 0.7401425178147267,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "430087",
+          "name": "Obliterator Chewtop",
+          "slot": "BODY",
+          "modelId": 2253
+        },
+        {
+          "id": "430111",
+          "name": "Obliterator Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 2254
+        },
+        {
+          "id": "430099",
+          "name": "Obliterator Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 2255
+        },
+        {
+          "id": "430159",
+          "name": "Obliterator Squignoggin",
+          "slot": "HELM",
+          "modelId": 2257
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2253],[\"BOOTS\",2254],[\"GLOVES\",2255],[\"HELM\",2257]]}",
+      "status": "ready",
+      "sha256": "0da170ed0fed7b45a56d41c796bd60b13871f779dc8e090a2f9a86b413f6c04a"
+    },
+    {
+      "id": "4063",
+      "name": "Devastator Squig Calla's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/squig-herder/4063.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 347659,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 228,
+        "y": 252,
+        "width": 590,
+        "height": 828
+      },
+      "normalizedScale": 0.7526570048309178,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "434447",
+          "name": "Devastator Chewtop",
+          "slot": "BODY",
+          "modelId": 2259
+        },
+        {
+          "id": "434411",
+          "name": "Devastator Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 2260
+        },
+        {
+          "id": "434423",
+          "name": "Devastator Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 2261
+        },
+        {
+          "id": "435503",
+          "name": "Devastator Squignoggin",
+          "slot": "HELM",
+          "modelId": 2263
+        },
+        {
+          "id": "434435",
+          "name": "Devastator Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 2262
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2259],[\"BOOTS\",2260],[\"GLOVES\",2261],[\"HELM\",2263],[\"SHOULDER\",2262]]}",
+      "status": "ready",
+      "sha256": "dc30413017b726b73962beda65130ff44a779a716d85a779defb64c3f19143c9"
+    },
+    {
+      "id": "4087",
+      "name": "Annihilator Squig Calla's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/squig-herder/4087.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 303604,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 249,
+        "y": 237,
+        "width": 582,
+        "height": 869
+      },
+      "normalizedScale": 0.7171461449942462,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "437880",
+          "name": "Annihilator Pouch Holda",
+          "slot": "BELT",
+          "modelId": 2264
+        },
+        {
+          "id": "434207",
+          "name": "Annihilator Chewtop",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434159",
+          "name": "Annihilator Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434171",
+          "name": "Annihilator Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434183",
+          "name": "Annihilator Squignoggin",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434195",
+          "name": "Annihilator Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2264],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "7c6a1755d2d7b5b511967adc65485fe02506d0196da52cf688e839196b0e022f"
+    },
+    {
+      "id": "4114",
+      "name": "Squig Calla’s Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/squig-herder/4114.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 324283,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 235,
+        "y": 290,
+        "width": 569,
+        "height": 760
+      },
+      "normalizedScale": 0.82,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "431027",
+          "name": "Chewtop of Carnage",
+          "slot": "BODY",
+          "modelId": 6001
+        },
+        {
+          "id": "431039",
+          "name": "Squigkickas of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6861
+        },
+        {
+          "id": "431127",
+          "name": "Bitestoppas of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6862
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6001],[\"BOOTS\",6861],[\"GLOVES\",6862]]}",
+      "status": "ready",
+      "sha256": "e2510d48f2487830f00b3e43561eaf4a5201974790ecd75bfac203b25c770cf0"
+    },
+    {
+      "id": "4138",
+      "name": "Squig Calla’s Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/squig-herder/4138.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 356553,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 235,
+        "y": 287,
+        "width": 568,
+        "height": 765
+      },
+      "normalizedScale": 0.8146405228758169,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "431087",
+          "name": "Chewtop of Havoc",
+          "slot": "BODY",
+          "modelId": 2253
+        },
+        {
+          "id": "431099",
+          "name": "Squigkickas of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2254
+        },
+        {
+          "id": "431111",
+          "name": "Bitestoppas of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2255
+        },
+        {
+          "id": "431159",
+          "name": "Shouldateef of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 3117
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2253],[\"BOOTS\",2254],[\"GLOVES\",2255],[\"SHOULDER\",3117]]}",
+      "status": "ready",
+      "sha256": "4c5cf5dfe13b6b0705e481a335dd4df90dcfdbda7ad7e517033a5a356993db2a"
+    },
+    {
+      "id": "4162",
+      "name": "Squig Calla's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/squig-herder/4162.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 324510,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 229,
+        "y": 209,
+        "width": 589,
+        "height": 873
+      },
+      "normalizedScale": 0.7138602520045818,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "434543",
+          "name": "Chewtop of Mayhem",
+          "slot": "BODY",
+          "modelId": 2259
+        },
+        {
+          "id": "434507",
+          "name": "Squigkickas of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2260
+        },
+        {
+          "id": "434519",
+          "name": "Bitestoppas of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2261
+        },
+        {
+          "id": "435551",
+          "name": "Squignoggin of Mayhem",
+          "slot": "HELM",
+          "modelId": 3115
+        },
+        {
+          "id": "434531",
+          "name": "Sholdateef of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 2968
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2259],[\"BOOTS\",2260],[\"GLOVES\",2261],[\"HELM\",3115],[\"SHOULDER\",2968]]}",
+      "status": "ready",
+      "sha256": "3c9f205f36438bd910a85a0c5454318d531526227f3d751e881ae05c448c3896"
+    },
+    {
+      "id": "4186",
+      "name": "Squig Calla's Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/squig-herder/4186.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 387664,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 224,
+        "y": 256,
+        "width": 637,
+        "height": 835
+      },
+      "normalizedScale": 0.7463473053892214,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "437928",
+          "name": "Pouch Holda of Ruin",
+          "slot": "BELT",
+          "modelId": 2264
+        },
+        {
+          "id": "434903",
+          "name": "Chewtop of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434855",
+          "name": "Squigkickas of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434867",
+          "name": "Bitestoppas of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434879",
+          "name": "Squignoggin of Ruin",
+          "slot": "HELM",
+          "modelId": 8213
+        },
+        {
+          "id": "434891",
+          "name": "Sholdateef of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8205
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2264],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8213],[\"SHOULDER\",8205]]}",
+      "status": "ready",
+      "sha256": "7fdbd0bab52ce74eed0f2289ed3d2ec4580cd138f6400b6a02eb41c1cac68354"
+    },
+    {
+      "id": "4303",
+      "name": "Keeper's Squig Calla Kit",
+      "level": 20,
+      "image": "/armor-set-previews/squig-herder/4303.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 345753,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 235,
+        "y": 283,
+        "width": 568,
+        "height": 789
+      },
+      "normalizedScale": 0.7898605830164764,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "433027",
+          "name": "Keeper's Chewtop",
+          "slot": "BODY",
+          "modelId": 5294
+        },
+        {
+          "id": "433039",
+          "name": "Keeper's Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435527",
+          "name": "Keeper's Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432967",
+          "name": "Keeper's Squignoggin",
+          "slot": "HELM",
+          "modelId": 5298
+        },
+        {
+          "id": "432991",
+          "name": "Keeper's Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 5295
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5294],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",5298],[\"SHOULDER\",5295]]}",
+      "status": "ready",
+      "sha256": "3e0ee4a832db4d72b710c6109ff46668c5dd118fb1d19ce098497c7cccca9f01"
+    },
+    {
+      "id": "4351",
+      "name": "Bloodlord Squig Calla Kit",
+      "level": 55,
+      "image": "/armor-set-previews/squig-herder/4351.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 347933,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 218,
+        "y": 207,
+        "width": 638,
+        "height": 905
+      },
+      "normalizedScale": 0.6886187845303867,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "10675",
+          "name": "Bloodlord Backcuvva",
+          "slot": "BACK",
+          "modelId": 10131
+        },
+        {
+          "id": "10554",
+          "name": "Bloodlord Pouch Holda",
+          "slot": "BELT",
+          "modelId": 5965
+        },
+        {
+          "id": "10549",
+          "name": "Bloodlord Chewtop",
+          "slot": "BODY",
+          "modelId": 5279
+        },
+        {
+          "id": "10551",
+          "name": "Bloodlord Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 6948
+        },
+        {
+          "id": "10550",
+          "name": "Bloodlord Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 6949
+        },
+        {
+          "id": "10552",
+          "name": "Bloodlord Squignoggin",
+          "slot": "HELM",
+          "modelId": 2287
+        },
+        {
+          "id": "10553",
+          "name": "Bloodlord Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 2282
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10131],[\"BELT\",5965],[\"BODY\",5279],[\"BOOTS\",6948],[\"GLOVES\",6949],[\"HELM\",2287],[\"SHOULDER\",2282]]}",
+      "status": "ready",
+      "sha256": "85506c5fb3502662e8450ed4175f178c4f9afc3d637b57076a2ea44e77931848"
+    },
+    {
+      "id": "4375",
+      "name": "Sentinel's Squig Calla's Kit",
+      "level": 60,
+      "image": "/armor-set-previews/squig-herder/4375.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 393427,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 220,
+        "y": 247,
+        "width": 639,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "434747",
+          "name": "Sentinel Pouch Holda",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434783",
+          "name": "Sentinel Chewtop",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434723",
+          "name": "Sentinel Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434735",
+          "name": "Sentinel Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434771",
+          "name": "Sentinel Squignoggin",
+          "slot": "HELM",
+          "modelId": 2962
+        },
+        {
+          "id": "499907",
+          "name": "Sentinel Squig Teef",
+          "slot": "JEWELLERY3",
+          "modelId": 429
+        },
+        {
+          "id": "434759",
+          "name": "Sentinel Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 2946
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",2962],[\"JEWELLERY3\",429],[\"SHOULDER\",2946]]}",
+      "status": "ready",
+      "sha256": "3a4ea88fd8390d6e2acbf0c86102403de229f794237c4b6ac039ae305be774a7"
+    },
+    {
+      "id": "4399",
+      "name": "Darkpromise Squig Calla's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/squig-herder/4399.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 237616,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 316,
+        "y": 286,
+        "width": 424,
+        "height": 813
+      },
+      "normalizedScale": 0.7665436654366543,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "421208",
+          "name": "Darkpromise Backcuvva",
+          "slot": "BACK",
+          "modelId": 11934
+        },
+        {
+          "id": "421196",
+          "name": "Darkpromise Pouch Holda",
+          "slot": "BELT",
+          "modelId": 2270
+        },
+        {
+          "id": "421136",
+          "name": "Darkpromise Chewtop",
+          "slot": "BODY",
+          "modelId": 2271
+        },
+        {
+          "id": "421172",
+          "name": "Darkpromise Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 2272
+        },
+        {
+          "id": "421184",
+          "name": "Darkpromise Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 2273
+        },
+        {
+          "id": "421160",
+          "name": "Darkpromise Squignoggin",
+          "slot": "HELM",
+          "modelId": 2275
+        },
+        {
+          "id": "421148",
+          "name": "Darkpromise Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 2274
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11934],[\"BELT\",2270],[\"BODY\",2271],[\"BOOTS\",2272],[\"GLOVES\",2273],[\"HELM\",2275],[\"SHOULDER\",2274]]}",
+      "status": "ready",
+      "sha256": "fc6e43f3ff8ad3b5cbb6f5125e74ddb7863404fa920ab07b37657fa76291322f"
+    },
+    {
+      "id": "4423",
+      "name": "Conqueror's Squig Calla Kit",
+      "level": 50,
+      "image": "/armor-set-previews/squig-herder/3015.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 351129,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 223,
+        "y": 210,
+        "width": 632,
+        "height": 892
+      },
+      "normalizedScale": 0.6986547085201793,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "434315",
+          "name": "Conqueror Pouch Holda",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434351",
+          "name": "Conqueror Chewtop",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434291",
+          "name": "Conqueror Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434303",
+          "name": "Conqueror Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434339",
+          "name": "Conqueror Squignoggin",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434327",
+          "name": "Conqueror Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3015",
+      "sha256": "9216d078e2614f7fe4df1195699421c1c8a4ff6672ce198b082015220b6689cb",
+      "reusedFrom": {
+        "career": "SQUIG_HERDER",
+        "setId": "3015",
+        "image": "/armor-set-previews/squig-herder/3015.png"
+      }
+    },
+    {
+      "id": "4447",
+      "name": "Invader's Squig Calla Kit",
+      "level": 55,
+      "image": "/armor-set-previews/squig-herder/4447.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 377719,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 216,
+        "y": 239,
+        "width": 642,
+        "height": 871
+      },
+      "normalizedScale": 0.7154994259471871,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "435011",
+          "name": "Invader Pouch Holda",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "435047",
+          "name": "Invader Chewtop",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434987",
+          "name": "Invader Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434999",
+          "name": "Invader Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "435035",
+          "name": "Invader Squignoggin",
+          "slot": "HELM",
+          "modelId": 2963
+        },
+        {
+          "id": "437015",
+          "name": "Invader Squig Horns",
+          "slot": "JEWELLERY4",
+          "modelId": 455
+        },
+        {
+          "id": "435023",
+          "name": "Invader Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 2961
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",2963],[\"JEWELLERY4\",455],[\"SHOULDER\",2961]]}",
+      "status": "ready",
+      "sha256": "9f70c858720f0f932c592583392485c1b0b917db54033f1cb5419f63301b844f"
+    },
+    {
+      "id": "4471",
+      "name": "Warlord's Squig Calla Kit",
+      "level": 70,
+      "image": "/armor-set-previews/squig-herder/4471.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 329137,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 232,
+        "y": 213,
+        "width": 588,
+        "height": 898
+      },
+      "normalizedScale": 0.6939866369710467,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "14061",
+          "name": "Warlord Backcuvva",
+          "slot": "BACK",
+          "modelId": 8157
+        },
+        {
+          "id": "435191",
+          "name": "Warlord Pouch Holda",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435215",
+          "name": "Warlord Chewtop",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435143",
+          "name": "Warlord Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435155",
+          "name": "Warlord Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435203",
+          "name": "Warlord Squignoggin",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435167",
+          "name": "Warlord Squig Teef",
+          "slot": "JEWELLERY4",
+          "modelId": 429
+        },
+        {
+          "id": "435179",
+          "name": "Warlord Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",8157],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",429],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "6a182fa067afdd3a0af7dd54690428693c57fae4877edabd7ef0f299dff4d1c3"
+    },
+    {
+      "id": "4495",
+      "name": "King's Ransom Squig Calla's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/squig-herder/4495.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 309375,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 250,
+        "y": 229,
+        "width": 541,
+        "height": 880
+      },
+      "normalizedScale": 0.7081818181818181,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "435395",
+          "name": "Sovereign Backcuvva of da Squiglord",
+          "slot": "BACK",
+          "modelId": 8157
+        },
+        {
+          "id": "435371",
+          "name": "Sovereign Pouch Holda of da Squiglord",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435407",
+          "name": "Sovereign Chewtop of da Squiglord",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435323",
+          "name": "Sovereign Squigkickas of da Squiglord",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435335",
+          "name": "Sovereign Bitestoppas of da Squiglord",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435383",
+          "name": "Sovereign Squignoggin of da Squiglord",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435347",
+          "name": "Sovereign Squig Teef of da Squiglord",
+          "slot": "JEWELLERY4",
+          "modelId": 455
+        },
+        {
+          "id": "435359",
+          "name": "Sovereign Sholdateef of da Squiglord",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",8157],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",455],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "9e05201fb86524e05e904ca8556d4158d6e78351fdf4cdd2844e664a6e523449"
+    },
+    {
+      "id": "4907",
+      "name": "Tracker's Squig Calla Kit",
+      "level": 20,
+      "image": "/armor-set-previews/squig-herder/4907.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 356942,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 235,
+        "y": 287,
+        "width": 568,
+        "height": 765
+      },
+      "normalizedScale": 0.8146405228758169,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "432039",
+          "name": "Tracker's Chewtop",
+          "slot": "BODY",
+          "modelId": 2253
+        },
+        {
+          "id": "432051",
+          "name": "Tracker's Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 2254
+        },
+        {
+          "id": "432063",
+          "name": "Tracker's Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 2255
+        },
+        {
+          "id": "432087",
+          "name": "Tracker's Shouldateef",
+          "slot": "SHOULDER",
+          "modelId": 3118
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2253],[\"BOOTS\",2254],[\"GLOVES\",2255],[\"SHOULDER\",3118]]}",
+      "status": "ready",
+      "sha256": "9e21d0520eadffd4c6d8c196f2037f368ae91e86a1546bc77c76048ab0937398"
+    },
+    {
+      "id": "4939",
+      "name": "Stalker's Squig Calla Kit",
+      "level": 30,
+      "image": "/armor-set-previews/squig-herder/4939.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 315679,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 232,
+        "y": 234,
+        "width": 583,
+        "height": 876
+      },
+      "normalizedScale": 0.7114155251141552,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "434639",
+          "name": "Stalker's Chewtop",
+          "slot": "BODY",
+          "modelId": 2259
+        },
+        {
+          "id": "434603",
+          "name": "Stalker's Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 2260
+        },
+        {
+          "id": "434615",
+          "name": "Stalker's Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 2261
+        },
+        {
+          "id": "435575",
+          "name": "Stalker's Squignoggin",
+          "slot": "HELM",
+          "modelId": 3116
+        },
+        {
+          "id": "434627",
+          "name": "Stalker's Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 2969
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2259],[\"BOOTS\",2260],[\"GLOVES\",2261],[\"HELM\",3116],[\"SHOULDER\",2969]]}",
+      "status": "ready",
+      "sha256": "28ebffc2c10bb0499fa9fc0125397c5fa1e1db08abb5f174875a64d7b64269c3"
+    },
+    {
+      "id": "6007",
+      "name": "Braggart's Squig Calla Kit",
+      "level": 10,
+      "image": "/armor-set-previews/squig-herder/4015.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 347860,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 235,
+        "y": 290,
+        "width": 568,
+        "height": 759
+      },
+      "normalizedScale": 0.8210803689064557,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "13000258",
+          "name": "Pouch Holda of the Braggart",
+          "slot": "BELT",
+          "modelId": 2246
+        },
+        {
+          "id": "13000007",
+          "name": "Chewtop of the Braggart",
+          "slot": "BODY",
+          "modelId": 2247
+        },
+        {
+          "id": "13000031",
+          "name": "Squigkickas of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2248
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2246],[\"BODY\",2247],[\"BOOTS\",2248]]}",
+      "status": "ready",
+      "reusedFromSetId": "4015",
+      "sha256": "2e6363c8817c163c2c28d74cf5010fb95345df946cc0762e63140b12e9898e8b",
+      "reusedFrom": {
+        "career": "SQUIG_HERDER",
+        "setId": "4015",
+        "image": "/armor-set-previews/squig-herder/4015.png"
+      }
+    },
+    {
+      "id": "6031",
+      "name": "Challenger's Squig Calla Kit",
+      "level": 20,
+      "image": "/armor-set-previews/squig-herder/6031.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 362576,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 235,
+        "y": 287,
+        "width": 568,
+        "height": 765
+      },
+      "normalizedScale": 0.8146405228758169,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "13000055",
+          "name": "Chewtop of the Challenger",
+          "slot": "BODY",
+          "modelId": 2253
+        },
+        {
+          "id": "13000103",
+          "name": "Squigkickas of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2254
+        },
+        {
+          "id": "13000079",
+          "name": "Bitestoppas of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2255
+        },
+        {
+          "id": "13000282",
+          "name": "Shouldateef of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2253],[\"BOOTS\",2254],[\"GLOVES\",2255],[\"SHOULDER\",2256]]}",
+      "status": "ready",
+      "sha256": "85fc88109c13645974907f43859e19f7af753bdbf0ac0597e86dae24bfedbd3d"
+    },
+    {
+      "id": "6055",
+      "name": "Duelist's Squig Calla Kit",
+      "level": 30,
+      "image": "/armor-set-previews/squig-herder/4063.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 347659,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 228,
+        "y": 252,
+        "width": 590,
+        "height": 828
+      },
+      "normalizedScale": 0.7526570048309178,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "13000127",
+          "name": "Chewtop of the Duelist",
+          "slot": "BODY",
+          "modelId": 2259
+        },
+        {
+          "id": "13000175",
+          "name": "Squigkickas of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2260
+        },
+        {
+          "id": "13000151",
+          "name": "Bitestoppas of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2261
+        },
+        {
+          "id": "13000199",
+          "name": "Squignoggin of the Duelist",
+          "slot": "HELM",
+          "modelId": 2263
+        },
+        {
+          "id": "13000223",
+          "name": "Sholdateef of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2262
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2259],[\"BOOTS\",2260],[\"GLOVES\",2261],[\"HELM\",2263],[\"SHOULDER\",2262]]}",
+      "status": "ready",
+      "reusedFromSetId": "4063",
+      "sha256": "dc30413017b726b73962beda65130ff44a779a716d85a779defb64c3f19143c9",
+      "reusedFrom": {
+        "career": "SQUIG_HERDER",
+        "setId": "4063",
+        "image": "/armor-set-previews/squig-herder/4063.png"
+      }
+    },
+    {
+      "id": "6082",
+      "name": "Mercenary Squig Calla's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/squig-herder/4087.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 303604,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 249,
+        "y": 237,
+        "width": 582,
+        "height": 869
+      },
+      "normalizedScale": 0.7171461449942462,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "437904",
+          "name": "Pouch Holda of the Mercenary",
+          "slot": "BELT",
+          "modelId": 2264
+        },
+        {
+          "id": "129837958",
+          "name": "Chewtop of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837961",
+          "name": "Squigkickas of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837960",
+          "name": "Bitestoppas of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837959",
+          "name": "Squignoggin of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837962",
+          "name": "Sholdateef of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2264],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4087",
+      "sha256": "7c6a1755d2d7b5b511967adc65485fe02506d0196da52cf688e839196b0e022f",
+      "reusedFrom": {
+        "career": "SQUIG_HERDER",
+        "setId": "4087",
+        "image": "/armor-set-previews/squig-herder/4087.png"
+      }
+    },
+    {
+      "id": "7044",
+      "name": "Onslaught Squig Calla Kit",
+      "level": 60,
+      "image": "/armor-set-previews/squig-herder/7044.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 388470,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 212,
+        "y": 243,
+        "width": 650,
+        "height": 851
+      },
+      "normalizedScale": 0.7323149236192714,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "2017159",
+          "name": "Onslaught Backcuvva",
+          "slot": "BACK",
+          "modelId": 11001
+        },
+        {
+          "id": "2017135",
+          "name": "Onslaught Pouch Holda",
+          "slot": "BELT",
+          "modelId": 6956
+        },
+        {
+          "id": "2017037",
+          "name": "Onslaught Chewtop",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017039",
+          "name": "Onslaught Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017038",
+          "name": "Onslaught Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017035",
+          "name": "Onslaught Squignoggin",
+          "slot": "HELM",
+          "modelId": 8267
+        },
+        {
+          "id": "2017036",
+          "name": "Onslaught Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 8256
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11001],[\"BELT\",6956],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8267],[\"SHOULDER\",8256]]}",
+      "status": "ready",
+      "sha256": "6d83c6f4b833f9d0ed4cc74f1ad6139921dc3d1af52317180c000b660ad980ce"
+    },
+    {
+      "id": "7108",
+      "name": "Vanquisher Squig Calla Kit",
+      "level": 60,
+      "image": "/armor-set-previews/squig-herder/7108.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 293705,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 248,
+        "y": 230,
+        "width": 591,
+        "height": 882
+      },
+      "normalizedScale": 0.7065759637188208,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "3352",
+          "name": "Vanquisher Backcuvva",
+          "slot": "BACK",
+          "modelId": 11001
+        },
+        {
+          "id": "3319",
+          "name": "Vanquisher Pouch Holda",
+          "slot": "BELT",
+          "modelId": 5965
+        },
+        {
+          "id": "3199",
+          "name": "Vanquisher Chewtop",
+          "slot": "BODY",
+          "modelId": 5279
+        },
+        {
+          "id": "3247",
+          "name": "Vanquisher Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 6948
+        },
+        {
+          "id": "3223",
+          "name": "Vanquisher Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 6949
+        },
+        {
+          "id": "3271",
+          "name": "Vanquisher Squignoggin",
+          "slot": "HELM",
+          "modelId": 2281
+        },
+        {
+          "id": "3295",
+          "name": "Vanquisher Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 7462
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11001],[\"BELT\",5965],[\"BODY\",5279],[\"BOOTS\",6948],[\"GLOVES\",6949],[\"HELM\",2281],[\"SHOULDER\",7462]]}",
+      "status": "ready",
+      "sha256": "d073694944bf8dff8addb6bed5aecd0b405db770ccf74fb764617783170f8026"
+    },
+    {
+      "id": "7131",
+      "name": "Oppressor Squig Calla Kit",
+      "level": 60,
+      "image": "/armor-set-previews/squig-herder/7108.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 293705,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 248,
+        "y": 230,
+        "width": 591,
+        "height": 882
+      },
+      "normalizedScale": 0.7065759637188208,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "3376",
+          "name": "Oppressor Backcuvva",
+          "slot": "BACK",
+          "modelId": 11001
+        },
+        {
+          "id": "3175",
+          "name": "Oppressor Pouch Holda",
+          "slot": "BELT",
+          "modelId": 5965
+        },
+        {
+          "id": "3055",
+          "name": "Oppressor Chewtop",
+          "slot": "BODY",
+          "modelId": 5279
+        },
+        {
+          "id": "3103",
+          "name": "Oppressor Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 6948
+        },
+        {
+          "id": "3079",
+          "name": "Oppressor Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 6949
+        },
+        {
+          "id": "3127",
+          "name": "Oppressor Squignoggin",
+          "slot": "HELM",
+          "modelId": 2281
+        },
+        {
+          "id": "3151",
+          "name": "Oppressor Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 7462
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11001],[\"BELT\",5965],[\"BODY\",5279],[\"BOOTS\",6948],[\"GLOVES\",6949],[\"HELM\",2281],[\"SHOULDER\",7462]]}",
+      "status": "ready",
+      "reusedFromSetId": "7108",
+      "sha256": "d073694944bf8dff8addb6bed5aecd0b405db770ccf74fb764617783170f8026",
+      "reusedFrom": {
+        "career": "SQUIG_HERDER",
+        "setId": "7108",
+        "image": "/armor-set-previews/squig-herder/7108.png"
+      }
+    },
+    {
+      "id": "7157",
+      "name": "Triumphant Squig Calla Kit",
+      "level": 65,
+      "image": "/armor-set-previews/squig-herder/7157.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 400050,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 211,
+        "y": 226,
+        "width": 653,
+        "height": 888
+      },
+      "normalizedScale": 0.7018018018018017,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "4654",
+          "name": "Triumphant Backcuvva",
+          "slot": "BACK",
+          "modelId": 10131
+        },
+        {
+          "id": "4655",
+          "name": "Triumphant Pouch Holda",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4649",
+          "name": "Triumphant Chewtop",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4651",
+          "name": "Triumphant Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4650",
+          "name": "Triumphant Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4652",
+          "name": "Triumphant Squignoggin",
+          "slot": "HELM",
+          "modelId": 2963
+        },
+        {
+          "id": "5118",
+          "name": "Triumphant Squig Horns",
+          "slot": "JEWELLERY3",
+          "modelId": 429
+        },
+        {
+          "id": "4653",
+          "name": "Triumphant Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 2961
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10131],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",2963],[\"JEWELLERY3\",429],[\"SHOULDER\",2961]]}",
+      "status": "ready",
+      "sha256": "ee8c8ee8975686464dc4662b7dca41c935a25aee2493fca2a8032fbb07c859f6"
+    },
+    {
+      "id": "7181",
+      "name": "Victorious Squig Calla Kit",
+      "level": 65,
+      "image": "/armor-set-previews/squig-herder/7157.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 400050,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 211,
+        "y": 226,
+        "width": 653,
+        "height": 888
+      },
+      "normalizedScale": 0.7018018018018017,
+      "career": "SQUIG_HERDER",
+      "race": "GOBLIN",
+      "characterId": "2491392",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/gom.glb",
+      "items": [
+        {
+          "id": "4822",
+          "name": "Victorious Backcuvva",
+          "slot": "BACK",
+          "modelId": 10131
+        },
+        {
+          "id": "4823",
+          "name": "Victorious Pouch Holda",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4817",
+          "name": "Victorious Chewtop",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4819",
+          "name": "Victorious Squigkickas",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4818",
+          "name": "Victorious Bitestoppas",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4820",
+          "name": "Victorious Squignoggin",
+          "slot": "HELM",
+          "modelId": 2963
+        },
+        {
+          "id": "5142",
+          "name": "Victorious Squig Horns",
+          "slot": "JEWELLERY3",
+          "modelId": 429
+        },
+        {
+          "id": "4821",
+          "name": "Victorious Sholdateef",
+          "slot": "SHOULDER",
+          "modelId": 2961
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"SQUIG_HERDER\",\"race\":\"GOBLIN\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10131],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",2963],[\"JEWELLERY3\",429],[\"SHOULDER\",2961]]}",
+      "status": "ready",
+      "reusedFromSetId": "7157",
+      "sha256": "ee8c8ee8975686464dc4662b7dca41c935a25aee2493fca2a8032fbb07c859f6",
+      "reusedFrom": {
+        "career": "SQUIG_HERDER",
+        "setId": "7157",
+        "image": "/armor-set-previews/squig-herder/7157.png"
+      }
+    }
+  ]
+}

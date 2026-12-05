@@ -1,0 +1,2484 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T15:55:02.350Z",
+  "sourceCommit": "0364c5a710c0265465e61eb207d76f28a2c1cede",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "WITCH_HUNTER",
+  "character": {
+    "id": "1992704",
+    "gender": "MALE",
+    "career": "WITCH_HUNTER",
+    "race": "EMPIRE"
+  },
+  "discoveredSetIds": [
+    "3004",
+    "3108",
+    "3190",
+    "3238",
+    "3258",
+    "3308",
+    "3328",
+    "3916",
+    "4004",
+    "4028",
+    "4052",
+    "4076",
+    "4103",
+    "4127",
+    "4151",
+    "4175",
+    "4316",
+    "4340",
+    "4364",
+    "4388",
+    "4412",
+    "4436",
+    "4460",
+    "4484",
+    "4908",
+    "4928",
+    "6008",
+    "6032",
+    "6056",
+    "6086",
+    "7045",
+    "7109",
+    "7132",
+    "7158",
+    "7182"
+  ],
+  "sets": [
+    {
+      "id": "3004",
+      "name": "Dominator's Inquisitor Kit",
+      "level": 50,
+      "image": "/armor-set-previews/witch-hunter/3004.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 197557,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 250,
+        "width": 354,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "1728",
+          "name": "Dominator Lash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "1764",
+          "name": "Dominator Longcoat",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "1704",
+          "name": "Dominator Shankboots",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "1716",
+          "name": "Dominator Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "1752",
+          "name": "Dominator Hat",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "1740",
+          "name": "Dominator Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "sha256": "d2741379e482ab524046770970e30db20b2306bcf47f57a48469892a368a1d60"
+    },
+    {
+      "id": "3108",
+      "name": "Inquisitor's Kit of the Beastlord",
+      "level": 50,
+      "image": "/armor-set-previews/witch-hunter/3108.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 235778,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 343,
+        "y": 229,
+        "width": 376,
+        "height": 875
+      },
+      "normalizedScale": 0.7122285714285713,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "1989",
+          "name": "Beastlord Cloak of the Skaven",
+          "slot": "BACK",
+          "modelId": 6834
+        },
+        {
+          "id": "1909",
+          "name": "Beastlord Longcoat",
+          "slot": "BODY",
+          "modelId": 5982
+        },
+        {
+          "id": "1933",
+          "name": "Beastlord Hat",
+          "slot": "HELM",
+          "modelId": 4480
+        },
+        {
+          "id": "2029",
+          "name": "Beastlord Inquisition Brooch",
+          "slot": "JEWELLERY1",
+          "modelId": 787
+        },
+        {
+          "id": "2053",
+          "name": "Beastlord Hunting Guide",
+          "slot": "POCKET2",
+          "modelId": 6706
+        },
+        {
+          "id": "1957",
+          "name": "Beastlord Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 8203
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6834],[\"BODY\",5982],[\"HELM\",4480],[\"JEWELLERY1\",787],[\"POCKET2\",6706],[\"SHOULDER\",8203]]}",
+      "status": "ready",
+      "sha256": "449f0fccb7775440865aa60cf2c4b718222cceb2ed5bf8e3adfcb0dbdbbcc68b"
+    },
+    {
+      "id": "3190",
+      "name": "Hunter's Inquisitor's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/witch-hunter/3190.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 222579,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 334,
+        "y": 219,
+        "width": 386,
+        "height": 884
+      },
+      "normalizedScale": 0.7049773755656108,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "2644",
+          "name": "Hunter's Longcoat",
+          "slot": "BODY",
+          "modelId": 5998
+        },
+        {
+          "id": "2668",
+          "name": "Hunter's Shankboots",
+          "slot": "BOOTS",
+          "modelId": 6858
+        },
+        {
+          "id": "7509",
+          "name": "Hunter's Coarsegloves",
+          "slot": "GLOVES",
+          "modelId": 6859
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5998],[\"BOOTS\",6858],[\"GLOVES\",6859]]}",
+      "status": "ready",
+      "sha256": "54c1464c514a521833e4da8201a3405a0fa9bcf78e93788c05136c4d7774f80d"
+    },
+    {
+      "id": "3238",
+      "name": "Redeye Inquisitor Kit",
+      "level": 50,
+      "image": "/armor-set-previews/witch-hunter/3238.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 244434,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 342,
+        "y": 222,
+        "width": 381,
+        "height": 880
+      },
+      "normalizedScale": 0.7081818181818181,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "2017253",
+          "name": "Redeye Huntscloak",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017661",
+          "name": "Redeye Lash",
+          "slot": "BELT",
+          "modelId": 5976
+        },
+        {
+          "id": "2017248",
+          "name": "Redeye Longcoat",
+          "slot": "BODY",
+          "modelId": 8253
+        },
+        {
+          "id": "2017251",
+          "name": "Redeye Shankboots",
+          "slot": "BOOTS",
+          "modelId": 8254
+        },
+        {
+          "id": "2017250",
+          "name": "Redeye Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 8255
+        },
+        {
+          "id": "2017252",
+          "name": "Redeye Hat",
+          "slot": "HELM",
+          "modelId": 8268
+        },
+        {
+          "id": "2017249",
+          "name": "Redeye Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 8261
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",5976],[\"BODY\",8253],[\"BOOTS\",8254],[\"GLOVES\",8255],[\"HELM\",8268],[\"SHOULDER\",8261]]}",
+      "status": "ready",
+      "sha256": "d8769041bae5667fde559df427a64babaff8dcf4564ef16a90fe585f33442038"
+    },
+    {
+      "id": "3258",
+      "name": "Protector's Inquisitor's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/witch-hunter/3258.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 225420,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 334,
+        "y": 231,
+        "width": 386,
+        "height": 872
+      },
+      "normalizedScale": 0.7146788990825688,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "182005",
+          "name": "Protector's Longcoat",
+          "slot": "BODY",
+          "modelId": 5998
+        },
+        {
+          "id": "182029",
+          "name": "Protector's Shankboots",
+          "slot": "BOOTS",
+          "modelId": 6858
+        },
+        {
+          "id": "182053",
+          "name": "Protector's Hat",
+          "slot": "HELM",
+          "modelId": 2492
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5998],[\"BOOTS\",6858],[\"HELM\",2492]]}",
+      "status": "ready",
+      "sha256": "9a12c90d63a1d016f4000c5e7aa8894b61194ac7fcae98ea5084c078e4873425"
+    },
+    {
+      "id": "3308",
+      "name": "Inquisitor's Kit of the Vale-Walker",
+      "level": 60,
+      "image": "/armor-set-previews/witch-hunter/3308.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 234423,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 342,
+        "y": 230,
+        "width": 375,
+        "height": 871
+      },
+      "normalizedScale": 0.7154994259471871,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "5331",
+          "name": "Vale-Walker Lash",
+          "slot": "BELT",
+          "modelId": 5973
+        },
+        {
+          "id": "5211",
+          "name": "Vale-Walker Longcoat",
+          "slot": "BODY",
+          "modelId": 5974
+        },
+        {
+          "id": "5259",
+          "name": "Vale-Walker Shankboots",
+          "slot": "BOOTS",
+          "modelId": 6954
+        },
+        {
+          "id": "5235",
+          "name": "Vale-Walker Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 6955
+        },
+        {
+          "id": "5283",
+          "name": "Vale-Walker Hat",
+          "slot": "HELM",
+          "modelId": 5980
+        },
+        {
+          "id": "5355",
+          "name": "Vale-Walker Purified Relic",
+          "slot": "JEWELLERY1",
+          "modelId": 5139
+        },
+        {
+          "id": "5307",
+          "name": "Vale-Walker Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 4575
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5973],[\"BODY\",5974],[\"BOOTS\",6954],[\"GLOVES\",6955],[\"HELM\",5980],[\"JEWELLERY1\",5139],[\"SHOULDER\",4575]]}",
+      "status": "ready",
+      "sha256": "3a1c113f7e1599deac9033e69f91687ebaf6a0aeb7a146504ffe12ff54289bcd"
+    },
+    {
+      "id": "3328",
+      "name": "Holdfast Inquisitor's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/witch-hunter/3328.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 234483,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 344,
+        "y": 230,
+        "width": 365,
+        "height": 871
+      },
+      "normalizedScale": 0.7154994259471871,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "182629",
+          "name": "Holdfast Lash",
+          "slot": "BELT",
+          "modelId": 5981
+        },
+        {
+          "id": "182561",
+          "name": "Holdfast Longcoat",
+          "slot": "BODY",
+          "modelId": 5982
+        },
+        {
+          "id": "182609",
+          "name": "Holdfast Shankboots",
+          "slot": "BOOTS",
+          "modelId": 6960
+        },
+        {
+          "id": "182585",
+          "name": "Holdfast Coarsegloves",
+          "slot": "GLOVES",
+          "modelId": 6961
+        },
+        {
+          "id": "182513",
+          "name": "Holdfast Hat",
+          "slot": "HELM",
+          "modelId": 5987
+        },
+        {
+          "id": "182537",
+          "name": "Holdfast Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 5983
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",5981],[\"BODY\",5982],[\"BOOTS\",6960],[\"GLOVES\",6961],[\"HELM\",5987],[\"SHOULDER\",5983]]}",
+      "status": "ready",
+      "sha256": "8f034e1085171b9fb4f27ba1bc3540e1eba3a10ba7cf3b9cb279ab806f0a4377"
+    },
+    {
+      "id": "3916",
+      "name": "City-Watch Inquisitor's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/witch-hunter/3916.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 205427,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 245,
+        "width": 364,
+        "height": 856
+      },
+      "normalizedScale": 0.72803738317757,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "5429",
+          "name": "City-Watch Longcoat",
+          "slot": "BODY",
+          "modelId": 5993
+        },
+        {
+          "id": "5477",
+          "name": "City-Watch Shankboots",
+          "slot": "BOOTS",
+          "modelId": 6855
+        },
+        {
+          "id": "5453",
+          "name": "City-Watch Coarsegloves",
+          "slot": "GLOVES",
+          "modelId": 6856
+        },
+        {
+          "id": "5381",
+          "name": "City-Watch Hat",
+          "slot": "HELM",
+          "modelId": 7073
+        },
+        {
+          "id": "5405",
+          "name": "City-Watch Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 5994
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",5993],[\"BOOTS\",6855],[\"GLOVES\",6856],[\"HELM\",7073],[\"SHOULDER\",5994]]}",
+      "status": "ready",
+      "sha256": "9227cfdc861f141463b3e3ec0718414d3b8c61bb5c1c7eda89917e20c0959458"
+    },
+    {
+      "id": "4004",
+      "name": "Decimator Inquisitor's Kit",
+      "level": 10,
+      "image": "/armor-set-previews/witch-hunter/4004.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 191870,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 338,
+        "y": 237,
+        "width": 378,
+        "height": 864
+      },
+      "normalizedScale": 0.7212962962962962,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "430128",
+          "name": "Decimator Lash",
+          "slot": "BELT",
+          "modelId": 2674
+        },
+        {
+          "id": "430004",
+          "name": "Decimator Longcoat",
+          "slot": "BODY",
+          "modelId": 2675
+        },
+        {
+          "id": "430016",
+          "name": "Decimator Shankboots",
+          "slot": "BOOTS",
+          "modelId": 2676
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2674],[\"BODY\",2675],[\"BOOTS\",2676]]}",
+      "status": "ready",
+      "sha256": "faba0f5d4d9202863e58f353a1f2371552470266449d6ac79ee682f6da9feb40"
+    },
+    {
+      "id": "4028",
+      "name": "Obliterator Inquisitor's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/witch-hunter/4028.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 200809,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 245,
+        "width": 364,
+        "height": 855
+      },
+      "normalizedScale": 0.7288888888888888,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "430052",
+          "name": "Obliterator Longcoat",
+          "slot": "BODY",
+          "modelId": 2681
+        },
+        {
+          "id": "430076",
+          "name": "Obliterator Shankboots",
+          "slot": "BOOTS",
+          "modelId": 2682
+        },
+        {
+          "id": "430064",
+          "name": "Obliterator Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 2683
+        },
+        {
+          "id": "430148",
+          "name": "Obliterator Hat",
+          "slot": "HELM",
+          "modelId": 2685
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2681],[\"BOOTS\",2682],[\"GLOVES\",2683],[\"HELM\",2685]]}",
+      "status": "ready",
+      "sha256": "3b325de4a492e3a1373f41d2bdab4dd1f9e71403de979f062f39ece9efea8109"
+    },
+    {
+      "id": "4052",
+      "name": "Devastator Inquisitor's Kit",
+      "level": 30,
+      "image": "/armor-set-previews/witch-hunter/4052.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 196467,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 272,
+        "width": 357,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434400",
+          "name": "Devastator Longcoat",
+          "slot": "BODY",
+          "modelId": 2687
+        },
+        {
+          "id": "434364",
+          "name": "Devastator Shankboots",
+          "slot": "BOOTS",
+          "modelId": 2688
+        },
+        {
+          "id": "434376",
+          "name": "Devastator Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 2689
+        },
+        {
+          "id": "435492",
+          "name": "Devastator Hat",
+          "slot": "HELM",
+          "modelId": 2691
+        },
+        {
+          "id": "434388",
+          "name": "Devastator Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 2690
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2687],[\"BOOTS\",2688],[\"GLOVES\",2689],[\"HELM\",2691],[\"SHOULDER\",2690]]}",
+      "status": "ready",
+      "sha256": "c41959413adfa03800860e889be6c4ccab05fbf08965454598a69e4520ef26a7"
+    },
+    {
+      "id": "4076",
+      "name": "Annihilator Inquisitor's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/witch-hunter/4076.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 225093,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 344,
+        "y": 230,
+        "width": 367,
+        "height": 871
+      },
+      "normalizedScale": 0.7154994259471871,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "437869",
+          "name": "Annihilator Lash",
+          "slot": "BELT",
+          "modelId": 2692
+        },
+        {
+          "id": "434148",
+          "name": "Annihilator Longcoat",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434100",
+          "name": "Annihilator Shankboots",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434112",
+          "name": "Annihilator Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434124",
+          "name": "Annihilator Hat",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "434136",
+          "name": "Annihilator Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2692],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "sha256": "0632f10c868660d0cbb9c1585e2e0f5065933d437dbe40fe2b6344f1757033d3"
+    },
+    {
+      "id": "4103",
+      "name": "Inquisitor’s Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/witch-hunter/4103.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 190057,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 338,
+        "y": 237,
+        "width": 378,
+        "height": 864
+      },
+      "normalizedScale": 0.7212962962962962,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "431004",
+          "name": "Longcoat of Carnage",
+          "slot": "BODY",
+          "modelId": 6001
+        },
+        {
+          "id": "431016",
+          "name": "Shankboots of Carnage",
+          "slot": "BOOTS",
+          "modelId": 6861
+        },
+        {
+          "id": "431128",
+          "name": "Coarsegloves of Carnage",
+          "slot": "GLOVES",
+          "modelId": 6862
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6001],[\"BOOTS\",6861],[\"GLOVES\",6862]]}",
+      "status": "ready",
+      "sha256": "c7a8a37fd57127b20172104f539161a1d6e49287385ee42767178ccc1d054375"
+    },
+    {
+      "id": "4127",
+      "name": "Inquisitor’s Kit of Havoc",
+      "level": 20,
+      "image": "/armor-set-previews/witch-hunter/4127.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 209057,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 338,
+        "y": 239,
+        "width": 378,
+        "height": 862
+      },
+      "normalizedScale": 0.7229698375870068,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "431052",
+          "name": "Longcoat of Havoc",
+          "slot": "BODY",
+          "modelId": 2681
+        },
+        {
+          "id": "431064",
+          "name": "Shankboots of Havoc",
+          "slot": "BOOTS",
+          "modelId": 2682
+        },
+        {
+          "id": "431076",
+          "name": "Coursegloves of Havoc",
+          "slot": "GLOVES",
+          "modelId": 2683
+        },
+        {
+          "id": "431148",
+          "name": "Bandolier of Havoc",
+          "slot": "SHOULDER",
+          "modelId": 4576
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2681],[\"BOOTS\",2682],[\"GLOVES\",2683],[\"SHOULDER\",4576]]}",
+      "status": "ready",
+      "sha256": "106260841b76297546bbbd5e1edad5a0484f6c85a55de4bcf7376b802bdeb4ad"
+    },
+    {
+      "id": "4151",
+      "name": "Inquisitor's Kit of Mayhem",
+      "level": 30,
+      "image": "/armor-set-previews/witch-hunter/4151.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 190386,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 347,
+        "y": 250,
+        "width": 359,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434496",
+          "name": "Longcoat of Mayhem",
+          "slot": "BODY",
+          "modelId": 2687
+        },
+        {
+          "id": "434460",
+          "name": "Shankboots of Mayhem",
+          "slot": "BOOTS",
+          "modelId": 2688
+        },
+        {
+          "id": "434472",
+          "name": "Coursegloves of Mayhem",
+          "slot": "GLOVES",
+          "modelId": 2689
+        },
+        {
+          "id": "435540",
+          "name": "Hat of Mayhem",
+          "slot": "HELM",
+          "modelId": 4482
+        },
+        {
+          "id": "434484",
+          "name": "Bandolier of Mayhem",
+          "slot": "SHOULDER",
+          "modelId": 5978
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2687],[\"BOOTS\",2688],[\"GLOVES\",2689],[\"HELM\",4482],[\"SHOULDER\",5978]]}",
+      "status": "ready",
+      "sha256": "6464093ca74b75a4b98113471571199277ad64dc564c6b90fc4607046eb46df3"
+    },
+    {
+      "id": "4175",
+      "name": "Inquisitor's Kit of Ruin",
+      "level": 40,
+      "image": "/armor-set-previews/witch-hunter/4175.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 225088,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 342,
+        "y": 226,
+        "width": 370,
+        "height": 875
+      },
+      "normalizedScale": 0.7122285714285713,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "437917",
+          "name": "Lash of Ruin",
+          "slot": "BELT",
+          "modelId": 2692
+        },
+        {
+          "id": "434844",
+          "name": "Longcoat of Ruin",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "434796",
+          "name": "Shankboots of Ruin",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "434808",
+          "name": "Coursegloves of Ruin",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "434820",
+          "name": "Hat of Ruin",
+          "slot": "HELM",
+          "modelId": 8211
+        },
+        {
+          "id": "434832",
+          "name": "Bandolier of Ruin",
+          "slot": "SHOULDER",
+          "modelId": 8202
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2692],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8211],[\"SHOULDER\",8202]]}",
+      "status": "ready",
+      "sha256": "200a7d805faebb3309f614ca7c472ca23b4dd80427b0ab1ca49cf3fb6eda4f88"
+    },
+    {
+      "id": "4316",
+      "name": "Keeper's Inquisitor's Kit",
+      "level": 20,
+      "image": "/armor-set-previews/witch-hunter/4316.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 212237,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 344,
+        "y": 231,
+        "width": 365,
+        "height": 871
+      },
+      "normalizedScale": 0.7154994259471871,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "433004",
+          "name": "Keeper's Longcoat",
+          "slot": "BODY",
+          "modelId": 8223
+        },
+        {
+          "id": "433016",
+          "name": "Keeper's Shankboots",
+          "slot": "BOOTS",
+          "modelId": 8224
+        },
+        {
+          "id": "435516",
+          "name": "Keeper's Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 8225
+        },
+        {
+          "id": "432956",
+          "name": "Keeper's Hat",
+          "slot": "HELM",
+          "modelId": 7072
+        },
+        {
+          "id": "432980",
+          "name": "Keeper's Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 8226
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",8223],[\"BOOTS\",8224],[\"GLOVES\",8225],[\"HELM\",7072],[\"SHOULDER\",8226]]}",
+      "status": "ready",
+      "sha256": "6fbc473aab7bd81410b48613d79cd09c46e305b76a7f7424e497cdbd2bf1f47a"
+    },
+    {
+      "id": "4340",
+      "name": "Bloodlord Inquisitor Kit",
+      "level": 55,
+      "image": "/armor-set-previews/witch-hunter/4340.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 227448,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 341,
+        "y": 222,
+        "width": 386,
+        "height": 880
+      },
+      "normalizedScale": 0.7081818181818181,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "10676",
+          "name": "Bloodlord Huntscloak",
+          "slot": "BACK",
+          "modelId": 6286
+        },
+        {
+          "id": "10561",
+          "name": "Bloodlord Lash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "10556",
+          "name": "Bloodlord Longcoat",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "10558",
+          "name": "Bloodlord Shankboots",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "10557",
+          "name": "Bloodlord Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "10559",
+          "name": "Bloodlord Hat",
+          "slot": "HELM",
+          "modelId": 4481
+        },
+        {
+          "id": "10560",
+          "name": "Bloodlord Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 4573
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6286],[\"BELT\",8187],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",4481],[\"SHOULDER\",4573]]}",
+      "status": "ready",
+      "sha256": "9c4705942b32bcaf32533246bb268856dfe73976811dcac8d24d367c46cbd037"
+    },
+    {
+      "id": "4364",
+      "name": "Sentinel's Inquisitor Kit",
+      "level": 60,
+      "image": "/armor-set-previews/witch-hunter/4364.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 195920,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 349,
+        "y": 255,
+        "width": 355,
+        "height": 844
+      },
+      "normalizedScale": 0.738388625592417,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434676",
+          "name": "Sentinel Lash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434712",
+          "name": "Sentinel Longcoat",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434652",
+          "name": "Sentinel Shankboots",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434664",
+          "name": "Sentinel Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434700",
+          "name": "Sentinel Hat",
+          "slot": "HELM",
+          "modelId": 4480
+        },
+        {
+          "id": "499908",
+          "name": "Sentinel Inquisition Brooch",
+          "slot": "JEWELLERY3",
+          "modelId": 787
+        },
+        {
+          "id": "434688",
+          "name": "Sentinel Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 4572
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",4480],[\"JEWELLERY3\",787],[\"SHOULDER\",4572]]}",
+      "status": "ready",
+      "sha256": "06665347e736186abd6f8c9980bd7f4579302620aed5255a022d1260c16ef088"
+    },
+    {
+      "id": "4388",
+      "name": "Darkpromise Inquisitor Kit",
+      "level": 65,
+      "image": "/armor-set-previews/witch-hunter/4388.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 226637,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 346,
+        "y": 229,
+        "width": 366,
+        "height": 872
+      },
+      "normalizedScale": 0.7146788990825688,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "421077",
+          "name": "Darkpromise Huntscloak",
+          "slot": "BACK",
+          "modelId": 11935
+        },
+        {
+          "id": "421065",
+          "name": "Darkpromise Lash",
+          "slot": "BELT",
+          "modelId": 2698
+        },
+        {
+          "id": "421005",
+          "name": "Darkpromise Longcoat",
+          "slot": "BODY",
+          "modelId": 2699
+        },
+        {
+          "id": "421041",
+          "name": "Darkpromise Shankboots",
+          "slot": "BOOTS",
+          "modelId": 2700
+        },
+        {
+          "id": "421053",
+          "name": "Darkpromise Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 2701
+        },
+        {
+          "id": "421029",
+          "name": "Darkpromise Hat",
+          "slot": "HELM",
+          "modelId": 4479
+        },
+        {
+          "id": "421017",
+          "name": "Darkpromise Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 15305
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",11935],[\"BELT\",2698],[\"BODY\",2699],[\"BOOTS\",2700],[\"GLOVES\",2701],[\"HELM\",4479],[\"SHOULDER\",15305]]}",
+      "status": "ready",
+      "sha256": "b190b2788a63eee2f3f40c30b4447621ef7401168aa2f52f057f7e0b970327b8"
+    },
+    {
+      "id": "4412",
+      "name": "Conqueror's Inquisitor Kit",
+      "level": 50,
+      "image": "/armor-set-previews/witch-hunter/3004.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 197557,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 350,
+        "y": 250,
+        "width": 354,
+        "height": 850
+      },
+      "normalizedScale": 0.7331764705882352,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434244",
+          "name": "Conqueror Lash",
+          "slot": "BELT",
+          "modelId": 9705
+        },
+        {
+          "id": "434280",
+          "name": "Conqueror Longcoat",
+          "slot": "BODY",
+          "modelId": 9704
+        },
+        {
+          "id": "434220",
+          "name": "Conqueror Shankboots",
+          "slot": "BOOTS",
+          "modelId": 9703
+        },
+        {
+          "id": "434232",
+          "name": "Conqueror Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 9702
+        },
+        {
+          "id": "434268",
+          "name": "Conqueror Hat",
+          "slot": "HELM",
+          "modelId": 9701
+        },
+        {
+          "id": "434256",
+          "name": "Conqueror Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 9700
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",9705],[\"BODY\",9704],[\"BOOTS\",9703],[\"GLOVES\",9702],[\"HELM\",9701],[\"SHOULDER\",9700]]}",
+      "status": "ready",
+      "reusedFromSetId": "3004",
+      "sha256": "d2741379e482ab524046770970e30db20b2306bcf47f57a48469892a368a1d60",
+      "reusedFrom": {
+        "career": "WITCH_HUNTER",
+        "setId": "3004",
+        "image": "/armor-set-previews/witch-hunter/3004.png"
+      }
+    },
+    {
+      "id": "4436",
+      "name": "Invader's Inquisitor Kit",
+      "level": 55,
+      "image": "/armor-set-previews/witch-hunter/4436.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 225731,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 347,
+        "y": 237,
+        "width": 364,
+        "height": 863
+      },
+      "normalizedScale": 0.7221320973348783,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434940",
+          "name": "Invader Lash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "434976",
+          "name": "Invader Longcoat",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "434916",
+          "name": "Invader Shankboots",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "434928",
+          "name": "Invader Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "434964",
+          "name": "Invader Hat",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "437004",
+          "name": "Invader Purified Relic",
+          "slot": "JEWELLERY4",
+          "modelId": 787
+        },
+        {
+          "id": "434952",
+          "name": "Invader Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY4\",787],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "a4ca89df14a98c564358afd73807ff7604148c6cae313df1942dfeb94afdba0b"
+    },
+    {
+      "id": "4460",
+      "name": "Warlord's Inquisitor Kit",
+      "level": 70,
+      "image": "/armor-set-previews/witch-hunter/4460.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 237246,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 362,
+        "y": 275,
+        "width": 339,
+        "height": 822
+      },
+      "normalizedScale": 0.7581508515815084,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "14069",
+          "name": "Warlord Huntscloak",
+          "slot": "BACK",
+          "modelId": 4931
+        },
+        {
+          "id": "435108",
+          "name": "Warlord Lash",
+          "slot": "BELT",
+          "modelId": 9711
+        },
+        {
+          "id": "435132",
+          "name": "Warlord Longcoat",
+          "slot": "BODY",
+          "modelId": 9710
+        },
+        {
+          "id": "435060",
+          "name": "Warlord Shankboots",
+          "slot": "BOOTS",
+          "modelId": 9709
+        },
+        {
+          "id": "435072",
+          "name": "Warlord Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 9708
+        },
+        {
+          "id": "435120",
+          "name": "Warlord Hat",
+          "slot": "HELM",
+          "modelId": 9707
+        },
+        {
+          "id": "435084",
+          "name": "Warlord Inquisition Brooch",
+          "slot": "JEWELLERY4",
+          "modelId": 787
+        },
+        {
+          "id": "435096",
+          "name": "Warlord Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 9706
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",4931],[\"BELT\",9711],[\"BODY\",9710],[\"BOOTS\",9709],[\"GLOVES\",9708],[\"HELM\",9707],[\"JEWELLERY4\",787],[\"SHOULDER\",9706]]}",
+      "status": "ready",
+      "sha256": "cc919d2b28ed753fd9508d26d3dac1d5cc937c9cdebf2b0c01c4e1a97a00e04e"
+    },
+    {
+      "id": "4484",
+      "name": "King's Ransom Inquisitor's Kit",
+      "level": 65,
+      "image": "/armor-set-previews/witch-hunter/4484.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 255873,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 355,
+        "y": 290,
+        "width": 349,
+        "height": 809
+      },
+      "normalizedScale": 0.7703337453646476,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "435300",
+          "name": "Sovereign Huntscloak of the Inquisitor",
+          "slot": "BACK",
+          "modelId": 4931
+        },
+        {
+          "id": "435276",
+          "name": "Sovereign Lash of the Inquisitor",
+          "slot": "BELT",
+          "modelId": 8193
+        },
+        {
+          "id": "435312",
+          "name": "Sovereign Longcoat of the Inquisitor",
+          "slot": "BODY",
+          "modelId": 8194
+        },
+        {
+          "id": "435228",
+          "name": "Sovereign Shankboots of the Inquisitor",
+          "slot": "BOOTS",
+          "modelId": 8195
+        },
+        {
+          "id": "435240",
+          "name": "Sovereign Coursegloves of the Inquisitor",
+          "slot": "GLOVES",
+          "modelId": 8196
+        },
+        {
+          "id": "435288",
+          "name": "Sovereign Hat of the Inquisitor",
+          "slot": "HELM",
+          "modelId": 8198
+        },
+        {
+          "id": "435252",
+          "name": "Sovereign Relic of the Inquisitor",
+          "slot": "JEWELLERY4",
+          "modelId": 4542
+        },
+        {
+          "id": "435264",
+          "name": "Sovereign Bandolier of the Inquisitor",
+          "slot": "SHOULDER",
+          "modelId": 8197
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",4931],[\"BELT\",8193],[\"BODY\",8194],[\"BOOTS\",8195],[\"GLOVES\",8196],[\"HELM\",8198],[\"JEWELLERY4\",4542],[\"SHOULDER\",8197]]}",
+      "status": "ready",
+      "sha256": "7f64175873fea7a5600a25cdbd47462e7e45562ec27d71bbacad8c27803a897f"
+    },
+    {
+      "id": "4908",
+      "name": "Tracker's Inquisitor Kit",
+      "level": 20,
+      "image": "/armor-set-previews/witch-hunter/4908.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 209765,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 338,
+        "y": 239,
+        "width": 378,
+        "height": 863
+      },
+      "normalizedScale": 0.7221320973348783,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "432004",
+          "name": "Tracker's Longcoat",
+          "slot": "BODY",
+          "modelId": 2681
+        },
+        {
+          "id": "432016",
+          "name": "Tracker's Shankboots",
+          "slot": "BOOTS",
+          "modelId": 2682
+        },
+        {
+          "id": "432028",
+          "name": "Tracker's Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 2683
+        },
+        {
+          "id": "432076",
+          "name": "Tracker's Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 4577
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2681],[\"BOOTS\",2682],[\"GLOVES\",2683],[\"SHOULDER\",4577]]}",
+      "status": "ready",
+      "sha256": "583292b7f24573da6c420151ca2a2fd0045ab8b110cdad05f3a3885998624117"
+    },
+    {
+      "id": "4928",
+      "name": "Stalker's Inquisitor Kit",
+      "level": 30,
+      "image": "/armor-set-previews/witch-hunter/4928.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 200931,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 343,
+        "y": 249,
+        "width": 367,
+        "height": 852
+      },
+      "normalizedScale": 0.7314553990610327,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "434592",
+          "name": "Stalker's Longcoat",
+          "slot": "BODY",
+          "modelId": 2687
+        },
+        {
+          "id": "434556",
+          "name": "Stalker's Shankboots",
+          "slot": "BOOTS",
+          "modelId": 2688
+        },
+        {
+          "id": "434568",
+          "name": "Stalker's Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 2689
+        },
+        {
+          "id": "435564",
+          "name": "Stalker's Hat",
+          "slot": "HELM",
+          "modelId": 12090
+        },
+        {
+          "id": "434580",
+          "name": "Stalker's Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 12091
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2687],[\"BOOTS\",2688],[\"GLOVES\",2689],[\"HELM\",12090],[\"SHOULDER\",12091]]}",
+      "status": "ready",
+      "sha256": "180a41ce5b407b1f43616d10b25eca023bbd2d8453f927997aa9a30369cf8032"
+    },
+    {
+      "id": "6008",
+      "name": "Braggart's Inquisitor Kit",
+      "level": 10,
+      "image": "/armor-set-previews/witch-hunter/4004.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 191870,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 338,
+        "y": 237,
+        "width": 378,
+        "height": 864
+      },
+      "normalizedScale": 0.7212962962962962,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "13000259",
+          "name": "Lash of the Braggart",
+          "slot": "BELT",
+          "modelId": 2674
+        },
+        {
+          "id": "13000008",
+          "name": "Longcoat of the Braggart",
+          "slot": "BODY",
+          "modelId": 2675
+        },
+        {
+          "id": "13000032",
+          "name": "Shankboots of the Braggart",
+          "slot": "BOOTS",
+          "modelId": 2676
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2674],[\"BODY\",2675],[\"BOOTS\",2676]]}",
+      "status": "ready",
+      "reusedFromSetId": "4004",
+      "sha256": "faba0f5d4d9202863e58f353a1f2371552470266449d6ac79ee682f6da9feb40",
+      "reusedFrom": {
+        "career": "WITCH_HUNTER",
+        "setId": "4004",
+        "image": "/armor-set-previews/witch-hunter/4004.png"
+      }
+    },
+    {
+      "id": "6032",
+      "name": "Challenger's Inquisitor Kit",
+      "level": 20,
+      "image": "/armor-set-previews/witch-hunter/6032.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 207060,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 338,
+        "y": 239,
+        "width": 378,
+        "height": 863
+      },
+      "normalizedScale": 0.7221320973348783,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "13000056",
+          "name": "Longcoat of the Challenger",
+          "slot": "BODY",
+          "modelId": 2681
+        },
+        {
+          "id": "13000104",
+          "name": "Shankboots of the Challenger",
+          "slot": "BOOTS",
+          "modelId": 2682
+        },
+        {
+          "id": "13000080",
+          "name": "Coursegloves of the Challenger",
+          "slot": "GLOVES",
+          "modelId": 2683
+        },
+        {
+          "id": "13000283",
+          "name": "Bandolier of the Challenger",
+          "slot": "SHOULDER",
+          "modelId": 2684
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2681],[\"BOOTS\",2682],[\"GLOVES\",2683],[\"SHOULDER\",2684]]}",
+      "status": "ready",
+      "sha256": "8875429d6a8b65dee58fa6e91197e0759bf1ba7c32aa34511d642f48c83ad1c7"
+    },
+    {
+      "id": "6056",
+      "name": "Duelist's Inquisitor Kit",
+      "level": 30,
+      "image": "/armor-set-previews/witch-hunter/4052.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 196467,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 348,
+        "y": 272,
+        "width": 357,
+        "height": 829
+      },
+      "normalizedScale": 0.7517490952955367,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "13000128",
+          "name": "Longcoat of the Duelist",
+          "slot": "BODY",
+          "modelId": 2687
+        },
+        {
+          "id": "13000176",
+          "name": "Shankboots of the Duelist",
+          "slot": "BOOTS",
+          "modelId": 2688
+        },
+        {
+          "id": "13000152",
+          "name": "Coursegloves of the Duelist",
+          "slot": "GLOVES",
+          "modelId": 2689
+        },
+        {
+          "id": "13000200",
+          "name": "Hat of the Duelist",
+          "slot": "HELM",
+          "modelId": 2691
+        },
+        {
+          "id": "13000224",
+          "name": "Bandolier of the Duelist",
+          "slot": "SHOULDER",
+          "modelId": 2690
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2687],[\"BOOTS\",2688],[\"GLOVES\",2689],[\"HELM\",2691],[\"SHOULDER\",2690]]}",
+      "status": "ready",
+      "reusedFromSetId": "4052",
+      "sha256": "c41959413adfa03800860e889be6c4ccab05fbf08965454598a69e4520ef26a7",
+      "reusedFrom": {
+        "career": "WITCH_HUNTER",
+        "setId": "4052",
+        "image": "/armor-set-previews/witch-hunter/4052.png"
+      }
+    },
+    {
+      "id": "6086",
+      "name": "Mercenary Inquisitor's Kit",
+      "level": 40,
+      "image": "/armor-set-previews/witch-hunter/4076.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 225093,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 344,
+        "y": 230,
+        "width": 367,
+        "height": 871
+      },
+      "normalizedScale": 0.7154994259471871,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "437893",
+          "name": "Lash of the Mercenary",
+          "slot": "BELT",
+          "modelId": 2692
+        },
+        {
+          "id": "129837988",
+          "name": "Longcoat of the Mercenary",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "129837989",
+          "name": "Shankboots of the Mercenary",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "129837991",
+          "name": "Coursegloves of the Mercenary",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "129837992",
+          "name": "Hat of the Mercenary",
+          "slot": "HELM",
+          "modelId": 8186
+        },
+        {
+          "id": "129837990",
+          "name": "Bandolier of the Mercenary",
+          "slot": "SHOULDER",
+          "modelId": 8185
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BELT\",2692],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8186],[\"SHOULDER\",8185]]}",
+      "status": "ready",
+      "reusedFromSetId": "4076",
+      "sha256": "0632f10c868660d0cbb9c1585e2e0f5065933d437dbe40fe2b6344f1757033d3",
+      "reusedFrom": {
+        "career": "WITCH_HUNTER",
+        "setId": "4076",
+        "image": "/armor-set-previews/witch-hunter/4076.png"
+      }
+    },
+    {
+      "id": "7045",
+      "name": "Onslaught Inquisitor Kit",
+      "level": 60,
+      "image": "/armor-set-previews/witch-hunter/7045.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 267624,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 342,
+        "y": 222,
+        "width": 375,
+        "height": 880
+      },
+      "normalizedScale": 0.7081818181818181,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "2017148",
+          "name": "Onslaught Huntscloak",
+          "slot": "BACK",
+          "modelId": 10999
+        },
+        {
+          "id": "2017124",
+          "name": "Onslaught Lash",
+          "slot": "BELT",
+          "modelId": 5973
+        },
+        {
+          "id": "2017042",
+          "name": "Onslaught Longcoat",
+          "slot": "BODY",
+          "modelId": 8233
+        },
+        {
+          "id": "2017044",
+          "name": "Onslaught Shankboots",
+          "slot": "BOOTS",
+          "modelId": 8234
+        },
+        {
+          "id": "2017043",
+          "name": "Onslaught Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 8235
+        },
+        {
+          "id": "2017040",
+          "name": "Onslaught Hat",
+          "slot": "HELM",
+          "modelId": 5979
+        },
+        {
+          "id": "2017041",
+          "name": "Onslaught Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 8236
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10999],[\"BELT\",5973],[\"BODY\",8233],[\"BOOTS\",8234],[\"GLOVES\",8235],[\"HELM\",5979],[\"SHOULDER\",8236]]}",
+      "status": "ready",
+      "sha256": "a140e769659c3d63003e27c239eea3e5abf5dee6efca2e961fe40f26cae4a5a6"
+    },
+    {
+      "id": "7109",
+      "name": "Vanquisher Inquisitor Kit",
+      "level": 60,
+      "image": "/armor-set-previews/witch-hunter/7109.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 237646,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 342,
+        "y": 215,
+        "width": 370,
+        "height": 887
+      },
+      "normalizedScale": 0.7025930101465614,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "3341",
+          "name": "Vanquisher Huntscloak",
+          "slot": "BACK",
+          "modelId": 10999
+        },
+        {
+          "id": "3320",
+          "name": "Vanquisher Lash",
+          "slot": "BELT",
+          "modelId": 2698
+        },
+        {
+          "id": "3200",
+          "name": "Vanquisher Longcoat",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3248",
+          "name": "Vanquisher Shankboots",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3224",
+          "name": "Vanquisher Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3272",
+          "name": "Vanquisher Hat",
+          "slot": "HELM",
+          "modelId": 4478
+        },
+        {
+          "id": "3296",
+          "name": "Vanquisher Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 4571
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10999],[\"BELT\",2698],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",4478],[\"SHOULDER\",4571]]}",
+      "status": "ready",
+      "sha256": "3f4684a7c813d1f03a0251a6a7a68078ad3139e50272b3e20b102de505eb876c"
+    },
+    {
+      "id": "7132",
+      "name": "Oppressor Inquisitor Kit",
+      "level": 60,
+      "image": "/armor-set-previews/witch-hunter/7109.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 237646,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 342,
+        "y": 215,
+        "width": 370,
+        "height": 887
+      },
+      "normalizedScale": 0.7025930101465614,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "3365",
+          "name": "Oppressor Huntscloak",
+          "slot": "BACK",
+          "modelId": 10999
+        },
+        {
+          "id": "3176",
+          "name": "Oppressor Lash",
+          "slot": "BELT",
+          "modelId": 2698
+        },
+        {
+          "id": "3056",
+          "name": "Oppressor Longcoat",
+          "slot": "BODY",
+          "modelId": 8258
+        },
+        {
+          "id": "3104",
+          "name": "Oppressor Shankboots",
+          "slot": "BOOTS",
+          "modelId": 8259
+        },
+        {
+          "id": "3080",
+          "name": "Oppressor Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 8260
+        },
+        {
+          "id": "3128",
+          "name": "Oppressor Hat",
+          "slot": "HELM",
+          "modelId": 4478
+        },
+        {
+          "id": "3152",
+          "name": "Oppressor Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 4571
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10999],[\"BELT\",2698],[\"BODY\",8258],[\"BOOTS\",8259],[\"GLOVES\",8260],[\"HELM\",4478],[\"SHOULDER\",4571]]}",
+      "status": "ready",
+      "reusedFromSetId": "7109",
+      "sha256": "3f4684a7c813d1f03a0251a6a7a68078ad3139e50272b3e20b102de505eb876c",
+      "reusedFrom": {
+        "career": "WITCH_HUNTER",
+        "setId": "7109",
+        "image": "/armor-set-previews/witch-hunter/7109.png"
+      }
+    },
+    {
+      "id": "7158",
+      "name": "Triumphant Inquisitor Kit",
+      "level": 65,
+      "image": "/armor-set-previews/witch-hunter/7158.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 227536,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 227,
+        "width": 378,
+        "height": 875
+      },
+      "normalizedScale": 0.7122285714285713,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "4661",
+          "name": "Triumphant Huntscloak",
+          "slot": "BACK",
+          "modelId": 6286
+        },
+        {
+          "id": "4662",
+          "name": "Triumphant Lash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4656",
+          "name": "Triumphant Longcoat",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4658",
+          "name": "Triumphant Shankboots",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4657",
+          "name": "Triumphant Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4659",
+          "name": "Triumphant Hat",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5119",
+          "name": "Triumphant Purified Relic",
+          "slot": "JEWELLERY3",
+          "modelId": 787
+        },
+        {
+          "id": "4660",
+          "name": "Triumphant Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6286],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",787],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "sha256": "07adb6f0291a7072ff1e3085156638bc73b89d05fce065f318b8d478c876b010"
+    },
+    {
+      "id": "7182",
+      "name": "Victorious Inquisitor Kit",
+      "level": 65,
+      "image": "/armor-set-previews/witch-hunter/7158.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 227536,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 345,
+        "y": 227,
+        "width": 378,
+        "height": 875
+      },
+      "normalizedScale": 0.7122285714285713,
+      "career": "WITCH_HUNTER",
+      "race": "EMPIRE",
+      "characterId": "1992704",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/emm.glb",
+      "items": [
+        {
+          "id": "4829",
+          "name": "Victorious Huntscloak",
+          "slot": "BACK",
+          "modelId": 6286
+        },
+        {
+          "id": "4830",
+          "name": "Victorious Lash",
+          "slot": "BELT",
+          "modelId": 8187
+        },
+        {
+          "id": "4824",
+          "name": "Victorious Longcoat",
+          "slot": "BODY",
+          "modelId": 8188
+        },
+        {
+          "id": "4826",
+          "name": "Victorious Shankboots",
+          "slot": "BOOTS",
+          "modelId": 8189
+        },
+        {
+          "id": "4825",
+          "name": "Victorious Coursegloves",
+          "slot": "GLOVES",
+          "modelId": 8190
+        },
+        {
+          "id": "4827",
+          "name": "Victorious Hat",
+          "slot": "HELM",
+          "modelId": 8192
+        },
+        {
+          "id": "5143",
+          "name": "Victorious Purified Relic",
+          "slot": "JEWELLERY3",
+          "modelId": 787
+        },
+        {
+          "id": "4828",
+          "name": "Victorious Bandolier",
+          "slot": "SHOULDER",
+          "modelId": 8191
+        }
+      ],
+      "appearanceFingerprint": "{\"career\":\"WITCH_HUNTER\",\"race\":\"EMPIRE\",\"gender\":\"MALE\",\"items\":[[\"BACK\",6286],[\"BELT\",8187],[\"BODY\",8188],[\"BOOTS\",8189],[\"GLOVES\",8190],[\"HELM\",8192],[\"JEWELLERY3\",787],[\"SHOULDER\",8191]]}",
+      "status": "ready",
+      "reusedFromSetId": "7158",
+      "sha256": "07adb6f0291a7072ff1e3085156638bc73b89d05fce065f318b8d478c876b010",
+      "reusedFrom": {
+        "career": "WITCH_HUNTER",
+        "setId": "7158",
+        "image": "/armor-set-previews/witch-hunter/7158.png"
+      }
+    }
+  ]
+}
