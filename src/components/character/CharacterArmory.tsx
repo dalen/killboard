@@ -543,21 +543,6 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
 
       <div className="character-armory-bottom">
         <section className="character-armory-bottom-group">
-          <h3>{t('pages:characterPage.armorySection.weapons')}</h3>
-          <div className="character-armory-bottom-slots">
-            {WEAPON_SLOTS.map((definition) => (
-              <ArmorySlot
-                key={definition.slot}
-                definition={definition}
-                entry={equippedBySlot.get(definition.slot)}
-                label={t(`enums:itemSlot.${definition.slot}`)}
-                items={items}
-                side="bottom"
-              />
-            ))}
-          </div>
-        </section>
-        <section className="character-armory-bottom-group">
           <h3>{t('pages:characterPage.armorySection.pocket')}</h3>
           <div className="character-armory-bottom-slots">
             {POCKET_SLOTS.map((definition) => (
@@ -566,6 +551,21 @@ export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
                 definition={definition}
                 entry={equippedBySlot.get(definition.slot)}
                 label={t('pages:characterPage.armorySlot.pocket')}
+                items={items}
+                side="bottom"
+              />
+            ))}
+          </div>
+        </section>
+        <section className="character-armory-bottom-group">
+          <h3>{t('pages:characterPage.armorySection.weapons')}</h3>
+          <div className="character-armory-bottom-slots">
+            {WEAPON_SLOTS.map((definition) => (
+              <ArmorySlot
+                key={definition.slot}
+                definition={definition}
+                entry={equippedBySlot.get(definition.slot)}
+                label={t(`enums:itemSlot.${definition.slot}`)}
                 items={items}
                 side="bottom"
               />
