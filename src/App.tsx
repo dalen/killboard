@@ -42,6 +42,7 @@ import { InstanceStatistics } from '@/pages/InstanceStatistics';
 import { Instance } from '@/pages/Instance';
 import { Events } from '@/pages/Events';
 import { MainNav } from '@/components/global/MainNav';
+import { RedirectKeepingSearch } from '@/components/global/RedirectKeepingSearch';
 const GearPreviewPage = React.lazy(() =>
   import('@/pages/GearPreviewPage').then((module) => ({
     default: module.GearPreviewPage,
@@ -173,10 +174,14 @@ const App = () => {
         <Route path="/zone/:id" element={<Zone />} />
 
         <Route path="/items" element={<Items />} />
-        <Route path="/equipment" element={<Items equipmentMode />} />
+        <Route path="/items/armor-sets" element={<Items armorSets />} />
+        <Route
+          path="/equipment"
+          element={<RedirectKeepingSearch to="/items" />}
+        />
         <Route
           path="/equipment/armor-sets"
-          element={<Items equipmentMode armorSets />}
+          element={<RedirectKeepingSearch to="/items/armor-sets" />}
         />
         <Route path="/item-compare" element={<ItemCompare />} />
         <Route path="/gameobjects" element={<GameObjects />} />
