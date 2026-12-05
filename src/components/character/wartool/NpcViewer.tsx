@@ -10,9 +10,11 @@ import {
   Bone,
   Mesh,
   MeshPhongMaterial,
+  PerspectiveCamera,
   Skeleton,
   SkinnedMesh,
   Source,
+  Vector3,
 } from 'three';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { FigureUse, TraitLook } from './characterArt';
@@ -1247,36 +1249,89 @@ const noWornModels: WornItem[] = [];
 const FitCurrentCharacter = ({
   fitRef,
   fitKey,
+  platformGround,
+  platformVisible,
 }: {
   fitRef?: MutableRefObject<(() => void) | null>;
   fitKey?: string;
+  platformGround?: number;
+  platformVisible?: boolean;
 }) => {
   const bounds = useBounds();
+  const camera = useThree((state) => state.camera);
+  const size = useThree((state) => state.size);
+  const platform = useRef({ visible: false, offset: 0 });
   const controls = useThree((state) => state.controls) as
     | { reset?: () => void; update?: () => void }
     | undefined;
   const previousFitKey = useRef(fitKey);
   useEffect(() => {
+    if (platformGround == null || !(camera instanceof PerspectiveCamera))
+      return;
+    platform.current.visible = platformVisible === true;
+    if (platform.current.visible && size.width > 0 && size.height > 0)
+      camera.setViewOffset(
+        size.width,
+        size.height,
+        0,
+        platform.current.offset,
+        size.width,
+        size.height,
+      );
+    else camera.clearViewOffset();
+  }, [camera, platformGround, platformVisible, size]);
+
+  useEffect(() => {
     if (fitRef == null) return;
-    const fit = () => {
-      controls?.reset?.();
+    const fit = (resetControls: boolean) => {
+      if (resetControls) controls?.reset?.();
       bounds.refresh().fit().clip();
       controls?.update?.();
+      if (
+        platformGround == null ||
+        !(camera instanceof PerspectiveCamera) ||
+        size.width <= 0 ||
+        size.height <= 0
+      )
+        return;
+
+      // Match the perspective Bounds fit, then shift its projection so the
+      // character's ground plane meets the painted platform. Camera distance,
+      // orbit target and the model's world transform are independent of this.
+      const { center, distance } = bounds.getSize();
+      const fitted = camera.clone();
+      fitted.clearViewOffset();
+      const direction = camera.position.clone().sub(center).normalize();
+      fitted.position.copy(center).addScaledVector(direction, distance);
+      fitted.lookAt(center);
+      fitted.updateMatrixWorld();
+      const floorY = new Vector3().project(fitted).y;
+      const platformY = 1 - 2 * platformGround;
+      platform.current.offset = ((platformY - floorY) * size.height) / 2;
+      if (platform.current.visible)
+        camera.setViewOffset(
+          size.width,
+          size.height,
+          0,
+          platform.current.offset,
+          size.width,
+          size.height,
+        );
     };
-    fitRef.current = fit;
-    if (previousFitKey.current !== fitKey) {
-      const frame = requestAnimationFrame(fit);
-      previousFitKey.current = fitKey;
-      return () => {
-        cancelAnimationFrame(frame);
-        if (fitRef.current === fit) fitRef.current = null;
-      };
-    }
+
+    const reset = () => fit(true);
+    fitRef.current = reset;
+    const identityChanged = previousFitKey.current !== fitKey;
     previousFitKey.current = fitKey;
+    const frame =
+      identityChanged || platformGround != null
+        ? requestAnimationFrame(() => fit(identityChanged))
+        : undefined;
     return () => {
-      if (fitRef.current === fit) fitRef.current = null;
+      if (frame != null) cancelAnimationFrame(frame);
+      if (fitRef.current === reset) fitRef.current = null;
     };
-  }, [bounds, controls, fitKey, fitRef]);
+  }, [bounds, camera, controls, fitKey, fitRef, platformGround, size]);
   return null;
 };
 
@@ -1300,6 +1355,8 @@ const NpcViewer = ({
   onTrophyPointsChange,
   fitRef,
   fitKey,
+  platformGround,
+  platformVisible,
   onAppearancePartError,
   modelPreloadRef,
   npcIndex,
@@ -1331,6 +1388,8 @@ const NpcViewer = ({
   onCanvasReady?: (canvas: HTMLCanvasElement) => void;
   fitRef?: MutableRefObject<(() => void) | null>;
   fitKey?: string;
+  platformGround?: number;
+  platformVisible?: boolean;
   onAppearancePartError?: (part: string, body: string) => void;
   onTrophyPointsChange?: (points: TrophyPoint[]) => void;
   modelPreloadRef?: MutableRefObject<
@@ -1567,7 +1626,12 @@ const NpcViewer = ({
             <directionalLight position={[5, 10, 7]} intensity={3} />
             <directionalLight position={[-5, 4, -6]} intensity={1.5} />
             <Suspense fallback={null}>
-              <Bounds fit clip observe margin={1.2}>
+              <Bounds
+                fit={platformGround == null}
+                clip
+                observe={platformGround == null}
+                margin={1.2}
+              >
                 <NpcModel
                   modelUrl={modelUrl}
                   motion={requestedMotion}
@@ -1588,7 +1652,12 @@ const NpcViewer = ({
                   onMotionError={(error) => setMotionError(String(error))}
                   onAppearancePartError={onAppearancePartError}
                 />
-                <FitCurrentCharacter fitRef={fitRef} fitKey={fitKey} />
+                <FitCurrentCharacter
+                  fitRef={fitRef}
+                  fitKey={fitKey}
+                  platformGround={platformGround}
+                  platformVisible={platformVisible}
+                />
               </Bounds>
             </Suspense>
             <OrbitControls

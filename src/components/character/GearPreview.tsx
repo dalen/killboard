@@ -1226,6 +1226,8 @@ const hasArmorPreviewModel = (
       (pants && figures.parts[pants]?.includes(body))),
   );
 };
+// Contact line on the first full-width seam of the painted stone platform.
+const paperDollPlatformGround = 0.86;
 const backdrops: Record<string, string> = {
   dark: 'url("/gear-preview/ui/paperdoll-backdrop.png") center bottom / 100% 100% no-repeat, #191817',
   // Wartool NpcViewer uses its theme `action.hover` surface. The supplied
@@ -7007,6 +7009,8 @@ export const GearPreview = ({ id }: { id: number }) => {
                           onTrophyPointsChange={setTrophyPoints}
                           fitRef={fitRef}
                           fitKey={`${id}:${previewCareer}:${lookGender}:${cameraFitVersion}`}
+                          platformGround={paperDollPlatformGround}
+                          platformVisible={backdrop === 'dark'}
                           modelPreloadRef={modelPreloadRef}
                         />
                       ) : (
