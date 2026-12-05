@@ -5,6 +5,7 @@ import {
   Stat,
 } from '@/__generated__/graphql';
 import { isPercentage } from '@/utils';
+import { playerAccessibleItemOffers } from '@/utils/publicItemCosts';
 
 export type ArmorSetCatalogueRow = {
   id: number;
@@ -199,7 +200,7 @@ const sumTotals = (
         });
       }
     }
-    const cost = piece.soldByVendors?.nodes?.[0];
+    const cost = playerAccessibleItemOffers(piece.soldByVendors?.nodes)[0];
     if (!cost) {
       costIncomplete = true;
       continue;

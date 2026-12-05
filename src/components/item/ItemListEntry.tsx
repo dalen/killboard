@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { ItemIconWithPopup } from '@/components/item/ItemIconWithPopup';
 import { GoldPrice } from '@/components/GoldPrice';
 import { itemNameClass } from '@/itemUtils';
+import { playerAccessibleItemOffers } from '@/utils/publicItemCosts';
 import type {
   GetItemListSourcesQuery,
   ItemListEntryFragment,
@@ -13,16 +14,16 @@ type ItemSources = NonNullable<
   NonNullable<GetItemListSourcesQuery['items']>['nodes']
 >[number];
 
-type VendorCost = {
-  price: number;
-  requiredItems: Array<{ count: number; item: { id: string; name: string } }>;
-  creatures: Array<{ id: string; name: string }>;
-};
-
-type VendorSources =
-  | { totalCount: number; nodes: VendorCost[] }
-  | null
-  | undefined;
+type VendorSources = {
+  nodes?: Array<{
+    price: number;
+    requiredItems?: Array<{
+      count: number;
+      item?: { id: string; name: string } | null;
+    }> | null;
+    creatures?: Array<{ id: string; name: string }> | null;
+  } | null> | null;
+} | null;
 
 export const ItemListEntry = ({
   item,
@@ -41,6 +42,14 @@ export const ItemListEntry = ({
     .slice(0, 2)
     .map((stat) => `${stat.value} ${t(`enums:stat.${stat.stat}`)}`)
     .join(' · ');
+  const publicVendorCosts = playerAccessibleItemOffers(
+    vendorSources?.nodes?.filter((offer): offer is NonNullable<typeof offer> =>
+      Boolean(offer),
+    ),
+  );
+  const publicPurchaseOffers = playerAccessibleItemOffers(
+    sources?.usedToPurchase?.nodes,
+  );
 
   return (
     <tr>
@@ -55,7 +64,10 @@ export const ItemListEntry = ({
         </Link>
         {sources != null &&
           (Boolean(sources.rewardedFromQuests?.totalCount) ||
-            Boolean(sources.rewardedFromChapters?.totalCount)) && (
+            Boolean(sources.rewardedFromChapters?.totalCount) ||
+            Boolean(sources.dropsFromCreatures?.totalCount) ||
+            Boolean(sources.dropsFromGameObjects?.totalCount) ||
+            Boolean(sources.usedToPurchase?.totalCount)) && (
             <div
               className="item-list-sources"
               aria-label={t('pages:items.sources')}
@@ -125,32 +137,53 @@ export const ItemListEntry = ({
                   )}
                 </span>
               ) : null}
+              {sources.dropsFromCreatures?.totalCount ? (
+                <Link to={`/item/${item.id}/drops/creatures`}>
+                  {t('pages:items.creatureDropSource', {
+                    count: sources.dropsFromCreatures.totalCount,
+                  })}
+                </Link>
+              ) : null}
+              {sources.dropsFromGameObjects?.totalCount ? (
+                <Link to={`/item/${item.id}/drops/objects`}>
+                  {t('pages:items.gameObjectDropSource', {
+                    count: sources.dropsFromGameObjects.totalCount,
+                  })}
+                </Link>
+              ) : null}
+              {publicPurchaseOffers.length > 0 ? (
+                <Link to={`/item/${item.id}/purchase`}>
+                  {t('pages:items.purchaseSourceLabel')}
+                </Link>
+              ) : null}
             </div>
           )}
-        {vendorSources && vendorSources.totalCount > 0 && (
+        {publicVendorCosts.length > 0 && (
           <div className="item-list-vendor-costs">
             <span className="item-list-source-label">
               {t('pages:equipment.recordedVendorCosts')}:
             </span>{' '}
-            {vendorSources.nodes.slice(0, 2).map((vendor, index) => (
+            {publicVendorCosts.slice(0, 2).map((vendor, index) => (
               <span key={`${item.id}-vendor-cost-${index}`}>
                 {index > 0 && ' · '}
                 {vendor.price > 0 ? <GoldPrice price={vendor.price} /> : null}
-                {vendor.requiredItems.map(
+                {(vendor.requiredItems ?? []).map(
                   ({ count, item: currency }, costIndex) => (
-                    <span key={currency.id}>
+                    <span key={currency?.id ?? costIndex}>
                       {(vendor.price > 0 || costIndex > 0) && ' + '}
-                      <Link to={`/item/${currency.id}`}>
-                        {currency.name} ×{count.toLocaleString()}
-                      </Link>
+                      {currency && (
+                        <Link to={`/item/${currency.id}`}>
+                          {currency.name} ×{count.toLocaleString()}
+                        </Link>
+                      )}
                     </span>
                   ),
                 )}
-                {vendor.price === 0 && vendor.requiredItems.length === 0
+                {vendor.price === 0 && (vendor.requiredItems?.length ?? 0) === 0
                   ? t('pages:equipment.costNotListed')
                   : null}
                 {' · '}
-                {vendor.creatures[0] ? (
+                {vendor.creatures?.[0] ? (
                   <Link to={`/creature/${vendor.creatures[0].id}`}>
                     {vendor.creatures[0].name}
                   </Link>

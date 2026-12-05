@@ -10,6 +10,7 @@ import { ItemQuests } from '@/components/item/ItemQuests';
 import { ItemVendorsPurchase } from '@/components/item/ItemVendorsPurchase';
 import { ItemVendorsSell } from '@/components/item/ItemVendorsSell';
 import { ItemPopupTrigger } from '@/components/item/ItemPopupTrigger';
+import { playerAccessibleItemOffers } from '@/utils/publicItemCosts';
 import { type ItemDropSource, ItemDrops } from '@/components/item/ItemDrops';
 import type { ReactElement } from 'react';
 import { EquipSlot, ItemType, type Query } from '@/__generated__/graphql';
@@ -47,6 +48,7 @@ const ITEM_INFO = gql`
           iconUrl
           soldByVendors(first: 20) {
             nodes {
+              price
               requiredItems {
                 count
                 item {
@@ -81,6 +83,12 @@ const ITEM_INFO = gql`
       soldByVendors(first: 25) {
         totalCount
         nodes {
+          requiredItems {
+            count
+            item {
+              id
+            }
+          }
           creatures {
             id
             spawns {
@@ -91,8 +99,16 @@ const ITEM_INFO = gql`
           }
         }
       }
-      usedToPurchase {
+      usedToPurchase(first: 50) {
         totalCount
+        nodes {
+          requiredItems {
+            count
+            item {
+              id
+            }
+          }
+        }
       }
       rewardedFromQuests {
         totalCount
@@ -135,8 +151,25 @@ export const Item = ({
   }
 
   const { item } = data;
+  const equipmentSearch = new URLSearchParams({ query: item.name });
+  if (item.slot !== EquipSlot.None && item.slot !== EquipSlot.Event) {
+    const slots =
+      item.slot === EquipSlot.MainHand
+        ? [EquipSlot.MainHand, EquipSlot.EitherHand]
+        : item.slot === EquipSlot.OffHand
+          ? [EquipSlot.OffHand, EquipSlot.EitherHand]
+          : [item.slot];
+    equipmentSearch.set('slot', slots.join(','));
+  }
+  const findSimilarEquipmentUrl = `/equipment?${equipmentSearch.toString()}`;
+  const browseSetUrl = item.itemSet
+    ? `/equipment?set=${encodeURIComponent(item.itemSet.name)}`
+    : null;
+  const playerVendorOffers = playerAccessibleItemOffers(
+    item.soldByVendors?.nodes,
+  );
   const sellerCount = new Set(
-    item.soldByVendors?.nodes?.flatMap(({ creatures }) =>
+    playerVendorOffers.flatMap(({ creatures }) =>
       creatures
         .filter((creature) => creature.spawns.length > 0)
         .map((creature) => creature.id),
@@ -145,11 +178,12 @@ export const Item = ({
 
   const setItemCosts = item.itemSet?.items.map((setItem) => {
     const crestRequirements =
-      setItem.soldByVendors?.nodes?.flatMap((vendorItem) =>
-        vendorItem.requiredItems.filter(
-          ({ item: requiredItem }) =>
-            requiredItem.name.trim().toLowerCase() === 'war crest',
-        ),
+      playerAccessibleItemOffers(setItem.soldByVendors?.nodes).flatMap(
+        (vendorItem) =>
+          vendorItem.requiredItems.filter(
+            ({ item: requiredItem }) =>
+              requiredItem.name.trim().toLowerCase() === 'war crest',
+          ),
       ) ?? [];
     const distinctCosts = [
       ...new Set(crestRequirements.map(({ count }) => count)),
@@ -172,10 +206,10 @@ export const Item = ({
 
   const activeTabs: string[] = [];
 
-  if (item.soldByVendors?.totalCount) {
+  if (playerAccessibleItemOffers(item.soldByVendors?.nodes).length > 0) {
     activeTabs.push('vendors');
   }
-  if (item.usedToPurchase?.totalCount) {
+  if (playerAccessibleItemOffers(item.usedToPurchase?.nodes).length > 0) {
     activeTabs.push('purchase');
   }
   if (item.rewardedFromQuests?.totalCount) {
@@ -225,6 +259,22 @@ export const Item = ({
                     </div>
                   </div>
                   <div className="mb-1">{item.description}</div>
+                  <div className="is-flex is-flex-wrap-wrap gap-2 mt-2 mb-3">
+                    <Link
+                      className="button is-small is-outlined"
+                      to={findSimilarEquipmentUrl}
+                    >
+                      {t('pages:items.findSimilarEquipment')}
+                    </Link>
+                    {browseSetUrl && (
+                      <Link
+                        className="button is-small is-outlined"
+                        to={browseSetUrl}
+                      >
+                        {t('pages:items.browseThisSet')}
+                      </Link>
+                    )}
+                  </div>
                   {item.slot !== EquipSlot.None &&
                     item.slot !== EquipSlot.Event && (
                       <Link
@@ -271,8 +321,8 @@ export const Item = ({
                   </div>
                   {Array(item.talismanSlots)
                     .fill(0)
-                    .map(() => (
-                      <div>
+                    .map((_, index) => (
+                      <div key={`empty-talisman-slot-${index}`}>
                         <span className="icon-text">
                           <figure className="image is-24x24 mr-1">
                             <img
@@ -288,8 +338,9 @@ export const Item = ({
                   {item.itemSet && (
                     <div className="mb-3 item-text-set-bonus-enabled">
                       {item.itemSet.name}
-                      {item.itemSet.bonuses.map((bonus) => (
+                      {item.itemSet.bonuses.map((bonus, index) => (
                         <div
+                          key={`${bonus.itemsRequired}-${index}`}
                           className={clsx(
                             'ml-2',
                             'item-text-set-bonus-disabled',
@@ -438,7 +489,7 @@ export const Item = ({
         {activeTabs.includes('purchase') && (
           <li className={activeTab === 'purchase' ? 'is-active' : ''}>
             <Link to={`/item/${id}/purchase`}>
-              {t('pages:itemPage.purchase')} ({item.usedToPurchase?.totalCount})
+              {t('pages:itemPage.purchase')}
             </Link>
           </li>
         )}

@@ -1,0 +1,387 @@
+{
+  "schema": "emissaryx/armor-set-render-cache/1",
+  "generatedAt": "2026-12-05T03:38:01.941Z",
+  "sourceCommit": "c6baecc57cb71f571c78215fb62132a87b683e25",
+  "source": "production API itemSet membership + Gear Preview Wartool renderer",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "deviceScaleFactor": 2
+    },
+    "image": {
+      "width": 640,
+      "height": 760,
+      "framing": "transparent-render-bounds centered on solid background",
+      "scale": "fit within 82% height and 84% width"
+    },
+    "background": "#252525",
+    "border": false,
+    "facing": "front",
+    "zoomDelta": -360,
+    "animation": "disabled after API-backed idle selection"
+  },
+  "career": "IRON_BREAKER",
+  "character": {
+    "id": "2340355",
+    "gender": "MALE",
+    "career": "IRON_BREAKER",
+    "race": "DWARF"
+  },
+  "sets": [
+    {
+      "id": "4000",
+      "name": "Decimator War Kit",
+      "level": 10,
+      "image": "/armor-set-previews/iron-breaker/4000.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 432052,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 247,
+        "y": 307,
+        "width": 550,
+        "height": 738
+      },
+      "normalizedScale": 0.8444444444444443,
+      "career": "IRON_BREAKER",
+      "characterId": "2340355",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "430120",
+          "name": "Decimator Kladgird",
+          "slot": "BELT",
+          "modelId": 6038
+        },
+        {
+          "id": "430000",
+          "name": "Decimator Klad",
+          "slot": "BODY",
+          "modelId": 6039
+        },
+        {
+          "id": "430012",
+          "name": "Decimator Steadkeeps",
+          "slot": "BOOTS",
+          "modelId": 6909
+        }
+      ],
+      "status": "ready",
+      "appearanceFingerprint": "{\"career\":\"IRON_BREAKER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BELT\",6038],[\"BODY\",6039],[\"BOOTS\",6909]]}",
+      "race": "DWARF"
+    },
+    {
+      "id": "4312",
+      "name": "Keeper's War Kit",
+      "level": 20,
+      "image": "/armor-set-previews/iron-breaker/4312.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 434012,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 233,
+        "y": 301,
+        "width": 569,
+        "height": 765
+      },
+      "normalizedScale": 0.8146405228758169,
+      "career": "IRON_BREAKER",
+      "characterId": "2340355",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "433000",
+          "name": "Keeper's Klad",
+          "slot": "BODY",
+          "modelId": 6028
+        },
+        {
+          "id": "433012",
+          "name": "Keeper's Steadkeeps",
+          "slot": "BOOTS",
+          "modelId": 6900
+        },
+        {
+          "id": "435512",
+          "name": "Keeper's Irongaunts",
+          "slot": "GLOVES",
+          "modelId": 6901
+        },
+        {
+          "id": "432952",
+          "name": "Keeper's Greathelm",
+          "slot": "HELM",
+          "modelId": 6033
+        },
+        {
+          "id": "432976",
+          "name": "Keeper's Ironmantle",
+          "slot": "SHOULDER",
+          "modelId": 6029
+        }
+      ],
+      "status": "ready",
+      "appearanceFingerprint": "{\"career\":\"IRON_BREAKER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6028],[\"BOOTS\",6900],[\"GLOVES\",6901],[\"HELM\",6033],[\"SHOULDER\",6029]]}",
+      "race": "DWARF"
+    },
+    {
+      "id": "4924",
+      "name": "Stalker's War Kit",
+      "level": 30,
+      "image": "/armor-set-previews/iron-breaker/4924.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 437089,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 224,
+        "y": 283,
+        "width": 582,
+        "height": 788
+      },
+      "normalizedScale": 0.7908629441624364,
+      "career": "IRON_BREAKER",
+      "characterId": "2340355",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "434588",
+          "name": "Stalker's Klad",
+          "slot": "BODY",
+          "modelId": 2199
+        },
+        {
+          "id": "434552",
+          "name": "Stalker's Steadkeeps",
+          "slot": "BOOTS",
+          "modelId": 2200
+        },
+        {
+          "id": "434564",
+          "name": "Stalker's Irongaunts",
+          "slot": "GLOVES",
+          "modelId": 2201
+        },
+        {
+          "id": "435560",
+          "name": "Stalker's Greathelm",
+          "slot": "HELM",
+          "modelId": 3234
+        },
+        {
+          "id": "434576",
+          "name": "Stalker's Ironmantle",
+          "slot": "SHOULDER",
+          "modelId": 4980
+        }
+      ],
+      "status": "ready",
+      "appearanceFingerprint": "{\"career\":\"IRON_BREAKER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2199],[\"BOOTS\",2200],[\"GLOVES\",2201],[\"HELM\",3234],[\"SHOULDER\",4980]]}",
+      "race": "DWARF"
+    },
+    {
+      "id": "3230",
+      "name": "Redeye War Kit",
+      "level": 50,
+      "image": "/armor-set-previews/iron-breaker/3230.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 471685,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 230,
+        "y": 275,
+        "width": 594,
+        "height": 785
+      },
+      "normalizedScale": 0.7938853503184713,
+      "career": "IRON_BREAKER",
+      "characterId": "2340355",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "2017205",
+          "name": "Redeye Grudgecoat",
+          "slot": "BACK",
+          "modelId": 10901
+        },
+        {
+          "id": "2017653",
+          "name": "Redeye Kladgird",
+          "slot": "BELT",
+          "modelId": 2204
+        },
+        {
+          "id": "2017200",
+          "name": "Redeye Klad",
+          "slot": "BODY",
+          "modelId": 8182
+        },
+        {
+          "id": "2017203",
+          "name": "Redeye Steadkeeps",
+          "slot": "BOOTS",
+          "modelId": 8183
+        },
+        {
+          "id": "2017202",
+          "name": "Redeye Irongaunts",
+          "slot": "GLOVES",
+          "modelId": 8184
+        },
+        {
+          "id": "2017204",
+          "name": "Redeye Greathelm",
+          "slot": "HELM",
+          "modelId": 8212
+        },
+        {
+          "id": "2017201",
+          "name": "Redeye Ironmantle",
+          "slot": "SHOULDER",
+          "modelId": 8204
+        }
+      ],
+      "status": "ready",
+      "appearanceFingerprint": "{\"career\":\"IRON_BREAKER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BACK\",10901],[\"BELT\",2204],[\"BODY\",8182],[\"BOOTS\",8183],[\"GLOVES\",8184],[\"HELM\",8212],[\"SHOULDER\",8204]]}",
+      "race": "DWARF"
+    },
+    {
+      "id": "4099",
+      "name": "War Kit of Carnage",
+      "level": 10,
+      "image": "/armor-set-previews/iron-breaker/4099.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 441428,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 249,
+        "y": 312,
+        "width": 533,
+        "height": 733
+      },
+      "normalizedScale": 0.8502046384720326,
+      "career": "IRON_BREAKER",
+      "characterId": "2340355",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "431000",
+          "name": "Klad of Carnage",
+          "slot": "BODY",
+          "modelId": 2187
+        },
+        {
+          "id": "431012",
+          "name": "Steadkeeps of Carnage",
+          "slot": "BOOTS",
+          "modelId": 2188
+        },
+        {
+          "id": "431120",
+          "name": "Irongaunts of Carnage",
+          "slot": "GLOVES",
+          "modelId": 2189
+        }
+      ],
+      "status": "ready",
+      "appearanceFingerprint": "{\"career\":\"IRON_BREAKER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",2187],[\"BOOTS\",2188],[\"GLOVES\",2189]]}",
+      "race": "DWARF"
+    },
+    {
+      "id": "3186",
+      "name": "Hunter's War Kit",
+      "level": 10,
+      "image": "/armor-set-previews/iron-breaker/3186.png",
+      "width": 640,
+      "height": 760,
+      "bytes": 434539,
+      "sourceSize": {
+        "width": 1035,
+        "height": 1360
+      },
+      "sourceBounds": {
+        "x": 248,
+        "y": 311,
+        "width": 551,
+        "height": 734
+      },
+      "normalizedScale": 0.8490463215258854,
+      "career": "IRON_BREAKER",
+      "characterId": "2340355",
+      "gender": "MALE",
+      "facing": "front",
+      "background": "#252525",
+      "zoomDelta": -360,
+      "renderer": "wartool",
+      "rendererModel": "https://assets.warol.net/live/art/figures/base_body_01/dwm.glb",
+      "items": [
+        {
+          "id": "2640",
+          "name": "Hunter's Klad",
+          "slot": "BODY",
+          "modelId": 6036
+        },
+        {
+          "id": "2664",
+          "name": "Hunter's Steadkeeps",
+          "slot": "BOOTS",
+          "modelId": 6906
+        },
+        {
+          "id": "7501",
+          "name": "Hunter's Irongaunts",
+          "slot": "GLOVES",
+          "modelId": 6907
+        }
+      ],
+      "status": "ready",
+      "appearanceFingerprint": "{\"career\":\"IRON_BREAKER\",\"race\":\"DWARF\",\"gender\":\"MALE\",\"items\":[[\"BODY\",6036],[\"BOOTS\",6906],[\"GLOVES\",6907]]}",
+      "race": "DWARF"
+    }
+  ]
+}

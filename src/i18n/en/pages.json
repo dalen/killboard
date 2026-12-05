@@ -449,7 +449,8 @@
     "warCrests": "War Crests",
     "costNotListed": "Not listed",
     "fullSetTotal": "Full set total:",
-    "partialSetTotal": "War Crest total for {{priced}} of {{total}} priced pieces: {{count}}"
+    "partialSetTotal": "War Crest total for {{priced}} of {{total}} priced pieces: {{count}}",
+    "noPublicVendorOffers": "No player-accessible vendor offers are recorded on this page."
   },
   "itemSources": {
     "scrollPaneLabel": "Scrollable related item records",
@@ -472,6 +473,28 @@
     "all": "All",
     "any": "Any",
     "search": "Name",
+    "searchNameOrId": "Item name or ID",
+    "setName": "Item set name",
+    "setNamePlaceholder": "Search for a set name",
+    "characterUsability": "Character usability",
+    "characterSearchPlaceholder": "Search character name or enter character ID",
+    "viewCharacterArmory": "View character Armory",
+    "findCharacter": "Find character",
+    "clearCharacter": "Clear character",
+    "onlyItemsUsableByCharacter": "Only usable items will be shown",
+    "noCharactersFound": "No characters found. Try a more specific name or enter the character ID.",
+    "characterSearchFailed": "Character search failed. Try again.",
+    "characterMatches": "Matching characters",
+    "characterLevel": "Level {{level}} · RR {{renown}}",
+    "slotPresets": "Equipment presets",
+    "slotPreset": {
+      "armor": "Armor",
+      "weapons": "Weapons",
+      "accessories": "Accessories"
+    },
+    "clearSlotPreset": "Clear preset",
+    "filterStats": "Filter stats",
+    "clearStats": "Clear stats",
     "itemType": "Type",
     "stat": "Stat",
     "name": "Name",
@@ -491,7 +514,12 @@
     "questSource": "Quest",
     "influenceSource": "Influence",
     "moreQuestSources": "{{count}} more quest sources",
-    "moreInfluenceSources": "{{count}} more influence sources"
+    "moreInfluenceSources": "{{count}} more influence sources",
+    "creatureDropSource": "Creature sources ({{count}})",
+    "gameObjectDropSource": "Object sources ({{count}})",
+    "purchaseSourceLabel": "Used in purchases",
+    "findSimilarEquipment": "Find similar equipment",
+    "browseThisSet": "Browse this item set"
   },
   "rankedLeaderboard": {
     "typeSolo": "Solo",
@@ -851,6 +879,13 @@
   },
   "armorSets": {
     "selectCareerPrompt": "Choose a career to see its armor sets by tier.",
+    "previewImageAlt": "{{set}} armor preview for {{career}}",
+    "previewImageUnavailable": "Rendered preview unavailable",
+    "enlargePreview": "Enlarge rendered armor preview",
+    "closePreview": "Close armor preview",
+    "previewSet": "Preview Set",
+    "previewingSet": "Opening Gear Preview…",
+    "previewSetError": "Could not open this set in Gear Preview. Try again.",
     "tier": "Tier {{tier}}",
     "setCount_one": "{{count}} set",
     "setCount_other": "{{count}} sets",
@@ -870,7 +905,7 @@
     "noSets": "No armor sets found for this career.",
     "missingPieces_one": "{{count}} more piece of this set could not be shown.",
     "missingPieces_other": "{{count}} more pieces of this set could not be shown.",
-    "unknownCost": "Not sold by a vendor",
+    "unknownCost": "No player-accessible cost is recorded",
     "costPartial": "(partial)",
     "statAbbreviation": {
       "STRENGTH": "Str",

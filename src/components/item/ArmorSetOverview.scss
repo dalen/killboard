@@ -1,18 +1,33 @@
 .armor-sets-tier-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
-  margin-bottom: 0.5rem;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.3rem 0;
 
   a {
-    border: 1px solid rgba(191, 160, 96, 0.5);
-    color: #e7c45a;
-    font-size: 0.8rem;
-    padding: 0.1rem 0.5rem;
+    background: linear-gradient(180deg, #342919, #15120d);
+    border: 1px solid #9b7840;
+    border-radius: 3px;
+    box-shadow:
+      inset 0 1px rgba(255, 226, 138, 0.13),
+      0 2px 3px #0009;
+    color: #ffe28a;
+    font-size: 0.92rem;
+    font-weight: 700;
+    min-width: 5.25rem;
+    padding: 0.38rem 0.85rem;
+    text-align: center;
+    text-shadow: 0 1px #000;
 
     &:hover,
     &:focus-visible {
-      background: rgba(191, 160, 96, 0.16);
+      background: linear-gradient(180deg, #624a25, #2a2012);
+      border-color: #efd080;
+      box-shadow:
+        0 0 0 1px #e7c45a66,
+        0 2px 5px #000;
+      color: #fff3c3;
     }
 
     span {
@@ -54,6 +69,125 @@
   .table-container {
     margin-bottom: 0.3rem;
   }
+}
+
+.armor-set-preview-layout {
+  align-items: start;
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: minmax(11rem, 17rem) minmax(0, 1fr);
+}
+
+.armor-set-preview-column {
+  min-width: 0;
+}
+
+.armor-set-preview-image-button {
+  background: #211b12;
+  border: 1px solid rgba(191, 160, 96, 0.72);
+  border-radius: 0.5rem;
+  cursor: zoom-in;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  width: 100%;
+
+  img {
+    aspect-ratio: 3 / 4;
+    background: #252525;
+    display: block;
+    object-fit: contain;
+    width: 100%;
+  }
+
+  &:hover .armor-set-preview-enlarge,
+  &:focus-visible .armor-set-preview-enlarge {
+    opacity: 1;
+  }
+}
+
+.armor-set-preview-enlarge {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid #e7c45a;
+  border-radius: 3px;
+  color: #ffe28a;
+  display: flex;
+  height: 2rem;
+  justify-content: center;
+  opacity: 0.8;
+  position: absolute;
+  right: 0.45rem;
+  top: 0.45rem;
+  width: 2rem;
+}
+
+.armor-set-preview-unavailable {
+  align-items: center;
+  aspect-ratio: 3 / 4;
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(183, 146, 73, 0.16),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #24211c, #11100e);
+  border: 1px dashed rgba(191, 160, 96, 0.48);
+  border-radius: 0.5rem;
+  color: #b6b4ad;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  gap: 0.4rem;
+  justify-content: center;
+  text-align: center;
+
+  i {
+    color: #d6b76c;
+    font-size: 1.6rem;
+  }
+}
+
+.armor-set-preview-action {
+  border-color: #9b7840;
+  color: #ffe28a;
+  margin-top: 0.35rem;
+  width: 100%;
+}
+
+.armor-set-preview-lightbox {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.86);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 2.5rem 1rem 1rem;
+  position: fixed;
+  z-index: 100;
+
+  img {
+    border: 1px solid #c39b4e;
+    border-radius: 0.5rem;
+    box-shadow: 0 12px 50px #000;
+    max-height: calc(100vh - 4rem);
+    max-width: min(90vw, 40rem);
+    object-fit: contain;
+  }
+
+  .armor-set-preview-close {
+    color: #ffe28a;
+    font-size: 1.4rem;
+    height: 2.25rem;
+    position: absolute;
+    right: 1rem;
+    top: 0.75rem;
+    width: 2.25rem;
+  }
+}
+
+.armor-set-details {
+  min-width: 0;
 }
 
 .armor-set-header {
@@ -180,6 +314,16 @@
 }
 
 @media screen and (max-width: 520px) {
+  .armor-set-preview-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .armor-set-preview-column {
+    margin-inline: auto;
+    max-width: 18rem;
+    width: 100%;
+  }
+
   .armor-set-bonuses {
     grid-template-columns: minmax(0, 1fr);
   }
