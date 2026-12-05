@@ -49,6 +49,7 @@ export const NpcModelView = ({
           playerBaseAnimationSet={snapshot.renderer.playerBaseAnimationSet}
           careerId={snapshot.renderer.careerId}
           heldItems={[...snapshot.renderer.heldItems]}
+          heraldry={snapshot.attachments.heraldry}
           heldMotionRows={[...snapshot.renderer.heldMotionRows]}
           wornModels={[...snapshot.renderer.wornModels]}
           look={snapshot.renderer.look}

@@ -21,6 +21,7 @@ import type {
   CharacterPreparationInput,
   PreparedCharacterRender,
 } from './wartool/characterPreparation';
+import { prepareHeraldry } from './wartool/heraldryProfile';
 import { figureBody } from './wartool/npcAssets';
 import type { AnimSet, FiguresIndex } from './wartool/npcAssets';
 import { wieldStance } from './wartool/npcAssets';
@@ -352,6 +353,7 @@ export const prepareArmoryCharacterRender = (
     figurePartVariants: sources.figurePartVariants,
     appliedFigureDyes,
     equipment,
+    heraldry: prepareHeraldry(character.guildMembership?.guild.heraldry),
     visibility,
     appearance: sources.appearance,
     dyes: sources.dyes,

@@ -193,7 +193,7 @@ const fetchPixels = async (url: string): Promise<Pixels | undefined> => {
 };
 
 /** Cache decoded source pixels and coalesce concurrent atlas requests across appearance updates. */
-const loadPixels = async (url: string): Promise<Pixels | undefined> => {
+export const loadPixels = async (url: string): Promise<Pixels | undefined> => {
   let entry = pixelCache.get(url);
   if (entry) {
     pixelCache.delete(url);

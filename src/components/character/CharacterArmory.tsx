@@ -23,6 +23,7 @@ import {
   getArmoryTooltipDyeDetails,
   getArmoryTooltipPosition,
 } from '@/components/character/characterArmoryTooltip';
+import { CHARACTER_CLOAK_HERALDRY_FRAGMENT } from './wartool/heraldryProfile';
 import './CharacterArmory.scss';
 
 type EquippedRecord = NonNullable<
@@ -280,6 +281,7 @@ const CHARACTER_ARMORY = gql`
       showHelm
       showCloak
       showCloakHeraldry
+      ...CharacterCloakHeraldry
       items {
         ...EquippedCharacterItem
         trophyLocation
@@ -367,6 +369,7 @@ const CHARACTER_ARMORY = gql`
   }
 
   ${EQUIPPED_ITEM_FRAGMENT}
+  ${CHARACTER_CLOAK_HERALDRY_FRAGMENT}
 `;
 
 export const CharacterArmory = ({ id }: { id: number }): ReactElement => {
