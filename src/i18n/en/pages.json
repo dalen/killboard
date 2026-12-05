@@ -875,6 +875,7 @@
   "armorSets": {
     "selectCareerPrompt": "Choose a career to see its armor sets by tier.",
     "previewImageAlt": "{{set}} armor preview for {{career}}",
+    "previewImageLoading": "Loading armor preview…",
     "previewImageUnavailable": "Rendered preview unavailable",
     "enlargePreview": "Enlarge rendered armor preview",
     "closePreview": "Close armor preview",

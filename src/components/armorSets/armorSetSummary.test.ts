@@ -3,6 +3,7 @@ import { Career, EquipSlot, ItemRarity, Stat } from '@/__generated__/graphql';
 import {
   type ArmorSetCatalogueRow,
   type ArmorSetPiece,
+  armorSetTableColumnWidths,
   armorSetTableLayout,
   catalogueItemIds,
   missingSetMemberIds,
@@ -222,6 +223,22 @@ describe('summarizeArmorSets', () => {
       showOther: true,
       showCost: true,
     });
+  });
+
+  it('fits the shared columns into the available table width', () => {
+    const layout = armorSetTableLayout(tiers.flatMap(({ sets }) => sets));
+    const widths = armorSetTableColumnWidths(layout);
+    const numberColumns =
+      1 + Number(layout.showRenown) + layout.statColumns.length;
+    expect(
+      widths.piece +
+        widths.armor +
+        widths.other +
+        widths.cost +
+        widths.number * numberColumns,
+    ).toBeCloseTo(100);
+    expect(widths.piece).toBeGreaterThan(0);
+    expect(widths.number).toBeGreaterThan(0);
   });
 });
 

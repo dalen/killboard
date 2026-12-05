@@ -327,6 +327,32 @@ export type ArmorSetTableLayout = {
   showCost: boolean;
 };
 
+export type ArmorSetTableColumnWidths = {
+  piece: number;
+  number: number;
+  armor: number;
+  other: number;
+  cost: number;
+};
+
+/** Percentages share the available table width without forcing desktop overflow. */
+export const armorSetTableColumnWidths = (
+  layout: ArmorSetTableLayout,
+): ArmorSetTableColumnWidths => {
+  const widths = {
+    piece: 24,
+    armor: layout.showArmor ? 6 : 0,
+    other: layout.showOther ? 12 : 0,
+    cost: layout.showCost ? 13 : 0,
+  };
+  const numberColumns =
+    1 + Number(layout.showRenown) + layout.statColumns.length;
+  const number =
+    (100 - widths.piece - widths.armor - widths.other - widths.cost) /
+    numberColumns;
+  return { ...widths, number };
+};
+
 /** Columns shared by all set tables on a page, so the tables line up. */
 export const armorSetTableLayout = (
   sets: readonly ArmorSetSummary[],
