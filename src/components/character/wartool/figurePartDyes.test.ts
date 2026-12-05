@@ -4,7 +4,42 @@ import {
   findPublishedDecalEntry,
   isUnpublishedDecalImage,
   publishedDecalDyeReferences,
+  sharedSkinReferences,
 } from './figurePartDyes';
+import { dyePalette, dyePixels } from './dyes';
+
+describe('shared skin dye', () => {
+  it('keeps matching neck texels continuous and preserves the head secondary dye', () => {
+    const body = {
+      average: [140, 93, 72, 139, 93, 71],
+      maximum: [220, 158, 120, 255, 255, 255],
+    };
+    const head = {
+      average: [173, 119, 93, 64, 66, 66],
+      maximum: [239, 173, 150, 176, 176, 176],
+    };
+    const colors = [181, 126, 89, 255, 115, 115, 115, 255];
+    const neck = [164, 105, 74, 255];
+    const eye = [64, 66, 66, 255];
+    const tint = new Uint8ClampedArray([255, 0, 255, 255, 0, 255, 0, 255]);
+    const compose = ({
+      average,
+      maximum,
+    }: {
+      average: readonly number[];
+      maximum: readonly number[];
+    }) => {
+      const pixels = new Uint8ClampedArray([...neck, ...eye]);
+      dyePixels(pixels, 2, tint, 2, dyePalette(colors, average, maximum)!);
+      return [...pixels];
+    };
+    const currentHead = compose(head);
+    const correctedHead = compose(sharedSkinReferences(head, body));
+    expect(currentHead.slice(0, 4)).not.toEqual(compose(body).slice(0, 4));
+    expect(correctedHead.slice(0, 4)).toEqual(compose(body).slice(0, 4));
+    expect(correctedHead.slice(4)).toEqual(currentHead.slice(4));
+  });
+});
 
 describe('decal channel fallback', () => {
   it('keeps the dyed body diffuse and omits incomplete body specular', () => {

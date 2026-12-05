@@ -416,6 +416,35 @@ type Layer = {
 };
 type DecalLayerResult = { layer?: Layer; incomplete: boolean };
 
+type DyeReferences = { average: readonly number[]; maximum: readonly number[] };
+
+const tintSetReferences = (set: WartoolTintSet): DyeReferences => ({
+  average: [
+    set.dye1Red,
+    set.dye1Green,
+    set.dye1Blue,
+    set.dye2Red,
+    set.dye2Green,
+    set.dye2Blue,
+  ],
+  maximum: [
+    set.maxDye1Red,
+    set.maxDye1Green,
+    set.maxDye1Blue,
+    set.maxDye2Red,
+    set.maxDye2Green,
+    set.maxDye2Blue,
+  ],
+});
+
+export const sharedSkinReferences = (
+  layer: DyeReferences,
+  body: DyeReferences,
+): DyeReferences => ({
+  average: [...body.average.slice(0, 3), ...layer.average.slice(3)],
+  maximum: [...body.maximum.slice(0, 3), ...layer.maximum.slice(3)],
+});
+
 /** One layer of a decal, dyed by its tint when it has dyes with strength and a tint set */
 const decalLayer = async (
   kind: 'diffuse' | 'specular',
@@ -425,6 +454,7 @@ const decalLayer = async (
   sizes: DecalSizes,
   bodyName: string | undefined,
   publishedDecal?: PublishedDecalLayer,
+  skinReferences?: DyeReferences,
 ): Promise<DecalLayerResult> => {
   const source = kind === 'diffuse' ? decal.diffuse : decal.specular;
   const mask = decal.mask == null ? undefined : names.get(decal.mask);
@@ -463,33 +493,14 @@ const decalLayer = async (
     image,
     tintName,
   );
-  const palette = set
-    ? dyePalette(
-        dyes,
-        [
-          set.dye1Red,
-          set.dye1Green,
-          set.dye1Blue,
-          set.dye2Red,
-          set.dye2Green,
-          set.dye2Blue,
-        ],
-        [
-          set.maxDye1Red,
-          set.maxDye1Green,
-          set.maxDye1Blue,
-          set.maxDye2Red,
-          set.maxDye2Green,
-          set.maxDye2Blue,
-        ],
-      )
-    : publishedReferences == null
-      ? null
-      : dyePalette(
-          dyes,
-          publishedReferences.average,
-          publishedReferences.maximum,
-        );
+  const layerReferences = set ? tintSetReferences(set) : publishedReferences;
+  const references =
+    layerReferences && skinReferences
+      ? sharedSkinReferences(layerReferences, skinReferences)
+      : layerReferences;
+  const palette = references
+    ? dyePalette(dyes, references.average, references.maximum)
+    : null;
   const incomplete =
     hasStrength(dyes) && (tintName == null || tint == null || palette == null);
   if (palette != null && tint != null) {
@@ -797,6 +808,33 @@ const loadFigureTextures = async (
     }
   }
   const sizes = await loadDecalSizes();
+  // A skin selection spans two UV atlases. Applying two reference curves to
+  // the same dye separates otherwise matching texels at the neck. Keep the
+  // body's authored curve for primary skin and the head's own eye references.
+  const bodySkin = resolvedWithPartNames.find(
+    (decal) =>
+      decal.figurePartName === 'base_body_01' &&
+      decal.atlas === 0 &&
+      (decal.diffuseDyes[3] ?? 0) > 0,
+  );
+  const bodySkinSet =
+    bodySkin &&
+    tintSets.find(
+      (set) =>
+        set.maskSourceIndex === bodySkin.diffuse &&
+        set.colorSourceIndex === bodySkin.diffuse &&
+        set.tintSourceIndex === bodySkin.diffuseTint,
+    );
+  const bodySkinReferences = bodySkinSet
+    ? tintSetReferences(bodySkinSet)
+    : bodySkin &&
+      publishedDecalDyeReferences(
+        publishedEntries.get(bodySkin)?.diffuse,
+        bodySkin.diffuse == null ? undefined : names.get(bodySkin.diffuse),
+        bodySkin.diffuseTint == null
+          ? undefined
+          : names.get(bodySkin.diffuseTint),
+      );
   const layers = async (kind: 'diffuse' | 'specular') =>
     Promise.all(
       resolvedWithPartNames.map((decal) =>
@@ -808,6 +846,14 @@ const loadFigureTextures = async (
           sizes,
           body.name,
           publishedEntries.get(decal)?.[kind],
+          kind === 'diffuse' &&
+            decal.atlas === 1 &&
+            decal.figurePartName?.startsWith('base_head_') &&
+            decal.diffuseDyes
+              .slice(0, 4)
+              .every((value, index) => value === bodySkin?.diffuseDyes[index])
+            ? bodySkinReferences
+            : undefined,
         ),
       ),
     );
