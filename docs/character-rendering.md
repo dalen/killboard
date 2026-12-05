@@ -18,6 +18,12 @@ The D2E-003 adapter extraction satisfies the common snapshot and renderer bounda
 | Trophies, cloaks and heraldry            | Shared renderer mounts attachments. Gear Preview resolves placement and availability before building the snapshot, while Armory passes more raw profile locations.                                              | Distinguish recorded and renderable locations. Share eligibility, occupancy and fallback resolution. Keep editing controls and routing within their own surface.                                                                                         |
 | Asset loading and caching                | Gear Preview uses lazy asset hooks. Armory fetches a profile-related source bundle. They converge on a shared renderer provider and cache only after adapter-specific merges.                                   | Define one source bundle with shared versions, completeness and fallback rules. Allow route-specific timing and cancellation. Key derived data by source revision, body, traits and equipment. Preserve last good compatible data in returning sessions. |
 
+## Pre-release milestone
+
+DEV-01 coordinates the milestone. DEV-04 leads the technical assessment and parity coverage. Confirm one owner per shared slice and agree on interface boundaries with the Armory and Gear Preview owners. Finish approved releases and the outstanding numbered workload before starting substantial consolidation. The plan needs owner approval before migration begins.
+
+The milestone is complete when each viewer calls the same authority for the shared decisions below, equivalent fixtures pass prepared-data and rendered parity, and the agreed lazy-loading and performance baselines hold. A known divergence needs an owner, a reproduction, and an explicit release disposition.
+
 ## Incremental order
 
 1. Establish parity tests against the actual adapter output and record known divergences. Compare normalized identity, active FigureParts, worn geometry, dyes and attached equipment using matched profile fixtures.
@@ -27,7 +33,15 @@ The D2E-003 adapter extraction satisfies the common snapshot and renderer bounda
 5. Consolidate ready motion, weapon scale and attachments. Close the recorded trophy eligibility differences with valid, unplaced, duplicate, and unavailable socket cases. Use a dedicated release for each behavior change.
 6. Retire redundant code after the old and new preparation results match on relevant fixtures and the rendered production behavior is verified in both routes.
 
-## Regression standard
+## Viewer behavior and regression standard
+
+| Intentional interface behavior                                                                                                                       | Shared appearance contract                                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Armory displays the recorded profile and supplies visibility controls. Gear Preview also edits career, body, gear, pose and saved looks.             | The recorded profile produces equivalent preparation in both. Explicit edits are optional inputs to the same resolver. |
+| Camera, framing, playback, layout and controls are independent. Armory may play a default pose while Gear Preview freezes it or selects another one. | The same selected pose, source scale and equipment resolve to the same model and attachment inputs.                    |
+| Each route controls when it loads the viewer, how it reports loading errors, and when it cancels a request.                                          | Dataset definitions, versioning, required versus optional assets, derived cache keys and asset fallbacks are shared.   |
+
+Before moving any call site, record cold and returning request counts, transferred asset bytes and time to first populated render on the existing routes. Run the same cases after the change. Preserve lazy entry points and verify that ordinary pages still avoid renderer downloads. Measure any intentional network or timing change and include it in the slice review.
 
 Test the two real call sites with equivalent inputs. Keep the common snapshot deterministic. Compare the active geometry and dye choices as well as the rendered result. Ordering may be normalized when it does not affect the rendered result. Test ordered decal and variant inputs in order when order is meaningful. Camera, layout, time within a motion clip and availability of edit controls are route behavior. Do not treat those as preparation mismatches. Retain temporal and attachment checks where the selected pose affects rendering.
 
