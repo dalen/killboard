@@ -3406,12 +3406,12 @@ export const GearPreview = ({ id }: { id: number }) => {
     restoredItems.data,
   ]);
   useEffect(() => {
-    // Let the imported profile's source-mapped choices land before normalizing
-    // empty controls to the new model's first available options.
+    // Wait for this route's profile before normalizing shared selections.
+    // The provisional Knight art can load before the profile's actual career.
     if (
-      characterForLook &&
       !careerOverride &&
-      profileAppearanceAppliedCharacterId !== characterForLook.id
+      (characterForLook?.id !== String(id) ||
+        profileAppearanceAppliedCharacterId !== String(id))
     )
       return;
     if (headPart && selectedHead !== headPart) setSelectedHead(headPart);
@@ -3427,6 +3427,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     headPart,
     careerOverride,
     characterForLook?.id,
+    id,
     profileAppearanceAppliedCharacterId,
     selectedBeard,
     selectedHair,
