@@ -18,9 +18,7 @@ import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js
 import type { FigureUse, TraitLook } from './characterArt';
 import { EquipSlot } from '@/__generated__/graphql';
 import { useHeraldryCloak } from './heraldry';
-import type {
-  CharacterPreparationHeraldry,
-} from './characterPreparation';
+import type { CharacterPreparationHeraldry } from './characterPreparation';
 import type { PartDyes } from './dyes';
 import type { DyedTextures, FigureBody } from './figurePartDyes';
 import {
