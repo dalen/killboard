@@ -87,6 +87,33 @@ describe('source event driven weapon transitions', () => {
     ).toEqual([{ action: 'draw_main', type: 4, target: 1 }]);
   });
 
+  it.each([4, 6])(
+    'routes combat off-hand events to main hand for native matrix kind %i',
+    (kind) => {
+      const events = [
+        { time: 0.25, type: 'combat', parameter: 'Holster_off' },
+        { time: 0.5, type: 'combat', parameter: 'Draw_off' },
+      ];
+      const orders = heldMotionOrders(
+        events,
+        heldMotionRowsForWeaponPose(rows, false, kind),
+        1,
+      );
+      expect(heldMotionStateAt(orders, 0.25).get(0)?.stowed).toBe(true);
+      expect(heldMotionStateAt(orders, 0.5).get(0)?.stowed).toBe(false);
+      expect(heldMotionStateAt(orders, 0.25).get(1)?.stowed).toBe(false);
+    },
+  );
+
+  it('preserves true off-hand events with a one-handed main weapon', () => {
+    const orders = heldMotionOrders(
+      [{ time: 0.25, type: 'combat', parameter: 'Holster_off' }],
+      heldMotionRowsForWeaponPose(rows, false, 1),
+      1,
+    );
+    expect(orders).toEqual([{ time: 0.25, type: 3, target: 2 }]);
+  });
+
   it('keeps the ranged weapon held until the mapped draw event fires', () => {
     const rangedRows = heldMotionRowsForWeaponPose(
       [{ action: 'draw_main', type: 4, target: 1 }],

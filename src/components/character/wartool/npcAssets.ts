@@ -31,6 +31,8 @@ export type HeldItem = {
   slot?: number;
   /** The node it is put away on when a motion event stows it */
   stowBone?: string;
+  /** Weapons outside the active stance start at their stowed attachment. */
+  initiallyStowed?: boolean;
 };
 
 /** An item an NPC wears: its object CSV id, the dyes it is dyed with, and its equip slot */

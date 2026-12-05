@@ -14,17 +14,29 @@ export type HeldMotionOrder = { time: number; type: number; target: number };
 export type HeldMotionState = { hidden: boolean; stowed: boolean };
 export type HeldMotionBaseline = ReadonlyMap<number, HeldMotionState>;
 
-/** Main-hand combat events address the active ranged slot in ranged stances. */
+/**
+ * WARDEV's combat motion processor (0x58ed38–0x58ee39) routes off-hand draw and
+ * holster events to Main Hand for the Great Axe (4) and Staff (6) matrix kinds.
+ */
 export const heldMotionRowsForWeaponPose = (
   rows: readonly MiscHeldMotionRow[],
   rangedDrawn: boolean,
+  mainHandKind = 0,
 ): MiscHeldMotionRow[] =>
-  rows.map((row) =>
-    rangedDrawn &&
-    ['draw_main', 'holster_main'].includes(row.action.toLowerCase())
-      ? { ...row, target: 3 }
-      : row,
-  );
+  rows.map((row) => {
+    const action = row.action.toLowerCase();
+    if (rangedDrawn && ['draw_main', 'holster_main'].includes(action)) {
+      return { ...row, target: 3 };
+    }
+    if (
+      !rangedDrawn &&
+      (mainHandKind === 4 || mainHandKind === 6) &&
+      ['draw_off', 'holster_off'].includes(action)
+    ) {
+      return { ...row, target: 1 };
+    }
+    return row;
+  });
 
 const undoOf: Record<number, number> = { 1: 2, 2: 1, 3: 4, 4: 3 };
 const heldSlots = [0, 1, 2, 3, 4];
