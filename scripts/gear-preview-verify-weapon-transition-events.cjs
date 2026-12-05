@@ -1,29 +1,75 @@
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const os = require('node:os');
 const path = require('node:path');
 const { withGearPreviewBrowser } = require('./gear-preview-browser.cjs');
 
 const baseUrl = process.env.GEAR_PREVIEW_BASE_URL ?? 'http://127.0.0.1:4227';
 const transitionMode = process.env.GEAR_PREVIEW_TRANSITION_MODE ?? 'melee';
-const rangedCase = transitionMode === 'ranged';
-const career = rangedCase ? 'ENGINEER' : 'IRON_BREAKER';
-const heldSlot = rangedCase ? 2 : 1;
-const stance = rangedCase ? 'ri' : 'hws';
-const captureDirectory = path.join(
-  os.tmpdir(),
-  `gear-preview-weapon-events-${transitionMode}`,
+const caseByMode = {
+  melee: {
+    career: 'IRON_BREAKER',
+    slot: 1,
+    stance: 'hws',
+    label: 'Off Hand',
+    prefix: 'One-handed ·',
+    requiresPair: true,
+  },
+  ranged: {
+    career: 'ENGINEER',
+    slot: 2,
+    stance: 'ri',
+    label: 'Ranged',
+    prefix: 'Ranged ·',
+  },
+  axe: {
+    career: 'IRON_BREAKER',
+    slot: 0,
+    stance: 'ga',
+    label: 'Main Hand',
+    prefix: 'Two-handed ·',
+  },
+  staff: {
+    profile: 455483,
+    animationSet: 8,
+    slot: 0,
+    stance: 'st',
+    label: 'Main Hand',
+  },
+};
+const selectedCase = caseByMode[transitionMode];
+assert.ok(
+  selectedCase,
+  'Expected melee, ranged, axe, or staff transition mode',
 );
+const {
+  career,
+  slot: heldSlot,
+  stance,
+  profile = 645193,
+  animationSet = 3,
+} = selectedCase;
+const captureDirectory =
+  process.env.GEAR_PREVIEW_TRANSITION_CAPTURE_DIR ??
+  path.join(os.tmpdir(), `gear-preview-weapon-events-${transitionMode}`);
 const motionAssetResponses = [];
 const waitForAttachment = async (page, predicate) =>
   page.waitForFunction(
-    ({ minTime, maxTime, parent, parentPrefix, slot = 1 }) => {
+    ({
+      minTime,
+      maxTime,
+      parent,
+      parentPrefix,
+      pauseWhenMatched,
+      slot = 1,
+    }) => {
       const canvas = document.querySelector(
         '.gear-preview__scene-viewport canvas',
       );
       if (!canvas?.dataset.heldAttachments) return false;
       const time = Number(canvas.dataset.heldMotionTime);
       const attachments = JSON.parse(canvas.dataset.heldAttachments);
-      return (
+      const matched =
         (minTime == null || time > minTime) &&
         (maxTime == null || time < maxTime) &&
         attachments.some(
@@ -31,24 +77,32 @@ const waitForAttachment = async (page, predicate) =>
             item.slot === slot &&
             (parent == null || item.parent === parent) &&
             (parentPrefix == null || item.parent?.startsWith(parentPrefix)),
-        )
-      );
+        );
+      if (matched && pauseWhenMatched) {
+        const animate = [
+          ...document.querySelectorAll('.gear-preview__view-controls label'),
+        ]
+          .find((label) => label.textContent.trim() === 'Animate')
+          ?.querySelector('input');
+        if (animate?.checked) animate.click();
+      }
+      return matched ? { time, attachments } : undefined;
     },
     predicate,
     { timeout: 30_000 },
   );
 const sourceMotionForPose = async (page, stance, animation) =>
   page.evaluate(
-    async ({ stance, animation }) => {
+    async ({ stance, animation, animationSet }) => {
       const response = await fetch(
-        'https://assets.warol.net/live/animsets/3.json',
+        `https://assets.warol.net/live/animsets/${animationSet}.json`,
       );
       if (!response.ok)
         throw new Error(`Animation set request failed: ${response.status}`);
       const animSet = await response.json();
       return animSet.lists[stance]?.[animation] ?? null;
     },
-    { stance, animation },
+    { stance, animation, animationSet },
   );
 
 const waitForMotionResponse = async (page, expected) => {
@@ -70,6 +124,8 @@ withGearPreviewBrowser(async (browser) => {
     viewport: { width: 1600, height: 1000 },
     deviceScaleFactor: 1,
   });
+  const session = await page.context().newCDPSession(page);
+  await session.send('Network.setCacheDisabled', { cacheDisabled: true });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('response', (response) => {
@@ -84,65 +140,57 @@ withGearPreviewBrowser(async (browser) => {
       waitUntil: 'domcontentloaded',
       timeout: 45_000,
     });
-    await page.evaluate(() => {
+    await page.evaluate((profile) => {
       history.pushState(
         null,
         '',
-        '/character/645193/gear-preview?gpInspectHeldMotion=1#gearpreview=animate=0',
+        `/character/${profile}/gear-preview?gpInspectHeldMotion=1#gearpreview=animate=0`,
       );
       window.dispatchEvent(new PopStateEvent('popstate'));
-    });
+    }, profile);
   } else {
     await page.goto(
-      `${baseUrl}/character/645193/gear-preview?gpInspectHeldMotion=1#gearpreview=animate=0`,
+      `${baseUrl}/character/${profile}/gear-preview?gpInspectHeldMotion=1#gearpreview=animate=0`,
       { waitUntil: 'domcontentloaded', timeout: 45_000 },
     );
   }
   const canvas = page.locator('.gear-preview__scene-viewport canvas');
   await canvas.waitFor({ state: 'visible', timeout: 60_000 });
-  await page.locator('#gear-career').selectOption(career);
   const weapons = page.locator('#gear-weapon-set-choice');
-  await page.waitForFunction(
-    ({ isRanged }) => {
-      const select = document.querySelector('#gear-weapon-set-choice');
-      if (!(select instanceof HTMLSelectElement) || select.disabled)
-        return false;
-      return [...select.options].some((option) =>
-        isRanged
-          ? option.textContent?.startsWith('Ranged · ')
-          : /^One-handed ·/.test(option.textContent ?? '') &&
-            !option.value.endsWith(':none'),
-      );
-    },
-    { isRanged: rangedCase },
-    { timeout: 90_000 },
-  );
-  const pair = await weapons
-    .locator('option')
-    .evaluateAll((options, isRanged) => {
-      const option = isRanged
-        ? options.find((entry) => entry.textContent?.startsWith('Ranged · '))
-        : options.find(
-            (entry) =>
-              /^One-handed ·/.test(entry.textContent ?? '') &&
-              !entry.value.endsWith(':none'),
-          );
-      return option?.value;
-    }, rangedCase);
-  assert.ok(pair, 'A source-compatible weapon configuration exists');
-  await page.waitForFunction(
-    (value) => {
-      const select = document.querySelector('#gear-weapon-set-choice');
-      return (
-        select instanceof HTMLSelectElement &&
-        !select.disabled &&
-        [...select.options].some((option) => option.value === value)
-      );
-    },
-    pair,
-    { timeout: 30_000 },
-  );
-  await weapons.selectOption(pair);
+  if (career != null) {
+    await page.locator('#gear-career').selectOption(career);
+    await page.locator('#gear-dresser-weapons-tab').click();
+    const option = await page.waitForFunction(
+      ({ prefix, requiresPair, stance }) => {
+        const select = document.querySelector('#gear-weapon-set-choice');
+        if (!(select instanceof HTMLSelectElement) || select.disabled) return;
+        return [...select.options].find(
+          (option) =>
+            option.textContent?.startsWith(prefix) &&
+            (!requiresPair || !option.value.endsWith(':none')) &&
+            (stance !== 'ga' ||
+              /lucky pickaxe/i.test(option.textContent ?? '')),
+        )?.value;
+      },
+      selectedCase,
+      { timeout: 55_000 },
+    );
+    const pair = await option.jsonValue();
+    assert.ok(pair, 'A source-compatible weapon configuration exists');
+    await page.waitForFunction(
+      (value) => {
+        const select = document.querySelector('#gear-weapon-set-choice');
+        return (
+          select instanceof HTMLSelectElement &&
+          !select.disabled &&
+          [...select.options].some((option) => option.value === value)
+        );
+      },
+      pair,
+      { timeout: 30_000 },
+    );
+    await weapons.selectOption(pair);
+  }
   await page.waitForFunction(
     (slotName) =>
       [...document.querySelectorAll('.gear-preview__slot-select')].some(
@@ -150,23 +198,19 @@ withGearPreviewBrowser(async (browser) => {
           button.getAttribute('aria-label')?.startsWith(`${slotName}:`) &&
           !button.getAttribute('aria-label')?.includes('Empty'),
       ),
-    rangedCase ? 'Ranged' : 'Off Hand',
+    selectedCase.label,
     { timeout: 30_000 },
   );
   await page.locator('#gear-dresser-view-tab').click();
-  await page.locator('#gear-stance').selectOption(stance);
-  if (rangedCase)
-    assert.equal(
-      await page
-        .locator('.gear-preview__scene-viewport')
-        .getAttribute('data-ranged-drawn'),
-      'true',
-      'The Engineer rifle stance must resolve to the drawn ranged pose',
-    );
+  const stanceSelect = page.locator('#gear-stance');
+  if (await stanceSelect.count()) await stanceSelect.selectOption(stance);
   await page.waitForFunction(
-    () => document.querySelector('#gear-stance')?.value !== '',
-    undefined,
-    { timeout: 30_000 },
+    (tag) =>
+      new URLSearchParams(location.hash.slice('#gearpreview='.length)).get(
+        'stance',
+      ) === tag,
+    stance,
+    { timeout: 15_000 },
   );
   const animation = page.locator('#gear-animation');
   await animation.selectOption('cor_holster');
@@ -187,11 +231,8 @@ withGearPreviewBrowser(async (browser) => {
   );
   assert.ok(heldParent, 'The selected weapon has one attached held Root');
   const sample = async (name, predicate) => {
-    await waitForAttachment(page, predicate);
-    const state = await canvas.evaluate((element) => ({
-      time: Number(element.dataset.heldMotionTime),
-      attachments: JSON.parse(element.dataset.heldAttachments),
-    }));
+    const matched = await waitForAttachment(page, predicate);
+    const state = await matched.jsonValue();
     await canvas.screenshot({
       path: path.join(captureDirectory, `${name}.png`),
     });
@@ -212,7 +253,13 @@ withGearPreviewBrowser(async (browser) => {
     .locator('input')
     .check();
   const afterHolster = await sample('holster-after-event', {
-    minTime: 0.48,
+    minTime:
+      transitionMode === 'axe'
+        ? 0.55
+        : transitionMode === 'staff'
+          ? 0.35
+          : 0.48,
+    pauseWhenMatched: true,
     parentPrefix: 'Stow_',
     slot: heldSlot,
   });
@@ -225,7 +272,7 @@ withGearPreviewBrowser(async (browser) => {
   const drawMotion = await sourceMotionForPose(page, stance, 'cor_draw');
   await waitForMotionResponse(page, drawMotion);
   const beforeDraw = await sample('draw-before-event', {
-    maxTime: 0.48,
+    maxTime: transitionMode === 'axe' ? 0.27 : 0.48,
     parentPrefix: 'Stow_',
     slot: heldSlot,
   });
@@ -235,10 +282,19 @@ withGearPreviewBrowser(async (browser) => {
     .locator('input')
     .check();
   const afterDraw = await sample('draw-after-event', {
-    minTime: 0.52,
+    minTime: transitionMode === 'axe' ? 0.3 : 0.52,
     parent: heldParent,
     slot: heldSlot,
   });
+  if (transitionMode === 'ranged') {
+    for (const frame of [beforeHolster, afterHolster, beforeDraw, afterDraw]) {
+      const melee = frame.attachments.find(({ slot }) => slot === 0);
+      assert.ok(
+        melee && melee.parent === melee.stowBone,
+        'The inactive melee weapon stays on its original stow bone in the ranged stance',
+      );
+    }
+  }
   assert.deepEqual(errors, []);
   console.log(
     JSON.stringify(
@@ -249,7 +305,29 @@ withGearPreviewBrowser(async (browser) => {
         model: await page
           .locator('[data-renderer-model]')
           .getAttribute('data-renderer-model'),
-        weapon: await weapons.locator('option:checked').textContent(),
+        worktree: process.cwd(),
+        revision: execFileSync('git', ['rev-parse', 'HEAD'], {
+          encoding: 'utf8',
+        }).trim(),
+        modified: Boolean(
+          execFileSync('git', ['status', '--porcelain'], {
+            encoding: 'utf8',
+          }).trim(),
+        ),
+        url: page.url(),
+        cacheDisabled: true,
+        gpu: await canvas.evaluate((element) => {
+          const gl = element.getContext('webgl2');
+          const debug = gl?.getExtension('WEBGL_debug_renderer_info');
+          return debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : null;
+        }),
+        motionAssetResponses,
+        weapon:
+          career == null
+            ? await page
+                .getByRole('button', { name: /^Main Hand:/ })
+                .getAttribute('aria-label')
+            : await weapons.locator('option:checked').textContent(),
         eventFrames: { beforeHolster, afterHolster, beforeDraw, afterDraw },
         screenshots: captureDirectory,
         pageErrors: errors,

@@ -5499,7 +5499,15 @@ export const GearPreview = ({ id }: { id: number }) => {
     const bone = heldBoneFor(model, item.equipSlot, rangedDrawn, false);
     const stowBone = heldBoneFor(model, item.equipSlot, rangedDrawn, true);
     return bone && stowBone
-      ? [{ model: model.nifName, bone, stowBone, slot }]
+      ? [
+          {
+            model: model.nifName,
+            bone,
+            stowBone,
+            slot,
+            initiallyStowed: weaponIsStowed(item.equipSlot, rangedDrawn),
+          },
+        ]
       : [];
   });
   const characterPreparation: PreparedCharacterRender | undefined =
@@ -5584,7 +5592,11 @@ export const GearPreview = ({ id }: { id: number }) => {
           heldMotionRows:
             heldMotionIndex?.schema ===
             'emissaryx/gear-preview/held-motion-events/1'
-              ? heldMotionRowsForWeaponPose(heldMotionIndex.rows, rangedDrawn)
+              ? heldMotionRowsForWeaponPose(
+                  heldMotionIndex.rows,
+                  rangedDrawn,
+                  mainHandKind,
+                )
               : noHeldMotionRows,
           weaponScale: heldWeaponScale,
           motion: motionAsset.motion ?? null,

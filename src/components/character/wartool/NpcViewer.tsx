@@ -183,14 +183,17 @@ export const HeldModel = ({
     return withGameMaterials(zUp);
   }, [scene, scale]);
   useEffect(() => {
-    const bone = npc.getObjectByName(item.bone);
+    const startBone = item.initiallyStowed
+      ? (item.stowBone ?? item.bone)
+      : item.bone;
+    const bone = npc.getObjectByName(startBone);
     markHand(root, item);
     bone?.add(root);
     return () => {
       // Wherever a motion event has put it
       root.removeFromParent();
     };
-  }, [npc, item.bone, item.slot, item.stowBone, root]);
+  }, [npc, item.bone, item.slot, item.stowBone, item.initiallyStowed, root]);
   return null;
 };
 
