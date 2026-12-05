@@ -260,7 +260,6 @@
     "careerRestrictionsIncompatible": "These items have no career in common that can equip both."
   },
   "equipment": {
-    "title": "Equipment",
     "chooseCareer": "Choose a career",
     "allCareers": "All careers",
     "order": "Order",
@@ -270,7 +269,6 @@
     "vendorListing": "Vendor listing",
     "viewSellers": "View sellers",
     "costNotListed": "Cost not listed",
-    "browseEquipment": "Browse equipment",
     "armorSets": "Armor sets",
     "compareSets": "Compare sets",
     "selectCareerForSets": "Choose a career to find and compare its armor sets.",
@@ -470,9 +468,8 @@
   },
   "items": {
     "title": "Items",
+    "browseItems": "Browse items",
     "all": "All",
-    "any": "Any",
-    "search": "Name",
     "searchNameOrId": "Item name or ID",
     "setName": "Item set name",
     "setNamePlaceholder": "Search for a set name",
@@ -496,10 +493,8 @@
     "filterStats": "Filter stats",
     "clearStats": "Clear stats",
     "itemType": "Type",
-    "stat": "Stat",
     "name": "Name",
     "slot": "Slot",
-    "usableByCareer": "Usable by",
     "rarity": "Rarity",
     "level": "Level",
     "levelRequirement": "Required level",

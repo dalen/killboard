@@ -161,9 +161,9 @@ export const Item = ({
           : [item.slot];
     equipmentSearch.set('slot', slots.join(','));
   }
-  const findSimilarEquipmentUrl = `/equipment?${equipmentSearch.toString()}`;
+  const findSimilarEquipmentUrl = `/items?${equipmentSearch.toString()}`;
   const browseSetUrl = item.itemSet
-    ? `/equipment?set=${encodeURIComponent(item.itemSet.name)}`
+    ? `/items?set=${encodeURIComponent(item.itemSet.name)}`
     : null;
   const playerVendorOffers = playerAccessibleItemOffers(
     item.soldByVendors?.nodes,

@@ -17,6 +17,8 @@ import './WarhammerFormControls.scss';
 export type WarhammerOption = {
   value: string;
   label: string;
+  /** Optional class for the option text, e.g. an item rarity colour. */
+  className?: string;
 };
 
 export const WarhammerFilterPanel = ({
@@ -234,7 +236,9 @@ export const WarhammerSelect = ({
           }}
           onKeyDown={handleKeyDown}
         >
-          <span className="warhammer-select-value">
+          <span
+            className={`warhammer-select-value${selected?.className ? ` ${selected.className}` : ''}`}
+          >
             {selected?.label ?? ''}
           </span>
           <span className="warhammer-select-arrow" aria-hidden="true" />
@@ -268,7 +272,11 @@ export const WarhammerSelect = ({
                     onPointerMove={() => setActiveIndex(index)}
                     onClick={() => choose(option)}
                   >
-                    {option.label}
+                    {option.className ? (
+                      <span className={option.className}>{option.label}</span>
+                    ) : (
+                      option.label
+                    )}
                   </div>
                 ))}
               </div>
