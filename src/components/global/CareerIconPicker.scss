@@ -3,6 +3,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 0.6rem;
+  justify-content: center;
 }
 
 .career-icon-picker-rows {
@@ -22,7 +23,7 @@
   background: none;
   border: 1px solid transparent;
   cursor: pointer;
-  opacity: 0.55;
+  opacity: 0.82;
   padding: 1px;
   transition: opacity 0.1s;
 

@@ -1,9 +1,13 @@
 import { gql } from '@apollo/client';
-import { useQuery } from '@apollo/client/react';
-import { type ReactElement, useEffect } from 'react';
+import { useLazyQuery, useQuery } from '@apollo/client/react';
+import { type ReactElement, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router';
-import type { ArmorSetPiecesQuery, Career } from '@/__generated__/graphql';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { Career } from '@/__generated__/graphql';
+import type {
+  ArmorSetPiecesQuery,
+  FindArmorSetPreviewCharacterQuery,
+} from '@/__generated__/graphql';
 import { GoldPrice } from '@/components/GoldPrice';
 import { ErrorMessage } from '@/components/global/ErrorMessage';
 import { WarhammerFilterPanel } from '@/components/global/WarhammerFormControls';
@@ -23,6 +27,9 @@ import {
 } from '@/components/armorSets/armorSetSummary';
 import catalogue from '@/data/armorSetCatalogue.json';
 import { itemNameClass, statMultiplier } from '@/itemUtils';
+import { armourSetDisplayLabel } from '@/components/character/gearPreviewArmourSetLabel';
+import { armorSetGearPreviewUrl } from '@/components/armorSets/armorSetPreview';
+import { playerAccessibleItemOffers } from '@/utils/publicItemCosts';
 import './ArmorSetOverview.scss';
 
 const ARMOR_SET_PIECES = gql`
@@ -41,7 +48,7 @@ const ARMOR_SET_PIECES = gql`
       value
       percentage
     }
-    soldByVendors(first: 1) {
+    soldByVendors(first: 2) {
       nodes {
         price
         requiredItems {
@@ -89,6 +96,30 @@ const ARMOR_SET_PIECES = gql`
 `;
 
 const SET_CATALOGUE = catalogue.sets as ArmorSetCatalogueRow[];
+const ARMOR_SET_PREVIEW_IMAGES: Partial<
+  Record<Career, Record<string, string>>
+> = {
+  [Career.IronBreaker]: {
+    '4099': '/armor-set-previews/iron-breaker/4099.png',
+    '3186': '/armor-set-previews/iron-breaker/3186.png',
+    '4000': '/armor-set-previews/iron-breaker/4000.png',
+    '4312': '/armor-set-previews/iron-breaker/4312.png',
+    '4924': '/armor-set-previews/iron-breaker/4924.png',
+    '3230': '/armor-set-previews/iron-breaker/3230.png',
+  },
+};
+
+const FIND_ARMOR_SET_PREVIEW_CHARACTER = gql`
+  query FindArmorSetPreviewCharacter($career: Career!) {
+    characters(where: { careerLine: { eq: $career } }, first: 1) {
+      nodes {
+        id
+        gender
+      }
+    }
+  }
+`;
+
 /** The API returns at most this many items per request. */
 const PAGE_SIZE = 50;
 
@@ -179,6 +210,87 @@ const BonusText = ({ bonus }: { bonus: ArmorSetBonus }): ReactElement =>
     <>{bonus.bonus.description}</>
   );
 
+const ArmorSetPreview = ({
+  career,
+  set,
+  image,
+  pending,
+  onPreview,
+}: {
+  career: Career;
+  set: ArmorSetSummary;
+  image?: string;
+  pending: boolean;
+  onPreview: () => void;
+}): ReactElement => {
+  const { t } = useTranslation('pages');
+  const [expanded, setExpanded] = useState(false);
+  const careerName = t(`enums:career.${career}`);
+  const imageAlt = t('armorSets.previewImageAlt', {
+    set: armourSetDisplayLabel([set.name]),
+    career: careerName,
+  });
+
+  return (
+    <aside className="armor-set-preview-column">
+      {image ? (
+        <button
+          className="armor-set-preview-image-button"
+          type="button"
+          aria-label={t('armorSets.enlargePreview')}
+          onClick={() => setExpanded(true)}
+        >
+          <img src={image} alt={imageAlt} loading="lazy" />
+          <span className="armor-set-preview-enlarge" aria-hidden="true">
+            <i className="fas fa-expand" />
+          </span>
+        </button>
+      ) : (
+        <div
+          className="armor-set-preview-unavailable"
+          role="img"
+          aria-label={imageAlt}
+        >
+          <i className="fas fa-shield-halved" aria-hidden="true" />
+          <span>{t('armorSets.previewImageUnavailable')}</span>
+        </div>
+      )}
+      <button
+        className="button is-small is-outlined armor-set-preview-action"
+        type="button"
+        disabled={pending}
+        onClick={onPreview}
+      >
+        {pending ? t('armorSets.previewingSet') : t('armorSets.previewSet')}
+      </button>
+      {expanded && image && (
+        <div
+          className="armor-set-preview-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={imageAlt}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setExpanded(false);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setExpanded(false);
+          }}
+        >
+          <button
+            className="button is-small armor-set-preview-close"
+            type="button"
+            aria-label={t('armorSets.closePreview')}
+            onClick={() => setExpanded(false)}
+          >
+            ×
+          </button>
+          <img src={image} alt={imageAlt} />
+        </div>
+      )}
+    </aside>
+  );
+};
+
 const CostCell = ({
   price,
   currencies,
@@ -195,7 +307,8 @@ const CostCell = ({
         key={item.id}
         to={`/item/${item.id}`}
         className="armor-set-currency"
-        title={item.name}
+        title={`${count.toLocaleString()} ${item.name}`}
+        aria-label={`${count.toLocaleString()} ${item.name}`}
       >
         {count}
         <img src={item.iconUrl} alt={item.name} loading="lazy" />
@@ -206,11 +319,17 @@ const CostCell = ({
 );
 
 const ArmorSetTable = ({
+  career,
   set,
   layout,
+  pending,
+  onPreview,
 }: {
+  career: Career;
   set: ArmorSetSummary;
   layout: ArmorSetTableLayout;
+  pending: boolean;
+  onPreview: () => void;
 }): ReactElement => {
   const { t } = useTranslation(['pages', 'enums']);
   const { statColumns, showRenown, showArmor, showOther, showCost } = layout;
@@ -218,222 +337,251 @@ const ArmorSetTable = ({
 
   return (
     <article className="armor-set" id={`set-${set.id}`}>
-      <header className="armor-set-header">
-        <h3>{set.name}</h3>
-        <span className="armor-set-meta">
-          {t('pages:armorSets.setLevel', { level: set.level })}
-          {' · '}
-          {t('pages:armorSets.levelRequirement', {
-            level: set.levelRequirement,
-          })}
-          {set.renownRankRequirement > 0 &&
-            ` · ${t('pages:armorSets.renownRequirement', {
-              rank: set.renownRankRequirement,
-            })}`}
-          {' · '}
-          {t('pages:armorSets.pieceCount', { count: set.memberCount })}
-        </span>
-      </header>
-      <div className="table-container">
-        <table
-          className="table is-narrow is-fullwidth armor-set-table"
-          style={{ minWidth: `${tableMinWidthRem(layout)}rem` }}
-        >
-          <colgroup>
-            <col />
-            <col style={{ width: `${COLUMN_REM.number}rem` }} />
-            {showRenown && <col style={{ width: `${COLUMN_REM.number}rem` }} />}
-            {showArmor && <col style={{ width: `${COLUMN_REM.armor}rem` }} />}
-            {statColumns.map((stat) => (
-              <col key={stat} style={{ width: `${COLUMN_REM.number}rem` }} />
-            ))}
-            {showOther && <col style={{ width: `${COLUMN_REM.other}rem` }} />}
-            {showCost && <col style={{ width: `${COLUMN_REM.cost}rem` }} />}
-          </colgroup>
-          <thead>
-            <tr>
-              <th>{t('pages:armorSets.piece')}</th>
-              <th className="has-text-right">{t('pages:armorSets.level')}</th>
-              {showRenown && (
-                <th className="has-text-right">
-                  {t('pages:armorSets.renown')}
-                </th>
-              )}
-              {showArmor && (
-                <th className="has-text-right">{t('pages:armorSets.armor')}</th>
-              )}
-              {statColumns.map((stat) => (
-                <th key={stat} className="has-text-right">
-                  <abbr title={t(`enums:stat.${stat}`)}>
-                    {t(`pages:armorSets.statAbbreviation.${stat}`)}
-                  </abbr>
-                </th>
-              ))}
-              {showOther && <th>{t('pages:armorSets.other')}</th>}
-              {showCost && <th>{t('pages:armorSets.cost')}</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {set.pieces.map((piece) => {
-              const cost = piece.soldByVendors?.nodes?.[0];
-              return (
-                <tr key={piece.id}>
-                  <td>
-                    <ItemPopupTrigger
-                      itemId={piece.id}
-                      placement="right-start"
-                      lazy
-                    >
-                      <Link
-                        to={`/item/${piece.id}`}
-                        className="armor-set-piece"
-                      >
-                        <img src={piece.iconUrl} alt="" loading="lazy" />
-                        <span className={itemNameClass(piece)}>
-                          {piece.name}
-                        </span>
-                      </Link>
-                    </ItemPopupTrigger>
-                  </td>
-                  <td className="has-text-right">{piece.levelRequirement}</td>
+      <div className="armor-set-preview-layout">
+        <ArmorSetPreview
+          career={career}
+          set={set}
+          image={ARMOR_SET_PREVIEW_IMAGES[career]?.[set.id]}
+          pending={pending}
+          onPreview={onPreview}
+        />
+        <div className="armor-set-details">
+          <header className="armor-set-header">
+            <h3>{armourSetDisplayLabel([set.name])}</h3>
+            <span className="armor-set-meta">
+              {t('pages:armorSets.setLevel', { level: set.level })}
+              {' · '}
+              {t('pages:armorSets.levelRequirement', {
+                level: set.levelRequirement,
+              })}
+              {set.renownRankRequirement > 0 &&
+                ` · ${t('pages:armorSets.renownRequirement', {
+                  rank: set.renownRankRequirement,
+                })}`}
+              {' · '}
+              {t('pages:armorSets.pieceCount', { count: set.memberCount })}
+            </span>
+          </header>
+          <div className="table-container">
+            <table
+              className="table is-narrow is-fullwidth armor-set-table"
+              style={{ minWidth: `${tableMinWidthRem(layout)}rem` }}
+            >
+              <colgroup>
+                <col />
+                <col style={{ width: `${COLUMN_REM.number}rem` }} />
+                {showRenown && (
+                  <col style={{ width: `${COLUMN_REM.number}rem` }} />
+                )}
+                {showArmor && (
+                  <col style={{ width: `${COLUMN_REM.armor}rem` }} />
+                )}
+                {statColumns.map((stat) => (
+                  <col
+                    key={stat}
+                    style={{ width: `${COLUMN_REM.number}rem` }}
+                  />
+                ))}
+                {showOther && (
+                  <col style={{ width: `${COLUMN_REM.other}rem` }} />
+                )}
+                {showCost && <col style={{ width: `${COLUMN_REM.cost}rem` }} />}
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>{t('pages:armorSets.piece')}</th>
+                  <th className="has-text-right">
+                    {t('pages:armorSets.level')}
+                  </th>
                   {showRenown && (
-                    <td className="has-text-right">
-                      {piece.renownRankRequirement || '–'}
-                    </td>
+                    <th className="has-text-right">
+                      {t('pages:armorSets.renown')}
+                    </th>
                   )}
                   {showArmor && (
-                    <td className="has-text-right">{piece.armor || '–'}</td>
+                    <th className="has-text-right">
+                      {t('pages:armorSets.armor')}
+                    </th>
                   )}
-                  {statColumns.map((stat) => {
-                    const value = piece.stats
-                      .filter(
-                        (line) => line.stat === stat && !isPercentStat(line),
-                      )
-                      .reduce((total, line) => total + line.value, 0);
-                    return (
-                      <td key={stat} className="has-text-right">
-                        {value || '–'}
+                  {statColumns.map((stat) => (
+                    <th key={stat} className="has-text-right">
+                      <abbr title={t(`enums:stat.${stat}`)}>
+                        {t(`pages:armorSets.statAbbreviation.${stat}`)}
+                      </abbr>
+                    </th>
+                  ))}
+                  {showOther && <th>{t('pages:armorSets.other')}</th>}
+                  {showCost && <th>{t('pages:armorSets.cost')}</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {set.pieces.map((piece) => {
+                  const cost = playerAccessibleItemOffers(
+                    piece.soldByVendors?.nodes,
+                  )[0];
+                  return (
+                    <tr key={piece.id}>
+                      <td>
+                        <ItemPopupTrigger
+                          itemId={piece.id}
+                          placement="right-start"
+                          lazy
+                        >
+                          <Link
+                            to={`/item/${piece.id}`}
+                            className="armor-set-piece"
+                          >
+                            <img src={piece.iconUrl} alt="" loading="lazy" />
+                            <span className={itemNameClass(piece)}>
+                              {piece.name}
+                            </span>
+                          </Link>
+                        </ItemPopupTrigger>
                       </td>
-                    );
-                  })}
+                      <td className="has-text-right">
+                        {piece.levelRequirement}
+                      </td>
+                      {showRenown && (
+                        <td className="has-text-right">
+                          {piece.renownRankRequirement || '–'}
+                        </td>
+                      )}
+                      {showArmor && (
+                        <td className="has-text-right">{piece.armor || '–'}</td>
+                      )}
+                      {statColumns.map((stat) => {
+                        const value = piece.stats
+                          .filter(
+                            (line) =>
+                              line.stat === stat && !isPercentStat(line),
+                          )
+                          .reduce((total, line) => total + line.value, 0);
+                        return (
+                          <td key={stat} className="has-text-right">
+                            {value || '–'}
+                          </td>
+                        );
+                      })}
+                      {showOther && (
+                        <td className="armor-set-other">
+                          {piece.stats
+                            .filter(
+                              (line) =>
+                                !statColumns.includes(line.stat) ||
+                                isPercentStat(line),
+                            )
+                            .map((line) => (
+                              <span key={`${line.stat}-${line.percentage}`}>
+                                <StatText line={line} />
+                              </span>
+                            ))}
+                        </td>
+                      )}
+                      {showCost && (
+                        <td>
+                          {cost ? (
+                            <CostCell
+                              price={cost.price}
+                              currencies={cost.requiredItems}
+                            />
+                          ) : (
+                            <span
+                              className="armor-set-muted"
+                              title={t('pages:armorSets.unknownCost')}
+                            >
+                              –
+                            </span>
+                          )}
+                        </td>
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th>{t('pages:armorSets.total')}</th>
+                  <th className="has-text-right">{set.levelRequirement}</th>
+                  {showRenown && (
+                    <th className="has-text-right">
+                      {set.renownRankRequirement || '–'}
+                    </th>
+                  )}
+                  {showArmor && (
+                    <th className="has-text-right">{set.totals.armor}</th>
+                  )}
+                  {statColumns.map((stat) => (
+                    <th key={stat} className="has-text-right">
+                      {set.totals.stats.get(stat) ?? '–'}
+                    </th>
+                  ))}
                   {showOther && (
-                    <td className="armor-set-other">
-                      {piece.stats
-                        .filter(
-                          (line) =>
-                            !statColumns.includes(line.stat) ||
-                            isPercentStat(line),
-                        )
-                        .map((line) => (
-                          <span key={`${line.stat}-${line.percentage}`}>
-                            <StatText line={line} />
-                          </span>
-                        ))}
-                    </td>
+                    <th className="armor-set-other">
+                      {set.totals.otherStats.map((line) => (
+                        <span key={`${line.stat}-${line.percentage}`}>
+                          <StatText line={line} />
+                        </span>
+                      ))}
+                    </th>
                   )}
                   {showCost && (
-                    <td>
-                      {cost ? (
-                        <CostCell
-                          price={cost.price}
-                          currencies={cost.requiredItems}
-                        />
-                      ) : (
+                    <th>
+                      {set.totals.price === 0 &&
+                      set.totals.currencies.length === 0 ? (
                         <span
                           className="armor-set-muted"
                           title={t('pages:armorSets.unknownCost')}
                         >
                           –
                         </span>
+                      ) : (
+                        <>
+                          <CostCell
+                            price={set.totals.price}
+                            currencies={set.totals.currencies.map(
+                              ({ count, ...item }) => ({ count, item }),
+                            )}
+                          />
+                          {set.totals.costIncomplete && (
+                            <span
+                              className="armor-set-muted"
+                              title={t('pages:armorSets.unknownCost')}
+                            >
+                              {' '}
+                              {t('pages:armorSets.costPartial')}
+                            </span>
+                          )}
+                        </>
                       )}
-                    </td>
+                    </th>
                   )}
                 </tr>
-              );
-            })}
-          </tbody>
-          <tfoot>
-            <tr>
-              <th>{t('pages:armorSets.total')}</th>
-              <th className="has-text-right">{set.levelRequirement}</th>
-              {showRenown && (
-                <th className="has-text-right">
-                  {set.renownRankRequirement || '–'}
-                </th>
-              )}
-              {showArmor && (
-                <th className="has-text-right">{set.totals.armor}</th>
-              )}
-              {statColumns.map((stat) => (
-                <th key={stat} className="has-text-right">
-                  {set.totals.stats.get(stat) ?? '–'}
-                </th>
+              </tfoot>
+            </table>
+          </div>
+          {set.bonuses.length > 0 && (
+            <ol className="armor-set-bonuses">
+              {set.bonuses.map((bonus, index) => (
+                <li key={`${bonus.itemsRequired}-${index}`}>
+                  <span className="armor-set-bonus-threshold">
+                    {t('pages:armorSets.bonusThreshold', {
+                      count: bonus.itemsRequired,
+                    })}
+                  </span>
+                  <span>
+                    <BonusText bonus={bonus} />
+                  </span>
+                </li>
               ))}
-              {showOther && (
-                <th className="armor-set-other">
-                  {set.totals.otherStats.map((line) => (
-                    <span key={`${line.stat}-${line.percentage}`}>
-                      <StatText line={line} />
-                    </span>
-                  ))}
-                </th>
-              )}
-              {showCost && (
-                <th>
-                  {set.totals.price === 0 &&
-                  set.totals.currencies.length === 0 ? (
-                    <span
-                      className="armor-set-muted"
-                      title={t('pages:armorSets.unknownCost')}
-                    >
-                      –
-                    </span>
-                  ) : (
-                    <>
-                      <CostCell
-                        price={set.totals.price}
-                        currencies={set.totals.currencies.map(
-                          ({ count, ...item }) => ({ count, item }),
-                        )}
-                      />
-                      {set.totals.costIncomplete && (
-                        <span
-                          className="armor-set-muted"
-                          title={t('pages:armorSets.unknownCost')}
-                        >
-                          {' '}
-                          {t('pages:armorSets.costPartial')}
-                        </span>
-                      )}
-                    </>
-                  )}
-                </th>
-              )}
-            </tr>
-          </tfoot>
-        </table>
+            </ol>
+          )}
+          {missing > 0 && (
+            <p className="armor-set-muted">
+              {t('pages:armorSets.missingPieces', { count: missing })}
+            </p>
+          )}
+        </div>
       </div>
-      {set.bonuses.length > 0 && (
-        <ol className="armor-set-bonuses">
-          {set.bonuses.map((bonus, index) => (
-            <li key={`${bonus.itemsRequired}-${index}`}>
-              <span className="armor-set-bonus-threshold">
-                {t('pages:armorSets.bonusThreshold', {
-                  count: bonus.itemsRequired,
-                })}
-              </span>
-              <span>
-                <BonusText bonus={bonus} />
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
-      {missing > 0 && (
-        <p className="armor-set-muted">
-          {t('pages:armorSets.missingPieces', { count: missing })}
-        </p>
-      )}
     </article>
   );
 };
@@ -445,7 +593,15 @@ export const ArmorSetOverview = ({
   career?: Career;
 }): ReactElement => {
   const { t } = useTranslation(['pages']);
+  const navigate = useNavigate();
   const { loading, error, items } = useArmorSetPieces(career);
+  const [findPreviewCharacter, previewCharacterSearch] =
+    useLazyQuery<FindArmorSetPreviewCharacterQuery>(
+      FIND_ARMOR_SET_PREVIEW_CHARACTER,
+      { fetchPolicy: 'network-only' },
+    );
+  const [previewingSetId, setPreviewingSetId] = useState<string | null>(null);
+  const [previewError, setPreviewError] = useState(false);
   const { hash } = useLocation();
   // Tier links can be shared, but the sections only exist once data has loaded.
   useEffect(() => {
@@ -456,6 +612,28 @@ export const ArmorSetOverview = ({
     career && !loading ? summarizeArmorSets(SET_CATALOGUE, items, career) : [];
   // One shared column layout keeps every set's table aligned on the page.
   const layout = armorSetTableLayout(tiers.flatMap(({ sets }) => sets));
+  const previewSet = async (set: ArmorSetSummary) => {
+    if (!career) return;
+    setPreviewingSetId(set.id);
+    setPreviewError(false);
+    try {
+      const result = await findPreviewCharacter({
+        variables: { career },
+      });
+      const character = result.data?.characters?.nodes?.[0];
+      if (!character) {
+        setPreviewError(true);
+        return;
+      }
+      void navigate(
+        armorSetGearPreviewUrl(character.id, career, character.gender, set),
+      );
+    } catch {
+      setPreviewError(true);
+    } finally {
+      setPreviewingSetId(null);
+    }
+  };
 
   if (!career) {
     return (
@@ -482,6 +660,11 @@ export const ArmorSetOverview = ({
           ))}
         </nav>
       )}
+      {previewError && (
+        <p className="help is-danger" role="alert">
+          {t('pages:armorSets.previewSetError')}
+        </p>
+      )}
       {tiers.map(({ tier, sets }) => (
         <section key={tier} id={`tier-${tier}`} className="armor-sets-tier">
           <h2>
@@ -489,7 +672,16 @@ export const ArmorSetOverview = ({
             <span>{t('pages:armorSets.setCount', { count: sets.length })}</span>
           </h2>
           {sets.map((set) => (
-            <ArmorSetTable key={set.id} set={set} layout={layout} />
+            <ArmorSetTable
+              career={career}
+              key={set.id}
+              set={set}
+              layout={layout}
+              pending={
+                previewingSetId === set.id || previewCharacterSearch.loading
+              }
+              onPreview={() => void previewSet(set)}
+            />
           ))}
         </section>
       ))}

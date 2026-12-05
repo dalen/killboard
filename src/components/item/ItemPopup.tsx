@@ -6,12 +6,13 @@ import { ErrorMessage } from '@/components/global/ErrorMessage';
 import type { ReactElement } from 'react';
 import { ITEM_FRAGMENT } from '@/components/item/ItemListEntryFragment';
 import type { GetItemPopupInfoQuery } from '@/__generated__/graphql';
+import { playerAccessibleItemOffers } from '@/utils/publicItemCosts';
 
 const ITEM_POPUP_INFO = gql`
   query GetItemPopupInfo($id: ID!) {
     item(id: $id) {
       ...ItemListEntry
-      soldByVendors(first: 20) {
+      soldByVendors(first: 50) {
         nodes {
           price
           requiredItems {
@@ -61,7 +62,7 @@ export const ItemPopup = ({
       talismans={[]}
       itemsEquipped={[]}
       popupClassName="item-popup-tooltip"
-      vendorCosts={data.item.soldByVendors?.nodes ?? []}
+      vendorCosts={playerAccessibleItemOffers(data.item.soldByVendors?.nodes)}
     />
   );
 };

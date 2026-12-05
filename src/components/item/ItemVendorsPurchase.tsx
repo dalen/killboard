@@ -13,6 +13,7 @@ import {
 } from '@/components/item/ItemVendorsFilters';
 import { QueryPagination } from '@/components/global/QueryPagination';
 import { ItemPopupTrigger } from '@/components/item/ItemPopupTrigger';
+import { playerAccessibleItemOffers } from '@/utils/publicItemCosts';
 
 const ITEM_INFO = gql`
   query GetItemUsedToPurchase(
@@ -100,6 +101,7 @@ export const ItemVendorsPurchase = ({
   }
 
   const { pageInfo } = vendorItems;
+  const publicOffers = playerAccessibleItemOffers(vendorItems.nodes);
 
   return (
     <>
@@ -132,96 +134,102 @@ export const ItemVendorsPurchase = ({
             </tr>
           </thead>
           <tbody>
-            {vendorItems.nodes.map((vendorItem) => {
-              const numRows = vendorItem.creatures.filter(
-                (c) => c.spawns.length > 0,
-              ).length;
+            {publicOffers.length === 0 ? (
+              <tr>
+                <td colSpan={5}>{t('pages:itemPage.noPublicVendorOffers')}</td>
+              </tr>
+            ) : (
+              publicOffers.map((vendorItem) => {
+                const numRows = vendorItem.creatures.filter(
+                  (c) => c.spawns.length > 0,
+                ).length;
 
-              return vendorItem.creatures
-                .filter((creature) => creature.spawns.length > 0)
-                .map((creature, index) => (
-                  <tr key={`${vendorItem.item.id}-${creature.id}`}>
-                    {index === 0 && (
-                      <>
-                        <td rowSpan={numRows}>
-                          <ItemPopupTrigger
-                            itemId={vendorItem.item.id}
-                            placement="top"
-                          >
-                            <span className="icon-text">
-                              <figure className="image is-24x24 mx-1">
-                                <img src={vendorItem.item.iconUrl} alt="" />
-                              </figure>
-                              <Link
-                                to={`/item/${vendorItem.item.id}`}
-                                className="mr-1"
-                              >
-                                {vendorItem.item.name}
-                              </Link>
-                              x{vendorItem.count}
-                            </span>
-                          </ItemPopupTrigger>
-                        </td>
-                        <td rowSpan={numRows}>
-                          <GoldPrice price={vendorItem.price} />
-                          {vendorItem.requiredItems.map((requiredItem) => (
-                            <span
-                              key={requiredItem.item.id}
-                              className="icon-text"
+                return vendorItem.creatures
+                  .filter((creature) => creature.spawns.length > 0)
+                  .map((creature, index) => (
+                    <tr key={`${vendorItem.item.id}-${creature.id}`}>
+                      {index === 0 && (
+                        <>
+                          <td rowSpan={numRows}>
+                            <ItemPopupTrigger
+                              itemId={vendorItem.item.id}
+                              placement="top"
                             >
-                              <figure className="image is-24x24 mx-1">
-                                <img
-                                  src={requiredItem.item.iconUrl}
-                                  alt="Item Icon"
-                                />
-                              </figure>
-                              <Link
-                                to={`/item/${requiredItem.item.id}`}
-                                className="mr-1"
+                              <span className="icon-text">
+                                <figure className="image is-24x24 mx-1">
+                                  <img src={vendorItem.item.iconUrl} alt="" />
+                                </figure>
+                                <Link
+                                  to={`/item/${vendorItem.item.id}`}
+                                  className="mr-1"
+                                >
+                                  {vendorItem.item.name}
+                                </Link>
+                                x{vendorItem.count}
+                              </span>
+                            </ItemPopupTrigger>
+                          </td>
+                          <td rowSpan={numRows}>
+                            <GoldPrice price={vendorItem.price} />
+                            {vendorItem.requiredItems.map((requiredItem) => (
+                              <span
+                                key={requiredItem.item.id}
+                                className="icon-text"
                               >
-                                {requiredItem.item.name}
-                              </Link>
-                              x{requiredItem.count}
-                            </span>
-                          ))}
-                        </td>
-                      </>
-                    )}
-                    <td>
-                      <Link to={`/creature/${creature.id}`}>
-                        {creature.name}{' '}
-                      </Link>
-                    </td>
-                    <td>
-                      {creature.realm === Realm.Order && (
-                        <figure className="image is-24x24 m-0">
-                          <img
-                            src="/images/icons/scenario/order.png"
-                            width={24}
-                            height={24}
-                            alt={t('components:itemVendors.order')}
-                          />
-                        </figure>
+                                <figure className="image is-24x24 mx-1">
+                                  <img
+                                    src={requiredItem.item.iconUrl}
+                                    alt="Item Icon"
+                                  />
+                                </figure>
+                                <Link
+                                  to={`/item/${requiredItem.item.id}`}
+                                  className="mr-1"
+                                >
+                                  {requiredItem.item.name}
+                                </Link>
+                                x{requiredItem.count}
+                              </span>
+                            ))}
+                          </td>
+                        </>
                       )}
-                      {creature.realm === Realm.Destruction && (
-                        <figure className="image is-24x24 m-0">
-                          <img
-                            src="/images/icons/scenario/destruction.png"
-                            width={24}
-                            height={24}
-                            alt={t('components:itemVendors.destruction')}
-                          />
-                        </figure>
-                      )}
-                    </td>
-                    <td>
-                      {creature.spawns
-                        .map((creatureSpawn) => creatureSpawn.zone.name)
-                        .join(', ')}
-                    </td>
-                  </tr>
-                ));
-            })}
+                      <td>
+                        <Link to={`/creature/${creature.id}`}>
+                          {creature.name}{' '}
+                        </Link>
+                      </td>
+                      <td>
+                        {creature.realm === Realm.Order && (
+                          <figure className="image is-24x24 m-0">
+                            <img
+                              src="/images/icons/scenario/order.png"
+                              width={24}
+                              height={24}
+                              alt={t('components:itemVendors.order')}
+                            />
+                          </figure>
+                        )}
+                        {creature.realm === Realm.Destruction && (
+                          <figure className="image is-24x24 m-0">
+                            <img
+                              src="/images/icons/scenario/destruction.png"
+                              width={24}
+                              height={24}
+                              alt={t('components:itemVendors.destruction')}
+                            />
+                          </figure>
+                        )}
+                      </td>
+                      <td>
+                        {creature.spawns
+                          .map((creatureSpawn) => creatureSpawn.zone.name)
+                          .join(', ')}
+                      </td>
+                    </tr>
+                  ));
+              })
+            )}
           </tbody>
         </table>
       </WarhammerScrollPane>

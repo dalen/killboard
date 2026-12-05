@@ -1,6 +1,12 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
-import { type FormEvent, type ReactElement, useEffect, useState } from 'react';
+import {
+  type FormEvent,
+  type ReactElement,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
@@ -8,10 +14,10 @@ import {
   Career,
   EquipSlot,
   type GetItemListSourcesQuery,
-  type ItemFilterInput,
   ItemRarity,
   type ItemSortInput,
   ItemType,
+  type NativeItemSetNameSearchQuery,
   type SearchItemsQuery,
   SortEnumType,
   Stat,
@@ -31,12 +37,18 @@ import { itemNameClass } from '@/itemUtils';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import { ArmorSetOverview } from '@/components/item/ArmorSetOverview';
 import { EquipmentSets } from '@/components/item/EquipmentSets';
+import { ItemFinderCharacterFilter } from '@/components/item/ItemFinderCharacterFilter';
+import {
+  itemFinderFilters,
+  itemFinderStats,
+} from '@/components/item/itemFinderFilters';
 import './Equipment.scss';
 
 const SEARCH_ITEMS = gql`
   query SearchItems(
     $query: ItemFilterInput
     $usableByCareer: Career
+    $usableByCharacter: ID
     $hasStats: [Stat!]
     $order: [ItemSortInput!]
     $first: Int
@@ -47,6 +59,7 @@ const SEARCH_ITEMS = gql`
     items(
       where: $query
       usableByCareer: $usableByCareer
+      usableByCharacter: $usableByCharacter
       hasStats: $hasStats
       order: $order
       first: $first
@@ -88,6 +101,23 @@ const ITEM_LIST_SOURCES = gql`
             name
           }
         }
+        dropsFromCreatures(first: 1) {
+          totalCount
+        }
+        dropsFromGameObjects(first: 1) {
+          totalCount
+        }
+        usedToPurchase(first: 1) {
+          totalCount
+          nodes {
+            requiredItems {
+              count
+              item {
+                id
+              }
+            }
+          }
+        }
       }
     }
   }
@@ -120,76 +150,47 @@ const EQUIPMENT_VENDOR_SOURCES = gql`
   }
 `;
 
-type EquipmentVendorCost = {
-  price: number;
-  requiredItems: Array<{ count: number; item: { id: string; name: string } }>;
-  creatures: Array<{ id: string; name: string }>;
-};
-
 type EquipmentVendorSourcesQuery = {
   items?: {
     nodes?: Array<{
       id: string;
       soldByVendors?: {
         totalCount: number;
-        nodes: EquipmentVendorCost[];
-      };
+        nodes?: Array<{
+          price: number;
+          requiredItems: Array<{
+            count: number;
+            item: { id: string; name: string };
+          }>;
+          creatures: Array<{ id: string; name: string }>;
+        }> | null;
+      } | null;
     }> | null;
   } | null;
 };
 
-const numericRange = (
-  search: URLSearchParams,
-  minKey: string,
-  maxKey: string,
-) => {
-  const min = Number(search.get(minKey));
-  const max = Number(search.get(maxKey));
-  return {
-    ...(search.get(minKey) && Number.isFinite(min) ? { gte: min } : {}),
-    ...(search.get(maxKey) && Number.isFinite(max) ? { lte: max } : {}),
-  };
-};
-
-const getItemsFilters = (search: URLSearchParams): ItemFilterInput => {
-  const query = search.get('query')?.trim();
-  const type = search.get('type');
-  const slot = search.get('slot');
-  const rarity = search.get('rarity');
-  const unique = search.get('unique');
-
-  return {
-    ...(query ? { name: { contains: query } } : {}),
-    ...(type && type !== 'all' ? { type: { eq: type as ItemType } } : {}),
-    ...(slot && slot !== 'all' ? { slot: { eq: slot as EquipSlot } } : {}),
-    ...(rarity && rarity !== 'all'
-      ? { rarity: { eq: rarity as ItemRarity } }
-      : {}),
-    ...(unique === 'yes' ? { uniqueEquipped: { eq: true } } : {}),
-    ...(Object.keys(numericRange(search, 'levelMin', 'levelMax')).length
-      ? { levelRequirement: numericRange(search, 'levelMin', 'levelMax') }
-      : {}),
-    ...(Object.keys(numericRange(search, 'renownMin', 'renownMax')).length
-      ? {
-          renownRankRequirement: numericRange(search, 'renownMin', 'renownMax'),
+const ITEM_SET_NAME_SEARCH = gql`
+  query NativeItemSetNameSearch($query: String!, $first: Int!) {
+    search(query: $query, first: $first) {
+      nodes {
+        __typename
+        ... on ItemSet {
+          id
+          name
+          items {
+            id
+          }
         }
-      : {}),
-    ...(Object.keys(numericRange(search, 'itemLevelMin', 'itemLevelMax')).length
-      ? { itemLevel: numericRange(search, 'itemLevelMin', 'itemLevelMax') }
-      : {}),
-  };
-};
+      }
+    }
+  }
+`;
 
 const getCareer = (search: URLSearchParams): Career | undefined => {
   const career = search.get('career');
   return career && Object.values(Career).includes(career as Career)
     ? (career as Career)
     : undefined;
-};
-
-const getStat = (search: URLSearchParams): Stat[] | undefined => {
-  const stat = search.get('stat');
-  return stat && stat !== 'any' ? [stat as Stat] : undefined;
 };
 
 const SORT_FIELDS = [
@@ -207,11 +208,15 @@ const SORT_FIELDS = [
 
 const ITEM_FILTER_PARAMS = [
   'query',
+  'set',
   'type',
   'slot',
+  'slotPreset',
   'rarity',
   'career',
   'stat',
+  'characterId',
+  'characterName',
   'unique',
   'levelMin',
   'levelMax',
@@ -243,7 +248,7 @@ const hasItemFilter = (
     ) {
       return value !== 'all' && value !== '';
     }
-    if (key === 'stat') return value !== 'any' && value !== '';
+    if (key === 'stat') return itemFinderStats(search).length > 0;
     return value.trim().length > 0;
   });
 };
@@ -358,19 +363,52 @@ export const Items = ({
     setDraftSearch(new URLSearchParams(search));
   }, [search]);
   const { t } = useTranslation(['common', 'enums', 'pages']);
-  const { loading, error, data, refetch } = useQuery<SearchItemsQuery>(
-    SEARCH_ITEMS,
+  const setNameQuery = search.get('set')?.trim() ?? '';
+  const setNameSearch = useQuery<NativeItemSetNameSearchQuery>(
+    ITEM_SET_NAME_SEARCH,
     {
-      variables: {
-        query: getItemsFilters(search),
-        usableByCareer: getCareer(search),
-        hasStats: getStat(search),
-        order: getSort(search),
-        first: perPage,
-      },
-      skip: isSetView,
+      variables: { query: setNameQuery, first: 50 },
+      skip: !setNameQuery || isSetView,
     },
   );
+  const matchingSetItemIds = useMemo(() => {
+    if (!setNameQuery) return undefined;
+    return (
+      setNameSearch.data?.search?.nodes?.flatMap((node) =>
+        node.__typename === 'ItemSet' ? node.items.map(({ id }) => id) : [],
+      ) ?? []
+    );
+  }, [setNameQuery, setNameSearch.data]);
+  const characterId = search.get('characterId')?.trim() || undefined;
+  const draftCharacterId = draftSearch.get('characterId')?.trim() || undefined;
+  const draftCharacter = draftCharacterId
+    ? {
+        id: draftCharacterId,
+        name:
+          draftSearch.get('characterName')?.trim() ||
+          `Character #${draftCharacterId}`,
+      }
+    : null;
+  const [statSearch, setStatSearch] = useState('');
+  const stats = itemFinderStats(draftSearch);
+  const {
+    loading: itemLoading,
+    error,
+    data,
+    refetch,
+  } = useQuery<SearchItemsQuery>(SEARCH_ITEMS, {
+    variables: {
+      query: itemFinderFilters(search, matchingSetItemIds),
+      usableByCareer: getCareer(search),
+      usableByCharacter: characterId,
+      hasStats: itemFinderStats(search),
+      order: getSort(search),
+      first: perPage,
+    },
+    skip:
+      isSetView ||
+      Boolean(setNameQuery && (setNameSearch.loading || setNameSearch.error)),
+  });
   const sourceItemIds = (data?.items?.nodes ?? []).map(({ id }) => id);
   const { data: sourceData } = useQuery<GetItemListSourcesQuery>(
     ITEM_LIST_SOURCES,
@@ -394,6 +432,36 @@ export const Items = ({
   );
   const { width } = useWindowDimensions();
   const isMobile = width <= 768;
+  const loading = itemLoading || Boolean(setNameQuery && setNameSearch.loading);
+  const updateDraftParam = (key: string, value: string) =>
+    setFilter({ search: draftSearch, setSearch: setDraftSearch, key, value });
+  const updateCharacterDraft = (character: { id: string; name: string }) => {
+    const next = new URLSearchParams(draftSearch);
+    next.set('characterId', character.id);
+    next.set('characterName', character.name);
+    setDraftSearch(next);
+  };
+  const clearCharacterDraft = () => {
+    const next = new URLSearchParams(draftSearch);
+    next.delete('characterId');
+    next.delete('characterName');
+    setDraftSearch(next);
+  };
+  const applySlotPreset = (preset: 'armor' | 'weapons' | 'accessories') => {
+    const next = new URLSearchParams(draftSearch);
+    next.set('slotPreset', preset);
+    next.delete('slot');
+    setDraftSearch(next);
+  };
+  const toggleStat = (stat: Stat, checked: boolean) => {
+    const next = new URLSearchParams(draftSearch);
+    const values = new Set(itemFinderStats(next));
+    if (checked) values.add(stat);
+    else values.delete(stat);
+    if (values.size) next.set('stat', [...values].join(','));
+    else next.delete('stat');
+    setDraftSearch(next);
+  };
   const updateCareer = (career?: Career) => {
     const next = new URLSearchParams(search);
     if (career) {
@@ -430,8 +498,14 @@ export const Items = ({
   if (loading) {
     if (!isSetView) return <progress className="progress" />;
   }
-  if (error && !isSetView) {
-    return <ErrorMessage name={error.name} message={error.message} />;
+  if ((error || setNameSearch.error) && !isSetView) {
+    const searchError = error ?? setNameSearch.error;
+    if (!searchError) {
+      return <ErrorMessage customText={t('common:notFound')} />;
+    }
+    return (
+      <ErrorMessage name={searchError.name} message={searchError.message} />
+    );
   }
   if (
     (data?.items?.nodes == null || data.items.pageInfo == null) &&
@@ -672,9 +746,14 @@ export const Items = ({
         <>
           <header className="equipment-page-heading">
             <h1 className="title is-3">{t('pages:equipment.title')}</h1>
-            <Link className="button" to="/item-compare">
-              {t('pages:equipment.compareItems')}
-            </Link>
+            <div className="equipment-page-heading-actions">
+              <Link className="button is-small" to="/items">
+                {t('pages:items.title')}
+              </Link>
+              <Link className="button is-small" to="/item-compare">
+                {t('pages:equipment.compareItems')}
+              </Link>
+            </div>
           </header>
           {renderCareerPicker()}
           {renderEquipmentModeTabs()}
@@ -695,7 +774,9 @@ export const Items = ({
         }
         onSubmit={(event: FormEvent<HTMLFormElement>) => {
           event.preventDefault();
-          setSearch(new URLSearchParams(draftSearch));
+          const next = new URLSearchParams(draftSearch);
+          ITEM_PAGINATION_PARAMS.forEach((key) => next.delete(key));
+          setSearch(next);
         }}
       >
         <div
@@ -708,7 +789,7 @@ export const Items = ({
           {equipmentMode ? (
             <WarhammerTextInput
               id="item-search"
-              label={t('pages:items.search')}
+              label={t('pages:items.searchNameOrId')}
               type="search"
               placeholder={t('components:searchBox.placeholder')}
               value={draftSearch.get('query') ?? ''}
@@ -747,6 +828,58 @@ export const Items = ({
                 </span>
               </p>
             </div>
+          )}
+          {equipmentMode && (
+            <>
+              <div className="item-finder-set-filter">
+                <WarhammerTextInput
+                  id="item-finder-set-name"
+                  label={t('pages:items.setName')}
+                  type="search"
+                  placeholder={t('pages:items.setNamePlaceholder')}
+                  value={draftSearch.get('set') ?? ''}
+                  onChange={(value) => updateDraftParam('set', value)}
+                />
+              </div>
+              <ItemFinderCharacterFilter
+                selected={draftCharacter}
+                onSelect={updateCharacterDraft}
+                onClear={clearCharacterDraft}
+              />
+              <div
+                className="item-finder-slot-presets"
+                role="group"
+                aria-label={t('pages:items.slotPresets')}
+              >
+                <span>{t('pages:items.slotPresets')}:</span>
+                {(['armor', 'weapons', 'accessories'] as const).map(
+                  (preset) => (
+                    <button
+                      className={`button is-small${draftSearch.get('slotPreset') === preset ? ' is-active' : ''}`}
+                      key={preset}
+                      type="button"
+                      aria-pressed={draftSearch.get('slotPreset') === preset}
+                      onClick={() => applySlotPreset(preset)}
+                    >
+                      {t(`pages:items.slotPreset.${preset}`)}
+                    </button>
+                  ),
+                )}
+                {draftSearch.has('slotPreset') && (
+                  <button
+                    className="button is-small"
+                    type="button"
+                    onClick={() => {
+                      const next = new URLSearchParams(draftSearch);
+                      next.delete('slotPreset');
+                      setDraftSearch(next);
+                    }}
+                  >
+                    {t('pages:items.clearSlotPreset')}
+                  </button>
+                )}
+              </div>
+            </>
           )}
           <div className="columns is-multiline">
             <div className="column is-one-third-tablet">
@@ -794,13 +927,64 @@ export const Items = ({
               </div>
             )}
             <div className="column is-one-third-tablet">
-              {selectFilter({
-                id: 'stat',
-                label: t('pages:items.stat'),
-                key: 'stat',
-                options: enumOptions(Object.values(Stat), 'enums:stat'),
-                allLabel: t('pages:items.any'),
-              })}
+              {equipmentMode ? (
+                <details className="item-finder-stats-filter">
+                  <summary>
+                    {t('pages:items.stats')} ({stats.length})
+                  </summary>
+                  <label className="item-finder-stats-search">
+                    <span className="is-sr-only">
+                      {t('pages:items.filterStats')}
+                    </span>
+                    <input
+                      className="input is-small"
+                      type="search"
+                      value={statSearch}
+                      placeholder={t('pages:items.filterStats')}
+                      onChange={(event) =>
+                        setStatSearch(event.currentTarget.value)
+                      }
+                    />
+                  </label>
+                  <div className="item-finder-stats-list">
+                    {Object.values(Stat)
+                      .filter((stat) =>
+                        t(`enums:stat.${stat}`)
+                          .toLowerCase()
+                          .includes(statSearch.trim().toLowerCase()),
+                      )
+                      .map((stat) => (
+                        <label key={stat}>
+                          <input
+                            type="checkbox"
+                            checked={stats.includes(stat)}
+                            onChange={(event) =>
+                              toggleStat(stat, event.currentTarget.checked)
+                            }
+                          />
+                          {t(`enums:stat.${stat}`)}
+                        </label>
+                      ))}
+                  </div>
+                  {stats.length > 0 && (
+                    <button
+                      className="button is-small"
+                      type="button"
+                      onClick={() => updateDraftParam('stat', '')}
+                    >
+                      {t('pages:items.clearStats')}
+                    </button>
+                  )}
+                </details>
+              ) : (
+                selectFilter({
+                  id: 'stat',
+                  label: t('pages:items.stat'),
+                  key: 'stat',
+                  options: enumOptions(Object.values(Stat), 'enums:stat'),
+                  allLabel: t('pages:items.any'),
+                })
+              )}
             </div>
             <div className="column is-one-third-tablet">
               {selectFilter({

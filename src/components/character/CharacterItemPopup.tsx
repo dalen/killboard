@@ -13,6 +13,7 @@ import type { ItemListEntryFragment } from '@/__generated__/graphql';
 import { GoldPrice } from '@/components/GoldPrice';
 import { WarhammerScrollPane } from '@/components/global/WarhammerScrollPane';
 import type { ArmoryTooltipDyeDetail } from '@/components/character/characterArmoryTooltip';
+import { playerAccessibleItemOffers } from '@/utils/publicItemCosts';
 
 type ItemVendorCost = {
   price: number;
@@ -85,7 +86,7 @@ export const CharacterItemPopup = ({
 
   const uniqueVendorCosts = [
     ...new Map(
-      vendorCosts.map((vendorCost) => {
+      playerAccessibleItemOffers(vendorCosts).map((vendorCost) => {
         const requiredItems = [...vendorCost.requiredItems].sort((a, b) =>
           a.item.id.localeCompare(b.item.id),
         );
