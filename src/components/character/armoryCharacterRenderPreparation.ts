@@ -6,9 +6,12 @@ import {
   solidAppearanceDyes,
 } from './gearPreviewDyes';
 import {
+  findAppearanceFeature,
+  findCharacterArt,
   mapImportedAppearanceTraits,
   profileGenderIndex,
   profileRaceIndex,
+  resolveProfileModelBody,
 } from './gearPreviewProfileAppearance';
 import { armoryEquipmentForPreparation } from './armoryPreparation';
 import {
@@ -22,7 +25,6 @@ import type {
   PreparedCharacterRender,
 } from './wartool/characterPreparation';
 import { prepareHeraldry } from './wartool/heraldryProfile';
-import { figureBody } from './wartool/npcAssets';
 import type { AnimSet, FiguresIndex } from './wartool/npcAssets';
 import { wieldStance } from './wartool/npcAssets';
 import { defaultReadyMotion, resolveWeaponPose } from './gearPreviewWeaponPose';
@@ -144,17 +146,17 @@ export const prepareArmoryCharacterRender = (
   const sex = profileGenderIndex(character.gender);
   if (careerId == null || race == null || sex == null) return null;
 
-  const npcIndex = sources.npcIndex;
-  const characterModel = npcIndex[String(character.modelId)];
-  if (!characterModel) return null;
-  const body = figureBody(sources.figures, characterModel.skeleton);
-  if (!body) return null;
-
-  const art = sources.artCatalog.arts.find(
-    (candidate) =>
-      candidate.career === character.career &&
-      candidate.body.toLowerCase() === body.toLowerCase() &&
-      (candidate.gender === 0 || candidate.gender === sex),
+  const { body, model: characterModel } = resolveProfileModelBody(
+    sources.figures,
+    sources.npcIndex,
+    character.modelId,
+  );
+  if (!body || !characterModel) return null;
+  const art = findCharacterArt(
+    sources.artCatalog.arts,
+    character.career,
+    sex,
+    body,
   );
   if (!art) return null;
   const careerFeatures =
@@ -165,24 +167,13 @@ export const prepareArmoryCharacterRender = (
     character.appearanceTraits,
   );
   const groups = art.groups;
+  const faceFeature = findAppearanceFeature(careerFeatures, 'Face');
+  const hairFeature = findAppearanceFeature(careerFeatures, 'Hair');
+  const beardFeature = findAppearanceFeature(careerFeatures, 'Beard');
   const selectedHead = selectedPart(
-    groups.find(
-      (group) =>
-        group.index ===
-        careerFeatures.find((feature) => feature.label.toLowerCase() === 'face')
-          ?.index,
-    ),
-    mappedTraits.traitOptions[
-      careerFeatures.find((feature) => feature.label.toLowerCase() === 'face')
-        ?.index ?? -1
-    ],
+    groups.find((group) => group.index === faceFeature?.index),
+    mappedTraits.traitOptions[faceFeature?.index ?? -1],
     'head',
-  );
-  const hairFeature = careerFeatures.find(
-    (feature) => feature.label.toLowerCase() === 'hair',
-  );
-  const beardFeature = careerFeatures.find(
-    (feature) => feature.label.toLowerCase() === 'beard',
   );
   const selectedHair = selectedPart(
     groups.find((group) => group.index === hairFeature?.index),
@@ -197,9 +188,7 @@ export const prepareArmoryCharacterRender = (
   const paletteMapping = sources.paletteCatalog.arts[String(art.artId)];
   const palettes = paletteMapping?.palettes ?? art.colors;
   const findFeaturePalette = (label: string) => {
-    const feature = careerFeatures.find(
-      (candidate) => candidate.label.toLowerCase() === label.toLowerCase(),
-    );
+    const feature = findAppearanceFeature(careerFeatures, label);
     return {
       feature,
       palette:

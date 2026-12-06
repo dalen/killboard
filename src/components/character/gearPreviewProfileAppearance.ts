@@ -1,9 +1,50 @@
 import { Gender, Race } from '@/__generated__/graphql';
+import type { FiguresIndex } from './wartool/npcAssets';
+import { figureBody } from './wartool/npcAssets';
 
 export type ProfileAppearanceFeature = {
   index: number;
   label: string;
 };
+
+export const resolveProfileModelBody = <T extends { skeleton: string }>(
+  figures: FiguresIndex | undefined,
+  models: Readonly<Record<string, T>> | undefined,
+  modelId: number | undefined,
+) => {
+  const model = modelId == null ? undefined : models?.[String(modelId)];
+  const skeleton = model?.skeleton;
+  return {
+    model,
+    skeleton,
+    body: figures && skeleton ? figureBody(figures, skeleton) : undefined,
+  };
+};
+
+export const findCharacterArt = <
+  T extends { career: string; body: string; gender: number },
+>(
+  arts: readonly T[] | undefined,
+  career: string,
+  gender: number,
+  body?: string,
+  accepts?: (art: T) => boolean,
+) =>
+  arts?.find(
+    (art) =>
+      art.career === career &&
+      (art.gender === 0 || art.gender === gender) &&
+      (body == null || art.body.toLowerCase() === body.toLowerCase()) &&
+      (accepts == null || accepts(art)),
+  );
+
+export const findAppearanceFeature = <T extends ProfileAppearanceFeature>(
+  features: readonly T[],
+  label: string,
+) =>
+  features.find(
+    (feature) => feature.label.toLowerCase() === label.toLowerCase(),
+  );
 
 export type ImportedAppearanceTraits = {
   traitOptions: Record<number, number>;
