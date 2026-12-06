@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { EquipSlot } from '@/__generated__/graphql';
 import { armoryEquipmentForPreparation } from './armoryPreparation';
 import type { ArmoryPreparationEquipmentRecord } from './armoryPreparation';
+import {
+  effectiveEquipmentAppearance,
+  prepareEquipmentDyes,
+  prepareEquipmentSlot,
+} from './wartool/equipmentPreparation';
 
 const dye = (id: string, r: number, g: number, b: number, intensity = 255) => ({
   id,
@@ -11,6 +16,55 @@ const dye = (id: string, r: number, g: number, b: number, intensity = 255) => ({
 });
 
 describe('Armory equipment normalization for the shared renderer', () => {
+  it('matches preview and Armory slots for equivalent alternate appearances and dye channels', () => {
+    const equipped = {
+      id: '100',
+      modelId: 200,
+      dyeable: true,
+      baseSecondaryDye: dye('3', 30, 40, 50),
+    };
+    const imported = { id: '101', modelId: 201 };
+    const primary = dye('2', 10, 20, 30);
+    const visibility = {
+      showHelm: true,
+      showCloak: true,
+      showCloakHeraldry: false,
+    };
+    const [armory] = armoryEquipmentForPreparation(
+      [
+        {
+          equipSlot: EquipSlot.Body,
+          item: equipped,
+          alternateAppearance: imported,
+          primaryDye: primary,
+        },
+      ],
+      visibility,
+    );
+    const alternate = effectiveEquipmentAppearance(undefined, imported);
+    const preview = prepareEquipmentSlot(
+      EquipSlot.Body,
+      equipped,
+      alternate,
+      visibility,
+      {
+        visualItem: alternate ?? equipped,
+        dyes: prepareEquipmentDyes(
+          true,
+          [undefined, { diffuse: [10, 20, 30, 255], specular: [1, 2, 3, 0] }],
+          [
+            undefined,
+            undefined,
+            { diffuse: [30, 40, 50, 255], specular: [1, 2, 3, 0] },
+          ],
+        ),
+      },
+    );
+    expect(preview).toEqual(armory);
+    expect(effectiveEquipmentAppearance(null, imported)).toBeNull();
+    expect(effectiveEquipmentAppearance(undefined, imported, true)).toBeNull();
+  });
+
   it('preserves applied appearance, dye channels, trophy placement, and visibility', () => {
     const applied = dye('7', 10, 20, 30);
     const record = {

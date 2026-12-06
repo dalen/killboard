@@ -31,6 +31,11 @@ import type {
 import { weaponIsStowed } from '../gearPreviewWeaponPose';
 import type { MiscHeldMotionRow } from '../gearPreviewHeldMotion';
 
+import {
+  isEquipmentVisible,
+  prepareEquipmentDyes,
+} from './equipmentPreparation';
+
 const careerAssetIds: Record<string, string> = {
   IRON_BREAKER: '1',
   SLAYER: '2',
@@ -290,11 +295,6 @@ const neutralDyes: PartDyes = {
   diffuse: [0, 0, 0, 0, 0, 0, 0, 0],
   specular: [0, 0, 0, 0, 0, 0, 0, 0],
 };
-const copyDyes = (dyes: PartDyes): PartDyes => ({
-  diffuse: [...dyes.diffuse],
-  specular: [...dyes.specular],
-});
-
 export type CharacterEquipmentAppearanceInput = Readonly<{
   identity: CharacterPreparationIdentity;
   equipment: readonly (CharacterPreparationSlot &
@@ -361,25 +361,20 @@ export const prepareEquipmentAppearance = (
       )
         continue;
       dyeableSlots.add(item.slot);
-      const primary =
-        input.dyeCatalog.get(item.manualPrimaryDyeId ?? NaN) ??
-        input.dyeCatalog.get(item.primaryDyeId ?? NaN) ??
-        input.dyeCatalog.get(item.basePrimaryDyeId ?? NaN);
-      const secondary =
-        input.dyeCatalog.get(item.manualSecondaryDyeId ?? NaN) ??
-        input.dyeCatalog.get(item.secondaryDyeId ?? NaN) ??
-        input.dyeCatalog.get(item.baseSecondaryDyeId ?? NaN);
-      if (primary || secondary)
-        dyesBySlot[item.slot] = copyDyes({
-          diffuse: [
-            ...(primary?.diffuse ?? neutralDyes.diffuse.slice(0, 4)),
-            ...(secondary?.diffuse ?? neutralDyes.diffuse.slice(4)),
-          ],
-          specular: [
-            ...(primary?.specular ?? neutralDyes.specular.slice(0, 4)),
-            ...(secondary?.specular ?? neutralDyes.specular.slice(4)),
-          ],
-        });
+      const dyes = prepareEquipmentDyes(
+        true,
+        [
+          input.dyeCatalog.get(item.manualPrimaryDyeId ?? NaN),
+          input.dyeCatalog.get(item.primaryDyeId ?? NaN),
+          input.dyeCatalog.get(item.basePrimaryDyeId ?? NaN),
+        ],
+        [
+          input.dyeCatalog.get(item.manualSecondaryDyeId ?? NaN),
+          input.dyeCatalog.get(item.secondaryDyeId ?? NaN),
+          input.dyeCatalog.get(item.baseSecondaryDyeId ?? NaN),
+        ],
+      );
+      if (dyes) dyesBySlot[item.slot] = dyes;
     }
   }
   return Object.freeze({
@@ -474,10 +469,7 @@ export const prepareCharacterRender = (
     ),
   );
   const isVisible = (item: CharacterPreparationSlot) =>
-    item.visible &&
-    item.itemId !== '0' &&
-    (item.slot !== EquipSlot.Helm || input.visibility.showHelm) &&
-    (item.slot !== EquipSlot.Back || input.visibility.showCloak);
+    isEquipmentVisible(item.slot, item.itemId, input.visibility, item.visible);
   const worn = input.equipment
     .filter(
       (item) =>

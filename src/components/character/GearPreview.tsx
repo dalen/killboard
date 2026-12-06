@@ -106,6 +106,11 @@ import {
   readCharacterSourceText,
 } from './wartool/characterSourceRequests';
 
+import {
+  effectiveEquipmentAppearance,
+  prepareEquipmentSlot,
+} from './wartool/equipmentPreparation';
+
 const ASSETS = 'https://assets.warol.net/live';
 // Manual palette changes were visually verified on an unarmoured representative character.
 const manualPalettePreviewVerified = true;
@@ -2651,11 +2656,14 @@ export const GearPreview = ({ id }: { id: number }) => {
           : undefined;
         const equipped = overrides[slot] ?? profileItem?.item;
         if (!equipped || equipped.id === '0') return [];
-        const visual = Object.hasOwn(appearanceOverrides, slot)
-          ? (appearanceOverrides[slot] ?? equipped)
-          : importedAppearancesCleared
-            ? equipped
-            : (profileItem?.alternateAppearance ?? equipped);
+        const alternate = effectiveEquipmentAppearance(
+          Object.hasOwn(appearanceOverrides, slot)
+            ? (appearanceOverrides[slot] ?? null)
+            : undefined,
+          profileItem?.alternateAppearance,
+          importedAppearancesCleared,
+        );
+        const visual = alternate ?? equipped;
         const profileDyes =
           profileItem?.item.id === equipped.id ? profileItem : undefined;
         const manual = manualDyeSelections[slot];
@@ -5653,28 +5661,33 @@ export const GearPreview = ({ id }: { id: number }) => {
           },
           equipment: slots.map(({ equipSlot, item }) => {
             const profileItem = profileItemForSlot(equipSlot, item);
-            const appearanceItem = Object.hasOwn(appearanceOverrides, equipSlot)
-              ? appearanceOverrides[equipSlot]
-              : importedAppearancesCleared
-                ? undefined
-                : profileItem?.alternateAppearance;
-            const visualItem = appearanceOverrides[equipSlot] ?? item;
+            const alternate = effectiveEquipmentAppearance(
+              Object.hasOwn(appearanceOverrides, equipSlot)
+                ? (appearanceOverrides[equipSlot] ?? null)
+                : undefined,
+              profileItem?.alternateAppearance,
+              importedAppearancesCleared,
+            );
             const point = placedTrophies.get(equipSlot);
-            return {
-              slot: equipSlot,
-              itemId: item.id,
-              modelId: item.modelId,
-              alternateAppearanceId: appearanceItem?.id ?? null,
-              alternateAppearanceModelId: visualItem.modelId,
-              dyes: equipmentDyes[equipSlot],
-              visible:
-                item.id !== '0' &&
-                (visibleSlots.has(equipSlot) ||
-                  trophySlots.includes(equipSlot)) &&
-                !hidden.includes(equipSlot),
-              trophyLocation: point?.location ?? null,
-              trophyLocationIndex: point?.index ?? null,
-            };
+            return prepareEquipmentSlot(
+              equipSlot,
+              item,
+              alternate,
+              {
+                showHelm: !hidden.includes(EquipSlot.Helm),
+                showCloak: !hidden.includes(EquipSlot.Back),
+              },
+              {
+                visualItem: appearanceOverrides[equipSlot] ?? item,
+                dyes: equipmentDyes[equipSlot],
+                enabled:
+                  (visibleSlots.has(equipSlot) ||
+                    trophySlots.includes(equipSlot)) &&
+                  !hidden.includes(equipSlot),
+                trophyLocation: point?.location,
+                trophyLocationIndex: point?.index,
+              },
+            );
           }),
           heraldry,
           visibility: {
