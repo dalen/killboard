@@ -99,6 +99,11 @@ import {
 } from './wartool/npcAssets';
 import './GearPreview.scss';
 
+import {
+  readCharacterSourceJson,
+  readCharacterSourceText,
+} from './wartool/characterSourceRequests';
+
 const ASSETS = 'https://assets.warol.net/live';
 // Manual palette changes were visually verified on an unarmoured representative character.
 const manualPalettePreviewVerified = true;
@@ -1269,81 +1274,39 @@ const backdrops: Record<string, string> = {
     'url("/gear-preview/backdrops/witch-elf-masteries-2.png") center / cover no-repeat, #131a15',
 };
 
-const useAssetJson = <T,>(path: string) => {
+const usePublicJson = <T,>(url: string) => {
   const [value, setValue] = useState<T>();
   const [error, setError] = useState<string>();
   useEffect(() => {
-    let active = true;
-    if (!path)
-      return () => {
-        active = false;
-      };
-    fetch(`${ASSETS}/${path}`)
-      .then((response) => {
-        if (!response.ok)
-          throw new Error(`Asset request failed (${response.status})`);
-        return response.json() as Promise<T>;
-      })
+    if (!url) return;
+    const controller = new AbortController();
+    readCharacterSourceJson<T>(url, controller.signal)
       .then((json) => {
-        if (active) setValue(json);
+        if (!controller.signal.aborted) setValue(json);
       })
       .catch((reason: unknown) => {
-        if (active) setError(String(reason));
+        if (!controller.signal.aborted) setError(String(reason));
       });
-    return () => {
-      active = false;
-    };
-  }, [path]);
+    return () => controller.abort();
+  }, [url]);
   return { value, error };
 };
 
-const usePublicJson = <T,>(path: string) => {
-  const [value, setValue] = useState<T>();
-  const [error, setError] = useState<string>();
-  useEffect(() => {
-    let active = true;
-    if (!path)
-      return () => {
-        active = false;
-      };
-    fetch(path)
-      .then((response) => {
-        if (!response.ok)
-          throw new Error(`Request failed (${response.status})`);
-        return response.json() as Promise<T>;
-      })
-      .then((json) => {
-        if (active) setValue(json);
-      })
-      .catch((reason: unknown) => {
-        if (active) setError(String(reason));
-      });
-    return () => {
-      active = false;
-    };
-  }, [path]);
-  return { value, error };
-};
+const useAssetJson = <T,>(path: string) =>
+  usePublicJson<T>(path ? `${ASSETS}/${path}` : '');
 
 const useAssetText = (path: string) => {
   const [value, setValue] = useState<string>();
   useEffect(() => {
-    let active = true;
-    fetch(`${ASSETS}/${path}`)
-      .then((response) => {
-        if (!response.ok)
-          throw new Error(`Asset request failed (${response.status})`);
-        return response.text();
-      })
+    const controller = new AbortController();
+    readCharacterSourceText(`${ASSETS}/${path}`, controller.signal)
       .then((text) => {
-        if (active) setValue(text);
+        if (!controller.signal.aborted) setValue(text);
       })
       .catch(() => {
-        if (active) setValue(undefined);
+        if (!controller.signal.aborted) setValue(undefined);
       });
-    return () => {
-      active = false;
-    };
+    return () => controller.abort();
   }, [path]);
   return value;
 };
