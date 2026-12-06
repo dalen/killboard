@@ -334,6 +334,9 @@ const CloakGallery = () => {
   const client = useApolloClient();
   const [race, setRace] = useState<Race>(Race.Orc);
   const [gender, setGender] = useState<Gender>(Gender.Male);
+  const [chaosBodyGroup, setChaosBodyGroup] = useState<
+    'chosen-marauder' | 'zealot-magus'
+  >('zealot-magus');
   const [search, setSearch] = useState('');
   const [dyeableOnly, setDyeableOnly] = useState(false);
   const [origin, setOrigin] = useState('All');
@@ -395,12 +398,23 @@ const CloakGallery = () => {
   }, []);
 
   const selectedRace = raceChoices.find(([value]) => value === race);
-  const sampleCareer = selectedRace?.[2] ?? Career.BlackOrc;
-  const eligibleGenders = selectedRace?.[3] ?? [Gender.Male];
+  const sampleCareer =
+    race === Race.Chaos
+      ? chaosBodyGroup === 'chosen-marauder'
+        ? Career.Chosen
+        : Career.Magus
+      : (selectedRace?.[2] ?? Career.BlackOrc);
+  const eligibleGenders =
+    race === Race.Chaos && chaosBodyGroup === 'chosen-marauder'
+      ? [Gender.Male]
+      : (selectedRace?.[3] ?? [Gender.Male]);
   const genderIndex = gender === Gender.Female ? 2 : 1;
   const selectedRealm =
     getCareerRealm(sampleCareer) === 'order' ? Realm.Order : Realm.Destruction;
-  const selectedBody = bodyCodeByRaceGender[`${race}:${gender}`] ?? 'orm';
+  const selectedBody =
+    race === Race.Chaos && chaosBodyGroup === 'chosen-marauder'
+      ? 'cwm'
+      : (bodyCodeByRaceGender[`${race}:${gender}`] ?? 'orm');
   const curatedBodyEntries = cloakGalleryReferenceScope.bodies[selectedBody];
   const curatedItemIds = useMemo(
     () => curatedBodyEntries.map(({ itemId }) => itemId),
@@ -720,7 +734,10 @@ const CloakGallery = () => {
   }
 
   return (
-    <main className="container is-max-widescreen equipment-page cloak-gallery-page mt-2">
+    <main
+      className="container is-max-widescreen equipment-page cloak-gallery-page mt-2"
+      data-body-code={selectedBody}
+    >
       <nav className="breadcrumb" aria-label="breadcrumbs">
         <ul>
           <li>
@@ -757,7 +774,14 @@ const CloakGallery = () => {
                 title={label}
                 onClick={() => {
                   setRace(value);
-                  if (!genders.includes(gender)) setGender(genders[0]);
+                  if (
+                    value === Race.Chaos &&
+                    chaosBodyGroup === 'chosen-marauder'
+                  ) {
+                    setGender(Gender.Male);
+                  } else if (!genders.includes(gender)) {
+                    setGender(genders[0]);
+                  }
                 }}
               >
                 <img src={careerIcon(career)} alt="" />
@@ -765,6 +789,33 @@ const CloakGallery = () => {
               </button>
             ))}
           </div>
+          {race === Race.Chaos && (
+            <div
+              className="cloak-gallery-page__chaos-bodies"
+              role="group"
+              aria-label="Chaos body selection"
+            >
+              {(
+                [
+                  ['chosen-marauder', 'Chosen / Marauder'],
+                  ['zealot-magus', 'Zealot / Magus'],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={chaosBodyGroup === value ? 'is-selected' : ''}
+                  aria-pressed={chaosBodyGroup === value}
+                  onClick={() => {
+                    setChaosBodyGroup(value);
+                    if (value === 'chosen-marauder') setGender(Gender.Male);
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="cloak-gallery-page__gender field has-addons">
             {[Gender.Male, Gender.Female].map((value) => (
               <p className="control" key={value}>

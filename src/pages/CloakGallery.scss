@@ -60,6 +60,25 @@
   margin: 0;
 }
 
+.cloak-gallery-page__chaos-bodies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cloak-gallery-page__chaos-bodies button {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--border-color, #414141);
+  background: var(--background-color, #171717);
+  color: var(--text-color-muted, #9ba6bd);
+  cursor: pointer;
+}
+
+.cloak-gallery-page__chaos-bodies button.is-selected {
+  border-color: var(--war-gold, #e7c45a);
+  color: var(--text-color, #e0e0e0);
+}
+
 .cloak-gallery-page__featured {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem);
