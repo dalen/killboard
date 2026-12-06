@@ -1,3 +1,7 @@
+import {
+  readCharacterSourceJson as fetchJson,
+  readCharacterSourceText,
+} from './characterSourceRequests';
 import { useQuery } from '@tanstack/react-query';
 import { EquipSlot } from '@/__generated__/graphql';
 import type { PartDyes } from './dyes';
@@ -147,14 +151,6 @@ export const motionUrl = (motion: string) =>
  * How much bigger the creature model's held items are drawn: its monnifs.csv row's Weapon Scale
  * (1.2 for a dwarf, 1.4 for an orc), 1 when 0 (Entity__RefreshSlotVisualData 0x00453cce)
  */
-const fetchJson = async <T>(url: string): Promise<T> => {
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`${url}: HTTP ${response.status}`);
-  }
-  return (await response.json()) as T;
-};
-
 /** The NPC index, by creature model id; it only changes with the client, so it is fetched once */
 export const useNpcIndex = (initialData?: Record<string, NpcIndexEntry>) =>
   useQuery({
@@ -242,14 +238,10 @@ export const wieldStance = (
 export const useAnimMatrix = () =>
   useQuery({
     queryKey: ['client-assets', 'anim_matrix'],
-    queryFn: async () => {
-      const url = `${clientAssetsUrl}/data/gamedata/anim_matrix.csv`;
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error(`${url}: HTTP ${response.status}`);
-      }
-      return parseAnimMatrix(await response.text());
-    },
+    queryFn: () =>
+      readCharacterSourceText(
+        `${clientAssetsUrl}/data/gamedata/anim_matrix.csv`,
+      ).then(parseAnimMatrix),
     staleTime: Infinity,
   });
 
