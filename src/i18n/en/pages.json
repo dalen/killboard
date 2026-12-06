@@ -315,6 +315,18 @@
     "comparisonMethodNote": "Totals include item statistics and numeric set bonuses whose piece thresholds are met. Conditional ability effects are listed separately. Differences are second set minus first; recorded values alone do not determine which set is better.",
     "loadoutComparisonMethodNote": "Totals reflect the selected pieces and active numeric set bonuses. Conditional effects are listed separately. Differences are second loadout minus first; recorded values alone do not determine which build is better."
   },
+  "cloakGallery": {
+    "title": "Cloak Gallery",
+    "sortBy": "Sort by",
+    "sort": {
+      "nameAsc": "Name (A–Z)",
+      "nameDesc": "Name (Z–A)",
+      "source": "Acquisition source",
+      "rarityDesc": "Rarity (highest first)",
+      "rarityAsc": "Rarity (lowest first)",
+      "dyeableFirst": "Dyeable first"
+    }
+  },
   "playerFeud": {
     "playerFeudId": "#{{playerId1}} vs #{{playerId2}}"
   },

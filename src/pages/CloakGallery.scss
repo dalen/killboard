@@ -1,0 +1,248 @@
+.cloak-gallery-page {
+  margin-bottom: 3rem;
+}
+
+.cloak-gallery-page__eligibility {
+  margin-bottom: 0.75rem;
+  padding: 0.65rem 0.75rem;
+}
+
+.cloak-gallery-page__eligibility fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  border: 0;
+}
+
+.cloak-gallery-page__eligibility legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.45rem;
+  color: var(--text-color-muted, #9ba6bd);
+  font-size: 0.8rem;
+}
+
+.cloak-gallery-page__race-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.cloak-gallery-page__race-picker button {
+  display: grid;
+  width: 3.4rem;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0.2rem;
+  border: 1px solid transparent;
+  color: var(--text-color, #e0e0e0);
+  background: transparent;
+  cursor: pointer;
+}
+
+.cloak-gallery-page__race-picker button img {
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: contain;
+}
+
+.cloak-gallery-page__race-picker button span {
+  font-size: 0.65rem;
+}
+
+.cloak-gallery-page__race-picker button.is-selected {
+  border-color: var(--war-gold, #e7c45a);
+  box-shadow: 0 0 5px #e7c45a88;
+}
+
+.cloak-gallery-page__gender {
+  margin: 0;
+}
+
+.cloak-gallery-page__featured {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.8fr) minmax(22rem, 1.2fr);
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color, #363636);
+  background: var(--background-color, #171717);
+}
+
+.cloak-gallery-page__featured article {
+  display: contents;
+}
+
+.cloak-gallery-page__featured > article > div {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.cloak-gallery-page__featured .cloak-gallery-page__render {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-height: 24rem;
+}
+
+.cloak-gallery-page__featured .cloak-gallery-page__render img {
+  object-position: center 35%;
+}
+
+.cloak-gallery-page__filters {
+  margin-bottom: 0.75rem;
+  padding: 0.65rem 0.75rem;
+}
+
+.cloak-gallery-page__filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem 1rem;
+}
+
+.cloak-gallery-page__filter-row .warhammer-select {
+  min-width: min(22rem, 100%);
+}
+
+.cloak-gallery-page__filter-row > .label {
+  margin-bottom: 0;
+}
+
+.cloak-gallery-page__filter-row > .input {
+  width: min(24rem, 100%);
+}
+
+.cloak-gallery-page__filter-row > .checkbox {
+  padding: 0.5rem 0;
+}
+
+.cloak-gallery-page__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cloak-gallery-page__groups > section {
+  min-width: 0;
+}
+
+.cloak-gallery-page__groups > section > h2 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-color, #414141);
+  color: var(--text-color, #e0e0e0);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cloak-gallery-page__groups > section > h2 span {
+  color: var(--text-color-muted, #9ba6bd);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.cloak-gallery-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.85rem;
+}
+
+.cloak-gallery-page__grid article {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color, #363636);
+}
+
+.cloak-gallery-page__image-button {
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border-color, #414141);
+  background: #171717;
+  cursor: pointer;
+}
+
+.cloak-gallery-page__image-button .cloak-gallery-page__render {
+  border: 0;
+}
+
+.cloak-gallery-page__grid article h3 {
+  margin: 0.35rem 0 0.15rem;
+  font-size: 0.95rem;
+}
+
+.cloak-gallery-page__grid article p,
+.cloak-gallery-page__dyeable,
+.cloak-gallery-page__other-sources {
+  margin: 0.15rem 0;
+  color: var(--text-color-muted, #9ba6bd);
+  font-size: 0.78rem;
+}
+
+.cloak-gallery-page__other-sources summary {
+  cursor: pointer;
+}
+
+.cloak-gallery-page__other-sources ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1rem;
+}
+
+.cloak-gallery-page__render {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  aspect-ratio: 0.9;
+  margin: 0;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border-color, #414141);
+  background: #252522;
+}
+
+.cloak-gallery-page__render img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cloak-gallery-page__render figcaption {
+  grid-area: 1 / 1;
+  padding: 0.75rem;
+  background: #252522;
+  color: var(--text-color-muted, #9ba6bd);
+  text-align: center;
+}
+
+.cloak-gallery-page__render[data-image-ready='true'] figcaption {
+  display: none;
+}
+
+.cloak-gallery-page__featured > article > div > a,
+.cloak-gallery-page__grid article > a {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 760px) {
+  .cloak-gallery-page__featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cloak-gallery-page__featured > article > div,
+  .cloak-gallery-page__featured .cloak-gallery-page__render {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cloak-gallery-page__groups {
+    grid-template-columns: 1fr;
+  }
+}
