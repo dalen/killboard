@@ -10,7 +10,12 @@ import { ItemQuests } from '@/components/item/ItemQuests';
 import { ItemVendorsPurchase } from '@/components/item/ItemVendorsPurchase';
 import { ItemVendorsSell } from '@/components/item/ItemVendorsSell';
 import { ItemPopupTrigger } from '@/components/item/ItemPopupTrigger';
+import { GoldPrice } from '@/components/GoldPrice';
 import { playerAccessibleItemOffers } from '@/utils/publicItemCosts';
+import {
+  itemSetWarCrestCost,
+  uniquePlayerSetItemOffers,
+} from '@/components/item/itemSetAcquisition';
 import { type ItemDropSource, ItemDrops } from '@/components/item/ItemDrops';
 import type { ReactElement } from 'react';
 import { EquipSlot, ItemType, type Query } from '@/__generated__/graphql';
@@ -177,30 +182,17 @@ export const Item = ({
   ).size;
 
   const setItemCosts = item.itemSet?.items.map((setItem) => {
-    const crestRequirements =
-      playerAccessibleItemOffers(setItem.soldByVendors?.nodes).flatMap(
-        (vendorItem) =>
-          vendorItem.requiredItems.filter(
-            ({ item: requiredItem }) =>
-              requiredItem.name.trim().toLowerCase() === 'war crest',
-          ),
-      ) ?? [];
-    const distinctCosts = [
-      ...new Set(crestRequirements.map(({ count }) => count)),
-    ].sort((a, b) => a - b);
-    const cost = distinctCosts[0];
-
+    const offers = uniquePlayerSetItemOffers(setItem.soldByVendors?.nodes);
     return {
       item: setItem,
-      cost,
-      costOptions: distinctCosts.length,
-      crestIcon: crestRequirements.find(({ count }) => count === cost)?.item
-        .iconUrl,
+      offers,
+      warCrestCost: itemSetWarCrestCost(offers),
     };
   });
-  const pricedSetItems = setItemCosts?.filter(({ cost }) => cost != null) ?? [];
+  const pricedSetItems =
+    setItemCosts?.filter(({ warCrestCost }) => warCrestCost != null) ?? [];
   const setWarCrestTotal = pricedSetItems.reduce(
-    (total, { cost }) => total + (cost ?? 0),
+    (total, { warCrestCost }) => total + (warCrestCost?.count ?? 0),
     0,
   );
 
@@ -422,18 +414,39 @@ export const Item = ({
                           </ItemPopupTrigger>
                         </span>
                         <span className="set-piece-cost">
-                          {setItemCost.cost != null ? (
-                            <span className="icon-text">
-                              {setItemCost.costOptions > 1 && (
-                                <span>{t('pages:itemPage.from')} </span>
-                              )}
-                              <span>{setItemCost.cost.toLocaleString()}</span>
-                              <figure className="image is-16x16 ml-1">
-                                <img
-                                  src={setItemCost.crestIcon}
-                                  alt={t('pages:itemPage.warCrests')}
-                                />
-                              </figure>
+                          {setItemCost.offers.length > 0 ? (
+                            <span className="item-set-acquisition-options">
+                              {setItemCost.offers.map((offer, offerIndex) => (
+                                <span
+                                  className="item-set-acquisition-option"
+                                  key={`${setItemCost.item.id}-${offerIndex}`}
+                                >
+                                  {setItemCost.offers.length > 1 && (
+                                    <span>{t('pages:itemPage.from')} </span>
+                                  )}
+                                  {offer.price > 0 && (
+                                    <GoldPrice price={offer.price} />
+                                  )}
+                                  {offer.requiredItems.map(
+                                    ({ count, item: currency }) => (
+                                      <Link
+                                        className="icon-text item-set-acquisition-currency"
+                                        key={currency.id}
+                                        title={`${count.toLocaleString()} ${currency.name}`}
+                                        to={`/item/${currency.id}`}
+                                      >
+                                        <figure className="image is-16x16">
+                                          <img src={currency.iconUrl} alt="" />
+                                        </figure>
+                                        <span>
+                                          {currency.name} ×
+                                          {count.toLocaleString()}
+                                        </span>
+                                      </Link>
+                                    ),
+                                  )}
+                                </span>
+                              ))}
                             </span>
                           ) : (
                             <span className="has-text-grey">
@@ -454,7 +467,7 @@ export const Item = ({
                               </strong>
                               <figure className="image is-16x16 ml-1">
                                 <img
-                                  src={pricedSetItems[0].crestIcon}
+                                  src={pricedSetItems[0].warCrestCost?.iconUrl}
                                   alt={t('pages:itemPage.warCrests')}
                                 />
                               </figure>

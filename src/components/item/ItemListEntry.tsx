@@ -5,6 +5,7 @@ import { ItemIconWithPopup } from '@/components/item/ItemIconWithPopup';
 import { GoldPrice } from '@/components/GoldPrice';
 import { itemNameClass } from '@/itemUtils';
 import { playerAccessibleItemOffers } from '@/utils/publicItemCosts';
+import { vendorCreatureWithRecordedLocation } from '@/components/item/vendorCreature';
 import type {
   GetItemListSourcesQuery,
   ItemListEntryFragment,
@@ -21,7 +22,11 @@ type VendorSources = {
       count: number;
       item?: { id: string; name: string } | null;
     }> | null;
-    creatures?: Array<{ id: string; name: string }> | null;
+    creatures?: Array<{
+      id: string;
+      name: string;
+      spawns?: Array<{ id: string }> | null;
+    }> | null;
   } | null> | null;
 } | null;
 
@@ -163,37 +168,41 @@ export const ItemListEntry = ({
             <span className="item-list-source-label">
               {t('pages:equipment.recordedVendorCosts')}:
             </span>{' '}
-            {publicVendorCosts.slice(0, 2).map((vendor, index) => (
-              <span key={`${item.id}-vendor-cost-${index}`}>
-                {index > 0 && ' · '}
-                {vendor.price > 0 ? <GoldPrice price={vendor.price} /> : null}
-                {(vendor.requiredItems ?? []).map(
-                  ({ count, item: currency }, costIndex) => (
-                    <span key={currency?.id ?? costIndex}>
-                      {(vendor.price > 0 || costIndex > 0) && ' + '}
-                      {currency && (
-                        <Link to={`/item/${currency.id}`}>
-                          {currency.name} ×{count.toLocaleString()}
-                        </Link>
-                      )}
-                    </span>
-                  ),
-                )}
-                {vendor.price === 0 && (vendor.requiredItems?.length ?? 0) === 0
-                  ? t('pages:equipment.costNotListed')
-                  : null}
-                {' · '}
-                {vendor.creatures?.[0] ? (
-                  <Link to={`/creature/${vendor.creatures[0].id}`}>
-                    {vendor.creatures[0].name}
-                  </Link>
-                ) : (
-                  <Link to={`/item/${item.id}`}>
-                    {t('pages:equipment.vendorListing')}
-                  </Link>
-                )}
-              </span>
-            ))}
+            {publicVendorCosts.slice(0, 2).map((vendor, index) => {
+              const creature = vendorCreatureWithRecordedLocation(
+                vendor.creatures,
+              );
+              return (
+                <span key={`${item.id}-vendor-cost-${index}`}>
+                  {index > 0 && ' · '}
+                  {vendor.price > 0 ? <GoldPrice price={vendor.price} /> : null}
+                  {(vendor.requiredItems ?? []).map(
+                    ({ count, item: currency }, costIndex) => (
+                      <span key={currency?.id ?? costIndex}>
+                        {(vendor.price > 0 || costIndex > 0) && ' + '}
+                        {currency && (
+                          <Link to={`/item/${currency.id}`}>
+                            {currency.name} ×{count.toLocaleString()}
+                          </Link>
+                        )}
+                      </span>
+                    ),
+                  )}
+                  {vendor.price === 0 &&
+                  (vendor.requiredItems?.length ?? 0) === 0
+                    ? t('pages:equipment.costNotListed')
+                    : null}
+                  {' · '}
+                  {creature ? (
+                    <Link to={`/creature/${creature.id}`}>{creature.name}</Link>
+                  ) : (
+                    <Link to={`/item/${item.id}`}>
+                      {t('pages:equipment.vendorListing')}
+                    </Link>
+                  )}
+                </span>
+              );
+            })}
             {' · '}
             <Link to={`/item/${item.id}`}>
               {t('pages:equipment.viewSellers')}
