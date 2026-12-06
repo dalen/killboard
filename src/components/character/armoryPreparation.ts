@@ -1,10 +1,12 @@
-import { EquipSlot } from '@/__generated__/graphql';
-import type { ColorValue, Item } from '@/__generated__/graphql';
+import type { ColorValue, EquipSlot, Item } from '@/__generated__/graphql';
 import type {
   CharacterPreparationSlot,
   CharacterPreparationVisibility,
 } from './wartool/characterPreparation';
-import { partDyes } from './wartool/dyes';
+import {
+  prepareEquipmentDyes,
+  prepareEquipmentSlot,
+} from './wartool/equipmentPreparation';
 
 type ArmoryRenderDye = {
   diffuse: Pick<ColorValue, 'red' | 'green' | 'blue' | 'intensity'>;
@@ -52,30 +54,20 @@ export const armoryEquipmentForPreparation = (
       secondaryDye,
       trophyLocation,
       trophyLocationIndex,
-    }) => {
-      const visible =
-        item.id !== '0' &&
-        (equipSlot !== EquipSlot.Helm || visibility.showHelm) &&
-        (equipSlot !== EquipSlot.Back || visibility.showCloak);
-      const primary = rendererDyeColour(primaryDye ?? item.basePrimaryDye);
-      const secondary = rendererDyeColour(
-        secondaryDye ?? item.baseSecondaryDye,
-      );
-      const visualModelId = alternateAppearance?.modelId ?? item.modelId;
-
-      return {
-        slot: equipSlot,
-        itemId: item.id,
-        modelId: item.modelId,
-        alternateAppearanceId: alternateAppearance?.id ?? null,
-        alternateAppearanceModelId: visualModelId,
-        dyes:
-          item.dyeable && (primary || secondary)
-            ? partDyes(primary, secondary)
-            : undefined,
-        visible,
-        trophyLocation: trophyLocation ?? null,
-        trophyLocationIndex: trophyLocationIndex ?? null,
-      };
-    },
+    }) =>
+      prepareEquipmentSlot(equipSlot, item, alternateAppearance, visibility, {
+        dyes: prepareEquipmentDyes(
+          item.dyeable,
+          [
+            rendererDyeColour(primaryDye),
+            rendererDyeColour(item.basePrimaryDye),
+          ],
+          [
+            rendererDyeColour(secondaryDye),
+            rendererDyeColour(item.baseSecondaryDye),
+          ],
+        ),
+        trophyLocation,
+        trophyLocationIndex,
+      }),
   );
