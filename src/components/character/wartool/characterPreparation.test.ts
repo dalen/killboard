@@ -231,6 +231,87 @@ describe('shared character preparation', () => {
     expect(result.renderer.look.variantRequests).toContain(4);
   });
 
+  it.each([
+    { mask: 2, statePart: 'base_hair_b_01__hat' },
+    { mask: 4, statePart: 'base_hair_b_01__helm' },
+    { mask: 8, statePart: undefined },
+  ])(
+    'restores selected hair and keeps facial traits after helmet mask $mask',
+    ({ mask, statePart }) => {
+      const base = fixture();
+      const input: CharacterPreparationInput = {
+        ...base,
+        orderedTraits: [...base.orderedTraits, 0],
+        artGroups: [
+          ...base.artGroups,
+          { index: 2, options: [{ value: 0, parts: ['base_beard_g_01'] }] },
+        ],
+        partLocations: {
+          ...base.partLocations,
+          beard: { name: 'base_beard_g_01.figpart', locations: [24] },
+        },
+        equipment: base.equipment.map((item) => ({ ...item, visible: true })),
+        visibility: { ...base.visibility, showHelm: true },
+        appearance: {
+          ...base.appearance,
+          parts: {
+            ...base.appearance.parts,
+            'base_beard_g_01.figpart': {
+              id: 64,
+              requestedVariants: 0,
+              decals: [],
+            },
+            'em_helm_kn_05_bh.figpart': {
+              id: 8,
+              requestedVariants: mask,
+              decals: [],
+            },
+          },
+        },
+        figures: {
+          ...base.figures,
+          parts: { ...base.figures.parts, base_hair_b_01__hat: ['emf'] },
+          variants: {
+            base_hair_b_01: { hat: ['emf'], helm: ['emf'], none: ['emf'] },
+          },
+        },
+      };
+
+      const shown = prepareCharacterRender(input).renderer.look;
+      const hidden = prepareCharacterRender({
+        ...input,
+        visibility: { ...input.visibility, showHelm: false },
+      }).renderer.look;
+      const removed = prepareCharacterRender({
+        ...input,
+        equipment: input.equipment.filter(
+          (item) => item.slot !== EquipSlot.Helm,
+        ),
+      }).renderer.look;
+      const facialParts = (look: typeof shown) =>
+        look.parts.filter(({ part }) => !part.startsWith('base_hair_'));
+      const hairParts = (look: typeof shown) =>
+        look.parts.flatMap(({ part }) =>
+          part.startsWith('base_hair_') ? [part] : [],
+        );
+
+      expect(shown.variantRequests).toContain(mask);
+      expect(hairParts(shown)).toEqual(statePart ? [statePart] : []);
+      expect(
+        shown.figure.find(({ figurePart }) => figurePart === 4)?.dyes,
+      ).toEqual(statePart ? dyes : undefined);
+      expect(facialParts(shown)).toEqual(facialParts(hidden));
+      expect(shown.figure.some(({ figurePart }) => figurePart === 64)).toBe(
+        true,
+      );
+      expect(hairParts(hidden)).toEqual(['base_hair_b_01']);
+      expect(
+        hidden.figure.find(({ figurePart }) => figurePart === 4)?.dyes,
+      ).toEqual(dyes);
+      expect(hidden).toEqual(removed);
+    },
+  );
+
   it('applies helm, cloak and heraldry visibility flags to the prepared output', () => {
     const input = fixture();
     const result = prepareCharacterRender({
