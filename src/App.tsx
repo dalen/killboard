@@ -41,6 +41,7 @@ import { StorylineActivity } from '@/pages/StorylineActivity';
 import { InstanceStatistics } from '@/pages/InstanceStatistics';
 import { Instance } from '@/pages/Instance';
 import { Events } from '@/pages/Events';
+import { CloakGallery } from '@/pages/CloakGallery';
 import { MainNav } from '@/components/global/MainNav';
 import { RedirectKeepingSearch } from '@/components/global/RedirectKeepingSearch';
 const GearPreviewPage = React.lazy(() =>
@@ -174,6 +175,7 @@ const App = () => {
         <Route path="/zone/:id" element={<Zone />} />
 
         <Route path="/items" element={<Items />} />
+        <Route path="/cloak-gallery" element={<CloakGallery />} />
         <Route path="/items/armor-sets" element={<Items armorSets />} />
         <Route
           path="/equipment"
