@@ -7021,6 +7021,7 @@ export const GearPreview = ({ id }: { id: number }) => {
                           onTrophyPointsChange={setTrophyPoints}
                           fitRef={fitRef}
                           fitKey={`${id}:${previewCareer}:${lookGender}:${cameraFitVersion}`}
+                          fitOnGeometryReady
                           platformGround={paperDollPlatform.ground}
                           platformVisible={backdrop === 'dark'}
                           modelPreloadRef={modelPreloadRef}
