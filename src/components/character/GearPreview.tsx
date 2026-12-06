@@ -75,9 +75,12 @@ import {
 import { paperDollPlatform } from './paperDollPlatform';
 import { mergeFigurePartSnapshots } from './wartool/sourceData';
 import {
+  findAppearanceFeature,
+  findCharacterArt,
   mapImportedAppearanceTraits,
   profileGenderIndex,
   profileRaceIndex,
+  resolveProfileModelBody,
 } from './gearPreviewProfileAppearance';
 import {
   type TrophyPlacement,
@@ -92,7 +95,6 @@ import type { PublishedHairVariantIndex } from './wartool/figureStates';
 import {
   appearanceSlotByEquipSlot,
   equipmentUrl,
-  figureBody,
   figurePartUrl,
   itemPart,
   wornPart,
@@ -2034,14 +2036,12 @@ export const GearPreview = ({ id }: { id: number }) => {
     lookBodies.find(
       ([, value]) => value.gender === lookGender || value.gender === 0,
     )?.[0] ?? lookBodies[0]?.[0];
-  const importedModelSkeleton =
-    importedProfile?.modelId == null
-      ? undefined
-      : npcIndex?.[String(importedProfile.modelId)]?.skeleton;
-  const importedModelBody =
-    importedModelSkeleton && figures
-      ? figureBody(figures, importedModelSkeleton)
-      : undefined;
+  const { skeleton: importedModelSkeleton, body: importedModelBody } =
+    resolveProfileModelBody(
+      figures,
+      npcIndex,
+      importedProfile?.modelId ?? undefined,
+    );
   const importedModelBodyIdentity = importedModelBody
     ? figures?.bodies[importedModelBody]
     : undefined;
@@ -2050,10 +2050,10 @@ export const GearPreview = ({ id }: { id: number }) => {
     lookRace,
     lookGender,
   );
-  const careerArt = appearanceCatalog?.arts.find(
-    (art) =>
-      art.career === previewCareer &&
-      (art.gender === 0 || art.gender === lookGender),
+  const careerArt = findCharacterArt(
+    appearanceCatalog?.arts,
+    previewCareer,
+    lookGender,
   );
   const careerLookBody = careerBodyByGender[previewCareer]?.[lookGender];
   const lookBody =
@@ -2062,21 +2062,23 @@ export const GearPreview = ({ id }: { id: number }) => {
       : careerLookBody && figures?.parts.base_body_01?.includes(careerLookBody)
         ? careerLookBody
         : (careerArt?.body ?? generalLookBody);
-  const appearanceArt = appearanceCatalog?.arts.find(
-    (art) =>
-      art.career === previewCareer &&
-      art.body === lookBody?.toLowerCase() &&
-      (art.gender === 0 || art.gender === lookGender) &&
-      (previewCareer !== Career.Slayer || art.name.includes('_slayer_')),
-  );
+  const appearanceArt =
+    lookBody == null
+      ? undefined
+      : findCharacterArt(
+          appearanceCatalog?.arts,
+          previewCareer,
+          lookGender,
+          lookBody,
+          (art) =>
+            previewCareer !== Career.Slayer || art.name.includes('_slayer_'),
+        );
   const creatorFeatures =
     creatorFeatureCatalog?.careers[previewCareer]?.genders[
       String(lookGender)
     ] ?? [];
   const creatorFeature = (label: string) =>
-    creatorFeatures.find(
-      (feature) => feature.label.toLowerCase() === label.toLowerCase(),
-    );
+    findAppearanceFeature(creatorFeatures, label);
   useEffect(() => {
     const character = characterForLook;
     if (
