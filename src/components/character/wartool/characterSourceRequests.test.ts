@@ -50,7 +50,7 @@ describe('shared character source requests', () => {
     const fetch = vi
       .fn()
       .mockResolvedValueOnce(new Response('', { status: 503 }))
-      .mockResolvedValueOnce(new Response(JSON.stringify({ parts: {} })));
+      .mockResolvedValueOnce(Response.json({ parts: {} }));
     vi.stubGlobal('fetch', fetch);
 
     const url = '/source-request-test/retry.json';
