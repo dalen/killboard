@@ -7,21 +7,11 @@ import {
   mergeFigurePartSnapshots,
 } from './wartool/sourceData';
 
-const GAME_ASSET_ROOT = 'https://assets.warol.net/live';
-
-const fetchJson = async <T>(url: string, signal: AbortSignal): Promise<T> => {
-  const response = await fetch(url, { signal });
-  if (!response.ok)
-    throw new Error(`Renderer source returned HTTP ${response.status}`);
-  return (await response.json()) as T;
-};
-
-const fetchText = async (url: string, signal: AbortSignal): Promise<string> => {
-  const response = await fetch(url, { signal });
-  if (!response.ok)
-    throw new Error(`Renderer source returned HTTP ${response.status}`);
-  return response.text();
-};
+import { clientAssetsUrl as GAME_ASSET_ROOT } from './wartool/npcAssets';
+import {
+  readCharacterSourceJson as fetchJson,
+  readCharacterSourceText as fetchText,
+} from './wartool/characterSourceRequests';
 
 type CompactTintSets = { fields: string[]; rows: number[][] };
 
