@@ -143,6 +143,9 @@ const EQUIPMENT_VENDOR_SOURCES = gql`
             creatures {
               id
               name
+              spawns {
+                id
+              }
             }
           }
         }
@@ -163,7 +166,11 @@ type EquipmentVendorSourcesQuery = {
             count: number;
             item: { id: string; name: string };
           }>;
-          creatures: Array<{ id: string; name: string }>;
+          creatures: Array<{
+            id: string;
+            name: string;
+            spawns: Array<{ id: string }>;
+          }>;
         }> | null;
       } | null;
     }> | null;

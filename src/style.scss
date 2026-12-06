@@ -618,9 +618,33 @@ $tooltip-item-bonus: rgb(255, 255, 0);
 }
 
 .set-piece-cost {
-  flex: 0 0 auto;
+  flex: 0 1 48%;
+  max-width: 56%;
   text-align: right;
-  white-space: nowrap;
+  white-space: normal;
+}
+
+.item-set-acquisition-options {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.item-set-acquisition-option {
+  align-items: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.35rem;
+  justify-content: flex-end;
+}
+
+.item-set-acquisition-currency {
+  gap: 0.15rem;
+
+  .image {
+    flex: 0 0 16px;
+  }
 }
 
 .set-piece-total {
