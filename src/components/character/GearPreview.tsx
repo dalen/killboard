@@ -69,6 +69,7 @@ import {
 } from './wartool/NpcModelView';
 import {
   type PreparedCharacterRender,
+  heldItemsForPreparation,
   prepareCharacterRender,
   prepareEquipmentAppearance,
 } from './wartool/characterPreparation';
@@ -93,7 +94,6 @@ import {
 import type { TrophyIndex } from './wartool/trophies';
 import type { PublishedHairVariantIndex } from './wartool/figureStates';
 import {
-  appearanceSlotByEquipSlot,
   equipmentUrl,
   figurePartUrl,
   itemPart,
@@ -5574,47 +5574,28 @@ export const GearPreview = ({ id }: { id: number }) => {
     : importedAppearancesCleared
       ? undefined
       : selectedSlotProfileItem?.alternateAppearance;
-  const worn = slots.flatMap(({ equipSlot, item }) => {
-    const visualItem = appearanceOverrides[equipSlot] ?? item;
-    return item.id === '0' ||
-      visualItem.modelId == null ||
-      !visibleSlots.has(equipSlot) ||
-      hidden.includes(equipSlot)
-      ? []
-      : [
-          {
-            modelId: visualItem.modelId,
-            slot: appearanceSlotByEquipSlot[equipSlot] ?? 99,
-            equipSlot,
-          },
-        ];
-  });
-  const wartoolHeldItems = worn.flatMap((item) => {
-    if (!heldSlots.includes(item.equipSlot)) return [];
-    const model = heldModels?.models[item.modelId];
-    if (!model) return [];
-    const slot =
-      item.equipSlot === EquipSlot.MainHand
-        ? 0
-        : item.equipSlot === EquipSlot.OffHand
-          ? 1
-          : 2;
-    // Keep a stable hand target while the source motion is playing. The client changes
-    // attachment at its draw/holster event, so stance changes must not pre-stow this Root.
-    const bone = heldBoneFor(model, item.equipSlot, rangedDrawn, false);
-    const stowBone = heldBoneFor(model, item.equipSlot, rangedDrawn, true);
-    return bone && stowBone
-      ? [
-          {
-            model: model.nifName,
-            bone,
-            stowBone,
-            slot,
-            initiallyStowed: weaponIsStowed(item.equipSlot, rangedDrawn),
-          },
-        ]
-      : [];
-  });
+  const wartoolHeldItems = heldItemsForPreparation(
+    slots.flatMap(({ equipSlot, item }) => {
+      const visualItem = appearanceOverrides[equipSlot] ?? item;
+      return item.id === '0' ||
+        visualItem.modelId == null ||
+        !visibleSlots.has(equipSlot) ||
+        hidden.includes(equipSlot)
+        ? []
+        : [
+            {
+              slot: equipSlot,
+              itemId: item.id,
+              modelId: item.modelId,
+              alternateAppearanceModelId: visualItem.modelId,
+              visible: true,
+            },
+          ];
+    }),
+    heldModels?.models ?? {},
+    rangedDrawn,
+    (model, slot, drawn, stowed) => heldBoneFor(model, slot, drawn, stowed),
+  );
   const characterPreparation: PreparedCharacterRender | undefined =
     completeAppearanceData &&
     completeDyeData &&
