@@ -375,6 +375,33 @@ describe('shared character preparation', () => {
     expect(result.attachments.trophies).toHaveLength(1);
   });
 
+  it('preserves the documented unplaced slot zero trophy input at the shared boundary', () => {
+    const input = fixture();
+    const result = prepareCharacterRender({
+      ...input,
+      equipment: [
+        ...input.equipment,
+        {
+          slot: EquipSlot.Trophy1,
+          itemId: '88922',
+          modelId: 700,
+          visible: true,
+          trophyLocation: 0,
+          trophyLocationIndex: 0,
+        },
+      ],
+    });
+
+    expect(result.attachments.trophies).toContainEqual(
+      expect.objectContaining({
+        slot: EquipSlot.Trophy1,
+        itemId: '88922',
+        trophyLocation: 0,
+        trophyLocationIndex: 0,
+      }),
+    );
+  });
+
   it('resolves equipped dye records through the career-specific appearance FigurePart', () => {
     const base = fixture();
     const input: CharacterEquipmentAppearanceInput = {
