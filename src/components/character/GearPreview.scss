@@ -1045,6 +1045,27 @@
   height: 16px;
   margin: 0;
 }
+.gear-preview__back-heraldry-toggle {
+  position: absolute;
+  z-index: 5;
+  top: 0.1rem;
+  right: calc(50% - 28px);
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  cursor: pointer;
+}
+.gear-preview__back-heraldry-toggle:focus-within {
+  outline: 1px solid #f0cb68;
+  outline-offset: 2px;
+}
+.gear-preview__back-heraldry-toggle input[type='checkbox'] {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
 
 .gear-preview__slot:hover,
 .gear-preview__slot.is-selected {
@@ -1121,6 +1142,12 @@
     6px/1 Arial,
     sans-serif;
   letter-spacing: 0.02em;
+}
+
+.gear-preview__slot--back
+  .gear-preview__slot-icon
+  .gear-preview__appearance-mark {
+  right: 15px;
 }
 
 .gear-preview__item-tooltip {
@@ -1985,6 +2012,7 @@
 
 .gear-preview__dresser input[type='checkbox'],
 .gear-preview__slot-visibility-toggle input[type='checkbox'],
+.gear-preview__back-heraldry-toggle input[type='checkbox'],
 .gear-preview__looks-panel input[type='checkbox'],
 .gear-preview__dye-panel input[type='checkbox'] {
   appearance: none;
@@ -2001,6 +2029,7 @@
 
 .gear-preview__dresser input[type='checkbox']:checked,
 .gear-preview__slot-visibility-toggle input[type='checkbox']:checked,
+.gear-preview__back-heraldry-toggle input[type='checkbox']:checked,
 .gear-preview__looks-panel input[type='checkbox']:checked,
 .gear-preview__dye-panel input[type='checkbox']:checked {
   background-image: url('/gear-preview/ui/warhammer-checkbox-checked.png');
@@ -2008,6 +2037,7 @@
 
 .gear-preview__dresser input[type='checkbox']:focus-visible,
 .gear-preview__slot-visibility-toggle input[type='checkbox']:focus-visible,
+.gear-preview__back-heraldry-toggle input[type='checkbox']:focus-visible,
 .gear-preview__looks-panel input[type='checkbox']:focus-visible,
 .gear-preview__dye-panel input[type='checkbox']:focus-visible {
   outline: 1px solid #d7b95a;
@@ -2539,6 +2569,18 @@
 
   .gear-preview__slots--left .gear-preview__slot-visibility-toggle {
     left: calc(50% - 21px);
+  }
+
+  .gear-preview__slots--left .gear-preview__back-heraldry-toggle {
+    right: calc(50% - 21px);
+  }
+
+  .gear-preview__slot--back
+    .gear-preview__slot-icon
+    .gear-preview__appearance-mark {
+    top: auto;
+    right: 2px;
+    bottom: 2px;
   }
 
   .gear-preview__slots--right .gear-preview__slot-icon {

@@ -5842,7 +5842,7 @@ export const GearPreview = ({ id }: { id: number }) => {
       : undefined;
     return (
       <div
-        className={`gear-preview__slot ${active ? 'is-selected' : ''} ${hidden.includes(equipSlot) ? 'is-gear-hidden' : ''} ${unavailable ? 'is-unavailable' : ''} ${muted ? 'is-appearance-muted' : ''}`}
+        className={`gear-preview__slot ${equipSlot === EquipSlot.Back ? 'gear-preview__slot--back' : ''} ${active ? 'is-selected' : ''} ${hidden.includes(equipSlot) ? 'is-gear-hidden' : ''} ${unavailable ? 'is-unavailable' : ''} ${muted ? 'is-appearance-muted' : ''}`}
         key={equipSlot}
         data-trophy-slot={canPosition ? equipSlot : undefined}
         onMouseEnter={
@@ -6021,6 +6021,21 @@ export const GearPreview = ({ id }: { id: number }) => {
               />
             </label>
           </Tippy>
+        )}
+        {equipSlot === EquipSlot.Back && heraldry != null && (
+          <label className="gear-preview__back-heraldry-toggle">
+            <input
+              type="checkbox"
+              aria-label="Show guild heraldry on Back"
+              title={
+                showHeraldry ? 'Hide guild heraldry' : 'Show guild heraldry'
+              }
+              checked={showHeraldry}
+              onChange={(event) =>
+                setHeraldryOverride(event.currentTarget.checked ? '1' : '0')
+              }
+            />
+          </label>
         )}
       </div>
     );
@@ -7168,39 +7183,26 @@ export const GearPreview = ({ id }: { id: number }) => {
                     </button>
                   )}
                   <hr />
-                  {(visibleSlots.has(selectedSlot) ||
-                    trophySlots.includes(selectedSlot)) && (
-                    <button
-                      className="gear-preview__slot-action"
-                      type="button"
-                      onClick={() =>
-                        setHidden((current) =>
-                          current.includes(selectedSlot)
-                            ? current.filter((slot) => slot !== selectedSlot)
-                            : [...current, selectedSlot],
-                        )
-                      }
-                    >
-                      {hidden.includes(selectedSlot)
-                        ? 'Show item'
-                        : 'Hide item'}
-                    </button>
-                  )}
-                  {selectedSlot === EquipSlot.Back && heraldry != null && (
-                    <button
-                      className="gear-preview__slot-action"
-                      type="button"
-                      disabled={hidden.includes(EquipSlot.Back)}
-                      onClick={() => {
-                        setHeraldryOverride(showHeraldry ? '0' : '1');
-                        closeSlotPopover();
-                      }}
-                    >
-                      {showHeraldry
-                        ? 'Hide guild heraldry'
-                        : 'Show guild heraldry'}
-                    </button>
-                  )}
+                  {selectedSlot !== EquipSlot.Helm &&
+                    selectedSlot !== EquipSlot.Back &&
+                    (visibleSlots.has(selectedSlot) ||
+                      trophySlots.includes(selectedSlot)) && (
+                      <button
+                        className="gear-preview__slot-action"
+                        type="button"
+                        onClick={() =>
+                          setHidden((current) =>
+                            current.includes(selectedSlot)
+                              ? current.filter((slot) => slot !== selectedSlot)
+                              : [...current, selectedSlot],
+                          )
+                        }
+                      >
+                        {hidden.includes(selectedSlot)
+                          ? 'Show item'
+                          : 'Hide item'}
+                      </button>
+                    )}
                   <button
                     className="gear-preview__slot-action is-danger"
                     type="button"
