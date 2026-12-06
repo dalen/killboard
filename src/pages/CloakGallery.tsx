@@ -13,13 +13,12 @@ import {
   type CloakGalleryPageQueryVariables,
   type CloakGallerySourcesQuery,
   type CloakGallerySourcesQueryVariables,
-  EquipSlot,
   Gender,
-  type ItemFilterInput,
   ItemRarity,
   Race,
   Realm,
 } from '@/__generated__/graphql';
+import cloakGalleryReferenceScope from '@/data/cloakGalleryReferenceScope.json';
 import type { WarhammerOption } from '@/components/global/WarhammerFormControls';
 import { vendorCreatureWithRecordedLocation } from '@/components/item/vendorCreature';
 import { getCareerRealm } from '@/components/kill/careerRealm';
@@ -28,27 +27,12 @@ import { itemNameClass } from '@/itemUtils';
 import './CloakGallery.scss';
 
 const CLOAKS = gql`
-  query CloakGalleryPage(
-    $query: ItemFilterInput
-    $career: Career!
-    $first: Int!
-    $after: String
-  ) {
-    items(
-      where: $query
-      usableByCareer: $career
-      first: $first
-      after: $after
-    ) {
+  query CloakGalleryPage($itemIds: [ID!]!, $first: Int!, $after: String) {
+    items(where: { id: { in: $itemIds } }, first: $first, after: $after) {
       nodes {
         id
         name
-        description
-        iconUrl
         rarity
-        slot
-        careerRestriction
-        raceRestriction
         modelId
         dyeable
         basePrimaryDye {
@@ -71,7 +55,7 @@ const CLOAK_SOURCES = gql`
     items(where: { id: { in: $itemIds } }, first: $first) {
       nodes {
         id
-        rewardedFromQuests(first: 50) {
+        rewardedFromQuests(first: 3) {
           totalCount
           nodes {
             id
@@ -85,7 +69,7 @@ const CLOAK_SOURCES = gql`
             }
           }
         }
-        rewardedFromChapters(first: 50) {
+        rewardedFromChapters(first: 3) {
           totalCount
           nodes {
             id
@@ -98,7 +82,7 @@ const CLOAK_SOURCES = gql`
             }
           }
         }
-        soldByVendors(first: 50) {
+        soldByVendors(first: 3) {
           totalCount
           nodes {
             creatures {
@@ -155,9 +139,25 @@ const raceChoices: readonly [Race, string, Career, readonly Gender[]][] = [
   [Race.DarkElf, 'Dark Elf', Career.Sorcerer, [Gender.Male, Gender.Female]],
 ];
 
+const bodyCodeByRaceGender: Record<string, CloakBody> = {
+  [`${Race.Dwarf}:${Gender.Male}`]: 'dwm',
+  [`${Race.Dwarf}:${Gender.Female}`]: 'dwf',
+  [`${Race.Empire}:${Gender.Male}`]: 'emm',
+  [`${Race.Empire}:${Gender.Female}`]: 'emf',
+  [`${Race.HighElf}:${Gender.Male}`]: 'hem',
+  [`${Race.HighElf}:${Gender.Female}`]: 'hef',
+  [`${Race.Orc}:${Gender.Male}`]: 'orm',
+  [`${Race.Goblin}:${Gender.Male}`]: 'gom',
+  [`${Race.Chaos}:${Gender.Male}`]: 'cmm',
+  [`${Race.Chaos}:${Gender.Female}`]: 'cmf',
+  [`${Race.DarkElf}:${Gender.Male}`]: 'dem',
+  [`${Race.DarkElf}:${Gender.Female}`]: 'def',
+};
+
 type CloakItem = NonNullable<
   NonNullable<CloakGalleryPageQuery['items']>['nodes']
 >[number];
+type CloakBody = keyof typeof cloakGalleryReferenceScope.bodies;
 type CloakSources = NonNullable<
   NonNullable<CloakGallerySourcesQuery['items']>['nodes']
 >[number];
@@ -202,6 +202,12 @@ const cloakAppearanceKey = (item: CloakItem) =>
     : `model:${item.modelId}:dye:${item.dyeable}:primary:${item.basePrimaryDye?.id ?? 'none'}:secondary:${item.baseSecondaryDye?.id ?? 'none'}`;
 const uniqueCloakAppearanceCount = (items: CloakItem[]) =>
   new Set(items.map(cloakAppearanceKey)).size;
+const formatCatalogueOrigin = (origin: string) =>
+  origin
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((word) => `${word[0].toLocaleUpperCase()}${word.slice(1)}`)
+    .join(' ');
 
 type CloakVendorListResult = {
   item?: {
@@ -338,8 +344,12 @@ const CloakGallery = () => {
     {},
   );
   const requestedSourceIds = useRef(new Set<string>());
-  const loadMoreSentinelRef = useRef<HTMLDivElement>(null);
-  const loadMoreInFlight = useRef(false);
+  const inFlightCatalogueBodies = useRef(new Set<CloakBody>());
+  const completeCatalogueBodies = useRef(new Set<CloakBody>());
+  const [catalogueCompleteFor, setCatalogueCompleteFor] =
+    useState<CloakBody | null>(null);
+  const [catalogueLoadFailedFor, setCatalogueLoadFailedFor] =
+    useState<CloakBody | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -390,21 +400,77 @@ const CloakGallery = () => {
   const genderIndex = gender === Gender.Female ? 2 : 1;
   const selectedRealm =
     getCareerRealm(sampleCareer) === 'order' ? Realm.Order : Realm.Destruction;
-  const query = useMemo<ItemFilterInput>(
-    () => ({
-      slot: { eq: EquipSlot.Back },
-      ...(search.trim() ? { name: { contains: search.trim() } } : {}),
-    }),
-    [search],
+  const selectedBody = bodyCodeByRaceGender[`${race}:${gender}`] ?? 'orm';
+  const curatedBodyEntries = cloakGalleryReferenceScope.bodies[selectedBody];
+  const curatedItemIds = useMemo(
+    () => curatedBodyEntries.map(({ itemId }) => itemId),
+    [curatedBodyEntries],
   );
   const { data, loading, error, fetchMore } = useQuery<
     CloakGalleryPageQuery,
     CloakGalleryPageQueryVariables
   >(CLOAKS, {
-    variables: { query, career: sampleCareer, first: 50, after: null },
+    variables: { itemIds: curatedItemIds, first: 50, after: null },
+    fetchPolicy: 'cache-first',
     notifyOnNetworkStatusChange: true,
   });
   const items = data?.items?.nodes ?? [];
+  useEffect(() => {
+    if (loading || !data?.items) return;
+    if (completeCatalogueBodies.current.has(selectedBody)) {
+      setCatalogueCompleteFor(selectedBody);
+      return;
+    }
+    if (catalogueLoadFailedFor === selectedBody) return;
+    if (inFlightCatalogueBodies.current.has(selectedBody)) return;
+    inFlightCatalogueBodies.current.add(selectedBody);
+    setCatalogueCompleteFor(null);
+    void (async () => {
+      try {
+        let connection = data.items;
+        while (connection?.pageInfo.hasNextPage) {
+          const after = connection.pageInfo.endCursor;
+          if (!after)
+            throw new Error('Cloak catalogue page cursor unavailable.');
+          const page = await fetchMore({
+            variables: { after },
+            updateQuery: (previous, { fetchMoreResult }) => {
+              if (!fetchMoreResult?.items || !previous.items) return previous;
+              const previousNodes = previous.items.nodes ?? [];
+              const nextNodes = fetchMoreResult.items.nodes ?? [];
+              const seen = new Set(previousNodes.map((item) => item.id));
+              return {
+                ...fetchMoreResult,
+                items: {
+                  ...fetchMoreResult.items,
+                  nodes: [
+                    ...previousNodes,
+                    ...nextNodes.filter((item) => !seen.has(item.id)),
+                  ],
+                },
+              };
+            },
+          });
+          if (!page.data.items)
+            throw new Error('Cloak catalogue page unavailable.');
+          connection = page.data.items;
+        }
+        completeCatalogueBodies.current.add(selectedBody);
+        setCatalogueCompleteFor(selectedBody);
+      } catch {
+        setCatalogueLoadFailedFor(selectedBody);
+      } finally {
+        inFlightCatalogueBodies.current.delete(selectedBody);
+      }
+    })();
+  }, [
+    catalogueLoadFailedFor,
+    data?.items?.nodes,
+    fetchMore,
+    loading,
+    selectedBody,
+  ]);
+  const catalogueReady = catalogueCompleteFor === selectedBody;
   const itemIds = useMemo(() => items.map(({ id }) => id), [items]);
   const itemIdsKey = itemIds.join(',');
   useEffect(() => {
@@ -413,8 +479,8 @@ const CloakGallery = () => {
     );
     if (!pendingIds.length) return;
     const batches = Array.from(
-      { length: Math.ceil(pendingIds.length / 50) },
-      (_, index) => pendingIds.slice(index * 50, (index + 1) * 50),
+      { length: Math.ceil(pendingIds.length / 20) },
+      (_, index) => pendingIds.slice(index * 20, (index + 1) * 20),
     );
     for (const id of pendingIds) requestedSourceIds.current.add(id);
     void Promise.all(
@@ -443,48 +509,6 @@ const CloakGallery = () => {
       });
   }, [client, itemIdsKey]);
   const sourceById = new Map(Object.entries(sourcesById));
-  const hasNextPage = data?.items?.pageInfo?.hasNextPage === true;
-  const nextCursor = data?.items?.pageInfo?.endCursor ?? null;
-  useEffect(() => {
-    const sentinel = loadMoreSentinelRef.current;
-    if (!sentinel || !hasNextPage || !nextCursor || loading) return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (
-          !entries.some((entry) => entry.isIntersecting) ||
-          loadMoreInFlight.current
-        )
-          return;
-        loadMoreInFlight.current = true;
-        void fetchMore({
-          variables: { after: nextCursor },
-          updateQuery: (previous, { fetchMoreResult }) => {
-            if (!fetchMoreResult?.items || !previous.items) return previous;
-            const previousNodes = previous.items.nodes ?? [];
-            const nextNodes = fetchMoreResult.items.nodes ?? [];
-            const seen = new Set(previousNodes.map((item) => item.id));
-            return {
-              ...fetchMoreResult,
-              items: {
-                ...fetchMoreResult.items,
-                nodes: [
-                  ...previousNodes,
-                  ...nextNodes.filter((item) => !seen.has(item.id)),
-                ],
-              },
-            };
-          },
-        })
-          .catch(() => undefined)
-          .finally(() => {
-            loadMoreInFlight.current = false;
-          });
-      },
-      { rootMargin: '700px 0px' },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [fetchMore, hasNextPage, loading, nextCursor]);
   const renderKey = (item: CloakItem) => {
     if (item.modelId == null) return `${item.id}-${race}-${gender}`;
     const appearanceKey = [
@@ -497,7 +521,13 @@ const CloakGallery = () => {
   };
   const acquisitionByItem = (item: CloakItem) => {
     const sources = sourceById.get(item.id);
+    const curatedOrigin = curatedBodyEntries.find(
+      (entry) => entry.itemId === item.id,
+    )?.origin;
     const names = [
+      ...(curatedOrigin
+        ? [`Origin · ${formatCatalogueOrigin(curatedOrigin)}`]
+        : []),
       ...(sources?.rewardedFromQuests?.nodes ?? [])
         .filter((quest) => {
           const raceMatches =
@@ -542,6 +572,9 @@ const CloakGallery = () => {
     const sources = sourceById.get(item.id);
     const origins = [
       ...acquisitionByItem(item).filter((source) =>
+        source.startsWith('Origin ·'),
+      ),
+      ...acquisitionByItem(item).filter((source) =>
         source.startsWith('Chapter ·'),
       ),
       ...acquisitionByItem(item).filter((source) =>
@@ -580,17 +613,7 @@ const CloakGallery = () => {
     const nameMatches = item.name
       .toLocaleLowerCase()
       .includes(search.trim().toLocaleLowerCase());
-    const raceMatches =
-      !item.raceRestriction.length || item.raceRestriction.includes(race);
-    const careerMatches =
-      !item.careerRestriction.length ||
-      item.careerRestriction.includes(sampleCareer);
-    return (
-      nameMatches &&
-      raceMatches &&
-      careerMatches &&
-      (!dyeableOnly || item.dyeable)
-    );
+    return nameMatches && (!dyeableOnly || item.dyeable);
   });
   const originOptions = useMemo(() => {
     const values = catalogueItems.flatMap((item) => originByItem(item));
@@ -716,8 +739,8 @@ const CloakGallery = () => {
         <p>
           {loading && !items.length
             ? 'Loading cloaks…'
-            : hasNextPage
-              ? `Showing ${displayedAppearanceCount} cloak appearances for ${race}…`
+            : !catalogueReady
+              ? 'Loading complete cloak catalogue…'
               : `${displayedAppearanceCount} cloak appearances for ${race}`}
         </p>
       </header>
@@ -770,7 +793,6 @@ const CloakGallery = () => {
               <h2 className="title is-4">{featured.name}</h2>
               <p>
                 {acquisitionByItem(featured).join(' · ') ||
-                  featured.description ||
                   'Acquisition source not listed'}
               </p>
               <CloakVendorDetails
@@ -833,111 +855,122 @@ const CloakGallery = () => {
       </WarhammerFilterPanel>
 
       {error && <p role="alert">Cloaks could not be loaded. Try refreshing.</p>}
-      {loading && !items.length && <p role="status">Loading cloaks…</p>}
-      {!loading && !visibleItems.length && (
+      {!catalogueReady &&
+        (catalogueLoadFailedFor === selectedBody ? (
+          <p role="alert">
+            The complete cloak catalogue could not be loaded.{' '}
+            <button
+              type="button"
+              onClick={() => setCatalogueLoadFailedFor(null)}
+            >
+              Retry
+            </button>
+          </p>
+        ) : (
+          <p role="status">Loading complete cloak catalogue…</p>
+        ))}
+      {catalogueReady && !visibleItems.length && (
         <p>No cloaks match these filters.</p>
       )}
-      <div className="cloak-gallery-page__groups">
-        {[...cardsByOrigin.entries()]
-          .toSorted(([left], [right]) =>
-            left.localeCompare(right, undefined, { sensitivity: 'base' }),
-          )
-          .map(([name, cloaks]) => (
-            <section key={name} aria-label={name}>
-              <h2>
-                {name} <span>{cloaks.length}</span>
-              </h2>
-              <div className="cloak-gallery-page__grid">
-                {cloaks.map((card) => {
-                  const item = card.item;
-                  const matchingRenderedItem = card.identicalItems.find(
-                    (sourceItem) => renderImages[renderKey(sourceItem)],
-                  );
-                  const previewItem = matchingRenderedItem ?? item;
-                  return (
-                    <article
-                      key={card.key}
-                      className={featured?.id === item.id ? 'is-featured' : ''}
-                    >
-                      <button
-                        type="button"
-                        className="cloak-gallery-page__image-button"
-                        aria-label={`Feature ${item.name}`}
-                        onClick={() => setFeaturedCloak(item.id)}
+      {catalogueReady && (
+        <div className="cloak-gallery-page__groups">
+          {[...cardsByOrigin.entries()]
+            .toSorted(([left], [right]) =>
+              left.localeCompare(right, undefined, { sensitivity: 'base' }),
+            )
+            .map(([name, cloaks]) => (
+              <section key={name} aria-label={name}>
+                <h2>
+                  {name} <span>{cloaks.length}</span>
+                </h2>
+                <div className="cloak-gallery-page__grid">
+                  {cloaks.map((card) => {
+                    const item = card.item;
+                    const matchingRenderedItem = card.identicalItems.find(
+                      (sourceItem) => renderImages[renderKey(sourceItem)],
+                    );
+                    const previewItem = matchingRenderedItem ?? item;
+                    return (
+                      <article
+                        key={card.key}
+                        className={
+                          featured?.id === item.id ? 'is-featured' : ''
+                        }
                       >
-                        <CloakRenderImage
-                          item={previewItem}
-                          image={renderImages[renderKey(previewItem)]}
+                        <button
+                          type="button"
+                          className="cloak-gallery-page__image-button"
+                          aria-label={`Feature ${item.name}`}
+                          onClick={() => setFeaturedCloak(item.id)}
+                        >
+                          <CloakRenderImage
+                            item={previewItem}
+                            image={renderImages[renderKey(previewItem)]}
+                          />
+                        </button>
+                        <h3 className={itemNameClass(item)}>{item.name}</h3>
+                        <p>
+                          {acquisitionByItem(item).join(' · ') ||
+                            'Acquisition source not listed'}
+                        </p>
+                        <CloakVendorDetails
+                          itemId={item.id}
+                          previewVendors={eligibleVendors(item)}
+                          previewReady={sourceById.has(item.id)}
+                          selectedRealm={selectedRealm}
                         />
-                      </button>
-                      <h3 className={itemNameClass(item)}>{item.name}</h3>
-                      <p>
-                        {acquisitionByItem(item).join(' · ') ||
-                          item.description ||
-                          'Acquisition source not listed'}
-                      </p>
-                      <CloakVendorDetails
-                        itemId={item.id}
-                        previewVendors={eligibleVendors(item)}
-                        previewReady={sourceById.has(item.id)}
-                        selectedRealm={selectedRealm}
-                      />
-                      {card.identicalItems.length > 1 && (
-                        <details className="cloak-gallery-page__other-sources">
-                          <summary>
-                            {card.identicalItems.length - 1} other matching item
-                            {card.identicalItems.length === 2 ? '' : 's'}
-                          </summary>
-                          <ul>
-                            {card.identicalItems.slice(1).map((sourceItem) => (
-                              <li key={sourceItem.id}>
-                                <strong className={itemNameClass(sourceItem)}>
-                                  {sourceItem.name}
-                                </strong>
-                                {' · '}
-                                {acquisitionByItem(sourceItem).join(' · ') ||
-                                  sourceItem.description ||
-                                  'Acquisition source not listed'}
-                                <CloakVendorDetails
-                                  itemId={sourceItem.id}
-                                  previewVendors={eligibleVendors(sourceItem)}
-                                  previewReady={sourceById.has(sourceItem.id)}
-                                  selectedRealm={selectedRealm}
-                                />
-                              </li>
-                            ))}
-                          </ul>
-                        </details>
-                      )}
-                      {item.dyeable && (
-                        <span className="cloak-gallery-page__dyeable">
-                          Dyeable
-                        </span>
-                      )}
-                      <Link
-                        to={`/character/645193/gear-preview#gearpreview=animate=0&career=${sampleCareer}&gender=${genderIndex}&item_BACK=${item.id}`}
-                      >
-                        Try on
-                      </Link>
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
-          ))}
-      </div>
-      {hasNextPage && (
-        <div
-          ref={loadMoreSentinelRef}
-          className="cloak-gallery-page__load-sentinel"
-          role="status"
-          aria-label={
-            loading
-              ? 'Loading more cloaks'
-              : 'More cloaks loading as you scroll'
-          }
-        >
-          {loading ? 'Loading more cloaks…' : null}
+                        {card.identicalItems.length > 1 && (
+                          <details className="cloak-gallery-page__other-sources">
+                            <summary>
+                              {card.identicalItems.length - 1} other matching
+                              item
+                              {card.identicalItems.length === 2 ? '' : 's'}
+                            </summary>
+                            <ul>
+                              {card.identicalItems
+                                .slice(1)
+                                .map((sourceItem) => (
+                                  <li key={sourceItem.id}>
+                                    <strong
+                                      className={itemNameClass(sourceItem)}
+                                    >
+                                      {sourceItem.name}
+                                    </strong>
+                                    {' · '}
+                                    {acquisitionByItem(sourceItem).join(
+                                      ' · ',
+                                    ) || 'Acquisition source not listed'}
+                                    <CloakVendorDetails
+                                      itemId={sourceItem.id}
+                                      previewVendors={eligibleVendors(
+                                        sourceItem,
+                                      )}
+                                      previewReady={sourceById.has(
+                                        sourceItem.id,
+                                      )}
+                                      selectedRealm={selectedRealm}
+                                    />
+                                  </li>
+                                ))}
+                            </ul>
+                          </details>
+                        )}
+                        {item.dyeable && (
+                          <span className="cloak-gallery-page__dyeable">
+                            Dyeable
+                          </span>
+                        )}
+                        <Link
+                          to={`/character/645193/gear-preview#gearpreview=animate=0&career=${sampleCareer}&gender=${genderIndex}&item_BACK=${item.id}`}
+                        >
+                          Try on
+                        </Link>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
         </div>
       )}
     </main>
