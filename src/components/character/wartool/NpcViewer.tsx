@@ -18,6 +18,7 @@ import {
   Bone,
   Mesh,
   MeshPhongMaterial,
+  NoColorSpace,
   PerspectiveCamera,
   Skeleton,
   SkinnedMesh,
@@ -553,7 +554,13 @@ const onPaintedSkin = (
   if (!setDiffuse && !setSpecular) return material;
   const copy = material === original ? material.clone() : material;
   if (setDiffuse) copy.map = skin.diffuse!.clone();
-  if (setSpecular) copy.specularMap = skin.specular!.clone();
+  if (setSpecular) {
+    const specularMap = skin.specular!.clone();
+    // The game shader decodes these bytes. A composed atlas can inherit sRGB
+    // from a diffuse template, which would make WebGL decode them first.
+    specularMap.colorSpace = NoColorSpace;
+    copy.specularMap = specularMap;
+  }
   return copy;
 };
 

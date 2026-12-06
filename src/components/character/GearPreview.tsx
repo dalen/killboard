@@ -2794,12 +2794,20 @@ export const GearPreview = ({ id }: { id: number }) => {
     basePlayerNpc?.skeleton === lookSkeleton
       ? String(basePlayerModelId)
       : matchingNpcEntry?.[0];
+  // A compatible imported profile keeps its source model's weapon scale even
+  // when Gear Preview renders it on the generic player rig.
+  const weaponScaleModelId =
+    importedModelMatchesIdentity && importedModelSkeleton === lookSkeleton
+      ? importedProfile?.modelId
+      : availableNpcId;
   const heldWeaponScale =
-    availableNpcId == null
-      ? (weaponScaleIndex?.default ?? 1)
-      : (weaponScaleIndex?.weaponScaleByCreatureModel[availableNpcId] ??
-        weaponScaleIndex?.default ??
-        1);
+    (weaponScaleModelId == null
+      ? undefined
+      : weaponScaleIndex?.weaponScaleByCreatureModel[
+          String(weaponScaleModelId)
+        ]) ??
+    weaponScaleIndex?.default ??
+    1;
   const animationSetId = cmmPlayerBase
     ? 11
     : availableNpcId
@@ -3406,12 +3414,12 @@ export const GearPreview = ({ id }: { id: number }) => {
     restoredItems.data,
   ]);
   useEffect(() => {
-    // Let the imported profile's source-mapped choices land before normalizing
-    // empty controls to the new model's first available options.
+    // Wait for this route's profile before normalizing shared selections.
+    // The provisional Knight art can load before the profile's actual career.
     if (
-      characterForLook &&
       !careerOverride &&
-      profileAppearanceAppliedCharacterId !== characterForLook.id
+      (characterForLook?.id !== String(id) ||
+        profileAppearanceAppliedCharacterId !== String(id))
     )
       return;
     if (headPart && selectedHead !== headPart) setSelectedHead(headPart);
@@ -3427,6 +3435,7 @@ export const GearPreview = ({ id }: { id: number }) => {
     headPart,
     careerOverride,
     characterForLook?.id,
+    id,
     profileAppearanceAppliedCharacterId,
     selectedBeard,
     selectedHair,
